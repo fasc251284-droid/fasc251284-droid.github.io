@@ -66,6 +66,7 @@ footer b{color:var(--verde);display:block;font-size:15px;font-weight:900;text-tr
   <button data-ir="lugar">Dónde entrenamos</button>
   <button data-ir="nosotros">Misión y visión</button>
   <button data-ir="objetivos">Objetivos</button>
+  <button data-ir="contacto">Contacto</button>
 </div></nav>
 
 <main class="wrap">
@@ -146,11 +147,20 @@ footer b{color:var(--verde);display:block;font-size:15px;font-weight:900;text-tr
       <li><span>4</span>Mejorar la calidad de vida de nuestros deportistas, a través de la práctica de hábitos saludables.</li>
     </ul>
   </div>
-  <a class="btn ve" href="https://www.instagram.com/escueladefutboldeportivoliceo/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+</section>
+
+<section id="contacto">
+  <h2>Contacto</h2>
+  <div class="card">
+    <h3>Correo institucional</h3>
+    <p class="dir" style="font-size:14.5px;word-break:break-all">escueladefutboldeportivoliceo@gmail.com</p>
+    <a class="btn li" href="mailto:escueladefutboldeportivoliceo@gmail.com">Escribir un correo</a>
+    <a class="btn ve" href="https://www.instagram.com/escueladefutboldeportivoliceo/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+  </div>
 </section>
 
 </main>
-<footer><b>¡Vamos Liceo!</b>Deportivo Liceo · Escuela de Fútbol · Paillaco<br>@escueladefutboldeportivoliceo</footer>
+<footer><b>¡Vamos Liceo!</b>Deportivo Liceo · Escuela de Fútbol · Paillaco<br>@escueladefutboldeportivoliceo<br>escueladefutboldeportivoliceo@gmail.com</footer>
 <script>
 document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){var e=document.getElementById(b.dataset.ir);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});});});
 </script>
