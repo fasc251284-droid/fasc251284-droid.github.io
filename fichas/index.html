@@ -313,11 +313,13 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
   <button class="btn-ico cerrar" data-cerrar>✕</button>
   <h3 id="mTit">Crear con Claude o ChatGPT</h3>
   <p class="nota" style="margin:2px 0 0">Sin clave de Gemini se hace en 2 pasos. Para hacerlo automático, agrega tu clave gratis en Ajustes.</p>
-  <div class="paso"><span class="num">1</span><b>Copia la instrucción y pégala en el chat</b></div>
-  <div class="aviso" id="mFotoAviso" style="display:none">📷 Adjunta también la foto de la ficha en ese chat.</div>
-  <div class="fila2">
-    <button class="btn pri" id="mCopiar">📋 Copiar</button>
-    <button class="btn sec" id="mAbrir">Abrir Claude ↗</button>
+  <div class="paso"><span class="num">1</span><b>Envía la instrucción a Claude</b></div>
+  <p class="nota" style="margin:-4px 0 8px 38px">Toca el botón y elige <b>Claude</b>: llega como un archivo adjunto (un cuadrito), no como texto largo. Luego toca enviar.</p>
+  <div class="aviso" id="mFotoAviso" style="display:none">📷 La foto de la ficha va junto con la instrucción.</div>
+  <button class="btn pri full" id="mEnviar">📤 Enviar a Claude</button>
+  <div class="fila2" style="margin-top:8px">
+    <button class="btn sec" id="mCopiar" style="min-height:44px;font-size:14.5px">📋 Copiar como texto</button>
+    <button class="btn sec" id="mAbrir" style="min-height:44px;font-size:14.5px">Abrir Claude ↗</button>
   </div>
   <div class="paso"><span class="num">2</span><b>Copia la respuesta del chat y pégala aquí</b></div>
   <p class="nota" style="margin:-4px 0 8px 38px">En el chat, la respuesta llega en un recuadro: toca su botón <b>Copiar</b> y luego toca <b>Pegar</b> aquí abajo.</p>
@@ -359,7 +361,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "1.0.2";
+const VERSION_APP = "1.0.3";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -862,6 +864,7 @@ const FORMATO_COPIAR = `
 FORMATO DE ENTREGA (muy importante): entrega el JSON completo dentro de UN SOLO bloque de código que empiece con \`\`\`json y termine con \`\`\`, para que el profesor lo copie con un solo toque desde el botón Copiar del chat. No escribas nada fuera de ese bloque.`;
 function abrirManual(prompt, conFoto, titulo, alRecibir){
   prompt += FORMATO_COPIAR;
+  st.manualFoto = conFoto ? st.foto : null;
   st.ultimoPrompt = prompt; st.accionManual = alRecibir;
   $("#mTit").textContent = titulo; $("#mFotoAviso").style.display = conFoto ? "block" : "none";
   $("#mPegar").value = ""; abrirVentana("#vManual");
@@ -875,6 +878,20 @@ async function copiar(t){
   }
 }
 $("#mCopiar").onclick = async ()=>{ toast(await copiar(st.ultimoPrompt) ? "Instrucción copiada ✓ Pégala en el chat" : "No se pudo copiar"); };
+/* Envía la instrucción como archivo .txt (y la foto si hay) por el menú Compartir del iPhone */
+$("#mEnviar").onclick = async ()=>{
+  const archivos = [new File([st.ultimoPrompt], "Instrucción ficha.txt", {type:"text/plain"})];
+  if(st.manualFoto){
+    const bin = atob(st.manualFoto.data), u8 = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i] = bin.charCodeAt(i);
+    archivos.push(new File([u8], "Ficha antigua.jpg", {type:"image/jpeg"}));
+  }
+  const texto = "Crea la ficha siguiendo las instrucciones del archivo adjunto.";
+  if(navigator.canShare && navigator.canShare({files:archivos})){
+    try{ await navigator.share({files:archivos, text:texto}); return; }
+    catch(e){ if(e.name === "AbortError") return; }
+  }
+  toast(await copiar(st.ultimoPrompt) ? "Este equipo no permite compartir archivos: copié el texto. Pégalo en el chat." : "No se pudo enviar", 4500);
+};
 $("#mAbrir").onclick = ()=>{ window.open("https://claude.ai/new", "_blank"); };
 $("#mPegarBtn").onclick = async ()=>{ try{ $("#mPegar").value = await navigator.clipboard.readText(); }catch(e){ toast("Mantén presionado el cuadro y elige Pegar"); } };
 $("#mArmar").onclick = ()=>{
