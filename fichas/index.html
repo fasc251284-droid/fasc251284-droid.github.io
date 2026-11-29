@@ -109,11 +109,10 @@ body.editando .editando-bar{display:flex}
   padding:44px 52px 52px; box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .hoja + .hoja{margin-top:18px}
 .hoja.pdf{box-shadow:none; padding:0 52px}
-.h-cab{display:flex; align-items:center; gap:12px; border-bottom:2px solid #1f7fb0; padding-bottom:8px; margin-bottom:12px}
-.h-cab img{width:52px; height:52px; object-fit:contain}
-.h-cab .c1{flex:1; font-size:12.5px; color:#333; line-height:1.3}
-.h-cab .c1 b{font-size:14px; color:#111}
-.h-cab .ver{font-size:13px; color:#1f7fb0; letter-spacing:2px; white-space:nowrap}
+.h-cab{display:flex; align-items:center; gap:18px; padding-bottom:6px; margin-bottom:12px}
+.h-cab img{width:84px; height:84px; object-fit:contain}
+.h-cab .c1{flex:1; font-family:Calibri,Carlito,Arial,sans-serif; font-size:14px; color:#111; line-height:1.32}
+.h-cab .ver{font-size:13px; color:#1f7fb0; letter-spacing:2px; white-space:nowrap; align-self:flex-start}
 .h-tit{font-size:24px; font-weight:800; text-align:center; margin:6px 0 10px; color:#0f3a52; line-height:1.2}
 .h-campos{display:flex; gap:14px; font-size:13.5px; margin-bottom:10px}
 .h-campos div{flex:1; border-bottom:1px solid #555; padding-bottom:2px; white-space:nowrap}
@@ -287,9 +286,11 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
     </div>
     <div class="card">
       <h2>Encabezado de las fichas</h2>
-      <label class="campo"><span>Establecimiento</span><input class="inp" id="inpColegio"></label>
-      <label class="campo"><span>Comuna</span><input class="inp" id="inpComuna"></label>
-      <label class="campo"><span>Docente (opcional)</span><input class="inp" id="inpDocente" placeholder="Ej: Prof. Felipe Sanhueza"></label>
+      <label class="campo"><span>Línea 1</span><input class="inp enc" data-k="enc1"></label>
+      <label class="campo"><span>Línea 2</span><input class="inp enc" data-k="enc2"></label>
+      <label class="campo"><span>Línea 3</span><input class="inp enc" data-k="enc3"></label>
+      <label class="campo"><span>Línea 4</span><input class="inp enc" data-k="enc4"></label>
+      <p class="nota" style="margin-top:0">La última línea es la asignatura de cada ficha (ej: Educación Física y Salud.).</p>
       <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="chkEscudo"> Mostrar escudo del colegio</label></label>
     </div>
     <div class="ver-app">Fichas JP2 · versión <span id="verApp"></span></div>
@@ -361,7 +362,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "1.0.3";
+const VERSION_APP = "1.0.4";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -392,7 +393,10 @@ const st = {
   origen:"cero", foto:null, plantilla:"ficha", niveles:["esperado"],
   ficha:null, tab:null, ultimoPrompt:"", accionManual:null
 };
-let ajustes = Object.assign({clave:"", modelo:"", colegio:"Colegio Juan Pablo II", comuna:"Los Lagos", docente:"", escudo:true}, LS.get("ajustes", {}));
+const ENC_BASE = {enc1:"Colegio Juan Pablo Segundo.", enc2:"Balmaceda Sur 335. Los Lagos", enc3:"Fono: (63) 2 461213 – Región De Los Ríos", enc4:"Profesor: Felipe Sanhueza Cárdenas."};
+let ajustes = Object.assign({clave:"", modelo:"", escudo:true}, ENC_BASE, LS.get("ajustes", {}));
+/* líneas del encabezado: las 4 guardadas + la asignatura de la ficha */
+function lineasEnc(f){ return [ajustes.enc1, ajustes.enc2, ajustes.enc3, ajustes.enc4, f.cfg.asig.replace(/\.$/,"") + "."].filter(x=>String(x||"").trim()); }
 let fichas = LS.get("fichas", []);
 
 /* ---------- Utilidades ---------- */
@@ -691,8 +695,7 @@ function hojaHTML(ni, opts={}){
   return h;
 }
 function cabecera(f, meta, extra){
-  const doc = ajustes.docente ? ` · ${esc(ajustes.docente)}` : "";
-  return `<div class="h-cab blk">${ajustes.escudo?`<img src="icon-192.png" alt="">`:""}<div class="c1"><b>${esc(ajustes.colegio)}</b> · ${esc(ajustes.comuna)}<br>${esc(f.cfg.asig)} · ${esc(f.cfg.curso)}${doc}</div><div class="ver">${extra || (meta?meta.pt:"")}</div></div>`;
+  return `<div class="h-cab blk">${ajustes.escudo?`<img src="icon-512.png" alt="">`:""}<div class="c1">${lineasEnc(f).map(esc).join("<br>")}</div><div class="ver">${extra || (meta?meta.pt:"")}</div></div>`;
 }
 function seccionHTML(s, ni, si){
   const p = `niveles.${ni}.secciones.${si}`;
@@ -1016,7 +1019,7 @@ async function crearWord(partes){
   const D = window.docx; const f = st.ficha, d = f.data;
   const AZUL = "0F3A52", FUENTE = "Arial";
   let escudo = null;
-  if(ajustes.escudo){ try{ escudo = await (await fetch("icon-192.png")).arrayBuffer(); }catch(e){} }
+  if(ajustes.escudo){ try{ escudo = await (await fetch("icon-512.png")).arrayBuffer(); }catch(e){} }
   const T = (text, o={}) => new D.TextRun(Object.assign({text: String(text), font: FUENTE, size: 22}, o));
   const P = (runs, o={}) => new D.Paragraph(Object.assign({children: Array.isArray(runs) ? runs : [runs], spacing:{after:80}}, o));
   const sinBorde = {top:{style:D.BorderStyle.NONE,size:0,color:"FFFFFF"}, bottom:{style:D.BorderStyle.NONE,size:0,color:"FFFFFF"}, left:{style:D.BorderStyle.NONE,size:0,color:"FFFFFF"}, right:{style:D.BorderStyle.NONE,size:0,color:"FFFFFF"}};
@@ -1026,15 +1029,17 @@ async function crearWord(partes){
 
   function cab(extra){
     const celdas = [];
-    if(escudo) celdas.push(new D.TableCell({borders:sinBorde, width:{size:900, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
-      children:[new D.Paragraph({children:[new D.ImageRun({data:escudo, transformation:{width:44, height:44}})]})]}));
-    celdas.push(new D.TableCell({borders:sinBorde, verticalAlign:D.VerticalAlign.CENTER, children:[
-      P([T(ajustes.colegio, {bold:true, size:20}), T(" · " + ajustes.comuna, {size:18, color:"444444"})], {spacing:{after:0}}),
-      P(T(f.cfg.asig + " · " + f.cfg.curso + (ajustes.docente ? " · " + ajustes.docente : ""), {size:18, color:"444444"}), {spacing:{after:0}})]}));
-    celdas.push(new D.TableCell({borders:sinBorde, width:{size:1400, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
+    const anchos = [];
+    if(escudo){ anchos.push(1500); celdas.push(new D.TableCell({borders:sinBorde, width:{size:1500, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
+      children:[new D.Paragraph({children:[new D.ImageRun({data:escudo, transformation:{width:78, height:78}})]})]})); }
+    const anchoTxt = ANCHO - 1100 - (escudo ? 1500 : 0); anchos.push(anchoTxt, 1100);
+    celdas.push(new D.TableCell({borders:sinBorde, width:{size:anchoTxt, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
+      children: lineasEnc(f).map(l=> P(T(l, {font:"Calibri", size:22, color:"111111"}), {spacing:{after:0, line:264}}))}));
+    celdas.push(new D.TableCell({borders:sinBorde, width:{size:1100, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.TOP,
       children:[P(T(extra, {size:18, color:"1F7FB0"}), {alignment:D.AlignmentType.RIGHT, spacing:{after:0}})]}));
-    return [new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows:[new D.TableRow({children:celdas})],
-      borders:{top:{style:D.BorderStyle.NONE}, left:{style:D.BorderStyle.NONE}, right:{style:D.BorderStyle.NONE}, insideHorizontal:{style:D.BorderStyle.NONE}, insideVertical:{style:D.BorderStyle.NONE}, bottom:{style:D.BorderStyle.SINGLE, size:12, color:"1F7FB0"}}}),
+    const NO = {style:D.BorderStyle.NONE, size:0, color:"FFFFFF"};
+    return [new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, columnWidths:anchos, layout:D.TableLayoutType.FIXED, rows:[new D.TableRow({children:celdas})],
+      borders:{top:NO, left:NO, right:NO, bottom:NO, insideHorizontal:NO, insideVertical:NO}}),
       P(T(""), {spacing:{after:60}})];
   }
   const titulo = (t)=> P(T(t, {bold:true, size:34, color:AZUL}), {alignment:D.AlignmentType.CENTER, spacing:{before:80, after:160}});
@@ -1131,11 +1136,10 @@ $("#lista").addEventListener("click", e=>{
 
 /* ---------- Ajustes ---------- */
 function pintarAjustes(){
-  $("#inpClave").value = ajustes.clave; $("#inpColegio").value = ajustes.colegio; $("#inpComuna").value = ajustes.comuna;
-  $("#inpDocente").value = ajustes.docente; $("#chkEscudo").checked = ajustes.escudo; $("#verApp").textContent = VERSION_APP;
+  $("#inpClave").value = ajustes.clave; $$(".enc").forEach(i=> i.value = ajustes[i.dataset.k] || ""); $("#chkEscudo").checked = ajustes.escudo; $("#verApp").textContent = VERSION_APP;
   $("#estadoClave").textContent = ajustes.clave ? "✓ Clave guardada. Las fichas se crean automáticamente." : "Sin clave: se usa el modo copiar y pegar.";
 }
-["inpColegio","inpComuna","inpDocente"].forEach(id=> $("#"+id).addEventListener("input", e=>{ ajustes[{inpColegio:"colegio",inpComuna:"comuna",inpDocente:"docente"}[id]] = e.target.value; LS.set("ajustes", ajustes); }));
+$$(".enc").forEach(i=> i.addEventListener("input", e=>{ ajustes[i.dataset.k] = e.target.value; LS.set("ajustes", ajustes); }));
 $("#chkEscudo").onchange = e=>{ ajustes.escudo = e.target.checked; LS.set("ajustes", ajustes); };
 $("#btnVerClave").onclick = ()=>{ const i = $("#inpClave"); i.type = i.type === "password" ? "text" : "password"; $("#btnVerClave").textContent = i.type === "password" ? "👁 Mostrar" : "🙈 Ocultar"; };
 $("#btnProbar").onclick = async ()=>{
