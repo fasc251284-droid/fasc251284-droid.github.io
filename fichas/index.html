@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fichas · Colegio Juan Pablo II</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fichas JP2">
+<meta name="theme-color" content="#1f7fb0">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f4f8fa; --surface:#fff; --surface-2:#edf4f8; --ink:#102b38; --soft:#536a7a; --line:#d5e2ea;
+  --azul:#1f7fb0; --azul-oscuro:#175f85; --azul-claro:#e4f0f8; --oro:#e0980f; --oro-claro:#fdf3df;
+  --ok:#1e8a5f; --ok-claro:#e6f6ee; --mal:#b8392e; --mal-claro:#fdecea; --nav:64px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px); overflow-x:hidden}
+body.en-ficha{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer}
+input,select,textarea{font-size:16px}
+
+/* Cabecera */
+.top{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line); padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;
+  display:flex; align-items:center; gap:10px; min-height:56px}
+.top img{width:36px; height:36px; object-fit:contain}
+.top .tit{flex:1; min-width:0}
+.top .tit b{display:block; font-size:17px; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top .tit span{display:block; font-size:12.5px; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.btn-ico{border:0; background:var(--surface-2); border-radius:12px; min-width:44px; height:44px; display:grid; place-items:center; font-size:20px; color:var(--azul-oscuro)}
+
+main{max-width:760px; margin:0 auto; padding:12px 12px 0}
+.vista{display:none} .vista.on{display:block}
+
+/* Tarjetas y controles */
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px}
+.card h2{margin:0 0 10px; font-size:16px; letter-spacing:-.1px}
+.card h2 small{font-weight:500; color:var(--soft); font-size:13px}
+.seg{display:flex; background:var(--surface-2); border-radius:12px; padding:3px; gap:3px}
+.seg button{flex:1; border:0; background:transparent; border-radius:9px; padding:10px 6px; font-size:15px; font-weight:600; color:var(--soft); min-height:44px}
+.seg button.on{background:var(--azul); color:#fff; box-shadow:0 1px 3px rgba(0,0,0,.15)}
+label.campo{display:block; margin-bottom:10px}
+label.campo > span{display:block; font-size:13px; font-weight:600; color:var(--soft); margin-bottom:5px}
+.inp{width:100%; border:1px solid var(--line); border-radius:12px; padding:11px 12px; background:#fff; min-height:46px; outline:none}
+.inp:focus{border-color:var(--azul); box-shadow:0 0 0 3px var(--azul-claro)}
+textarea.inp{resize:vertical; min-height:96px; line-height:1.4}
+.fila2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.plantillas{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.pl{border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:10px; text-align:left; min-height:64px; display:flex; gap:9px; align-items:flex-start}
+.pl i{font-style:normal; font-size:22px; line-height:1}
+.pl b{display:block; font-size:14px; line-height:1.2}
+.pl small{display:block; color:var(--soft); font-size:12px; line-height:1.25; margin-top:2px}
+.pl.on{border-color:var(--azul); background:var(--azul-claro); box-shadow:inset 0 0 0 1px var(--azul)}
+.nivel{display:flex; align-items:center; gap:12px; border:1.5px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:8px; background:#fff; width:100%; text-align:left; min-height:58px}
+.nivel .t{flex:1}
+.nivel b{display:block; font-size:15px}
+.nivel small{color:var(--soft); font-size:12.5px; line-height:1.25; display:block}
+.nivel .chk{width:26px; height:26px; border-radius:8px; border:2px solid var(--line); display:grid; place-items:center; color:#fff; font-size:16px; flex:0 0 auto}
+.nivel.on{border-color:var(--azul)}
+.nivel.on .chk{background:var(--azul); border-color:var(--azul)}
+.nivel .pt{font-size:13px; color:var(--azul-oscuro); letter-spacing:1px; flex:0 0 auto}
+.foto-box{border:2px dashed var(--line); border-radius:14px; padding:14px; text-align:center; color:var(--soft); margin-top:10px; background:var(--surface-2)}
+.foto-box img{max-width:100%; max-height:240px; border-radius:10px; display:block; margin:0 auto 8px}
+.btn{border:0; border-radius:14px; padding:13px 16px; font-weight:700; font-size:16px; min-height:50px; display:inline-flex; align-items:center; justify-content:center; gap:8px}
+.btn.pri{background:var(--azul); color:#fff}
+.btn.pri:active{background:var(--azul-oscuro)}
+.btn.sec{background:var(--surface-2); color:var(--azul-oscuro)}
+.btn.oro{background:var(--oro); color:#fff}
+.btn.peligro{background:var(--mal-claro); color:var(--mal)}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.5}
+.nota{font-size:13px; color:var(--soft); line-height:1.4}
+.aviso{background:var(--oro-claro); border-radius:12px; padding:10px 12px; font-size:13.5px; line-height:1.4; margin-bottom:12px}
+.aviso.ok{background:var(--ok-claro)}
+.crear-pie{padding-top:4px}
+
+/* Barra inferior */
+.nav{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.97); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); display:flex; padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11.5px; font-weight:600; color:var(--soft); min-height:50px; border-radius:12px}
+.nav button i{font-style:normal; font-size:21px; line-height:1.1}
+.nav button.on{color:var(--azul)}
+body.en-ficha .nav{display:none}
+
+/* Vista ficha */
+.tabs{display:flex; gap:6px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto; border:1px solid var(--line); background:#fff; border-radius:999px; padding:9px 14px; font-size:14px; font-weight:600; color:var(--soft); min-height:42px}
+.tabs button.on{background:var(--ink); border-color:var(--ink); color:#fff}
+.hoja-marco{background:#cfdbe2; border-radius:14px; padding:10px; overflow:hidden; -webkit-overflow-scrolling:touch}
+.hoja-escala{transform-origin:0 0; width:816px}
+.acciones{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.97); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); display:none; gap:8px; padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+body.en-ficha .acciones{display:flex}
+.acciones .btn{flex:1; padding:10px 6px; font-size:14.5px; min-height:52px}
+.editando-bar{display:none; background:var(--oro-claro); border-radius:12px; padding:10px 12px; font-size:14px; margin-bottom:10px; align-items:center; gap:10px}
+body.editando .editando-bar{display:flex}
+
+/* La hoja (tamaño carta a 96 dpi) */
+.hoja{width:816px; background:#fff; color:#111; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:1.45;
+  padding:44px 52px 52px; box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hoja + .hoja{margin-top:18px}
+.hoja.pdf{box-shadow:none; padding:0 52px}
+.h-cab{display:flex; align-items:center; gap:12px; border-bottom:2px solid #1f7fb0; padding-bottom:8px; margin-bottom:12px}
+.h-cab img{width:52px; height:52px; object-fit:contain}
+.h-cab .c1{flex:1; font-size:12.5px; color:#333; line-height:1.3}
+.h-cab .c1 b{font-size:14px; color:#111}
+.h-cab .ver{font-size:13px; color:#1f7fb0; letter-spacing:2px; white-space:nowrap}
+.h-tit{font-size:24px; font-weight:800; text-align:center; margin:6px 0 10px; color:#0f3a52; line-height:1.2}
+.h-campos{display:flex; gap:14px; font-size:13.5px; margin-bottom:10px}
+.h-campos div{flex:1; border-bottom:1px solid #555; padding-bottom:2px; white-space:nowrap}
+.h-campos div.corto{flex:0 0 120px}
+.h-campos div.medio{flex:0 0 150px}
+.h-obj{background:#eef5fa; border-left:4px solid #1f7fb0; padding:7px 10px; font-size:13.5px; margin-bottom:8px; border-radius:0 6px 6px 0}
+.h-ins{font-size:14px; margin-bottom:12px}
+.sec{margin-top:16px}
+.sec-t{font-weight:800; font-size:15.5px; color:#0f3a52; margin-bottom:6px; display:flex; gap:8px}
+.sec-t .pts{margin-left:auto; font-weight:600; font-size:13px; color:#555; white-space:nowrap}
+.sec-c{font-size:14px; color:#333; margin:-2px 0 8px}
+.it{margin:0 0 10px 4px; break-inside:avoid}
+.it .n{font-weight:700; margin-right:4px}
+.ops{display:grid; grid-template-columns:1fr 1fr; gap:3px 18px; margin:4px 0 0 20px}
+.ops.una{grid-template-columns:1fr}
+.op .l{display:inline-block; width:22px; height:22px; border:1.5px solid #333; border-radius:50%; text-align:center; line-height:19px; font-size:12px; font-weight:700; margin-right:6px}
+.vf{display:flex; gap:10px; align-items:flex-start}
+.vf .caja{flex:0 0 auto; border:1.5px solid #333; border-radius:4px; width:52px; height:24px; text-align:center; font-size:12px; color:#777; line-height:21px}
+.blanco{display:inline-block; min-width:110px; border-bottom:1.5px solid #333; height:1.1em; vertical-align:baseline}
+.banco{border:1.5px dashed #1f7fb0; border-radius:8px; padding:6px 10px; margin:2px 0 10px; font-size:14px; display:flex; flex-wrap:wrap; gap:6px 14px}
+.banco b{color:#1f7fb0}
+.lineas{margin:4px 0 0 20px}
+.lineas div{border-bottom:1px solid #888; height:28px}
+.unir{display:grid; grid-template-columns:1fr 60px 1fr; gap:6px 0; align-items:center}
+.unir .a,.unir .b{border:1.3px solid #999; border-radius:8px; padding:6px 9px; font-size:14px}
+.unir .b .par{display:inline-block; width:30px; border-bottom:1.5px solid #333; margin-right:6px}
+.ordenar .it{display:flex; gap:8px}
+.ordenar .par{flex:0 0 auto; width:34px; height:24px; border:1.5px solid #333; border-radius:4px}
+.lectura{border:1px solid #c9d6de; border-radius:8px; padding:10px 14px; background:#fbfdfe}
+.lectura p{margin:0 0 8px; text-align:justify}
+.lectura p:last-child{margin-bottom:0}
+.lectura .lt{text-align:center; font-weight:700; margin-bottom:6px}
+.sopa{display:flex; gap:20px; align-items:flex-start}
+.sopa table{border-collapse:collapse; font-family:"Courier New",monospace; font-weight:700}
+.sopa td{width:30px; height:30px; text-align:center; border:1px solid #bbb; font-size:16px}
+.sopa td.hl{background:#ffe08a}
+.sopa ul{margin:0; padding-left:18px; font-size:14px; columns:1}
+.tabla{width:100%; border-collapse:collapse; font-size:13.5px}
+.tabla th{background:#e4f0f8; border:1px solid #777; padding:6px; text-align:left}
+.tabla td{border:1px solid #777; padding:6px; height:30px}
+.dibujo{border:1.5px solid #555; border-radius:8px; height:230px; margin-top:6px}
+.pauta-n{font-weight:800; color:#0f3a52; font-size:17px; margin:18px 0 6px; border-bottom:1px solid #ccc; padding-bottom:4px}
+.pauta-n:first-of-type{margin-top:4px}
+.resp{color:#1e6b49; font-weight:700}
+.pie-pts{text-align:right; font-size:13px; margin-top:16px; color:#444}
+body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border-radius:3px; background:#fffbea}
+
+/* Mis fichas */
+.lista .item{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:8px}
+.lista .item .t{flex:1; min-width:0}
+.lista .item b{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lista .item small{color:var(--soft); font-size:13px}
+.vacio{text-align:center; color:var(--soft); padding:40px 20px}
+.vacio i{font-style:normal; font-size:44px; display:block; margin-bottom:8px}
+
+/* Ventanas */
+.velo{position:fixed; inset:0; background:rgba(16,43,56,.45); z-index:50; display:none; align-items:flex-end; justify-content:center}
+.velo.on{display:flex}
+.ventana{background:#fff; width:100%; max-width:640px; max-height:92vh; overflow:auto; border-radius:20px 20px 0 0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling:touch}
+.ventana h3{margin:0 0 4px; font-size:18px}
+.ventana .cerrar{float:right}
+.paso{display:flex; gap:10px; margin:14px 0 8px; align-items:center}
+.paso .num{width:28px; height:28px; border-radius:50%; background:var(--azul); color:#fff; display:grid; place-items:center; font-weight:700; font-size:14px; flex:0 0 auto}
+.paso b{font-size:15px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0}
+.chips button{border:1px solid var(--line); background:var(--surface-2); border-radius:999px; padding:8px 12px; font-size:14px; min-height:40px}
+.opcs label{display:flex; align-items:center; gap:10px; padding:10px 4px; border-bottom:1px solid var(--line); font-size:15px; min-height:48px}
+.opcs input{width:22px; height:22px; accent-color:var(--azul)}
+.cargando{position:fixed; inset:0; z-index:60; background:rgba(255,255,255,.92); display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:20px}
+.cargando.on{display:flex}
+.spin{width:46px; height:46px; border-radius:50%; border:4px solid var(--azul-claro); border-top-color:var(--azul); animation:gira 0.9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.toast{position:fixed; left:50%; bottom:calc(96px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff;
+  padding:11px 16px; border-radius:12px; font-size:14.5px; z-index:70; opacity:0; transition:.25s; pointer-events:none; max-width:90vw; text-align:center}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+.fuera{position:absolute; left:-10000px; top:0}
+.ver-app{text-align:center; font-size:12px; color:var(--soft); margin:16px 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button class="btn-ico" id="btnVolver" style="display:none" aria-label="Volver">‹</button>
+  <img src="icon-192.png" alt="" id="topEscudo">
+  <div class="tit"><b id="topTit">Fichas JP2</b><span id="topSub">Guías listas para la clase</span></div>
+</header>
+
+<main>
+  <!-- CREAR -->
+  <section class="vista on" id="v-crear">
+    <div class="card">
+      <h2>¿Cómo quieres partir?</h2>
+      <div class="seg" id="segOrigen">
+        <button data-v="cero" class="on">✏️ Desde cero</button>
+        <button data-v="foto">📷 Desde una foto</button>
+      </div>
+      <div id="fotoZona" style="display:none">
+        <div class="foto-box" id="fotoBox">
+          <div id="fotoPrev"></div>
+          <div id="fotoTxt">Sácale una foto a una ficha antigua y la convierto en una nueva.</div>
+          <div style="margin-top:10px"><button class="btn sec" id="btnFoto">Elegir o sacar foto</button></div>
+        </div>
+        <input type="file" id="inpFoto" accept="image/*" hidden>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Elige una plantilla</h2>
+      <div class="plantillas" id="plantillas"></div>
+    </div>
+
+    <div class="card">
+      <h2>Describe lo que quieres</h2>
+      <div class="fila2">
+        <label class="campo"><span>Asignatura</span><select class="inp" id="selAsig"></select></label>
+        <label class="campo"><span>Curso</span><select class="inp" id="selCurso"></select></label>
+      </div>
+      <label class="campo"><span>Tema o idea</span>
+        <textarea class="inp" id="txtTema" placeholder="Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física."></textarea>
+      </label>
+      <div class="fila2">
+        <label class="campo"><span>Cantidad de actividades</span>
+          <select class="inp" id="selCant"><option value="pocas">Pocas (corta)</option><option value="normal" selected>Normal</option><option value="muchas">Muchas (larga)</option></select>
+        </label>
+        <label class="campo"><span>Tiempo estimado</span>
+          <select class="inp" id="selTiempo"><option>15 min</option><option selected>30 min</option><option>45 min</option><option>90 min</option></select>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>¿Quieres fichas diferenciadas? <small>Crea varias versiones para apoyar a todos</small></h2>
+      <div id="niveles"></div>
+      <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="chkPauta" checked> Incluir pauta de respuestas</label></label>
+    </div>
+
+    <div class="crear-pie"><button class="btn pri full" id="btnCrear">✨ Crear ficha</button></div>
+    <p class="nota" id="notaModo" style="text-align:center"></p>
+  </section>
+
+  <!-- FICHA -->
+  <section class="vista" id="v-ficha">
+    <div class="editando-bar"><span style="flex:1">✏️ Toca cualquier texto de la ficha para cambiarlo.</span><button class="btn pri" id="btnListoEd" style="min-height:40px;padding:8px 14px">Listo</button></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="hoja-marco" id="marco"><div id="medida" style="overflow:hidden"><div class="hoja-escala" id="escala"></div></div></div>
+  </section>
+
+  <!-- MIS FICHAS -->
+  <section class="vista" id="v-mis">
+    <div class="lista" id="lista"></div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="vista" id="v-ajustes">
+    <div class="card">
+      <h2>Crear automáticamente (gratis)</h2>
+      <p class="nota" style="margin-top:0">Con una clave gratuita de Google Gemini la app crea las fichas sola. Sin clave también funciona: te da una instrucción para pegar en Claude o ChatGPT y tú pegas la respuesta.</p>
+      <div class="aviso">
+        <b>Cómo sacar la clave (una sola vez):</b><br>
+        1. Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.<br>
+        2. Toca <b>“Create API key”</b> y cópiala.<br>
+        3. Pégala aquí abajo. No pide tarjeta. Queda guardada solo en este teléfono.
+      </div>
+      <label class="campo"><span>Clave de Gemini</span><input class="inp" id="inpClave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza..."></label>
+      <div class="fila2">
+        <button class="btn sec" id="btnVerClave">👁 Mostrar</button>
+        <button class="btn pri" id="btnProbar">Guardar y probar</button>
+      </div>
+      <p class="nota" id="estadoClave"></p>
+    </div>
+    <div class="card">
+      <h2>Encabezado de las fichas</h2>
+      <label class="campo"><span>Establecimiento</span><input class="inp" id="inpColegio"></label>
+      <label class="campo"><span>Comuna</span><input class="inp" id="inpComuna"></label>
+      <label class="campo"><span>Docente (opcional)</span><input class="inp" id="inpDocente" placeholder="Ej: Prof. Felipe Sanhueza"></label>
+      <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="chkEscudo"> Mostrar escudo del colegio</label></label>
+    </div>
+    <div class="ver-app">Fichas JP2 · versión <span id="verApp"></span></div>
+  </section>
+</main>
+
+<nav class="nav" id="nav">
+  <button data-v="crear" class="on"><i>✨</i>Crear</button>
+  <button data-v="mis"><i>🗂️</i>Mis fichas</button>
+  <button data-v="ajustes"><i>⚙️</i>Ajustes</button>
+</nav>
+
+<div class="acciones">
+  <button class="btn sec" id="btnEditar">✏️ Editar</button>
+  <button class="btn sec" id="btnCambios">💬 Cambios</button>
+  <button class="btn pri" id="btnDescargar">⬇️ Descargar</button>
+</div>
+
+<!-- Ventana: copiar instrucción / pegar respuesta -->
+<div class="velo" id="vManual"><div class="ventana">
+  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <h3 id="mTit">Crear con Claude o ChatGPT</h3>
+  <p class="nota" style="margin:2px 0 0">Sin clave de Gemini se hace en 2 pasos. Para hacerlo automático, agrega tu clave gratis en Ajustes.</p>
+  <div class="paso"><span class="num">1</span><b>Copia la instrucción y pégala en el chat</b></div>
+  <div class="aviso" id="mFotoAviso" style="display:none">📷 Adjunta también la foto de la ficha en ese chat.</div>
+  <div class="fila2">
+    <button class="btn pri" id="mCopiar">📋 Copiar</button>
+    <button class="btn sec" id="mAbrir">Abrir Claude ↗</button>
+  </div>
+  <div class="paso"><span class="num">2</span><b>Pega aquí lo que te respondió</b></div>
+  <textarea class="inp" id="mPegar" style="min-height:140px" placeholder="Mantén presionado y elige Pegar"></textarea>
+  <div style="display:flex; gap:8px; margin-top:8px">
+    <button class="btn sec" id="mPegarBtn">Pegar</button>
+    <button class="btn pri" id="mArmar" style="flex:1">Armar ficha</button>
+  </div>
+</div></div>
+
+<!-- Ventana: pedir cambios -->
+<div class="velo" id="vCambios"><div class="ventana">
+  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <h3>Pedir cambios</h3>
+  <p class="nota" style="margin:2px 0 8px">Escribe qué quieres cambiar. Se aplica a todas las versiones.</p>
+  <div class="chips" id="chipsCambios"></div>
+  <textarea class="inp" id="txtCambios" placeholder="Ej: Agrega 2 preguntas de verdadero o falso y haz la lectura más corta."></textarea>
+  <button class="btn pri full" id="btnAplicar" style="margin-top:10px">Aplicar cambios</button>
+</div></div>
+
+<!-- Ventana: descargar -->
+<div class="velo" id="vDescargar"><div class="ventana">
+  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <h3>Descargar</h3>
+  <p class="nota" style="margin:2px 0 4px">Elige qué incluir. Cada versión queda en hojas aparte.</p>
+  <div class="opcs" id="dOpcs"></div>
+  <div class="fila2" style="margin-top:12px">
+    <button class="btn pri" id="dPdf">PDF (imprimir)</button>
+    <button class="btn sec" id="dWord">Word (editar)</button>
+  </div>
+  <div id="dListo" style="display:none; margin-top:12px">
+    <div class="aviso ok" id="dListoTxt"></div>
+    <button class="btn oro full" id="dCompartir">Compartir / Guardar</button>
+  </div>
+</div></div>
+
+<div class="cargando" id="cargando"><div class="spin"></div><b id="cargandoTxt">Creando tu ficha…</b><span class="nota" id="cargandoSub">Esto toma unos segundos</span></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const VERSION_APP = "1.0.0";
+
+/* ---------- Datos fijos ---------- */
+const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
+const CURSOS = ["1° básico","2° básico","3° básico","4° básico","5° básico","6° básico","7° básico","8° básico","1° medio","2° medio","3° medio","4° medio"];
+const PLANTILLAS = [
+  {id:"ficha", ico:"📝", nom:"Ficha de trabajo", des:"Actividades variadas", guia:"Ficha de trabajo con 3 a 5 secciones de tipos distintos (por ejemplo selección, completar, unir, respuesta abierta)."},
+  {id:"lectura", ico:"📖", nom:"Comprensión lectora", des:"Texto + preguntas", guia:"Comprensión lectora: una sección 'texto' con una lectura breve adecuada a la edad sobre el tema, seguida de preguntas de selección múltiple, verdadero o falso y respuesta abierta (literales, inferenciales y de opinión)."},
+  {id:"evaluacion", ico:"✅", nom:"Prueba", des:"Con puntajes", guia:"Prueba o evaluación escrita: cada sección lleva 'puntaje' (número entero). Ítems claros, sin ambigüedad, con dificultad progresiva."},
+  {id:"ticket", ico:"🎟️", nom:"Ticket de salida", des:"3 preguntas breves", guia:"Ticket de salida muy breve (media hoja): 2 o 3 secciones cortas para verificar lo aprendido en la clase, incluida una pregunta de autoevaluación."},
+  {id:"sopa", ico:"🔤", nom:"Sopa de letras", des:"Vocabulario del tema", guia:"Una sección 'sopa' con 8 a 12 palabras clave del tema (para refuerzo 6 a 8), más una o dos secciones breves que usen ese vocabulario (completar o unir)."},
+  {id:"registro", ico:"📊", nom:"Registro de actividad", des:"Tablas para anotar", guia:"Ficha de registro práctica: secciones 'tabla' para anotar datos (por ejemplo frecuencia cardiaca, repeticiones, tiempos, hábitos diarios), con instrucciones claras de cómo medir, y una o dos preguntas de reflexión."},
+  {id:"repaso", ico:"🔁", nom:"Guía de repaso", des:"Resumen + ejercicios", guia:"Guía de repaso: una sección 'texto' corta con un resumen de los contenidos clave, seguida de ejercicios variados para practicar."},
+  {id:"tarea", ico:"🏠", nom:"Tarea para la casa", des:"Para hacer en familia", guia:"Tarea para la casa: actividades que el estudiante pueda hacer solo o con su familia, sin materiales especiales, con una sección 'dibujo' o 'tabla' y una pregunta de reflexión."}
+];
+const NIVELES = [
+  {id:"refuerzo", nom:"Refuerzo", pt:"●", des:"Más apoyo, ejemplos y andamiaje"},
+  {id:"esperado", nom:"Nivel esperado", pt:"●●", des:"Actividades según el objetivo del curso"},
+  {id:"ampliacion", nom:"Ampliación", pt:"●●●", des:"Más desafío y pensamiento de orden superior"}
+];
+const MODELOS = ["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"];
+
+/* ---------- Estado ---------- */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem("fichasjp2_"+k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("fichasjp2_"+k, JSON.stringify(v)); }catch(e){ toast("No se pudo guardar en este teléfono"); } }
+};
+const st = {
+  origen:"cero", foto:null, plantilla:"ficha", niveles:["esperado"],
+  ficha:null, tab:null, ultimoPrompt:"", accionManual:null
+};
+let ajustes = Object.assign({clave:"", modelo:"", colegio:"Colegio Juan Pablo II", comuna:"Los Lagos", docente:"", escudo:true}, LS.get("ajustes", {}));
+let fichas = LS.get("fichas", []);
+
+/* ---------- Utilidades ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROM = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+const LET = "abcdefghijklmnop";
+function toast(t, ms=2400){ const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(()=>e.classList.remove("on"), ms); }
+function cargando(on, t, sub){ $("#cargando").classList.toggle("on", on); if(t) $("#cargandoTxt").textContent = t; $("#cargandoSub").textContent = sub || "Esto toma unos segundos"; }
+function hoyTxt(){ const d = new Date(); return String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear(); }
+function fechaTxt(ts){ const d = new Date(ts); return String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear(); }
+function hash(s){ let h = 2166136261; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ let a = seed >>> 0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function barajar(arr, seed){ const r = rng(seed), a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function getPath(o, p){ return p.split(".").reduce((x,k)=> x == null ? x : x[k], o); }
+function setPath(o, p, v){ const ks = p.split("."); let x = o; for(let i=0;i<ks.length-1;i++){ x = x[ks[i]]; if(x == null) return; } x[ks[ks.length-1]] = v; }
+function nombreArchivo(ext){ const f = st.ficha; return ("Ficha - " + (f.data.titulo||"sin título") + " - " + (f.cfg.curso||"")).replace(/[\\/:*?"<>|]+/g,"").trim() + "." + ext; }
+
+/* ---------- Interfaz de creación ---------- */
+function armarCrear(){
+  $("#selAsig").innerHTML = ASIGNATURAS.map(a=>`<option>${esc(a)}</option>`).join("");
+  $("#selCurso").innerHTML = CURSOS.map(a=>`<option>${esc(a)}</option>`).join("");
+  const ult = LS.get("ultimo", {});
+  if(ult.asig) $("#selAsig").value = ult.asig;
+  if(ult.curso) $("#selCurso").value = ult.curso;
+  if(ult.plantilla) st.plantilla = ult.plantilla;
+  if(ult.niveles && ult.niveles.length) st.niveles = ult.niveles;
+  pintarPlantillas(); pintarNiveles(); notaModo();
+}
+function pintarPlantillas(){
+  $("#plantillas").innerHTML = PLANTILLAS.map(p=>`<button class="pl ${p.id===st.plantilla?"on":""}" data-id="${p.id}"><i>${p.ico}</i><span><b>${esc(p.nom)}</b><small>${esc(p.des)}</small></span></button>`).join("");
+}
+function pintarNiveles(){
+  $("#niveles").innerHTML = NIVELES.map(n=>`<button class="nivel ${st.niveles.includes(n.id)?"on":""}" data-id="${n.id}"><span class="chk">✓</span><span class="t"><b>${esc(n.nom)}</b><small>${esc(n.des)}</small></span><span class="pt">${n.pt}</span></button>`).join("");
+}
+function notaModo(){
+  $("#notaModo").innerHTML = ajustes.clave ? "Se crea automáticamente con tu clave de Gemini." : "Sin clave: te daré una instrucción para pegar en Claude o ChatGPT. <a href='#' id='lnkAj'>Hacerlo automático</a>";
+  const l = $("#lnkAj"); if(l) l.onclick = (e)=>{ e.preventDefault(); ir("ajustes"); };
+}
+
+$("#plantillas").addEventListener("click", e=>{ const b = e.target.closest(".pl"); if(!b) return; st.plantilla = b.dataset.id; pintarPlantillas(); });
+$("#niveles").addEventListener("click", e=>{
+  const b = e.target.closest(".nivel"); if(!b) return;
+  const id = b.dataset.id;
+  if(st.niveles.includes(id)){ if(st.niveles.length === 1){ toast("Deja al menos una versión"); return; } st.niveles = st.niveles.filter(x=>x!==id); }
+  else st.niveles.push(id);
+  st.niveles.sort((a,b)=> NIVELES.findIndex(n=>n.id===a) - NIVELES.findIndex(n=>n.id===b));
+  pintarNiveles();
+});
+$("#segOrigen").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  st.origen = b.dataset.v; $$("#segOrigen button").forEach(x=>x.classList.toggle("on", x===b));
+  $("#fotoZona").style.display = st.origen === "foto" ? "block" : "none";
+  $("#txtTema").placeholder = st.origen === "foto" ? "Opcional: qué quieres cambiar o mejorar de la ficha (ej: hazla más entretenida y agrega una sopa de letras)." : "Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física.";
+});
+$("#btnFoto").onclick = () => $("#inpFoto").click();
+$("#inpFoto").onchange = async (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    st.foto = await reducirImagen(f, 1600);
+    $("#fotoPrev").innerHTML = `<img src="data:${st.foto.mime};base64,${st.foto.data}" alt="">`;
+    $("#fotoTxt").textContent = "Foto lista ✓";
+    $("#btnFoto").textContent = "Cambiar foto";
+  }catch(err){ toast("No se pudo leer la foto"); }
+  e.target.value = "";
+};
+function reducirImagen(file, max){
+  return new Promise((res, rej)=>{
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = ()=>{
+      let w = img.naturalWidth, h = img.naturalHeight; const k = Math.min(1, max/Math.max(w,h)); w = Math.round(w*k); h = Math.round(h*k);
+      const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res({mime:"image/jpeg", data:c.toDataURL("image/jpeg", .85).split(",")[1]});
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+
+/* ---------- Instrucción para la IA ---------- */
+const ESQUEMA = `{
+  "titulo": "Título atractivo y corto",
+  "objetivo": "Objetivo de aprendizaje redactado para el estudiante (una oración)",
+  "oa": "Código del OA del programa Mineduc, ej: OA 9",
+  "niveles": [
+    {
+      "nivel": "refuerzo | esperado | ampliacion",
+      "instrucciones": "Instrucciones generales breves para el estudiante",
+      "secciones": [ ...secciones... ]
+    }
+  ]
+}
+
+Tipos de sección permitidos (usa solo estos, con estos campos exactos):
+{"tipo":"texto","titulo":"...","contenido":"Lectura o explicación. Separa párrafos con \\n\\n"}
+{"tipo":"seleccion","titulo":"...","items":[{"pregunta":"...","opciones":["...","...","...","..."],"correcta":0}]}
+{"tipo":"vf","titulo":"...","items":[{"afirmacion":"...","respuesta":true}]}
+{"tipo":"completar","titulo":"...","banco":["palabra1","palabra2"],"items":[{"texto":"Frase con ___ donde va la palabra","respuesta":"palabra"}]}
+{"tipo":"unir","titulo":"...","pares":[{"a":"concepto","b":"definición"}]}
+{"tipo":"ordenar","titulo":"...","items":["paso 1 en el orden correcto","paso 2","paso 3"]}
+{"tipo":"abierta","titulo":"...","items":[{"pregunta":"...","lineas":3,"respuesta":"respuesta esperada breve"}]}
+{"tipo":"sopa","titulo":"...","palabras":["PALABRA1","PALABRA2"]}
+{"tipo":"tabla","titulo":"...","columnas":["Col 1","Col 2"],"filas":[["dato fila 1",""],["dato fila 2",""]]}
+{"tipo":"dibujo","titulo":"...","consigna":"Qué debe dibujar o esquematizar"}
+
+Cada sección puede llevar además "consigna" (indicación breve) y "puntaje" (número entero).`;
+
+function construirPrompt(cfg){
+  const pl = PLANTILLAS.find(p=>p.id===cfg.plantilla);
+  const nivelesTxt = cfg.niveles.map(id=>{
+    if(id==="refuerzo") return '- "refuerzo": mismas metas con más apoyo: instrucciones cortas y claras, un ejemplo resuelto al inicio de cada sección, banco de palabras, menos ítems y opciones más simples.';
+    if(id==="esperado") return '- "esperado": actividades exactamente al nivel del objetivo del curso.';
+    return '- "ampliacion": mayor desafío: aplicación a situaciones nuevas, análisis, justificación y creación (pensamiento de orden superior).';
+  }).join("\n");
+  const cant = {pocas:"entre 6 y 8 ítems en total", normal:"entre 10 y 14 ítems en total", muchas:"entre 16 y 22 ítems en total"}[cfg.cant];
+  let t = `Eres un docente chileno experto en ${cfg.asig} y en diseño de material didáctico.
+Crea una guía o ficha para estudiantes de ${cfg.curso} de ${cfg.asig}, alineada a las Bases Curriculares y Programas de Estudio del Mineduc (Chile).
+
+Tipo de ficha: ${pl.nom}. ${pl.guia}
+`;
+  if(cfg.origen === "foto") t += `
+Te adjunto la FOTO de una ficha antigua. Úsala como base: conserva el tema, el nivel y el tipo de actividades, corrige errores, moderniza la redacción y mejórala. Si la foto no se lee bien, deduce el contenido más probable.
+${cfg.tema ? "Indicaciones adicionales del profesor: " + cfg.tema : ""}
+`;
+  else t += `
+Tema o idea del profesor: ${cfg.tema || "elige un tema central del programa de " + cfg.curso}
+`;
+  t += `
+Extensión: ${cant} por versión. Tiempo estimado: ${cfg.tiempo}.
+
+Crea estas versiones (todas sobre el mismo tema y con estructura parecida):
+${nivelesTxt}
+
+Reglas:
+- Español de Chile, lenguaje claro y adecuado a la edad de ${cfg.curso}.
+- Contenido correcto y verificable. Nada de imágenes: si hace falta dibujar, usa una sección "dibujo".
+- En Educación Física, privilegia situaciones reales de juego, actividad física, salud y vida activa.
+- Las respuestas correctas van en los campos indicados (correcta, respuesta) para armar la pauta.
+- En "seleccion", "correcta" es el índice (desde 0) de la opción correcta; varía su posición.
+
+Responde SOLO con un JSON válido, sin texto antes ni después, con esta estructura:
+${ESQUEMA}`;
+  return t;
+}
+function promptCambios(ficha, pedido){
+  return `Tienes esta ficha escolar en formato JSON (${ficha.cfg.asig}, ${ficha.cfg.curso}):
+
+${JSON.stringify(ficha.data)}
+
+Aplica este cambio pedido por el profesor a todas las versiones que corresponda: "${pedido}"
+
+Mantén todo lo demás igual. Responde SOLO con el JSON completo actualizado, sin texto antes ni después, usando exactamente la misma estructura y los mismos tipos de sección:
+${ESQUEMA}`;
+}
+
+/* ---------- Gemini ---------- */
+async function llamarGemini(texto, foto){
+  const parts = [{text:texto}];
+  if(foto) parts.push({inline_data:{mime_type:foto.mime, data:foto.data}});
+  const cuerpo = JSON.stringify({contents:[{role:"user", parts}], generationConfig:{responseMimeType:"application/json", temperature:0.7}});
+  const lista = ajustes.modelo ? [ajustes.modelo].concat(MODELOS.filter(m=>m!==ajustes.modelo)) : MODELOS;
+  let ultimoError = "";
+  for(const m of lista){
+    let r;
+    try{
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(ajustes.clave)}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:cuerpo});
+    }catch(e){ throw new Error("Sin conexión a internet."); }
+    if(r.ok){
+      const j = await r.json();
+      const txt = ((j.candidates||[])[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
+      if(!txt) throw new Error("La IA no devolvió contenido. Intenta de nuevo.");
+      if(ajustes.modelo !== m){ ajustes.modelo = m; LS.set("ajustes", ajustes); }
+      return txt;
+    }
+    let msg = ""; try{ msg = (await r.json()).error?.message || ""; }catch(e){}
+    if(r.status === 400 && /api key/i.test(msg)) throw new Error("La clave de Gemini no es válida. Revísala en Ajustes.");
+    if(r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
+    if(r.status === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
+    ultimoError = msg || ("Error " + r.status);
+    if(r.status === 404 || /not found|not supported/i.test(msg)) continue;
+    if(r.status >= 500) continue;
+    throw new Error(ultimoError);
+  }
+  throw new Error("No se pudo crear: " + ultimoError);
+}
+
+/* ---------- Lectura y limpieza del JSON ---------- */
+function extraerJSON(txt){
+  let t = String(txt||"").trim().replace(/^﻿/,"");
+  t = t.replace(/```(?:json)?/gi, "");
+  const i = t.indexOf("{"), f = t.lastIndexOf("}");
+  if(i < 0 || f <= i) throw new Error("No encontré la ficha en el texto pegado. Copia la respuesta completa.");
+  t = t.slice(i, f+1).replace(/[“”]/g, '"');
+  try{ return JSON.parse(t); }
+  catch(e){
+    try{ return JSON.parse(t.replace(/,\s*([}\]])/g, "$1")); }
+    catch(e2){ throw new Error("La respuesta llegó incompleta. Pide en el chat: “envía el JSON completo” y pégalo de nuevo."); }
+  }
+}
+function normalizar(d, nivelesPedidos){
+  const out = {titulo: String(d.titulo||"Ficha de trabajo"), objetivo: String(d.objetivo||""), oa: String(d.oa||""), niveles: []};
+  let nv = Array.isArray(d.niveles) ? d.niveles : (Array.isArray(d.secciones) ? [{nivel:"esperado", secciones:d.secciones, instrucciones:d.instrucciones}] : []);
+  nv.forEach((n, i)=>{
+    let id = String(n.nivel||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+    if(!["refuerzo","esperado","ampliacion"].includes(id)){
+      if(/refuer|apoyo|basic/.test(id)) id = "refuerzo"; else if(/ampli|desaf|avanz/.test(id)) id = "ampliacion"; else id = (nivelesPedidos && nivelesPedidos[i]) || "esperado";
+    }
+    if(out.niveles.some(x=>x.nivel===id)) return;
+    out.niveles.push({nivel:id, instrucciones:String(n.instrucciones||""), secciones:(Array.isArray(n.secciones)?n.secciones:[]).map(normSec).filter(Boolean)});
+  });
+  out.niveles.sort((a,b)=> NIVELES.findIndex(x=>x.id===a.nivel) - NIVELES.findIndex(x=>x.id===b.nivel));
+  if(!out.niveles.length || !out.niveles.some(n=>n.secciones.length)) throw new Error("La ficha llegó vacía. Intenta de nuevo.");
+  return out;
+}
+function normSec(s){
+  if(!s || typeof s !== "object") return null;
+  const tipo = String(s.tipo||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const base = {tipo, titulo:String(s.titulo||""), consigna:String(s.consigna||"")};
+  if(s.puntaje != null && !isNaN(+s.puntaje)) base.puntaje = +s.puntaje;
+  const arr = (x)=> Array.isArray(x) ? x : [];
+  switch(tipo){
+    case "texto": return Object.assign(base, {contenido:String(s.contenido||s.texto||"")});
+    case "seleccion": case "seleccion multiple":
+      base.tipo = "seleccion";
+      return Object.assign(base, {items: arr(s.items).map(it=>({pregunta:String(it.pregunta||""), opciones:arr(it.opciones).map(String), correcta: Math.max(0, parseInt(it.correcta,10)||0)}))});
+    case "vf": case "verdadero o falso":
+      base.tipo = "vf";
+      return Object.assign(base, {items: arr(s.items).map(it=>({afirmacion:String(it.afirmacion||it.texto||""), respuesta: it.respuesta === true || /^(v|true|verdadero)/i.test(String(it.respuesta))}))});
+    case "completar": return Object.assign(base, {banco: arr(s.banco).map(String), items: arr(s.items).map(it=>({texto:String(it.texto||""), respuesta:String(it.respuesta||"")}))});
+    case "unir": return Object.assign(base, {pares: arr(s.pares).map(p=>({a:String(p.a||""), b:String(p.b||"")}))});
+    case "ordenar": return Object.assign(base, {items: arr(s.items).map(x=> typeof x === "string" ? x : String(x.texto||x.paso||""))});
+    case "abierta": return Object.assign(base, {items: arr(s.items).map(it=>({pregunta:String(it.pregunta||""), lineas: Math.min(10, Math.max(1, parseInt(it.lineas,10)||3)), respuesta:String(it.respuesta||"")}))});
+    case "sopa": case "sopa de letras": base.tipo = "sopa"; return Object.assign(base, {palabras: arr(s.palabras).map(String).filter(Boolean)});
+    case "tabla": {
+      const cols = arr(s.columnas).map(String);
+      let filas = Array.isArray(s.filas) ? s.filas.map(f=> Array.isArray(f) ? f.map(String) : [String(f)]) : Array.from({length: parseInt(s.filas,10)||5}, ()=>[]);
+      filas = filas.map(f=>{ const r = f.slice(0, cols.length); while(r.length < cols.length) r.push(""); return r; });
+      return Object.assign(base, {columnas: cols, filas});
+    }
+    case "dibujo": return base;
+    default: return null;
+  }
+}
+
+/* ---------- Sopa de letras ---------- */
+function limpiaPalabra(w){ return String(w).toUpperCase().replace(/Ñ/g,"\u0001").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\u0001/g,"Ñ").replace(/[^A-ZÑ]/g,""); }
+function generarSopa(palabras, nivel, semilla){
+  const ws = palabras.map(limpiaPalabra).filter(w=>w.length>=2).sort((a,b)=>b.length-a.length);
+  const largo = ws.length ? ws[0].length : 5;
+  const total = ws.reduce((s,w)=>s+w.length,0);
+  const n = Math.min(16, Math.max(10, largo+2, Math.ceil(Math.sqrt(total*2.3))));
+  const dirs = nivel==="refuerzo" ? [[0,1],[1,0]] : nivel==="esperado" ? [[0,1],[1,0],[1,1]] : [[0,1],[1,0],[1,1],[-1,1],[0,-1],[1,-1]];
+  const r = rng(semilla); const g = Array.from({length:n}, ()=>Array(n).fill(""));
+  const puestas = [];
+  ws.forEach(w=>{
+    for(let t=0;t<300;t++){
+      const [dy,dx] = dirs[Math.floor(r()*dirs.length)];
+      const y0 = Math.floor(r()*n), x0 = Math.floor(r()*n);
+      const yf = y0 + dy*(w.length-1), xf = x0 + dx*(w.length-1);
+      if(yf<0||yf>=n||xf<0||xf>=n) continue;
+      let ok = true;
+      for(let i=0;i<w.length;i++){ const c = g[y0+dy*i][x0+dx*i]; if(c && c !== w[i]){ ok=false; break; } }
+      if(!ok) continue;
+      const celdas = [];
+      for(let i=0;i<w.length;i++){ g[y0+dy*i][x0+dx*i] = w[i]; celdas.push((y0+dy*i)+","+(x0+dx*i)); }
+      puestas.push({w, celdas}); break;
+    }
+  });
+  const ABC = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(!g[y][x]) g[y][x] = ABC[Math.floor(r()*ABC.length)];
+  return {g, puestas};
+}
+
+/* ---------- Dibujar la hoja ---------- */
+function E(p, txt, tag="span", cls=""){ return `<${tag} class="ed ${cls}" data-p="${p}">${esc(txt)}</${tag}>`; }
+function conBlancos(p, txt){
+  // el texto con ___ se muestra con líneas para escribir; al editar se ve el texto tal cual
+  if(document.body.classList.contains("editando")) return E(p, txt);
+  return `<span class="ed" data-p="${p}">${esc(txt).replace(/_{2,}/g, '<span class="blanco"></span>')}</span>`;
+}
+function semillaDe(ni, si){ return hash((st.ficha?.id||"") + "|" + ni + "|" + si); }
+
+function hojaHTML(ni, opts={}){
+  const f = st.ficha, d = f.data, nv = d.niveles[ni], meta = NIVELES.find(n=>n.id===nv.nivel);
+  const esPrueba = f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
+  const total = nv.secciones.reduce((s,x)=>s+(x.puntaje||0),0);
+  let h = `<div class="hoja ${opts.pdf?"pdf":""}">`;
+  h += cabecera(f, meta);
+  h += `<div class="blk">${E("titulo", d.titulo, "div", "h-tit")}</div>`;
+  h += `<div class="h-campos blk"><div>Nombre:</div><div class="medio">Curso:</div><div class="corto">Fecha:</div>${esPrueba?`<div class="corto">Puntaje: &nbsp;&nbsp;&nbsp;/${total||""}</div>`:""}</div>`;
+  if(d.objetivo) h += `<div class="h-obj blk"><b>Objetivo${d.oa?` (${esc(d.oa)})`:""}:</b> ${E("objetivo", d.objetivo)}</div>`;
+  if(nv.instrucciones) h += `<div class="h-ins blk"><b>Instrucciones:</b> ${E(`niveles.${ni}.instrucciones`, nv.instrucciones)}</div>`;
+  nv.secciones.forEach((s, si)=>{ h += seccionHTML(s, ni, si); });
+  h += `</div>`;
+  return h;
+}
+function cabecera(f, meta, extra){
+  const doc = ajustes.docente ? ` · ${esc(ajustes.docente)}` : "";
+  return `<div class="h-cab blk">${ajustes.escudo?`<img src="icon-192.png" alt="">`:""}<div class="c1"><b>${esc(ajustes.colegio)}</b> · ${esc(ajustes.comuna)}<br>${esc(f.cfg.asig)} · ${esc(f.cfg.curso)}${doc}</div><div class="ver">${extra || (meta?meta.pt:"")}</div></div>`;
+}
+function seccionHTML(s, ni, si){
+  const p = `niveles.${ni}.secciones.${si}`;
+  let h = `<div class="sec">`;
+  h += `<div class="sec-t blk"><span>${ROM[si]||si+1}.</span>${E(p+".titulo", s.titulo || tituloPorTipo(s.tipo))}${s.puntaje?`<span class="pts">(${s.puntaje} pts)</span>`:""}</div>`;
+  if(s.consigna && s.tipo !== "dibujo") h += `<div class="sec-c">${E(p+".consigna", s.consigna)}</div>`;
+  const nb = (i)=> i===0 ? "" : " blk";
+  switch(s.tipo){
+    case "texto": {
+      const pars = s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim());
+      h += `<div class="lectura">` + (document.body.classList.contains("editando") ? `<p>${E(p+".contenido", s.contenido)}</p>` : pars.map((x,i)=>`<p class="ed${nb(i)}" data-p="${p}.contenido">${esc(x)}</p>`).join("")) + `</div>`;
+      break;
+    }
+    case "seleccion":
+      s.items.forEach((it, i)=>{
+        const largo = it.opciones.some(o=>o.length>34);
+        h += `<div class="it${nb(i)}"><span class="n">${i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="ops ${largo?"una":""}">` +
+          it.opciones.map((o,k)=>`<div class="op"><span class="l">${LET[k]}</span>${E(`${p}.items.${i}.opciones.${k}`, o)}</div>`).join("") + `</div></div>`;
+      });
+      break;
+    case "vf":
+      s.items.forEach((it, i)=>{ h += `<div class="it vf${nb(i)}"><span class="caja">V / F</span><span><span class="n">${i+1}.</span>${E(`${p}.items.${i}.afirmacion`, it.afirmacion)}</span></div>`; });
+      break;
+    case "completar":
+      if(s.banco.length) h += `<div class="banco"><b>Palabras:</b>${s.banco.map((w,k)=>E(`${p}.banco.${k}`, w)).join("")}</div>`;
+      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${i+1}.</span>${conBlancos(`${p}.items.${i}.texto`, it.texto)}</div>`; });
+      break;
+    case "unir": {
+      const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si));
+      h += `<div class="unir">` + s.pares.map((pr, i)=>{
+        const j = orden[i];
+        return `<div class="a"><b>${i+1}.</b> ${E(`${p}.pares.${i}.a`, pr.a)}</div><div></div><div class="b"><span class="par"></span>${E(`${p}.pares.${j}.b`, s.pares[j].b)}</div>`;
+      }).join("") + `</div>`;
+      break;
+    }
+    case "ordenar": {
+      const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si));
+      h += `<div class="ordenar">` + orden.map((j, i)=>`<div class="it${nb(i)}"><span class="par"></span>${E(`${p}.items.${j}`, s.items[j])}</div>`).join("") + `</div>`;
+      break;
+    }
+    case "abierta":
+      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="lineas">${"<div></div>".repeat(it.lineas)}</div></div>`; });
+      break;
+    case "sopa": {
+      const sp = generarSopa(s.palabras, st.ficha.data.niveles[ni].nivel, semillaDe(ni, si));
+      h += `<div class="sopa"><table>${sp.g.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table><ul>${s.palabras.map((w,k)=>`<li>${E(`${p}.palabras.${k}`, w)}</li>`).join("")}</ul></div>`;
+      break;
+    }
+    case "tabla":
+      h += `<table class="tabla"><tr>${s.columnas.map((c,k)=>`<th>${E(`${p}.columnas.${k}`, c)}</th>`).join("")}</tr>` +
+        s.filas.map((f, r)=>`<tr>${f.map((c,k)=>`<td>${E(`${p}.filas.${r}.${k}`, c)}</td>`).join("")}</tr>`).join("") + `</table>`;
+      break;
+    case "dibujo":
+      if(s.consigna) h += `<div class="sec-c">${E(p+".consigna", s.consigna)}</div>`;
+      h += `<div class="dibujo"></div>`;
+      break;
+  }
+  return h + `</div>`;
+}
+function tituloPorTipo(t){ return {texto:"Lee con atención", seleccion:"Encierra la alternativa correcta", vf:"Escribe V si es verdadero o F si es falso", completar:"Completa las oraciones", unir:"Une cada concepto con su definición", ordenar:"Ordena escribiendo 1, 2, 3…", abierta:"Responde", sopa:"Encuentra las palabras", tabla:"Registra tus datos", dibujo:"Dibuja"}[t] || ""; }
+
+function pautaHTML(opts={}){
+  const f = st.ficha, d = f.data;
+  let h = `<div class="hoja ${opts.pdf?"pdf":""}">` + cabecera(f, null, "PAUTA");
+  h += `<div class="blk"><div class="h-tit">Pauta: ${esc(d.titulo)}</div></div>`;
+  d.niveles.forEach((nv, ni)=>{
+    const meta = NIVELES.find(n=>n.id===nv.nivel);
+    h += `<div class="pauta-n blk">${meta.pt} ${esc(meta.nom)}</div>`;
+    nv.secciones.forEach((s, si)=>{
+      const p = `niveles.${ni}.secciones.${si}`;
+      let r = "";
+      switch(s.tipo){
+        case "seleccion": r = s.items.map((it,i)=>`${i+1}) <span class="resp">${LET[it.correcta]||"?"}</span>`).join(" &nbsp; "); break;
+        case "vf": r = s.items.map((it,i)=>`${i+1}) <span class="resp">${it.respuesta?"V":"F"}</span>`).join(" &nbsp; "); break;
+        case "completar": r = s.items.map((it,i)=>`${i+1}) <span class="resp">${E(`${p}.items.${i}.respuesta`, it.respuesta)}</span>`).join(" &nbsp; "); break;
+        case "unir": { const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si)); r = s.pares.map((pr,i)=>`${esc(pr.b)} → <span class="resp">${i+1}</span>`).join("<br>"); void orden; break; }
+        case "ordenar": r = s.items.map((x,i)=>`<span class="resp">${i+1}</span> ${esc(x)}`).join("<br>"); break;
+        case "abierta": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta?`<span class="resp">${E(`${p}.items.${i}.respuesta`, it.respuesta)}</span>`:"Respuesta personal."}`).join("<br>"); break;
+        case "sopa": {
+          const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const hl = new Set(sp.puestas.flatMap(x=>x.celdas));
+          r = `<div class="sopa"><table>${sp.g.map((row,y)=>`<tr>${row.map((c,x)=>`<td class="${hl.has(y+","+x)?"hl":""}">${c}</td>`).join("")}</tr>`).join("")}</table></div>`; break;
+        }
+        default: return;
+      }
+      h += `<div class="it blk"><b>${ROM[si]||si+1}. ${esc(s.titulo||tituloPorTipo(s.tipo))}</b><div style="margin:3px 0 0 14px">${r}</div></div>`;
+    });
+  });
+  return h + `</div>`;
+}
+
+/* ---------- Vista ficha ---------- */
+function abrirFicha(f){
+  st.ficha = f; st.tab = 0; document.body.classList.remove("editando");
+  ir("ficha");
+}
+function pintarTabs(){
+  const f = st.ficha; const t = f.data.niveles.map((nv,i)=>{ const m = NIVELES.find(n=>n.id===nv.nivel); return `<button data-t="${i}" class="${st.tab===i?"on":""}">${m.pt} ${esc(m.nom)}</button>`; });
+  if(f.cfg.pauta !== false) t.push(`<button data-t="pauta" class="${st.tab==="pauta"?"on":""}">🔑 Pauta</button>`);
+  $("#tabs").innerHTML = t.join("");
+}
+function pintarHoja(){
+  if(!st.ficha) return;
+  pintarTabs();
+  $("#escala").innerHTML = st.tab === "pauta" ? pautaHTML() : hojaHTML(st.tab);
+  $$("#escala .ed").forEach(e=> e.contentEditable = document.body.classList.contains("editando") ? "true" : "false");
+  ajustarEscala();
+  $("#topTit").textContent = st.ficha.data.titulo;
+  $("#topSub").textContent = st.ficha.cfg.asig + " · " + st.ficha.cfg.curso;
+}
+function ajustarEscala(){
+  const marco = $("#marco"), esc_ = $("#escala");
+  // al editar se agranda la hoja (se mueve hacia el lado con el dedo) para tocar el texto con comodidad
+  const editando = document.body.classList.contains("editando");
+  const ancho = marco.clientWidth - 20; let k = Math.min(1, ancho/816); if(editando) k = Math.max(k, 0.72);
+  esc_.style.transform = `scale(${k})`;
+  marco.style.overflowX = editando ? "auto" : "hidden";
+  const m = $("#medida"); m.style.width = (816 * k) + "px"; m.style.height = (esc_.scrollHeight * k) + "px";
+}
+window.addEventListener("resize", ()=>{ if(st.ficha && $("#v-ficha").classList.contains("on")) ajustarEscala(); });
+$("#tabs").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; st.tab = b.dataset.t === "pauta" ? "pauta" : +b.dataset.t; pintarHoja(); });
+$("#escala").addEventListener("input", e=>{
+  const el = e.target.closest(".ed"); if(!el || !st.ficha) return;
+  setPath(st.ficha.data, el.dataset.p, el.innerText.replace(/\n+$/,""));
+  guardarFichaPronto();
+});
+$("#btnEditar").onclick = ()=>{ document.body.classList.toggle("editando"); pintarHoja(); if(document.body.classList.contains("editando")) toast("Toca un texto para cambiarlo"); };
+$("#btnListoEd").onclick = ()=>{ document.body.classList.remove("editando"); guardarFicha(); pintarHoja(); toast("Cambios guardados"); };
+
+/* ---------- Guardado ---------- */
+function guardarFicha(){
+  if(!st.ficha) return;
+  st.ficha.actualizada = Date.now();
+  const i = fichas.findIndex(x=>x.id===st.ficha.id);
+  if(i >= 0) fichas[i] = st.ficha; else fichas.unshift(st.ficha);
+  LS.set("fichas", fichas);
+}
+function guardarFichaPronto(){ clearTimeout(guardarFichaPronto._t); guardarFichaPronto._t = setTimeout(guardarFicha, 600); }
+
+/* ---------- Crear ---------- */
+function leerCfg(){
+  return {origen:st.origen, plantilla:st.plantilla, asig:$("#selAsig").value, curso:$("#selCurso").value, tema:$("#txtTema").value.trim(),
+    cant:$("#selCant").value, tiempo:$("#selTiempo").value, niveles:st.niveles.slice(), pauta:$("#chkPauta").checked};
+}
+$("#btnCrear").onclick = async ()=>{
+  const cfg = leerCfg();
+  if(cfg.origen === "foto" && !st.foto){ toast("Primero elige la foto de la ficha"); return; }
+  if(cfg.origen === "cero" && !cfg.tema){ toast("Escribe el tema o la idea de la ficha"); $("#txtTema").focus(); return; }
+  LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:cfg.niveles});
+  const prompt = construirPrompt(cfg);
+  const recibir = (txt)=>{
+    const data = normalizar(extraerJSON(txt), cfg.niveles);
+    const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
+    st.ficha = f; guardarFicha(); abrirFicha(f);
+    toast("¡Ficha lista!");
+  };
+  if(ajustes.clave){
+    cargando(true, "Creando tu ficha…", cfg.niveles.length > 1 ? `Armando ${cfg.niveles.length} versiones` : "");
+    try{ recibir(await llamarGemini(prompt, cfg.origen==="foto" ? st.foto : null)); }
+    catch(e){ toast(e.message, 4200); }
+    finally{ cargando(false); }
+  } else {
+    abrirManual(prompt, cfg.origen === "foto", "Crear con Claude o ChatGPT", recibir);
+  }
+};
+
+/* ---------- Ventana manual ---------- */
+function abrirManual(prompt, conFoto, titulo, alRecibir){
+  st.ultimoPrompt = prompt; st.accionManual = alRecibir;
+  $("#mTit").textContent = titulo; $("#mFotoAviso").style.display = conFoto ? "block" : "none";
+  $("#mPegar").value = ""; abrirVentana("#vManual");
+}
+async function copiar(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(e){
+    const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly",""); a.style.position="fixed"; a.style.opacity="0"; document.body.appendChild(a);
+    a.select(); a.setSelectionRange(0, t.length); let ok = false; try{ ok = document.execCommand("copy"); }catch(_){}
+    a.remove(); return ok;
+  }
+}
+$("#mCopiar").onclick = async ()=>{ toast(await copiar(st.ultimoPrompt) ? "Instrucción copiada ✓ Pégala en el chat" : "No se pudo copiar"); };
+$("#mAbrir").onclick = ()=>{ window.open("https://claude.ai/new", "_blank"); };
+$("#mPegarBtn").onclick = async ()=>{ try{ $("#mPegar").value = await navigator.clipboard.readText(); }catch(e){ toast("Mantén presionado el cuadro y elige Pegar"); } };
+$("#mArmar").onclick = ()=>{
+  const t = $("#mPegar").value; if(!t.trim()){ toast("Pega primero la respuesta del chat"); return; }
+  try{ st.accionManual(t); cerrarVentanas(); }catch(e){ toast(e.message, 4500); }
+};
+
+/* ---------- Pedir cambios ---------- */
+const SUGERENCIAS = ["Hazla más fácil","Hazla más corta","Agrega 3 preguntas","Agrega verdadero o falso","Agrega una sopa de letras","Más ejemplos de Educación Física","Lenguaje más simple"];
+$("#chipsCambios").innerHTML = SUGERENCIAS.map(s=>`<button>${esc(s)}</button>`).join("");
+$("#chipsCambios").onclick = (e)=>{ const b = e.target.closest("button"); if(!b) return; const t = $("#txtCambios"); t.value = (t.value ? t.value.trim() + ". " : "") + b.textContent; };
+$("#btnCambios").onclick = ()=>{ document.body.classList.remove("editando"); pintarHoja(); $("#txtCambios").value = ""; abrirVentana("#vCambios"); };
+$("#btnAplicar").onclick = async ()=>{
+  const pedido = $("#txtCambios").value.trim(); if(!pedido){ toast("Escribe qué quieres cambiar"); return; }
+  const f = st.ficha, prompt = promptCambios(f, pedido);
+  const recibir = (txt)=>{
+    const nueva = normalizar(extraerJSON(txt), f.data.niveles.map(n=>n.nivel));
+    f.data = nueva; guardarFicha(); if(st.tab !== "pauta" && st.tab >= nueva.niveles.length) st.tab = 0; pintarHoja(); toast("Cambios aplicados ✓");
+  };
+  cerrarVentanas();
+  if(ajustes.clave){
+    cargando(true, "Aplicando cambios…");
+    try{ recibir(await llamarGemini(prompt)); }catch(e){ toast(e.message, 4200); }
+    finally{ cargando(false); }
+  } else abrirManual(prompt, false, "Cambios con Claude o ChatGPT", recibir);
+};
+
+/* ---------- Descargar ---------- */
+let archivoListo = null;
+$("#btnDescargar").onclick = ()=>{
+  document.body.classList.remove("editando"); pintarHoja(); guardarFicha();
+  const f = st.ficha;
+  $("#dOpcs").innerHTML = f.data.niveles.map((nv,i)=>{ const m = NIVELES.find(n=>n.id===nv.nivel); return `<label><input type="checkbox" value="${i}" checked> ${m.pt} ${esc(m.nom)}</label>`; }).join("") +
+    `<label><input type="checkbox" value="pauta" ${f.cfg.pauta!==false?"checked":""}> 🔑 Pauta de respuestas</label>`;
+  $("#dListo").style.display = "none"; archivoListo = null;
+  abrirVentana("#vDescargar");
+};
+function partesElegidas(){ return $$("#dOpcs input:checked").map(i=> i.value === "pauta" ? "pauta" : +i.value); }
+function cargarScript(src){
+  return new Promise((res, rej)=>{ if($$("script").some(s=>s.src===src)) return res(); const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = ()=>rej(new Error("No se pudo cargar la herramienta de descarga. Revisa tu conexión.")); document.head.appendChild(s); });
+}
+const LIB = {
+  jspdf:"https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
+  h2c:"https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+  docx:"https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"
+};
+function listoParaCompartir(blob, nombre){
+  archivoListo = new File([blob], nombre, {type: blob.type});
+  $("#dListoTxt").textContent = "✓ Listo: " + nombre;
+  $("#dListo").style.display = "block";
+}
+$("#dCompartir").onclick = async ()=>{
+  if(!archivoListo) return;
+  if(navigator.canShare && navigator.canShare({files:[archivoListo]})){
+    try{ await navigator.share({files:[archivoListo], title: archivoListo.name}); return; }catch(e){ if(e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(archivoListo); a.download = archivoListo.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 20000);
+};
+
+$("#dPdf").onclick = async ()=>{
+  const partes = partesElegidas(); if(!partes.length){ toast("Elige al menos una parte"); return; }
+  cargando(true, "Armando el PDF…");
+  try{
+    await Promise.all([cargarScript(LIB.jspdf), cargarScript(LIB.h2c)]);
+    const blob = await crearPDF(partes);
+    listoParaCompartir(blob, nombreArchivo("pdf"));
+  }catch(e){ toast(e.message || "No se pudo crear el PDF", 4000); }
+  finally{ cargando(false); }
+};
+async function crearPDF(partes){
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({unit:"pt", format:"letter", orientation:"portrait"});
+  const PW = 612, PH = 792, ESC = 0.75, MARG = 40, UTIL = (PH/ESC) - MARG*2/ESC; // en px de la hoja
+  const caja = document.createElement("div"); caja.className = "fuera"; document.body.appendChild(caja);
+  let primera = true;
+  try{
+    for(const parte of partes){
+      caja.innerHTML = parte === "pauta" ? pautaHTML({pdf:true}) : hojaHTML(parte, {pdf:true});
+      const hoja = caja.firstElementChild;
+      await esperarImagenes(hoja);
+      const base = hoja.getBoundingClientRect().top;
+      const cortes = new Set([0]);
+      $$(".blk", hoja).forEach(b=> cortes.add(Math.round(b.getBoundingClientRect().top - base) - 4));
+      const alto = Math.ceil(hoja.scrollHeight); cortes.add(alto);
+      const lista = Array.from(cortes).filter(x=>x>=0 && x<=alto).sort((a,b)=>a-b);
+      const canvas = await html2canvas(hoja, {scale:2, backgroundColor:"#ffffff", useCORS:true, logging:false, windowWidth:900});
+      const k = canvas.width / hoja.offsetWidth;
+      let y = 0;
+      while(y < alto - 2){
+        let fin = lista.filter(c=> c > y && c <= y + UTIL).pop();
+        if(!fin || fin - y < UTIL*0.3) fin = Math.min(alto, y + UTIL);
+        const trozo = document.createElement("canvas"); trozo.width = canvas.width; trozo.height = Math.ceil((fin - y) * k);
+        const cx = trozo.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0,0,trozo.width,trozo.height);
+        cx.drawImage(canvas, 0, Math.floor(y*k), canvas.width, trozo.height, 0, 0, canvas.width, trozo.height);
+        if(!primera) pdf.addPage(); primera = false;
+        pdf.addImage(trozo.toDataURL("image/jpeg", .92), "JPEG", 0, MARG, PW, (fin - y) * ESC);
+        y = fin;
+      }
+    }
+  } finally { caja.remove(); }
+  // sin datos del programa que lo generó
+  const crudo = pdf.output().replace(/\/Producer \(jsPDF [^)]*\)/, m => "/Producer (" + " ".repeat(m.length - 12) + ")");
+  const bytes = new Uint8Array(crudo.length); for(let i=0;i<crudo.length;i++) bytes[i] = crudo.charCodeAt(i) & 255;
+  return new Blob([bytes], {type:"application/pdf"});
+}
+function esperarImagenes(n){ return Promise.all($$("img", n).map(i=> i.complete ? 0 : new Promise(r=>{ i.onload = i.onerror = r; }))); }
+
+/* ---------- Word ---------- */
+$("#dWord").onclick = async ()=>{
+  const partes = partesElegidas(); if(!partes.length){ toast("Elige al menos una parte"); return; }
+  cargando(true, "Armando el Word…");
+  try{
+    await cargarScript(LIB.docx);
+    const blob = await crearWord(partes);
+    listoParaCompartir(blob, nombreArchivo("docx"));
+  }catch(e){ toast(e.message || "No se pudo crear el Word", 4000); }
+  finally{ cargando(false); }
+};
+async function crearWord(partes){
+  const D = window.docx; const f = st.ficha, d = f.data;
+  const AZUL = "0F3A52", FUENTE = "Arial";
+  let escudo = null;
+  if(ajustes.escudo){ try{ escudo = await (await fetch("icon-192.png")).arrayBuffer(); }catch(e){} }
+  const T = (text, o={}) => new D.TextRun(Object.assign({text: String(text), font: FUENTE, size: 22}, o));
+  const P = (runs, o={}) => new D.Paragraph(Object.assign({children: Array.isArray(runs) ? runs : [runs], spacing:{after:80}}, o));
+  const sinBorde = {top:{style:D.BorderStyle.NONE,size:0,color:"FFFFFF"}, bottom:{style:D.BorderStyle.NONE,size:0,color:"FFFFFF"}, left:{style:D.BorderStyle.NONE,size:0,color:"FFFFFF"}, right:{style:D.BorderStyle.NONE,size:0,color:"FFFFFF"}};
+  const borde = {style:D.BorderStyle.SINGLE, size:4, color:"777777"};
+  const bordes = {top:borde, bottom:borde, left:borde, right:borde};
+  const ANCHO = 10080; // ancho útil en twips (carta con márgenes de 1080)
+
+  function cab(extra){
+    const celdas = [];
+    if(escudo) celdas.push(new D.TableCell({borders:sinBorde, width:{size:900, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
+      children:[new D.Paragraph({children:[new D.ImageRun({data:escudo, transformation:{width:44, height:44}})]})]}));
+    celdas.push(new D.TableCell({borders:sinBorde, verticalAlign:D.VerticalAlign.CENTER, children:[
+      P([T(ajustes.colegio, {bold:true, size:20}), T(" · " + ajustes.comuna, {size:18, color:"444444"})], {spacing:{after:0}}),
+      P(T(f.cfg.asig + " · " + f.cfg.curso + (ajustes.docente ? " · " + ajustes.docente : ""), {size:18, color:"444444"}), {spacing:{after:0}})]}));
+    celdas.push(new D.TableCell({borders:sinBorde, width:{size:1400, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
+      children:[P(T(extra, {size:18, color:"1F7FB0"}), {alignment:D.AlignmentType.RIGHT, spacing:{after:0}})]}));
+    return [new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows:[new D.TableRow({children:celdas})],
+      borders:{top:{style:D.BorderStyle.NONE}, left:{style:D.BorderStyle.NONE}, right:{style:D.BorderStyle.NONE}, insideHorizontal:{style:D.BorderStyle.NONE}, insideVertical:{style:D.BorderStyle.NONE}, bottom:{style:D.BorderStyle.SINGLE, size:12, color:"1F7FB0"}}}),
+      P(T(""), {spacing:{after:60}})];
+  }
+  const titulo = (t)=> P(T(t, {bold:true, size:34, color:AZUL}), {alignment:D.AlignmentType.CENTER, spacing:{before:80, after:160}});
+  const NADA = {style:D.BorderStyle.NONE, size:0, color:"FFFFFF"};
+  const lineas = (n)=> [new D.Table({width:{size:ANCHO-360, type:D.WidthType.DXA}, columnWidths:[ANCHO-360], layout:D.TableLayoutType.FIXED, indent:{size:360, type:D.WidthType.DXA},
+    borders:{top:NADA, left:NADA, right:NADA, bottom:NADA, insideVertical:NADA, insideHorizontal:NADA},
+    rows: Array.from({length:n}, ()=> new D.TableRow({height:{value:440, rule:D.HeightRule.EXACT}, children:[new D.TableCell({borders:{top:NADA, left:NADA, right:NADA, bottom:{style:D.BorderStyle.SINGLE, size:4, color:"888888"}}, children:[new D.Paragraph("")]})]}))})];
+  function tablaSimple(filas, cab_){
+    return new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows: filas.map((f_, r)=> new D.TableRow({children: f_.map(c=> new D.TableCell({borders:bordes,
+      shading: (cab_ && r===0) ? {fill:"E4F0F8", type:D.ShadingType.CLEAR, color:"auto"} : undefined,
+      margins:{top:60, bottom:60, left:90, right:90}, children:[P(T(c, {bold: cab_ && r===0, size:20}), {spacing:{after:0}})]}))}))});
+  }
+  function bloqueHoja(ni){
+    const nv = d.niveles[ni], meta = NIVELES.find(n=>n.id===nv.nivel);
+    const esPrueba = f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
+    const total = nv.secciones.reduce((s,x)=>s+(x.puntaje||0),0);
+    const out = cab(meta.pt).concat([titulo(d.titulo),
+      P(T("Nombre: ______________________________   Curso: ________   Fecha: ________" + (esPrueba ? `   Puntaje: ____/${total||""}` : ""), {size:20}), {spacing:{after:160}})]);
+    if(d.objetivo) out.push(P([T("Objetivo" + (d.oa ? ` (${d.oa})` : "") + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], {shading:{fill:"EEF5FA", type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:"1F7FB0", space:6}}, spacing:{after:120}}));
+    if(nv.instrucciones) out.push(P([T("Instrucciones: ", {bold:true}), T(nv.instrucciones)], {spacing:{after:160}}));
+    nv.secciones.forEach((s, si)=>{
+      out.push(P([T(`${ROM[si]||si+1}. ${s.titulo || tituloPorTipo(s.tipo)}`, {bold:true, color:AZUL, size:23}), T(s.puntaje ? `   (${s.puntaje} pts)` : "", {size:20, color:"555555"})], {spacing:{before:240, after:80}, keepNext:true}));
+      if(s.consigna) out.push(P(T(s.consigna, {size:21, color:"333333"}), {keepNext:true}));
+      switch(s.tipo){
+        case "texto": s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).forEach(x=> out.push(P(T(x), {alignment:D.AlignmentType.JUSTIFIED, spacing:{after:120}}))); break;
+        case "seleccion": s.items.forEach((it,i)=>{ out.push(P([T(`${i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); it.opciones.forEach((o,k)=> out.push(P(T(`${LET[k]}) ${o}`), {indent:{left:500}, spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
+        case "vf": s.items.forEach((it,i)=> out.push(P([T("____  ", {bold:true}), T(`${i+1}. `, {bold:true}), T(it.afirmacion)]))); break;
+        case "completar":
+          if(s.banco.length) out.push(P([T("Palabras: ", {bold:true, color:"1F7FB0"}), T(s.banco.join("     "))], {border:{top:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, bottom:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, left:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, right:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}}, spacing:{after:160}}));
+          s.items.forEach((it,i)=> out.push(P([T(`${i+1}. `, {bold:true}), T(it.texto.replace(/_{2,}/g, "______________"))], {spacing:{after:120}}))); break;
+        case "unir": { const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si)); out.push(tablaSimple(s.pares.map((pr,i)=> [`${i+1}. ${pr.a}`, `(____) ${s.pares[orden[i]].b}`]), false)); break; }
+        case "ordenar": { const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si)); orden.forEach(j=> out.push(P([T("(____)  ", {bold:true}), T(s.items[j])]))); break; }
+        case "abierta": s.items.forEach((it,i)=>{ out.push(P([T(`${i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
+        case "sopa": {
+          const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const lado = Math.min(520, Math.floor(ANCHO*0.7 / sp.g.length));
+          out.push(new D.Table({width:{size:lado*sp.g.length, type:D.WidthType.DXA}, columnWidths:Array(sp.g.length).fill(lado), layout:D.TableLayoutType.FIXED, rows: sp.g.map(r=> new D.TableRow({height:{value:lado, rule:D.HeightRule.EXACT}, children: r.map(c=> new D.TableCell({borders:{top:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},bottom:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},left:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},right:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"}},
+            width:{size:lado, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER, children:[new D.Paragraph({alignment:D.AlignmentType.CENTER, children:[new D.TextRun({text:c, font:"Courier New", bold:true, size:22})]})]}))}))}));
+          out.push(P([T("Palabras: ", {bold:true}), T(s.palabras.join(" · "))], {spacing:{before:120}}));
+          break;
+        }
+        case "tabla": out.push(tablaSimple([s.columnas].concat(s.filas), true)); break;
+        case "dibujo": out.push(new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows:[new D.TableRow({height:{value:3400, rule:D.HeightRule.EXACT}, children:[new D.TableCell({borders:bordes, children:[P(T(""))]})]})]})); break;
+      }
+    });
+    return out;
+  }
+  function bloquePauta(){
+    const out = cab("PAUTA").concat([titulo("Pauta: " + d.titulo)]);
+    d.niveles.forEach((nv, ni)=>{
+      const meta = NIVELES.find(n=>n.id===nv.nivel);
+      out.push(P(T(`${meta.pt} ${meta.nom}`, {bold:true, size:26, color:AZUL}), {spacing:{before:240, after:80}, border:{bottom:{style:D.BorderStyle.SINGLE,size:4,color:"CCCCCC",space:2}}}));
+      nv.secciones.forEach((s, si)=>{
+        let r = null;
+        switch(s.tipo){
+          case "seleccion": r = s.items.map((it,i)=>`${i+1}) ${LET[it.correcta]||"?"}`).join("    "); break;
+          case "vf": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta?"V":"F"}`).join("    "); break;
+          case "completar": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta}`).join("    "); break;
+          case "unir": r = s.pares.map((pr,i)=>`${pr.b} → ${i+1}`).join("\n"); break;
+          case "ordenar": r = s.items.map((x,i)=>`${i+1}. ${x}`).join("\n"); break;
+          case "abierta": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta || "Respuesta personal."}`).join("\n"); break;
+          case "sopa": r = s.palabras.join(" · "); break;
+        }
+        if(r == null) return;
+        out.push(P(T(`${ROM[si]||si+1}. ${s.titulo || tituloPorTipo(s.tipo)}`, {bold:true}), {spacing:{before:120, after:40}}));
+        r.split("\n").forEach(l=> out.push(P(T(l, {color:"1E6B49"}), {indent:{left:300}, spacing:{after:40}})));
+      });
+    });
+    return out;
+  }
+  const secciones = partes.map(pt=>({
+    properties:{page:{size:{width:12240, height:15840}, margin:{top:900, bottom:900, left:1080, right:1080}}},
+    children: pt === "pauta" ? bloquePauta() : bloqueHoja(pt)
+  }));
+  const doc = new D.Document({creator:"", lastModifiedBy:"", title:d.titulo, description:"", styles:{default:{document:{run:{font:FUENTE, size:22}}}}, sections:secciones});
+  return D.Packer.toBlob(doc);
+}
+
+/* ---------- Mis fichas ---------- */
+function pintarLista(){
+  if(!fichas.length){ $("#lista").innerHTML = `<div class="vacio"><i>🗂️</i>Aún no tienes fichas.<br>Crea la primera en “Crear”.</div>`; return; }
+  $("#lista").innerHTML = fichas.map(f=>{
+    const pl = PLANTILLAS.find(p=>p.id===f.cfg.plantilla) || PLANTILLAS[0];
+    const pts = f.data.niveles.map(n=> (NIVELES.find(x=>x.id===n.nivel)||{}).pt).join(" ");
+    return `<div class="item" data-id="${f.id}"><span style="font-size:26px">${pl.ico}</span><div class="t" data-abrir><b>${esc(f.data.titulo)}</b><small>${esc(f.cfg.curso)} · ${esc(fechaTxt(f.actualizada))} · ${pts}</small></div>
+      <button class="btn-ico" data-dup aria-label="Duplicar">⧉</button><button class="btn-ico" data-borrar aria-label="Borrar" style="color:var(--mal)">🗑</button></div>`;
+  }).join("");
+}
+$("#lista").addEventListener("click", e=>{
+  const it = e.target.closest(".item"); if(!it) return; const f = fichas.find(x=>x.id===it.dataset.id); if(!f) return;
+  if(e.target.closest("[data-borrar]")){ if(confirm(`¿Borrar “${f.data.titulo}”?`)){ fichas = fichas.filter(x=>x!==f); LS.set("fichas", fichas); pintarLista(); } return; }
+  if(e.target.closest("[data-dup]")){ const c = JSON.parse(JSON.stringify(f)); c.id = "f" + Date.now().toString(36); c.data.titulo += " (copia)"; c.creada = c.actualizada = Date.now(); fichas.unshift(c); LS.set("fichas", fichas); pintarLista(); toast("Copia creada"); return; }
+  abrirFicha(f);
+});
+
+/* ---------- Ajustes ---------- */
+function pintarAjustes(){
+  $("#inpClave").value = ajustes.clave; $("#inpColegio").value = ajustes.colegio; $("#inpComuna").value = ajustes.comuna;
+  $("#inpDocente").value = ajustes.docente; $("#chkEscudo").checked = ajustes.escudo; $("#verApp").textContent = VERSION_APP;
+  $("#estadoClave").textContent = ajustes.clave ? "✓ Clave guardada. Las fichas se crean automáticamente." : "Sin clave: se usa el modo copiar y pegar.";
+}
+["inpColegio","inpComuna","inpDocente"].forEach(id=> $("#"+id).addEventListener("input", e=>{ ajustes[{inpColegio:"colegio",inpComuna:"comuna",inpDocente:"docente"}[id]] = e.target.value; LS.set("ajustes", ajustes); }));
+$("#chkEscudo").onchange = e=>{ ajustes.escudo = e.target.checked; LS.set("ajustes", ajustes); };
+$("#btnVerClave").onclick = ()=>{ const i = $("#inpClave"); i.type = i.type === "password" ? "text" : "password"; $("#btnVerClave").textContent = i.type === "password" ? "👁 Mostrar" : "🙈 Ocultar"; };
+$("#btnProbar").onclick = async ()=>{
+  const k = $("#inpClave").value.trim();
+  ajustes.clave = k; ajustes.modelo = ""; LS.set("ajustes", ajustes); notaModo();
+  if(!k){ pintarAjustes(); toast("Clave borrada. Se usará copiar y pegar."); return; }
+  cargando(true, "Probando la clave…", "");
+  try{ await llamarGemini('Responde solo este JSON: {"ok":true}'); $("#estadoClave").textContent = "✓ Clave funcionando. Las fichas se crean automáticamente."; toast("¡Clave lista!"); }
+  catch(e){ $("#estadoClave").textContent = "✗ " + e.message; }
+  finally{ cargando(false); }
+};
+
+/* ---------- Navegación y ventanas ---------- */
+function ir(v){
+  $$(".vista").forEach(x=>x.classList.toggle("on", x.id === "v-"+v));
+  $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v === v));
+  document.body.classList.toggle("en-ficha", v === "ficha");
+  $("#btnVolver").style.display = v === "ficha" ? "grid" : "none";
+  $("#topEscudo").style.display = v === "ficha" ? "none" : "block";
+  if(v !== "ficha"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {crear:"Guías listas para la clase", mis:fichas.length + " guardadas", ajustes:"Clave y encabezado"}[v]; }
+  if(v === "ficha") pintarHoja();
+  if(v === "mis") pintarLista();
+  if(v === "ajustes") pintarAjustes();
+  if(v === "crear") notaModo();
+  window.scrollTo(0,0);
+}
+$("#nav").addEventListener("click", e=>{ const b = e.target.closest("button"); if(b) ir(b.dataset.v); });
+$("#btnVolver").onclick = ()=>{ guardarFicha(); ir("mis"); };
+function abrirVentana(s){ $(s).classList.add("on"); }
+function cerrarVentanas(){ $$(".velo").forEach(v=>v.classList.remove("on")); }
+$$(".velo").forEach(v=> v.addEventListener("click", e=>{ if(e.target === v || e.target.closest("[data-cerrar]")) cerrarVentanas(); }));
+
+/* ---------- Inicio ---------- */
+armarCrear();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
