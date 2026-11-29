@@ -320,7 +320,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
     <button class="btn sec" id="mAbrir">Abrir Claude ↗</button>
   </div>
   <div class="paso"><span class="num">2</span><b>Copia la respuesta del chat y pégala aquí</b></div>
-  <p class="nota" style="margin:-4px 0 8px 38px">Es el texto que el chat te devuelve (empieza con <b>{</b>), no la instrucción del paso 1.</p>
+  <p class="nota" style="margin:-4px 0 8px 38px">En el chat, la respuesta llega en un recuadro: toca su botón <b>Copiar</b> y luego toca <b>Pegar</b> aquí abajo.</p>
   <textarea class="inp" id="mPegar" style="min-height:140px" placeholder="Mantén presionado y elige Pegar"></textarea>
   <div style="display:flex; gap:8px; margin-top:8px">
     <button class="btn sec" id="mPegarBtn">Pegar</button>
@@ -359,7 +359,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "1.0.1";
+const VERSION_APP = "1.0.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -857,7 +857,11 @@ $("#btnCrear").onclick = async ()=>{
 };
 
 /* ---------- Ventana manual ---------- */
+const FORMATO_COPIAR = `
+
+FORMATO DE ENTREGA (muy importante): entrega el JSON completo dentro de UN SOLO bloque de código que empiece con \`\`\`json y termine con \`\`\`, para que el profesor lo copie con un solo toque desde el botón Copiar del chat. No escribas nada fuera de ese bloque.`;
 function abrirManual(prompt, conFoto, titulo, alRecibir){
+  prompt += FORMATO_COPIAR;
   st.ultimoPrompt = prompt; st.accionManual = alRecibir;
   $("#mTit").textContent = titulo; $("#mFotoAviso").style.display = conFoto ? "block" : "none";
   $("#mPegar").value = ""; abrirVentana("#vManual");
