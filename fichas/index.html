@@ -319,7 +319,8 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
     <button class="btn pri" id="mCopiar">📋 Copiar</button>
     <button class="btn sec" id="mAbrir">Abrir Claude ↗</button>
   </div>
-  <div class="paso"><span class="num">2</span><b>Pega aquí lo que te respondió</b></div>
+  <div class="paso"><span class="num">2</span><b>Copia la respuesta del chat y pégala aquí</b></div>
+  <p class="nota" style="margin:-4px 0 8px 38px">Es el texto que el chat te devuelve (empieza con <b>{</b>), no la instrucción del paso 1.</p>
   <textarea class="inp" id="mPegar" style="min-height:140px" placeholder="Mantén presionado y elige Pegar"></textarea>
   <div style="display:flex; gap:8px; margin-top:8px">
     <button class="btn sec" id="mPegarBtn">Pegar</button>
@@ -358,7 +359,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "1.0.0";
+const VERSION_APP = "1.0.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -874,6 +875,7 @@ $("#mAbrir").onclick = ()=>{ window.open("https://claude.ai/new", "_blank"); };
 $("#mPegarBtn").onclick = async ()=>{ try{ $("#mPegar").value = await navigator.clipboard.readText(); }catch(e){ toast("Mantén presionado el cuadro y elige Pegar"); } };
 $("#mArmar").onclick = ()=>{
   const t = $("#mPegar").value; if(!t.trim()){ toast("Pega primero la respuesta del chat"); return; }
+  if(/Responde SOLO con un JSON/i.test(t) || t.trim() === st.ultimoPrompt.trim()){ $("#mPegar").value = ""; toast("Eso es la instrucción del paso 1. Pégala en el chat y trae aquí lo que te responda.", 5500); return; }
   try{ st.accionManual(t); cerrarVentanas(); }catch(e){ toast(e.message, 4500); }
 };
 
