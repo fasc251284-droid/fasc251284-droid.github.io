@@ -1,6 +1,6 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-1.0.4";
+const CACHE = "fichas-jp2-1.1.0";
 const CACHE_LIB = "fichas-jp2-lib-1";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const EXTERNOS = ["cdn.jsdelivr.net"];
