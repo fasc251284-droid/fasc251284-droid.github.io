@@ -191,6 +191,58 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
 .fuera{position:absolute; left:-10000px; top:0}
 .ver-app{text-align:center; font-size:12px; color:var(--soft); margin:16px 0}
+/* Quiz en la pizarra */
+.quiz{position:fixed; inset:0; z-index:80; background:#0f2f45; color:#fff; display:none; flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 14px); overflow:auto}
+.quiz.on{display:flex}
+.q-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.q-num{font-weight:700; font-size:clamp(14px,1.6vw,22px); opacity:.85}
+.q-eqs{display:flex; gap:6px; flex:1; flex-wrap:wrap; justify-content:center}
+.q-eq{background:rgba(255,255,255,.12); border-radius:999px; padding:5px 12px; font-weight:700; font-size:clamp(13px,1.5vw,20px); white-space:nowrap}
+.q-eq i{display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:-1px}
+.q-x{border:0; background:rgba(255,255,255,.15); color:#fff; border-radius:12px; width:44px; height:44px; font-size:20px}
+.q-reloj{position:relative; width:clamp(52px,7vw,96px); height:clamp(52px,7vw,96px); flex:0 0 auto}
+.q-reloj svg{width:100%; height:100%; transform:rotate(-90deg)}
+.q-reloj b{position:absolute; inset:0; display:grid; place-items:center; font-size:clamp(18px,2.6vw,38px)}
+.q-centro{flex:1; display:flex; flex-direction:column; justify-content:center; gap:clamp(12px,2.4vh,28px); padding:12px 0; min-height:0}
+.q-pre{text-align:center; font-size:clamp(15px,1.8vw,26px); color:#9fd3f0; font-weight:700; text-transform:uppercase; letter-spacing:1px}
+.q-enun{text-align:center; font-size:clamp(22px,4vw,60px); font-weight:800; line-height:1.18; max-width:1400px; margin:0 auto}
+.q-enun .blanco{border-bottom-color:#fff; min-width:3em}
+.q-ops{display:grid; grid-template-columns:1fr 1fr; gap:clamp(8px,1.4vw,18px); max-width:1500px; width:100%; margin:0 auto}
+.q-op{border-radius:16px; padding:clamp(12px,2vh,26px) clamp(12px,1.6vw,24px); font-size:clamp(17px,2.6vw,40px); font-weight:800; display:flex; align-items:center; gap:clamp(10px,1.2vw,18px); min-height:clamp(64px,13vh,150px); transition:opacity .3s, transform .3s; box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.q-op .fig{font-size:1.15em; flex:0 0 auto; width:1.3em; text-align:center}
+.q-op.c0{background:#e21b3c} .q-op.c1{background:#1368ce} .q-op.c2{background:#d89e00} .q-op.c3{background:#26890c}
+.quiz.revelado .q-op.mal{opacity:.25}
+.quiz.revelado .q-op.ok{transform:scale(1.03); outline:5px solid #fff}
+.q-op .tick{margin-left:auto; display:none}
+.quiz.revelado .q-op.ok .tick{display:inline}
+.q-resp{display:none; text-align:center; background:#fff; color:#0f3a52; border-radius:16px; padding:clamp(12px,2vh,24px); font-size:clamp(20px,3vw,46px); font-weight:800; max-width:1300px; margin:0 auto}
+.quiz.revelado .q-resp{display:block}
+.q-orden{list-style:none; margin:0 auto; padding:0; max-width:1100px; width:100%; display:grid; gap:10px}
+.q-orden li{background:rgba(255,255,255,.12); border-radius:14px; padding:clamp(10px,1.8vh,20px) 18px; font-size:clamp(17px,2.4vw,36px); font-weight:700}
+.q-orden li b{display:inline-block; min-width:1.6em; color:#ffd166}
+.q-lect{background:#fff; color:#111; border-radius:16px; padding:clamp(14px,2.4vw,34px); font-size:clamp(17px,2.3vw,34px); line-height:1.45; max-width:1300px; margin:0 auto; text-align:justify}
+.q-lect p{margin:0 0 .6em}
+.q-pie{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center}
+.q-pie .btn{min-height:56px; font-size:clamp(16px,1.8vw,24px)}
+.q-marcar{display:none; gap:8px; flex-wrap:wrap; justify-content:center; align-items:center; width:100%}
+.quiz.revelado .q-marcar{display:flex}
+.q-marcar span{font-weight:700; opacity:.85; margin-right:4px}
+.q-tm{border:3px solid transparent; color:#fff; border-radius:14px; padding:10px 16px; font-weight:800; font-size:clamp(15px,1.7vw,24px); min-height:52px}
+.q-tm.on{border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.q-fin{text-align:center}
+.q-fin h2{font-size:clamp(28px,5vw,72px); margin:0 0 20px}
+.podio{display:flex; align-items:flex-end; justify-content:center; gap:clamp(8px,2vw,30px); margin:0 auto 20px; max-width:1000px}
+.podio div{flex:1; max-width:260px; border-radius:16px 16px 0 0; display:flex; flex-direction:column; justify-content:flex-start; padding:14px 8px; font-weight:800}
+.podio .pn{font-size:clamp(30px,4vw,60px)}
+.podio .pt{font-size:clamp(16px,2vw,30px)}
+.podio .pe{font-size:clamp(15px,1.8vw,26px)}
+.resto{font-size:clamp(16px,2vw,28px); opacity:.9}
+.eq-fila{display:flex; gap:8px; align-items:center; margin-bottom:8px}
+.eq-fila i{width:22px; height:22px; border-radius:50%; flex:0 0 auto}
+.eq-fila .inp{min-height:44px; padding:8px 10px}
+@media (max-width:640px){ .q-reloj{margin-left:auto} .q-ops{grid-template-columns:1fr} .q-eqs{order:5; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding-bottom:2px} .q-lect{text-align:left} }
+
 </style>
 </head>
 <body>
@@ -258,6 +310,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
   <section class="vista" id="v-ficha">
     <div class="editando-bar"><span style="flex:1">✏️ Toca cualquier texto de la ficha para cambiarlo.</span><button class="btn pri" id="btnListoEd" style="min-height:40px;padding:8px 14px">Listo</button></div>
     <div class="tabs" id="tabs"></div>
+    <button class="btn oro full" id="btnQuiz" style="margin-bottom:10px">▶️ Quiz en la pizarra</button>
     <div class="hoja-marco" id="marco"><div id="medida" style="overflow:hidden"><div class="hoja-escala" id="escala"></div></div></div>
   </section>
 
@@ -358,11 +411,46 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 </div></div>
 
 <div class="cargando" id="cargando"><div class="spin"></div><b id="cargandoTxt">Creando tu ficha…</b><span class="nota" id="cargandoSub">Esto toma unos segundos</span></div>
+<!-- Ventana: preparar quiz -->
+<div class="velo" id="vQuiz"><div class="ventana">
+  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <h3>▶️ Quiz en la pizarra</h3>
+  <p class="nota" style="margin:2px 0 8px">Proyecta la pantalla. Los equipos responden en voz alta o con tarjetas y tú marcas quién acertó.</p>
+  <div class="fila2">
+    <label class="campo"><span>Versión</span><select class="inp" id="qNivel"></select></label>
+    <label class="campo"><span>Tiempo por pregunta</span><select class="inp" id="qTiempo"><option value="0">Sin tiempo</option><option value="15">15 s</option><option value="20" selected>20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label>
+  </div>
+  <label class="campo"><span>Equipos</span>
+    <div class="seg" id="qCantEq"><button data-n="0">Sin</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4" class="on">4</button><button data-n="5">5</button><button data-n="6">6</button></div>
+  </label>
+  <div id="qEquipos"></div>
+  <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="qSonido" checked> Sonido del temporizador</label></label>
+  <p class="nota" id="qResumen"></p>
+  <button class="btn pri full" id="qEmpezar">▶️ Empezar</button>
+  <button class="btn sec full" id="qOtro" style="margin-top:8px">💻 Abrir en el computador de la sala</button>
+  <p class="nota" style="margin-top:6px">Te da un enlace con esta ficha para abrirla en el computador conectado al proyector.</p>
+</div></div>
+
+<!-- Pantalla del quiz -->
+<div class="quiz" id="quiz">
+  <div class="q-top">
+    <div class="q-num" id="qNum"></div>
+    <div class="q-eqs" id="qEqs"></div>
+    <div class="q-reloj" id="qReloj"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4"/><circle id="qArco" cx="20" cy="20" r="17" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg><b id="qSeg"></b></div>
+    <button class="q-x" id="qCerrar" aria-label="Salir">✕</button>
+  </div>
+  <div class="q-centro" id="qCentro"></div>
+  <div class="q-pie" id="qPie">
+    <div class="q-marcar" id="qMarcar"></div>
+    <button class="btn oro" id="qRevelar">👀 Mostrar respuesta</button>
+    <button class="btn pri" id="qSig" style="display:none">Siguiente ▶</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-const VERSION_APP = "1.0.4";
+const VERSION_APP = "1.1.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1172,8 +1260,204 @@ function abrirVentana(s){ $(s).classList.add("on"); }
 function cerrarVentanas(){ $$(".velo").forEach(v=>v.classList.remove("on")); }
 $$(".velo").forEach(v=> v.addEventListener("click", e=>{ if(e.target === v || e.target.closest("[data-cerrar]")) cerrarVentanas(); }));
 
+/* ---------- Quiz en la pizarra ---------- */
+const COLORES_EQ = ["#e21b3c","#1368ce","#d89e00","#26890c","#864cbf","#0aa3a3"];
+const FIGS = ["▲","◆","●","■"];
+const q = {preguntas:[], i:0, equipos:[], tiempo:20, restante:0, reloj:null, marcados:new Set(), sonido:true, revelado:false};
+let qCant = 4, qNombres = LS.get("equipos", ["Equipo 1","Equipo 2","Equipo 3","Equipo 4","Equipo 5","Equipo 6"]);
+
+function armarPreguntas(ni){
+  const nv = st.ficha.data.niveles[ni], out = [];
+  nv.secciones.forEach((s, si)=>{
+    const sem = semillaDe(ni, si);
+    switch(s.tipo){
+      case "texto": if(s.contenido.trim()) out.push({tipo:"lectura", pre:s.titulo || "Leamos juntos", contenido:s.contenido}); break;
+      case "seleccion": s.items.forEach(it=>{ if(it.opciones.length >= 2) out.push({tipo:"opciones", pre:"Elige la alternativa correcta", enun:it.pregunta, opciones:it.opciones.slice(0,4), correcta:Math.min(it.correcta, 3)}); }); break;
+      case "vf": s.items.forEach(it=> out.push({tipo:"opciones", pre:"¿Verdadero o falso?", enun:it.afirmacion, opciones:["Verdadero","Falso"], correcta: it.respuesta ? 0 : 1})); break;
+      case "completar": s.items.forEach((it, i)=>{
+        const r = it.respuesta.trim(), banco = s.banco.filter(w=> w.trim().toLowerCase() !== r.toLowerCase());
+        if(r && banco.length >= 1){
+          const ops = barajar([r].concat(barajar(banco, sem + i).slice(0,3)), sem + 100 + i);
+          out.push({tipo:"opciones", pre:"Completa la oración", enun:it.texto, blancos:true, opciones:ops, correcta:ops.indexOf(r)});
+        } else out.push({tipo:"revelar", pre:"Completa la oración", enun:it.texto, blancos:true, respuesta:r || "—"});
+      }); break;
+      case "unir": s.pares.forEach((pr, i)=>{
+        const otros = barajar(s.pares.filter((_,j)=>j!==i).map(p=>p.a), sem + i).slice(0,3);
+        const ops = barajar([pr.a].concat(otros), sem + 50 + i);
+        out.push({tipo:"opciones", pre:"¿A qué corresponde?", enun:pr.b, opciones:ops, correcta:ops.indexOf(pr.a)});
+      }); break;
+      case "ordenar": if(s.items.length >= 2) out.push({tipo:"orden", pre:"Ordena del 1 al " + s.items.length, enun:s.titulo || "¿En qué orden van?", items:s.items, mezcla:barajar(s.items.map((_,i)=>i), sem)}); break;
+      case "abierta": s.items.forEach(it=> out.push({tipo:"revelar", pre:"Responde en voz alta", enun:it.pregunta, respuesta:it.respuesta || "Respuesta personal"})); break;
+    }
+  });
+  return out;
+}
+function pintarEquiposCfg(){
+  $$("#qCantEq button").forEach(b=> b.classList.toggle("on", +b.dataset.n === qCant));
+  $("#qEquipos").innerHTML = Array.from({length:qCant}, (_,i)=>`<div class="eq-fila"><i style="background:${COLORES_EQ[i]}"></i><input class="inp" data-i="${i}" value="${esc(qNombres[i])}"></div>`).join("");
+}
+function resumenQuiz(){
+  const ni = +$("#qNivel").value, ps = armarPreguntas(ni), n = ps.filter(p=>p.tipo!=="lectura").length;
+  $("#qResumen").textContent = n ? `${n} preguntas${ps.some(p=>p.tipo==="lectura") ? " + la lectura al inicio" : ""}.` : "Esta versión no tiene preguntas para el quiz (solo tablas, dibujos o sopa de letras).";
+  $("#qEmpezar").disabled = !n;
+}
+function abrirQuizCfg(){
+  const f = st.ficha;
+  $("#qNivel").innerHTML = f.data.niveles.map((nv,i)=>{ const m = NIVELES.find(n=>n.id===nv.nivel); return `<option value="${i}">${m.pt} ${esc(m.nom)}</option>`; }).join("");
+  $("#qNivel").value = typeof st.tab === "number" ? st.tab : 0;
+  pintarEquiposCfg(); resumenQuiz(); abrirVentana("#vQuiz");
+}
+$("#btnQuiz").onclick = ()=>{ document.body.classList.remove("editando"); guardarFicha(); abrirQuizCfg(); };
+$("#qNivel").onchange = resumenQuiz;
+$("#qCantEq").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; qCant = +b.dataset.n; pintarEquiposCfg(); };
+$("#qEquipos").addEventListener("input", e=>{ const i = e.target.dataset.i; if(i == null) return; qNombres[+i] = e.target.value; LS.set("equipos", qNombres); });
+
+$("#qEmpezar").onclick = ()=>{
+  q.preguntas = armarPreguntas(+$("#qNivel").value);
+  q.equipos = Array.from({length:qCant}, (_,i)=>({nom:(qNombres[i]||"").trim() || ("Equipo " + (i+1)), color:COLORES_EQ[i], pts:0}));
+  q.tiempo = +$("#qTiempo").value; q.sonido = $("#qSonido").checked; q.i = 0;
+  cerrarVentanas(); $("#quiz").classList.add("on");
+  try{ const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen || (()=>{})).call(el); }catch(e){}
+  sonar(0); mostrarPregunta();
+};
+
+/* Sonidos simples (sin archivos) */
+let audioCtx = null;
+function sonar(tipo){
+  if(!q.sonido) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(tipo === 0) return; // solo "despierta" el audio con el toque de Empezar
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    const t = audioCtx.currentTime, dur = tipo === "fin" ? 0.7 : 0.12;
+    o.type = tipo === "fin" ? "sawtooth" : "sine"; o.frequency.value = tipo === "fin" ? 220 : 880;
+    g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.start(t); o.stop(t + dur);
+  }catch(e){}
+}
+
+function pintarMarcador(){
+  $("#qEqs").innerHTML = q.equipos.map(e=>`<span class="q-eq"><i style="background:${e.color}"></i>${esc(e.nom)}: ${e.pts}</span>`).join("");
+}
+function detenerReloj(){ clearInterval(q.reloj); q.reloj = null; }
+function pintarReloj(){
+  const total = q.tiempo || 1;
+  $("#qSeg").textContent = q.restante;
+  $("#qArco").style.strokeDashoffset = (106.8 * (1 - q.restante / total)).toFixed(1);
+  $("#qArco").style.stroke = q.restante <= 5 ? "#ff6b6b" : "#ffd166";
+}
+function mostrarPregunta(){
+  detenerReloj(); q.revelado = false; q.marcados = new Set();
+  const quiz = $("#quiz"); quiz.classList.remove("revelado");
+  const p = q.preguntas[q.i];
+  if(!p){ finQuiz(); return; }
+  const nPreg = q.preguntas.filter(x=>x.tipo!=="lectura").length;
+  const nAct = q.preguntas.slice(0, q.i+1).filter(x=>x.tipo!=="lectura").length;
+  $("#qNum").textContent = p.tipo === "lectura" ? "Lectura" : `Pregunta ${nAct} de ${nPreg}`;
+  pintarMarcador();
+  const enun = (t, bl)=> bl ? esc(t).replace(/_{2,}/g, '<span class="blanco"></span>') : esc(t);
+  let h = "";
+  if(p.tipo === "lectura"){
+    h = `<div class="q-pre">${esc(p.pre)}</div><div class="q-lect">${p.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join("")}</div>`;
+  } else {
+    h = `<div class="q-pre">${esc(p.pre)}</div><div class="q-enun">${enun(p.enun, p.blancos)}</div>`;
+    if(p.tipo === "opciones") h += `<div class="q-ops">${p.opciones.map((o,k)=>`<div class="q-op c${k} ${k===p.correcta?"ok":"mal"}"><span class="fig">${FIGS[k]}</span><span>${esc(o)}</span><span class="tick">✓</span></div>`).join("")}</div>`;
+    if(p.tipo === "revelar") h += `<div class="q-resp">${esc(p.respuesta)}</div>`;
+    if(p.tipo === "orden") h += `<ol class="q-orden" id="qOrden">${p.mezcla.map(j=>`<li>${esc(p.items[j])}</li>`).join("")}</ol>`;
+  }
+  $("#qCentro").innerHTML = h;
+  const conTiempo = p.tipo !== "lectura" && q.tiempo > 0;
+  $("#qReloj").style.visibility = conTiempo ? "visible" : "hidden";
+  $("#qRevelar").style.display = p.tipo === "lectura" ? "none" : "inline-flex";
+  $("#qSig").style.display = p.tipo === "lectura" ? "inline-flex" : "none";
+  $("#qSig").textContent = q.i === q.preguntas.length - 1 ? "Ver resultados 🏆" : (p.tipo === "lectura" ? "Empezar preguntas ▶" : "Siguiente ▶");
+  $("#qMarcar").innerHTML = q.equipos.length ? `<span>¿Quién acertó?</span>` + q.equipos.map((e,i)=>`<button class="q-tm" data-i="${i}" style="background:${e.color}">${esc(e.nom)}</button>`).join("") : "";
+  if(conTiempo){
+    q.restante = q.tiempo; pintarReloj();
+    q.reloj = setInterval(()=>{
+      q.restante--; pintarReloj();
+      if(q.restante > 0 && q.restante <= 3) sonar("tic");
+      if(q.restante <= 0){ sonar("fin"); revelar(); }
+    }, 1000);
+  }
+}
+function revelar(){
+  if(q.revelado) return;
+  detenerReloj(); q.revelado = true;
+  const p = q.preguntas[q.i];
+  if(p.tipo === "orden") $("#qOrden").innerHTML = p.items.map((x,i)=>`<li><b>${i+1}.</b> ${esc(x)}</li>`).join("");
+  $("#quiz").classList.add("revelado");
+  $("#qRevelar").style.display = "none"; $("#qSig").style.display = "inline-flex";
+}
+$("#qRevelar").onclick = revelar;
+$("#qMarcar").onclick = e=>{
+  const b = e.target.closest(".q-tm"); if(!b) return; const i = +b.dataset.i;
+  if(q.marcados.has(i)){ q.marcados.delete(i); q.equipos[i].pts -= 100; } else { q.marcados.add(i); q.equipos[i].pts += 100; }
+  b.classList.toggle("on", q.marcados.has(i)); pintarMarcador();
+};
+$("#qSig").onclick = ()=>{ q.i++; mostrarPregunta(); };
+function finQuiz(){
+  detenerReloj(); $("#quiz").classList.remove("revelado");
+  $("#qNum").textContent = "Resultados"; $("#qReloj").style.visibility = "hidden";
+  $("#qRevelar").style.display = "none"; $("#qMarcar").innerHTML = "";
+  $("#qSig").style.display = "inline-flex"; $("#qSig").textContent = "Salir";
+  $("#qSig").onclick = salirQuiz;
+  pintarMarcador();
+  if(!q.equipos.length){ $("#qCentro").innerHTML = `<div class="q-fin"><h2>¡Terminamos! 🎉</h2></div>`; return; }
+  const orden = q.equipos.slice().sort((a,b)=>b.pts-a.pts);
+  const podio = [orden[1], orden[0], orden[2]].map((e, k)=> e ? `<div style="background:${e.color}; min-height:${[150,210,120][k]}px"><span class="pn">${[2,1,3][k]}°</span><span class="pe">${esc(e.nom)}</span><span class="pt">${e.pts} pts</span></div>` : "").join("");
+  const resto = orden.slice(3).map((e,i)=>`${i+4}° ${esc(e.nom)}: ${e.pts} pts`).join(" · ");
+  $("#qCentro").innerHTML = `<div class="q-fin"><h2>${orden[1] && orden[1].pts === orden[0].pts ? "🤝 ¡Empate en el primer lugar!" : "🏆 ¡Gana " + esc(orden[0].nom) + "!"}</h2><div class="podio">${podio}</div>${resto ? `<div class="resto">${resto}</div>` : ""}</div>`;
+  sonar("tic");
+}
+function salirQuiz(){
+  detenerReloj(); $("#quiz").classList.remove("on", "revelado");
+  $("#qSig").onclick = ()=>{ q.i++; mostrarPregunta(); };
+  try{ if(document.fullscreenElement) document.exitFullscreen(); else if(document.webkitFullscreenElement) document.webkitExitFullscreen(); }catch(e){}
+}
+$("#qCerrar").onclick = ()=>{ if(q.i < q.preguntas.length && !confirm("¿Salir del quiz?")) return; salirQuiz(); };
+document.addEventListener("keydown", e=>{
+  if(!$("#quiz").classList.contains("on")) return;
+  if(e.key === " " || e.key === "Enter" || e.key === "ArrowRight"){ e.preventDefault(); if(!q.revelado && q.preguntas[q.i] && q.preguntas[q.i].tipo !== "lectura") revelar(); else $("#qSig").click(); }
+  if(e.key === "Escape") salirQuiz();
+});
+
+/* ---------- Abrir una ficha en otro equipo (enlace) ---------- */
+function b64url(u8){ let s = ""; for(let i=0;i<u8.length;i+=8192) s += String.fromCharCode.apply(null, u8.subarray(i, i+8192)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function desdeB64url(t){ const s = atob(t.replace(/-/g,"+").replace(/_/g,"/")); const u8 = new Uint8Array(s.length); for(let i=0;i<s.length;i++) u8[i] = s.charCodeAt(i); return u8; }
+async function empacar(obj){
+  const u8 = new TextEncoder().encode(JSON.stringify(obj));
+  if(window.CompressionStream){ const buf = await new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer(); return "z" + b64url(new Uint8Array(buf)); }
+  return "p" + b64url(u8);
+}
+async function desempacar(t){
+  const u8 = desdeB64url(t.slice(1));
+  if(t[0] === "z"){ const buf = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer(); return JSON.parse(new TextDecoder().decode(buf)); }
+  return JSON.parse(new TextDecoder().decode(u8));
+}
+$("#qOtro").onclick = async ()=>{
+  const f = st.ficha;
+  const url = location.origin + location.pathname + "#f=" + await empacar({id:f.id, cfg:f.cfg, data:f.data});
+  if(navigator.share){ try{ await navigator.share({title:"Ficha: " + f.data.titulo, url}); return; }catch(e){ if(e.name === "AbortError") return; } }
+  toast(await copiar(url) ? "Enlace copiado ✓ Ábrelo en el computador" : "No se pudo copiar el enlace", 3500);
+};
+async function abrirDesdeEnlace(){
+  const m = location.hash.match(/^#f=(.+)$/); if(!m) return;
+  try{
+    const o = await desempacar(m[1]);
+    const data = normalizar(o.data);
+    let f = fichas.find(x=>x.id === o.id);
+    if(f){ f.data = data; f.cfg = Object.assign(f.cfg, o.cfg); }
+    else { f = {id:o.id || ("f" + Date.now().toString(36)), creada:Date.now(), actualizada:Date.now(), cfg:o.cfg, data}; }
+    st.ficha = f; guardarFicha(); history.replaceState(null, "", location.pathname);
+    abrirFicha(f); toast("Ficha recibida ✓");
+  }catch(e){ toast("El enlace de la ficha no es válido o está incompleto", 4000); history.replaceState(null, "", location.pathname); }
+}
+
 /* ---------- Inicio ---------- */
 armarCrear();
+abrirDesdeEnlace();
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
