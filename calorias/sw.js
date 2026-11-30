@@ -1,6 +1,6 @@
 /* Caché propia del Contador de calorías. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "calorias-1.0.0";
+const CACHE = "calorias-1.1.0";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
