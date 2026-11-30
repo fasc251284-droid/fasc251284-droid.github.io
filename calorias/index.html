@@ -639,10 +639,10 @@ function pintarFoto(){
 }
 
 /* ---------- inicio ---------- */
-const VERSION_APP = "1.1.0";
+const VERSION_APP = "1.1.1";
 $('#hAgua').innerHTML=icono('agua')+'Agua';$('#hEj').innerHTML=icono('ej')+'Ejercicio';
 $('#ver').textContent=VERSION_APP;
-if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator && location.protocol==="https:") {let recargado=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(recargado)return;recargado=true;location.reload()});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}
 render();
 conectar();
 }
