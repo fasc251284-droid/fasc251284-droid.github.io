@@ -120,7 +120,7 @@ body.editando .editando-bar{display:flex}
 .h-campos div.medio{flex:0 0 150px}
 .h-obj{background:#eef5fa; border-left:4px solid #1f7fb0; padding:7px 10px; font-size:13.5px; margin-bottom:8px; border-radius:0 6px 6px 0}
 .h-ins{font-size:14px; margin-bottom:12px}
-.sec{margin-top:16px}
+.hoja .sec{margin-top:16px}
 .sec-t{font-weight:800; font-size:15.5px; color:#0f3a52; margin-bottom:6px; display:flex; gap:8px}
 .sec-t .pts{margin-left:auto; font-weight:600; font-size:13px; color:#555; white-space:nowrap}
 .sec-c{font-size:14px; color:#333; margin:-2px 0 8px}
@@ -241,6 +241,71 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 .eq-fila{display:flex; gap:8px; align-items:center; margin-bottom:8px}
 .eq-fila i{width:22px; height:22px; border-radius:50%; flex:0 0 auto}
 .eq-fila .inp{min-height:44px; padding:8px 10px}
+/* ===== Herramientas (kit docente) ===== */
+.mom{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:14px; margin-bottom:12px}
+.mom .et{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; letter-spacing:1.2px; color:var(--azul); text-transform:uppercase}
+.mom h2{margin:4px 0 2px; font-size:19px; letter-spacing:-.3px}
+.mom p{margin:0 0 8px; color:var(--soft); font-size:13.5px; line-height:1.35}
+.herr{display:flex; align-items:center; gap:12px; width:100%; border:0; background:transparent; padding:11px 6px; border-top:1px solid var(--line); text-align:left; font-size:15.5px; font-weight:600; min-height:50px}
+.herr i{font-style:normal; font-size:20px; width:28px; text-align:center}
+.herr span{flex:1}
+.herr small{font-weight:600; font-size:11.5px; color:var(--azul-oscuro); background:var(--azul-claro); padding:3px 8px; border-radius:999px}
+.herr b{color:var(--soft); font-weight:400}
+.ventajas{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:4px 0 14px}
+.ventajas div{background:var(--surface-2); border-radius:12px; padding:9px 10px; font-size:13px; color:var(--soft); font-weight:600}
+.cursos{display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; scrollbar-width:none}
+.cursos::-webkit-scrollbar{display:none}
+.cursos button{flex:0 0 auto; min-width:52px; min-height:44px; border:1.5px solid var(--line); background:#fff; border-radius:12px; font-weight:800; font-size:16px}
+.cursos button.on{background:var(--azul); color:#fff; border-color:var(--azul)}
+.alumnos{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0}
+.alumnos button{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 12px; font-size:14px; min-height:38px}
+.alumnos button.aus{background:var(--mal-claro); color:var(--mal); text-decoration:line-through; border-color:#f1c4bf}
+.grupos{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:10px}
+.grupo{border-radius:14px; padding:10px 12px; color:#fff}
+.grupo b{display:block; font-size:16px; margin-bottom:4px}
+.grupo div{font-size:14.5px; line-height:1.45}
+.res-box{background:var(--surface-2); border-radius:14px; padding:12px; white-space:pre-wrap; font-size:15px; line-height:1.45; min-height:80px}
+.tabla-k{width:100%; border-collapse:collapse; font-size:14.5px}
+.tabla-k th,.tabla-k td{border-bottom:1px solid var(--line); padding:8px 6px; text-align:left}
+.tabla-k th{font-size:12.5px; color:var(--soft)}
+.tabla-k td.n{text-align:center; font-weight:800}
+.notas-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:4px}
+.notas-grid div{display:flex; justify-content:space-between; background:var(--surface-2); border-radius:8px; padding:6px 9px; font-size:14px}
+.notas-grid div.r{background:var(--mal-claro); color:var(--mal)}
+.notas-grid b{font-weight:800}
+.prom-fila{display:grid; grid-template-columns:1fr 1fr 44px; gap:8px; margin-bottom:8px}
+.big-res{text-align:center; font-size:54px; font-weight:900; letter-spacing:-1px; margin:6px 0 0}
+.big-res.r{color:var(--mal)} .big-res.ok{color:var(--ok)}
+.dec-fila{display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--line)}
+.dec-fila .nom{flex:1; font-size:15px; min-width:0}
+.dec-fila .tot{font-weight:900; min-width:44px; text-align:right; color:var(--ok)}
+.dec-fila button{border:0; background:var(--ok-claro); color:var(--ok); border-radius:10px; min-width:44px; min-height:40px; font-weight:800}
+.plano{display:grid; gap:6px; margin-top:8px}
+.asiento{border:1.5px solid var(--line); background:#fff; border-radius:10px; min-height:48px; font-size:11px; padding:4px 3px; display:flex; flex-direction:column; align-items:stretch; justify-content:center; text-align:center; line-height:1.2; min-width:0; overflow:hidden}
+.asiento span{display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.asiento span:first-child{font-weight:700}
+.asiento.vacio{background:var(--surface-2); color:#9fb1bc}
+.asiento.sel{border-color:var(--oro); background:var(--oro-claro); box-shadow:0 0 0 2px var(--oro)}
+.pizarra-et{background:#1f5f45; color:#fff; text-align:center; border-radius:8px; padding:6px; font-weight:700; font-size:13px}
+.login-k{background:var(--azul-claro); border-radius:14px; padding:12px; margin-bottom:12px}
+/* Pantalla para proyectar (ruleta, grupos, temporizador) */
+.proy{position:fixed; inset:0; z-index:85; background:#0f2f45; color:#fff; display:none; flex-direction:column; align-items:center; justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 56px) 16px calc(env(safe-area-inset-bottom) + 16px); overflow:auto}
+.proy.on{display:flex}
+.proy .q-x{position:absolute; top:calc(env(safe-area-inset-top) + 10px); right:14px}
+.proy .grupos{width:100%; max-width:1300px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.proy .grupo b{font-size:clamp(18px,2.2vw,30px)} .proy .grupo div{font-size:clamp(16px,1.9vw,26px)}
+.reloj-big{font-size:clamp(72px,22vw,260px); font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-2px; line-height:1}
+.reloj-et{font-size:clamp(18px,3vw,40px); font-weight:800; text-transform:uppercase; letter-spacing:2px; opacity:.85; margin-bottom:8px}
+.reloj-btns{display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; justify-content:center}
+.reloj-btns .btn{min-width:120px; font-size:clamp(16px,2vw,24px); min-height:58px}
+.vueltas{margin-top:14px; font-size:clamp(15px,2vw,24px); opacity:.9; max-height:30vh; overflow:auto; text-align:center}
+.proy.trabajo{background:#1e7a4c} .proy.descanso{background:#9a3b2f}
+.ruleta-wrap{position:relative; width:min(86vw,72vh,640px); aspect-ratio:1}
+.ruleta-wrap canvas{width:100%; height:100%}
+.ruleta-wrap .flecha{position:absolute; top:-6px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:18px solid transparent; border-right:18px solid transparent; border-top:34px solid #ffd166; filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.elegido{font-size:clamp(28px,5vw,70px); font-weight:900; margin-top:16px; min-height:1.2em; text-align:center}
+
 @media (max-width:640px){ .q-reloj{margin-left:auto} .q-ops{grid-template-columns:1fr} .q-eqs{order:5; flex-basis:100%; flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding-bottom:2px} .q-lect{text-align:left} }
 
 </style>
@@ -320,7 +385,17 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
   </section>
 
   <!-- AJUSTES -->
+  <!-- HERRAMIENTAS -->
+  <section class="vista" id="v-herr">
+    <div class="ventajas"><div>📲 Sin nada que instalar</div><div>☁️ Cursos de Evaluaciones EF</div><div>🖨️ PDF listos para imprimir</div><div>📊 Notas de 1,0 a 7,0</div></div>
+    <div id="momentos"></div>
+  </section>
+
+  <!-- UNA HERRAMIENTA -->
+  <section class="vista" id="v-tool"><div id="toolBody"></div></section>
+
   <section class="vista" id="v-ajustes">
+    <div class="card"><h2>Cuenta de Evaluaciones EF</h2><div id="cuentaK"></div></div>
     <div class="card">
       <h2>Crear automáticamente (gratis)</h2>
       <p class="nota" style="margin-top:0">Con una clave gratuita de Google Gemini la app crea las fichas sola. Sin clave también funciona: te da una instrucción para pegar en Claude o ChatGPT y tú pegas la respuesta.</p>
@@ -353,6 +428,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 <nav class="nav" id="nav">
   <button data-v="crear" class="on"><i>✨</i>Crear</button>
   <button data-v="mis"><i>🗂️</i>Mis fichas</button>
+  <button data-v="herr"><i>🧰</i>Herramientas</button>
   <button data-v="ajustes"><i>⚙️</i>Ajustes</button>
 </nav>
 
@@ -446,11 +522,21 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
     <button class="btn pri" id="qSig" style="display:none">Siguiente ▶</button>
   </div>
 </div>
+<!-- Ventana: archivo listo -->
+<div class="velo" id="vArchivo"><div class="ventana">
+  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <h3>Archivo listo</h3>
+  <div class="aviso ok" id="aTxt" style="margin-top:10px"></div>
+  <button class="btn oro full" id="aCompartir">Compartir / Guardar</button>
+</div></div>
+
+<!-- Pantalla para proyectar -->
+<div class="proy" id="proy"><button class="q-x" id="proyCerrar" aria-label="Cerrar">✕</button><div id="proyBody" style="width:100%; display:flex; flex-direction:column; align-items:center"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-const VERSION_APP = "1.2.0";
+const VERSION_APP = "2.0.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -642,10 +728,10 @@ ${ESQUEMA}`;
 }
 
 /* ---------- Gemini ---------- */
-async function llamarGemini(texto, foto){
+async function llamarGemini(texto, foto, opts={json:true}){
   const parts = [{text:texto}];
   if(foto) parts.push({inline_data:{mime_type:foto.mime, data:foto.data}});
-  const cuerpo = JSON.stringify({contents:[{role:"user", parts}], generationConfig:{responseMimeType:"application/json", temperature:0.7}});
+  const cuerpo = JSON.stringify({contents:[{role:"user", parts}], generationConfig: opts.json === false ? {temperature:0.7} : {responseMimeType:"application/json", temperature:0.7}});
   const lista = ajustes.modelo ? [ajustes.modelo].concat(MODELOS.filter(m=>m!==ajustes.modelo)) : MODELOS;
   let ultimoError = "";
   for(const m of lista){
@@ -1326,7 +1412,7 @@ function pintarLista(){
 }
 $("#lista").addEventListener("click", e=>{
   const it = e.target.closest(".item"); if(!it) return; const f = fichas.find(x=>x.id===it.dataset.id); if(!f) return;
-  if(e.target.closest("[data-borrar]")){ if(confirm(`¿Borrar “${f.data.titulo}”?`)){ fichas = fichas.filter(x=>x!==f); LS.set("fichas", fichas); pintarLista(); } return; }
+  if(e.target.closest("[data-borrar]")){ if(confirm(`¿Borrar “${f.data.titulo}”?`)){ fichas = fichas.filter(x=>x!==f); LS.set("fichas", fichas); if(typeof K !== "undefined"){ (K.kit.borradas = K.kit.borradas || []).push(f.id); guardarKit(); } pintarLista(); } return; }
   if(e.target.closest("[data-dup]")){ const c = JSON.parse(JSON.stringify(f)); c.id = "f" + Date.now().toString(36); c.data.titulo += " (copia)"; c.creada = c.actualizada = Date.now(); fichas.unshift(c); LS.set("fichas", fichas); pintarLista(); toast("Copia creada"); return; }
   abrirFicha(f);
 });
@@ -1334,6 +1420,7 @@ $("#lista").addEventListener("click", e=>{
 /* ---------- Ajustes ---------- */
 function pintarAjustes(){
   $("#inpClave").value = ajustes.clave; $$(".enc").forEach(i=> i.value = ajustes[i.dataset.k] || ""); $("#chkEscudo").checked = ajustes.escudo; $("#verApp").textContent = VERSION_APP;
+  if(typeof pintarCuenta === "function") pintarCuenta();
   $("#estadoClave").textContent = ajustes.clave ? "✓ Clave guardada. Las fichas se crean automáticamente." : "Sin clave: se usa el modo copiar y pegar.";
 }
 $$(".enc").forEach(i=> i.addEventListener("input", e=>{ ajustes[i.dataset.k] = e.target.value; LS.set("ajustes", ajustes); }));
@@ -1354,9 +1441,15 @@ function ir(v){
   $$(".vista").forEach(x=>x.classList.toggle("on", x.id === "v-"+v));
   $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v === v));
   document.body.classList.toggle("en-ficha", v === "ficha");
-  $("#btnVolver").style.display = v === "ficha" ? "grid" : "none";
-  $("#topEscudo").style.display = v === "ficha" ? "none" : "block";
-  if(v !== "ficha"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {crear:"Guías listas para la clase", mis:fichas.length + " guardadas", ajustes:"Clave y encabezado"}[v]; }
+  const conVolver = v === "ficha" || v === "tool";
+  $$("#nav button").forEach(b=>{ if(v === "tool" && b.dataset.v === "herr") b.classList.add("on"); });
+  $("#btnVolver").style.display = conVolver ? "grid" : "none";
+  $("#topEscudo").style.display = conVolver ? "none" : "block";
+  if(v === "tool") cerrarProy && $("#proy").classList.contains("on") && cerrarProy();
+  if(v !== "ficha" && v !== "tool"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", herr:"Herramientas", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {crear:"Guías listas para la clase", mis:fichas.length + " guardadas", herr:"Todo lo que necesitas para tu clase", ajustes:"Clave, cuenta y encabezado"}[v]; }
+  vistaActual = v;
+  if(v === "herr") pintarMomentos();
+  if(v === "tool") pintarHerramienta();
   if(v === "ficha") pintarHoja();
   if(v === "mis") pintarLista();
   if(v === "ajustes") pintarAjustes();
@@ -1364,7 +1457,8 @@ function ir(v){
   window.scrollTo(0,0);
 }
 $("#nav").addEventListener("click", e=>{ const b = e.target.closest("button"); if(b) ir(b.dataset.v); });
-$("#btnVolver").onclick = ()=>{ guardarFicha(); ir("mis"); };
+let vistaActual = "crear";
+$("#btnVolver").onclick = ()=>{ if(vistaActual === "tool"){ ir("herr"); return; } guardarFicha(); ir("mis"); };
 function abrirVentana(s){ $(s).classList.add("on"); }
 function cerrarVentanas(){ $$(".velo").forEach(v=>v.classList.remove("on")); }
 $$(".velo").forEach(v=> v.addEventListener("click", e=>{ if(e.target === v || e.target.closest("[data-cerrar]")) cerrarVentanas(); }));
@@ -1564,9 +1658,726 @@ async function abrirDesdeEnlace(){
   }catch(e){ toast("El enlace de la ficha no es válido o está incompleto", 4000); history.replaceState(null, "", location.pathname); }
 }
 
+/* =====================================================================
+   HERRAMIENTAS (kit docente): 4 momentos, nóminas desde Evaluaciones EF
+   ===================================================================== */
+const SB_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
+const SB_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
+const SB_TABLA = "evaluaciones_ef";       // misma tabla de Evaluaciones EF (solo se leen sus nóminas)
+const KIT_ID = "kit-jp2";                  // fila propia del kit: décimas, planos de sala y fichas
+const URL_EVALEF = "https://fasc251284-droid.github.io/evaluaciones-ef/";
+const CURSOS_K = [["c1","1°"],["c2","2°"],["c3","3°"],["c4","4°"],["c5","5°"],["c6","6°"],["c7","7°"],["c8","8°"]];
+const nombreCurso = (id)=> (CURSOS_K.find(c=>c[0]===id)||[id, id])[1] + " básico";
+LIB.supabase = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+
+const K = {sb:null, user:null, rosters:LS.get("rosters", {}), kit:Object.assign({decimas:{}, planos:{}}, LS.get("kit", {})), curso:LS.get("cursoK", "c6"), listo:null};
+
+/* ---------- Conexión y sesión ---------- */
+async function conectar(){
+  if(K.sb) return K.sb;
+  if(K.listo) return K.listo;
+  K.listo = (async ()=>{
+    await Promise.race([cargarScript(LIB.supabase), new Promise((_, r)=>setTimeout(()=>r(new Error("Sin conexión")), 9000))]);
+    K.sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, storageKey:"sb-kitjp2-auth"}});
+    const { data } = await K.sb.auth.getSession();
+    K.user = data && data.session ? data.session.user : null;
+    if(K.user) sincronizar().catch(()=>{});
+    return K.sb;
+  })();
+  try{ return await K.listo; }catch(e){ K.listo = null; throw e; }
+}
+async function ingresar(correo, clave){
+  await conectar();
+  const { data, error } = await K.sb.auth.signInWithPassword({email:correo, password:clave});
+  if(error) throw new Error(/invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message);
+  K.user = data.user; LS.set("correoK", correo);
+  await sincronizar();
+}
+async function salirCuenta(){ try{ await conectar(); await K.sb.auth.signOut(); }catch(e){} K.user = null; }
+
+/* Nóminas de los 8 cursos (solo lectura) + fila del kit */
+async function sincronizar(){
+  if(!K.sb || !K.user) return;
+  const { data, error } = await K.sb.from(SB_TABLA).select("curso_id, roster:contenido->roster").eq("user_id", K.user.id);
+  if(error) throw new Error(error.message);
+  const r = {}; (data||[]).forEach(f=>{ if(/^c[1-8]$/.test(f.curso_id) && Array.isArray(f.roster)) r[f.curso_id] = f.roster.map(String).filter(x=>x.trim()); });
+  K.rosters = r; LS.set("rosters", r);
+  await bajarKit();
+}
+async function bajarKit(){
+  const { data } = await K.sb.from(SB_TABLA).select("contenido, actualizado").eq("user_id", K.user.id).eq("curso_id", KIT_ID).maybeSingle();
+  if(data && data.contenido){
+    const n = data.contenido;
+    // décimas: por curso y alumno se queda la lista más larga (la que tiene más registros)
+    const dec = JSON.parse(JSON.stringify(n.decimas || {}));
+    Object.entries(K.kit.decimas || {}).forEach(([cid, porAl])=>{ dec[cid] = dec[cid] || {}; Object.entries(porAl||{}).forEach(([al, l])=>{ if(!dec[cid][al] || (l||[]).length > dec[cid][al].length) dec[cid][al] = l; }); });
+    K.kit.decimas = dec;
+    K.kit.planos = Object.assign({}, n.planos || {}, K.kit.planos || {});
+    // fichas: se juntan las del teléfono y las de la nube; gana la más reciente
+    const mapa = {}; (n.fichas||[]).concat(fichas).forEach(f=>{ if(f && f.id && (!mapa[f.id] || (f.actualizada||0) > (mapa[f.id].actualizada||0))) mapa[f.id] = f; });
+    const borradas = new Set([...(n.borradas || []), ...(K.kit.borradas || [])]);
+    fichas = Object.values(mapa).filter(f=>!borradas.has(f.id)).sort((a,b)=>(b.actualizada||0)-(a.actualizada||0));
+    K.kit.borradas = Array.from(borradas).filter(Boolean);
+    LS.set("fichas", fichas);
+  }
+  LS.set("kit", K.kit);
+  subirKitPronto(0);
+}
+async function subirKit(){
+  if(!K.user){ try{ await conectar(); }catch(e){} }
+  if(!K.sb || !K.user) return false;
+  const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[]};
+  const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
+  if(error){ console.warn("kit:", error.message); return false; }
+  return true;
+}
+function subirKitPronto(ms=1500){ clearTimeout(subirKitPronto._t); subirKitPronto._t = setTimeout(()=>subirKit().catch(()=>{}), ms); }
+function guardarKit(){ LS.set("kit", K.kit); subirKitPronto(); }
+
+/* Las fichas también se respaldan en la nube cuando hay sesión */
+const _guardarFichaOriginal = guardarFicha;
+guardarFicha = function(){ _guardarFichaOriginal(); if(K.user) subirKitPronto(); };
+
+/* ---------- Bloques de interfaz comunes ---------- */
+function loginHTML(){
+  return `<div class="login-k"><b>Entra con tu cuenta de Evaluaciones EF</b><p class="nota" style="margin:4px 0 10px">Así esta herramienta usa las listas de tus cursos. Es la misma cuenta y contraseña.</p>
+    <label class="campo"><span>Correo</span><input class="inp" id="kCorreo" type="email" autocomplete="username" value="${esc(LS.get("correoK","sanhueza88@hotmail.com"))}"></label>
+    <label class="campo"><span>Contraseña</span><input class="inp" id="kClave" type="password" autocomplete="current-password"></label>
+    <button class="btn pri full" id="kEntrar">Entrar</button><p class="nota" id="kErr" style="color:var(--mal)"></p></div>`;
+}
+function activarLogin(alEntrar){
+  const b = $("#kEntrar"); if(!b) return;
+  b.onclick = async ()=>{
+    b.disabled = true; $("#kErr").textContent = "";
+    try{ await ingresar($("#kCorreo").value.trim(), $("#kClave").value); toast("¡Listo! Cursos cargados"); alEntrar(); }
+    catch(e){ $("#kErr").textContent = e.message || "No se pudo entrar"; }
+    finally{ b.disabled = false; }
+  };
+}
+function cursosHTML(){ return `<div class="cursos" id="kCursos">${CURSOS_K.map(([id,l])=>`<button data-c="${id}" class="${id===K.curso?"on":""}">${l}</button>`).join("")}</div>`; }
+function activarCursos(alCambiar){
+  const c = $("#kCursos"); if(!c) return;
+  c.onclick = e=>{ const b = e.target.closest("button"); if(!b) return; K.curso = b.dataset.c; LS.set("cursoK", K.curso); $$("#kCursos button").forEach(x=>x.classList.toggle("on", x===b)); alCambiar(); };
+}
+const nomina = (id=K.curso)=> K.rosters[id] || [];
+/* Para herramientas que necesitan alumnos: pide sesión si aún no hay nóminas */
+function necesitaNominas(cont, pintar){
+  if(Object.keys(K.rosters).length > 0 || K.user) return true;
+  cont.innerHTML = loginHTML();
+  activarLogin(pintar);
+  // si ya había sesión guardada, se carga sola y se vuelve a pintar
+  conectar().then(()=>{ if(K.user && herrActual && $("#v-tool").classList.contains("on")) pintar(); }).catch(()=>{});
+  return false;
+}
+function sinAlumnosHTML(){ return `<div class="aviso">El ${esc(nombreCurso(K.curso))} no tiene alumnos en Evaluaciones EF. Agrégalos allá (pestaña Curso) y vuelve. <a href="${URL_EVALEF}" target="_blank" rel="noopener">Abrir Evaluaciones EF ↗</a></div>`; }
+
+/* ---------- Archivos: PDF con el encabezado oficial ---------- */
+async function cargarPdfmake(){ await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts); }
+/* La letra del PDF no trae emojis: se quitan para que no salgan cuadritos */
+const sinEmoji = (t)=> String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, "");
+async function cabPDF(asig, derecha){
+  if(!asig) asig = "Educación Física y Salud";
+  let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
+  const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, ajustes.enc4, asig ? asig.replace(/\.$/,"") + "." : ""].filter(x=>String(x||"").trim());
+  const cols = [];
+  if(escudo) cols.push({image:escudo, width:40, height:40});
+  cols.push({width:"*", margin:[escudo ? 4 : 0, 1, 0, 0], stack: lineas.map(l=>({text:l, fontSize:8, lineHeight:1.08}))});
+  if(derecha) cols.push({text:derecha, width:120, alignment:"right", fontSize:8, color:"#1f7fb0", bold:true});
+  return {columns:cols, columnGap:6, margin:[0,0,0,8]};
+}
+async function hacerPDF(def, nombre){
+  cargando(true, "Armando el PDF…");
+  try{
+    await cargarPdfmake();
+    def = Object.assign({pageSize:"LETTER", pageMargins:[40,34,40,40], defaultStyle:{font:"Roboto", fontSize:11, lineHeight:1.15},
+      info:{title:nombre, author:"Felipe Sanhueza Cárdenas", creator:"Colegio Juan Pablo Segundo", producer:"Colegio Juan Pablo Segundo"}}, def);
+    const blob = await new Promise((res, rej)=>{ try{ pdfMake.createPdf(def).getBlob(b=>res(new Blob([b], {type:"application/pdf"}))); }catch(e){ rej(e); } });
+    entregarArchivo(blob, nombre.replace(/[\\/:*?"<>|]+/g,"") + ".pdf");
+  }catch(e){ toast(e.message || "No se pudo crear el PDF", 4000); }
+  finally{ cargando(false); }
+}
+let archivoK = null;
+function entregarArchivo(blob, nombre){ archivoK = new File([blob], nombre, {type:blob.type}); $("#aTxt").textContent = "✓ " + nombre; abrirVentana("#vArchivo"); }
+$("#aCompartir").onclick = async ()=>{
+  if(!archivoK) return;
+  if(navigator.canShare && navigator.canShare({files:[archivoK]})){ try{ await navigator.share({files:[archivoK], title:archivoK.name}); return; }catch(e){ if(e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(archivoK); a.download = archivoK.name; document.body.appendChild(a); a.click(); a.remove();
+};
+const fmt1 = (n)=> n == null || isNaN(n) ? "—" : (Math.round(n*10)/10).toFixed(1).replace(".", ",");
+const leerNum = (v)=> { const n = parseFloat(String(v).replace(",", ".")); return isNaN(n) ? null : n; };
+
+/* ---------- Pantalla para proyectar ---------- */
+let proyAlCerrar = null, wakeLock = null;
+async function abrirProy(html, alCerrar){
+  $("#proyBody").innerHTML = html; $("#proy").className = "proy on"; proyAlCerrar = alCerrar || null;
+  try{ const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen || (()=>{})).call(el); }catch(e){}
+  try{ if(navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen"); }catch(e){}
+}
+function cerrarProy(){
+  $("#proy").className = "proy"; if(proyAlCerrar) proyAlCerrar(); proyAlCerrar = null;
+  try{ if(document.fullscreenElement) document.exitFullscreen(); else if(document.webkitFullscreenElement) document.webkitExitFullscreen(); }catch(e){}
+  try{ if(wakeLock){ wakeLock.release(); wakeLock = null; } }catch(e){}
+}
+$("#proyCerrar").onclick = cerrarProy;
+function beep(tipo){ const s = q.sonido; q.sonido = true; sonar(0); sonar(tipo); q.sonido = s; }
+
+/* =====================================================================
+   Catálogo
+   ===================================================================== */
+const MOMENTOS = [
+  {n:"01", et:"Antes de la clase", ico:"📋", tit:"Prepara tu material", des:"Fichas, escalas, papel técnico, cálculos mentales y tickets listos para imprimir.", h:[
+    ["fichas","📝","Fichas y guías con IA"],["escala","📏","Escala de notas"],["papel","📐","Generador de papel técnico"],["calculos","🧮","Cálculos mentales"],["tickets","🎟️","Duplicador de tickets"]]},
+  {n:"02", et:"En la sala", ico:"👥", tit:"Gestiona tu curso", des:"Ordena la sala, arma grupos y reparte la participación de forma justa.", h:[
+    ["plano","🪑","Plano de sala"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["reloj","⏱️","Temporizador, cronómetro e intervalos"],["quiz","▶️","Quiz en la pizarra"]]},
+  {n:"03", et:"Al evaluar", ico:"✅", tit:"Evalúa y califica", des:"Registra décimas, arma planillas y calcula promedios en segundos.", h:[
+    ["registro","📊","Registro de calificaciones","Evaluaciones EF ↗"],["decimas","➕","Registro de décimas"],["planillas","🗒️","Planillas rápidas"],["promedios","🧮","Calculadora de promedios"]]},
+  {n:"04", et:"Después de clases", ico:"✉️", tit:"Comunica y registra", des:"Redacta comunicaciones, anotaciones y el leccionario, y emite diplomas.", h:[
+    ["comunicacion","✉️","Redactar comunicaciones"],["anotacion","🖊️","Redactar anotaciones"],["leccionario","📒","Redactar leccionario"],["diplomas","🏅","Generador de diplomas"]]}
+];
+function pintarMomentos(){
+  $("#momentos").innerHTML = MOMENTOS.map(m=>`<div class="mom"><div class="et">${m.ico} ${m.n} · ${esc(m.et)}</div><h2>${esc(m.tit)}</h2><p>${esc(m.des)}</p>` +
+    m.h.map(([id, ico, nom, tag])=>`<button class="herr" data-h="${id}"><i>${ico}</i><span>${esc(nom)}</span>${tag?`<small>${esc(tag)}</small>`:""}<b>›</b></button>`).join("") + `</div>`).join("");
+}
+$("#momentos").addEventListener("click", e=>{ const b = e.target.closest(".herr"); if(b) abrirHerramienta(b.dataset.h); });
+const NOMBRES_H = {}; MOMENTOS.forEach(m=>m.h.forEach(([id,,nom])=>NOMBRES_H[id]=nom));
+let herrActual = null;
+function abrirHerramienta(id){
+  if(id === "fichas"){ ir("crear"); return; }
+  if(id === "registro"){ window.open(URL_EVALEF, "_blank"); toast("Abre Consolidado en Evaluaciones EF para ver los promedios"); return; }
+  if(id === "quiz"){ if(!fichas.length){ toast("Primero crea una ficha: el quiz usa sus preguntas"); ir("crear"); return; } ir("mis"); toast("Abre una ficha y toca “Quiz en la pizarra”", 3500); return; }
+  herrActual = id; ir("tool");
+}
+function pintarHerramienta(){
+  const id = herrActual, cont = $("#toolBody");
+  $("#topTit").textContent = NOMBRES_H[id] || "Herramienta";
+  $("#topSub").textContent = MOMENTOS.find(m=>m.h.some(h=>h[0]===id))?.et || "";
+  (HERR[id] || (()=>{ cont.innerHTML = ""; }))(cont);
+}
+
+/* =====================================================================
+   01 · ANTES DE LA CLASE
+   ===================================================================== */
+const HERR = {};
+
+/* Escala de notas: misma fórmula de Evaluaciones EF (exigencia 60%, aprobación 4,0) */
+function notaEscala(p, total, exig, min, max=7, aprob=4){
+  if(!total) return null; const corte = total*exig/100; let n;
+  if(p <= corte) n = min + (aprob-min)*(corte ? p/corte : 1); else n = aprob + (max-aprob)*((p-corte)/(total-corte || 1));
+  return Math.round(Math.min(max, Math.max(min, n))*10)/10;
+}
+HERR.escala = (c)=>{
+  const st_ = LS.get("escala", {total:30, exig:60, min:2, paso:1});
+  c.innerHTML = `<div class="card"><div class="fila2">
+    <label class="campo"><span>Puntaje total</span><input class="inp" id="eTot" inputmode="decimal" value="${st_.total}"></label>
+    <label class="campo"><span>Exigencia (%)</span><input class="inp" id="eEx" inputmode="numeric" value="${st_.exig}"></label></div>
+    <div class="fila2"><label class="campo"><span>Nota mínima</span><select class="inp" id="eMin"><option value="1">1,0</option><option value="2">2,0</option></select></label>
+    <label class="campo"><span>De a</span><select class="inp" id="ePaso"><option value="1">1 punto</option><option value="0.5">0,5 punto</option></select></label></div>
+    <p class="nota" id="eRes" style="margin:0"></p></div>
+    <div class="card"><div class="notas-grid" id="eGrid"></div></div>
+    <button class="btn pri full" id="ePdf">🖨️ Descargar PDF</button>`;
+  $("#eMin").value = st_.min; $("#ePaso").value = st_.paso;
+  const leer = ()=>({total:Math.max(1, Math.min(400, leerNum($("#eTot").value)||0)), exig:Math.max(10, Math.min(100, leerNum($("#eEx").value)||60)), min:+$("#eMin").value, paso:+$("#ePaso").value});
+  const filas = (s)=>{ const out = []; for(let p=0; p<=s.total+1e-9; p+=s.paso) out.push([Math.round(p*10)/10, notaEscala(p, s.total, s.exig, s.min)]); return out; };
+  const pintar = ()=>{
+    const s = leer(); LS.set("escala", s);
+    $("#eRes").innerHTML = `Nota 4,0 con <b>${fmt1(s.total*s.exig/100)}</b> puntos · Nota mínima ${fmt1(s.min)} · Máxima 7,0`;
+    $("#eGrid").innerHTML = filas(s).map(([p,n])=>`<div class="${n<4?"r":""}"><span>${String(p).replace(".",",")} pts</span><b>${fmt1(n)}</b></div>`).join("");
+  };
+  ["eTot","eEx","eMin","ePaso"].forEach(i=> $("#"+i).addEventListener("input", pintar));
+  pintar();
+  $("#ePdf").onclick = async ()=>{
+    const s = leer(), fs = filas(s), porCol = Math.ceil(fs.length / 4), cols = [];
+    for(let k=0;k<4;k++){ const parte = fs.slice(k*porCol, (k+1)*porCol); if(!parte.length) continue;
+      cols.push({width:"*", table:{headerRows:1, widths:["*","*"], body:[[{text:"Puntaje", bold:true, fillColor:"#e4f0f8"},{text:"Nota", bold:true, fillColor:"#e4f0f8"}]].concat(parte.map(([p,n])=>[String(p).replace(".",","), {text:fmt1(n), bold:true, color:n<4?"#b8392e":"#111"}]))},
+        layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", paddingTop:()=>2, paddingBottom:()=>2}, fontSize:10}); }
+    await hacerPDF({content:[await cabPDF(""), {text:"Escala de notas", fontSize:17, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,4]},
+      {text:`Puntaje total: ${String(s.total).replace(".",",")}   ·   Exigencia: ${s.exig}%   ·   Nota 4,0 con ${fmt1(s.total*s.exig/100)} pts   ·   Mínima ${fmt1(s.min)}`, alignment:"center", fontSize:10, margin:[0,0,0,10]},
+      {columns:cols, columnGap:10}]}, `Escala de notas ${s.total} pts`);
+  };
+};
+
+/* Papel técnico */
+HERR.papel = (c)=>{
+  c.innerHTML = `<div class="card"><label class="campo"><span>Tipo de papel</span><select class="inp" id="pTipo">
+      <option value="cuad5">Cuadriculado 5 mm</option><option value="cuad7">Cuadriculado 7 mm</option><option value="cuad10">Cuadriculado 1 cm</option>
+      <option value="puntos">Puntos (5 mm)</option><option value="mili">Milimetrado</option><option value="lineas">Líneas (8 mm)</option><option value="caligrafia">Caligrafía (doble línea)</option><option value="cartesiano">Plano cartesiano</option></select></label>
+    <div class="fila2"><label class="campo"><span>Hojas</span><select class="inp" id="pHojas"><option>1</option><option>2</option><option>5</option><option>10</option></select></label>
+    <label class="campo"><span>Encabezado</span><select class="inp" id="pCab"><option value="1">Con encabezado y nombre</option><option value="0">Solo el papel</option></select></label></div></div>
+    <button class="btn pri full" id="pPdf">🖨️ Descargar PDF</button>`;
+  $("#pPdf").onclick = async ()=>{
+    const tipo = $("#pTipo").value, hojas = +$("#pHojas").value, conCab = $("#pCab").value === "1";
+    const MM = 2.83465, W = 532, H = conCab ? 640 : 718, items = [];
+    const lin = (x1,y1,x2,y2,w,col)=>({type:"line", x1, y1, x2, y2, lineWidth:w, lineColor:col});
+    const dib = [];
+    if(tipo.startsWith("cuad") || tipo === "mili" || tipo === "cartesiano"){
+      const paso = (tipo === "mili" ? 1 : tipo === "cuad7" ? 7 : tipo === "cuad10" ? 10 : 5) * MM;
+      let k = 0; for(let x=0; x<=W+0.1; x+=paso, k++) dib.push(lin(x,0,x,Math.floor(H/paso)*paso, tipo==="mili" ? (k%10===0?0.8:k%5===0?0.45:0.2) : 0.35, tipo==="mili" ? "#e08a5a" : "#9fb9c9"));
+      k = 0; for(let y=0; y<=H+0.1; y+=paso, k++) dib.push(lin(0,y,Math.floor(W/paso)*paso,y, tipo==="mili" ? (k%10===0?0.8:k%5===0?0.45:0.2) : 0.35, tipo==="mili" ? "#e08a5a" : "#9fb9c9"));
+      if(tipo === "cartesiano"){ const cx = Math.round(W/2/paso)*paso, cy = Math.round(H/2/paso)*paso; dib.push(lin(cx,0,cx,Math.floor(H/paso)*paso,1.4,"#111"), lin(0,cy,Math.floor(W/paso)*paso,cy,1.4,"#111")); }
+    } else if(tipo === "puntos"){
+      const paso = 5*MM; for(let y=0; y<=H; y+=paso) for(let x=0; x<=W; x+=paso) dib.push({type:"ellipse", x, y, r1:0.7, r2:0.7, color:"#7c97a8"});
+    } else if(tipo === "lineas"){ for(let y=8*MM; y<=H; y+=8*MM) dib.push(lin(0,y,W,y,0.5,"#8aa7b8")); }
+    else { for(let y=12*MM; y<=H; y+=14*MM){ dib.push(lin(0,y,W,y,0.6,"#5b7f94"), lin(0,y-4*MM,W,y-4*MM,0.35,"#c0d2dc"), lin(0,y-8*MM,W,y-8*MM,0.35,"#c0d2dc")); } }
+    const cab = conCab ? await cabPDF("") : null;
+    for(let h=0; h<hojas; h++){
+      const pag = [];
+      if(cab) pag.push(cab, {text:"Nombre: ________________________________________   Curso: __________   Fecha: __________", fontSize:9.5, margin:[0,0,0,10]});
+      pag.push({canvas:dib});
+      items.push({stack:pag, pageBreak: h ? "before" : undefined});
+    }
+    await hacerPDF({content:items}, "Papel " + $("#pTipo").selectedOptions[0].text);
+  };
+};
+
+/* Cálculos mentales */
+HERR.calculos = (c)=>{
+  const s = LS.get("calculos", {ops:["+","-"], hasta:20, cant:30});
+  c.innerHTML = `<div class="card"><label class="campo"><span>Operaciones</span></label><div class="chips" id="cOps">${["+","-","×","÷"].map(o=>`<button data-o="${o}" style="${s.ops.includes(o)?"background:var(--azul);color:#fff;border-color:var(--azul)":""}">${o==="+"?"Suma":o==="-"?"Resta":o==="×"?"Multiplicación":"División"}</button>`).join("")}</div>
+    <div class="fila2"><label class="campo"><span>Números hasta</span><select class="inp" id="cHasta"><option>10</option><option>20</option><option>50</option><option>100</option><option>1000</option></select></label>
+    <label class="campo"><span>Cantidad</span><select class="inp" id="cCant"><option>20</option><option>30</option><option>40</option><option>60</option></select></label></div>
+    <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="cPauta" checked> Agregar hoja con respuestas</label></label></div>
+    <button class="btn pri full" id="cPdf">🖨️ Descargar PDF</button>`;
+  $("#cHasta").value = s.hasta; $("#cCant").value = s.cant;
+  $("#cOps").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const o = b.dataset.o; s.ops = s.ops.includes(o) ? s.ops.filter(x=>x!==o) : s.ops.concat(o); if(!s.ops.length) s.ops = [o]; LS.set("calculos", s); HERR.calculos(c); };
+  $("#cPdf").onclick = async ()=>{
+    s.hasta = +$("#cHasta").value; s.cant = +$("#cCant").value; LS.set("calculos", s);
+    const r = rng(Date.now() & 0xffffffff), ent = (a,b)=> a + Math.floor(r()*(b-a+1)), ej = [];
+    for(let i=0;i<s.cant;i++){
+      const o = s.ops[ent(0, s.ops.length-1)], N = s.hasta; let a, b, res;
+      if(o === "+"){ a = ent(0, N); b = ent(0, N - a); res = a + b; }
+      else if(o === "-"){ a = ent(0, N); b = ent(0, a); res = a - b; }
+      else if(o === "×"){ const t = N <= 20 ? 5 : 10; a = ent(1, Math.min(t, N)); b = ent(1, Math.max(1, Math.min(10, Math.floor(N/a)))); res = a*b; }
+      else { const t = N <= 20 ? 5 : 10; b = ent(1, Math.min(t, N)); res = ent(0, Math.max(0, Math.min(10, Math.floor(N/b)))); a = b*res; }
+      ej.push({t:`${a} ${o} ${b} =`, res});
+    }
+    const col = (lista, conRes, ini)=> ({width:"*", stack: lista.map((x,i)=>({text:[{text:`${ini+i+1}) `, bold:true, color:"#1f7fb0"}, x.t + " ", conRes ? {text:String(x.res), bold:true, color:"#1e6b49"} : "______"], fontSize:13, margin:[0,0,0,10]}))});
+    const tres = (conRes)=>{ const n = Math.ceil(ej.length/3); return {columns:[0,1,2].map(k=>col(ej.slice(k*n,(k+1)*n), conRes, k*n)), columnGap:12}; };
+    const cab = await cabPDF("");
+    const content = [cab, {text:"Cálculos mentales", fontSize:17, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,6]},
+      {text:"Nombre: ________________________________________   Curso: __________   Fecha: __________", fontSize:9.5, margin:[0,0,0,12]}, tres(false)];
+    if($("#cPauta").checked) content.push({stack:[cab, {text:"Cálculos mentales · Respuestas", fontSize:15, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,12]}, tres(true)], pageBreak:"before"});
+    await hacerPDF({content}, "Cálculos mentales");
+  };
+};
+
+/* Duplicador de tickets */
+HERR.tickets = (c)=>{
+  const s = LS.get("ticket", {tit:"Ticket de salida", txt:"1. ¿Qué aprendí hoy?\n\n2. ¿Qué me costó más?\n\n3. ¿Cómo me sentí en la clase?\n(   ) Bien      (   ) Más o menos      (   ) Me costó", por:4});
+  c.innerHTML = `<div class="card"><label class="campo"><span>Título</span><input class="inp" id="tTit" value="${esc(s.tit)}"></label>
+    <label class="campo"><span>Contenido</span><textarea class="inp" id="tTxt" style="min-height:150px">${esc(s.txt)}</textarea></label>
+    <label class="campo"><span>Copias por hoja</span><div class="seg" id="tPor">${[2,4,6,8].map(n=>`<button data-n="${n}" class="${n===s.por?"on":""}">${n}</button>`).join("")}</div></label>
+    <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="tNom" checked> Línea para nombre y curso</label></label></div>
+    <button class="btn pri full" id="tPdf">🖨️ Descargar PDF</button>`;
+  $("#tPor").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; s.por = +b.dataset.n; $$("#tPor button").forEach(x=>x.classList.toggle("on", x===b)); };
+  $("#tPdf").onclick = async ()=>{
+    s.tit = $("#tTit").value; s.txt = $("#tTxt").value; LS.set("ticket", s);
+    const filas = s.por/2, alto = (712 / filas) - 6, nom = $("#tNom").checked;
+    let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
+    const t = {stack:[{columns:[escudo ? {image:escudo, width:20, height:20} : {text:"", width:0}, {text:sinEmoji(s.tit), bold:true, fontSize:s.por>4?11:13, color:"#0f3a52", margin:[4,3,0,0]}]},
+      nom ? {text:"Nombre: ___________________________  Curso: ______", fontSize:8, margin:[0,5,0,5]} : {text:"", margin:[0,4,0,0]},
+      {text:sinEmoji(s.txt), fontSize: s.por>4 ? 9.5 : 11}], margin:[4,4,4,4]};
+    const body = []; for(let f=0; f<filas; f++) body.push([JSON.parse(JSON.stringify(t)), JSON.parse(JSON.stringify(t))]);
+    await hacerPDF({pageMargins:[30,34,30,30], content:[{table:{widths:["*","*"], heights:alto, body, dontBreakRows:true},
+      layout:{hLineWidth:()=>0.8, vLineWidth:()=>0.8, hLineColor:()=>"#888", vLineColor:()=>"#888", hLineStyle:()=>({dash:{length:4, space:3}}), vLineStyle:()=>({dash:{length:4, space:3}}), paddingLeft:()=>6, paddingRight:()=>6, paddingTop:()=>6, paddingBottom:()=>6}}]}, s.tit + " x" + s.por);
+  };
+};
+
+/* =====================================================================
+   02 · EN LA SALA
+   ===================================================================== */
+const COL_G = ["#e21b3c","#1368ce","#d89e00","#26890c","#864cbf","#0aa3a3","#d1495b","#3d5a80","#e07a1f","#2a9d8f"];
+const ausentes = {}; // por curso, solo durante la sesión
+function alumnosPresentes(){ const a = ausentes[K.curso] || new Set(); return nomina().filter(n=>!a.has(n)); }
+function asistenciaHTML(){
+  const a = ausentes[K.curso] || new Set();
+  return `<p class="nota" style="margin:4px 0 0">Toca a quien esté ausente:</p><div class="alumnos" id="kAlum">${nomina().map(n=>`<button class="${a.has(n)?"aus":""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>`;
+}
+function activarAsistencia(alCambiar){
+  const c = $("#kAlum"); if(!c) return;
+  c.onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const a = ausentes[K.curso] = ausentes[K.curso] || new Set(); const n = b.dataset.n;
+    a.has(n) ? a.delete(n) : a.add(n); b.classList.toggle("aus", a.has(n)); if(alCambiar) alCambiar(); };
+}
+
+/* Plano de sala */
+HERR.plano = (c)=>{
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina(); const p = K.kit.planos[K.curso] || {filas:5, cols:6, puestos:null};
+    if(!p.puestos || p.puestos.length !== p.filas*p.cols){ const v = Array(p.filas*p.cols).fill(""); al.forEach((n,i)=>{ if(i < v.length) v[i] = n; }); p.puestos = v; }
+    K.kit.planos[K.curso] = p;
+    const sinPuesto = al.filter(n=>!p.puestos.includes(n));
+    c.innerHTML = cursosHTML() + (al.length ? `<div class="card">
+      <div class="fila2"><label class="campo"><span>Filas</span><select class="inp" id="plF">${[3,4,5,6,7,8].map(n=>`<option ${n===p.filas?"selected":""}>${n}</option>`).join("")}</select></label>
+      <label class="campo"><span>Puestos por fila</span><select class="inp" id="plC">${[4,5,6,7,8].map(n=>`<option ${n===p.cols?"selected":""}>${n}</option>`).join("")}</select></label></div>
+      <div class="fila2"><button class="btn sec" id="plAzar">🔀 Al azar</button><button class="btn sec" id="plLista">🔤 Orden de lista</button></div>
+      <p class="nota">Toca dos puestos para cambiarlos de lugar.</p>
+      <div class="pizarra-et">PIZARRA</div><div class="plano" id="plGrid" style="grid-template-columns:repeat(${p.cols},1fr)">${p.puestos.map((n,i)=>{ const pz = String(n||"").trim().split(/\s+/); return `<div class="asiento ${n?"":"vacio"}" data-i="${i}">${n ? `<span>${esc(pz[0])}</span><span>${esc(pz.slice(1).join(" "))}</span>` : "—"}</div>`; }).join("")}</div>
+      ${sinPuesto.length ? `<div class="aviso" style="margin-top:10px">Sin puesto (agrega filas o puestos): ${sinPuesto.map(esc).join(", ")}</div>` : ""}</div>
+      <button class="btn pri full" id="plPdf">🖨️ Descargar PDF</button>` : sinAlumnosHTML());
+    activarCursos(pintar);
+    if(!al.length) return;
+    const reorden = (lista)=>{ const v = Array(p.filas*p.cols).fill(""); lista.forEach((n,i)=>{ if(i < v.length) v[i] = n; }); p.puestos = v; guardarKit(); pintar(); };
+    $("#plF").onchange = ()=>{ p.filas = +$("#plF").value; p.puestos = null; guardarKit(); pintar(); };
+    $("#plC").onchange = ()=>{ p.cols = +$("#plC").value; p.puestos = null; guardarKit(); pintar(); };
+    $("#plAzar").onclick = ()=> reorden(barajar(al, Date.now() & 0xffffffff));
+    $("#plLista").onclick = ()=> reorden(al.slice());
+    let sel = null;
+    $("#plGrid").onclick = e=>{
+      const d = e.target.closest(".asiento"); if(!d) return; const i = +d.dataset.i;
+      if(sel === null){ sel = i; d.classList.add("sel"); return; }
+      if(sel !== i){ [p.puestos[sel], p.puestos[i]] = [p.puestos[i], p.puestos[sel]]; guardarKit(); }
+      sel = null; pintar();
+    };
+    $("#plPdf").onclick = async ()=>{
+      const body = []; for(let f=0; f<p.filas; f++) body.push(p.puestos.slice(f*p.cols, (f+1)*p.cols).map(n=>({text:n||"", alignment:"center", fontSize:9.5, margin:[0,12,0,12], fillColor:n?"#eef5fa":"#ffffff"})));
+      await hacerPDF({pageOrientation:"landscape", content:[await cabPDF("", nombreCurso(K.curso)), {text:`Plano de sala · ${nombreCurso(K.curso)}`, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,8]},
+        {table:{widths:["*"], body:[[{text:"PIZARRA", bold:true, color:"#fff", fillColor:"#1f5f45", alignment:"center"}]]}, layout:"noBorders", margin:[0,0,0,10]},
+        {table:{widths:Array(p.cols).fill("*"), body}, layout:{hLineWidth:()=>4, vLineWidth:()=>4, hLineColor:()=>"#fff", vLineColor:()=>"#fff", fillColor:()=>"#eef5fa", paddingLeft:()=>3, paddingRight:()=>3}}]}, `Plano de sala ${nombreCurso(K.curso)}`);
+    };
+  };
+  pintar();
+};
+
+/* Generador de grupos */
+HERR.grupos = (c)=>{
+  let res = null;
+  const s = LS.get("gruposCfg", {modo:"n", n:4});
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina();
+    c.innerHTML = cursosHTML() + (al.length ? `<div class="card">
+      <div class="seg" id="gModo"><button data-m="n" class="${s.modo==="n"?"on":""}">Cantidad de grupos</button><button data-m="t" class="${s.modo==="t"?"on":""}">Integrantes por grupo</button></div>
+      <label class="campo" style="margin-top:10px"><span id="gEt">${s.modo==="n"?"Grupos":"Integrantes"}</span><select class="inp" id="gN">${Array.from({length:11},(_,i)=>i+2).map(n=>`<option ${n===s.n?"selected":""}>${n}</option>`).join("")}</select></label>
+      ${asistenciaHTML()}</div>
+      <div class="fila2"><button class="btn pri" id="gArmar">🧩 Armar grupos</button><button class="btn sec" id="gProy" ${res?"":"disabled"}>📺 Proyectar</button></div>
+      <div class="grupos" id="gRes">${res ? gruposHTML(res) : ""}</div>
+      ${res ? `<div class="fila2" style="margin-top:10px"><button class="btn sec" id="gCopiar">📋 Copiar texto</button><button class="btn sec" id="gPdf">🖨️ PDF</button></div>` : ""}` : sinAlumnosHTML());
+    activarCursos(()=>{ res = null; pintar(); });
+    if(!al.length) return;
+    activarAsistencia();
+    $("#gModo").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; s.modo = b.dataset.m; LS.set("gruposCfg", s); pintar(); };
+    $("#gN").onchange = ()=>{ s.n = +$("#gN").value; LS.set("gruposCfg", s); };
+    $("#gArmar").onclick = ()=>{
+      const pres = barajar(alumnosPresentes(), Date.now() & 0xffffffff); if(!pres.length){ toast("No hay alumnos presentes"); return; }
+      const ng = Math.max(1, Math.min(pres.length, s.modo === "n" ? s.n : Math.ceil(pres.length / s.n)));
+      res = Array.from({length:ng}, ()=>[]); pres.forEach((n,i)=> res[i % ng].push(n)); pintar();
+    };
+    if(res){
+      $("#gProy").onclick = ()=> abrirProy(`<div class="reloj-et">${esc(nombreCurso(K.curso))} · ${res.length} grupos</div><div class="grupos">${gruposHTML(res)}</div>`);
+      $("#gCopiar").onclick = async ()=> toast(await copiar(res.map((g,i)=>`Grupo ${i+1}: ${g.join(", ")}`).join("\n")) ? "Grupos copiados ✓" : "No se pudo copiar");
+      $("#gPdf").onclick = async ()=> hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), {text:`Grupos · ${nombreCurso(K.curso)}`, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,10]},
+        {columns:[0,1].map(k=>({width:"*", stack: res.filter((_,i)=>i%2===k).map((g)=>{ const i = res.indexOf(g); return {stack:[{text:`Grupo ${i+1}`, bold:true, color:COL_G[i%COL_G.length], fontSize:13}, {ul:g, margin:[0,2,0,10]}], unbreakable:true}; })})), columnGap:20}]}, `Grupos ${nombreCurso(K.curso)}`);
+    }
+  };
+  pintar();
+};
+function gruposHTML(res){ return res.map((g,i)=>`<div class="grupo" style="background:${COL_G[i%COL_G.length]}"><b>Grupo ${i+1}</b><div>${g.map(esc).join("<br>")}</div></div>`).join(""); }
+
+/* Ruleta de nombres */
+HERR.ruleta = (c)=>{
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina();
+    c.innerHTML = cursosHTML() + (al.length ? `<div class="card">${asistenciaHTML()}
+      <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="rSacar" checked> Sacar de la ruleta a quien ya salió</label></label></div>
+      <button class="btn pri full" id="rAbrir">🎡 Abrir ruleta</button>` : sinAlumnosHTML());
+    activarCursos(pintar);
+    if(!al.length) return;
+    activarAsistencia();
+    $("#rAbrir").onclick = ()=> abrirRuleta(alumnosPresentes(), $("#rSacar").checked);
+  };
+  pintar();
+};
+function abrirRuleta(nombres, sacar){
+  let lista = nombres.slice(), ang = 0, girando = false;
+  abrirProy(`<div class="reloj-et">${esc(nombreCurso(K.curso))}</div><div class="ruleta-wrap"><div class="flecha"></div><canvas id="rCan" width="900" height="900"></canvas></div>
+    <div class="elegido" id="rEleg"></div><div class="reloj-btns"><button class="btn oro" id="rGirar">🎡 Girar</button><button class="btn sec" id="rReset">↺ Todos de nuevo</button></div>`);
+  const cv = $("#rCan"), cx = cv.getContext("2d");
+  const dibujar = ()=>{
+    const n = Math.max(1, lista.length), R = 440, paso = 2*Math.PI/n;
+    cx.clearRect(0,0,900,900); cx.save(); cx.translate(450,450); cx.rotate(ang);
+    for(let i=0;i<n;i++){
+      cx.beginPath(); cx.moveTo(0,0); cx.arc(0,0,R,i*paso,(i+1)*paso); cx.closePath(); cx.fillStyle = lista.length ? COL_G[i%COL_G.length] : "#456"; cx.fill();
+      cx.strokeStyle = "rgba(255,255,255,.6)"; cx.lineWidth = 2; cx.stroke();
+      cx.save(); cx.rotate(i*paso + paso/2); cx.fillStyle = "#fff"; cx.textAlign = "right"; cx.textBaseline = "middle";
+      const fs = Math.max(14, Math.min(34, 900/n)); cx.font = `800 ${fs}px -apple-system, Segoe UI, Roboto, Arial`;
+      const t = lista.length ? lista[i] : "¡Ya salieron todos!"; cx.fillText(t.length > 22 ? t.slice(0,21) + "…" : t, R - 18, 0); cx.restore();
+    }
+    cx.restore(); cx.beginPath(); cx.arc(450,450,46,0,2*Math.PI); cx.fillStyle = "#0f2f45"; cx.fill(); cx.strokeStyle = "#fff"; cx.lineWidth = 5; cx.stroke();
+  };
+  dibujar();
+  $("#rGirar").onclick = ()=>{
+    if(girando || !lista.length) return; girando = true; $("#rEleg").textContent = "";
+    const ini = ang, extra = 8*Math.PI + Math.random()*2*Math.PI, dur = 4200, t0 = performance.now(); let ultimo = -1;
+    const n = lista.length, paso = 2*Math.PI/n;
+    const anim = (t)=>{
+      const k = Math.min(1, (t - t0)/dur), e = 1 - Math.pow(1-k, 3); ang = ini + extra*e; dibujar();
+      const idx = Math.floor((((-Math.PI/2 - ang) % (2*Math.PI)) + 4*Math.PI) % (2*Math.PI) / paso);
+      if(idx !== ultimo){ ultimo = idx; beep("tic"); }
+      if(k < 1) requestAnimationFrame(anim);
+      else { girando = false; const nom = lista[idx]; $("#rEleg").textContent = "🎉 " + nom; beep("fin");
+        if(sacar) setTimeout(()=>{ lista.splice(idx,1); dibujar(); }, 1600); }
+    };
+    requestAnimationFrame(anim);
+  };
+  $("#rReset").onclick = ()=>{ lista = nombres.slice(); $("#rEleg").textContent = ""; dibujar(); };
+}
+
+/* Temporizador, cronómetro e intervalos (versión completa del reloj del quiz) */
+HERR.reloj = (c)=>{
+  const s = LS.get("reloj", {min:5, seg:0, tr:40, de:20, ro:8});
+  c.innerHTML = `<div class="card"><h2>⏳ Temporizador</h2><div class="chips" id="tmPre">${[1,2,3,5,10,15].map(m=>`<button data-m="${m}">${m} min</button>`).join("")}</div>
+      <div class="fila2"><label class="campo"><span>Minutos</span><input class="inp" id="tmMin" inputmode="numeric" value="${s.min}"></label><label class="campo"><span>Segundos</span><input class="inp" id="tmSeg" inputmode="numeric" value="${s.seg}"></label></div>
+      <button class="btn pri full" id="tmIr">▶️ Iniciar temporizador</button></div>
+    <div class="card"><h2>⏱️ Cronómetro</h2><p class="nota" style="margin-top:0">Con vueltas: ideal para test de carrera o circuitos.</p><button class="btn pri full" id="crIr">▶️ Abrir cronómetro</button></div>
+    <div class="card"><h2>🔁 Intervalos</h2><p class="nota" style="margin-top:0">Trabajo y descanso por rondas, con aviso sonoro (circuitos, tabata, estaciones).</p>
+      <div class="fila2"><label class="campo"><span>Trabajo (s)</span><input class="inp" id="inTr" inputmode="numeric" value="${s.tr}"></label><label class="campo"><span>Descanso (s)</span><input class="inp" id="inDe" inputmode="numeric" value="${s.de}"></label></div>
+      <label class="campo"><span>Rondas</span><input class="inp" id="inRo" inputmode="numeric" value="${s.ro}"></label>
+      <button class="btn pri full" id="inIr">▶️ Iniciar intervalos</button></div>`;
+  const guardar = ()=>{ s.min = +$("#tmMin").value||0; s.seg = +$("#tmSeg").value||0; s.tr = +$("#inTr").value||30; s.de = +$("#inDe").value||0; s.ro = +$("#inRo").value||1; LS.set("reloj", s); };
+  $("#tmPre").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; $("#tmMin").value = b.dataset.m; $("#tmSeg").value = 0; };
+  $("#tmIr").onclick = ()=>{ guardar(); const t = s.min*60 + s.seg; if(t > 0) relojCuenta([{et:"Temporizador", seg:t}]); };
+  $("#inIr").onclick = ()=>{ guardar(); const f = []; for(let r=1; r<=s.ro; r++){ f.push({et:`Trabajo · ronda ${r} de ${s.ro}`, seg:s.tr, cls:"trabajo"}); if(s.de > 0 && r < s.ro) f.push({et:`Descanso · ronda ${r} de ${s.ro}`, seg:s.de, cls:"descanso"}); } relojCuenta(f); };
+  $("#crIr").onclick = cronometro;
+};
+const mmss = (t)=>{ t = Math.max(0, Math.ceil(t)); return String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0"); };
+function relojCuenta(fases){
+  let i = 0, fin = 0, pausa = null, id = null;
+  abrirProy(`<div class="reloj-et" id="rlEt"></div><div class="reloj-big" id="rlT"></div><div class="reloj-btns"><button class="btn oro" id="rlP">⏸ Pausa</button><button class="btn sec" id="rlR">↺ Reiniciar</button></div>`, ()=>clearInterval(id));
+  const fase = ()=>{ const f = fases[i]; $("#proy").className = "proy on " + (f.cls||""); $("#rlEt").textContent = f.et; fin = Date.now() + f.seg*1000; pausa = null; tick(); };
+  const tick = ()=>{
+    const rest = pausa != null ? pausa : (fin - Date.now())/1000; $("#rlT").textContent = mmss(rest);
+    const r = Math.ceil(rest); if(pausa == null && r <= 3 && r > 0 && r !== tick._u){ tick._u = r; beep("tic"); }
+    if(pausa == null && rest <= 0){ beep("fin"); i++; if(i < fases.length) fase(); else { clearInterval(id); $("#rlEt").textContent = "¡Tiempo!"; $("#rlT").textContent = "00:00"; $("#proy").className = "proy on descanso"; } }
+  };
+  $("#rlP").onclick = ()=>{ if(pausa == null){ pausa = Math.max(0,(fin - Date.now())/1000); $("#rlP").textContent = "▶️ Seguir"; } else { fin = Date.now() + pausa*1000; pausa = null; $("#rlP").textContent = "⏸ Pausa"; } };
+  $("#rlR").onclick = ()=>{ i = 0; $("#rlP").textContent = "⏸ Pausa"; clearInterval(id); id = setInterval(tick, 200); fase(); };
+  beep(0); fase(); id = setInterval(tick, 200);
+}
+function cronometro(){
+  let t0 = null, acum = 0, id = null; const vueltas = [];
+  const ahora = ()=> acum + (t0 ? (Date.now() - t0) : 0);
+  const fmt = (ms)=>{ const s = ms/1000; return String(Math.floor(s/60)).padStart(2,"0") + ":" + (s%60).toFixed(1).padStart(4,"0").replace(".", ","); };
+  abrirProy(`<div class="reloj-et">Cronómetro</div><div class="reloj-big" id="crT">00:00,0</div><div class="reloj-btns"><button class="btn oro" id="crP">▶️ Partir</button><button class="btn sec" id="crV">🏁 Vuelta</button><button class="btn sec" id="crR">↺ Cero</button></div><div class="vueltas" id="crL"></div>`, ()=>clearInterval(id));
+  id = setInterval(()=>{ $("#crT").textContent = fmt(ahora()); }, 100);
+  $("#crP").onclick = ()=>{ if(t0){ acum = ahora(); t0 = null; $("#crP").textContent = "▶️ Seguir"; } else { t0 = Date.now(); $("#crP").textContent = "⏸ Detener"; beep(0); } };
+  $("#crV").onclick = ()=>{ if(!t0) return; const v = ahora(); const prev = vueltas.length ? vueltas[vueltas.length-1] : 0; vueltas.push(v); beep("tic");
+    $("#crL").innerHTML = vueltas.map((x,i)=>`Vuelta ${i+1}: <b>${fmt(x - (i ? vueltas[i-1] : 0))}</b> · total ${fmt(x)}`).reverse().join("<br>"); void prev; };
+  $("#crR").onclick = ()=>{ t0 = null; acum = 0; vueltas.length = 0; $("#crL").innerHTML = ""; $("#crP").textContent = "▶️ Partir"; };
+}
+
+/* =====================================================================
+   03 · AL EVALUAR
+   ===================================================================== */
+/* Registro de décimas */
+HERR.decimas = (c)=>{
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina(); const d = K.kit.decimas[K.curso] = K.kit.decimas[K.curso] || {};
+    const tot = (n)=> (d[n]||[]).reduce((s,x)=>s+x.v,0);
+    c.innerHTML = cursosHTML() + (al.length ? `<div class="card"><label class="campo"><span>Motivo (opcional)</span><input class="inp" id="dMot" placeholder="Ej: participación, trabajo en equipo"></label>
+      <p class="nota" style="margin-top:0">Toca +0,1 o +0,2 junto al nombre. Mantén presionado el total para deshacer el último.</p>
+      ${al.map(n=>`<div class="dec-fila" data-n="${esc(n)}"><span class="nom">${esc(n)}</span><span class="tot" title="Deshacer">${tot(n) ? "+" + fmt1(tot(n)) : ""}</span><button data-v="0.1">+0,1</button><button data-v="0.2">+0,2</button></div>`).join("")}</div>
+      <div class="fila2"><button class="btn pri" id="dPdf">🖨️ PDF</button><button class="btn peligro" id="dCero">Reiniciar curso</button></div>` : sinAlumnosHTML());
+    activarCursos(pintar);
+    if(!al.length) return;
+    c.querySelectorAll(".dec-fila").forEach(f=>{
+      const n = f.dataset.n;
+      f.querySelectorAll("button").forEach(b=> b.onclick = ()=>{ (d[n] = d[n] || []).push({v:+b.dataset.v, m:$("#dMot").value.trim(), f:hoyTxt()}); guardarKit(); f.querySelector(".tot").textContent = "+" + fmt1(tot(n)); beep("tic"); });
+      let tm = null; const t = f.querySelector(".tot");
+      const quitar = ()=>{ if(d[n] && d[n].length){ d[n].pop(); guardarKit(); t.textContent = tot(n) ? "+" + fmt1(tot(n)) : ""; toast("Se quitó la última décima de " + n); } };
+      t.addEventListener("touchstart", ()=>{ tm = setTimeout(quitar, 600); }, {passive:true}); t.addEventListener("touchend", ()=>clearTimeout(tm));
+      t.addEventListener("contextmenu", e=>{ e.preventDefault(); quitar(); });
+    });
+    $("#dCero").onclick = ()=>{ if(confirm(`¿Borrar todas las décimas del ${nombreCurso(K.curso)}?`)){ K.kit.decimas[K.curso] = {}; guardarKit(); pintar(); } };
+    $("#dPdf").onclick = async ()=>{
+      const body = [[{text:"N°", bold:true},{text:"Estudiante", bold:true},{text:"Décimas", bold:true},{text:"Detalle", bold:true}]].concat(al.map((n,i)=>[String(i+1), n, {text: tot(n) ? "+" + fmt1(tot(n)) : "", bold:true, color:"#1e6b49"}, {text:(d[n]||[]).map(x=>`+${fmt1(x.v)}${x.m?" "+sinEmoji(x.m):""} (${x.f})`).join("; "), fontSize:8}]));
+      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), {text:`Registro de décimas · ${nombreCurso(K.curso)}`, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,10]},
+        {table:{headerRows:1, widths:[22,"*",50,"*"], body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r===0 ? "#e4f0f8" : null}, fontSize:10}]}, `Décimas ${nombreCurso(K.curso)}`);
+    };
+  };
+  pintar();
+};
+
+/* Planillas rápidas */
+HERR.planillas = (c)=>{
+  const s = LS.get("planilla", {tit:"Registro de clases", cols:"", n:8, horiz:true});
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    c.innerHTML = cursosHTML() + `<div class="card"><label class="campo"><span>Título</span><input class="inp" id="plaT" value="${esc(s.tit)}"></label>
+      <label class="campo"><span>Columnas con nombre (opcional, separadas por coma)</span><input class="inp" id="plaC" value="${esc(s.cols)}" placeholder="Ej: 04-12, 06-12, 11-12, Nota"></label>
+      <div class="fila2"><label class="campo"><span>Columnas vacías</span><select class="inp" id="plaN">${[0,4,6,8,10,12,15,20].map(n=>`<option ${n===s.n?"selected":""}>${n}</option>`).join("")}</select></label>
+      <label class="campo"><span>Hoja</span><select class="inp" id="plaH"><option value="1">Horizontal</option><option value="0">Vertical</option></select></label></div>
+      <p class="nota" style="margin:0">${nomina().length} alumnos del ${esc(nombreCurso(K.curso))}.</p></div>
+      <button class="btn pri full" id="plaPdf">🖨️ Descargar PDF</button>`;
+    $("#plaH").value = s.horiz ? "1" : "0";
+    activarCursos(pintar);
+    $("#plaPdf").onclick = async ()=>{
+      s.tit = $("#plaT").value; s.cols = $("#plaC").value; s.n = +$("#plaN").value; s.horiz = $("#plaH").value === "1"; LS.set("planilla", s);
+      const al = nomina(); if(!al.length){ toast("Este curso no tiene alumnos"); return; }
+      const nombradas = s.cols.split(",").map(x=>x.trim()).filter(Boolean), cols = nombradas.concat(Array(s.n).fill(""));
+      const body = [[{text:"N°", bold:true}, {text:"Estudiante", bold:true}].concat(cols.map(x=>({text:x, bold:true, fontSize:8, alignment:"center"})))]
+        .concat(al.map((n,i)=>[String(i+1), {text:n, fontSize:9}].concat(cols.map(()=>""))));
+      await hacerPDF({pageOrientation: s.horiz ? "landscape" : "portrait", pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9, lineHeight:1.05}, content:[await cabPDF("", nombreCurso(K.curso)), {text:`${sinEmoji(s.tit)} · ${nombreCurso(K.curso)}`, fontSize:15, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,8]},
+        {table:{headerRows:1, widths:[18, s.horiz ? 170 : 140].concat(cols.map(()=>"*")), body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(r)=> r===0 ? "#e4f0f8" : (r%2===0 ? "#f7fafc" : null), paddingTop:()=>1.5, paddingBottom:()=>1.5}, fontSize:8.5}]}, `${s.tit} ${nombreCurso(K.curso)}`);
+    };
+  };
+  pintar();
+};
+
+/* Calculadora de promedios */
+HERR.promedios = (c)=>{
+  let filas = LS.get("promedios", [{n:"",p:""},{n:"",p:""},{n:"",p:""}]);
+  const pintar = ()=>{
+    c.innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Escribe las notas. La ponderación es opcional (en %); si la dejas vacía, todas valen lo mismo.</p>
+      <div class="prom-fila" style="margin-bottom:4px"><span class="nota">Nota</span><span class="nota">Ponderación %</span><span></span></div>
+      <div id="prFilas">${filas.map((f,i)=>`<div class="prom-fila"><input class="inp" data-i="${i}" data-k="n" inputmode="decimal" placeholder="Ej: 5,8" value="${esc(f.n)}"><input class="inp" data-i="${i}" data-k="p" inputmode="decimal" placeholder="—" value="${esc(f.p)}"><button class="btn-ico" data-x="${i}">✕</button></div>`).join("")}</div>
+      <button class="btn sec full" id="prMas">+ Agregar nota</button></div>
+    <div class="card"><div class="big-res" id="prRes">—</div><p class="nota" id="prDet" style="text-align:center"></p></div>
+    <button class="btn sec full" id="prLimpiar">Limpiar</button>`;
+    const calc = ()=>{
+      const v = filas.map(f=>({n:leerNum(f.n), p:leerNum(f.p)})).filter(f=>f.n != null && f.n >= 1 && f.n <= 7);
+      if(!v.length){ $("#prRes").textContent = "—"; $("#prRes").className = "big-res"; $("#prDet").textContent = "Notas entre 1,0 y 7,0"; return; }
+      const conP = v.some(f=>f.p != null);
+      let prom, det;
+      if(conP){
+        const sumP = v.reduce((s,f)=>s+(f.p||0),0); prom = v.reduce((s,f)=>s+f.n*(f.p||0),0) / (sumP || 1);
+        det = `Ponderaciones suman ${String(Math.round(sumP*10)/10).replace(".",",")}%`;
+        if(sumP < 100){ const falta = 100 - sumP, nec = (4*100 - v.reduce((s,f)=>s+f.n*(f.p||0),0)) / falta;
+          det += nec <= 1 ? " · Ya asegura el 4,0" : nec > 7 ? ` · No alcanza el 4,0 con el ${String(Math.round(falta*10)/10).replace(".",",")}% restante` : ` · Necesita <b>${fmt1(Math.ceil(nec*10)/10)}</b> en el ${String(Math.round(falta*10)/10).replace(".",",")}% restante para el 4,0`; }
+      } else { prom = v.reduce((s,f)=>s+f.n,0) / v.length; det = `${v.length} nota${v.length===1?"":"s"} · promedio simple`; }
+      const r = Math.round(prom*10 + 1e-9)/10;
+      $("#prRes").textContent = fmt1(r); $("#prRes").className = "big-res " + (r < 4 ? "r" : "ok"); $("#prDet").innerHTML = det + ` · sin aproximar ${String(Math.round(prom*1000)/1000).replace(".",",")}`;
+    };
+    $("#prFilas").addEventListener("input", e=>{ const i = e.target.dataset.i; if(i == null) return; filas[+i][e.target.dataset.k] = e.target.value; LS.set("promedios", filas); calc(); });
+    $("#prFilas").addEventListener("click", e=>{ const b = e.target.closest("[data-x]"); if(!b) return; filas.splice(+b.dataset.x, 1); if(!filas.length) filas.push({n:"",p:""}); LS.set("promedios", filas); pintar(); });
+    $("#prMas").onclick = ()=>{ filas.push({n:"",p:""}); LS.set("promedios", filas); pintar(); const ins = $$("#prFilas input[data-k=n]"); ins[ins.length-1].focus(); };
+    $("#prLimpiar").onclick = ()=>{ filas = [{n:"",p:""},{n:"",p:""},{n:"",p:""}]; LS.set("promedios", filas); pintar(); };
+    calc();
+  };
+  pintar();
+};
+
+/* =====================================================================
+   04 · DESPUÉS DE CLASES
+   ===================================================================== */
+/* Redacción con IA: Gemini si hay clave; si no, se envía la instrucción a Claude */
+function panelRedaccion(c, cfg){
+  const pintar = ()=>{
+    const nom = nomina();
+    c.innerHTML = (cfg.conCurso ? cursosHTML() : "") + `<div class="card">${cfg.campos(nom)}</div>
+      <button class="btn pri full" id="rdIr">✨ Redactar</button>
+      <div class="card" id="rdOut" style="display:none; margin-top:12px"><h2>Texto</h2><textarea class="inp" id="rdTxt" style="min-height:220px"></textarea>
+      <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button><button class="btn sec" id="rdOtra">↻ Otra versión</button></div></div>`;
+    if(cfg.conCurso) activarCursos(pintar);
+    if(cfg.despues) cfg.despues();
+    const pedir = async ()=>{
+      const p = cfg.prompt(); if(!p) return;
+      if(ajustes.clave){
+        cargando(true, "Redactando…", "");
+        try{ const t = await llamarGemini(p, null, {json:false}); $("#rdOut").style.display = "block"; $("#rdTxt").value = t.trim(); $("#rdOut").scrollIntoView({behavior:"smooth"}); }
+        catch(e){ toast(e.message, 4200); } finally{ cargando(false); }
+      } else {
+        const txt = p + "\n\nEntrega solo el texto final, listo para copiar, sin comentarios antes ni después.";
+        const archivo = new File([txt], cfg.archivo + ".txt", {type:"text/plain"});
+        if(navigator.canShare && navigator.canShare({files:[archivo]})){ try{ await navigator.share({files:[archivo], text:"Redacta el texto siguiendo las instrucciones del archivo adjunto."}); return; }catch(e){ if(e.name === "AbortError") return; } }
+        toast(await copiar(txt) ? "Instrucción copiada: pégala en Claude. (Con clave de Gemini se redacta aquí mismo)" : "No se pudo copiar", 5000);
+      }
+    };
+    $("#rdIr").onclick = pedir; $("#rdOtra").onclick = pedir;
+    $("#rdCop").onclick = async ()=> toast(await copiar($("#rdTxt").value) ? "Texto copiado ✓" : "No se pudo copiar");
+  };
+  if(cfg.conCurso && !Object.keys(K.rosters).length){ conectar().catch(()=>{}); }
+  pintar();
+}
+const selAlumno = (nom)=> nom.length ? `<label class="campo"><span>Estudiante</span><select class="inp" id="rdAl"><option value="">— Elegir —</option>${nom.map(n=>`<option>${esc(n)}</option>`).join("")}</select></label>`
+  : `<label class="campo"><span>Estudiante</span><input class="inp" id="rdAl" placeholder="Nombre del estudiante"></label>`;
+const v_ = (id)=> ($("#"+id)?.value || "").trim();
+
+HERR.comunicacion = (c)=> panelRedaccion(c, {archivo:"Instrucción comunicación", conCurso:true,
+  campos:()=>`<label class="campo"><span>Para</span><select class="inp" id="rdPara"><option>Apoderados del curso</option><option>Apoderado de un estudiante</option><option>Dirección / UTP</option><option>Colegas</option></select></label>
+    <label class="campo"><span>¿Qué quieres comunicar?</span><textarea class="inp" id="rdMot" placeholder="Ej: El jueves 11 hay salida al gimnasio municipal, traer buzo, agua y colación saludable. Salimos 9:00 y volvemos 12:30."></textarea></label>
+    <label class="campo"><span>Tono</span><select class="inp" id="rdTono"><option>Formal y cordial</option><option>Cercano</option><option>Breve y directo</option></select></label>`,
+  prompt:()=>{ const m = v_("rdMot"); if(!m){ toast("Escribe qué quieres comunicar"); return null; }
+    return `Eres Felipe Sanhueza Cárdenas, profesor de Educación Física y Salud del Colegio Juan Pablo Segundo (Los Lagos, Chile). Redacta una comunicación escrita para: ${v_("rdPara")} del ${nombreCurso(K.curso)}.
+Contenido a comunicar: ${m}
+Tono: ${v_("rdTono")}. Español de Chile, claro, respetuoso y sin errores. Incluye saludo, el mensaje ordenado (con fecha, hora, lugar o materiales si corresponde), una despedida y la firma "Felipe Sanhueza Cárdenas, Profesor de Educación Física y Salud". Máximo 180 palabras. No inventes datos que no estén en el contenido.`; }});
+
+HERR.anotacion = (c)=> panelRedaccion(c, {archivo:"Instrucción anotación", conCurso:true,
+  campos:(nom)=> selAlumno(nom) + `<label class="campo"><span>Tipo</span><select class="inp" id="rdTipo"><option>Positiva</option><option>Negativa</option><option>Observación</option></select></label>
+    <label class="campo"><span>¿Qué pasó?</span><textarea class="inp" id="rdHecho" placeholder="Ej: ayudó a un compañero que se lesionó y avisó de inmediato al profesor."></textarea></label>
+    <label class="campo"><span>Fecha</span><input class="inp" id="rdFecha" value="${hoyTxt()}"></label>`,
+  prompt:()=>{ const h = v_("rdHecho"), a = v_("rdAl"); if(!h){ toast("Describe lo que pasó"); return null; }
+    return `Redacta una anotación ${v_("rdTipo").toLowerCase()} para el libro de clases (registro escolar chileno) del estudiante ${a || "(nombre del estudiante)"} del ${nombreCurso(K.curso)}, en la asignatura de Educación Física y Salud, con fecha ${v_("rdFecha")}.
+Hecho observado por el profesor: ${h}
+Reglas: redacción objetiva y en tercera persona, describe solo conductas observables (qué hizo, cuándo y dónde), sin juicios de valor, sin adjetivos descalificadores ni diagnósticos, lenguaje formal y respetuoso. ${v_("rdTipo") === "Negativa" ? "Si corresponde, menciona la acción tomada por el profesor (conversación, aviso al apoderado) solo si aparece en el hecho." : ""} Entre 25 y 70 palabras, en un solo párrafo.`; }});
+
+HERR.leccionario = (c)=> panelRedaccion(c, {archivo:"Instrucción leccionario", conCurso:true,
+  campos:()=>`<label class="campo"><span>Fecha</span><input class="inp" id="rdFecha" value="${hoyTxt()}"></label>
+    <label class="campo"><span>Objetivo u OA de la clase</span><input class="inp" id="rdOA" placeholder="Ej: OA 1 · Habilidades motrices de locomoción"></label>
+    <label class="campo"><span>Lo que hicieron</span><textarea class="inp" id="rdAct" placeholder="Ej: calentamiento con juego de la pinta, circuito de saltos y desplazamientos, vuelta a la calma con estiramientos e hidratación."></textarea></label>
+    <label class="campo"><span>Formato</span><select class="inp" id="rdForm"><option>Inicio, desarrollo y cierre</option><option>Un párrafo breve</option></select></label>`,
+  prompt:()=>{ const a = v_("rdAct"); if(!a){ toast("Escribe lo que hicieron en la clase"); return null; }
+    return `Redacta el registro de leccionario (contenido de la clase para el libro de clases, Chile) de Educación Física y Salud, ${nombreCurso(K.curso)}, fecha ${v_("rdFecha")}.
+Objetivo / OA: ${v_("rdOA") || "(deducir del desarrollo)"}
+Lo realizado: ${a}
+Formato: ${v_("rdForm") === "Un párrafo breve" ? "un párrafo de 40 a 70 palabras" : "tres líneas que comiencen con 'Inicio:', 'Desarrollo:' y 'Cierre:' (máximo 90 palabras en total)"}. Redacción en tercera persona o impersonal ("Se realiza…", "Los estudiantes…"), formal, sin inventar actividades que no estén en lo realizado.`; }});
+
+/* Generador de diplomas */
+HERR.diplomas = (c)=>{
+  const s = LS.get("diploma", {tit:"Diploma de reconocimiento", mot:"Por su destacada participación y espíritu deportivo en las clases de Educación Física y Salud.", firma2:"", cargo2:"Director(a)"});
+  const elegidos = new Set();
+  const pintar = ()=>{
+    const nom = nomina();
+    c.innerHTML = cursosHTML() + `<div class="card"><label class="campo"><span>Título</span><input class="inp" id="diT" value="${esc(s.tit)}"></label>
+      <label class="campo"><span>Motivo</span><textarea class="inp" id="diM">${esc(s.mot)}</textarea></label>
+      <div class="fila2"><label class="campo"><span>Segunda firma (opcional)</span><input class="inp" id="diF2" value="${esc(s.firma2)}" placeholder="Nombre"></label><label class="campo"><span>Cargo</span><input class="inp" id="diC2" value="${esc(s.cargo2)}"></label></div>
+      <label class="campo"><span>Fecha</span><input class="inp" id="diFe" value="Los Lagos, ${new Date().toLocaleDateString("es-CL",{day:"numeric", month:"long", year:"numeric"})}"></label></div>
+      <div class="card"><h2>¿Para quiénes?</h2>${nom.length ? `<div class="chips"><button id="diTodos">Todo el curso</button><button id="diNinguno">Ninguno</button></div><div class="alumnos" id="diAl">${nom.map(n=>`<button data-n="${esc(n)}" style="${elegidos.has(n)?"background:var(--azul);color:#fff;border-color:var(--azul)":""}">${esc(n)}</button>`).join("")}</div>` : `<p class="nota" style="margin-top:0">Entra con tu cuenta para elegir de la lista, o escribe los nombres:</p>`}
+      <label class="campo"><span>${nom.length ? "Otros nombres (uno por línea)" : "Nombres (uno por línea)"}</span><textarea class="inp" id="diOtros" style="min-height:70px"></textarea></label></div>
+      <button class="btn pri full" id="diPdf">🏅 Descargar diplomas (PDF)</button>`;
+    activarCursos(()=>{ elegidos.clear(); pintar(); });
+    const al = $("#diAl");
+    if(al) al.onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const n = b.dataset.n; elegidos.has(n) ? elegidos.delete(n) : elegidos.add(n); pintar(); };
+    if($("#diTodos")){ $("#diTodos").onclick = ()=>{ nom.forEach(n=>elegidos.add(n)); pintar(); }; $("#diNinguno").onclick = ()=>{ elegidos.clear(); pintar(); }; }
+    $("#diPdf").onclick = async ()=>{
+      s.tit = $("#diT").value; s.mot = $("#diM").value; s.firma2 = $("#diF2").value.trim(); s.cargo2 = $("#diC2").value.trim(); LS.set("diploma", s);
+      const lista = Array.from(elegidos).concat($("#diOtros").value.split("\n").map(x=>x.trim()).filter(Boolean));
+      if(!lista.length){ toast("Elige al menos un nombre"); return; }
+      let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
+      const firma = (n, cargo)=>({width:"*", stack:[{canvas:[{type:"line", x1:30, y1:0, x2:220, y2:0, lineWidth:0.8}]}, {text:n, bold:true, alignment:"center", margin:[0,4,0,0]}, {text:cargo, fontSize:10, alignment:"center", color:"#444"}]});
+      const content = lista.map((n, i)=>({stack:[
+        escudo ? {image:escudo, width:70, alignment:"center", margin:[0,6,0,4]} : {text:""},
+        {text:"Colegio Juan Pablo Segundo · Los Lagos", alignment:"center", fontSize:11, color:"#1f7fb0", bold:true},
+        {text:sinEmoji(s.tit).toUpperCase(), alignment:"center", fontSize:28, bold:true, color:"#0f3a52", margin:[0,14,0,10], characterSpacing:1},
+        {text:"Se otorga el presente diploma a", alignment:"center", fontSize:13, color:"#444"},
+        {text:n, alignment:"center", fontSize:30, bold:true, color:"#e0980f", margin:[0,8,0,10]},
+        {text:sinEmoji(s.mot), alignment:"center", fontSize:14, margin:[60,0,60,26]},
+        {columns: s.firma2 ? [firma("Felipe Sanhueza Cárdenas", "Profesor de Educación Física y Salud"), firma(s.firma2, s.cargo2)] : [{width:"*", text:""}, firma("Felipe Sanhueza Cárdenas", "Profesor de Educación Física y Salud"), {width:"*", text:""}]},
+        {text:$("#diFe").value, alignment:"center", fontSize:10.5, color:"#555", margin:[0,18,0,0]}
+      ], pageBreak: i ? "before" : undefined}));
+      await hacerPDF({pageOrientation:"landscape", pageMargins:[50,40,50,40],
+        background:()=>({canvas:[{type:"rect", x:18, y:18, w:756, h:576, lineWidth:6, lineColor:"#1f7fb0"}, {type:"rect", x:30, y:30, w:732, h:552, lineWidth:1.5, lineColor:"#e0980f"}]}),
+        content}, `Diplomas ${s.tit}`);
+    };
+  };
+  if(!Object.keys(K.rosters).length) conectar().catch(()=>{});
+  pintar();
+};
+
+/* ---------- Cuenta en Ajustes ---------- */
+function pintarCuenta(){
+  const el = $("#cuentaK"); if(!el) return;
+  if(K.user){ el.innerHTML = `<p class="nota" style="margin-top:0">✓ Conectado como <b>${esc(K.user.email)}</b>. ${Object.keys(K.rosters).length} cursos cargados. Tus fichas se respaldan en la nube.</p><div class="fila2"><button class="btn sec" id="kSync">↻ Actualizar cursos</button><button class="btn peligro" id="kSalir">Cerrar sesión</button></div>`;
+    $("#kSync").onclick = async ()=>{ cargando(true, "Actualizando…", ""); try{ await sincronizar(); toast("Cursos actualizados ✓"); }catch(e){ toast(e.message); } finally{ cargando(false); pintarCuenta(); } };
+    $("#kSalir").onclick = async ()=>{ await salirCuenta(); pintarCuenta(); };
+  } else { el.innerHTML = loginHTML(); activarLogin(pintarCuenta); }
+}
+
 /* ---------- Inicio ---------- */
 armarCrear();
 abrirDesdeEnlace();
+if(LS.get("correoK", "")) conectar().catch(()=>{});
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
