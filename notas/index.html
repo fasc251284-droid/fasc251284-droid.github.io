@@ -188,7 +188,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.4.3";
+const VERSION_APP = "1.4.4";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -472,6 +472,7 @@ ${nomina.join("\n")}` : ""}`;
    una o dos fotos, sus dos acercamientos. En Gemini 3 y posteriores cada imagen
    va con la resolución más alta, que es la que mejor lee letra a mano. */
 const sinResolucion = new Set();
+const sinPensar = new Set();
 function imagenesLectura(fotos) {
   const out = [];
   const conAcercamientos = fotos.length <= 2;
@@ -487,12 +488,14 @@ function imagenesLectura(fotos) {
 }
 function partesLectura(texto, fotos, modelo) {
   const alta = /^gemini-([3-9]|\d{2})/.test(modelo) && !sinResolucion.has(modelo);
-  const img = (data) => Object.assign({ inline_data: { mime_type: "image/jpeg", data } }, alta ? { media_resolution: { level: "MEDIA_RESOLUTION_ULTRA_HIGH" } } : {});
+  const img = (data) => Object.assign({ inline_data: { mime_type: "image/jpeg", data } }, alta ? { media_resolution: { level: "MEDIA_RESOLUTION_HIGH" } } : {});
   return [{ text: texto }, ...imagenesLectura(fotos).flatMap((x) => [{ text: x.etiqueta }, img(x.data)])];
 }
 async function leerConGemini(texto, fotos) {
+  /* En Gemini 3 o posterior se le pide pensar poco: leer una tabla no lo necesita y responde mucho más rápido. */
   const cuerpoPara = (m) => JSON.stringify({ contents: [{ role: "user", parts: partesLectura(texto, fotos, m) }],
-    generationConfig: { responseMimeType: "application/json" } });
+    generationConfig: Object.assign({ responseMimeType: "application/json" },
+      /^gemini-([3-9]|\d{2})/.test(m) && !sinPensar.has(m) ? { thinkingConfig: { thinkingLevel: "low" } } : {}) });
   let ultimo = "";
   const todos = await modelosGemini(claveGemini(), "notasjp2:modelos");
   /* Un modelo que respondió "sin cupo" se deja de lado unas horas, para no gastar un intento cada vez. */
@@ -526,6 +529,9 @@ async function leerConGemini(texto, fotos) {
     let msg = ""; try { msg = ((await r.json()).error || {}).message || ""; } catch {}
     if ((r.status === 400 && /api key/i.test(msg)) || r.status === 401) throw new Error("La clave de Gemini no funcionó. Revisa que esté completa o crea una nueva, y cámbiala en Ajustes.");
     if (r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
+    if (r.status === 400 && /thinking/i.test(msg) && !sinPensar.has(m)) {
+      sinPensar.add(m); probados.delete(m); cola.unshift(m); continue;
+    }
     if (r.status === 400 && /media_resolution|mediaResolution|Unknown name/i.test(msg) && !sinResolucion.has(m)) {
       sinResolucion.add(m); probados.delete(m); cola.unshift(m); continue;
     }
@@ -571,7 +577,7 @@ let relojLecturas = null;
 
 async function enviarAlServidor(asig) {
   if (!sb || !S.sesion) return null;
-  if (Date.now() - lsGet(PRE + "servidorFalla", 0) < 24 * 3600000) return null;
+  if (Date.now() - lsGet(PRE + "servidorFalla2", 0) < 6 * 3600000) return null;
   let token = "";
   try { const { data } = await sb.auth.getSession(); token = data.session ? data.session.access_token : ""; } catch {}
   if (!token) return null;
@@ -610,14 +616,14 @@ async function revisarLecturas() {
     for (const p of lista) {
       const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", "lectura-" + p.trabajo).maybeSingle();
       const c = data && data.contenido;
-      const vencida = Date.now() - p.desde > 5 * 60000;
+      const vencida = Date.now() - p.desde > 3 * 60000;   // el servidor corta a los 150 s
       /* El servidor anota "leyendo" antes de responder: si a los 40 s no hay
          nada, no pudo guardar en la cuenta y por hoy se lee en el teléfono. */
       const perdida = !c && Date.now() - p.desde > 40000;
       if (c && c.estado === "lista") { cerrarLectura(u, p); await entregarLectura(p, c.respuesta); return; }
       if ((c && c.estado === "error") || perdida || (vencida && (!c || c.estado === "leyendo"))) {
         cerrarLectura(u, p);
-        if (perdida || vencida) lsSet(PRE + "servidorFalla", Date.now());
+        if (perdida) lsSet(PRE + "servidorFalla2", Date.now());
         modal(`<h3>No se pudo leer la foto de ${esc(p.asig)}</h3><p class="sub" style="margin:6px 0 0">${esc((c && c.error) || "La lectura no terminó. Vuelve a intentarlo.")}</p>
           <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Cerrar</button></div>`);
         return;
@@ -1276,10 +1282,12 @@ async function iniciarLectura() {
       modal(`<h3>Enviando la foto…</h3><p class="sub" style="margin:6px 0 0">Espera unos segundos con la app abierta.</p><div class="cargando"></div>`);
       if (await enviarAlServidor(asig)) {
         LECTURA.fotos = [];
-        modal(`<div id="espera-servidor"><h3>Leyendo ${esc(asig.nombre)}…</h3>
+        const desde = Date.now();
+        modal(`<div id="espera-servidor"><h3>Leyendo ${esc(asig.nombre)}… <span id="seg-lectura" class="mono" style="font-size:15px;color:var(--soft)"></span></h3>
           <p class="sub" style="margin:6px 0 0">Ya puedes salir de la app o seguir usándola: la lectura continúa sola. Cuando vuelvas, las notas aparecen listas para revisar.</p>
           <div class="cargando"></div>
           <div class="fila" style="margin-top:14px"><button class="btn" data-a="cerrar">Seguir usando la app</button></div></div>`);
+        const cuenta = setInterval(() => { const e = $("#seg-lectura"); if (!e) { clearInterval(cuenta); return; } e.textContent = Math.round((Date.now() - desde) / 1000) + " s"; }, 1000);
         return;
       }
     }
@@ -1306,7 +1314,8 @@ document.addEventListener("click", async (evt) => {
   const btn = evt.target.closest("[data-a]");
   if (!btn) return;
   const a = btn.dataset.a;
-  if (a === "cerrar-velo") { if (evt.target === btn && !LECTURA.leyendo) cerrarModal(); return; }
+  /* Tocar fuera no cierra las ventanas de lectura: solo su botón. */
+  if (a === "cerrar-velo") { if (evt.target === btn && !LECTURA.leyendo && !$("#espera-servidor")) cerrarModal(); return; }
   if (a === "promedia") return;
   if (a === "cerrar") { cerrarModal(); return; }
   if (a === "ir") { S.vista = btn.dataset.v; S.asigId = null; pintar(); window.scrollTo(0, 0); return; }
