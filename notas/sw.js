@@ -1,6 +1,6 @@
 /* Caché propia de Notas JP2. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "notas-jp2-1.4.2";
+const CACHE = "notas-jp2-1.4.3";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -17,7 +17,9 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   if (new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req).then((res) => { if (res.ok) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); } return res; })
+    /* "no-cache": GitHub Pages deja la página 10 minutos en la caché del navegador;
+       así cada apertura pregunta si hay versión nueva. */
+    fetch(req, { cache: "no-cache" }).then((res) => { if (res.ok) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); } return res; })
       .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
   );
 });
