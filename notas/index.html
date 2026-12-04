@@ -157,7 +157,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.1.0";
+const VERSION_APP = "1.1.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -772,7 +772,8 @@ async function descargarExcel() {
 
 /* ---------- PDF y Word ----------
    Mismo encabezado de todos los documentos del colegio: escudo a la izquierda
-   y las cinco líneas. El PDF lleva texto real (nítido al imprimir) y el Word
+   y las líneas del colegio (sin nombre de profesor:
+   estas notas son de todas las asignaturas). El PDF lleva texto real (nítido al imprimir) y el Word
    queda con tablas normales, para editarlo. */
 const LIB = {
   pdfmake: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js",
@@ -788,7 +789,7 @@ function cargarScript(src) {
   });
 }
 const lineasEncabezado = (asignatura) => ["Colegio Juan Pablo Segundo.", "Balmaceda Sur 335. Los Lagos",
-  "Fono: (63) 2 461213 – Región De Los Ríos", "Profesor: Felipe Sanhueza Cárdenas.", asignatura];
+  "Fono: (63) 2 461213 – Región De Los Ríos", asignatura];
 const fechaHoy = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`; };
 async function escudoPNG() {
   if (escudoPNG.v) return escudoPNG.v;
@@ -866,7 +867,7 @@ async function crearPDF(tipo) {
       c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 8, 0, 0] } : { text: "" },
       { text: "Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", fontSize: 7.5, color: "#666", margin: [0, 4, 0, 0] }
     ],
-    info: { title: c.titulo, author: "Felipe Sanhueza Cárdenas", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
+    info: { title: c.titulo, author: "Colegio Juan Pablo Segundo", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
   };
   const blob = await new Promise((res) => window.pdfMake.createPdf(doc).getBlob(res));
   return { blob: new Blob([blob], { type: "application/pdf" }), nombre: c.archivo + ".pdf" };
@@ -929,7 +930,7 @@ async function crearWord(tipo) {
   hijos.push(P(T("Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", { size: 15, color: "666666" }), { spacing: { before: 60 } }));
 
   const documento = new D.Document({
-    creator: "Felipe Sanhueza Cárdenas", title: c.titulo, description: "",
+    creator: "Colegio Juan Pablo Segundo", title: c.titulo, description: "",
     sections: [{ properties: { page: { size: { width: 12240, height: 15840, orientation: apaisado ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT },
       margin: { top: 720, bottom: 720, left: 720, right: 720 } } }, children: hijos }]
   });
