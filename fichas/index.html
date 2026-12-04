@@ -501,7 +501,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
   </div>
 </div></div>
 
-<div class="cargando" id="cargando"><div class="spin"></div><b id="cargandoTxt">Creando tu ficha…</b><span class="nota" id="cargandoSub">Esto toma unos segundos</span></div>
+<div class="cargando" id="cargando"><div class="spin"></div><b id="cargandoTxt">Creando tu ficha…</b><span class="nota" id="cargandoSub">Esto toma unos segundos</span><div class="aviso ok" id="cargandoAviso" style="display:none; max-width:320px; margin-top:6px">Puedes salir de la app: la ficha se sigue creando y aparece al volver.</div></div>
 <!-- Ventana: preparar quiz -->
 <div class="velo" id="vQuiz"><div class="ventana">
   <button class="btn-ico cerrar" data-cerrar>✕</button>
@@ -557,7 +557,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "2.2.0";
+const VERSION_APP = "2.3.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1096,27 +1096,12 @@ $("#btnCrear").onclick = async ()=>{
     toast("¡Ficha lista!");
   };
   if(ajustes.clave){
-    const foto = cfg.origen === "foto" ? st.foto : null, n = cfg.niveles.length, t0 = Date.now();
-    let listas = 0;
-    const sub = ()=> (n > 1 ? `Versiones listas: ${listas} de ${n} · ` : "") + `${Math.round((Date.now()-t0)/1000)} s`;
-    cargando(true, "Creando tu ficha…", sub());
-    const reloj = setInterval(()=>{ $("#cargandoSub").textContent = sub(); }, 1000);
-    try{
-      if(n === 1){ recibir(await llamarGemini(prompt, foto)); }
-      else {
-        const res = await Promise.all(cfg.niveles.map(async (nv)=>{
-          const d = normalizar(extraerJSON(await llamarGemini(construirPrompt(Object.assign({}, cfg, {niveles:[nv], otras:cfg.niveles.filter(x=>x!==nv)})), foto)), [nv]);
-          listas++; $("#cargandoSub").textContent = sub();
-          const v = d.niveles[0]; v.nivel = nv; return {d, v};
-        }));
-        const base = (res[cfg.niveles.indexOf("esperado")] || res[0]).d;
-        const data = {titulo:base.titulo, objetivo:base.objetivo, oa:base.oa, niveles:res.map(x=>x.v)};
-        const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
-        st.ficha = f; guardarFicha(); abrirFicha(f); toast("¡Ficha lista!");
-      }
-    }
-    catch(e){ toast(e.message, 4200); }
-    finally{ clearInterval(reloj); cargando(false); }
+    const foto = cfg.origen === "foto" ? st.foto : null, n = cfg.niveles.length;
+    const prompts = n === 1 ? [prompt] : cfg.niveles.map(nv=> construirPrompt(Object.assign({}, cfg, {niveles:[nv], otras:cfg.niveles.filter(x=>x!==nv)})));
+    const rc = relojCarga("Creando tu ficha…", n);
+    try{ fichaDesdeRespuestas(cfg, await pedirIA(prompts, foto, {tipo:"crear", cfg}, rc.avance)); }
+    catch(e){ toast(e.message, 4500); }
+    finally{ rc.fin(); }
   } else {
     abrirManual(prompt, cfg.origen === "foto", "Crear con Claude o ChatGPT", recibir);
   }
@@ -1178,9 +1163,9 @@ $("#btnAplicar").onclick = async ()=>{
   };
   cerrarVentanas();
   if(ajustes.clave){
-    cargando(true, "Aplicando cambios…");
-    try{ recibir(await llamarGemini(prompt)); }catch(e){ toast(e.message, 4200); }
-    finally{ cargando(false); }
+    const rc = relojCarga("Aplicando cambios…", 1);
+    try{ recibir((await pedirIA([prompt], null, {tipo:"cambios", fichaId:f.id}))[0]); }catch(e){ toast(e.message, 4500); }
+    finally{ rc.fin(); }
   } else abrirManual(prompt, false, "Cambios con Claude o ChatGPT", recibir);
 };
 
@@ -2517,10 +2502,119 @@ $("#vpImprimir").onclick = ()=>{
   document.body.appendChild(fr);
 };
 
+/* ---------- Creación en el servidor (sigue aunque se salga de la app) ----------
+   Con sesión iniciada, cada pedido va a la función creador-fichas, que trabaja
+   con Gemini y deja el resultado en la cuenta (fila "ficha-<trabajo>").
+   La app lo recoge mientras está abierta o al volver. Sin sesión, o si el
+   servidor falla, se hace en el teléfono como antes (ahí no se puede salir). */
+const CREADOR_URL = "https://ngpsxeaxrdthyaqdazvk.supabase.co/functions/v1/creador-fichas";
+async function tokenSesion(){
+  try{ await conectar(); if(!K.user) return ""; const { data } = await K.sb.auth.getSession(); return data && data.session ? data.session.access_token : ""; }catch(e){ return ""; }
+}
+async function lanzarTrabajo(token, texto, foto, json){
+  const trabajo = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const ctl = new AbortController(), reloj = setTimeout(()=>ctl.abort(), 30000);
+  try{
+    const r = await fetch(CREADOR_URL, {method:"POST", headers:{"Content-Type":"application/json"}, signal:ctl.signal,
+      body: JSON.stringify({trabajo, token, clave:String(ajustes.clave||"").trim(), texto, foto: foto ? foto.data : "", json})});
+    if(r.status === 202 || r.ok) return trabajo;
+    if(r.status === 401) throw new Error("Tu sesión venció: entra de nuevo en Ajustes → Cuenta.");
+    return null;
+  }catch(e){ if(/sesión/.test(e.message)) throw e; return null; }
+  finally{ clearTimeout(reloj); }
+}
+/* Espera los resultados (revisa cada 2,5 s mientras la app está a la vista) */
+function esperarTrabajos(trabajos, alAvance){
+  return new Promise((res, rej)=>{
+    const t0 = Date.now(), listos = {};
+    const revisar = async ()=>{
+      if(document.hidden) return;
+      try{
+        const { data, error } = await K.sb.from(SB_TABLA).select("curso_id, contenido").eq("user_id", K.user.id).in("curso_id", trabajos.map(t=>"ficha-" + t));
+        if(error) return;
+        for(const f of (data||[])){
+          const t = f.curso_id.slice(6), c = f.contenido || {};
+          if(c.estado === "lista") listos[t] = c.respuesta;
+          if(c.estado === "error"){ fin(); limpiar(trabajos); rej(new Error(c.error || "No se pudo crear. Intenta de nuevo.")); return; }
+        }
+        if(alAvance) alAvance(Object.keys(listos).length);
+        if(trabajos.every(t=>listos[t] != null)){ fin(); limpiar(trabajos); res(trabajos.map(t=>listos[t])); return; }
+        if(Date.now() - t0 > 5*60000 && !(data||[]).length){ fin(); rej(new Error("El servidor no respondió. Intenta de nuevo.")); }
+        else if(Date.now() - t0 > 6*60000){ fin(); limpiar(trabajos); rej(new Error("Se demoró demasiado. Intenta de nuevo.")); }
+      }catch(e){}
+    };
+    const id = setInterval(revisar, 2500), vis = ()=>{ if(!document.hidden) revisar(); };
+    document.addEventListener("visibilitychange", vis);
+    const fin = ()=>{ clearInterval(id); document.removeEventListener("visibilitychange", vis); };
+    revisar();
+  });
+}
+function limpiar(trabajos){ try{ K.sb.from(SB_TABLA).delete().eq("user_id", K.user.id).in("curso_id", trabajos.map(t=>"ficha-" + t)).then(()=>{}, ()=>{}); }catch(e){} }
+
+/* Pide uno o varios textos a la IA: en el servidor si hay sesión, si no en el teléfono.
+   "pend" se guarda para retomar si el iPhone cierra la app mientras tanto. */
+async function pedirIA(prompts, foto, pend, alAvance){
+  const token = await tokenSesion();
+  if(token){
+    const trabajos = await Promise.all(prompts.map(p=>lanzarTrabajo(token, p, foto, true)));
+    if(trabajos.every(Boolean)){
+      LS.set("pendiente", Object.assign({}, pend, {trabajos, desde:Date.now()}));
+      avisoCarga(true);
+      try{ return await esperarTrabajos(trabajos, alAvance); }
+      finally{ LS.set("pendiente", null); }
+    }
+  }
+  avisoCarga(false);
+  let listas = 0;
+  return Promise.all(prompts.map(async p=>{ const t = await llamarGemini(p, foto); listas++; if(alAvance) alAvance(listas); return t; }));
+}
+/* Arma la ficha con las respuestas (una por versión, o una sola con todas) */
+function fichaDesdeRespuestas(cfg, textos){
+  let data;
+  if(textos.length === 1) data = normalizar(extraerJSON(textos[0]), cfg.niveles);
+  else {
+    const res = textos.map((t, i)=>{ const nv = cfg.niveles[i]; const d = normalizar(extraerJSON(t), [nv]); const v = d.niveles[0]; v.nivel = nv; return {d, v}; });
+    const base = (res[cfg.niveles.indexOf("esperado")] || res[0]).d;
+    data = {titulo:base.titulo, objetivo:base.objetivo, oa:base.oa, niveles:res.map(x=>x.v)};
+  }
+  const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
+  st.ficha = f; guardarFicha(); abrirFicha(f); toast("¡Ficha lista!");
+}
+function avisoCarga(enServidor){
+  const a = $("#cargandoAviso"); a.style.display = "block";
+  a.className = "aviso" + (enServidor ? " ok" : "");
+  a.innerHTML = enServidor ? "✓ Puedes salir de la app: la ficha se sigue creando y aparece al volver."
+    : "No salgas de la app mientras se crea. Para poder salir, entra con tu cuenta de Evaluaciones EF en <b>Ajustes</b>.";
+}
+function relojCarga(titulo, total){
+  const t0 = Date.now(); let listas = 0;
+  const sub = ()=> (total > 1 ? `Versiones listas: ${listas} de ${total} · ` : "") + `${Math.round((Date.now()-t0)/1000)} s`;
+  cargando(true, titulo, sub());
+  const id = setInterval(()=>{ $("#cargandoSub").textContent = sub(); }, 1000);
+  return {avance:(n)=>{ listas = n; $("#cargandoSub").textContent = sub(); }, fin:()=>{ clearInterval(id); cargando(false); $("#cargandoAviso").style.display = "none"; }};
+}
+/* Al abrir la app: si quedó algo creándose, se recoge */
+async function retomarPendiente(){
+  const p = LS.get("pendiente", null);
+  if(!p || !p.trabajos) return;
+  if(Date.now() - p.desde > 15*60000){ LS.set("pendiente", null); return; }
+  try{ await conectar(); }catch(e){ return; }
+  if(!K.user) return;
+  const rc = relojCarga(p.tipo === "cambios" ? "Aplicando cambios…" : "Terminando tu ficha…", p.trabajos.length);
+  avisoCarga(true);
+  try{
+    const textos = await esperarTrabajos(p.trabajos, rc.avance);
+    if(p.tipo === "crear") fichaDesdeRespuestas(p.cfg, textos);
+    else { const f = fichas.find(x=>x.id === p.fichaId); if(f){ f.data = normalizar(extraerJSON(textos[0]), f.data.niveles.map(n=>n.nivel)); st.ficha = f; guardarFicha(); abrirFicha(f); toast("Cambios aplicados ✓"); } }
+  }catch(e){ toast(e.message, 4500); }
+  finally{ LS.set("pendiente", null); rc.fin(); }
+}
+
 /* ---------- Inicio ---------- */
 armarCrear();
 abrirDesdeEnlace();
 if(LS.get("correoK", "")) conectar().catch(()=>{});
+retomarPendiente();
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
