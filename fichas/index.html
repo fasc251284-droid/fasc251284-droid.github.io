@@ -405,7 +405,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
         2. Toca <b>“Create API key”</b> y cópiala.<br>
         3. Pégala aquí abajo. No pide tarjeta. Queda guardada solo en este teléfono.
       </div>
-      <label class="campo"><span>Clave de Gemini</span><input class="inp" id="inpClave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza..."></label>
+      <label class="campo"><span>Clave de Gemini</span><input class="inp" id="inpClave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AQ.… o AIza…"></label>
       <div class="fila2">
         <button class="btn sec" id="btnVerClave">👁 Mostrar</button>
         <button class="btn pri" id="btnProbar">Guardar y probar</button>
@@ -536,7 +536,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "2.0.0";
+const VERSION_APP = "2.0.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -737,7 +737,8 @@ async function llamarGemini(texto, foto, opts={json:true}){
   for(const m of lista){
     let r;
     try{
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(ajustes.clave)}`, {method:"POST", headers:{"Content-Type":"application/json"}, body:cuerpo});
+      /* La clave va en la cabecera: así sirven las claves nuevas de Google (AQ.…) y las antiguas (AIza…). */
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:"POST", headers:{"Content-Type":"application/json", "x-goog-api-key": String(ajustes.clave||"").trim()}, body:cuerpo});
     }catch(e){ throw new Error("Sin conexión a internet."); }
     if(r.ok){
       const j = await r.json();
@@ -747,7 +748,7 @@ async function llamarGemini(texto, foto, opts={json:true}){
       return txt;
     }
     let msg = ""; try{ msg = (await r.json()).error?.message || ""; }catch(e){}
-    if(r.status === 400 && /api key/i.test(msg)) throw new Error("La clave de Gemini no es válida. Revísala en Ajustes.");
+    if((r.status === 400 && /api key/i.test(msg)) || r.status === 401) throw new Error("La clave de Gemini no funcionó. Revisa que esté completa o crea una nueva, y cámbiala en Ajustes.");
     if(r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
     if(r.status === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
     ultimoError = msg || ("Error " + r.status);
