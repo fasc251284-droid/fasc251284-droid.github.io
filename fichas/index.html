@@ -557,7 +557,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "2.3.0";
+const VERSION_APP = "2.3.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2509,6 +2509,7 @@ $("#vpImprimir").onclick = ()=>{
    servidor falla, se hace en el teléfono como antes (ahí no se puede salir). */
 const CREADOR_URL = "https://ngpsxeaxrdthyaqdazvk.supabase.co/functions/v1/creador-fichas";
 async function tokenSesion(){
+  if(!K.sb && !LS.get("correoK", "")) return ""; // nunca ha entrado con su cuenta: no hace falta cargar nada
   try{ await conectar(); if(!K.user) return ""; const { data } = await K.sb.auth.getSession(); return data && data.session ? data.session.access_token : ""; }catch(e){ return ""; }
 }
 async function lanzarTrabajo(token, texto, foto, json){
