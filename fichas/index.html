@@ -536,7 +536,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "2.0.1";
+const VERSION_APP = "2.0.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -556,7 +556,32 @@ const NIVELES = [
   {id:"esperado", nom:"Nivel esperado", pt:"●●", des:"Actividades según el objetivo del curso"},
   {id:"ampliacion", nom:"Ampliación", pt:"●●●", des:"Más desafío y pensamiento de orden superior"}
 ];
-const MODELOS = ["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"];
+/* Google retira modelos seguido (ya pasó con 2.0 y 2.5): en vez de depender de
+   una lista fija, se le pregunta a Gemini qué modelos Flash hay y se usa el más
+   nuevo. La lista se guarda un día; si un modelo falla, se vuelve a preguntar. */
+const RESPALDO_GEMINI = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash"];
+async function modelosGemini(clave, guardarEn) {
+  try { const g = JSON.parse(localStorage.getItem(guardarEn) || "null"); if (g && Date.now() - g.t < 86400000 && g.lista && g.lista.length) return g.lista.concat(RESPALDO_GEMINI.filter((m) => !g.lista.includes(m))); } catch {}
+  let lista = [];
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": clave } });
+    if (r.ok) {
+      const j = await r.json();
+      const ver = (n) => { const m = n.match(/^gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+      lista = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+        .map((m) => String(m.name || "").replace(/^models\//, ""))
+        .filter((n) => /^gemini-[\d.]+-flash/.test(n) && !/(lite|image|tts|audio|live|embed|thinking|exp|8b|computer|robotics)/.test(n))
+        .sort((a, b) => ver(b) - ver(a) || (/preview/.test(a) - /preview/.test(b)) || a.length - b.length)
+        .slice(0, 4);
+      if (lista.length) localStorage.setItem(guardarEn, JSON.stringify({ t: Date.now(), lista }));
+    }
+  } catch {}
+  return lista.concat(RESPALDO_GEMINI.filter((m) => !lista.includes(m)));
+}
+/* Cuando Google avisa que un modelo ya no está, suele nombrar el que lo reemplaza. */
+const modelosSugeridos = (msg) => [...String(msg).matchAll(/models\/(gemini-[\w.-]+?)(?=[\s,;)]|\.\s|\.?$)/g)].map((m) => m[1]);
+const modeloNoSirve = (status, msg) => status === 404 || status === 429 || status >= 500 ||
+  /not found|not supported|no longer available|deprecated|retired|overloaded|quota/i.test(msg);
 
 /* ---------- Estado ---------- */
 const LS = {
@@ -732,9 +757,14 @@ async function llamarGemini(texto, foto, opts={json:true}){
   const parts = [{text:texto}];
   if(foto) parts.push({inline_data:{mime_type:foto.mime, data:foto.data}});
   const cuerpo = JSON.stringify({contents:[{role:"user", parts}], generationConfig: opts.json === false ? {temperature:0.7} : {responseMimeType:"application/json", temperature:0.7}});
-  const lista = ajustes.modelo ? [ajustes.modelo].concat(MODELOS.filter(m=>m!==ajustes.modelo)) : MODELOS;
-  let ultimoError = "";
-  for(const m of lista){
+  const disponibles = await modelosGemini(String(ajustes.clave||"").trim(), "fichasjp2_modelos");
+  const cola = ajustes.modelo ? [ajustes.modelo].concat(disponibles.filter(m=>m!==ajustes.modelo)) : disponibles;
+  const probados = new Set();
+  let ultimoError = "", ultimoEstado = 0;
+  while(cola.length && probados.size < 7){
+    const m = cola.shift();
+    if(probados.has(m)) continue;
+    probados.add(m);
     let r;
     try{
       /* La clave va en la cabecera: así sirven las claves nuevas de Google (AQ.…) y las antiguas (AIza…). */
@@ -750,13 +780,18 @@ async function llamarGemini(texto, foto, opts={json:true}){
     let msg = ""; try{ msg = (await r.json()).error?.message || ""; }catch(e){}
     if((r.status === 400 && /api key/i.test(msg)) || r.status === 401) throw new Error("La clave de Gemini no funcionó. Revisa que esté completa o crea una nueva, y cámbiala en Ajustes.");
     if(r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
-    if(r.status === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
-    ultimoError = msg || ("Error " + r.status);
-    if(r.status === 404 || /not found|not supported/i.test(msg)) continue;
-    if(r.status >= 500) continue;
+    ultimoError = msg || ("Error " + r.status); ultimoEstado = r.status;
+    /* Modelo retirado, sin cupo gratis o caído: se prueba el siguiente. */
+    if(modeloNoSirve(r.status, msg)){
+      if(ajustes.modelo === m){ ajustes.modelo = ""; LS.set("ajustes", ajustes); }
+      localStorage.removeItem("fichasjp2_modelos");
+      cola.unshift(...modelosSugeridos(msg).filter(x=>!probados.has(x)));
+      continue;
+    }
     throw new Error(ultimoError);
   }
-  throw new Error("No se pudo crear: " + ultimoError);
+  if(ultimoEstado === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
+  throw new Error("No se pudo crear: Google no tiene un modelo disponible para esta clave en este momento. Intenta de nuevo más tarde. (" + ultimoError + ")");
 }
 
 /* ---------- Lectura y limpieza del JSON ---------- */
