@@ -188,7 +188,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.4.1";
+const VERSION_APP = "1.4.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -315,7 +315,9 @@ async function iniciarServidor() {
       new Promise((_, r) => setTimeout(() => r(new Error("tardó demasiado")), 8000))]);
     /* Misma llave de sesión que Evaluaciones EF: en Safari, si ya entraste
        allá, aquí entras directo. */
-    sb = m.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "sb-evalef-auth" } });
+    sb = m.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "sb-evalef-auth" } });
+    /* Al abrir el enlace del correo de recuperación, se pide la contraseña nueva. */
+    sb.auth.onAuthStateChange((evento) => { if (evento === "PASSWORD_RECOVERY") setTimeout(pedirClaveNueva, 800); });
   } catch { sb = null; }
 }
 async function usuario() {
@@ -707,7 +709,8 @@ function pintarIngreso() {
       <input class="campo" id="clave" type="password" autocomplete="current-password">
       ${S.error ? `<div class="aviso error">${esc(S.error)}</div>` : ""}
       <button class="btn pri ancho" style="margin-top:14px" data-a="entrar">Entrar</button>
-      <button class="enlace" style="display:block;margin:8px auto 0" data-a="sin-cuenta">Usar solo en este equipo</button>
+      <button class="enlace" style="display:block;margin:8px auto 0" data-a="olvide">Olvidé mi contraseña</button>
+      <button class="enlace" style="display:block;margin:0 auto" data-a="sin-cuenta">Usar solo en este equipo</button>
     </div>
     <p class="version">Versión ${VERSION_APP}</p>
   </div>`;
@@ -852,6 +855,16 @@ function refrescarCalculos(i) {
 /* ---------- Modales ---------- */
 function modal(html, clase) {
   $("#capa").innerHTML = `<div class="velo" data-a="cerrar-velo"><div class="modal${clase ? " " + clase : ""}" role="dialog" aria-modal="true">${html}</div></div>`;
+}
+function pedirClaveNueva() {
+  modal(`<h3>Crea tu contraseña nueva</h3>
+    <p class="sub" style="margin:6px 0 4px">Debe tener al menos 6 caracteres.</p>
+    <label class="lbl" for="clave-nueva">Contraseña nueva</label>
+    <input class="campo" id="clave-nueva" type="password" autocomplete="new-password">
+    <label class="lbl" for="clave-nueva-2">Repítela</label>
+    <input class="campo" id="clave-nueva-2" type="password" autocomplete="new-password">
+    <p class="sub" id="aviso-clave" style="margin:8px 0 0;color:var(--rojo)"></p>
+    <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="guardar-clave-nueva">Guardar contraseña</button></div>`);
 }
 function cerrarModal() { $("#capa").innerHTML = ""; }
 function toast(texto, conDeshacer) {
@@ -1307,6 +1320,36 @@ document.addEventListener("click", async (evt) => {
     if (error) { S.error = /invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message; pintar(); return; }
     S.sesion = data.session; S.error = ""; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false);
     await cargarCurso(); return;
+  }
+  if (a === "olvide") {
+    const correo = ($("#correo").value || "").trim();
+    lsSet(PRE + "correo", correo);
+    if (!sb) { S.error = "Necesitas conexión para recuperar la contraseña."; pintar(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { S.error = "Escribe tu correo arriba y vuelve a tocar “Olvidé mi contraseña”."; pintar(); return; }
+    btn.disabled = true; btn.textContent = "Enviando…";
+    const { error } = await sb.auth.resetPasswordForEmail(correo, { redirectTo: location.href.split("#")[0].split("?")[0] });
+    if (error) { S.error = "No se pudo enviar el correo: " + error.message; pintar(); return; }
+    S.error = ""; pintar();
+    modal(`<h3>Revisa tu correo</h3>
+      <p class="sub" style="margin:6px 0 0">Te enviamos un enlace a <b>${esc(correo)}</b> para crear una contraseña nueva. Si no aparece en unos minutos, mira en correo no deseado.</p>
+      <p class="sub" style="margin:8px 0 0">Al tocar el enlace se abre la app en Safari y te pide la contraseña nueva. Después entras con ella aquí y en todos tus equipos.</p>
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Entendido</button></div>`);
+    return;
+  }
+  if (a === "guardar-clave-nueva") {
+    const c1 = $("#clave-nueva").value, c2 = $("#clave-nueva-2").value, aviso = $("#aviso-clave");
+    if (c1.length < 6) { aviso.textContent = "Debe tener al menos 6 caracteres."; return; }
+    if (c1 !== c2) { aviso.textContent = "Las dos contraseñas no son iguales."; return; }
+    btn.disabled = true; btn.textContent = "Guardando…";
+    const { error } = await sb.auth.updateUser({ password: c1 });
+    if (error) { btn.disabled = false; btn.textContent = "Guardar contraseña"; aviso.textContent = "No se pudo guardar: " + error.message; return; }
+    modal(`<h3>Contraseña lista</h3><p class="sub" style="margin:6px 0 0">Ya puedes entrar con tu contraseña nueva en esta app y en Evaluaciones EF, en todos tus equipos.</p>
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Entendido</button></div>`);
+    if (!S.sesion) {
+      const { data } = await sb.auth.getSession();
+      if (data.session) { S.sesion = data.session; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); await cargarCurso(); }
+    }
+    return;
   }
   if (a === "sin-cuenta") { S.sinCuenta = true; lsSet(PRE + "sinCuenta", true); S.sync = "local"; await cargarCurso(); return; }
   if (a === "ajustes") {
