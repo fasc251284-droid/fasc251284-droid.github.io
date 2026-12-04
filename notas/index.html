@@ -186,7 +186,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.3.0";
+const VERSION_APP = "1.3.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -209,8 +209,8 @@ async function modelosGemini(clave, guardarEn) {
       lista = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
         .map((m) => String(m.name || "").replace(/^models\//, ""))
         .filter((n) => /^gemini-[\d.]+-(pro|flash)/.test(n) && !/(lite|image|tts|audio|live|embed|thinking|exp|8b|computer|robotics|customtools)/.test(n))
-        /* Pro primero (lee mejor la letra a mano); si no tiene cupo gratis, sigue con Flash. */
-        .sort((a, b) => (/-pro/.test(b) - /-pro/.test(a)) || ver(b) - ver(a) || (/preview/.test(a) - /preview/.test(b)) || a.length - b.length)
+        /* Flash primero: es el rápido. Pro queda de respaldo si Flash no está disponible. */
+        .sort((a, b) => (/-flash/.test(b) - /-flash/.test(a)) || ver(b) - ver(a) || (/preview/.test(a) - /preview/.test(b)) || a.length - b.length)
         .slice(0, 5);
       if (lista.length) localStorage.setItem(guardarEn, JSON.stringify({ t: Date.now(), lista }));
     }
