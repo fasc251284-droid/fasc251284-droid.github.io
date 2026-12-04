@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notas del Libro · Colegio Juan Pablo II</title>
+<meta name="theme-color" content="#175f85">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Notas JP2">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --azul:#1f7fb0; --azul-oscuro:#175f85; --azul-claro:#e4f0f8; --oro:#e0980f; --oro-claro:#fdf3df;
+  --fondo:#eef3f6; --surface:#fff; --surface-2:#f4f8fa; --ink:#102b38; --soft:#536a7a; --line:#d5e0e7;
+  --rojo:#c0392b; --rojo-claro:#fcecea; --verde:#1e8a4c; --verde-claro:#e6f5ec;
+  --r:16px; --r-s:10px;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:16px; color:var(--ink); background:var(--fondo);
+  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent}
+button{font:inherit; cursor:pointer}
+input,select,textarea{font:inherit; font-size:16px}
+a{color:var(--azul)}
+
+/* Cabecera */
+.cab{position:sticky; top:0; z-index:20; background:linear-gradient(135deg,var(--azul-oscuro),var(--azul)); color:#fff;
+  padding:calc(env(safe-area-inset-top) + 8px) 14px 10px; border-bottom:3px solid var(--oro); display:flex; align-items:center; gap:10px}
+.cab img{width:40px; height:40px; border-radius:50%; background:#fff; flex:0 0 auto}
+.cab select{flex:1; min-width:0; appearance:none; -webkit-appearance:none; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14);
+  color:#fff; border-radius:999px; padding:9px 34px 9px 16px; font-weight:700; font-size:18px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center}
+.cab select option{color:#000}
+.cab .estado{font-size:12px; opacity:.9; text-align:right; line-height:1.2; max-width:110px}
+.cab .estado b{display:block; font-size:13px}
+.btn-ajustes{border:0; background:rgba(255,255,255,.14); color:#fff; width:44px; height:44px; border-radius:50%; font-size:20px; flex:0 0 auto}
+
+main{padding:14px 14px calc(env(safe-area-inset-bottom) + 96px); max-width:900px; margin:0 auto}
+.tarjeta{background:var(--surface); border-radius:var(--r); padding:16px; box-shadow:0 1px 3px rgba(16,43,56,.08); margin-bottom:14px}
+h1{font-size:22px; margin:0 0 4px}
+h2{font-size:19px; margin:0 0 4px}
+.sub{color:var(--soft); font-size:15px; margin:0; line-height:1.4}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:10px 16px; border-radius:12px;
+  border:1px solid var(--line); background:var(--surface); color:var(--azul-oscuro); font-weight:600; font-size:16px}
+.btn.pri{background:var(--azul); border-color:var(--azul); color:#fff}
+.btn.pri:active{background:var(--azul-oscuro)}
+.btn.peligro{color:var(--rojo); border-color:#efc4bf}
+.btn.ancho{width:100%}
+.btn:disabled{opacity:.5}
+.fila{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.enlace{border:0; background:none; color:var(--azul); text-decoration:underline; padding:8px 0; font-size:15px}
+
+/* Métricas */
+.metricas{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px}
+.metrica{border-radius:12px; padding:10px 6px; text-align:center; border:1px solid var(--line)}
+.metrica b{display:block; font-size:24px; font-variant-numeric:tabular-nums}
+.metrica span{font-size:11px; font-weight:700; color:var(--soft); letter-spacing:.3px}
+.metrica:nth-child(1){background:var(--azul-claro); border-color:#b9dcf2} .metrica:nth-child(1) b{color:var(--azul-oscuro)}
+.metrica:nth-child(2){background:var(--verde-claro); border-color:#bde2c8} .metrica:nth-child(2) b{color:var(--verde)}
+.metrica:nth-child(3){background:var(--oro-claro); border-color:#f1d9a6} .metrica:nth-child(3) b{color:#8a5a00}
+
+/* Lista de asignaturas */
+.asig{display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:1px solid var(--line); background:var(--surface);
+  border-radius:14px; padding:12px 14px; margin-bottom:8px; min-height:64px; color:var(--ink)}
+.asig .nom{flex:1; min-width:0}
+.asig .nom b{display:block; font-size:17px}
+.asig .nom small{color:var(--soft); font-size:14px}
+.asig .prom{font-family:var(--mono); font-size:20px; font-weight:700; min-width:52px; text-align:right}
+.asig .flecha{color:var(--soft); font-size:20px}
+.etq{display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--surface-2); color:var(--soft); margin-left:4px; vertical-align:middle}
+.roja{color:var(--rojo)!important} .azul{color:var(--azul-oscuro)}
+
+/* Tablas */
+.envoltura{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--surface); border-radius:var(--r); box-shadow:0 1px 3px rgba(16,43,56,.08); margin-bottom:12px}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:15px}
+th{background:var(--azul-claro); color:var(--azul-oscuro); font-size:12px; font-weight:800; letter-spacing:.3px; padding:10px 4px; text-align:center; white-space:nowrap}
+td{border-top:1px solid var(--line); padding:5px 4px; text-align:center; background:var(--surface)}
+.izq{text-align:left}
+.col-n{width:32px; color:var(--soft); font-size:13px}
+.fija{position:sticky; left:0; z-index:2; background:var(--surface); box-shadow:2px 0 0 var(--line)}
+th.fija{background:var(--azul-claro); z-index:3}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+input.nombre{width:100%; min-width:180px; border:1px solid transparent; background:transparent; color:var(--ink); padding:7px 6px; border-radius:var(--r-s); font-weight:600}
+input.nombre:focus{border-color:var(--azul); background:var(--surface); outline:none}
+input.celda{width:50px; min-height:42px; text-align:center; font-family:var(--mono); font-weight:700; color:var(--azul-oscuro);
+  border:1px solid var(--line); border-radius:var(--r-s); background:var(--surface); padding:4px 2px}
+input.celda:focus{border-color:var(--azul); box-shadow:0 0 0 3px var(--azul-claro); outline:none}
+input.celda.duda{background:#fff3c4; border-color:var(--oro)}
+input.celda.mala{border-color:var(--rojo); color:var(--rojo); background:var(--rojo-claro)}
+.prom-celda{font-family:var(--mono); font-weight:800; font-size:16px}
+tfoot td{background:var(--surface-2); font-weight:700; border-top:2px solid var(--line)}
+tfoot td.fija{background:var(--surface-2)}
+th.col-rot{writing-mode:vertical-rl; transform:rotate(180deg); height:96px; padding:6px 2px; font-size:12px; min-width:38px}
+.resumen td.nota{font-family:var(--mono); font-weight:700; min-width:40px}
+.resumen th.general-th{background:var(--azul); color:#fff}
+.resumen td.general{border-right:2px solid var(--line); min-width:48px; background:var(--azul-claro); font-family:var(--mono); font-weight:800; font-size:16px}
+.resumen td.nombre-r{font-weight:600; white-space:nowrap; max-width:170px; overflow:hidden; text-overflow:ellipsis; padding-left:8px}
+
+.aviso{padding:10px 12px; border-radius:var(--r-s); background:#fff7da; border:1px solid #f0d27a; color:#6b4f00; font-size:15px; margin:12px 0 0}
+.aviso.error{background:var(--rojo-claro); border-color:#efc4bf; color:#8a2318}
+.vacio{text-align:center; padding:26px 16px}
+.vacio .ico{font-size:40px}
+
+/* Barra inferior */
+.barra{position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--surface); border-top:1px solid var(--line);
+  display:flex; padding:6px 8px calc(env(safe-area-inset-bottom) + 6px)}
+.barra button{flex:1; border:0; background:none; color:var(--soft); padding:8px 4px; font-size:13px; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:52px}
+.barra button span{font-size:22px}
+.barra button.on{color:var(--azul)}
+
+/* Modal */
+.velo{position:fixed; inset:0; background:rgba(16,43,56,.45); z-index:50; display:flex; align-items:flex-end; justify-content:center}
+.modal{background:var(--surface); width:100%; max-width:560px; max-height:92vh; overflow:auto; border-radius:22px 22px 0 0;
+  padding:20px 18px calc(env(safe-area-inset-bottom) + 18px)}
+@media (min-width:700px){ .velo{align-items:center} .modal{border-radius:22px} }
+.modal h3{margin:0 0 4px; font-size:20px}
+.campo{width:100%; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); margin-top:8px}
+.campo:focus{border-color:var(--azul); outline:none; box-shadow:0 0 0 3px var(--azul-claro)}
+label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); margin-top:12px}
+.bloque{padding:12px; border:1px solid var(--line); border-radius:14px; margin-top:10px}
+.fotos{display:flex; gap:8px; flex-wrap:wrap}
+.foto{position:relative; width:96px; height:120px; border-radius:var(--r-s); overflow:hidden; border:1px solid var(--line)}
+.foto img{width:100%; height:100%; object-fit:cover; display:block}
+.foto button{position:absolute; top:4px; right:4px; width:30px; height:30px; border-radius:50%; border:0; background:rgba(16,43,56,.75); color:#fff; font-size:18px; padding:0}
+.cargando{height:6px; margin-top:16px; border-radius:3px; background:linear-gradient(90deg,var(--azul-claro) 0%,var(--azul) 50%,var(--azul-claro) 100%);
+  background-size:200% 100%; animation:barra 1.2s linear infinite}
+@keyframes barra{from{background-position:200% 0}to{background-position:0 0}}
+.interruptor{display:flex; align-items:center; gap:10px; padding:10px 0; font-size:16px}
+.interruptor input{width:24px; height:24px}
+
+/* Ingreso */
+.ingreso{max-width:420px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 40px) 20px 30px; text-align:center}
+.ingreso img{width:96px; height:96px; border-radius:50%}
+.ingreso .tarjeta{text-align:left; margin-top:18px}
+
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:60; background:#102b38; color:#fff;
+  padding:12px 16px; border-radius:12px; font-size:15px; max-width:92vw; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:12px; align-items:center}
+.toast button{border:1px solid rgba(255,255,255,.4); background:none; color:#fff; border-radius:8px; padding:6px 10px; font-weight:700}
+.version{color:var(--soft); font-size:12px; text-align:center; margin-top:18px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="capa"></div>
+<script>
+/* =========================================================
+   Notas del Libro · Colegio Juan Pablo II
+   Un curso, sus asignaturas, la foto de cada página de notas del libro
+   y el promedio de cada asignatura y el promedio general.
+   ========================================================= */
+const VERSION_APP = "1.0.0";
+const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
+/* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
+   solo lee sus filas por curso_id, así que no se cruzan. */
+const TABLA = "evaluaciones_ef";
+const PRE = "notasjp2:";
+const CLAVE_GEMINI = PRE + "gemini";
+const MODELOS_GEMINI = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"];
+const MAX_FOTOS = 4;
+const CURSOS = Array.from({ length: 8 }, (_, i) => ({ id: "c" + (i + 1), nombre: `${i + 1}° Básico`, nivel: i + 1 }));
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num1 = (x) => (x === null || x === undefined || !Number.isFinite(x) ? "—" : x.toFixed(1).replace(".", ","));
+const paraBuscar = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+
+/* ---------- Notas y promedios ---------- */
+/* "6,5", "6.5", 6.5 y "65" (escrito sin coma en el libro) valen 6,5. */
+function nota(x) {
+  if (x === null || x === undefined) return null;
+  let t = String(x).trim().replace(",", ".");
+  if (!t) return null;
+  if (/^\d{2}$/.test(t)) t = t[0] + "." + t[1];
+  const v = Number(t);
+  if (!Number.isFinite(v) || v < 1 || v > 7) return null;
+  return Math.round(v * 10) / 10;
+}
+/* Redondeo a la décima como en el libro: 5,45 → 5,5. */
+const redondeo = (x) => Math.round(x * 10 + 1e-9) / 10;
+const promedio = (arr) => { const v = arr.filter((n) => n !== null && n !== undefined); return v.length ? redondeo(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+const enCelda = (n) => (n === null ? "" : n.toFixed(1).replace(".", ","));
+
+/* ---------- Asignaturas ---------- */
+function asignaturasBase(nivel) {
+  const l = [
+    ["Lenguaje y Comunicación", "LEN"], ["Matemática", "MAT"], ["Historia, Geografía y Cs. Sociales", "HIS"],
+    ["Ciencias Naturales", "CIE"], ["Artes Visuales", "ART"], ["Música", "MÚS"], ["Tecnología", "TEC"],
+    ["Educación Física y Salud", "EFI"]
+  ];
+  if (nivel >= 7) l[0] = ["Lengua y Literatura", "LEN"];
+  if (nivel >= 5) l.splice(4, 0, ["Inglés", "ING"]);
+  return [...l.map(([n, s]) => nuevaAsignatura(n, s, true)),
+    nuevaAsignatura("Orientación", "ORI", false), nuevaAsignatura("Religión", "REL", false)];
+}
+function nuevaAsignatura(nombre, sigla, promedia) {
+  return { id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nombre, sigla: sigla || siglaDe(nombre),
+    promedia: promedia !== false, columnas: [], filas: [], dudas: [] };
+}
+const siglaDe = (n) => paraBuscar(n).replace(/[^a-z]/g, "").slice(0, 3).toUpperCase() || "ASG";
+
+function normalizarAsig(a) {
+  const crudas = Array.isArray(a.filas) ? a.filas.filter((f) => f && typeof f === "object") : [];
+  const nCol = Math.max(Array.isArray(a.columnas) ? a.columnas.length : 0, ...crudas.map((f) => (Array.isArray(f.notas) ? f.notas.length : 0)), 0);
+  const columnas = Array.from({ length: nCol }, (_, k) => {
+    const c = Array.isArray(a.columnas) ? a.columnas[k] : "";
+    return String(c == null || String(c).trim() === "" ? "N" + (k + 1) : c).trim().slice(0, 16);
+  });
+  return {
+    id: String(a.id || nuevaAsignatura("x").id), nombre: String(a.nombre || "Asignatura").slice(0, 60),
+    sigla: String(a.sigla || siglaDe(a.nombre)).slice(0, 4), promedia: a.promedia !== false,
+    columnas,
+    filas: crudas.map((f, i) => ({
+      n: Number.isFinite(+f.n) && +f.n > 0 ? Math.round(+f.n) : i + 1,
+      nombre: String(f.nombre || "").trim().slice(0, 80),
+      notas: columnas.map((_, k) => nota(Array.isArray(f.notas) ? f.notas[k] : null))
+    })),
+    dudas: (Array.isArray(a.dudas) ? a.dudas : []).map(String).filter((d) => /^\d+:\d+$/.test(d))
+  };
+}
+function normalizarCurso(d, cursoId) {
+  const c = CURSOS.find((x) => x.id === cursoId) || CURSOS[0];
+  if (!d || typeof d !== "object" || !Array.isArray(d.asignaturas)) return { asignaturas: asignaturasBase(c.nivel) };
+  return { asignaturas: d.asignaturas.filter((a) => a && typeof a === "object").map(normalizarAsig) };
+}
+
+/* ---------- Estado ---------- */
+const S = {
+  cursoId: lsGet(PRE + "curso", "c1"),
+  datos: null,
+  vista: "asignaturas",   // asignaturas | asignatura | resumen
+  asigId: null,
+  sesion: null, verificando: true, sinCuenta: lsGet(PRE + "sinCuenta", false),
+  nomina: [],             // nómina del curso tomada de Evaluaciones EF (solo lectura)
+  sync: "ok",             // ok | guardando | pendiente | local
+  error: ""
+};
+const LECTURA = { fotos: [], leyendo: false, resultado: null };
+let deshacer = null;
+
+/* ---------- Servidor ---------- */
+let sb = null;
+async function iniciarServidor() {
+  try {
+    const m = await Promise.race([import("https://esm.sh/@supabase/supabase-js@2"),
+      new Promise((_, r) => setTimeout(() => r(new Error("tardó demasiado")), 8000))]);
+    /* Misma llave de sesión que Evaluaciones EF: en Safari, si ya entraste
+       allá, aquí entras directo. */
+    sb = m.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: "sb-evalef-auth" } });
+  } catch { sb = null; }
+}
+async function usuario() {
+  if (!sb) return null;
+  try { const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; } catch { return null; }
+}
+const idFila = (cursoId) => "notas-" + cursoId;
+
+async function cargarCurso() {
+  const local = lsGet(PRE + "datos:" + S.cursoId, null);
+  S.datos = normalizarCurso(local, S.cursoId);
+  S.nomina = lsGet(PRE + "nomina:" + S.cursoId, null) || nominaLocalEvaluaciones();
+  pintar();
+  const u = await usuario();
+  if (!u) return;
+  try {
+    const { data, error } = await sb.from(TABLA).select("contenido, actualizado").eq("user_id", u.id).eq("curso_id", idFila(S.cursoId)).maybeSingle();
+    if (error) throw error;
+    const visto = lsGet(PRE + "visto:" + S.cursoId, "");
+    const pendiente = lsGet(PRE + "pend:" + S.cursoId, false);
+    if (data && data.contenido && (!pendiente || !local)) {
+      S.datos = normalizarCurso(data.contenido, S.cursoId);
+      lsSet(PRE + "datos:" + S.cursoId, S.datos); lsSet(PRE + "visto:" + S.cursoId, data.actualizado);
+    } else if (data && pendiente && data.actualizado > visto) {
+      avisarConflicto(data);
+    } else if (pendiente) subir();
+  } catch { S.sync = "pendiente"; }
+  /* Nombres del curso desde la nómina de Evaluaciones EF, si existe. */
+  try {
+    const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", S.cursoId).maybeSingle();
+    const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
+    if (r && r.some(Boolean)) { S.nomina = r; lsSet(PRE + "nomina:" + S.cursoId, r); }
+  } catch {}
+  pintar();
+}
+function nominaLocalEvaluaciones() {
+  const d = lsGet("evalef:" + S.cursoId, null);
+  return d && Array.isArray(d.roster) ? d.roster.map((x) => String(x || "").trim()) : [];
+}
+
+let relojSubida = null;
+function guardar() {
+  lsSet(PRE + "datos:" + S.cursoId, S.datos);
+  if (S.sinCuenta || !sb) { S.sync = "local"; pintarEstado(); return; }
+  lsSet(PRE + "pend:" + S.cursoId, true);
+  S.sync = "guardando"; pintarEstado();
+  clearTimeout(relojSubida);
+  relojSubida = setTimeout(subir, 1200);
+}
+async function subir(forzar) {
+  const cursoId = S.cursoId;
+  const u = await usuario();
+  if (!u) { S.sync = "pendiente"; pintarEstado(); return; }
+  try {
+    if (!forzar) {
+      const { data } = await sb.from(TABLA).select("actualizado").eq("user_id", u.id).eq("curso_id", idFila(cursoId)).maybeSingle();
+      const visto = lsGet(PRE + "visto:" + cursoId, "");
+      if (data && data.actualizado && data.actualizado > visto) { avisarConflicto(data); return; }
+    }
+    const sello = new Date().toISOString();
+    const { error } = await sb.from(TABLA).upsert({ user_id: u.id, curso_id: idFila(cursoId), contenido: lsGet(PRE + "datos:" + cursoId, S.datos), actualizado: sello },
+      { onConflict: "user_id,curso_id" });
+    if (error) throw error;
+    lsSet(PRE + "visto:" + cursoId, sello); lsSet(PRE + "pend:" + cursoId, false);
+    if (cursoId === S.cursoId) { S.sync = "ok"; pintarEstado(); }
+  } catch { S.sync = "pendiente"; pintarEstado(); }
+}
+function avisarConflicto(data) {
+  S.sync = "pendiente"; pintarEstado();
+  modal(`<h3>Hay cambios en otro equipo</h3>
+    <p class="sub" style="margin:6px 0 14px">Las notas de ${esc(cursoActual().nombre)} se modificaron en otro equipo después de la última vez que este las vio. ¿Cuáles quieres conservar?</p>
+    <div class="fila"><button class="btn pri" data-a="conflicto-servidor">Las del otro equipo</button>
+    <button class="btn" data-a="conflicto-local">Las de este equipo</button></div>`);
+  avisarConflicto.datos = data;
+}
+window.addEventListener("online", () => { if (lsGet(PRE + "pend:" + S.cursoId, false)) subir(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && lsGet(PRE + "pend:" + S.cursoId, false)) subir(); });
+
+/* ---------- Gemini ---------- */
+function claveGemini() {
+  const propia = String(lsGet(CLAVE_GEMINI, "") || "").trim();
+  if (propia) return propia;
+  const deEval = String(localStorage.getItem("evalef:gemini") || "").replace(/^"|"$/g, "").trim();
+  if (deEval) return deEval;
+  try { return String(JSON.parse(localStorage.getItem("fichasjp2_ajustes") || "{}").clave || "").trim(); } catch { return ""; }
+}
+function fotoParaLeer(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      const d = c.toDataURL("image/jpeg", 0.86);
+      res({ mime: "image/jpeg", data: d.split(",")[1], vista: d });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No se pudo abrir la foto.")); };
+    img.src = url;
+  });
+}
+function instruccion(asig, nFotos) {
+  const nomina = S.nomina.map((n, i) => (n ? `${i + 1}. ${n}` : "")).filter(Boolean);
+  return `Transcribe la página de calificaciones de ${asig.nombre} de un libro de clases chileno (${cursoActual().nombre}, escala de notas 1,0 a 7,0) que aparece en ${nFotos > 1 ? "las fotos adjuntas (son partes del mismo curso: combínalas en una sola tabla)" : "la foto adjunta"}.
+
+Reglas:
+- Transcribe TODAS las filas de estudiantes, en el orden de la foto.
+- "n": número de lista de la fila. Si no se ve, usa su posición (1, 2, 3...).
+- "nombre": el nombre como aparece. Si la página no trae nombres, deja "".${nomina.length ? " Si reconoces al estudiante en la nómina de abajo, escribe el nombre exactamente como está en la nómina." : ""}
+- "columnas": un rótulo corto por cada columna que tenga al menos una nota (el encabezado o la fecha si se ve, por ejemplo "N1" o "12/09"). Ignora columnas que no sean notas: asistencia, observaciones, firmas o promedios ya calculados.
+- "notas": una por columna, en el mismo orden, con punto decimal (6.5). Una nota escrita sin coma, como "65", es 6.5. Casilla vacía, raya, "A" o ausente: null.
+- No inventes notas. Si una nota no se lee con seguridad, escribe tu mejor lectura y agrégala a "dudosas" como [n, número de columna contando desde 0].
+
+Responde SOLO con este JSON, sin texto antes ni después:
+{"columnas":["N1","N2"],"filas":[{"n":1,"nombre":"","notas":[6.5,null]}],"dudosas":[[1,0]]}${nomina.length ? `
+
+Nómina del curso:
+${nomina.join("\n")}` : ""}`;
+}
+async function leerConGemini(texto, fotos) {
+  const parts = [{ text: texto }, ...fotos.map((f) => ({ inline_data: { mime_type: f.mime, data: f.data } }))];
+  const cuerpo = JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseMimeType: "application/json", temperature: 0 } });
+  let ultimo = "";
+  for (const m of MODELOS_GEMINI) {
+    const ctl = new AbortController(); const reloj = setTimeout(() => ctl.abort(), 120000);
+    let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(claveGemini())}`,
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: cuerpo, signal: ctl.signal });
+    } catch (e) {
+      clearTimeout(reloj);
+      throw new Error(e && e.name === "AbortError" ? "La lectura tardó demasiado. Prueba con una foto más cercana." : "Sin conexión a internet.");
+    }
+    clearTimeout(reloj);
+    if (r.ok) {
+      const j = await r.json();
+      const p = ((((j.candidates || [])[0] || {}).content || {}).parts || []).filter((x) => !x.thought).map((x) => x.text || "").join("");
+      if (!p) throw new Error("No se obtuvo respuesta. Intenta de nuevo.");
+      return p;
+    }
+    let msg = ""; try { msg = ((await r.json()).error || {}).message || ""; } catch {}
+    if (r.status === 400 && /api key/i.test(msg)) throw new Error("La clave de Gemini no es válida. Cámbiala en Ajustes.");
+    if (r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
+    if (r.status === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
+    ultimo = msg || "Error " + r.status;
+    if (r.status === 404 || r.status >= 500 || /not found|not supported|overloaded/i.test(msg)) continue;
+    throw new Error(ultimo);
+  }
+  throw new Error("No se pudo leer: " + ultimo);
+}
+function jsonDeRespuesta(txt) {
+  let t = String(txt || "").replace(/```(?:json)?/gi, "").trim();
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("No encontré la tabla en la respuesta. Copia la respuesta completa.");
+  t = t.slice(a, b + 1).replace(/[“”]/g, '"');
+  try { return JSON.parse(t); }
+  catch { try { return JSON.parse(t.replace(/,\s*([}\]])/g, "$1")); } catch { throw new Error("La respuesta no se pudo leer como tabla. Intenta de nuevo."); } }
+}
+function lecturaDesdeJSON(j) {
+  const l = normalizarAsig({ nombre: "x", columnas: j.columnas, filas: j.filas });
+  if (!l.filas.length || !l.columnas.length) throw new Error("No se encontraron notas en la foto. Prueba con una foto más derecha y con más luz.");
+  l.dudas = (Array.isArray(j.dudosas) ? j.dudosas : []).filter((d) => Array.isArray(d) && d.length >= 2)
+    .map((d) => `${Math.round(+d[0])}:${Math.round(+d[1])}`).filter((d) => /^\d+:\d+$/.test(d));
+  return l;
+}
+
+/* ---------- Ayudas ---------- */
+const cursoActual = () => CURSOS.find((c) => c.id === S.cursoId) || CURSOS[0];
+const asigActual = () => S.datos.asignaturas.find((a) => a.id === S.asigId);
+const nombreFila = (f) => f.nombre || S.nomina[f.n - 1] || "";
+const promAsig = (a) => promedio(a.filas.map((f) => promedio(f.notas)));
+
+/* Todos los estudiantes del curso, por número de lista, con su promedio en cada asignatura. */
+function resumenCurso() {
+  const asigs = S.datos.asignaturas.filter((a) => a.filas.length);
+  const porN = new Map();
+  S.nomina.forEach((n, i) => { if (n) porN.set(i + 1, { n: i + 1, nombre: n }); });
+  asigs.forEach((a) => a.filas.forEach((f) => {
+    const e = porN.get(f.n) || { n: f.n, nombre: "" };
+    if (!e.nombre && f.nombre) e.nombre = f.nombre;
+    porN.set(f.n, e);
+  }));
+  const estudiantes = [...porN.values()].sort((a, b) => a.n - b.n).map((e) => {
+    const proms = asigs.map((a) => { const f = a.filas.find((x) => x.n === e.n); return f ? promedio(f.notas) : null; });
+    const general = promedio(proms.filter((_, k) => asigs[k].promedia));
+    return { ...e, proms, general };
+  }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
+  return { asigs, estudiantes };
+}
+
+/* ---------- Pintar ---------- */
+function pintarEstado() {
+  const e = $("#estado");
+  if (!e) return;
+  const t = { ok: ["Guardado", "en todos tus equipos"], guardando: ["Guardando…", ""], pendiente: ["Sin subir", "se sube con señal"], local: ["Solo aquí", "sin cuenta"] }[S.sync] || ["", ""];
+  e.innerHTML = `<b>${t[0]}</b>${t[1]}`;
+}
+function pintar() {
+  if (S.verificando) { $("#app").innerHTML = `<div class="ingreso"><img src="icon-192.png" alt=""><p class="sub">Cargando…</p></div>`; return; }
+  if (!S.sesion && !S.sinCuenta) { pintarIngreso(); return; }
+  const y = window.scrollY;
+  $("#app").innerHTML = `
+  <header class="cab">
+    <img src="icon-192.png" alt="Colegio Juan Pablo II">
+    <select id="sel-curso" aria-label="Curso">${CURSOS.map((c) => `<option value="${c.id}"${c.id === S.cursoId ? " selected" : ""}>${c.nombre}</option>`).join("")}</select>
+    <div class="estado" id="estado"></div>
+    <button class="btn-ajustes" data-a="ajustes" aria-label="Ajustes">⚙︎</button>
+  </header>
+  <main>${S.vista === "asignatura" && asigActual() ? vistaAsignatura() : S.vista === "resumen" ? vistaResumen() : vistaAsignaturas()}</main>
+  <nav class="barra">
+    <button class="${S.vista !== "resumen" ? "on" : ""}" data-a="ir" data-v="asignaturas"><span>📚</span>Asignaturas</button>
+    <button class="${S.vista === "resumen" ? "on" : ""}" data-a="ir" data-v="resumen"><span>📊</span>Promedios</button>
+  </nav>`;
+  pintarEstado();
+  if (pintar.mantenerScroll) window.scrollTo(0, y);
+  pintar.mantenerScroll = false;
+}
+
+function pintarIngreso() {
+  $("#app").innerHTML = `
+  <div class="ingreso">
+    <img src="icon-512.png" alt="Colegio Juan Pablo II">
+    <h1 style="margin-top:12px">Notas del Libro</h1>
+    <p class="sub">Promedios de todas las asignaturas desde la foto del libro de clases.</p>
+    <div class="tarjeta">
+      <p class="sub" style="margin-bottom:6px">Entra con la misma cuenta de Evaluaciones EF.</p>
+      <label class="lbl" for="correo">Correo</label>
+      <input class="campo" id="correo" type="email" autocomplete="username" autocapitalize="off" value="${esc(lsGet(PRE + "correo", ""))}">
+      <label class="lbl" for="clave">Contraseña</label>
+      <input class="campo" id="clave" type="password" autocomplete="current-password">
+      ${S.error ? `<div class="aviso error">${esc(S.error)}</div>` : ""}
+      <button class="btn pri ancho" style="margin-top:14px" data-a="entrar">Entrar</button>
+      <button class="enlace" style="display:block;margin:8px auto 0" data-a="sin-cuenta">Usar solo en este equipo</button>
+    </div>
+    <p class="version">Versión ${VERSION_APP}</p>
+  </div>`;
+}
+
+function vistaAsignaturas() {
+  const asigs = S.datos.asignaturas;
+  const conNotas = asigs.filter((a) => a.filas.length).length;
+  return `
+  <div class="tarjeta">
+    <h1>Asignaturas de ${esc(cursoActual().nombre)}</h1>
+    <p class="sub">Toca una asignatura y sácale una foto a su página de notas en el libro. ${conNotas ? `Tienes notas en ${conNotas} de ${asigs.length}.` : ""}</p>
+  </div>
+  ${asigs.map((a) => {
+    const p = promAsig(a);
+    const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
+    return `<button class="asig" data-a="abrir-asig" data-id="${a.id}">
+      <div class="nom"><b>${esc(a.nombre)}${a.promedia ? "" : `<span class="etq">no promedia</span>`}</b>
+      <small>${a.filas.length ? `${a.columnas.length} ${a.columnas.length === 1 ? "nota" : "notas"} · ${nNotas} registradas` : "Sin notas todavía"}</small></div>
+      <div class="prom ${p !== null && p < 4 ? "roja" : "azul"}">${p === null ? "📷" : num1(p)}</div>
+      <div class="flecha">›</div>
+    </button>`;
+  }).join("")}
+  <button class="btn ancho" style="margin-top:6px" data-a="nueva-asig">➕ Agregar asignatura</button>
+  <p class="version">Versión ${VERSION_APP}</p>`;
+}
+
+function vistaAsignatura() {
+  const a = asigActual();
+  const dudas = new Set(a.dudas);
+  const p = promAsig(a);
+  const proms = a.filas.map((f) => promedio(f.notas)).filter((x) => x !== null);
+  const sobre4 = proms.length ? Math.round((proms.filter((x) => x >= 4).length / proms.length) * 100) + "%" : "—";
+  const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
+  const cab = `
+  <button class="enlace" data-a="ir" data-v="asignaturas" style="margin:-6px 0 4px">‹ Asignaturas</button>
+  <div class="tarjeta">
+    <h1>${esc(a.nombre)}</h1>
+    <label class="interruptor"><input type="checkbox" data-a="promedia" ${a.promedia ? "checked" : ""}> Cuenta para el promedio general</label>
+    ${a.filas.length ? `
+    <div class="metricas">
+      <div class="metrica"><b id="m-prom">${num1(p)}</b><span>PROMEDIO CURSO</span></div>
+      <div class="metrica"><b id="m-sobre">${sobre4}</b><span>SOBRE 4,0</span></div>
+      <div class="metrica"><b id="m-notas">${nNotas}</b><span>NOTAS</span></div>
+    </div>
+    ${dudas.size ? `<p class="aviso" id="aviso-duda"><b>${dudas.size} ${dudas.size === 1 ? "nota" : "notas"} en amarillo:</b> no se leyeron con seguridad.
+      Compáralas con el libro; al corregirlas o tocarlas se quita el color.</p>` : ""}` : `
+    <div class="vacio"><div class="ico">📷</div>
+      <p class="sub" style="margin:6px 0 14px">Sácale una foto a la página de ${esc(a.nombre)} en el libro y la app arma la tabla con los promedios.</p>
+      <button class="btn pri" data-a="leer-abrir">📷 Leer foto del libro</button></div>`}
+  </div>`;
+  if (!a.filas.length) return cab + `<div class="fila"><button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
+    <button class="btn peligro" data-a="borrar-asig">🗑️ Quitar asignatura</button></div>`;
+  const promCol = a.columnas.map((_, k) => promedio(a.filas.map((f) => f.notas[k])));
+  return cab + `
+  <div class="envoltura">
+    <table style="min-width:${32 + 200 + a.columnas.length * 58 + 66}px">
+      <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
+        ${a.columnas.map((c) => `<th>${esc(c)}</th>`).join("")}<th>PROM.</th></tr></thead>
+      <tbody>${a.filas.map((f, i) => {
+        const pr = promedio(f.notas);
+        return `<tr><td class="col-n mono">${f.n}</td>
+          <td class="izq fija"><input class="nombre" data-c="nombre" data-r="${i}" value="${esc(nombreFila(f))}" placeholder="Nombre" autocomplete="off" spellcheck="false"></td>
+          ${f.notas.map((n, k) => `<td><input class="celda${dudas.has(f.n + ":" + k) ? " duda" : ""}" data-c="nota" data-r="${i}" data-k="${k}"
+            value="${enCelda(n)}" inputmode="decimal" autocomplete="off" aria-label="${esc(a.columnas[k])} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`).join("")}
+          <td class="prom-celda ${pr !== null && pr < 4 ? "roja" : "azul"}" id="p-${i}">${num1(pr)}</td></tr>`;
+      }).join("")}</tbody>
+      <tfoot><tr><td></td><td class="izq fija">Promedio de la nota</td>
+        ${promCol.map((x, k) => `<td class="mono" id="c-${k}">${num1(x)}</td>`).join("")}
+        <td class="mono" id="c-curso">${num1(p)}</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="fila">
+    <button class="btn" data-a="leer-abrir">📷 Agregar otra foto</button>
+    <button class="btn" data-a="columna">➕ Agregar una nota</button>
+    <button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
+    <button class="btn peligro" data-a="vaciar-asig">🗑️ Borrar notas</button>
+  </div>`;
+}
+
+function vistaResumen() {
+  const { asigs, estudiantes } = resumenCurso();
+  if (!asigs.length) return `<div class="tarjeta vacio"><div class="ico">📊</div><h2>Todavía no hay notas</h2>
+    <p class="sub" style="margin:6px 0 14px">Cuando leas la página de alguna asignatura, aquí aparece el promedio de cada estudiante en cada asignatura y su promedio general.</p>
+    <button class="btn pri" data-a="ir" data-v="asignaturas">Ir a las asignaturas</button></div>`;
+  const generales = estudiantes.map((e) => e.general).filter((x) => x !== null);
+  const promCurso = promedio(generales);
+  const conRojo = estudiantes.filter((e) => e.proms.some((p, k) => p !== null && p < 4 && asigs[k].promedia)).length;
+  const sinPromediar = asigs.filter((a) => !a.promedia).map((a) => a.nombre);
+  return `
+  <div class="tarjeta">
+    <h1>Promedios de ${esc(cursoActual().nombre)}</h1>
+    <p class="sub">Promedio de cada asignatura y promedio general de cada estudiante.${sinPromediar.length ? ` ${esc(sinPromediar.join(" y "))} no ${sinPromediar.length === 1 ? "entra" : "entran"} en el promedio general.` : ""}</p>
+    <div class="metricas">
+      <div class="metrica"><b>${num1(promCurso)}</b><span>PROMEDIO GENERAL</span></div>
+      <div class="metrica"><b>${estudiantes.length}</b><span>ESTUDIANTES</span></div>
+      <div class="metrica"><b>${conRojo}</b><span>CON ROJOS</span></div>
+    </div>
+  </div>
+  <div class="envoltura resumen">
+    <table>
+      <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
+        <th class="col-rot general-th">GENERAL</th>
+        ${asigs.map((a) => `<th class="col-rot" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
+      <tbody>${estudiantes.map((e) => `<tr><td class="col-n mono">${e.n}</td>
+        <td class="izq fija nombre-r">${esc(e.nombre || "N° " + e.n)}</td>
+        <td class="general ${e.general !== null && e.general < 4 ? "roja" : ""}">${num1(e.general)}</td>
+        ${e.proms.map((p) => `<td class="nota ${p !== null && p < 4 ? "roja" : ""}">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
+      <tfoot><tr><td></td><td class="izq fija">Promedio curso</td>
+        <td class="mono general">${num1(promCurso)}</td>
+        ${asigs.map((a) => `<td class="mono">${num1(promAsig(a))}</td>`).join("")}</tr></tfoot>
+    </table>
+  </div>
+  <p class="sub" style="margin:0 4px 12px">${asigs.map((a) => `<b>${esc(a.sigla)}</b> ${esc(a.nombre)}`).join(" · ")}${sinPromediar.length ? " · * no promedia" : ""}</p>
+  <button class="btn pri ancho" data-a="excel">📊 Descargar Excel</button>`;
+}
+
+/* Se recalcula solo lo que cambia: repintar todo cerraría el teclado. */
+function refrescarCalculos(i) {
+  const a = asigActual(); if (!a) return;
+  const f = a.filas[i];
+  const pr = promedio(f.notas);
+  const el = $("#p-" + i);
+  if (el) { el.textContent = num1(pr); el.className = "prom-celda " + (pr !== null && pr < 4 ? "roja" : "azul"); }
+  a.columnas.forEach((_, k) => { const c = $("#c-" + k); if (c) c.textContent = num1(promedio(a.filas.map((x) => x.notas[k]))); });
+  const p = promAsig(a);
+  const proms = a.filas.map((x) => promedio(x.notas)).filter((x) => x !== null);
+  const pon = (id, t) => { const e = $(id); if (e) e.textContent = t; };
+  pon("#m-prom", num1(p)); pon("#c-curso", num1(p));
+  pon("#m-sobre", proms.length ? Math.round((proms.filter((x) => x >= 4).length / proms.length) * 100) + "%" : "—");
+  pon("#m-notas", String(a.filas.reduce((s, x) => s + x.notas.filter((n) => n !== null).length, 0)));
+}
+
+/* ---------- Modales ---------- */
+function modal(html) {
+  $("#capa").innerHTML = `<div class="velo" data-a="cerrar-velo"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+}
+function cerrarModal() { $("#capa").innerHTML = ""; }
+function toast(texto, conDeshacer) {
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `<span>${esc(texto)}</span>${conDeshacer ? `<button data-a="deshacer">Deshacer</button>` : ""}`;
+  document.querySelectorAll(".toast").forEach((x) => x.remove());
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 6000);
+}
+function anotarDeshacer(texto) { deshacer = { cursoId: S.cursoId, datos: JSON.parse(JSON.stringify(S.datos)), texto }; }
+
+function abrirLector(error) {
+  const a = asigActual();
+  const clave = claveGemini();
+  const mini = LECTURA.fotos.length ? `<div class="fotos">${LECTURA.fotos.map((f, k) => `<div class="foto"><img src="${f.vista}" alt="Foto ${k + 1}">
+    <button data-a="quitar-foto" data-k="${k}" aria-label="Quitar foto">×</button></div>`).join("")}</div>` : "";
+  modal(`
+    <h3>${esc(a.nombre)} · ${esc(cursoActual().nombre)}</h3>
+    <p class="sub" style="margin:4px 0 12px">Saca la foto de frente, con buena luz y con la página completa. Si no cabe entera, saca 2 o 3 fotos (hasta ${MAX_FOTOS}).</p>
+    ${error ? `<div class="aviso error" style="margin:0 0 12px">${esc(error)}</div>` : ""}
+    ${clave ? `${mini}
+      <div class="fila" style="margin-top:10px">
+        ${LECTURA.fotos.length < MAX_FOTOS ? `<button class="btn${LECTURA.fotos.length ? "" : " pri"}" data-a="fotos">📷 ${LECTURA.fotos.length ? "Agregar foto" : "Sacar o elegir foto"}</button>` : ""}
+        ${LECTURA.fotos.length ? `<button class="btn pri" data-a="leer">Leer ${LECTURA.fotos.length === 1 ? "la foto" : "las " + LECTURA.fotos.length + " fotos"}</button>` : ""}
+        <button class="btn" data-a="cerrar">Cancelar</button>
+      </div>` : `
+      <div class="bloque"><b>Automático (gratis)</b>
+        <p class="sub" style="margin:4px 0 8px">Con una clave gratuita de Google Gemini la app lee la foto sola. Se crea en
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> y se pega una sola vez.</p>
+        <button class="btn pri" data-a="clave">Poner mi clave</button></div>
+      <div class="bloque"><b>Sin clave, en 2 pasos</b>
+        <p class="sub" style="margin:4px 0 8px">1. Copia la instrucción y pégala en Claude, ChatGPT o Gemini junto con la foto del libro.<br>
+          2. Copia la respuesta completa y pégala aquí abajo.</p>
+        <button class="btn" data-a="copiar">📋 Copiar instrucción</button>
+        <textarea id="pegado" class="campo" rows="4" placeholder="Pega aquí la respuesta"></textarea>
+        <div class="fila" style="margin-top:8px"><button class="btn pri" data-a="pegar">Pasar a la tabla</button>
+        <button class="btn" data-a="cerrar">Cancelar</button></div></div>`}`);
+}
+function pedirClave(volver) {
+  modal(`<h3>Clave de Gemini</h3>
+    <p class="sub" style="margin:4px 0 10px">Entra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
+      con tu cuenta de Google, toca “Create API key” y copia la clave (empieza con AIza). Es gratis y queda guardada solo en este equipo.</p>
+    <input id="in-clave" class="campo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza..." value="${esc(lsGet(CLAVE_GEMINI, ""))}">
+    <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="guardar-clave" data-volver="${volver || ""}">Guardar</button>
+    <button class="btn" data-a="${volver === "lector" ? "leer-abrir" : "cerrar"}">Volver</button></div>`);
+}
+function mostrarLectura(l) {
+  LECTURA.resultado = l;
+  const a = asigActual();
+  if (!a.filas.length) { aplicarLectura("reemplazar"); return; }
+  const nNotas = l.filas.reduce((s, f) => s + f.notas.filter((n) => n !== null).length, 0);
+  modal(`<h3>Foto leída</h3>
+    <p class="sub" style="margin:4px 0 12px">${l.filas.length} estudiantes y ${nNotas} notas en ${l.columnas.length} ${l.columnas.length === 1 ? "columna" : "columnas"}.
+      ${esc(a.nombre)} ya tiene notas: ¿qué hago con estas?</p>
+    <div class="fila"><button class="btn pri" data-a="aplicar" data-modo="agregar">Sumarlas como notas nuevas</button>
+    <button class="btn" data-a="aplicar" data-modo="reemplazar">Reemplazar las notas</button></div>
+    <button class="enlace" style="margin-top:8px" data-a="cerrar">Cancelar</button>`);
+}
+function aplicarLectura(modo) {
+  const nuevo = LECTURA.resultado, a = asigActual();
+  if (!nuevo || !a) return;
+  if (modo === "agregar" && a.filas.length) {
+    anotarDeshacer("Se sumaron notas");
+    const off = a.columnas.length, nc = nuevo.columnas.length;
+    a.columnas.push(...nuevo.columnas);
+    a.filas.forEach((f) => f.notas.push(...Array(nc).fill(null)));
+    nuevo.filas.forEach((nf) => {
+      let f = a.filas.find((x) => x.n === nf.n);
+      if (!f && nf.nombre) f = a.filas.find((x) => paraBuscar(nombreFila(x)) === paraBuscar(nf.nombre));
+      if (!f) { f = { n: nf.n, nombre: nf.nombre, notas: Array(off + nc).fill(null) }; a.filas.push(f); }
+      if (!f.nombre && nf.nombre) f.nombre = nf.nombre;
+      nf.notas.forEach((v, k) => { f.notas[off + k] = v; });
+    });
+    a.filas.sort((x, y) => x.n - y.n);
+    a.dudas = a.dudas.concat(nuevo.dudas.map((d) => { const [n, k] = d.split(":"); return `${n}:${+k + off}`; }));
+  } else {
+    if (a.filas.length) anotarDeshacer("Se reemplazaron las notas");
+    a.columnas = nuevo.columnas; a.filas = nuevo.filas; a.dudas = nuevo.dudas;
+  }
+  LECTURA.resultado = null; LECTURA.fotos = [];
+  cerrarModal(); guardar(); pintar(); window.scrollTo(0, 0);
+  if (deshacer) toast(deshacer.texto, true);
+}
+
+/* ---------- Excel ---------- */
+async function cargarXLSX() {
+  if (window.XLSX) return window.XLSX;
+  await new Promise((res, rej) => { const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  return window.XLSX;
+}
+let archivoListo = null;
+async function descargarExcel() {
+  let XLSX;
+  try { XLSX = await cargarXLSX(); } catch { XLSX = null; }
+  if (!XLSX) { toast("La primera vez hace falta internet para armar el Excel."); return; }
+  const { asigs, estudiantes } = resumenCurso();
+  const curso = cursoActual();
+  const formatear = (hoja, desdeCol) => Object.keys(hoja).forEach((ref) => {
+    if (ref[0] === "!") return;
+    const c = XLSX.utils.decode_cell(ref);
+    if (c.c >= desdeCol && typeof hoja[ref].v === "number") hoja[ref].z = "0.0";
+  });
+  const libro = XLSX.utils.book_new();
+  const filas = [[`Promedios · ${curso.nombre} · Colegio Juan Pablo Segundo`], [],
+    ["N°", "Estudiante", ...asigs.map((a) => a.nombre + (a.promedia ? "" : " (no promedia)")), "Promedio general"],
+    ...estudiantes.map((e) => [e.n, e.nombre, ...e.proms.map((p) => p ?? ""), e.general ?? ""]), [],
+    ["", "Promedio curso", ...asigs.map((a) => promAsig(a) ?? ""), promedio(estudiantes.map((e) => e.general)) ?? ""]];
+  const h = XLSX.utils.aoa_to_sheet(filas);
+  h["!cols"] = [{ wch: 5 }, { wch: 32 }, ...asigs.map(() => ({ wch: 14 })), { wch: 16 }];
+  formatear(h, 2);
+  XLSX.utils.book_append_sheet(libro, h, "Promedios");
+  const usados = new Set(["Promedios"]);
+  asigs.forEach((a) => {
+    const fs = [[`${a.nombre} · ${curso.nombre}`], [], ["N°", "Estudiante", ...a.columnas, "Promedio"],
+      ...a.filas.map((f) => [f.n, nombreFila(f), ...f.notas.map((n) => n ?? ""), promedio(f.notas) ?? ""]), [],
+      ["", "Promedio", ...a.columnas.map((_, k) => promedio(a.filas.map((f) => f.notas[k])) ?? ""), promAsig(a) ?? ""]];
+    const hs = XLSX.utils.aoa_to_sheet(fs);
+    hs["!cols"] = [{ wch: 5 }, { wch: 32 }, ...a.columnas.map(() => ({ wch: 8 })), { wch: 10 }];
+    formatear(hs, 2);
+    let nom = a.nombre.replace(/[\\/?*[\]:]/g, "").slice(0, 28) || "Asignatura", k = 2;
+    while (usados.has(nom)) nom = nom.slice(0, 25) + " " + k++;
+    usados.add(nom);
+    XLSX.utils.book_append_sheet(libro, hs, nom);
+  });
+  const nombre = `Promedios-${curso.nivel}basico.xlsx`;
+  const blob = new Blob([XLSX.write(libro, { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  const archivo = new File([blob], nombre, { type: blob.type });
+  /* En el iPhone se comparte desde un toque nuevo: el permiso para compartir vence en segundos. */
+  if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+    archivoListo = archivo;
+    modal(`<h3>Excel listo</h3><p class="sub" style="margin:6px 0 0">${esc(nombre)}</p>
+      <p class="sub" style="margin:8px 0 0">Toca el botón y elige “Guardar en Archivos” o la app donde lo quieras enviar.</p>
+      <div class="fila" style="margin-top:14px"><button class="btn pri" data-a="compartir">Guardar o enviar</button><button class="btn" data-a="cerrar">Ahora no</button></div>`);
+    return;
+  }
+  const url = URL.createObjectURL(blob);
+  const enl = document.createElement("a"); enl.href = url; enl.download = nombre; document.body.appendChild(enl); enl.click(); enl.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click", async (evt) => {
+  const btn = evt.target.closest("[data-a]");
+  if (!btn) return;
+  const a = btn.dataset.a;
+  if (a === "cerrar-velo") { if (evt.target === btn && !LECTURA.leyendo) cerrarModal(); return; }
+  if (a === "promedia") return;
+  if (a === "cerrar") { cerrarModal(); return; }
+  if (a === "ir") { S.vista = btn.dataset.v; S.asigId = null; pintar(); window.scrollTo(0, 0); return; }
+  if (a === "abrir-asig") { S.vista = "asignatura"; S.asigId = btn.dataset.id; pintar(); window.scrollTo(0, 0); return; }
+  if (a === "entrar") {
+    const correo = $("#correo").value.trim(), clave = $("#clave").value;
+    lsSet(PRE + "correo", correo);
+    if (!sb) { S.error = "No hay conexión con el servidor. Revisa la señal o usa la app solo en este equipo."; pintar(); return; }
+    btn.disabled = true; btn.textContent = "Entrando…";
+    const { data, error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
+    if (error) { S.error = /invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message; pintar(); return; }
+    S.sesion = data.session; S.error = ""; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false);
+    await cargarCurso(); return;
+  }
+  if (a === "sin-cuenta") { S.sinCuenta = true; lsSet(PRE + "sinCuenta", true); S.sync = "local"; await cargarCurso(); return; }
+  if (a === "ajustes") {
+    modal(`<h3>Ajustes</h3>
+      <p class="sub" style="margin:4px 0 10px">${S.sesion ? `Sesión: ${esc(S.sesion.user.email)}` : "Usando la app solo en este equipo."}</p>
+      <button class="btn ancho" data-a="clave">🔑 ${claveGemini() ? "Cambiar" : "Poner"} la clave de Gemini</button>
+      ${S.sesion ? `<button class="btn ancho" style="margin-top:8px" data-a="salir">Cerrar sesión</button>` : `<button class="btn ancho" style="margin-top:8px" data-a="ir-ingreso">Entrar con mi cuenta</button>`}
+      <button class="btn ancho" style="margin-top:8px" data-a="cerrar">Listo</button>
+      <p class="version">Versión ${VERSION_APP}</p>`);
+    return;
+  }
+  if (a === "salir") { await sb.auth.signOut(); S.sesion = null; cerrarModal(); pintar(); return; }
+  if (a === "ir-ingreso") { S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); cerrarModal(); pintar(); return; }
+  if (a === "clave") { pedirClave(); return; }
+  if (a === "guardar-clave") {
+    lsSet(CLAVE_GEMINI, ($("#in-clave").value || "").trim());
+    if (btn.dataset.volver === "lector") abrirLector(); else { cerrarModal(); toast("Clave guardada"); }
+    return;
+  }
+  if (a === "nueva-asig" || a === "renombrar") {
+    const as = a === "renombrar" ? asigActual() : null;
+    modal(`<h3>${as ? "Cambiar nombre" : "Nueva asignatura"}</h3>
+      <input id="in-asig" class="campo" value="${esc(as ? as.nombre : "")}" placeholder="Ej: Taller de Ciencias" autocomplete="off">
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="guardar-asig">Guardar</button><button class="btn" data-a="cerrar">Cancelar</button></div>`);
+    setTimeout(() => $("#in-asig") && $("#in-asig").focus(), 50);
+    return;
+  }
+  if (a === "guardar-asig") {
+    const nom = ($("#in-asig").value || "").trim();
+    if (!nom) return;
+    const as = asigActual();
+    if (S.vista === "asignatura" && as) { as.nombre = nom; as.sigla = siglaDe(nom); }
+    else S.datos.asignaturas.push(nuevaAsignatura(nom, siglaDe(nom), true));
+    cerrarModal(); guardar(); pintar(); return;
+  }
+  if (a === "borrar-asig") {
+    anotarDeshacer("Se quitó la asignatura");
+    S.datos.asignaturas = S.datos.asignaturas.filter((x) => x.id !== S.asigId);
+    S.vista = "asignaturas"; S.asigId = null; guardar(); pintar(); toast(deshacer.texto, true); return;
+  }
+  if (a === "vaciar-asig") {
+    modal(`<h3>¿Borrar las notas?</h3><p class="sub" style="margin:6px 0 14px">Se borran todas las notas de ${esc(asigActual().nombre)} en ${esc(cursoActual().nombre)}.</p>
+      <div class="fila"><button class="btn peligro" data-a="vaciar-si">Borrar</button><button class="btn" data-a="cerrar">Cancelar</button></div>`);
+    return;
+  }
+  if (a === "vaciar-si") {
+    anotarDeshacer("Se borraron las notas");
+    const as = asigActual(); as.columnas = []; as.filas = []; as.dudas = [];
+    cerrarModal(); guardar(); pintar(); toast(deshacer.texto, true); return;
+  }
+  if (a === "deshacer") {
+    if (deshacer && deshacer.cursoId === S.cursoId) {
+      S.datos = deshacer.datos; deshacer = null;
+      if (S.asigId && !asigActual()) { S.vista = "asignaturas"; S.asigId = null; }
+      guardar(); pintar();
+    }
+    btn.closest(".toast").remove(); return;
+  }
+  if (a === "columna") {
+    const as = asigActual(); as.columnas.push("N" + (as.columnas.length + 1)); as.filas.forEach((f) => f.notas.push(null));
+    guardar(); pintar.mantenerScroll = true; pintar(); return;
+  }
+  if (a === "leer-abrir") { abrirLector(); return; }
+  if (a === "fotos") {
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = "image/*"; inp.multiple = true;
+    inp.onchange = async () => {
+      try { for (const f of Array.from(inp.files || []).slice(0, MAX_FOTOS - LECTURA.fotos.length)) LECTURA.fotos.push(await fotoParaLeer(f)); abrirLector(); }
+      catch (e) { abrirLector(e.message); }
+    };
+    inp.click(); return;
+  }
+  if (a === "quitar-foto") { LECTURA.fotos.splice(+btn.dataset.k, 1); abrirLector(); return; }
+  if (a === "leer") {
+    if (LECTURA.leyendo || !LECTURA.fotos.length) return;
+    LECTURA.leyendo = true;
+    modal(`<h3>Leyendo el libro…</h3><p class="sub" style="margin:6px 0 0">Se están pasando las notas a la tabla. Puede tardar hasta un minuto; no cierres la app.</p><div class="cargando"></div>`);
+    try { mostrarLectura(lecturaDesdeJSON(jsonDeRespuesta(await leerConGemini(instruccion(asigActual(), LECTURA.fotos.length), LECTURA.fotos)))); }
+    catch (e) { abrirLector(e.message); }
+    finally { LECTURA.leyendo = false; }
+    return;
+  }
+  if (a === "copiar") {
+    const t = instruccion(asigActual(), 1);
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch {}
+    if (!ok) { const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;left:-9999px"; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch {} ta.remove(); }
+    btn.textContent = ok ? "✓ Instrucción copiada" : "No se pudo copiar"; return;
+  }
+  if (a === "pegar") {
+    const t = ($("#pegado").value || "");
+    if (!t.trim()) return;
+    try { mostrarLectura(lecturaDesdeJSON(jsonDeRespuesta(t))); } catch (e) { abrirLector(e.message); }
+    return;
+  }
+  if (a === "aplicar") { aplicarLectura(btn.dataset.modo); return; }
+  if (a === "excel") { await descargarExcel(); return; }
+  if (a === "compartir") {
+    try { await navigator.share({ files: [archivoListo], title: archivoListo.name }); } catch {}
+    cerrarModal(); return;
+  }
+  if (a === "conflicto-servidor") {
+    const d = avisarConflicto.datos;
+    S.datos = normalizarCurso(d.contenido, S.cursoId);
+    lsSet(PRE + "datos:" + S.cursoId, S.datos); lsSet(PRE + "visto:" + S.cursoId, d.actualizado); lsSet(PRE + "pend:" + S.cursoId, false);
+    S.sync = "ok"; cerrarModal(); pintar(); return;
+  }
+  if (a === "conflicto-local") { cerrarModal(); subir(true); return; }
+});
+
+document.addEventListener("change", async (evt) => {
+  const el = evt.target;
+  if (el.id === "sel-curso") { S.cursoId = el.value; lsSet(PRE + "curso", S.cursoId); S.vista = S.vista === "resumen" ? "resumen" : "asignaturas"; S.asigId = null; await cargarCurso(); return; }
+  if (el.dataset && el.dataset.a === "promedia") { asigActual().promedia = el.checked; guardar(); return; }
+  if (el.dataset && el.dataset.c === "nota") {
+    const f = asigActual().filas[+el.dataset.r];
+    if (f && f.notas[+el.dataset.k] !== null) { el.value = enCelda(f.notas[+el.dataset.k]); el.classList.remove("mala"); }
+  }
+});
+document.addEventListener("input", (evt) => {
+  const el = evt.target;
+  if (!el.dataset || !el.dataset.c || S.vista !== "asignatura") return;
+  const a = asigActual(), i = +el.dataset.r, f = a && a.filas[i];
+  if (!f) return;
+  if (el.dataset.c === "nombre") { f.nombre = el.value.trim(); guardar(); return; }
+  const k = +el.dataset.k, t = el.value.trim();
+  f.notas[k] = nota(t);
+  el.classList.toggle("mala", t !== "" && f.notas[k] === null);
+  quitarDuda(a, f, k, el);
+  guardar(); refrescarCalculos(i);
+});
+/* Tocar una casilla amarilla y salir sin cambiarla también la confirma. */
+document.addEventListener("focusout", (evt) => {
+  const el = evt.target;
+  if (!el.classList || !el.classList.contains("duda")) return;
+  const a = asigActual(), f = a && a.filas[+el.dataset.r];
+  if (f) { quitarDuda(a, f, +el.dataset.k, el); guardar(); }
+});
+function quitarDuda(a, f, k, el) {
+  const clave = f.n + ":" + k;
+  if (!a.dudas.includes(clave)) return;
+  a.dudas = a.dudas.filter((d) => d !== clave);
+  el.classList.remove("duda");
+  if (!a.dudas.length) { const av = $("#aviso-duda"); if (av) av.remove(); }
+}
+document.addEventListener("keydown", (evt) => {
+  if (evt.key === "Enter" && evt.target.id === "clave") { const b = document.querySelector('[data-a="entrar"]'); if (b) b.click(); }
+});
+
+/* ---------- Inicio ---------- */
+(async () => {
+  pintar();
+  await iniciarServidor();
+  const u = await usuario();
+  if (u) { const { data } = await sb.auth.getSession(); S.sesion = data.session; S.sinCuenta = false; }
+  else if (S.sinCuenta) S.sync = "local";
+  S.verificando = false;
+  if (S.sesion || S.sinCuenta) await cargarCurso(); else pintar();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
