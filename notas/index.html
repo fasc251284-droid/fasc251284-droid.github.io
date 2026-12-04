@@ -143,6 +143,8 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
 .toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:60; background:#102b38; color:#fff;
   padding:12px 16px; border-radius:12px; font-size:15px; max-width:92vw; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:12px; align-items:center}
 .toast button{border:1px solid rgba(255,255,255,.4); background:none; color:#fff; border-radius:8px; padding:6px 10px; font-weight:700}
+.descargas{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.descargas .btn{padding:10px 6px}
 .version{color:var(--soft); font-size:12px; text-align:center; margin-top:18px}
 </style>
 </head>
@@ -155,7 +157,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.0.1";
+const VERSION_APP = "1.1.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -569,6 +571,10 @@ function vistaAsignatura() {
     <button class="btn" data-a="columna">➕ Agregar una nota</button>
     <button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
     <button class="btn peligro" data-a="vaciar-asig">🗑️ Borrar notas</button>
+  </div>
+  <div class="descargas" style="margin-top:10px; grid-template-columns:1fr 1fr">
+    <button class="btn" data-a="doc" data-f="pdf" data-t="asignatura">📄 PDF</button>
+    <button class="btn" data-a="doc" data-f="word" data-t="asignatura">📝 Word</button>
   </div>`;
 }
 
@@ -606,7 +612,11 @@ function vistaResumen() {
     </table>
   </div>
   <p class="sub" style="margin:0 4px 12px">${asigs.map((a) => `<b>${esc(a.sigla)}</b> ${esc(a.nombre)}`).join(" · ")}${sinPromediar.length ? " · * no promedia" : ""}</p>
-  <button class="btn pri ancho" data-a="excel">📊 Descargar Excel</button>`;
+  <div class="descargas">
+    <button class="btn" data-a="doc" data-f="pdf" data-t="resumen">📄 PDF</button>
+    <button class="btn" data-a="doc" data-f="word" data-t="resumen">📝 Word</button>
+    <button class="btn" data-a="excel">📊 Excel</button>
+  </div>`;
 }
 
 /* Se recalcula solo lo que cambia: repintar todo cerraría el teclado. */
@@ -756,18 +766,201 @@ async function descargarExcel() {
   });
   const nombre = `Promedios-${curso.nivel}basico.xlsx`;
   const blob = new Blob([XLSX.write(libro, { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  entregarArchivo(blob, nombre, "Excel");
+}
+
+
+/* ---------- PDF y Word ----------
+   Mismo encabezado de todos los documentos del colegio: escudo a la izquierda
+   y las cinco líneas. El PDF lleva texto real (nítido al imprimir) y el Word
+   queda con tablas normales, para editarlo. */
+const LIB = {
+  pdfmake: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js",
+  pdffonts: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js",
+  docx: "https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"
+};
+function cargarScript(src) {
+  return new Promise((res, rej) => {
+    if ([...document.scripts].some((s) => s.src === src)) return res();
+    const s = document.createElement("script");
+    s.src = src; s.onload = res; s.onerror = () => rej(new Error("No se pudo cargar la herramienta de descarga. Revisa tu conexión."));
+    document.head.appendChild(s);
+  });
+}
+const lineasEncabezado = (asignatura) => ["Colegio Juan Pablo Segundo.", "Balmaceda Sur 335. Los Lagos",
+  "Fono: (63) 2 461213 – Región De Los Ríos", "Profesor: Felipe Sanhueza Cárdenas.", asignatura];
+const fechaHoy = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`; };
+async function escudoPNG() {
+  if (escudoPNG.v) return escudoPNG.v;
+  const img = new Image(); img.src = "icon-512.png";
+  await new Promise((r, j) => { img.onload = r; img.onerror = j; });
+  const c = document.createElement("canvas"); c.width = c.height = 220;
+  c.getContext("2d").drawImage(img, 0, 0, 220, 220);
+  return (escudoPNG.v = c.toDataURL("image/png"));
+}
+
+/* Lo que va en el documento, igual para PDF y Word. */
+function contenidoDocumento(tipo) {
+  const curso = cursoActual();
+  if (tipo === "resumen") {
+    const { asigs, estudiantes } = resumenCurso();
+    const fuera = asigs.filter((a) => !a.promedia).map((a) => a.nombre);
+    return {
+      archivo: `Promedios-${curso.nivel}basico`,
+      linea5: "Promedios por asignatura.",
+      titulo: `Promedios de ${curso.nombre}`,
+      cabecera: ["N°", "Estudiante", "Prom. general", ...asigs.map((a) => a.sigla + (a.promedia ? "" : "*"))],
+      filas: estudiantes.map((e) => [e.n, e.nombre || "N° " + e.n, e.general, ...e.proms]),
+      pie: ["", "Promedio del curso", promedio(estudiantes.map((e) => e.general)), ...asigs.map((a) => promAsig(a))],
+      destacada: 2,
+      nota: asigs.map((a) => `${a.sigla}: ${a.nombre}`).join(" · ") + (fuera.length ? ` · * No entra${fuera.length > 1 ? "n" : ""} en el promedio general.` : "")
+    };
+  }
+  const a = asigActual();
+  return {
+    archivo: `${a.nombre.replace(/[^\p{L}\p{N} ]/gu, "").trim().replace(/\s+/g, "-")}-${curso.nivel}basico`,
+    linea5: a.nombre + ".",
+    titulo: `Notas de ${a.nombre} · ${curso.nombre}`,
+    cabecera: ["N°", "Estudiante", ...a.columnas, "Promedio"],
+    filas: a.filas.map((f) => [f.n, nombreFila(f) || "N° " + f.n, ...f.notas, promedio(f.notas)]),
+    pie: ["", "Promedio", ...a.columnas.map((_, k) => promedio(a.filas.map((f) => f.notas[k]))), promAsig(a)],
+    destacada: 2 + a.columnas.length,
+    nota: ""
+  };
+}
+const esNotaCol = (k) => k >= 2;
+const textoCelda = (v, k) => (esNotaCol(k) ? (v === null || v === undefined || v === "" ? "" : num1(v)) : String(v ?? ""));
+const enRojo = (v, k) => esNotaCol(k) && typeof v === "number" && v < 4;
+
+async function crearPDF(tipo) {
+  await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts);
+  const c = contenidoDocumento(tipo);
+  const nCols = c.cabecera.length;
+  const apaisado = nCols > 11;
+  const AZUL = "#0f3a52", CELESTE = "#1f7fb0";
+  let escudo = null; try { escudo = await escudoPNG(); } catch {}
+  const chica = nCols > 14 ? 7.5 : nCols > 10 ? 8.5 : 9.5;
+  const anchos = c.cabecera.map((_, k) => (k === 0 ? 18 : k === 1 ? "*" : k === c.destacada ? 40 : 30));
+  /* Una celda vacía en pdfmake descuadra la fila: se rellena con un espacio duro. */
+  const celda = (v, k, extra) => Object.assign({ text: textoCelda(v, k) || "\u00a0", fontSize: chica, alignment: k === 1 ? "left" : "center",
+    color: enRojo(v, k) ? "#c0392b" : "#111", bold: k === c.destacada, fillColor: k === c.destacada ? "#e4f0f8" : undefined }, extra || {});
+  const cuerpo = [
+    c.cabecera.map((t, k) => ({ text: t, fontSize: chica - 0.5, bold: true, color: AZUL, fillColor: "#dbeaf4", alignment: k === 1 ? "left" : "center" })),
+    ...c.filas.map((f) => f.map((v, k) => celda(v, k))),
+    c.pie.map((v, k) => celda(v, k, { bold: true, fillColor: k === c.destacada ? "#cfe3f0" : "#f1f5f8" }))
+  ];
+  const cols = [];
+  if (escudo) cols.push({ image: escudo, width: 42, height: 42 });
+  cols.push({ width: "*", margin: [escudo ? 4 : 0, 1, 0, 0], stack: lineasEncabezado(c.linea5).map((l) => ({ text: l, fontSize: 8, lineHeight: 1.08 })) });
+  cols.push({ text: fechaHoy(), fontSize: 8, color: "#555", width: 70, alignment: "right" });
+  const doc = {
+    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [36, 34, 36, 40],
+    defaultStyle: { fontSize: 10 },
+    footer: (p, total) => ({ text: `${c.titulo} · página ${p} de ${total}`, fontSize: 7.5, color: "#777", alignment: "center", margin: [0, 12, 0, 0] }),
+    content: [
+      { columns: cols, columnGap: 6, margin: [0, 0, 0, 10] },
+      { text: c.titulo, fontSize: 15, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 10] },
+      { table: { headerRows: 1, widths: anchos, body: cuerpo, dontBreakRows: true },
+        layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0",
+          paddingLeft: () => 3, paddingRight: () => 3, paddingTop: () => 3, paddingBottom: () => 3 } },
+      c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 8, 0, 0] } : { text: "" },
+      { text: "Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", fontSize: 7.5, color: "#666", margin: [0, 4, 0, 0] }
+    ],
+    info: { title: c.titulo, author: "Felipe Sanhueza Cárdenas", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
+  };
+  const blob = await new Promise((res) => window.pdfMake.createPdf(doc).getBlob(res));
+  return { blob: new Blob([blob], { type: "application/pdf" }), nombre: c.archivo + ".pdf" };
+}
+
+async function crearWord(tipo) {
+  await cargarScript(LIB.docx);
+  const D = window.docx;
+  const c = contenidoDocumento(tipo);
+  const nCols = c.cabecera.length;
+  const apaisado = nCols > 11;
+  const ANCHO = apaisado ? 14400 : 10800; // carta, márgenes de 720
+  const AZUL = "0F3A52";
+  let escudo = null; try { escudo = await (await fetch("icon-512.png")).arrayBuffer(); } catch {}
+  const tam = nCols > 14 ? 15 : nCols > 10 ? 17 : 19;
+  const T = (text, o = {}) => new D.TextRun(Object.assign({ text: String(text), font: "Arial", size: tam }, o));
+  const P = (runs, o = {}) => new D.Paragraph(Object.assign({ children: Array.isArray(runs) ? runs : [runs], spacing: { after: 0 } }, o));
+  const NO = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" };
+  const sinBorde = { top: NO, bottom: NO, left: NO, right: NO };
+  const linea = { style: D.BorderStyle.SINGLE, size: 4, color: "9FB3C0" };
+  const bordes = { top: linea, bottom: linea, left: linea, right: linea };
+
+  // Encabezado: escudo + cinco líneas + fecha
+  const celdasCab = [];
+  const anchosCab = [];
+  if (escudo) {
+    anchosCab.push(1000);
+    celdasCab.push(new D.TableCell({ borders: sinBorde, width: { size: 1000, type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
+      children: [new D.Paragraph({ children: [new D.ImageRun({ data: escudo, transformation: { width: 54, height: 54 } })] })] }));
+  }
+  const anchoTxt = ANCHO - 1400 - (escudo ? 1000 : 0);
+  anchosCab.push(anchoTxt, 1400);
+  celdasCab.push(new D.TableCell({ borders: sinBorde, width: { size: anchoTxt, type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
+    children: lineasEncabezado(c.linea5).map((l) => P(T(l, { font: "Calibri", size: 16, color: "111111" }), { spacing: { after: 0, line: 228 } })) }));
+  celdasCab.push(new D.TableCell({ borders: sinBorde, width: { size: 1400, type: D.WidthType.DXA },
+    children: [P(T(fechaHoy(), { size: 16, color: "555555" }), { alignment: D.AlignmentType.RIGHT })] }));
+  const encabezado = new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: anchosCab, layout: D.TableLayoutType.FIXED,
+    borders: { top: NO, left: NO, right: NO, bottom: NO, insideHorizontal: NO, insideVertical: NO }, rows: [new D.TableRow({ children: celdasCab })] });
+
+  // Tabla de notas
+  const wN = 520, wDest = 1250, wNota = Math.min(820, Math.floor((ANCHO - wN - wDest - 2800) / Math.max(1, nCols - 3)));
+  const anchos = c.cabecera.map((_, k) => (k === 0 ? wN : k === c.destacada ? wDest : k === 1 ? 0 : wNota));
+  anchos[1] = ANCHO - anchos.reduce((s, x) => s + x, 0);
+  const celda = (v, k, o = {}) => new D.TableCell({ borders: bordes, width: { size: anchos[k], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
+    shading: o.fondo ? { fill: o.fondo, type: D.ShadingType.CLEAR, color: "auto" } : (k === c.destacada ? { fill: "E4F0F8", type: D.ShadingType.CLEAR, color: "auto" } : undefined),
+    margins: { top: 40, bottom: 40, left: 70, right: 70 },
+    children: [P(T(o.texto !== undefined ? o.texto : textoCelda(v, k), { bold: o.negrita || k === c.destacada, color: o.color || (enRojo(v, k) ? "C0392B" : "111111") }),
+      { alignment: k === 1 ? D.AlignmentType.LEFT : D.AlignmentType.CENTER })] });
+  const filas = [
+    new D.TableRow({ tableHeader: true, children: c.cabecera.map((t, k) => celda(null, k, { texto: t, negrita: true, color: AZUL, fondo: "DBEAF4" })) }),
+    ...c.filas.map((f) => new D.TableRow({ cantSplit: true, children: f.map((v, k) => celda(v, k)) })),
+    new D.TableRow({ children: c.pie.map((v, k) => celda(v, k, { negrita: true, fondo: k === c.destacada ? "CFE3F0" : "F1F5F8" })) })
+  ];
+  const tabla = new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: anchos, layout: D.TableLayoutType.FIXED, rows: filas });
+
+  const hijos = [encabezado, P(T(""), { spacing: { after: 80 } }),
+    P(T(c.titulo, { bold: true, size: 30, color: AZUL }), { alignment: D.AlignmentType.CENTER, spacing: { after: 160 } }),
+    tabla];
+  if (c.nota) hijos.push(P(T(c.nota, { size: 15, color: "444444" }), { spacing: { before: 120 } }));
+  hijos.push(P(T("Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", { size: 15, color: "666666" }), { spacing: { before: 60 } }));
+
+  const documento = new D.Document({
+    creator: "Felipe Sanhueza Cárdenas", title: c.titulo, description: "",
+    sections: [{ properties: { page: { size: { width: 12240, height: 15840, orientation: apaisado ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT },
+      margin: { top: 720, bottom: 720, left: 720, right: 720 } } }, children: hijos }]
+  });
+  const blob = await D.Packer.toBlob(documento);
+  return { blob: new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), nombre: c.archivo + ".docx" };
+}
+
+/* En el iPhone se comparte desde un toque nuevo: el permiso para compartir vence en segundos. */
+function entregarArchivo(blob, nombre, que) {
   const archivo = new File([blob], nombre, { type: blob.type });
-  /* En el iPhone se comparte desde un toque nuevo: el permiso para compartir vence en segundos. */
   if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
     archivoListo = archivo;
-    modal(`<h3>Excel listo</h3><p class="sub" style="margin:6px 0 0">${esc(nombre)}</p>
+    modal(`<h3>${esc(que)} listo</h3><p class="sub" style="margin:6px 0 0">${esc(nombre)}</p>
       <p class="sub" style="margin:8px 0 0">Toca el botón y elige “Guardar en Archivos” o la app donde lo quieras enviar.</p>
       <div class="fila" style="margin-top:14px"><button class="btn pri" data-a="compartir">Guardar o enviar</button><button class="btn" data-a="cerrar">Ahora no</button></div>`);
     return;
   }
+  cerrarModal();
   const url = URL.createObjectURL(blob);
   const enl = document.createElement("a"); enl.href = url; enl.download = nombre; document.body.appendChild(enl); enl.click(); enl.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+async function descargarDocumento(formato, tipo) {
+  modal(`<h3>Armando el ${formato === "pdf" ? "PDF" : "Word"}…</h3><p class="sub" style="margin:6px 0 0">Un momento.</p><div class="cargando"></div>`);
+  try {
+    const r = formato === "pdf" ? await crearPDF(tipo) : await crearWord(tipo);
+    entregarArchivo(r.blob, r.nombre, formato === "pdf" ? "PDF" : "Word");
+  } catch (e) {
+    modal(`<h3>No se pudo armar el archivo</h3><p class="sub" style="margin:6px 0 0">${esc(e.message || "Intenta de nuevo con señal.")}</p>
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Cerrar</button></div>`);
+  }
 }
 
 /* ---------- Eventos ---------- */
@@ -887,6 +1080,7 @@ document.addEventListener("click", async (evt) => {
   }
   if (a === "aplicar") { aplicarLectura(btn.dataset.modo); return; }
   if (a === "excel") { await descargarExcel(); return; }
+  if (a === "doc") { await descargarDocumento(btn.dataset.f, btn.dataset.t); return; }
   if (a === "compartir") {
     try { await navigator.share({ files: [archivoListo], title: archivoListo.name }); } catch {}
     cerrarModal(); return;
