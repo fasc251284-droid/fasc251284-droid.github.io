@@ -186,7 +186,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.2.1";
+const VERSION_APP = "1.2.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -194,7 +194,32 @@ const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 const TABLA = "evaluaciones_ef";
 const PRE = "notasjp2:";
 const CLAVE_GEMINI = PRE + "gemini";
-const MODELOS_GEMINI = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"];
+/* Google retira modelos seguido (ya pasó con 2.0 y 2.5): en vez de depender de
+   una lista fija, se le pregunta a Gemini qué modelos Flash hay y se usa el más
+   nuevo. La lista se guarda un día; si un modelo falla, se vuelve a preguntar. */
+const RESPALDO_GEMINI = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash"];
+async function modelosGemini(clave, guardarEn) {
+  try { const g = JSON.parse(localStorage.getItem(guardarEn) || "null"); if (g && Date.now() - g.t < 86400000 && g.lista && g.lista.length) return g.lista.concat(RESPALDO_GEMINI.filter((m) => !g.lista.includes(m))); } catch {}
+  let lista = [];
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": clave } });
+    if (r.ok) {
+      const j = await r.json();
+      const ver = (n) => { const m = n.match(/^gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+      lista = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+        .map((m) => String(m.name || "").replace(/^models\//, ""))
+        .filter((n) => /^gemini-[\d.]+-flash/.test(n) && !/(lite|image|tts|audio|live|embed|thinking|exp|8b|computer|robotics)/.test(n))
+        .sort((a, b) => ver(b) - ver(a) || (/preview/.test(a) - /preview/.test(b)) || a.length - b.length)
+        .slice(0, 4);
+      if (lista.length) localStorage.setItem(guardarEn, JSON.stringify({ t: Date.now(), lista }));
+    }
+  } catch {}
+  return lista.concat(RESPALDO_GEMINI.filter((m) => !lista.includes(m)));
+}
+/* Cuando Google avisa que un modelo ya no está, suele nombrar el que lo reemplaza. */
+const modelosSugeridos = (msg) => [...String(msg).matchAll(/models\/(gemini-[\w.-]+?)(?=[\s,;)]|\.\s|\.?$)/g)].map((m) => m[1]);
+const modeloNoSirve = (status, msg) => status === 404 || status === 429 || status >= 500 ||
+  /not found|not supported|no longer available|deprecated|retired|overloaded|quota/i.test(msg);
 const MAX_FOTOS = 4;
 const CURSOS = Array.from({ length: 8 }, (_, i) => ({ id: "c" + (i + 1), nombre: `${i + 1}° Básico`, nivel: i + 1 }));
 
@@ -413,7 +438,13 @@ async function leerConGemini(texto, fotos) {
   const parts = [{ text: texto }, ...fotos.map((f) => ({ inline_data: { mime_type: f.mime, data: f.data } }))];
   const cuerpo = JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { responseMimeType: "application/json", temperature: 0 } });
   let ultimo = "";
-  for (const m of MODELOS_GEMINI) {
+  const cola = await modelosGemini(claveGemini(), "notasjp2:modelos");
+  const probados = new Set();
+  let ultimoEstado = 0;
+  while (cola.length && probados.size < 7) {
+    const m = cola.shift();
+    if (probados.has(m)) continue;
+    probados.add(m);
     const ctl = new AbortController(); const reloj = setTimeout(() => ctl.abort(), 120000);
     let r;
     try {
@@ -434,12 +465,17 @@ async function leerConGemini(texto, fotos) {
     let msg = ""; try { msg = ((await r.json()).error || {}).message || ""; } catch {}
     if ((r.status === 400 && /api key/i.test(msg)) || r.status === 401) throw new Error("La clave de Gemini no funcionó. Revisa que esté completa o crea una nueva, y cámbiala en Ajustes.");
     if (r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
-    if (r.status === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
-    ultimo = msg || "Error " + r.status;
-    if (r.status === 404 || r.status >= 500 || /not found|not supported|overloaded/i.test(msg)) continue;
+    ultimo = msg || "Error " + r.status; ultimoEstado = r.status;
+    /* Modelo retirado, sin cupo gratis o caído: se prueba el siguiente. */
+    if (modeloNoSirve(r.status, msg)) {
+      localStorage.removeItem("notasjp2:modelos");
+      cola.unshift(...modelosSugeridos(msg).filter((x) => !probados.has(x)));
+      continue;
+    }
     throw new Error(ultimo);
   }
-  throw new Error("No se pudo leer: " + ultimo);
+  if (ultimoEstado === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
+  throw new Error("No se pudo leer la foto: Google no tiene un modelo disponible para esta clave en este momento. Intenta de nuevo más tarde. (" + ultimo + ")");
 }
 function jsonDeRespuesta(txt) {
   let t = String(txt || "").replace(/```(?:json)?/gi, "").trim();
