@@ -557,7 +557,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "2.1.0";
+const VERSION_APP = "2.2.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -749,7 +749,8 @@ Tema o idea del profesor: ${cfg.tema || "elige un tema central del programa de "
 Extensión: ${cant} por versión. Tiempo estimado: ${cfg.tiempo}.
 
 Crea estas versiones (todas sobre el mismo tema y con estructura parecida):
-${nivelesTxt}
+${nivelesTxt}${cfg.otras && cfg.otras.length ? `
+(Esta es una de ${cfg.otras.length + 1} versiones diferenciadas de la misma ficha; las otras se crean aparte. Mantén el tema central del profesor y no menciones el nivel en el título.)` : ""}
 
 Reglas:
 - Español de Chile, lenguaje claro y adecuado a la edad de ${cfg.curso}.
@@ -777,7 +778,14 @@ ${ESQUEMA}`;
 async function llamarGemini(texto, foto, opts={json:true}){
   const parts = [{text:texto}];
   if(foto) parts.push({inline_data:{mime_type:foto.mime, data:foto.data}});
-  const cuerpo = JSON.stringify({contents:[{role:"user", parts}], generationConfig: opts.json === false ? {temperature:0.7} : {responseMimeType:"application/json", temperature:0.7}});
+  /* Rapidez: se le pide a Gemini que "piense" lo mínimo. Los Gemini 3 usan thinkingLevel y los 2.5 thinkingBudget;
+     si un modelo no acepta el ajuste, se repite la llamada sin él. */
+  const cuerpoPara = (m, conAjuste)=>{
+    const gc = opts.json === false ? {temperature:0.7} : {responseMimeType:"application/json", temperature:0.7};
+    if(conAjuste) gc.thinkingConfig = /^gemini-2\./.test(m) ? {thinkingBudget:0} : {thinkingLevel:"low"};
+    return JSON.stringify({contents:[{role:"user", parts}], generationConfig:gc});
+  };
+  const sinAjuste = new Set(LS.get("sinAjusteRapido", []));
   const disponibles = await modelosGemini(String(ajustes.clave||"").trim(), "fichasjp2_modelos");
   const cola = ajustes.modelo ? [ajustes.modelo].concat(disponibles.filter(m=>m!==ajustes.modelo)) : disponibles;
   const probados = new Set();
@@ -789,7 +797,12 @@ async function llamarGemini(texto, foto, opts={json:true}){
     let r;
     try{
       /* La clave va en la cabecera: así sirven las claves nuevas de Google (AQ.…) y las antiguas (AIza…). */
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:"POST", headers:{"Content-Type":"application/json", "x-goog-api-key": String(ajustes.clave||"").trim()}, body:cuerpo});
+      const pedir = (conAjuste)=> fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:"POST", headers:{"Content-Type":"application/json", "x-goog-api-key": String(ajustes.clave||"").trim()}, body:cuerpoPara(m, conAjuste)});
+      r = await pedir(!sinAjuste.has(m));
+      if(r.status === 400 && !sinAjuste.has(m)){
+        const t = await r.clone().text();
+        if(/thinking/i.test(t)){ sinAjuste.add(m); LS.set("sinAjusteRapido", Array.from(sinAjuste)); r = await pedir(false); }
+      }
     }catch(e){ throw new Error("Sin conexión a internet."); }
     if(r.ok){
       const j = await r.json();
@@ -1083,10 +1096,27 @@ $("#btnCrear").onclick = async ()=>{
     toast("¡Ficha lista!");
   };
   if(ajustes.clave){
-    cargando(true, "Creando tu ficha…", cfg.niveles.length > 1 ? `Armando ${cfg.niveles.length} versiones` : "");
-    try{ recibir(await llamarGemini(prompt, cfg.origen==="foto" ? st.foto : null)); }
+    const foto = cfg.origen === "foto" ? st.foto : null, n = cfg.niveles.length, t0 = Date.now();
+    let listas = 0;
+    const sub = ()=> (n > 1 ? `Versiones listas: ${listas} de ${n} · ` : "") + `${Math.round((Date.now()-t0)/1000)} s`;
+    cargando(true, "Creando tu ficha…", sub());
+    const reloj = setInterval(()=>{ $("#cargandoSub").textContent = sub(); }, 1000);
+    try{
+      if(n === 1){ recibir(await llamarGemini(prompt, foto)); }
+      else {
+        const res = await Promise.all(cfg.niveles.map(async (nv)=>{
+          const d = normalizar(extraerJSON(await llamarGemini(construirPrompt(Object.assign({}, cfg, {niveles:[nv], otras:cfg.niveles.filter(x=>x!==nv)})), foto)), [nv]);
+          listas++; $("#cargandoSub").textContent = sub();
+          const v = d.niveles[0]; v.nivel = nv; return {d, v};
+        }));
+        const base = (res[cfg.niveles.indexOf("esperado")] || res[0]).d;
+        const data = {titulo:base.titulo, objetivo:base.objetivo, oa:base.oa, niveles:res.map(x=>x.v)};
+        const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
+        st.ficha = f; guardarFicha(); abrirFicha(f); toast("¡Ficha lista!");
+      }
+    }
     catch(e){ toast(e.message, 4200); }
-    finally{ cargando(false); }
+    finally{ clearInterval(reloj); cargando(false); }
   } else {
     abrirManual(prompt, cfg.origen === "foto", "Crear con Claude o ChatGPT", recibir);
   }
