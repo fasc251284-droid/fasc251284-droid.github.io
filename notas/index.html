@@ -186,7 +186,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.3.1";
+const VERSION_APP = "1.4.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -454,20 +454,23 @@ ${nomina.join("\n")}` : ""}`;
    una o dos fotos, sus dos acercamientos. En Gemini 3 y posteriores cada imagen
    va con la resolución más alta, que es la que mejor lee letra a mano. */
 const sinResolucion = new Set();
-function partesLectura(texto, fotos, modelo) {
-  const alta = /^gemini-([3-9]|\d{2})/.test(modelo) && !sinResolucion.has(modelo);
-  const img = (data) => Object.assign({ inline_data: { mime_type: "image/jpeg", data } }, alta ? { media_resolution: { level: "MEDIA_RESOLUTION_ULTRA_HIGH" } } : {});
-  const partes = [{ text: texto }];
+function imagenesLectura(fotos) {
+  const out = [];
   const conAcercamientos = fotos.length <= 2;
   fotos.forEach((f, i) => {
     const t = fotos.length > 1 ? `Foto ${i + 1}` : "Foto";
-    partes.push({ text: `${t} completa:` }, img(f.data));
+    out.push({ etiqueta: `${t} completa:`, data: f.data });
     if (conAcercamientos && f.trozos) {
-      partes.push({ text: `${t}, acercamiento de la mitad de arriba:` }, img(f.trozos[0]));
-      partes.push({ text: `${t}, acercamiento de la mitad de abajo:` }, img(f.trozos[1]));
+      out.push({ etiqueta: `${t}, acercamiento de la mitad de arriba:`, data: f.trozos[0] });
+      out.push({ etiqueta: `${t}, acercamiento de la mitad de abajo:`, data: f.trozos[1] });
     }
   });
-  return partes;
+  return out;
+}
+function partesLectura(texto, fotos, modelo) {
+  const alta = /^gemini-([3-9]|\d{2})/.test(modelo) && !sinResolucion.has(modelo);
+  const img = (data) => Object.assign({ inline_data: { mime_type: "image/jpeg", data } }, alta ? { media_resolution: { level: "MEDIA_RESOLUTION_ULTRA_HIGH" } } : {});
+  return [{ text: texto }, ...imagenesLectura(fotos).flatMap((x) => [{ text: x.etiqueta }, img(x.data)])];
 }
 async function leerConGemini(texto, fotos) {
   const cuerpoPara = (m) => JSON.stringify({ contents: [{ role: "user", parts: partesLectura(texto, fotos, m) }],
@@ -536,6 +539,91 @@ function lecturaDesdeJSON(j) {
     .map((d) => `${Math.round(+d[0])}:${Math.round(+d[1])}`).filter((d) => /^\d+:\d+$/.test(d));
   return l;
 }
+
+/* ---------- Lectura en el servidor ----------
+   Con sesión iniciada, las fotos se mandan a una función del servidor que
+   lee con Gemini y deja el resultado en la cuenta. Así se puede salir de la
+   app mientras lee: al volver, las notas aparecen listas para revisar.
+   Sin sesión o sin servidor, se lee en el teléfono como antes. */
+const LECTOR_URL = "https://ngpsxeaxrdthyaqdazvk.supabase.co/functions/v1/lector-libro";
+const PEND_LECTURAS = PRE + "lecturas";
+const pendientes = () => lsGet(PEND_LECTURAS, []);
+const quitarPendiente = (t) => lsSet(PEND_LECTURAS, pendientes().filter((p) => p.trabajo !== t));
+let relojLecturas = null;
+
+async function enviarAlServidor(asig) {
+  if (!sb || !S.sesion) return null;
+  if (Date.now() - lsGet(PRE + "servidorFalla", 0) < 24 * 3600000) return null;
+  let token = "";
+  try { const { data } = await sb.auth.getSession(); token = data.session ? data.session.access_token : ""; } catch {}
+  if (!token) return null;
+  const trabajo = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const ctl = new AbortController(); const reloj = setTimeout(() => ctl.abort(), 90000);
+  let r;
+  try {
+    r = await fetch(LECTOR_URL, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
+      body: JSON.stringify({ trabajo, token, clave: claveGemini(), texto: instruccion(asig, LECTURA.fotos.length), imagenes: imagenesLectura(LECTURA.fotos) }) });
+  } catch { clearTimeout(reloj); return null; }
+  clearTimeout(reloj);
+  if (r.status === 202 || r.ok) {
+    lsSet(PEND_LECTURAS, [...pendientes(), { trabajo, cursoId: S.cursoId, asigId: asig.id, asig: asig.nombre, desde: Date.now() }]);
+    vigilarLecturas();
+    return trabajo;
+  }
+  if (r.status === 401) { let j = {}; try { j = await r.json(); } catch {} throw new Error(j.error || "La sesión venció. Sal y vuelve a entrar."); }
+  return null;
+}
+
+function vigilarLecturas() {
+  clearInterval(relojLecturas);
+  if (!pendientes().length) return;
+  relojLecturas = setInterval(() => { if (!document.hidden) revisarLecturas(); }, 4000);
+}
+let revisando = false;
+async function revisarLecturas() {
+  const lista = pendientes();
+  if (!lista.length) { clearInterval(relojLecturas); return; }
+  if (revisando || !sb || !S.sesion || !S.datos) return;
+  /* No se interrumpe otra ventana abierta (ajustes, otro aviso). */
+  if ($("#capa").innerHTML && !$("#espera-servidor")) return;
+  revisando = true;
+  try {
+    const u = await usuario(); if (!u) return;
+    for (const p of lista) {
+      const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", "lectura-" + p.trabajo).maybeSingle();
+      const c = data && data.contenido;
+      const vencida = Date.now() - p.desde > 5 * 60000;
+      /* El servidor anota "leyendo" antes de responder: si a los 40 s no hay
+         nada, no pudo guardar en la cuenta y por hoy se lee en el teléfono. */
+      const perdida = !c && Date.now() - p.desde > 40000;
+      if (c && c.estado === "lista") { cerrarLectura(u, p); await entregarLectura(p, c.respuesta); return; }
+      if ((c && c.estado === "error") || perdida || (vencida && (!c || c.estado === "leyendo"))) {
+        cerrarLectura(u, p);
+        if (perdida || vencida) lsSet(PRE + "servidorFalla", Date.now());
+        modal(`<h3>No se pudo leer la foto de ${esc(p.asig)}</h3><p class="sub" style="margin:6px 0 0">${esc((c && c.error) || "La lectura no terminó. Vuelve a intentarlo.")}</p>
+          <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Cerrar</button></div>`);
+        return;
+      }
+    }
+  } catch {} finally { revisando = false; }
+}
+function cerrarLectura(u, p) {
+  quitarPendiente(p.trabajo);
+  sb.from(TABLA).delete().eq("user_id", u.id).eq("curso_id", "lectura-" + p.trabajo).then(() => {}, () => {});
+  if (!pendientes().length) clearInterval(relojLecturas);
+}
+async function entregarLectura(p, respuesta) {
+  let l;
+  try { l = lecturaDesdeJSON(jsonDeRespuesta(respuesta)); }
+  catch (e) { modal(`<h3>No se pudo leer la foto de ${esc(p.asig)}</h3><p class="sub" style="margin:6px 0 0">${esc(e.message)}</p>
+    <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Cerrar</button></div>`); return; }
+  if (S.cursoId !== p.cursoId) { S.cursoId = p.cursoId; lsSet(PRE + "curso", S.cursoId); await cargarCurso(); }
+  if (!S.datos.asignaturas.some((a) => a.id === p.asigId)) { cerrarModal(); toast(`Se leyó la foto, pero ${p.asig} ya no está en el curso.`); return; }
+  S.vista = "asignatura"; S.asigId = p.asigId; cerrarModal(); pintar(); window.scrollTo(0, 0);
+  mostrarLectura(l);
+  if (!$("#capa").innerHTML) toast(`Listas las notas de ${p.asig}. Revisa las que quedaron en amarillo.`);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) revisarLecturas(); });
 
 /* ---------- Ayudas ---------- */
 const cursoActual = () => CURSOS.find((c) => c.id === S.cursoId) || CURSOS[0];
@@ -1242,8 +1330,22 @@ document.addEventListener("click", async (evt) => {
   if (a === "leer") {
     if (LECTURA.leyendo || !LECTURA.fotos.length) return;
     LECTURA.leyendo = true;
-    modal(`<h3>Leyendo el libro…</h3><p class="sub" style="margin:6px 0 0">Se están pasando las notas a la tabla. Puede tardar hasta un minuto; no cierres la app.</p><div class="cargando"></div>`);
-    try { mostrarLectura(lecturaDesdeJSON(jsonDeRespuesta(await leerConGemini(instruccion(asigActual(), LECTURA.fotos.length), LECTURA.fotos)))); }
+    const asig = asigActual();
+    try {
+      if (S.sesion) {
+        modal(`<h3>Enviando la foto…</h3><p class="sub" style="margin:6px 0 0">Espera unos segundos con la app abierta.</p><div class="cargando"></div>`);
+        if (await enviarAlServidor(asig)) {
+          LECTURA.fotos = [];
+          modal(`<div id="espera-servidor"><h3>Leyendo ${esc(asig.nombre)}…</h3>
+            <p class="sub" style="margin:6px 0 0">Ya puedes salir de la app o seguir usándola: la lectura continúa sola. Cuando vuelvas, las notas aparecen listas para revisar.</p>
+            <div class="cargando"></div>
+            <div class="fila" style="margin-top:14px"><button class="btn" data-a="cerrar">Seguir usando la app</button></div></div>`);
+          return;
+        }
+      }
+      modal(`<h3>Leyendo el libro…</h3><p class="sub" style="margin:6px 0 0">Se están pasando las notas a la tabla. Mantén la app abierta hasta que termine.</p><div class="cargando"></div>`);
+      mostrarLectura(lecturaDesdeJSON(jsonDeRespuesta(await leerConGemini(instruccion(asig, LECTURA.fotos.length), LECTURA.fotos))));
+    }
     catch (e) { abrirLector(e.message); }
     finally { LECTURA.leyendo = false; }
     return;
@@ -1333,6 +1435,7 @@ document.addEventListener("keydown", (evt) => {
   else if (S.sinCuenta) S.sync = "local";
   S.verificando = false;
   if (S.sesion || S.sinCuenta) await cargarCurso(); else pintar();
+  if (S.sesion) { vigilarLecturas(); revisarLecturas(); }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
