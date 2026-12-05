@@ -1,6 +1,6 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-2.7.0";
+const CACHE = "fichas-jp2-2.7.1";
 const CACHE_LIB = "fichas-jp2-lib-1";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const EXTERNOS = ["cdn.jsdelivr.net"];
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (e) => {
 
   /* La app: primero la red (para recibir versiones nuevas) y sin señal, la caché */
   e.respondWith(
-    fetch(req).then((res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
+    fetch(req, {cache: "no-store"}).then((res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
       .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
   );
 });
