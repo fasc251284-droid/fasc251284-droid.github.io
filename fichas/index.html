@@ -661,7 +661,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.7.0";
+const VERSION_APP = "2.7.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2793,6 +2793,22 @@ abrirDesdeEnlace();
 if(LS.get("correoK", "")) conectar().catch(()=>{});
 retomarPendiente();
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* Aviso de versión nueva: al abrir o volver a la app se revisa si hay una más reciente */
+async function revisarVersion(){
+  try{
+    const r = await fetch("index.html?v=" + Date.now(), {cache:"no-store"}); if(!r.ok) return;
+    const m = (await r.text()).match(/const VERSION_APP = "([^"]+)"/);
+    if(m && m[1] !== VERSION_APP && !$("#avisoVersion")){
+      document.body.insertAdjacentHTML("beforeend", `<div id="avisoVersion" style="position:fixed; left:12px; right:12px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:75; background:#0f3a52; color:#fff; border-radius:16px; padding:12px 14px; display:flex; align-items:center; gap:10px; box-shadow:0 6px 20px rgba(0,0,0,.25)"><span style="flex:1; font-size:14.5px"><b>Hay una versión nueva</b><br><span style="opacity:.8">Versión ${esc(m[1])}</span></span><button class="btn oro" id="btnActualizar" style="min-height:44px; padding:8px 14px">${ico("refresh-cw")}Actualizar</button></div>`);
+      $("#btnActualizar").onclick = async ()=>{
+        try{ const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(x=>x.update())); }catch(e){}
+        location.reload();
+      };
+    }
+  }catch(e){}
+}
+setTimeout(revisarVersion, 2500);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
 </body>
 </html>
