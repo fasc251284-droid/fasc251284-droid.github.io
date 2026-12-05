@@ -557,7 +557,7 @@ body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border
 
 <script>
 "use strict";
-const VERSION_APP = "2.3.1";
+const VERSION_APP = "2.4.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -944,7 +944,7 @@ function cabecera(f, meta, extra){
 function seccionHTML(s, ni, si){
   const p = `niveles.${ni}.secciones.${si}`;
   let h = `<div class="sec">`;
-  h += `<div class="sec-t blk"><span>${ROM[si]||si+1}.</span>${E(p+".titulo", s.titulo || tituloPorTipo(s.tipo))}${s.puntaje?`<span class="pts">(${s.puntaje} pts)</span>`:""}</div>`;
+  h += `<div class="sec-t blk"><span>${ROM[si]||si+1}.</span>${E(p+".titulo", tituloSec(s))}${s.puntaje?`<span class="pts">(${s.puntaje} pts)</span>`:""}</div>`;
   if(s.consigna && s.tipo !== "dibujo") h += `<div class="sec-c">${E(p+".consigna", s.consigna)}</div>`;
   const nb = (i)=> i===0 ? "" : " blk";
   switch(s.tipo){
@@ -999,6 +999,8 @@ function seccionHTML(s, ni, si){
   }
   return h + `</div>`;
 }
+/* Título de sección sin "Ítem I:" repetido (la numeración romana ya la pone la hoja) */
+function tituloSec(s){ const t = String(s.titulo||"").replace(/^\s*(?:[ií]tem|parte|secci[oó]n|actividad)\s+(?:[ivxlc]+|\d+)\s*[:.\-–)]\s*/i, "").replace(/^\s*(?:[ivxlc]+|\d+)\s*[.)\-–]\s+/i, "").trim(); return t || tituloPorTipo(s.tipo); }
 function tituloPorTipo(t){ return {texto:"Lee con atención", seleccion:"Encierra la alternativa correcta", vf:"Escribe V si es verdadero o F si es falso", completar:"Completa las oraciones", unir:"Une cada concepto con su definición", ordenar:"Ordena escribiendo 1, 2, 3…", abierta:"Responde", sopa:"Encuentra las palabras", tabla:"Registra tus datos", dibujo:"Dibuja"}[t] || ""; }
 
 function pautaHTML(opts={}){
@@ -1251,8 +1253,26 @@ async function crearPDF(partes){
   const blanco = (t)=> t.replace(/_{2,}/g, "________________");
   const num = (i)=>({text:`${i+1}. `, bold:true});
 
+  /* Alto aproximado de una sección en puntos (para decidir si cabe entera) */
+  function altoSeccion(s){
+    const lin = (t, ancho=95)=> Math.max(1, Math.ceil(String(t||"").length / ancho)) * 14;
+    let h = 30 + (s.consigna ? lin(s.consigna, 105) : 0);
+    switch(s.tipo){
+      case "texto": h += s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).reduce((a,x)=>a + lin(x) + 5, 16); break;
+      case "seleccion": s.items.forEach(it=>{ const largo = it.opciones.some(o=>o.length>34); h += lin(it.pregunta) + (largo ? it.opciones.length : Math.ceil(it.opciones.length/2)) * 14 + 9; }); break;
+      case "vf": s.items.forEach(it=>{ h += lin(it.afirmacion, 88) + 7; }); break;
+      case "completar": h += (s.banco.length ? 26 : 0); s.items.forEach(it=>{ h += lin(it.texto) + 8; }); break;
+      case "unir": s.pares.forEach(p=>{ h += Math.max(lin(p.a, 38), lin(p.b, 38)) + 10; }); break;
+      case "ordenar": s.items.forEach(x=>{ h += lin(x, 85) + 6; }); break;
+      case "abierta": s.items.forEach(it=>{ h += lin(it.pregunta) + it.lineas*20 + 10; }); break;
+      case "sopa": h += Math.max(10, Math.min(16, s.palabras.length + 4)) * 22; break;
+      case "tabla": h += 22 + s.filas.length * 22; break;
+      case "dibujo": h += 190; break;
+    }
+    return h;
+  }
   function seccionPDF(s, ni, si, nivel){
-    const cabSec = {text:[{text:`${ROM[si]||si+1}. ${s.titulo || tituloPorTipo(s.tipo)}`, bold:true, color:AZUL, fontSize:12}, s.puntaje ? {text:`   (${s.puntaje} pts)`, fontSize:9, color:"#555"} : ""], margin:[0,10,0,3]};
+    const cabSec = {text:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, color:AZUL, fontSize:12}, s.puntaje ? {text:`   (${s.puntaje} pts)`, fontSize:9, color:"#555"} : ""], margin:[0,10,0,3]};
     const inicio = [cabSec]; if(s.consigna && s.tipo !== "dibujo") inicio.push({text:s.consigna, fontSize:10, color:"#333", margin:[0,0,0,4]});
     const items = []; // cada uno queda entero en su página
     switch(s.tipo){
@@ -1266,8 +1286,9 @@ async function crearPDF(partes){
         const filas = []; if(largo) ops.forEach(o=>filas.push([o])); else for(let k=0;k<ops.length;k+=2) filas.push([ops[k], ops[k+1] || ""]);
         items.push({stack:[{text:[num(i), it.pregunta]}, {table:{widths: largo ? ["*"] : ["*","*"], body:filas}, layout:sinBordes, margin:[16,2,0,0]}], margin:[0,0,0,7]});
       }); break;
-      case "vf": s.items.forEach((it, i)=> items.push({table:{widths:[34,"*"], body:[[{text:"V / F", fontSize:8, color:"#777", alignment:"center", border:[true,true,true,true], margin:[0,1,0,1]}, {text:[num(i), it.afirmacion], border:[false,false,false,false], margin:[6,1,0,0]}]]},
-        layout:{hLineWidth:()=>0.9, vLineWidth:()=>0.9, hLineColor:()=>"#333", vLineColor:()=>"#333", paddingLeft:()=>0, paddingRight:()=>0, paddingTop:()=>1, paddingBottom:()=>1}, margin:[0,0,0,6]})); break;
+      case "vf": s.items.forEach((it, i)=> items.push({columns:[
+          {width:30, canvas:[{type:"rect", x:0, y:0, w:24, h:15, r:2, lineWidth:0.9, lineColor:"#333"}]},
+          {width:"*", text:[num(i), it.afirmacion], margin:[0,1,0,0]}], columnGap:4, margin:[0,0,0,7]})); break;
       case "completar":
         if(s.banco.length) inicio.push({table:{widths:["*"], body:[[{text:[{text:"Palabras:   ", bold:true, color:CELESTE}, s.banco.join("      ")]}]]},
           layout:{hLineWidth:()=>0.9, vLineWidth:()=>0.9, hLineColor:()=>CELESTE, vLineColor:()=>CELESTE, hLineStyle:()=>({dash:{length:3, space:2}}), vLineStyle:()=>({dash:{length:3, space:2}}), paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>4, paddingBottom:()=>4}, margin:[0,0,0,6]});
@@ -1300,7 +1321,9 @@ async function crearPDF(partes){
         items.push({table:{widths:["*"], heights:[170], body:[[""]]}, layout:{hLineWidth:()=>0.9, vLineWidth:()=>0.9, hLineColor:()=>"#555", vLineColor:()=>"#555"}});
         break;
     }
-    // el título de la sección nunca queda solo al final de una página
+    // una sección corta va entera en la misma página; una larga se corta entre preguntas,
+    // nunca dentro de una pregunta y nunca dejando el título solo al final de la hoja
+    if(altoSeccion(s) <= 430) return [{stack: inicio.concat(items), unbreakable: true}];
     const out = [{stack: inicio.concat(items.length ? [items[0]] : []), unbreakable: true}];
     items.slice(1).forEach(x=> out.push({stack:[x], unbreakable: true}));
     return out;
@@ -1333,14 +1356,14 @@ async function crearPDF(partes){
           case "abierta": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta || "Respuesta personal."}`); break;
           case "sopa": {
             const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const hl = new Set(sp.puestas.flatMap(x=>x.celdas)); const lado = Math.min(16, Math.floor(300 / sp.g.length));
-            out.push({stack:[{text:`${ROM[si]||si+1}. ${s.titulo || tituloPorTipo(s.tipo)}`, bold:true, margin:[0,6,0,3]},
+            out.push({stack:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, margin:[0,6,0,3]},
               {table:{widths:Array(sp.g.length).fill(lado), body: sp.g.map((row,y)=> row.map((c,x)=>({text:c, fontSize:Math.round(lado*0.55), bold:true, alignment:"center", fillColor: hl.has(y+","+x) ? "#ffe08a" : null})))},
                layout:{hLineWidth:()=>0.4, vLineWidth:()=>0.4, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", paddingLeft:()=>0, paddingRight:()=>0, paddingTop:()=>1, paddingBottom:()=>0}, margin:[14,0,0,0]}], unbreakable:true});
             return;
           }
         }
         if(r == null) return;
-        out.push({stack:[{text:`${ROM[si]||si+1}. ${s.titulo || tituloPorTipo(s.tipo)}`, bold:true, margin:[0,6,0,2]}].concat(r.map(l=>({text:l, color:"#1e6b49", margin:[14,0,0,2]}))), unbreakable:true});
+        out.push({stack:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, margin:[0,6,0,2]}].concat(r.map(l=>({text:l, color:"#1e6b49", margin:[14,0,0,2]}))), unbreakable:true});
       });
     });
     return out;
@@ -1417,7 +1440,7 @@ async function crearWord(partes){
     if(d.objetivo) out.push(P([T("Objetivo" + (d.oa ? ` (${d.oa})` : "") + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], {shading:{fill:"EEF5FA", type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:"1F7FB0", space:6}}, spacing:{after:120}}));
     if(nv.instrucciones) out.push(P([T("Instrucciones: ", {bold:true}), T(nv.instrucciones)], {spacing:{after:160}}));
     nv.secciones.forEach((s, si)=>{
-      out.push(P([T(`${ROM[si]||si+1}. ${s.titulo || tituloPorTipo(s.tipo)}`, {bold:true, color:AZUL, size:23}), T(s.puntaje ? `   (${s.puntaje} pts)` : "", {size:20, color:"555555"})], {spacing:{before:240, after:80}, keepNext:true}));
+      out.push(P([T(`${ROM[si]||si+1}. ${tituloSec(s)}`, {bold:true, color:AZUL, size:23}), T(s.puntaje ? `   (${s.puntaje} pts)` : "", {size:20, color:"555555"})], {spacing:{before:240, after:80}, keepNext:true}));
       if(s.consigna) out.push(P(T(s.consigna, {size:21, color:"333333"}), {keepNext:true}));
       switch(s.tipo){
         case "texto": s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).forEach(x=> out.push(P(T(x), {alignment:D.AlignmentType.JUSTIFIED, spacing:{after:120}}))); break;
@@ -1459,7 +1482,7 @@ async function crearWord(partes){
           case "sopa": r = s.palabras.join(" · "); break;
         }
         if(r == null) return;
-        out.push(P(T(`${ROM[si]||si+1}. ${s.titulo || tituloPorTipo(s.tipo)}`, {bold:true}), {spacing:{before:120, after:40}}));
+        out.push(P(T(`${ROM[si]||si+1}. ${tituloSec(s)}`, {bold:true}), {spacing:{before:120, after:40}}));
         r.split("\n").forEach(l=> out.push(P(T(l, {color:"1E6B49"}), {indent:{left:300}, spacing:{after:40}})));
       });
     });
