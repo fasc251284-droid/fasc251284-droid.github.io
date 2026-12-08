@@ -163,6 +163,59 @@ body.editando .editando-bar{display:flex}
 .letra-fila .seg button{min-height:40px; padding:7px 4px; font-size:14px}
 #sinRed{display:none; position:fixed; left:12px; right:12px; top:calc(10px + env(safe-area-inset-top)); z-index:90; background:#b3261e; color:#fff; border-radius:14px; padding:10px 14px; font-size:14px; line-height:1.35; box-shadow:0 6px 20px rgba(0,0,0,.25)}
 #sinRed.on{display:flex; gap:10px; align-items:center}
+.chips.sel button.on{background:var(--azul); border-color:var(--azul); color:#fff}
+.asis-est{margin:2px 0 4px; font-size:14px; font-weight:700; color:var(--soft)}
+.asis-est.ok{color:var(--ok)}
+.t-res{width:100%; border-collapse:collapse; font-size:14px}
+.t-res th{text-align:left; font-size:12.5px; color:var(--soft); padding:6px 4px; border-bottom:1.5px solid var(--line)}
+.t-res td{padding:7px 4px; border-bottom:1px solid var(--line)}
+.t-res td:nth-child(n+2), .t-res th:nth-child(n+2){text-align:right; white-space:nowrap}
+.t-res tr.bajo td{color:var(--mal)}
+.t-res tr[data-al]{cursor:pointer}
+.fila-eq{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+.fila-eq > span{font-weight:700; color:var(--soft); font-size:14px}
+.fila-eq .seg{flex:1}
+.mar-fila{display:flex; align-items:center; gap:6px; padding:7px 0; border-top:1px solid var(--line)}
+.mar-fila .punto{width:14px; height:14px; border-radius:50%; flex:0 0 auto}
+.mar-fila .inp{flex:1; min-width:0; padding:8px 10px; min-height:42px}
+.mar-fila b{font-size:22px; min-width:36px; text-align:center; font-variant-numeric:tabular-nums}
+.mar-fila button{border:0; background:var(--azul-claro); color:var(--azul-oscuro); border-radius:10px; min-width:42px; min-height:42px; font-weight:800}
+.mp-grid{display:grid; grid-template-columns:repeat(min(var(--n),3), 1fr); gap:16px; width:100%; max-width:1300px; padding:0 16px}
+@media (max-width:700px){ .mp-grid{grid-template-columns:repeat(2,1fr); gap:10px} }
+.mp-eq{background:var(--c); border-radius:22px; padding:18px 12px; text-align:center; cursor:pointer; box-shadow:0 6px 0 rgba(0,0,0,.25); transition:transform .15s}
+.mp-eq.lider{outline:5px solid #ffd54a; outline-offset:3px}
+.mp-eq:active{transform:scale(.98)}
+.mp-n{font-size:clamp(18px,3vw,36px); font-weight:800}
+.mp-p{font-size:clamp(64px,14vw,200px); font-weight:900; line-height:1; font-variant-numeric:tabular-nums}
+.mp-b{display:flex; gap:8px; justify-content:center; margin-top:8px}
+.mp-b button{border:0; background:rgba(255,255,255,.22); color:#fff; border-radius:12px; min-width:56px; min-height:46px; font-size:18px; font-weight:800}
+.ru-luz{width:min(55vw,46vh); aspect-ratio:1; border-radius:50%; background:#fff; box-shadow:0 0 0 14px rgba(255,255,255,.18); transition:background .2s}
+.ru-luz.verde{background:#4ade80} .ru-luz.amarillo{background:#facc15} .ru-luz.rojo{background:#ff5a4e; animation:pulso .6s infinite alternate}
+@keyframes pulso{to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.ru-luz.rojo{animation:none}}
+.ru-txt{font-size:clamp(26px,6vw,72px); font-weight:900; margin-top:22px; text-align:center}
+.ru-barra{position:relative; width:min(80vw,900px); height:16px; border-radius:999px; background:rgba(255,255,255,.25); margin-top:22px}
+.ru-barra i{position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:#fff}
+.ru-barra b{position:absolute; top:-6px; bottom:-6px; width:3px; background:#fff; border-radius:2px}
+.ru-barra b.am{opacity:.5}
+.est .est-cab{display:flex; align-items:center; gap:10px; margin-bottom:6px}
+.est-n{width:36px; height:36px; border-radius:10px; background:var(--azul); color:#fff; font-weight:900; display:grid; place-items:center; font-size:18px}
+.est-pic{flex:1; height:46px}
+.grilla{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:4px 14px}
+.g-fila{display:flex; align-items:center; gap:4px}
+.g-fila b{width:24px; text-align:right; font-size:13.5px; color:var(--soft)}
+.g-fila button{width:28px; height:28px; border-radius:50%; border:1.5px solid #9fb3c0; background:#fff; font-size:12px; font-weight:800; color:var(--soft); padding:0}
+.g-fila button.on{background:var(--azul); border-color:var(--azul); color:#fff}
+.g-fila button.on.bien{background:var(--ok); border-color:var(--ok)}
+.g-fila button.on.mal{background:var(--mal); border-color:var(--mal)}
+.rev-foto{width:100%; max-height:300px; object-fit:contain; border-radius:10px; background:#eef3f6; margin-bottom:8px}
+.rev-tot{font-size:17px; margin:12px 0; text-align:center}
+.cal-fila{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line)}
+.cal-fila.pasada{opacity:.55}
+.cal-f{flex:0 0 52px; text-align:center; font-size:13px; color:var(--soft); line-height:1.2}
+.cal-f b{display:block; color:var(--azul-oscuro); font-size:14px}
+.cal-t{flex:1; font-size:14.5px; min-width:0}
+.cal-t small{color:var(--soft)}
 .pie-pts{text-align:right; font-size:13px; margin-top:16px; color:#444}
 body.editando .hoja .ed{outline:1.5px dashed #e0980f; outline-offset:2px; border-radius:3px; background:#fffbea}
 
@@ -430,7 +483,7 @@ body{background:#eaf3f8}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Íconos: Lucide (lucide.dev), licencia ISC --><defs><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-arrow-down-a-z" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M20 8h-5" /> <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" /> <path d="M15 14h5l-5 6h5" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-ferris-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /> <path d="M12 2v4" /> <path d="m6.8 15-3.5 2" /> <path d="m20.7 7-3.5 2" /> <path d="M6.8 9 3.3 7" /> <path d="m20.7 17-3.5-2" /> <path d="m9 22 3-8 3 8" /> <path d="M8 22h8" /> <path d="M18 18.7a9 9 0 1 0-12 0" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="m2 21 9.6-9.6" /> <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" /> <circle cx="15.5" cy="7.5" r="5.5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-file-type-2" viewBox="0 0 24 24"><path d="M12 22h6a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v6" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M3 16v-1.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V16" /> <path d="M6 22h2" /> <path d="M7 14v8" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol><symbol id="i-arrow-right-left" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /></symbol><symbol id="i-arrow-down-1-0" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M17 10V4h-2" /> <path d="M15 10h4" /> <rect x="15" y="14" width="4" height="6" ry="2" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Íconos: Lucide (lucide.dev), licencia ISC --><defs><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-arrow-down-a-z" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M20 8h-5" /> <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" /> <path d="M15 14h5l-5 6h5" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-ferris-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /> <path d="M12 2v4" /> <path d="m6.8 15-3.5 2" /> <path d="m20.7 7-3.5 2" /> <path d="M6.8 9 3.3 7" /> <path d="m20.7 17-3.5-2" /> <path d="m9 22 3-8 3 8" /> <path d="M8 22h8" /> <path d="M18 18.7a9 9 0 1 0-12 0" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="m2 21 9.6-9.6" /> <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" /> <circle cx="15.5" cy="7.5" r="5.5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-file-type-2" viewBox="0 0 24 24"><path d="M12 22h6a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v6" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M3 16v-1.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V16" /> <path d="M6 22h2" /> <path d="M7 14v8" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol><symbol id="i-arrow-right-left" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /></symbol><symbol id="i-arrow-down-1-0" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M17 10V4h-2" /> <path d="M15 10h4" /> <rect x="15" y="14" width="4" height="6" ry="2" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol></defs></svg>
 
 <header class="top">
   <button class="btn-ico" id="btnVolver" style="display:none" aria-label="Volver">‹</button>
@@ -684,7 +737,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.8.0";
+const VERSION_APP = "2.9.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2033,6 +2086,13 @@ async function bajarKit(){
     const borradas = new Set([...(n.borradas || []), ...(K.kit.borradas || [])]);
     fichas = Object.values(mapa).filter(f=>!borradas.has(f.id)).sort((a,b)=>(b.actualizada||0)-(a.actualizada||0));
     K.kit.borradas = Array.from(borradas).filter(Boolean);
+    // asistencia: por curso y día gana el registro más reciente
+    const asis = JSON.parse(JSON.stringify(n.asistencia || {}));
+    Object.entries(K.kit.asistencia || {}).forEach(([cid, dias])=>{ asis[cid] = asis[cid] || {}; Object.entries(dias||{}).forEach(([f, r])=>{ if(!asis[cid][f] || (r.t||0) > (asis[cid][f].t||0)) asis[cid][f] = r; }); });
+    K.kit.asistencia = asis;
+    // pruebas, calendario y entrevistas: se juntan; gana la versión más reciente de cada una
+    ["corrector","calendario","entrevistas"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
+      K.kit[k] = Object.values(m).filter(x=>!borradas.has(x.id)); });
     LS.set("fichas", fichas);
   }
   LS.set("kit", K.kit);
@@ -2041,7 +2101,8 @@ async function bajarKit(){
 async function subirKit(){
   if(!K.user){ try{ await conectar(); }catch(e){} }
   if(!K.sb || !K.user) return false;
-  const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[]};
+  const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[],
+    asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[]};
   const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
   if(error){ console.warn("kit:", error.message); return false; }
   return true;
@@ -2143,13 +2204,13 @@ function beep(tipo){ const s = q.sonido; q.sonido = true; sonar(0); sonar(tipo);
    ===================================================================== */
 const MOMENTOS = [
   {n:"01", et:"Antes de la clase", ico:"📋", tit:"Prepara tu material", des:"Fichas, escalas, papel técnico, cálculos mentales y tickets listos para imprimir.", h:[
-    ["fichas","📝","Fichas y guías con IA"],["escala","📏","Escala de notas"],["papel","📐","Generador de papel técnico"],["calculos","🧮","Cálculos mentales"],["tickets","🎟️","Duplicador de tickets"]]},
-  {n:"02", et:"En la sala", ico:"👥", tit:"Gestiona tu curso", des:"Ordena la sala, arma grupos y reparte la participación de forma justa.", h:[
-    ["plano","🪑","Plano de sala"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["reloj","⏱️","Temporizador, cronómetro e intervalos"],["quiz","▶️","Quiz en la pizarra"]]},
-  {n:"03", et:"Al evaluar", ico:"✅", tit:"Evalúa y califica", des:"Registra décimas, arma planillas y calcula promedios en segundos.", h:[
-    ["registro","📊","Registro de calificaciones","Evaluaciones EF ↗"],["decimas","➕","Registro de décimas"],["planillas","🗒️","Planillas rápidas"],["promedios","🧮","Calculadora de promedios"]]},
-  {n:"04", et:"Después de clases", ico:"✉️", tit:"Comunica y registra", des:"Redacta comunicaciones, anotaciones y el leccionario, y emite diplomas.", h:[
-    ["comunicacion","✉️","Redactar comunicaciones"],["anotacion","🖊️","Redactar anotaciones"],["leccionario","📒","Redactar leccionario"],["diplomas","🏅","Generador de diplomas"]]}
+    ["fichas","📝","Fichas y guías con IA"],["escala","📏","Escala de notas"],["papel","📐","Generador de papel técnico"],["calculos","🧮","Cálculos mentales"],["tickets","🎟️","Duplicador de tickets"],["estaciones","🏃","Tarjetas de estaciones"]]},
+  {n:"02", et:"En la sala", ico:"👥", tit:"Gestiona tu curso", des:"Pasa lista, ordena la sala, arma grupos y reparte la participación de forma justa.", h:[
+    ["asistencia","✅","Asistencia con historial"],["plano","🪑","Plano de sala"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["reloj","⏱️","Temporizador, cronómetro e intervalos"],["quiz","▶️","Quiz en la pizarra"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
+  {n:"03", et:"Al evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige pruebas con la cámara, registra décimas y organiza las evaluaciones.", h:[
+    ["registro","📊","Registro de calificaciones","Evaluaciones EF ↗"],["decimas","➕","Registro de décimas"],["planillas","🗒️","Planillas rápidas"],["promedios","🧮","Calculadora de promedios"],["corrector","📷","Corrector con cámara"],["calendario","📅","Calendario de evaluaciones"]]},
+  {n:"04", et:"Después de clases", ico:"✉️", tit:"Comunica y registra", des:"Redacta comunicaciones, anotaciones, informes y actas de entrevistas, y emite diplomas.", h:[
+    ["comunicacion","✉️","Redactar comunicaciones"],["anotacion","🖊️","Redactar anotaciones"],["leccionario","📒","Redactar leccionario"],["entrevistas","🤝","Registro de entrevistas"],["informe","🏠","Informe al hogar"],["diplomas","🏅","Generador de diplomas"]]}
 ];
 function pintarMomentos(){
   $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; return `<div class="mom" style="--c:${c.c}; --ct:${c.ct}"><div class="cab-m"><span class="mos">${ico(c.i)}</span><div><div class="et">${m.n} · ${esc(m.et)}</div><h2>${esc(m.tit)}</h2></div></div><p>${esc(m.des)}</p>` +
@@ -2585,7 +2646,7 @@ function panelRedaccion(c, cfg){
     c.innerHTML = (cfg.conCurso ? cursosHTML() : "") + `<div class="card">${cfg.campos(nom)}</div>
       <button class="btn pri full" id="rdIr">✨ Redactar</button>
       <div class="card" id="rdOut" style="display:none; margin-top:12px"><h2>Texto</h2><textarea class="inp" id="rdTxt" style="min-height:220px"></textarea>
-      <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button><button class="btn sec" id="rdOtra">↻ Otra versión</button></div></div>`;
+      <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button><button class="btn sec" id="rdOtra">↻ Otra versión</button></div>${cfg.pdf ? `<button class="btn oro full" id="rdPdf" style="margin-top:8px">🖨️ Ver e imprimir</button>` : ""}</div>`;
     if(cfg.conCurso) activarCursos(pintar);
     if(cfg.despues) cfg.despues();
     const pedir = async ()=>{
@@ -2603,6 +2664,12 @@ function panelRedaccion(c, cfg){
     };
     $("#rdIr").onclick = pedir; $("#rdOtra").onclick = pedir;
     $("#rdCop").onclick = async ()=> toast(await copiar($("#rdTxt").value) ? "Texto copiado ✓" : "No se pudo copiar");
+    if(cfg.pdf) $("#rdPdf").onclick = async ()=>{
+      const d = cfg.pdf(), firma = String(ajustes.enc4||"").replace(/^Profesor:\s*/i,"").replace(/\.$/,"");
+      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), tituloPDF(d.titulo), d.sub ? {text:d.sub, fontSize:10.5, color:"#444", alignment:"center", margin:[0,-4,0,14]} : "",
+        {text:sinEmoji($("#rdTxt").value), fontSize:11.5, lineHeight:1.4, alignment:"justify"},
+        {stack:[{canvas:[{type:"line", x1:0, y1:0, x2:190, y2:0, lineWidth:0.8}]}, {text:firma, fontSize:10, margin:[0,4,0,0]}, {text:"Profesor de Educación Física y Salud", fontSize:9, color:"#555"}], width:200, margin:[300,60,0,0]}]}, d.nombre || d.titulo);
+    };
   };
   if(cfg.conCurso && !Object.keys(K.rosters).length){ conectar().catch(()=>{}); }
   pintar();
@@ -2612,6 +2679,7 @@ const selAlumno = (nom)=> nom.length ? `<label class="campo"><span>Estudiante</s
 const v_ = (id)=> ($("#"+id)?.value || "").trim();
 
 HERR.comunicacion = (c)=> panelRedaccion(c, {archivo:"Instrucción comunicación", conCurso:true,
+  pdf:()=>({titulo:"Comunicación", sub:`${v_("rdPara")} · ${nombreCurso(K.curso)} · ${hoyTxt()}`, nombre:"Comunicación " + nombreCurso(K.curso)}),
   campos:()=>`<label class="campo"><span>Para</span><select class="inp" id="rdPara"><option>Apoderados del curso</option><option>Apoderado de un estudiante</option><option>Dirección / UTP</option><option>Colegas</option></select></label>
     <label class="campo"><span>¿Qué quieres comunicar?</span><textarea class="inp" id="rdMot" placeholder="Ej: El jueves 11 hay salida al gimnasio municipal, traer buzo, agua y colación saludable. Salimos 9:00 y volvemos 12:30."></textarea></label>
     <label class="campo"><span>Tono</span><select class="inp" id="rdTono"><option>Formal y cordial</option><option>Cercano</option><option>Breve y directo</option></select></label>`,
@@ -2863,11 +2931,455 @@ async function retomarPendiente(){
 
 /* ---------- Íconos (Lucide, licencia ISC) ---------- */
 const ico = (n, cls="")=> `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+/* =====================================================================
+   HERRAMIENTAS 2.9: estaciones, asistencia, marcador, ruido, corrector,
+   calendario, entrevistas e informe al hogar
+   ===================================================================== */
+const uid = ()=> Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const hoyISO = ()=>{ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+const fISO = (s)=> s ? s.split("-").reverse().join("-") : "";
+const DIA_C = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const diaSem = (s)=> DIA_C[new Date(s + "T12:00").getDay()];
+function borrarDelKit(lista, id){ K.kit[lista] = (K.kit[lista]||[]).filter(x=>x.id !== id); (K.kit.borradas = K.kit.borradas || []).push(id); guardarKit(); }
+const tablaPDF = (body, widths)=>({table:{headerRows:1, widths, body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r===0 ? "#e4f0f8" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:10});
+const tituloPDF = (t)=>({text:t, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,10]});
+
+/* ---------- Asistencia con historial ---------- */
+function asisCurso(cid=K.curso){ const a = K.kit.asistencia = K.kit.asistencia || {}; return a[cid] = a[cid] || {}; }
+/* % de asistencia de un alumno en los días registrados (opcional: solo un mes "aaaa-mm") */
+function pctAsistencia(nom, cid=K.curso, mes){
+  const dias = Object.entries(asisCurso(cid)).filter(([f])=> !mes || f.startsWith(mes));
+  if(!dias.length) return null;
+  const aus = dias.filter(([,r])=> (r.aus||[]).includes(nom)).length;
+  return {dias:dias.length, aus, pct: Math.round((dias.length - aus) * 1000 / dias.length) / 10};
+}
+HERR.asistencia = (c)=>{
+  let fecha = hoyISO(), mes = hoyISO().slice(0,7);
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina(), reg = asisCurso()[fecha], aus = new Set(reg ? reg.aus : (fecha === hoyISO() ? Array.from(ausentes[K.curso] || []) : []));
+    const meses = Array.from(new Set(Object.keys(asisCurso()).map(f=>f.slice(0,7)).concat([hoyISO().slice(0,7)]))).sort().reverse();
+    c.innerHTML = cursosHTML() + (al.length ? `<div class="card">
+      <label class="campo"><span>Fecha</span><input class="inp" type="date" id="asF" value="${fecha}"></label>
+      <div class="asis-est ${reg?"ok":""}">${reg ? `✓ Registrada · ${al.length - aus.size} presentes, ${aus.size} ausente${aus.size===1?"":"s"}` : "Aún sin registrar"}</div>
+      <p class="nota" style="margin:6px 0 0">Toca a quien esté ausente. Se guarda solo.</p>
+      <div class="alumnos" id="asAl">${al.map(n=>`<button class="${aus.has(n)?"aus":""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+      ${reg ? `<button class="btn peligro full" id="asBorrar">Borrar el registro de este día</button>` : `<button class="btn pri full" id="asTodos">✅ Registrar: todos presentes</button>`}</div>
+      <div class="card"><h2>Resumen</h2>
+      <label class="campo"><span>Mes</span><select class="inp" id="asMes"><option value="">Todo el año</option>${meses.map(m=>`<option value="${m}" ${m===mes?"selected":""}>${MESES[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join("")}</select></label>
+      <div id="asRes"></div></div>
+      <button class="btn pri full" id="asPdf">🖨️ Ver e imprimir resumen</button>` : sinAlumnosHTML());
+    activarCursos(pintar);
+    if(!al.length) return;
+    const guardar = ()=>{ asisCurso()[fecha] = {aus:Array.from(aus), t:Date.now()}; if(fecha === hoyISO()) ausentes[K.curso] = new Set(aus); guardarKit(); };
+    $("#asF").onchange = e=>{ fecha = e.target.value || hoyISO(); pintar(); };
+    $("#asAl").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const n = b.dataset.n; aus.has(n) ? aus.delete(n) : aus.add(n); guardar(); pintar(); };
+    if($("#asTodos")) $("#asTodos").onclick = ()=>{ guardar(); toast("Asistencia registrada ✓"); pintar(); };
+    if($("#asBorrar")) $("#asBorrar").onclick = ()=>{ if(confirm(`¿Borrar la asistencia del ${fISO(fecha)}?`)){ delete asisCurso()[fecha]; guardarKit(); pintar(); } };
+    const resumen = ()=>{
+      const filas = al.map(n=>({n, r:pctAsistencia(n, K.curso, mes)}));
+      const dias = Object.keys(asisCurso()).filter(f=> !mes || f.startsWith(mes)).length;
+      $("#asRes").innerHTML = !dias ? `<p class="nota">Sin días registrados${mes?" este mes":""}.</p>` :
+        `<p class="nota" style="margin-top:0">${dias} día${dias===1?"":"s"} registrado${dias===1?"":"s"}. En rojo, bajo 85%.</p><table class="t-res"><tr><th>Estudiante</th><th>Ausencias</th><th>%</th></tr>${filas.map(({n,r})=>`<tr class="${r && r.pct < 85 ? "bajo" : ""}"><td>${esc(n)}</td><td>${r?r.aus:"—"}</td><td><b>${r?String(r.pct).replace(".",","):"—"}</b></td></tr>`).join("")}</table>`;
+      return {filas, dias};
+    };
+    resumen();
+    $("#asMes").onchange = e=>{ mes = e.target.value; resumen(); };
+    $("#asPdf").onclick = async ()=>{
+      const {filas, dias} = resumen(); if(!dias){ toast("No hay días registrados"); return; }
+      const fechas = Object.keys(asisCurso()).filter(f=> !mes || f.startsWith(mes)).sort();
+      const body = [["N°","Estudiante","Ausencias","% asistencia"].map(t=>({text:t, bold:true}))].concat(filas.map(({n,r},i)=>[String(i+1), n, r?String(r.aus):"—", {text:r?String(r.pct).replace(".",",")+"%":"—", bold:true, color: r && r.pct < 85 ? "#b3261e" : "#1e6b49"}]));
+      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), tituloPDF(`Asistencia · ${nombreCurso(K.curso)} · ${mes ? MESES[+mes.slice(5)-1] + " " + mes.slice(0,4) : "año " + hoyISO().slice(0,4)}`),
+        {text:`Días registrados (${dias}): ${fechas.map(fISO).join(", ")}`, fontSize:8.5, color:"#555", margin:[0,0,0,8]}, tablaPDF(body, [22,"*",60,80])]}, `Asistencia ${nombreCurso(K.curso)}`);
+    };
+  };
+  pintar();
+};
+
+/* ---------- Marcador por equipos ---------- */
+HERR.marcador = (c)=>{
+  const s = LS.get("marcador", {eq:[{n:"Equipo 1",p:0},{n:"Equipo 2",p:0}], hist:[]});
+  const guardar = ()=> LS.set("marcador", s);
+  const sumar = (i, v)=>{ s.eq[i].p += v; s.hist.push({i, v}); if(s.hist.length > 200) s.hist.shift(); guardar(); beep(v > 0 ? "tic" : "mal"); };
+  const pintar = ()=>{
+    c.innerHTML = `<div class="card"><div class="fila-eq"><span>Equipos</span><div class="seg" id="mN">${[2,3,4,5,6].map(n=>`<button data-n="${n}" class="${s.eq.length===n?"on":""}">${n}</button>`).join("")}</div></div>
+      ${s.eq.map((e,i)=>`<div class="mar-fila" data-i="${i}"><span class="punto" style="background:${COL_G[i]}"></span><input class="inp" value="${esc(e.n)}" data-nom="${i}"><b>${e.p}</b><button data-v="-1">−1</button><button data-v="1">+1</button><button data-v="3">+3</button></div>`).join("")}</div>
+      <button class="btn oro full" id="mProy">📺 Proyectar marcador</button>
+      <div class="fila2" style="margin-top:10px"><button class="btn sec" id="mDes">↶ Deshacer</button><button class="btn peligro" id="mCero">Puntos a cero</button></div>`;
+    $("#mN").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const n = +b.dataset.n;
+      while(s.eq.length < n) s.eq.push({n:"Equipo " + (s.eq.length+1), p:0}); s.eq.length = n; s.hist = s.hist.filter(h=>h.i < n); guardar(); pintar(); };
+    c.querySelectorAll("[data-nom]").forEach(i=> i.oninput = ()=>{ s.eq[+i.dataset.nom].n = i.value; guardar(); });
+    c.querySelectorAll(".mar-fila button").forEach(b=> b.onclick = ()=>{ sumar(+b.closest(".mar-fila").dataset.i, +b.dataset.v); pintar(); });
+    $("#mDes").onclick = ()=>{ const h = s.hist.pop(); if(!h){ toast("No hay nada que deshacer"); return; } s.eq[h.i].p -= h.v; guardar(); pintar(); };
+    $("#mCero").onclick = ()=>{ if(confirm("¿Dejar todos los puntos en cero?")){ s.eq.forEach(e=>e.p=0); s.hist = []; guardar(); pintar(); } };
+    $("#mProy").onclick = ()=>{
+      const dib = ()=>{ const max = Math.max(...s.eq.map(e=>e.p)); $("#mpGrid").innerHTML = s.eq.map((e,i)=>`<div class="mp-eq ${e.p===max && max>0 ? "lider":""}" data-i="${i}" style="--c:${COL_G[i]}"><div class="mp-n">${esc(e.n)}</div><div class="mp-p">${e.p}</div><div class="mp-b"><button data-v="-1">−1</button><button data-v="1">+1</button><button data-v="3">+3</button></div></div>`).join(""); };
+      abrirProy(`<div class="reloj-et">Marcador</div><div class="mp-grid" id="mpGrid" style="--n:${s.eq.length}"></div>`, pintar);
+      dib();
+      $("#mpGrid").onclick = e=>{ const b = e.target.closest("button"), card = e.target.closest(".mp-eq"); if(!card) return; sumar(+card.dataset.i, b ? +b.dataset.v : 1); dib(); };
+    };
+  };
+  pintar();
+};
+
+/* ---------- Semáforo de ruido (micrófono) ---------- */
+HERR.ruido = (c)=>{
+  const s = LS.get("ruido", {umbral:60, sonido:false});
+  c.innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Usa el micrófono del teléfono, tablet o computador conectado al proyector. Verde: bien. Amarillo: bajen la voz. Rojo: demasiado ruido.</p>
+    <label class="campo"><span>Sensibilidad: el rojo empieza en <b id="ruV">${s.umbral}</b></span><input type="range" id="ruU" min="30" max="90" value="${s.umbral}" style="width:100%"></label>
+    <p class="nota" style="margin:0">Más a la izquierda, más exigente. En gimnasio o cancha conviene 70–80.</p>
+    <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="ruS" ${s.sonido?"checked":""}> Sonar al pasar a rojo</label></label></div>
+    <button class="btn pri full" id="ruIr">🔊 Iniciar y proyectar</button>`;
+  $("#ruU").oninput = e=>{ s.umbral = +e.target.value; $("#ruV").textContent = s.umbral; LS.set("ruido", s); };
+  $("#ruS").onchange = e=>{ s.sonido = e.target.checked; LS.set("ruido", s); };
+  $("#ruIr").onclick = async ()=>{
+    let flujo, ctx, raf, nivel = 0, rojos = 0, estado = "", desdeRojo = 0;
+    try{ flujo = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}}); }
+    catch(e){ toast("Permite el uso del micrófono para medir el ruido (en Ajustes del iPhone → Safari → Micrófono).", 5000); return; }
+    ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = ctx.createAnalyser(); an.fftSize = 2048; ctx.createMediaStreamSource(flujo).connect(an);
+    const buf = new Float32Array(an.fftSize);
+    abrirProy(`<div class="ru-luz" id="ruLuz"></div><div class="ru-txt" id="ruTxt"></div><div class="ru-barra"><i id="ruBar"></i><b style="left:${s.umbral}%"></b><b class="am" style="left:${s.umbral-15}%"></b></div><div class="reloj-et" id="ruCont" style="margin-top:18px">Veces en rojo: 0</div>`, ()=>{
+      cancelAnimationFrame(raf); try{ flujo.getTracks().forEach(t=>t.stop()); }catch(e){} try{ ctx.close(); }catch(e){} $("#proy").style.background = ""; });
+    const paso = ()=>{
+      an.getFloatTimeDomainData(buf); let sum = 0; for(let i=0;i<buf.length;i++) sum += buf[i]*buf[i];
+      const db = 20*Math.log10(Math.sqrt(sum/buf.length) + 1e-9), v = Math.max(0, Math.min(100, (db + 62) * 1.9));
+      nivel = v > nivel ? nivel*0.7 + v*0.3 : nivel*0.96 + v*0.04;
+      const e = nivel >= s.umbral ? "rojo" : nivel >= s.umbral - 15 ? "amarillo" : "verde";
+      if(e !== estado){
+        if(e === "rojo"){ if(Date.now() - desdeRojo > 1500){ rojos++; $("#ruCont").textContent = "Veces en rojo: " + rojos; if(s.sonido) beep("fin"); } desdeRojo = Date.now(); }
+        estado = e; $("#proy").style.background = {verde:"#1e7a4c", amarillo:"#b07d00", rojo:"#a3241c"}[e];
+        $("#ruLuz").className = "ru-luz " + e; $("#ruTxt").textContent = {verde:"Muy bien, buen volumen", amarillo:"Ojo: bajen la voz", rojo:"¡Demasiado ruido!"}[e];
+      }
+      $("#ruBar").style.width = nivel.toFixed(1) + "%";
+      raf = requestAnimationFrame(paso);
+    };
+    paso();
+  };
+};
+
+/* ---------- Tarjetas de estaciones (circuitos de EF) ---------- */
+const PICTO = {
+  saltar:'<circle cx="50" cy="16" r="9"/><path d="M50 26v28M50 33 33 17M50 33l17-16M50 54 39 66l5 13M50 54l11 12-5 13M22 94h56M30 86l-4 4M70 86l4 4"/>',
+  correr:'<circle cx="60" cy="15" r="9"/><path d="M56 25 46 52M54 32l13 9 8-8M54 32l-13 4-7 10M46 52l15 13-4 17M46 52 35 63H21M14 92h72"/>',
+  lanzar:'<circle cx="44" cy="17" r="9"/><path d="M45 27v30M45 33l16-9 10-13M45 33 30 45M45 57l-10 28M45 57l13 28M20 92h60"/><circle cx="80" cy="8" r="6"/>',
+  equilibrio:'<circle cx="50" cy="13" r="9"/><path d="M50 23v31M50 31H20M50 31h30M50 54v36M50 54l18 6 12-10M34 93h32"/>',
+  sentadilla:'<circle cx="44" cy="26" r="9"/><path d="M47 36 44 60M47 42h30M44 60l22 2-2 26M44 60l18 6-2 22M14 92h72"/>',
+  abdominales:'<circle cx="24" cy="52" r="9"/><path d="M52 82 31 61M52 82l14-18 13 20M33 63l10-12M8 90h84"/>',
+  estirar:'<circle cx="50" cy="15" r="9"/><path d="M50 25l2 33M50 31l-6-19 13-8M50 31l14 14M52 58l-14 30M52 58l14 30M24 93h52"/>',
+  flexiones:'<circle cx="20" cy="56" r="8"/><path d="M28 60l52 14M34 62v20M80 74l4 8M8 86h86"/>',
+  cuerda:'<circle cx="50" cy="15" r="9"/><path d="M50 25v28M50 33 36 46M50 33l14 13M50 53l-8 26M50 53l8 26M36 46c-12 30-6 46 14 46s26-16 14-46"/>',
+  pelota:'<circle cx="54" cy="15" r="9"/><path d="M52 25 46 52M51 32l13 8M51 32l-14 8M46 52l12 14-2 16M46 52 34 66l-6 16M12 92h76"/><circle cx="72" cy="84" r="7"/>'
+};
+const NOM_PICTO = {"":"Sin dibujo", saltar:"Saltar", correr:"Correr / desplazarse", lanzar:"Lanzar / recibir", equilibrio:"Equilibrio", sentadilla:"Sentadilla", abdominales:"Abdominales", estirar:"Estirar", flexiones:"Flexiones / plancha", cuerda:"Cuerda", pelota:"Con pelota"};
+function adivinarPicto(t){ t = String(t||"").toLowerCase();
+  const r = [[/cuerda/,"cuerda"],[/abdomin|crunch/,"abdominales"],[/plancha|flexi[oó]n(es)? de brazo|lagartija|push/,"flexiones"],[/sentadill|squat/,"sentadilla"],[/equilib|un pie|cuerda floja|banca/,"equilibrio"],
+    [/estir|elonga|flexibil/,"estirar"],[/bal[oó]n|pelota|dribl|conducc|bote|pase/,"pelota"],[/lanz|recib|tiro|arroj/,"lanzar"],[/salt|brinc|skipping|aro/,"saltar"],[/corr|trote|carrera|desplaz|zigzag|velocidad|sprint/,"correr"]];
+  for(const [re, p] of r) if(re.test(t)) return p; return ""; }
+const svgPicto = (p, px, color="#111")=> PICTO[p] ? `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 100 100" fill="none" stroke="${color}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">${PICTO[p]}</svg>` : "";
+HERR.estaciones = (c)=>{
+  const s = LS.get("estaciones", {tit:"Circuito de habilidades motrices", tiempo:"45 segundos", tam:2, lista:[
+    {ej:"Saltos con pies juntos", det:"Salta dentro de los aros sin pisar el borde.", dib:"saltar"},
+    {ej:"Zigzag entre conos", det:"Corre rodeando cada cono y vuelve trotando.", dib:"correr"},
+    {ej:"Equilibrio en un pie", det:"Brazos abiertos. Cambia de pie a la mitad del tiempo.", dib:"equilibrio"},
+    {ej:"Lanzar al blanco", det:"Lanza la pelota al aro desde la línea.", dib:"lanzar"}]});
+  const guardar = ()=> LS.set("estaciones", s);
+  const pintar = ()=>{
+    c.innerHTML = `<div class="card"><label class="campo"><span>Nombre del circuito</span><input class="inp" id="esT" value="${esc(s.tit)}"></label>
+      <label class="campo"><span>Tiempo o repeticiones por estación</span><input class="inp" id="esTi" value="${esc(s.tiempo)}"></label>
+      <div class="seg" id="esTam"><button data-t="2" class="${s.tam===2?"on":""}">2 por hoja</button><button data-t="1" class="${s.tam===1?"on":""}">1 por hoja (grande)</button></div></div>
+      ${s.lista.map((e,i)=>`<div class="card est" data-i="${i}"><div class="est-cab"><span class="est-n">${i+1}</span><span class="est-pic">${svgPicto(e.dib, 46, "#0f3a52")}</span><button class="btn-ico" data-b aria-label="Quitar">✕</button></div>
+        <label class="campo"><span>Ejercicio</span><input class="inp" data-k="ej" value="${esc(e.ej)}"></label>
+        <label class="campo"><span>Indicaciones</span><input class="inp" data-k="det" value="${esc(e.det)}"></label>
+        <label class="campo"><span>Dibujo</span><select class="inp" data-k="dib">${Object.entries(NOM_PICTO).map(([k,v])=>`<option value="${k}" ${k===e.dib?"selected":""}>${v}</option>`).join("")}</select></label></div>`).join("")}
+      <div class="fila2"><button class="btn sec" id="esMas">＋ Estación</button><button class="btn sec" id="esIA">✨ Sugerir con IA</button></div>
+      <button class="btn pri full" id="esPdf" style="margin-top:10px">🖨️ Ver e imprimir tarjetas</button>`;
+    $("#esT").oninput = e=>{ s.tit = e.target.value; guardar(); }; $("#esTi").oninput = e=>{ s.tiempo = e.target.value; guardar(); };
+    $("#esTam").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; s.tam = +b.dataset.t; guardar(); pintar(); };
+    c.querySelectorAll(".est").forEach(card=>{ const i = +card.dataset.i;
+      card.querySelectorAll("[data-k]").forEach(inp=> inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", ()=>{
+        s.lista[i][inp.dataset.k] = inp.value;
+        if(inp.dataset.k === "ej" && !s.lista[i]._dibElegido){ const p = adivinarPicto(inp.value); if(p){ s.lista[i].dib = p; card.querySelector("[data-k=dib]").value = p; card.querySelector(".est-pic").innerHTML = svgPicto(p, 46, "#0f3a52"); } }
+        if(inp.dataset.k === "dib"){ s.lista[i]._dibElegido = true; card.querySelector(".est-pic").innerHTML = svgPicto(inp.value, 46, "#0f3a52"); }
+        guardar(); }));
+      card.querySelector("[data-b]").onclick = ()=>{ s.lista.splice(i,1); guardar(); pintar(); };
+    });
+    $("#esMas").onclick = ()=>{ s.lista.push({ej:"", det:"", dib:""}); guardar(); pintar(); setTimeout(()=>{ const l = c.querySelectorAll(".est"); l[l.length-1].querySelector("input").focus(); }, 50); };
+    $("#esIA").onclick = async ()=>{
+      if(!ajustes.clave){ toast("Para sugerir con IA agrega tu clave de Gemini en Ajustes", 4000); return; }
+      const tema = prompt("¿Qué quieres trabajar en el circuito? (ej: habilidades de locomoción, 3° básico)", s.tit); if(!tema) return;
+      const n = Math.max(3, Math.min(12, +prompt("¿Cuántas estaciones?", String(s.lista.length || 6)) || 6));
+      cargando(true, "Pensando las estaciones…", "");
+      try{
+        const t = await llamarGemini(`Eres profesor de Educación Física y Salud en Chile (1° a 8° básico). Diseña un circuito de ${n} estaciones para: ${tema}. Materiales simples de colegio (conos, aros, balones, cuerdas, colchonetas, bancas). Indicaciones claras para niños, máximo 18 palabras por estación, en español de Chile.
+Responde solo JSON: {"titulo":"...","estaciones":[{"ejercicio":"nombre corto","indicaciones":"...","dibujo":"uno de: saltar, correr, lanzar, equilibrio, sentadilla, abdominales, estirar, flexiones, cuerda, pelota"}]}`);
+        const j = extraerJSON(t);
+        s.lista = (j.estaciones||[]).slice(0, n).map(e=>({ej:String(e.ejercicio||""), det:String(e.indicaciones||""), dib: PICTO[e.dibujo] ? e.dibujo : adivinarPicto(e.ejercicio)}));
+        if(j.titulo) s.tit = String(j.titulo); guardar(); pintar(); toast("Estaciones listas ✓");
+      }catch(e){ toast(e.message, 4500); } finally{ cargando(false); }
+    };
+    $("#esPdf").onclick = async ()=>{
+      const L = s.lista.filter(e=>e.ej.trim()); if(!L.length){ toast("Agrega al menos una estación"); return; }
+      const grande = s.tam === 1, alto = papelPDF() === "LETTER" ? 792 : 935, h = grande ? alto - 80 : (alto - 80)/2 - 8, k = grande ? 1.55 : 1;
+      const tarjeta = (e, i)=>{ const col = COL_G[i % COL_G.length];
+        return {table:{widths:["*"], heights:[h], body:[[{stack:[
+          {columns:[{width:66*k, table:{widths:[56*k], heights:[56*k], body:[[{text:String(i+1), fontSize:38*k, bold:true, color:"#fff", fillColor:col, alignment:"center", margin:[0,4*k,0,0]}]]}, layout:"noBorders"},
+            {width:"*", stack:[{text:sinEmoji(e.ej), fontSize:26*k, bold:true, color:"#0f3a52"}, {text:`${sinEmoji(s.tit)} · Estación ${i+1} de ${L.length}`, fontSize:10*k, color:"#666", margin:[0,2,0,0]}], margin:[6,4*k,0,0]}]},
+          {columns:[PICTO[e.dib] ? {svg:svgPicto(e.dib, 100), width:(grande ? 330 : 210), margin:[10,14,0,0]} : {text:"", width:10},
+            {width:"*", stack:[{text:sinEmoji(e.det), fontSize:17*k, lineHeight:1.25, margin:[0,0,0,14*k]}, s.tiempo ? {table:{body:[[{text:sinEmoji(s.tiempo), fontSize:18*k, bold:true, color:col, margin:[8,4,8,4]}]]}, layout:{hLineColor:()=>col, vLineColor:()=>col, hLineWidth:()=>1.5, vLineWidth:()=>1.5}} : ""], margin:[16,24*k,0,0]}]}
+        ], margin:[12,12,12,12]}]]}, layout:{hLineWidth:()=>2.5, vLineWidth:()=>2.5, hLineColor:()=>col, vLineColor:()=>col}, margin:[0,0,0,14]};
+      };
+      const content = L.map((e,i)=>{ const t = tarjeta(e,i); if(i > 0 && (grande || i % 2 === 0)) t.pageBreak = "before"; return t; });
+      await hacerPDF({pageMargins:[36,34,36,30], content}, "Estaciones " + s.tit);
+    };
+  };
+  pintar();
+};
+
+/* ---------- Corrector de pruebas con la cámara ---------- */
+const LETRAS_A = "ABCDE";
+function filaBurbujas(alt, marcada){ // una fila de círculos con la letra adentro (SVG para el PDF)
+  const r = 9, sep = 26; let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${alt*sep}" height="22" viewBox="0 0 ${alt*sep} 22">`;
+  for(let k=0;k<alt;k++){ const cx = 11 + k*sep; s += `<circle cx="${cx}" cy="11" r="${r}" fill="${marcada===k?"#1e6b49":"none"}" stroke="#333" stroke-width="1.2"/><text x="${cx}" y="15" font-size="10" font-family="Helvetica" font-weight="bold" text-anchor="middle" fill="${marcada===k?"#fff":"#333"}">${LETRAS_A[k]}</text>`; }
+  return s + "</svg>";
+}
+function puntajePrueba(pr, resp){ let p = 0; for(let i=0;i<pr.n;i++) if(resp[i] && resp[i] === pr.pauta[i]) p++; return p; }
+function emparejarNombre(txt, al){ // busca en la nómina el nombre más parecido a lo que leyó la IA
+  const norm = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zñ ]/g," ").split(/\s+/).filter(w=>w.length>1);
+  const w = norm(txt); if(!w.length) return "";
+  let mejor = "", pts = 0; al.forEach(n=>{ const nw = norm(n); const p = w.filter(x=> nw.some(y=> y === x || (x.length > 3 && y.startsWith(x.slice(0,4))))).length; if(p > pts){ pts = p; mejor = n; } });
+  return pts ? mejor : "";
+}
+HERR.corrector = (c)=>{
+  let abierta = null;
+  const lista = ()=> (K.kit.corrector = K.kit.corrector || []);
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const pr = abierta && lista().find(x=>x.id === abierta);
+    if(pr) return pintarPrueba(pr);
+    const mias = lista().filter(x=>x.curso === K.curso).sort((a,b)=>b.t-a.t);
+    c.innerHTML = cursosHTML() + `<div class="card"><p class="nota" style="margin-top:0">1. Crea la prueba con su pauta. 2. Imprime las hojas de respuesta. 3. Fotografía cada hoja: la app lee las marcas, tú revisas y queda la nota.</p>
+      ${mias.length ? mias.map(x=>`<button class="herr" data-p="${x.id}"><span class="mos" style="--c:#c98a06;--ct:#fbeed2">${ico("scan-line")}</span><span>${esc(x.nom)}<br><small style="background:none;padding:0;color:var(--soft)">${x.n} preguntas · ${Object.keys(x.res||{}).length} corregidas</small></span>${ico("chevron-right","flecha")}</button>`).join("") : `<p class="nota">Aún no hay pruebas en ${esc(nombreCurso(K.curso))}.</p>`}</div>
+      <div class="card"><h2>Nueva prueba</h2><label class="campo"><span>Nombre</span><input class="inp" id="coN" placeholder="Ej: Prueba de vida saludable"></label>
+      <div class="fila2"><label class="campo"><span>Preguntas</span><input class="inp" id="coQ" type="number" min="3" max="45" value="15"></label>
+      <label class="campo"><span>Alternativas</span><select class="inp" id="coA"><option value="4">A – D</option><option value="5">A – E</option><option value="3">A – C</option></select></label></div>
+      <button class="btn pri full" id="coCrear">Crear y marcar la pauta</button></div>`;
+    activarCursos(pintar);
+    c.querySelectorAll("[data-p]").forEach(b=> b.onclick = ()=>{ abierta = b.dataset.p; pintar(); });
+    $("#coCrear").onclick = ()=>{ const nom = $("#coN").value.trim(); if(!nom){ toast("Ponle un nombre a la prueba"); return; }
+      const n = Math.max(3, Math.min(45, +$("#coQ").value || 15));
+      const p = {id:"pr" + uid(), t:Date.now(), curso:K.curso, nom, n, alt:+$("#coA").value, pauta:Array(n).fill(""), exig:60, res:{}};
+      lista().push(p); guardarKit(); abierta = p.id; pintar(); toast("Marca la respuesta correcta de cada pregunta"); };
+  };
+  const grillaHTML = (pr, resp, id)=> `<div class="grilla" id="${id}">${Array.from({length:pr.n}, (_,i)=>`<div class="g-fila"><b>${i+1}</b>${LETRAS_A.slice(0,pr.alt).split("").map(l=>`<button data-q="${i}" data-l="${l}" class="${resp[i]===l?"on":""} ${id==="gRev" && pr.pauta[i] && resp[i]===l ? (l===pr.pauta[i]?"bien":"mal") : ""}">${l}</button>`).join("")}</div>`).join("")}</div>`;
+  const pintarPrueba = (pr)=>{
+    const al = nomina(pr.curso), lista_ = Object.entries(pr.res||{}).sort((a,b)=>a[0].localeCompare(b[0]));
+    const listaPauta = pr.pauta.every(Boolean);
+    c.innerHTML = `<button class="btn sec" id="coVolver" style="margin-bottom:10px">‹ Pruebas de ${esc(nombreCurso(pr.curso))}</button>
+      <div class="card"><h2>${esc(pr.nom)}</h2><p class="nota" style="margin-top:0">Pauta: toca la alternativa correcta de cada pregunta.${listaPauta ? " ✓ Completa." : ""}</p>${grillaHTML(pr, pr.pauta, "gPauta")}
+      <label class="campo" style="margin-top:10px"><span>Exigencia (%)</span><input class="inp" id="coEx" type="number" min="40" max="80" value="${pr.exig}"></label></div>
+      <div class="fila2"><button class="btn sec" id="coHojas">🖨️ Hojas de respuesta</button><button class="btn pri" id="coFoto">📷 Corregir con foto</button></div>
+      <button class="btn sec full" id="coMano" style="margin-top:10px">✍️ Corregir a mano</button>
+      <input type="file" id="coInp" accept="image/*" capture="environment" style="display:none">
+      <div id="coRev"></div>
+      <div class="card" style="margin-top:12px"><h2>Resultados (${lista_.length}/${al.length || "—"})</h2>${lista_.length ? `<table class="t-res"><tr><th>Estudiante</th><th>Puntaje</th><th>Nota</th></tr>${lista_.map(([n,r])=>{ const p = puntajePrueba(pr, r.r), no = notaEscala(p, pr.n, pr.exig, 1); return `<tr class="${no<4?"bajo":""}" data-al="${esc(n)}"><td>${esc(n)}</td><td>${p}/${pr.n}</td><td><b>${fmt1(no)}</b></td></tr>`; }).join("")}</table><p class="nota">Toca un nombre para revisar su hoja.</p>` : `<p class="nota">Aún no hay hojas corregidas.</p>`}</div>
+      ${lista_.length ? `<button class="btn pri full" id="coPdf">🖨️ Ver e imprimir resultados</button>` : ""}
+      <button class="btn peligro full" id="coBorrar" style="margin-top:10px">Borrar esta prueba</button>`;
+    $("#coVolver").onclick = ()=>{ abierta = null; pintar(); };
+    $("#gPauta").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const q = +b.dataset.q; pr.pauta[q] = pr.pauta[q] === b.dataset.l ? "" : b.dataset.l; pr.t = Date.now(); guardarKit(); pintarPrueba(pr); };
+    $("#coEx").onchange = e=>{ pr.exig = Math.max(40, Math.min(80, +e.target.value || 60)); pr.t = Date.now(); guardarKit(); pintarPrueba(pr); };
+    $("#coBorrar").onclick = ()=>{ if(confirm(`¿Borrar “${pr.nom}” y sus resultados?`)){ borrarDelKit("corrector", pr.id); abierta = null; pintar(); } };
+    const exigePauta = ()=>{ if(!pr.pauta.every(Boolean)){ toast("Primero marca la pauta completa"); return false; } return true; };
+    $("#coHojas").onclick = async ()=>{
+      const nombres = al.length && confirm(`¿Imprimir una hoja con el nombre de cada estudiante (${al.length})?\nCancelar = hojas en blanco.`) ? al : Array(Math.max(1, Math.min(45, +prompt("¿Cuántas hojas en blanco?", "30") || 30))).fill("");
+      const porCol = pr.n <= 15 ? pr.n : Math.ceil(pr.n / Math.ceil(pr.n / 15)), cols = Math.ceil(pr.n / porCol);
+      const cab = await cabPDF("", nombreCurso(pr.curso));
+      const hoja = (nom, i)=>({stack:[JSON.parse(JSON.stringify(cab)), tituloPDF("Hoja de respuestas · " + sinEmoji(pr.nom)),
+        {columns:[{text:[{text:"Nombre: ", bold:true}, nom || "_______________________________________"], width:"*"}, {text:[{text:"Fecha: ", bold:true}, "____________"], width:120}], fontSize:11, margin:[0,0,0,8]},
+        {text:"Rellena completamente el círculo de la alternativa correcta. Si te equivocas, tacha con una X y rellena la nueva.", fontSize:9.5, color:"#444", margin:[0,0,0,12]},
+        {columns: Array.from({length:cols}, (_,cI)=>({width:"auto", margin:[0,0,30,0], stack: Array.from({length:Math.min(porCol, pr.n - cI*porCol)}, (_,k)=>{ const q = cI*porCol + k;
+          return {columns:[{text:`${q+1}.`, width:24, bold:true, fontSize:11, margin:[0,4,0,0]}, {svg:filaBurbujas(pr.alt), width:pr.alt*26}], margin:[0,0,0,7]}; })}))}
+      ], pageBreak: i > 0 ? "before" : undefined});
+      await hacerPDF({content: nombres.map(hoja)}, "Hojas de respuesta " + pr.nom);
+    };
+    $("#coMano").onclick = ()=>{ if(exigePauta()) revisar({nombre:"", respuestas:Array(pr.n).fill("")}, ""); };
+    $("#coFoto").onclick = ()=>{ if(!exigePauta()) return;
+      if(!ajustes.clave){ toast("Para leer la foto se necesita la clave de Gemini (Ajustes). Mientras, usa “Corregir a mano”.", 5000); return; }
+      $("#coInp").click(); };
+    $("#coInp").onchange = async e=>{
+      const file = e.target.files[0]; e.target.value = ""; if(!file) return;
+      cargando(true, "Leyendo la hoja…", "Revisa el resultado antes de guardar");
+      try{
+        const foto = await reducirImagen(file, 1800);
+        const t = await llamarGemini(`Esta es la foto de una hoja de respuestas de una prueba escolar con ${pr.n} preguntas numeradas y alternativas ${LETRAS_A.slice(0,pr.alt).split("").join(", ")} (círculos con la letra adentro).
+Para cada pregunta, indica qué alternativa marcó el estudiante (círculo rellenado, pintado, encerrado o marcado con X). Si una alternativa está tachada y hay otra rellena, vale la rellena. Si no marcó nada o hay dos marcas válidas, usa "".
+Lee también el nombre escrito en la línea "Nombre".
+Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente ${pr.n} elementos, en orden desde la pregunta 1.`, foto);
+        const j = extraerJSON(t);
+        const r = Array.from({length:pr.n}, (_,i)=>{ const x = String((j.respuestas||[])[i]||"").trim().toUpperCase().slice(0,1); return LETRAS_A.slice(0,pr.alt).includes(x) && x ? x : ""; });
+        revisar({nombre:String(j.nombre||""), respuestas:r}, URL.createObjectURL(file));
+      }catch(err){ toast(err.message || "No se pudo leer la foto", 4500); } finally{ cargando(false); }
+    };
+    const revisar = (leido, urlFoto)=>{
+      const resp = leido.respuestas.slice(); let alumno = emparejarNombre(leido.nombre, al);
+      const dib = ()=>{
+        const p = puntajePrueba(pr, resp), no = notaEscala(p, pr.n, pr.exig, 1);
+        $("#coRev").innerHTML = `<div class="card rev" style="margin-top:12px"><h2>Revisar hoja</h2>
+          ${urlFoto ? `<img src="${urlFoto}" class="rev-foto" alt="Foto de la hoja">` : ""}
+          ${leido.nombre ? `<p class="nota" style="margin-top:0">Nombre leído: “${esc(leido.nombre)}”</p>` : ""}
+          <label class="campo"><span>Estudiante</span>${al.length ? `<select class="inp" id="revAl"><option value="">— Elegir —</option>${al.map(n=>`<option ${n===alumno?"selected":""}>${esc(n)}</option>`).join("")}</select>` : `<input class="inp" id="revAl" value="${esc(alumno || leido.nombre)}">`}</label>
+          <p class="nota" style="margin:0 0 6px">Verde: correcta · Rojo: incorrecta. Toca para corregir lo que la app leyó mal.</p>
+          ${grillaHTML(pr, resp, "gRev")}
+          <div class="rev-tot">${p}/${pr.n} puntos · Nota <b>${fmt1(no)}</b></div>
+          <div class="fila2"><button class="btn sec" id="revNo">Descartar</button><button class="btn pri" id="revSi">Guardar</button></div></div>`;
+        $("#gRev").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const q = +b.dataset.q; resp[q] = resp[q] === b.dataset.l ? "" : b.dataset.l; alumno = $("#revAl").value; dib(); };
+        $("#revAl").onchange = e=>{ alumno = e.target.value; };
+        $("#revNo").onclick = ()=>{ $("#coRev").innerHTML = ""; };
+        $("#revSi").onclick = ()=>{ const a = $("#revAl").value.trim(); if(!a){ toast("Elige el estudiante"); return; }
+          if(pr.res[a] && !confirm(`${a} ya tiene una hoja corregida. ¿Reemplazarla?`)) return;
+          pr.res[a] = {r:resp.slice(), t:Date.now()}; pr.t = Date.now(); guardarKit(); toast(`Guardado: ${a} · nota ${fmt1(notaEscala(puntajePrueba(pr, resp), pr.n, pr.exig, 1))}`, 3500); pintarPrueba(pr); };
+        $("#coRev").scrollIntoView({behavior:"smooth", block:"start"});
+      };
+      dib();
+    };
+    c.querySelectorAll("tr[data-al]").forEach(tr=> tr.onclick = ()=>{ const n = tr.dataset.al; revisar({nombre:n, respuestas:pr.res[n].r.slice()}, ""); });
+    if($("#coPdf")) $("#coPdf").onclick = async ()=>{
+      const filas = Object.entries(pr.res).sort((a,b)=>a[0].localeCompare(b[0]));
+      const body = [["N°","Estudiante","Puntaje","Nota"].map(t=>({text:t, bold:true}))].concat(filas.map(([n,r],i)=>{ const p = puntajePrueba(pr, r.r), no = notaEscala(p, pr.n, pr.exig, 1); return [String(i+1), n, `${p}/${pr.n}`, {text:fmt1(no), bold:true, color: no < 4 ? "#b3261e" : "#1e6b49"}]; }));
+      const pct = Array.from({length:pr.n}, (_,i)=> Math.round(filas.filter(([,r])=> r.r[i] === pr.pauta[i]).length * 100 / filas.length));
+      const notas = filas.map(([,r])=> notaEscala(puntajePrueba(pr, r.r), pr.n, pr.exig, 1)), prom = notas.reduce((a,b)=>a+b,0) / notas.length;
+      await hacerPDF({content:[await cabPDF("", nombreCurso(pr.curso)), tituloPDF(`Resultados · ${sinEmoji(pr.nom)}`),
+        {text:`${pr.n} preguntas · exigencia ${pr.exig}% · promedio del curso ${fmt1(prom)} · aprobados ${notas.filter(n=>n>=4).length} de ${notas.length}`, fontSize:9.5, color:"#444", margin:[0,0,0,8]},
+        tablaPDF(body, [22,"*",60,50]),
+        {text:"Logro por pregunta (% de respuestas correctas)", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
+        {text: pct.map((v,i)=>`${i+1}: ${v}%`).join("    "), fontSize:9.5, lineHeight:1.5},
+        {text:"Preguntas bajo 50%: " + (pct.map((v,i)=> v < 50 ? i+1 : null).filter(Boolean).join(", ") || "ninguna"), fontSize:9.5, margin:[0,6,0,0], color:"#b3261e"}]}, "Resultados " + pr.nom);
+    };
+  };
+  pintar();
+};
+
+/* ---------- Calendario de evaluaciones ---------- */
+const TIPOS_EV = ["Prueba","Evaluación práctica","Test físico","Trabajo","Disertación","Entrega de trabajo","Control"];
+HERR.calendario = (c)=>{
+  const lista = ()=> (K.kit.calendario = K.kit.calendario || []);
+  const pintar = ()=>{
+    const hoy = hoyISO(), mias = lista().filter(x=>x.curso === K.curso).sort((a,b)=> a.fecha.localeCompare(b.fecha));
+    const prox = mias.filter(x=>x.fecha >= hoy), pas = mias.filter(x=>x.fecha < hoy);
+    const fila = (x)=>`<div class="cal-fila ${x.fecha < hoy ? "pasada" : ""}"><div class="cal-f"><b>${diaSem(x.fecha)}</b>${fISO(x.fecha).slice(0,5)}</div><div class="cal-t"><b>${esc(x.tipo)}</b> · ${esc(x.asig)}${x.cont ? `<br><small>${esc(x.cont)}</small>` : ""}</div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`;
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Agregar evaluación</h2>
+      <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="caF" value="${hoy}"></label>
+      <label class="campo"><span>Tipo</span><select class="inp" id="caT">${TIPOS_EV.map(t=>`<option>${t}</option>`).join("")}</select></label></div>
+      <label class="campo"><span>Asignatura</span><select class="inp" id="caA">${ASIGNATURAS.map(a=>`<option>${esc(a)}</option>`).join("")}</select></label>
+      <label class="campo"><span>Contenido o materiales (opcional)</span><input class="inp" id="caC" placeholder="Ej: Test de Cooper. Traer buzo y agua."></label>
+      <button class="btn pri full" id="caMas">＋ Agregar</button></div>
+      <div class="card"><h2>Próximas en ${esc(nombreCurso(K.curso))}</h2>${prox.length ? prox.map(fila).join("") : `<p class="nota">No hay evaluaciones próximas.</p>`}
+      ${pas.length ? `<details style="margin-top:8px"><summary class="nota">Ver ${pas.length} anterior${pas.length===1?"":"es"}</summary>${pas.map(fila).join("")}</details>` : ""}</div>
+      ${prox.length ? `<div class="fila2"><button class="btn oro" id="caWa">💬 Enviar por WhatsApp</button><button class="btn pri" id="caPdf">🖨️ Ver e imprimir</button></div>` : ""}`;
+    activarCursos(pintar);
+    $("#caMas").onclick = ()=>{ const f = $("#caF").value; if(!f){ toast("Elige la fecha"); return; }
+      lista().push({id:"ev" + uid(), t:Date.now(), curso:K.curso, fecha:f, tipo:$("#caT").value, asig:$("#caA").value, cont:$("#caC").value.trim()}); guardarKit(); toast("Agregada ✓"); pintar(); };
+    c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ borrarDelKit("calendario", b.dataset.b); pintar(); });
+    const texto = ()=> `📅 Calendario de evaluaciones · ${nombreCurso(K.curso)}\nColegio Juan Pablo Segundo\n\n` + prox.map(x=>`• ${diaSem(x.fecha)} ${fISO(x.fecha)}: ${x.tipo} de ${x.asig}${x.cont ? ". " + x.cont : ""}`).join("\n") + `\n\nSaludos cordiales,\n${String(ajustes.enc4||"").replace(/^Profesor:\s*/i,"").replace(/\.$/,"")}`;
+    if($("#caWa")) $("#caWa").onclick = async ()=>{ const t = texto();
+      if(navigator.share){ try{ await navigator.share({text:t}); return; }catch(e){ if(e.name === "AbortError") return; } }
+      window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank"); };
+    if($("#caPdf")) $("#caPdf").onclick = async ()=>{
+      const body = [["Fecha","Asignatura","Evaluación","Contenido / materiales"].map(t=>({text:t, bold:true}))].concat(prox.map(x=>[`${diaSem(x.fecha)} ${fISO(x.fecha)}`, x.asig, {text:x.tipo, bold:true}, sinEmoji(x.cont)]));
+      await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF(`Calendario de evaluaciones · ${nombreCurso(K.curso)}`), tablaPDF(body, [78,110,95,"*"])]}, "Calendario " + nombreCurso(K.curso));
+    };
+  };
+  pintar();
+};
+
+/* ---------- Registro de entrevistas con apoderados ---------- */
+HERR.entrevistas = (c)=>{
+  const lista = ()=> (K.kit.entrevistas = K.kit.entrevistas || []);
+  let edit = null;
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina(), e = edit || {fecha:hoyISO(), motivo:"Rendimiento", al:"", apod:"", notas:"", acuerdos:"", acta:""};
+    const mias = lista().filter(x=>x.curso === K.curso).sort((a,b)=> b.fecha.localeCompare(a.fecha));
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>${edit && edit.id ? "Editar entrevista" : "Nueva entrevista"}</h2>
+      <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="enF" value="${e.fecha}"></label>
+      <label class="campo"><span>Motivo</span><select class="inp" id="enM">${["Rendimiento","Conducta","Asistencia","Felicitación","Seguimiento","Otro"].map(m=>`<option ${m===e.motivo?"selected":""}>${m}</option>`).join("")}</select></label></div>
+      <label class="campo"><span>Estudiante</span>${al.length ? `<select class="inp" id="enAl"><option value="">— Elegir —</option>${al.map(n=>`<option ${n===e.al?"selected":""}>${esc(n)}</option>`).join("")}</select>` : `<input class="inp" id="enAl" value="${esc(e.al)}">`}</label>
+      <label class="campo"><span>Apoderado/a que asiste</span><input class="inp" id="enAp" value="${esc(e.apod)}" placeholder="Nombre y parentesco"></label>
+      <label class="campo"><span>Lo conversado (tus apuntes)</span><textarea class="inp" id="enN" placeholder="Ej: le cuesta participar en juegos colectivos, en casa practica fútbol, la mamá comenta que está más motivado">${esc(e.notas)}</textarea></label>
+      <label class="campo"><span>Acuerdos</span><textarea class="inp" id="enAc" style="min-height:70px" placeholder="Ej: traer buzo los martes y jueves; revisar avances en un mes">${esc(e.acuerdos)}</textarea></label>
+      <button class="btn sec full" id="enIA">✨ Redactar acta</button>
+      <label class="campo" style="margin-top:10px"><span>Acta (puedes editarla)</span><textarea class="inp" id="enActa" style="min-height:160px" placeholder="Aquí queda el texto formal de la entrevista.">${esc(e.acta)}</textarea></label>
+      <div class="fila2"><button class="btn sec" id="enLimpiar">${edit && edit.id ? "Cancelar" : "Limpiar"}</button><button class="btn pri" id="enG">Guardar</button></div></div>
+      <div class="card"><h2>Entrevistas de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${diaSem(x.fecha)}</b>${fISO(x.fecha).slice(0,5)}</div><div class="cal-t" data-ed="${x.id}"><b>${esc(x.al || "Sin estudiante")}</b> · ${esc(x.motivo)}<br><small>${esc(x.apod)}</small></div><button class="btn-ico" data-pdf="${x.id}" aria-label="PDF">🖨️</button><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`).join("") : `<p class="nota">Aún no hay entrevistas registradas.</p>`}</div>`;
+    activarCursos(()=>{ edit = null; pintar(); });
+    const leer = ()=>({id:(edit && edit.id) || "", fecha:$("#enF").value || hoyISO(), motivo:$("#enM").value, al:$("#enAl").value.trim(), apod:$("#enAp").value.trim(), notas:$("#enN").value.trim(), acuerdos:$("#enAc").value.trim(), acta:$("#enActa").value.trim()});
+    $("#enIA").onclick = async ()=>{
+      const d = leer(); if(!d.notas){ toast("Escribe primero lo conversado"); return; }
+      const p = `Redacta el acta de una entrevista entre el profesor de Educación Física y Salud Felipe Sanhueza Cárdenas (Colegio Juan Pablo Segundo, Los Lagos, Chile) y el apoderado/a ${d.apod || "(apoderado)"} del estudiante ${d.al || "(estudiante)"} del ${nombreCurso(K.curso)}, el ${fISO(d.fecha)}. Motivo: ${d.motivo}.
+Apuntes del profesor: ${d.notas}
+Acuerdos: ${d.acuerdos || "(no se registraron)"}
+Formato: un párrafo "Desarrollo:" (objetivo, en tercera persona, sin juicios ni diagnósticos, 50 a 110 palabras) y luego "Acuerdos:" como lista con guiones. No inventes nada que no esté en los apuntes. Español de Chile formal. Entrega solo el texto.`;
+      if(!ajustes.clave){ $("#enActa").value = `Desarrollo: ${d.notas}\n\nAcuerdos:\n${(d.acuerdos||"").split(/\n|;/).map(x=>x.trim()).filter(Boolean).map(x=>"- " + x).join("\n")}`; toast("Sin clave de Gemini: se armó el acta con tus apuntes. Puedes editarla.", 4500); return; }
+      cargando(true, "Redactando el acta…", "");
+      try{ $("#enActa").value = (await llamarGemini(p, null, {json:false})).trim(); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
+    };
+    $("#enLimpiar").onclick = ()=>{ edit = null; pintar(); };
+    $("#enG").onclick = ()=>{ const d = leer(); if(!d.al && !d.notas){ toast("Elige el estudiante y escribe lo conversado"); return; }
+      d.curso = K.curso; d.t = Date.now();
+      if(d.id){ const i = lista().findIndex(x=>x.id === d.id); if(i >= 0) lista()[i] = d; } else { d.id = "en" + uid(); lista().push(d); }
+      guardarKit(); edit = null; toast("Entrevista guardada ✓"); pintar(); };
+    c.querySelectorAll("[data-ed]").forEach(x=> x.onclick = ()=>{ edit = Object.assign({}, lista().find(y=>y.id === x.dataset.ed)); pintar(); window.scrollTo({top:0, behavior:"smooth"}); });
+    c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar esta entrevista?")){ borrarDelKit("entrevistas", b.dataset.b); pintar(); } });
+    c.querySelectorAll("[data-pdf]").forEach(b=> b.onclick = async ()=>{
+      const x = lista().find(y=>y.id === b.dataset.pdf); if(!x) return;
+      const dato = (k, v)=> [{text:k, bold:true}, v || "—"];
+      const firma = (t)=>({stack:[{canvas:[{type:"line", x1:0, y1:0, x2:180, y2:0, lineWidth:0.8}]}, {text:t, fontSize:10, margin:[0,4,0,0]}], width:"*", alignment:"center"});
+      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(x.curso)), tituloPDF("Registro de entrevista con apoderado/a"),
+        {table:{widths:[110,"*"], body:[dato("Fecha", `${diaSem(x.fecha)} ${fISO(x.fecha)}`), dato("Estudiante", `${x.al} · ${nombreCurso(x.curso)}`), dato("Apoderado/a", x.apod), dato("Motivo", x.motivo), dato("Profesor", String(ajustes.enc4||"").replace(/^Profesor:\s*/i,"").replace(/\.$/,""))]},
+          layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r,n,ci)=> ci===0 ? "#eef5fa" : null, paddingTop:()=>5, paddingBottom:()=>5}, fontSize:10.5, margin:[0,0,0,14]},
+        {text: sinEmoji(x.acta || `Desarrollo: ${x.notas}\n\nAcuerdos: ${x.acuerdos}`), fontSize:11, lineHeight:1.35},
+        {columns:[firma("Firma profesor/a"), firma("Firma apoderado/a")], margin:[0,70,0,0]}]}, `Entrevista ${x.al} ${fISO(x.fecha)}`);
+    });
+  };
+  pintar();
+};
+
+/* ---------- Informe al hogar ---------- */
+const FORT = ["Participa activamente","Trabaja bien en equipo","Respeta las normas y a sus compañeros","Se esfuerza y no se rinde","Ha mejorado su condición física","Cuida su higiene y presentación","Demuestra liderazgo positivo","Ayuda a sus compañeros"];
+const MEJ = ["Traer buzo y útiles de aseo","Seguir instrucciones","Participar más en clases","Controlar sus emociones en el juego","Mejorar su condición física","Hábitos de vida saludable","Puntualidad","Respetar turnos y normas"];
+const chipsHTML = (id, arr)=> `<div class="chips sel" id="${id}">${arr.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div>`;
+const chipsSel = (id)=> $$("#" + id + " button.on").map(b=>b.textContent);
+HERR.informe = (c)=> panelRedaccion(c, {archivo:"Instrucción informe al hogar", conCurso:true,
+  campos:(nom)=> selAlumno(nom) + `<label class="campo"><span>Desempeño general</span><select class="inp" id="inDes"><option>Destacado</option><option selected>Adecuado</option><option>En desarrollo</option><option>Requiere apoyo</option></select></label>
+    <div class="campo"><span>Fortalezas</span>${chipsHTML("inF", FORT)}</div>
+    <div class="campo"><span>A mejorar</span>${chipsHTML("inM", MEJ)}</div>
+    <div class="fila2"><label class="campo"><span>Promedio (opcional)</span><input class="inp" id="inNota" inputmode="decimal" placeholder="Ej: 6,2"></label>
+    <label class="campo"><span>Período</span><select class="inp" id="inPer"><option>Primer semestre</option><option selected>Segundo semestre</option><option>Anual</option></select></label></div>
+    <label class="campo"><span>Algo más (opcional)</span><input class="inp" id="inOtro" placeholder="Ej: fue seleccionado para el campeonato comunal"></label>
+    <p class="nota" id="inDatos" style="margin:0"></p>`,
+  despues:()=>{
+    $$(".chips.sel").forEach(g=> g.onclick = e=>{ const b = e.target.closest("button"); if(b) b.classList.toggle("on"); });
+    const datos = ()=>{ const a = v_("rdAl"); if(!a){ $("#inDatos").textContent = ""; return; }
+      const r = pctAsistencia(a), dec = ((K.kit.decimas[K.curso]||{})[a]||[]).reduce((s,x)=>s+x.v,0);
+      $("#inDatos").textContent = [r ? `Asistencia a EF: ${String(r.pct).replace(".",",")}% (${r.dias} clases registradas)` : "", dec ? `Décimas acumuladas: +${fmt1(dec)}` : ""].filter(Boolean).join(" · ") || "Sin asistencia ni décimas registradas para este estudiante."; };
+    const s_ = $("#rdAl"); if(s_) s_.addEventListener(s_.tagName === "SELECT" ? "change" : "input", datos);
+  },
+  pdf:()=>({titulo:"Informe al hogar · Educación Física y Salud", sub:`Estudiante: ${v_("rdAl") || "—"} · ${nombreCurso(K.curso)} · ${v_("inPer")} ${hoyISO().slice(0,4)}`, nombre:"Informe " + (v_("rdAl") || nombreCurso(K.curso))}),
+  prompt:()=>{ const a = v_("rdAl"); if(!a){ toast("Elige el estudiante"); return null; }
+    const r = pctAsistencia(a), dec = ((K.kit.decimas[K.curso]||{})[a]||[]).reduce((s,x)=>s+x.v,0);
+    return `Redacta un informe breve para la familia (informe al hogar) del estudiante ${a} del ${nombreCurso(K.curso)}, asignatura Educación Física y Salud, Colegio Juan Pablo Segundo (Chile), período ${v_("inPer")}.
+Desempeño general: ${v_("inDes")}.
+Fortalezas observadas: ${chipsSel("inF").join("; ") || "(no indicadas)"}.
+Aspectos a mejorar: ${chipsSel("inM").join("; ") || "(ninguno indicado)"}.
+${v_("inNota") ? "Promedio: " + v_("inNota") + "." : ""} ${r ? `Asistencia a las clases de EF: ${r.pct}%.` : ""} ${dec ? `Décimas por participación: +${fmt1(dec)}.` : ""} ${v_("inOtro") ? "Además: " + v_("inOtro") + "." : ""}
+Reglas: dirigido a la familia, tono cercano y respetuoso, en tercera persona, comienza destacando lo positivo, menciona lo que debe mejorar con una o dos sugerencias concretas para apoyar desde la casa (actividad física, hábitos), sin diagnósticos ni comparaciones con compañeros, no inventes datos. Entre 70 y 120 palabras, un solo párrafo, español de Chile. Entrega solo el texto.`; }});
+
 const COL_PL = {ficha:{c:"#1f7fb0",t:"#e0eff8"}, lectura:{c:"#7457c0",t:"#ece6f8"}, evaluacion:{c:"#e0583a",t:"#fce7e1"}, ticket:{c:"#c98a06",t:"#fbefd6"}, sopa:{c:"#0f9d9a",t:"#ddf3f2"}, registro:{c:"#1e8a5f",t:"#def2e8"}, repaso:{c:"#3d5a80",t:"#e3e9f2"}, tarea:{c:"#d1495b",t:"#fae3e6"}};
 const COL_NV = {refuerzo:{c:"#1e8a5f",t:"#e1f3ea"}, esperado:{c:"#1f7fb0",t:"#e0eff8"}, ampliacion:{c:"#7457c0",t:"#ece6f8"}};
 const ICO_PL = {ficha:"file-text", lectura:"book-open", evaluacion:"clipboard-check", ticket:"ticket", sopa:"grid-3x3", registro:"chart-column", repaso:"repeat", tarea:"house"};
 const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"ticket", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
-  reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award"};
+  reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
+  estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"send"}];
 /* Los botones que empiezan con un emoji pasan a llevar su ícono dibujado */
 const EMOJI_ICO = {"✨":"sparkles","✏️":"pencil","📷":"camera","💬":"message-square","⬇️":"download","👁️":"eye","👁":"eye","🖨️":"printer","📋":"copy","📤":"share","▶️":"play","⏸":"pause","↺":"rotate-ccw",
