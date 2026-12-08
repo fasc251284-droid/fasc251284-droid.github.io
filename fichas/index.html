@@ -176,6 +176,12 @@ body.editando .editando-bar{display:flex}
 .oa-it.on .oa-check::after{content:""; width:9px; height:5px; border-left:2.5px solid #fff; border-bottom:2.5px solid #fff; transform:rotate(-45deg) translate(1px,-1px)}
 .oa-it p{margin:6px 0 0; font-size:14.5px; line-height:1.4}
 .oa-it details{margin-top:6px; font-size:13px} .oa-it summary{color:var(--azul); font-weight:700; cursor:pointer} .oa-it ul{margin:6px 0 0; padding-left:18px; color:#33454f} .oa-it li{margin-bottom:4px}
+.oa-ayuda{margin:6px 0 4px; font-size:12.5px; color:var(--soft)}
+.oa-inds{display:flex; flex-direction:column; gap:6px; margin-top:4px}
+.oa-ind{display:flex; gap:9px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:13.5px; line-height:1.35; color:#33454f; cursor:pointer}
+.oa-ind input{width:20px; height:20px; margin:0; flex:0 0 auto; accent-color:var(--azul)}
+.oa-ind.on{border-color:var(--azul); background:#f1f8fd; color:#1d2a33}
+.oa-chip .oa-n{display:block; color:var(--azul); font-weight:700; font-size:12px; margin-top:3px}
 .oa-pie{display:flex; align-items:center; gap:10px; justify-content:space-between; padding-top:10px; border-top:1px solid var(--line); flex:0 0 auto}
 .oa-pie span{font-weight:700; color:var(--soft); font-size:14px} .oa-pie .btn{min-width:130px}
 .letra-fila{display:flex; align-items:center; gap:10px; margin:0 0 10px}
@@ -800,7 +806,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.12.0";
+const VERSION_APP = "2.12.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -909,7 +915,7 @@ function pintarOAZona(){
     return;
   }
   z.innerHTML = `<button class="btn sec full" id="btnOA" type="button">🎯 ${st.oas.length ? "Cambiar objetivos (OA)" : "Elegir objetivos del programa (OA)"}</button>
-    ${st.oas.length ? `<div class="oa-elegidos">${st.oas.map((o,i)=>`<div class="oa-chip"><b>${esc(o.c)}</b><span>${esc(o.t.length > 110 ? o.t.slice(0,108) + "…" : o.t)}</span><button type="button" data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}`;
+    ${st.oas.length ? `<div class="oa-elegidos">${st.oas.map((o,i)=>`<div class="oa-chip"><b>${esc(o.c)}</b><span>${esc(o.t.length > 110 ? o.t.slice(0,108) + "…" : o.t)}${o.total ? `<small class="oa-n">${o.elegidos ? `${o.i.length} de ${o.total} indicadores elegidos` : `Todos los indicadores (${o.total})`}</small>` : ""}</span><button type="button" data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}`;
   $("#btnOA").onclick = abrirOA;
   z.querySelectorAll("[data-q]").forEach(b=> b.onclick = ()=>{ st.oas.splice(+b.dataset.q, 1); pintarOAZona(); });
 }
@@ -924,18 +930,30 @@ async function abrirOA(){
   $("#oaEje").innerHTML = `<option value="">Todos los ejes</option>` + ejes.map(e=>`<option>${esc(e)}</option>`).join("");
   $("#oaBus").value = "";
   const sel = new Set(st.oas.map(o=>o.c));
+  /* indicadores elegidos por OA (índices); vacío = se usan todos */
+  const ind = new Map(st.oas.map(o=>[o.c, new Set(o.isel || [])]));
+  const indDe = (c)=>{ if(!ind.has(c)) ind.set(c, new Set()); return ind.get(c); };
   const norm = (t)=> String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const pintar = ()=>{
     const eje = $("#oaEje").value, q = norm($("#oaBus").value.trim());
     const lista = nv.oas.filter(o=> (!eje || o.e === eje) && (!q || norm(o.c + " " + o.t + " " + o.i.join(" ")).includes(q)));
     $("#oaLista").innerHTML = lista.length ? lista.map(o=>`<div class="oa-it ${sel.has(o.c)?"on":""}" data-c="${esc(o.c)}"><div class="oa-cab"><span class="oa-check"></span><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>
-      ${o.i.length ? `<details><summary>Indicadores de evaluación (${o.i.length})</summary><ul>${o.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>`).join("") : `<p class="nota">Ningún OA coincide con la búsqueda.</p>`;
+      ${o.i.length ? (()=>{ const elegidos = indDe(o.c), n = elegidos.size;
+        return `<details ${n ? "open" : ""}><summary>Indicadores de evaluación (${n ? n + " de " + o.i.length + " elegidos" : o.i.length})</summary>
+        <p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan todos.</p>
+        <div class="oa-inds">${o.i.map((x,k)=>`<label class="oa-ind ${elegidos.has(k)?"on":""}"><input type="checkbox" data-ind="${k}" ${elegidos.has(k)?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div></details>`; })() : `<p class="oa-ayuda" style="margin-top:6px">Este OA no trae indicadores en el programa cargado.</p>`}</div>`).join("") : `<p class="nota">Ningún OA coincide con la búsqueda.</p>`;
     $("#oaCuenta").textContent = sel.size ? `${sel.size} elegido${sel.size===1?"":"s"}` : "Ninguno elegido";
   };
   $("#oaEje").onchange = pintar; $("#oaBus").oninput = pintar;
+  $("#oaLista").onchange = e=>{ const cb = e.target.closest("[data-ind]"); if(!cb) return; const c = cb.closest(".oa-it").dataset.c, k = +cb.dataset.ind, el = indDe(c);
+    if(cb.checked){ if(!sel.has(c)){ if(sel.size >= MAX_OA){ cb.checked = false; toast(`Máximo ${MAX_OA} OA por ficha`); return; } sel.add(c); } el.add(k); } else el.delete(k);
+    const y = $("#oaLista").scrollTop; pintar(); $("#oaLista").scrollTop = y; };
   $("#oaLista").onclick = e=>{ if(e.target.closest("details")) return; const it = e.target.closest(".oa-it"); if(!it) return; const c = it.dataset.c;
-    if(sel.has(c)) sel.delete(c); else { if(sel.size >= MAX_OA){ toast(`Máximo ${MAX_OA} OA por ficha`); return; } sel.add(c); } pintar(); };
-  $("#oaListo").onclick = ()=>{ st.oas = nv.oas.filter(o=> sel.has(o.c)).map(o=>({c:o.c, e:o.e, t:o.t, i:o.i.slice(0,8)})); cerrarVentanas(); pintarOAZona(); };
+    if(sel.has(c)){ sel.delete(c); indDe(c).clear(); } else { if(sel.size >= MAX_OA){ toast(`Máximo ${MAX_OA} OA por ficha`); return; } sel.add(c); }
+    const y = $("#oaLista").scrollTop; pintar(); $("#oaLista").scrollTop = y; };
+  $("#oaListo").onclick = ()=>{ st.oas = nv.oas.filter(o=> sel.has(o.c)).map(o=>{ const el = Array.from(indDe(o.c)).sort((a,b)=>a-b);
+      return {c:o.c, e:o.e, t:o.t, total:o.i.length, isel:el, elegidos: el.length > 0, i: el.length ? el.map(k=>o.i[k]) : o.i.slice(0,10)}; });
+    cerrarVentanas(); pintarOAZona(); };
   pintar(); abrirVentana("#vOA"); $("#oaLista").scrollTop = 0;
 }
 
@@ -1075,7 +1093,7 @@ Tema o idea del profesor: ${cfg.tema || (cfg.oas && cfg.oas.length ? "el que mej
 `;
   if(cfg.oas && cfg.oas.length) t += `
 Objetivos de Aprendizaje del Programa de Estudio (texto oficial del Mineduc) que la ficha debe trabajar:
-${cfg.oas.map(o=>`- ${o.c}${o.e ? " (" + o.e + ")" : ""}: ${o.t}${o.i && o.i.length ? "\n  Indicadores de evaluación: " + o.i.join(" | ") : ""}`).join("\n")}
+${cfg.oas.map(o=>`- ${o.c}${o.e ? " (" + o.e + ")" : ""}: ${o.t}${o.i && o.i.length ? (o.elegidos ? "\n  Indicadores de evaluación ELEGIDOS por el profesor (diseña los ítems para evaluar solo estos): " : "\n  Indicadores de evaluación: ") + o.i.join(" | ") : ""}`).join("\n")}
 Diseña cada actividad para que los estudiantes logren estos OA, usando los indicadores de evaluación como guía para los ítems. El "objetivo" de la ficha debe desprenderse de estos OA, redactado para el estudiante. En "oa" escribe exactamente: ${cfg.oas.map(o=>o.c).join(", ")}.
 `;
   t += `
