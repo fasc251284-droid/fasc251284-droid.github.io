@@ -275,7 +275,7 @@ main{flex:1; min-height:0; position:relative}
 <div id="toast"></div>
 <script>
 "use strict";
-const VERSION_APP = "1.0.0";
+const VERSION_APP = "1.0.1";
 
 /* ================= Utilidades ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -741,7 +741,6 @@ $("#selbar").addEventListener("click", (e) => {
 function renderDots() {
   $("#dots").innerHTML = doc.frames.map((_, i) => `<button class="${i === doc.cur ? "on" : ""}" data-i="${i}">${i + 1}</button>`).join("");
   $("#bDelFrame").disabled = doc.frames.length < 2;
-  $("#bPlay").disabled = doc.frames.length < 2;
 }
 $("#dots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || playing) return; doc.cur = +b.dataset.i; sel = null; save("pz_doc", doc); lastSnap = JSON.stringify(doc); renderAll(); });
 /* Paso nuevo: los elementos siguen las flechas del paso actual */
@@ -798,7 +797,12 @@ function interp(A, B, t) {
 function stopPlay() { playing = false; $("#playBadge").classList.remove("on"); $("#bPlay").innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`; renderAll(); }
 function play() {
   if (playing) { stopPlay(); return; }
-  if (doc.frames.length < 2) return;
+  if (doc.frames.length < 2) {
+    /* Con un solo paso: se crea el siguiente siguiendo las flechas y se reproduce */
+    const { n, movs } = nextFrameFrom(fr());
+    if (!movs) { toast("Para animar: dibuja flechas de Correr, Conducir o Pase desde los jugadores y toca ▶ otra vez."); return; }
+    doc.frames.push(n); doc.cur = 0; sel = null; commit(); renderAll();
+  }
   playing = true; sel = null; renderSelbar();
   $("#playBadge").classList.add("on");
   $("#bPlay").innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
