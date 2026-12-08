@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Pizarra Táctica · Fútbol Formativo</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pizarra">
+<meta name="theme-color" content="#0d5c2e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f2f5f1; --surface:#fff; --surface-2:#e9efe8; --ink:#0f1d14; --soft:#56685b; --line:#d6e0d4;
+  --verde:#0d5c2e; --verde-2:#128a45; --verde-claro:#e3f3e8; --oro:#e7b10a; --oro-claro:#fff5d1;
+  --rojo:#d93a2b; --rojo-claro:#fdeceb; --azul:#1e6fd9;
+  --nav:62px; --top:52px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; height:100%; background:var(--bg); color:var(--ink);
+  font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; overscroll-behavior:none}
+button,input,select,textarea{font:inherit; color:inherit}
+button{cursor:pointer; touch-action:manipulation}
+input,select,textarea{font-size:16px}
+
+/* ---------- Cabecera ---------- */
+.top{flex:none; background:var(--verde); color:#fff; padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;
+  display:flex; align-items:center; gap:10px; min-height:var(--top)}
+.top .logo{width:34px; height:34px; flex:none; border-radius:9px; background:#fff1; display:grid; place-items:center}
+.top .tit{flex:1; min-width:0; background:none; border:0; text-align:left; padding:0; color:#fff}
+.top .tit b{display:block; font-size:17px; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.top .tit span{display:block; font-size:12px; opacity:.8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ib{min-width:44px; height:44px; border:0; border-radius:12px; background:transparent; color:inherit;
+  display:inline-grid; place-items:center; padding:0 8px; font-weight:600}
+.top .ib{background:#ffffff1f}
+.top .ib:active{background:#ffffff40}
+
+main{flex:1; min-height:0; position:relative}
+.view{position:absolute; inset:0; display:none; overflow:auto; -webkit-overflow-scrolling:touch}
+.view.on{display:block}
+#v-pizarra.on{display:grid; overflow:hidden; grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"bar" "board" "frames" "tools"}
+.pz-bar{grid-area:bar} .board-wrap{grid-area:board} .frames{grid-area:frames} .tools{grid-area:tools}
+
+/* ---------- Barra inferior ---------- */
+.nav{flex:none; display:flex; background:#fff; border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom); height:calc(var(--nav) + env(safe-area-inset-bottom))}
+.nav button{flex:1; border:0; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px; font-size:11.5px; font-weight:600; color:var(--soft)}
+.nav button svg{width:25px; height:25px}
+.nav button.on{color:var(--verde)}
+
+/* ---------- Pizarra ---------- */
+.pz-bar{flex:none; display:flex; gap:6px; align-items:center; padding:6px 8px; background:#fff; border-bottom:1px solid var(--line)}
+.pill{height:38px; border:1px solid var(--line); border-radius:11px; background:#fff; padding:0 11px; font-size:14px; font-weight:600;
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+.pill:active{background:var(--surface-2)}
+.pill.ic{width:40px; padding:0; justify-content:center}
+.pill[disabled]{opacity:.35}
+.pill.verde{background:var(--verde); border-color:var(--verde); color:#fff}
+.sp{flex:1}
+.board-wrap{flex:1; min-height:0; position:relative; background:#16391f; display:flex; align-items:center; justify-content:center}
+#board{width:100%; height:100%; display:block; touch-action:none; user-select:none; -webkit-user-select:none}
+.selbar{position:absolute; left:50%; bottom:8px; transform:translateX(-50%); display:none; gap:4px; padding:5px;
+  background:#0f1d14ee; border-radius:14px; box-shadow:0 6px 20px #0006; max-width:calc(100% - 16px); overflow-x:auto}
+.selbar.on{display:flex}
+.selbar button{border:0; background:#ffffff14; color:#fff; border-radius:10px; min-width:52px; height:46px; padding:0 8px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:11px; font-weight:600; gap:1px; white-space:nowrap}
+.selbar button svg{width:19px; height:19px}
+.selbar button.del{color:#ff8a80}
+.playing-badge{position:absolute; top:8px; left:50%; transform:translateX(-50%); background:#000a; color:#fff; font-size:13px; font-weight:700;
+  padding:5px 12px; border-radius:20px; display:none}
+.playing-badge.on{display:block}
+
+.frames{flex:none; display:flex; align-items:center; gap:6px; padding:6px 8px; background:#fff; border-top:1px solid var(--line)}
+.frames .lbl{font-size:13px; font-weight:700; color:var(--soft); min-width:64px; text-align:center}
+.dots{display:flex; gap:5px; flex:1; overflow-x:auto; padding:2px}
+.dots button{flex:none; min-width:30px; height:30px; border-radius:9px; border:1px solid var(--line); background:#fff; font-size:13px; font-weight:700}
+.dots button.on{background:var(--verde); color:#fff; border-color:var(--verde)}
+
+.tools{flex:none; display:flex; gap:4px; overflow-x:auto; padding:6px 6px 7px; background:#fff; border-top:1px solid var(--line); scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tool{flex:none; width:58px; height:56px; border:1px solid transparent; border-radius:12px; background:var(--surface-2);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:10.5px; font-weight:600; color:var(--ink); padding:0}
+.tool svg{width:26px; height:26px; flex:none}
+.tool span{max-width:54px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.tool.on{background:var(--verde-claro); border-color:var(--verde-2); color:var(--verde)}
+.tool-sep{flex:none; width:1px; background:var(--line); margin:6px 2px}
+
+/* ---------- Listas ---------- */
+.wrap{padding:12px 12px 28px; max-width:900px; margin:0 auto}
+.search{display:flex; gap:8px; margin-bottom:10px}
+.search input{flex:1; height:44px; border:1px solid var(--line); border-radius:12px; padding:0 12px; background:#fff}
+.chips{display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:6px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; height:36px; border-radius:999px; border:1px solid var(--line); background:#fff; padding:0 13px; font-size:14px; font-weight:600; white-space:nowrap}
+.chip.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px}
+.card{background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; text-align:left; padding:0; display:flex; flex-direction:column}
+.card:active{transform:scale(.985)}
+.card .th{background:#1b4a28; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center}
+.card .th svg{width:100%; height:100%}
+.card .bd{padding:8px 10px 10px}
+.card .nm{font-weight:700; font-size:14.5px; line-height:1.2}
+.card .mt{font-size:12px; color:var(--soft); margin-top:4px}
+.tag{display:inline-block; font-size:11px; font-weight:700; border-radius:6px; padding:2px 6px; margin:4px 4px 0 0; background:var(--surface-2); color:var(--soft)}
+.tag.ini{background:#fff1cc; color:#8a5a00} .tag.for{background:#dff0ff; color:#0b4f97} .tag.juv{background:#f1e3ff; color:#6a2aa8} .tag.mio{background:var(--verde-claro); color:var(--verde)}
+.empty{text-align:center; color:var(--soft); padding:40px 16px}
+.sec-t{font-size:13px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; color:var(--soft); margin:16px 2px 8px}
+
+.btn{height:46px; border-radius:12px; border:1px solid var(--line); background:#fff; padding:0 16px; font-weight:700; font-size:15px;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px}
+.btn.pri{background:var(--verde); border-color:var(--verde); color:#fff}
+.btn.oro{background:var(--oro); border-color:var(--oro); color:#241a00}
+.btn.del{color:var(--rojo); border-color:#f3c9c4}
+.btn.blk{width:100%}
+.row{display:flex; gap:8px; flex-wrap:wrap}
+.row > .btn{flex:1}
+
+.ses{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:10px; text-align:left; width:100%; display:block}
+.ses b{font-size:15.5px} .ses .mt{font-size:13px; color:var(--soft); margin-top:3px}
+
+/* ---------- Hoja inferior (modales) ---------- */
+#sheetBg{position:fixed; inset:0; background:#0008; display:none; z-index:50; align-items:flex-end; justify-content:center}
+#sheetBg.on{display:flex}
+#sheet{background:var(--bg); width:100%; max-width:720px; max-height:calc(100dvh - env(safe-area-inset-top) - 18px); border-radius:20px 20px 0 0;
+  overflow:auto; padding:6px 14px calc(18px + env(safe-area-inset-bottom)); animation:sube .18s ease-out}
+#sheet.full{height:calc(100dvh - env(safe-area-inset-top) - 10px)}
+@keyframes sube{from{transform:translateY(30px); opacity:.6}}
+.sh-h{position:sticky; top:-6px; background:var(--bg); display:flex; align-items:center; gap:8px; padding:8px 0; z-index:2}
+.sh-h h3{flex:1; margin:0; font-size:18px}
+.grab{width:40px; height:5px; border-radius:3px; background:#c7d1c5; margin:2px auto 2px}
+.fld{display:block; margin:10px 0}
+.fld > span{display:block; font-size:13px; font-weight:700; color:var(--soft); margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%; min-height:46px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:#fff}
+.fld textarea{min-height:90px; resize:vertical; line-height:1.4}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.two .fld{margin:6px 0}
+.opts{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:8px 0}
+.opt{min-height:52px; border:1px solid var(--line); border-radius:12px; background:#fff; font-weight:700; text-align:left; padding:8px 12px; font-size:14.5px}
+.opt small{display:block; font-weight:500; color:var(--soft); font-size:12px}
+.opt.on{border-color:var(--verde-2); background:var(--verde-claro); color:var(--verde)}
+.colors{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0}
+.sw{width:42px; height:42px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px var(--line)}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.chk{display:flex; gap:8px; flex-wrap:wrap}
+.chk label{display:flex; align-items:center; gap:6px; min-height:42px; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:#fff; font-weight:600; font-size:14px}
+.chk input{width:20px; height:20px; accent-color:var(--verde)}
+.menu-it{display:flex; align-items:center; gap:12px; width:100%; min-height:54px; border:0; border-bottom:1px solid var(--line); background:none; text-align:left; font-size:16px; font-weight:600; padding:0 4px}
+.menu-it small{display:block; font-weight:500; font-size:12.5px; color:var(--soft)}
+.menu-it .mi{width:36px; height:36px; border-radius:10px; background:var(--surface-2); display:grid; place-items:center; flex:none}
+
+/* Detalle de ejercicio */
+.det-th{background:#1b4a28; border-radius:14px; overflow:hidden; max-width:420px; margin:0 auto}
+.det-th svg{width:100%; display:block}
+.ficha{background:#fff; border:1px solid var(--line); border-radius:14px; padding:4px 14px; margin-top:10px}
+.ficha dl{display:grid; grid-template-columns:repeat(2,1fr); gap:8px 12px; margin:10px 0}
+.ficha dt{font-size:11.5px; font-weight:800; color:var(--soft); text-transform:uppercase; letter-spacing:.3px}
+.ficha dd{margin:1px 0 0; font-weight:600; font-size:14.5px}
+.ficha h4{margin:14px 0 4px; font-size:14px; color:var(--verde)}
+.ficha p,.ficha li{font-size:15px; line-height:1.45}
+.ficha ul{margin:4px 0 12px; padding-left:20px}
+.ficha .preg li{font-style:italic}
+
+/* Sesión */
+.fase{background:#fff; border:1px solid var(--line); border-radius:14px; margin-bottom:10px; overflow:hidden}
+.fase-h{display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--surface-2); font-weight:800}
+.fase-h span{flex:1}
+.fase-h small{font-weight:700; color:var(--soft)}
+.blq{display:flex; gap:10px; padding:10px 12px; border-top:1px solid var(--line); align-items:center}
+.blq .mini{width:64px; height:64px; flex:none; border-radius:10px; overflow:hidden; background:#1b4a28}
+.blq .mini svg{width:100%; height:100%}
+.blq .inf{flex:1; min-width:0}
+.blq .inf b{display:block; font-size:14.5px; line-height:1.2}
+.step{display:flex; align-items:center; gap:4px; margin-top:6px}
+.step button{width:34px; height:34px; border-radius:9px; border:1px solid var(--line); background:#fff; font-weight:800}
+.step span{min-width:52px; text-align:center; font-weight:700; font-size:14px}
+.blq .acc{display:flex; flex-direction:column; gap:4px}
+.blq .acc button{width:36px; height:32px; border-radius:9px; border:1px solid var(--line); background:#fff; display:grid; place-items:center}
+.add-blq{width:100%; border:0; border-top:1px dashed var(--line); background:#fff; min-height:46px; color:var(--verde); font-weight:700}
+.total{position:sticky; bottom:0; background:var(--bg); padding:10px 0 4px; display:flex; gap:8px; align-items:center}
+.total .t{flex:1; font-weight:800}
+
+#toast{position:fixed; left:50%; top:calc(env(safe-area-inset-top) + 62px); transform:translateX(-50%) translateY(-14px);
+  background:#0f1d14; color:#fff; padding:10px 16px; border-radius:12px; font-weight:600; font-size:14px; opacity:0; pointer-events:none; transition:.2s; z-index:80; max-width:90%; text-align:center}
+#toast.on{opacity:1; transform:translateX(-50%)}
+.prev-img{width:100%; border-radius:12px; display:block; margin:6px 0 12px; background:#1b4a28}
+.ver{font-size:12px; color:var(--soft); text-align:center; margin-top:14px}
+
+/* Teléfono horizontal: herramientas al costado */
+@media (orientation:landscape) and (max-height:560px){
+  .top{min-height:44px; padding-top:4px; padding-bottom:4px; padding-left:max(10px, env(safe-area-inset-left)); padding-right:max(10px, env(safe-area-inset-right))}
+  .top .tit span{display:none}
+  .nav{height:calc(48px + env(safe-area-inset-bottom))} .nav button{flex-direction:row; gap:6px}
+  .nav button svg{width:21px; height:21px}
+  #v-pizarra.on{grid-template-columns:minmax(0,1fr) 300px; grid-template-rows:auto auto minmax(0,1fr);
+    grid-template-areas:"board bar" "board frames" "board tools"; padding-right:env(safe-area-inset-right)}
+  .pz-bar,.frames,.tools{border-left:1px solid var(--line)}
+  .pz-bar{flex-wrap:wrap; border-bottom:1px solid var(--line)}
+  .frames{border-top:0; border-bottom:1px solid var(--line)}
+  .tools{flex-wrap:wrap; overflow-y:auto; align-content:flex-start; border-top:0}
+  .tool{width:54px; height:50px}
+  .tool-sep{display:none}
+}
+@media (min-width:700px){
+  .tool{width:64px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="3" y="2" width="20" height="22" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><line x1="3" y1="13" x2="23" y2="13" stroke="#fff" stroke-width="1.4"/><circle cx="13" cy="13" r="3.2" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M8 20 Q12 15 17 8" fill="none" stroke="#e7b10a" stroke-width="2" stroke-linecap="round"/><path d="M14.5 7.4 L17.4 7.6 L17 10.4" fill="none" stroke="#e7b10a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <button class="tit" id="hTit"><b id="hTitle">Pizarra</b><span id="hSub">Toca para cambiar el nombre</span></button>
+  <button class="ib" id="btnMenu" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>
+</header>
+
+<main>
+  <!-- PIZARRA -->
+  <section id="v-pizarra" class="view on">
+    <div class="pz-bar">
+      <button class="pill" id="bField"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="1.5"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="12" cy="12" r="2.6"/></svg><span id="bFieldTxt">Cancha</span></button>
+      <button class="pill" id="bForm">Formación</button>
+      <span class="sp"></span>
+      <button class="pill ic" id="bUndo" aria-label="Deshacer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="pill ic" id="bRedo" aria-label="Rehacer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <button class="pill ic verde" id="bShare" aria-label="Compartir"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+    </div>
+    <div class="board-wrap" id="boardWrap">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="playing-badge" id="playBadge">Reproduciendo…</div>
+      <div class="selbar" id="selbar"></div>
+    </div>
+    <div class="frames">
+      <button class="pill ic" id="bPlay" aria-label="Reproducir"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="pill" id="bAddFrame">+ Paso</button>
+      <button class="pill ic" id="bDelFrame" aria-label="Borrar paso"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+    </div>
+    <div class="tools" id="tools"></div>
+  </section>
+
+  <!-- EJERCICIOS -->
+  <section id="v-ejercicios" class="view">
+    <div class="wrap">
+      <div class="search"><input id="q" type="search" placeholder="Buscar ejercicio…" autocomplete="off"></div>
+      <div class="chips" id="fEtapa"></div>
+      <div class="chips" id="fCat"></div>
+      <div class="grid" id="exGrid"></div>
+    </div>
+  </section>
+
+  <!-- SESIONES -->
+  <section id="v-sesiones" class="view">
+    <div class="wrap">
+      <div class="row" style="margin-bottom:12px">
+        <button class="btn pri" id="bNewSes">+ Nueva sesión</button>
+        <button class="btn oro" id="bAutoSes">Sesión automática</button>
+      </div>
+      <div id="sesList"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav">
+  <button data-v="pizarra" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="1.5"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="12" cy="12" r="2.6"/></svg>Pizarra</button>
+  <button data-v="ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Ejercicios</button>
+  <button data-v="sesiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M8 14h5M8 17h8"/></svg>Sesiones</button>
+</nav>
+
+<div id="sheetBg"><div id="sheet"></div></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const VERSION_APP = "1.0.0";
+
+/* ================= Utilidades ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const r2 = (n) => Math.round(n * 100) / 100;
+const clone = (o) => JSON.parse(JSON.stringify(o));
+function load(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast("No se pudo guardar: memoria del teléfono llena"); } }
+let toastT;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2300); }
+function fechaCL(iso) { if (!iso) return ""; const [a, m, d] = iso.split("-"); return `${d}-${m}-${a}`; }
+function hoyISO() { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+
+/* ================= Canchas ================= */
+const FIELDS = {
+  f11:   { n: "Cancha completa", s: "Fútbol 11", w: 68, h: 105, ends: ["top", "bottom"], mid: "line", g: { aW: 40.32, aD: 16.5, gaW: 18.32, gaD: 5.5, spot: 11, arc: 9.15, cR: 9.15, goalW: 7.32, goalD: 2 } },
+  media: { n: "Media cancha", s: "Zona de ataque", w: 68, h: 52.5, ends: ["top"], mid: "edge", g: { aW: 40.32, aD: 16.5, gaW: 18.32, gaD: 5.5, spot: 11, arc: 9.15, cR: 9.15, goalW: 7.32, goalD: 2 } },
+  tercio:{ n: "Último tercio", s: "Área y finalización", w: 68, h: 35, ends: ["top"], mid: "none", g: { aW: 40.32, aD: 16.5, gaW: 18.32, gaD: 5.5, spot: 11, arc: 9.15, cR: 0, goalW: 7.32, goalD: 2 } },
+  f7:    { n: "Fútbol 7", s: "Formativo", w: 45, h: 65, ends: ["top", "bottom"], mid: "line", g: { aW: 26, aD: 11, gaW: 12, gaD: 4, spot: 8, arc: 6, cR: 6, goalW: 5, goalD: 1.5 } },
+  f5:    { n: "Fútbol 5 / Baby", s: "Iniciación", w: 25, h: 40, ends: ["top", "bottom"], mid: "line", g: { aW: 14, aD: 6, gaW: 0, gaD: 0, spot: 0, arc: 0, cR: 3, goalW: 3, goalD: 1 } },
+  libre: { n: "Espacio libre", s: "Rondos, cuadrados, juegos", w: 40, h: 40, ends: [], mid: "none", g: {} },
+};
+const fk = (f) => Math.max(FIELDS[f].w, FIELDS[f].h) / 70;
+const fm = (f) => 2.6 * fk(f);
+function viewBox(f) { const F = FIELDS[f], m = fm(f); return [-m, -m, F.w + 2 * m, F.h + 2 * m]; }
+
+function pitchSVG(field) {
+  const F = FIELDS[field], { w, h } = F, k = fk(field), m = fm(field), g = F.g, cx = w / 2;
+  let s = `<rect x="${-m}" y="${-m}" width="${w + 2 * m}" height="${h + 2 * m}" fill="#2a7a36"/>`;
+  const bands = 14, bh = (h + 2 * m) / bands;
+  for (let i = 0; i < bands; i += 2) s += `<rect x="${-m}" y="${r2(-m + i * bh)}" width="${w + 2 * m}" height="${r2(bh)}" fill="#2f8a3d"/>`;
+  if (field === "libre") return s;
+  const sw = r2(0.17 * k);
+  const L = `fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="${sw}"`;
+  const dot = (x, y) => `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(0.28 * k)}" fill="#fff" fill-opacity=".92"/>`;
+  s += `<rect x="0" y="0" width="${w}" height="${h}" ${L}/>`;
+  // esquinas
+  const cr = 1.1 * k;
+  s += `<path d="M0 ${cr} A${cr} ${cr} 0 0 0 ${cr} 0 M${w - cr} 0 A${cr} ${cr} 0 0 0 ${w} ${cr}" ${L}/>`;
+  if (F.mid === "line")
+    s += `<path d="M0 ${h - cr} A${cr} ${cr} 0 0 1 ${cr} ${h} M${w - cr} ${h} A${cr} ${cr} 0 0 1 ${w} ${h - cr}" ${L}/>`;
+  for (const end of F.ends) {
+    const top = end === "top";
+    const Y = (d) => (top ? d : h - d);
+    s += `<rect x="${r2(cx - g.aW / 2)}" y="${r2(top ? 0 : h - g.aD)}" width="${g.aW}" height="${g.aD}" ${L}/>`;
+    if (g.gaW) s += `<rect x="${r2(cx - g.gaW / 2)}" y="${r2(top ? 0 : h - g.gaD)}" width="${g.gaW}" height="${g.gaD}" ${L}/>`;
+    if (g.spot) {
+      s += dot(cx, Y(g.spot));
+      const dy = g.aD - g.spot;
+      if (g.arc > dy) { const dx = Math.sqrt(g.arc * g.arc - dy * dy); s += `<path d="M${r2(cx - dx)} ${r2(Y(g.aD))} A${g.arc} ${g.arc} 0 0 ${top ? 0 : 1} ${r2(cx + dx)} ${r2(Y(g.aD))}" ${L}/>`; }
+    }
+    // arco con malla
+    const gx = cx - g.goalW / 2, gy = top ? -g.goalD : h;
+    s += `<rect x="${r2(gx)}" y="${r2(gy)}" width="${g.goalW}" height="${g.goalD}" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="${r2(sw * 1.4)}"/>`;
+  }
+  if (F.mid === "line") {
+    s += `<line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" ${L}/>`;
+    s += `<circle cx="${cx}" cy="${h / 2}" r="${g.cR}" ${L}/>` + dot(cx, h / 2);
+  } else if (F.mid === "edge") {
+    s += `<path d="M${r2(cx - g.cR)} ${h} A${g.cR} ${g.cR} 0 0 1 ${r2(cx + g.cR)} ${h}" ${L}/>` + dot(cx, h);
+  }
+  return s;
+}
+
+/* ================= Elementos ================= */
+const TEAM = {
+  a:  { f: "#e53935", t: "#fff", n: "Rojo" },
+  b:  { f: "#1e6fd9", t: "#fff", n: "Azul" },
+  c:  { f: "#ffd21f", t: "#1a1a1a", n: "Comodín" },
+  gk: { f: "#ff8a00", t: "#1a1a1a", n: "Arquero" },
+  g2: { f: "#8e44ad", t: "#fff", n: "Arquero 2" },
+  w:  { f: "#f4f4f4", t: "#1a1a1a", n: "Blanco" },
+  k:  { f: "#161616", t: "#fff", n: "Negro" },
+};
+const COLS = ["#ffffff", "#ffd21f", "#ff8a00", "#e53935", "#1e6fd9", "#161616", "#7be36b"];
+const DEF_COL = { cone: "#ff8a00", disc: "#ffd21f", pole: "#ffd21f", ring: "#1e6fd9", hurdle: "#e53935", ladder: "#ffd21f", mgoal: "#ffffff", goal: "#ffffff", text: "#ffffff", zone: "#ffd21f" };
+const ROT = { hurdle: 1, ladder: 1, mgoal: 1, goal: 1 };
+const BOX = { hurdle: [1.4, 0.6], ladder: [0.9, 3.1], mgoal: [1.8, 0.8], goal: [2.7, 1] };
+const NOMBRE = { p: "Jugador", ball: "Balón", cone: "Cono", disc: "Platillo", pole: "Pica", ring: "Aro", hurdle: "Valla", ladder: "Escalera", mgoal: "Mini arco", goal: "Arco", text: "Texto", zone: "Zona",
+  pass: "Pase", drib: "Conducción", run: "Desplazamiento", shot: "Tiro", line: "Línea" };
+
+let ROTG = 0; /* giro de la cancha en pantalla horizontal (solo al dibujar en la app) */
+function objSVG(o, k) {
+  const op = o._o != null && o._o < 1 ? ` opacity="${r2(o._o)}"` : "";
+  const giro = (o.rot || 0) - (ROTG && !ROT[o.t] ? ROTG : 0);
+  const T = `transform="translate(${r2(o.x)} ${r2(o.y)})${giro ? ` rotate(${giro})` : ""}"`;
+  const K = (n) => r2(n * k);
+  switch (o.t) {
+    case "p": {
+      const tm = TEAM[o.team] || TEAM.a, R = 1.25 * k, lab = String(o.n ?? "");
+      const fs = lab.length <= 2 ? 1.15 * k : 0.82 * k;
+      let s = `<g ${T}${op}><circle cy="${K(0.2)}" r="${r2(R)}" fill="#000" fill-opacity=".28"/>` +
+        `<circle r="${r2(R)}" fill="${tm.f}" stroke="#fff" stroke-width="${K(0.2)}"/>` +
+        `<text y="${K(0.04)}" font-size="${r2(fs)}" font-weight="800" fill="${tm.t}" text-anchor="middle" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif">${esc(lab)}</text>`;
+      if (o.name) s += `<text y="${r2(R + 1.05 * k)}" font-size="${K(0.95)}" font-weight="700" fill="#fff" stroke="#000" stroke-opacity=".75" stroke-width="${K(0.32)}" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif">${esc(o.name)}</text>`;
+      return s + `</g>`;
+    }
+    case "ball":
+      return `<g ${T}${op}><circle cy="${K(0.12)}" r="${K(0.62)}" fill="#000" fill-opacity=".3"/><circle r="${K(0.62)}" fill="#fff" stroke="#111" stroke-width="${K(0.1)}"/>` +
+        `<polygon points="${[0, 1, 2, 3, 4].map((i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return r2(Math.cos(a) * 0.27 * k) + "," + r2(Math.sin(a) * 0.27 * k); }).join(" ")}" fill="#111"/></g>`;
+    case "cone":
+      return `<g ${T}${op}><ellipse cy="${K(0.6)}" rx="${K(0.85)}" ry="${K(0.25)}" fill="#000" fill-opacity=".3"/><polygon points="0,${K(-0.95)} ${K(-0.75)},${K(0.6)} ${K(0.75)},${K(0.6)}" fill="${o.col}" stroke="#000" stroke-opacity=".35" stroke-width="${K(0.08)}"/>` +
+        `<line x1="${K(-0.37)}" y1="${K(-0.05)}" x2="${K(0.37)}" y2="${K(-0.05)}" stroke="#fff" stroke-width="${K(0.2)}"/></g>`;
+    case "disc":
+      return `<g ${T}${op}><circle r="${K(0.6)}" fill="${o.col}" stroke="#000" stroke-opacity=".35" stroke-width="${K(0.08)}"/><circle r="${K(0.22)}" fill="#000" fill-opacity=".25"/></g>`;
+    case "pole":
+      return `<g ${T}${op}><ellipse cy="${K(0.35)}" rx="${K(0.6)}" ry="${K(0.22)}" fill="#000" fill-opacity=".35"/><rect x="${K(-0.17)}" y="${K(-2)}" width="${K(0.34)}" height="${K(2.35)}" fill="${o.col}" stroke="#000" stroke-opacity=".3" stroke-width="${K(0.06)}"/>` +
+        `<rect x="${K(-0.17)}" y="${K(-1.45)}" width="${K(0.34)}" height="${K(0.35)}" fill="#fff"/><rect x="${K(-0.17)}" y="${K(-0.6)}" width="${K(0.34)}" height="${K(0.35)}" fill="#fff"/></g>`;
+    case "ring":
+      return `<g ${T}${op}><circle r="${K(0.95)}" fill="none" stroke="${o.col}" stroke-width="${K(0.28)}"/></g>`;
+    case "hurdle":
+      return `<g ${T}${op}><rect x="${K(-1.35)}" y="${K(-0.5)}" width="${K(0.22)}" height="${K(1)}" fill="#333"/><rect x="${K(1.13)}" y="${K(-0.5)}" width="${K(0.22)}" height="${K(1)}" fill="#333"/>` +
+        `<rect x="${K(-1.3)}" y="${K(-0.22)}" width="${K(2.6)}" height="${K(0.44)}" rx="${K(0.1)}" fill="${o.col}" stroke="#000" stroke-opacity=".3" stroke-width="${K(0.06)}"/></g>`;
+    case "ladder": {
+      let s = `<g ${T}${op}><line x1="${K(-0.7)}" y1="${K(-3)}" x2="${K(-0.7)}" y2="${K(3)}" stroke="${o.col}" stroke-width="${K(0.18)}"/><line x1="${K(0.7)}" y1="${K(-3)}" x2="${K(0.7)}" y2="${K(3)}" stroke="${o.col}" stroke-width="${K(0.18)}"/>`;
+      for (let i = 0; i <= 8; i++) s += `<line x1="${K(-0.7)}" y1="${K(-3 + i * 0.75)}" x2="${K(0.7)}" y2="${K(-3 + i * 0.75)}" stroke="${o.col}" stroke-width="${K(0.14)}"/>`;
+      return s + `</g>`;
+    }
+    case "mgoal":
+    case "goal": {
+      const W = o.t === "goal" ? 2.6 : 1.6, D = o.t === "goal" ? 0.9 : 0.6;
+      let s = `<g ${T}${op}><rect x="${K(-W)}" y="${K(-D)}" width="${K(2 * W)}" height="${K(2 * D)}" fill="#fff" fill-opacity=".22"/>`;
+      for (let i = 1; i < W * 3; i++) s += `<line x1="${K(-W + i / 3)}" y1="${K(-D)}" x2="${K(-W + i / 3)}" y2="${K(D)}" stroke="#fff" stroke-opacity=".35" stroke-width="${K(0.05)}"/>`;
+      s += `<path d="M${K(-W)} ${K(D)} L${K(-W)} ${K(-D)} L${K(W)} ${K(-D)} L${K(W)} ${K(D)}" fill="none" stroke="${o.col}" stroke-width="${K(0.26)}" stroke-linejoin="round"/>`;
+      return s + `</g>`;
+    }
+    case "text":
+      return `<g ${T}${op}><text font-size="${K(1.35)}" font-weight="800" fill="${o.col}" stroke="#000" stroke-opacity=".8" stroke-width="${K(0.38)}" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif">${esc(o.txt)}</text></g>`;
+    case "zone":
+      return `<rect x="${r2(o.x)}" y="${r2(o.y)}" width="${r2(o.w)}" height="${r2(o.h)}" rx="${K(0.3)}" fill="${o.col}" fill-opacity=".22" stroke="${o.col}" stroke-opacity=".9" stroke-width="${K(0.16)}" stroke-dasharray="${K(0.7)} ${K(0.45)}"${op}/>`;
+  }
+  return "";
+}
+
+/* ---- Líneas (curva cuadrática) ---- */
+function ctrl(l) { return [l.cx ?? (l.x1 + l.x2) / 2, l.cy ?? (l.y1 + l.y2) / 2]; }
+function bez(l, t) { const [cx, cy] = ctrl(l), u = 1 - t; return [u * u * l.x1 + 2 * u * t * cx + t * t * l.x2, u * u * l.y1 + 2 * u * t * cy + t * t * l.y2]; }
+function samp(l, n = 60) { const a = []; for (let i = 0; i <= n; i++) a.push(bez(l, i / n)); return a; }
+function lineSVG(l, k) {
+  const op = l._o != null && l._o < 1 ? ` opacity="${r2(l._o)}"` : "";
+  const col = l.col || "#fff", sw = r2((l.t === "shot" ? 0.5 : 0.3) * k);
+  const pts = samp(l, 80);
+  const total = pts.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
+  if (total < 0.01) return "";
+  const ah = (l.t === "shot" ? 1.7 : 1.35) * k, aw = (l.t === "shot" ? 0.95 : 0.75) * k;
+  let path;
+  if (l.t === "drib") {
+    const amp = 0.42 * k, lam = 1.5 * k; let d = 0; const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      if (i) d += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      const j = Math.min(i + 1, pts.length - 1), h = Math.max(i - 1, 0);
+      let tx = pts[j][0] - pts[h][0], ty = pts[j][1] - pts[h][1]; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+      const fade = Math.min(1, d / (0.8 * k), Math.max(0, (total - ah * 1.3 - d) / (0.8 * k)));
+      const off = amp * Math.sin((d / lam) * 2 * Math.PI) * fade;
+      out.push([pts[i][0] - ty * off, pts[i][1] + tx * off]);
+    }
+    path = "M" + out.map((p) => r2(p[0]) + " " + r2(p[1])).join(" L");
+  } else {
+    path = "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join(" L");
+  }
+  const dash = l.t === "run" ? ` stroke-dasharray="${r2(0.9 * k)} ${r2(0.6 * k)}"` : "";
+  let s = `<g${op}><path d="${path}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="${r2(+sw + 0.18 * k)}" stroke-linecap="round" stroke-linejoin="round"${dash}/>` +
+    `<path d="${path}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${dash}/>`;
+  if (l.t !== "line") {
+    const e = pts[pts.length - 1];
+    // dirección tomada a una distancia fija del final, para que la punta siga la curva
+    let i = pts.length - 1, acc = 0;
+    while (i > 0 && acc < ah) { acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); i--; }
+    let dx = e[0] - pts[i][0], dy = e[1] - pts[i][1]; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+    const bx = e[0] - dx * ah, by = e[1] - dy * ah;
+    s += `<polygon points="${r2(e[0])},${r2(e[1])} ${r2(bx - dy * aw)},${r2(by + dx * aw)} ${r2(bx + dy * aw)},${r2(by - dx * aw)}" fill="${col}" stroke="#000" stroke-opacity=".25" stroke-width="${r2(0.08 * k)}" stroke-linejoin="round"/>`;
+  }
+  return s + `</g>`;
+}
+
+const ORD = { mgoal: 0, goal: 0, ladder: 0, hurdle: 1, ring: 1, disc: 1, cone: 2, pole: 2, p: 3, ball: 4, text: 5 };
+const OS = 1.2; /* tamaño de jugadores y material respecto de la cancha */
+function frameSVG(field, fr) {
+  const k = fk(field) * OS; let s = "";
+  fr.objs.filter((o) => o.t === "zone").forEach((o) => (s += objSVG(o, k)));
+  fr.lines.forEach((l) => (s += lineSVG(l, k)));
+  fr.objs.filter((o) => o.t !== "zone").sort((a, b) => (ORD[a.t] ?? 3) - (ORD[b.t] ?? 3)).forEach((o) => (s += objSVG(o, k)));
+  return s;
+}
+function fullSVG(field, fr, wpx) {
+  const vb = viewBox(field), hpx = wpx ? Math.round((wpx * vb[3]) / vb[2]) : null;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(r2).join(" ")}"${wpx ? ` width="${wpx}" height="${hpx}"` : ""} preserveAspectRatio="xMidYMid meet">${pitchSVG(field)}${frameSVG(field, fr)}</svg>`;
+}
+/* Miniatura: primer paso de un tablero */
+function thumbSVG(board) { return fullSVG(board.field, board.frames[0]); }
+
+/* ================= Estado de la pizarra ================= */
+function newDoc(field = "f11") { return { id: uid(), title: "Pizarra sin título", field, frames: [{ objs: [], lines: [] }], cur: 0, exId: null }; }
+let doc = load("pz_doc", null);
+if (!doc || !doc.frames || !FIELDS[doc.field]) doc = newDoc();
+const fr = () => doc.frames[doc.cur];
+let tool = "move", sel = null, drag = null, playing = false;
+let hist = [], fut = [], lastSnap = JSON.stringify(doc);
+function commit() {
+  const now = JSON.stringify(doc);
+  if (now === lastSnap) return;
+  hist.push(lastSnap); if (hist.length > 80) hist.shift();
+  fut = []; lastSnap = now; save("pz_doc", doc); updBar();
+}
+function undo() { if (!hist.length) return; fut.push(JSON.stringify(doc)); doc = JSON.parse(hist.pop()); lastSnap = JSON.stringify(doc); sel = null; save("pz_doc", doc); renderAll(); }
+function redo() { if (!fut.length) return; hist.push(JSON.stringify(doc)); doc = JSON.parse(fut.pop()); lastSnap = JSON.stringify(doc); sel = null; save("pz_doc", doc); renderAll(); }
+function setDoc(d, keepHist) {
+  if (!keepHist) { hist.push(JSON.stringify(doc)); fut = []; }
+  doc = d; doc.cur = Math.min(doc.cur || 0, doc.frames.length - 1); lastSnap = JSON.stringify(doc); sel = null; save("pz_doc", doc); renderAll();
+}
+
+/* ================= Render de la pizarra ================= */
+const svg = $("#board");
+let rafPend = false;
+function render() { if (rafPend) return; rafPend = true; requestAnimationFrame(() => { rafPend = false; renderNow(); }); }
+function findSel() {
+  if (!sel) return null;
+  const o = fr().objs.find((x) => x.id === sel); if (o) return { item: o, isLine: false };
+  const l = fr().lines.find((x) => x.id === sel); if (l) return { item: l, isLine: true };
+  return null;
+}
+function handlesOf(s) {
+  if (!s) return [];
+  const it = s.item;
+  if (s.isLine) { const m = bez(it, 0.5); return [{ k: "p1", x: it.x1, y: it.y1 }, { k: "p2", x: it.x2, y: it.y2 }, { k: "mid", x: m[0], y: m[1] }]; }
+  if (it.t === "zone") return [{ k: "rs", x: it.x + it.w, y: it.y + it.h }];
+  return [];
+}
+function renderNow(frameOverride) {
+  const f = doc.field, k = fk(f), vb = viewBox(f), F = FIELDS[f], wr = $("#boardWrap");
+  /* Cancha vertical en un espacio apaisado: se gira para aprovechar la pantalla */
+  ROTG = F.h > F.w && wr.clientWidth > wr.clientHeight * 1.1 ? 90 : 0;
+  const vbr = ROTG ? [-(vb[1] + vb[3]), vb[0], vb[3], vb[2]] : vb;
+  svg.setAttribute("viewBox", vbr.map(r2).join(" "));
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  let s = `<g id="rotg"${ROTG ? ` transform="rotate(${ROTG})"` : ""}>` + pitchSVG(f) + frameSVG(f, frameOverride || fr());
+  const S = !frameOverride && findSel();
+  if (S) {
+    const it = S.item;
+    if (S.isLine) {
+      const pts = samp(it, 40);
+      s += `<path d="M${pts.map((p) => r2(p[0]) + " " + r2(p[1])).join(" L")}" fill="none" stroke="#ffe14d" stroke-opacity=".55" stroke-width="${r2(1 * k)}" stroke-linecap="round"/>`;
+    } else if (it.t === "zone") {
+      s += `<rect x="${r2(it.x)}" y="${r2(it.y)}" width="${r2(it.w)}" height="${r2(it.h)}" fill="none" stroke="#ffe14d" stroke-width="${r2(0.3 * k)}"/>`;
+    } else {
+      const rr = it.t === "p" ? 1.85 * k * OS : BOX[it.t] ? Math.hypot(...BOX[it.t]) * k * OS : 1.5 * k * OS;
+      s += `<circle cx="${r2(it.x)}" cy="${r2(it.y)}" r="${r2(rr)}" fill="none" stroke="#ffe14d" stroke-width="${r2(0.26 * k)}" stroke-dasharray="${r2(0.6 * k)} ${r2(0.4 * k)}"/>`;
+    }
+    for (const h of handlesOf(S)) s += `<circle cx="${r2(h.x)}" cy="${r2(h.y)}" r="${r2(0.85 * k)}" fill="#fff" stroke="#0f1d14" stroke-width="${r2(0.22 * k)}"/>` + (h.k === "mid" ? `<circle cx="${r2(h.x)}" cy="${r2(h.y)}" r="${r2(0.3 * k)}" fill="#0f1d14"/>` : "");
+  }
+  ROTG = 0;
+  svg.innerHTML = s + `</g>`;
+  if (!frameOverride) renderSelbar();
+}
+
+/* ================= Herramientas ================= */
+const LINE_T = { pass: 1, drib: 1, run: 1, shot: 1, line: 1 };
+const PLACE_T = { pa: 1, pb: 1, pc: 1, pg: 1, ball: 1, cone: 1, disc: 1, pole: 1, ring: 1, hurdle: 1, ladder: 1, mgoal: 1, goal: 1, text: 1 };
+const TOOLS = [
+  ["move", "Mover"], "|",
+  ["pa", "Rojo"], ["pb", "Azul"], ["pc", "Comodín"], ["pg", "Arquero"], ["ball", "Balón"], "|",
+  ["pass", "Pase"], ["drib", "Conducir"], ["run", "Correr"], ["shot", "Tiro"], ["line", "Línea"], "|",
+  ["cone", "Cono"], ["disc", "Platillo"], ["pole", "Pica"], ["ring", "Aro"], ["hurdle", "Valla"], ["ladder", "Escalera"], ["mgoal", "Mini arco"], ["goal", "Arco"], "|",
+  ["zone", "Zona"], ["text", "Texto"],
+];
+function toolIcon(t) {
+  const mk = (vb, inner) => `<svg viewBox="${vb}">${inner}</svg>`;
+  if (t === "move") return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15.1a1.6 1.6 0 0 1 2.5-2L9 15V11"/></svg>`;
+  const team = { pa: "a", pb: "b", pc: "c", pg: "gk" }[t];
+  if (team) return mk("-1.7 -1.7 3.4 3.4", objSVG({ t: "p", team, x: 0, y: 0, n: team === "gk" ? "1" : team === "c" ? "C" : "7" }, 1));
+  if (LINE_T[t]) return mk("-2 -2 4 4", `<rect x="-2" y="-2" width="4" height="4" rx=".6" fill="#2f8a3d"/>` + lineSVG({ t, x1: -1.5, y1: 1.4, x2: 1.5, y2: -1.3, cx: t === "pass" || t === "line" ? null : -1.2, cy: t === "pass" || t === "line" ? null : -1, col: t === "shot" ? "#ffd21f" : "#fff" }, 0.62));
+  if (t === "zone") return mk("0 0 24 24", `<rect x="3" y="5" width="18" height="14" rx="2" fill="#ffd21f" fill-opacity=".3" stroke="#d4a800" stroke-width="1.6" stroke-dasharray="3 2"/>`);
+  if (t === "text") return mk("0 0 24 24", `<text x="12" y="17" font-size="15" font-weight="800" text-anchor="middle" fill="currentColor" font-family="Arial">Aa</text>`);
+  const vb = { ball: "-1 -1 2 2", cone: "-1.3 -1.3 2.6 2.6", disc: "-1 -1 2 2", pole: "-1.4 -2.3 2.8 2.8", ring: "-1.3 -1.3 2.6 2.6", hurdle: "-1.6 -1.6 3.2 3.2", ladder: "-3.3 -3.3 6.6 6.6", mgoal: "-2 -2 4 4", goal: "-3 -3 6 6" }[t];
+  return mk(vb, `<rect x="-9" y="-9" width="18" height="18" fill="#2f8a3d"/>` + objSVG({ t, x: 0, y: 0, col: DEF_COL[t], rot: t === "ladder" ? 90 : 0 }, 1));
+}
+function renderTools() {
+  $("#tools").innerHTML = TOOLS.map((x) => (x === "|" ? `<span class="tool-sep"></span>` : `<button class="tool${tool === x[0] ? " on" : ""}" data-t="${x[0]}">${toolIcon(x[0])}<span>${x[1]}</span></button>`)).join("");
+}
+$("#tools").addEventListener("click", (e) => {
+  const b = e.target.closest(".tool"); if (!b) return;
+  tool = b.dataset.t; sel = null; renderTools(); render();
+  if (tool !== "move" && !load("pz_tip_" + tool, false)) {
+    const tips = { pa: "Toca la cancha para poner jugadores. Toca dos veces uno para ponerle nombre.", pass: "Arrastra el dedo desde el jugador hasta el destino. Si partes desde un jugador, la flecha queda unida a él.",
+      drib: "Arrastra desde el jugador. Al crear un paso nuevo, el jugador y su balón siguen la flecha.", run: "Arrastra desde el jugador hasta donde debe moverse.", zone: "Arrastra para dibujar un rectángulo.", text: "Toca la cancha para escribir." };
+    if (tips[tool]) { toast(tips[tool]); save("pz_tip_" + tool, true); }
+  }
+});
+
+/* ================= Interacción táctil ================= */
+function pt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const g = $("#rotg") || svg; const q = p.matrixTransform(g.getScreenCTM().inverse()); return { x: q.x, y: q.y }; }
+function clampP(x, y) { const vb = viewBox(doc.field); return [Math.min(Math.max(x, vb[0] + 0.5), vb[0] + vb[2] - 0.5), Math.min(Math.max(y, vb[1] + 0.5), vb[1] + vb[3] - 0.5)]; }
+function hitObj(p, tolMul = 1) {
+  /* El elemento más cercano al dedo (relativo a su tamaño), no el que está encima */
+  const k = fk(doc.field) * OS; let best = null, bs = Infinity;
+  for (const o of fr().objs) {
+    if (o.t === "zone") continue;
+    let s;
+    if (BOX[o.t]) {
+      const a = (-(o.rot || 0) * Math.PI) / 180, dx = p.x - o.x, dy = p.y - o.y;
+      const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+      const bx = (BOX[o.t][0] + 0.6) * k * tolMul, by = (BOX[o.t][1] + 0.6) * k * tolMul;
+      if (Math.abs(lx) > bx || Math.abs(ly) > by) continue;
+      s = Math.max(Math.abs(lx) / bx, Math.abs(ly) / by) + 0.3;
+    } else {
+      const R = (o.t === "p" ? 1.9 : o.t === "ball" ? 1.3 : o.t === "text" ? 2 : 1.5) * k * tolMul;
+      const cy = o.t === "pole" ? o.y - 0.8 * k : o.y, d = Math.hypot(p.x - o.x, p.y - cy);
+      if (d > R) continue;
+      s = d / R;
+    }
+    if (s < bs) { bs = s; best = o; }
+  }
+  return best;
+}
+function distSeg(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; let t = L ? ((p.x - a[0]) * dx + (p.y - a[1]) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - a[0] - t * dx, p.y - a[1] - t * dy); }
+function hitLine(p) {
+  const k = fk(doc.field);
+  for (let i = fr().lines.length - 1; i >= 0; i--) { const l = fr().lines[i], s = samp(l, 30); for (let j = 1; j < s.length; j++) if (distSeg(p, s[j - 1], s[j]) < 1.3 * k) return l; }
+  return null;
+}
+function hitZone(p) { const z = fr().objs.filter((o) => o.t === "zone").reverse(); return z.find((o) => p.x >= o.x && p.x <= o.x + o.w && p.y >= o.y && p.y <= o.y + o.h) || null; }
+function hitAny(p) {
+  const o = hitObj(p); if (o) return { item: o, isLine: false };
+  const l = hitLine(p); if (l) return { item: l, isLine: true };
+  const z = hitZone(p); if (z) return { item: z, isLine: false };
+  return null;
+}
+function nextNum(team) {
+  const used = new Set(fr().objs.filter((o) => o.t === "p" && o.team === team).map((o) => String(o.n)));
+  if (team === "c") return "C";
+  for (let i = 1; i < 99; i++) if (!used.has(String(i))) return String(i);
+  return "";
+}
+function place(t, p) {
+  const o = { id: uid(), x: r2(p.x), y: r2(p.y) };
+  const team = { pa: "a", pb: "b", pc: "c", pg: "gk" }[t];
+  if (team) { o.t = "p"; o.team = team; o.n = team === "gk" ? "1" : nextNum(team); o.name = ""; }
+  else if (t === "text") { o.t = "text"; o.txt = "Texto"; o.col = "#ffffff"; }
+  else { o.t = t; o.col = DEF_COL[t]; if (ROT[t]) o.rot = 0; }
+  return o;
+}
+
+svg.addEventListener("pointerdown", (e) => {
+  if (playing || drag) return;
+  e.preventDefault();
+  const p = pt(e), k = fk(doc.field);
+  try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+  const S = findSel();
+  if (S) {
+    for (const h of handlesOf(S)) if (Math.hypot(p.x - h.x, p.y - h.y) < 1.6 * k) { drag = { kind: "handle", h: h.k, it: S.item, moved: false, id: e.pointerId }; return; }
+  }
+  if (LINE_T[tool]) {
+    const l = { id: uid(), t: tool, x1: r2(p.x), y1: r2(p.y), x2: r2(p.x), y2: r2(p.y), col: tool === "shot" ? "#ffd21f" : "#ffffff" };
+    const o = hitObj(p);
+    if (o) { l.x1 = l.x2 = o.x; l.y1 = l.y2 = o.y; }
+    fr().lines.push(l); sel = null;
+    drag = { kind: "newline", it: l, p0: p, moved: false, id: e.pointerId }; render(); return;
+  }
+  if (tool === "zone") {
+    const z = { id: uid(), t: "zone", x: r2(p.x), y: r2(p.y), w: 0, h: 0, col: DEF_COL.zone };
+    fr().objs.push(z); sel = null;
+    drag = { kind: "newzone", it: z, ax: p.x, ay: p.y, moved: false, id: e.pointerId }; render(); return;
+  }
+  const hit = hitAny(p);
+  if (hit) {
+    const wasSel = sel === hit.item.id;
+    sel = hit.item.id;
+    drag = { kind: "move", it: hit.item, isLine: hit.isLine, p0: p, orig: clone(hit.item), moved: false, wasSel, id: e.pointerId };
+    render(); return;
+  }
+  if (PLACE_T[tool]) {
+    const o = place(tool, p); fr().objs.push(o); sel = null; render(); commit();
+    if (o.t === "text") { sel = o.id; openEdit(); }
+    return;
+  }
+  sel = null; render();
+});
+svg.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const p = pt(e), k = fk(doc.field), it = drag.it;
+  if (drag.kind === "move") {
+    const dx = p.x - drag.p0.x, dy = p.y - drag.p0.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 0.5 * k) return;
+    drag.moved = true; const o = drag.orig;
+    if (drag.isLine) {
+      it.x1 = r2(o.x1 + dx); it.y1 = r2(o.y1 + dy); it.x2 = r2(o.x2 + dx); it.y2 = r2(o.y2 + dy);
+      if (o.cx != null) { it.cx = r2(o.cx + dx); it.cy = r2(o.cy + dy); }
+    } else { const [x, y] = clampP(o.x + dx, o.y + dy); it.x = r2(x); it.y = r2(y); }
+  } else if (drag.kind === "newline") {
+    const [x, y] = clampP(p.x, p.y); it.x2 = r2(x); it.y2 = r2(y); drag.moved = true;
+  } else if (drag.kind === "newzone") {
+    const [x, y] = clampP(p.x, p.y);
+    it.x = r2(Math.min(drag.ax, x)); it.y = r2(Math.min(drag.ay, y)); it.w = r2(Math.abs(x - drag.ax)); it.h = r2(Math.abs(y - drag.ay)); drag.moved = true;
+  } else if (drag.kind === "handle") {
+    const [x, y] = clampP(p.x, p.y); drag.moved = true;
+    if (drag.h === "p1") { it.x1 = r2(x); it.y1 = r2(y); }
+    else if (drag.h === "p2") { it.x2 = r2(x); it.y2 = r2(y); }
+    else if (drag.h === "mid") { it.cx = r2(2 * x - 0.5 * (it.x1 + it.x2)); it.cy = r2(2 * y - 0.5 * (it.y1 + it.y2)); }
+    else if (drag.h === "rs") { it.w = r2(Math.max(1.5 * k, x - it.x)); it.h = r2(Math.max(1.5 * k, y - it.y)); }
+  }
+  render();
+});
+function endDrag(e) {
+  if (!drag || (e && e.pointerId !== drag.id)) return;
+  const d = drag, k = fk(doc.field); drag = null;
+  if (d.kind === "newline") {
+    const l = d.it;
+    if (Math.hypot(l.x2 - l.x1, l.y2 - l.y1) < 1.6 * k) {
+      fr().lines = fr().lines.filter((x) => x !== l);
+      const h = hitAny(d.p0); if (h) sel = h.item.id;
+    } else { sel = l.id; commit(); }
+  } else if (d.kind === "newzone") {
+    const z = d.it;
+    if (z.w < 2 * k || z.h < 2 * k) { fr().objs = fr().objs.filter((x) => x !== z); }
+    else { sel = z.id; commit(); }
+  } else if (d.kind === "move") {
+    if (d.moved) commit(); else if (d.wasSel) openEdit();
+  } else if (d.kind === "handle") { if (d.moved) commit(); }
+  render();
+}
+svg.addEventListener("pointerup", endDrag);
+svg.addEventListener("pointercancel", endDrag);
+
+/* ================= Barra de selección ================= */
+const IC = {
+  edit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>`,
+  rot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>`,
+  dup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>`,
+  del: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>`,
+  col: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>`,
+};
+function renderSelbar() {
+  const S = findSel(), bar = $("#selbar");
+  if (!S || drag) { bar.classList.remove("on"); bar.innerHTML = ""; return; }
+  const it = S.item;
+  let h = `<button data-a="edit">${IC.edit}Editar</button>`;
+  if (!S.isLine && it.t !== "p" && it.t !== "ball" && it.t !== "text") h = `<button data-a="color">${IC.col}Color</button>`;
+  if (!S.isLine && ROT[it.t]) h += `<button data-a="rot">${IC.rot}Girar</button>`;
+  h += `<button data-a="dup">${IC.dup}Duplicar</button><button data-a="del" class="del">${IC.del}Borrar</button>`;
+  bar.innerHTML = h; bar.classList.add("on");
+}
+$("#selbar").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const S = findSel(); if (!S) return;
+  const it = S.item, k = fk(doc.field), a = b.dataset.a;
+  if (a === "del") {
+    if (S.isLine) fr().lines = fr().lines.filter((x) => x !== it); else fr().objs = fr().objs.filter((x) => x !== it);
+    sel = null; commit();
+  } else if (a === "dup") {
+    const c = clone(it); c.id = uid();
+    if (S.isLine) { ["x1", "x2"].forEach((q) => (c[q] += 2 * k)); ["y1", "y2"].forEach((q) => (c[q] += 2 * k)); if (c.cx != null) { c.cx += 2 * k; c.cy += 2 * k; } fr().lines.push(c); }
+    else { c.x = r2(c.x + 2.4 * k); c.y = r2(c.y + 1.2 * k); if (c.t === "p" && c.team !== "c") c.n = nextNum(c.team); fr().objs.push(c); }
+    sel = c.id; commit();
+  } else if (a === "rot") { it.rot = ((it.rot || 0) + 45) % 360; commit(); }
+  else if (a === "color") { const i = COLS.indexOf(it.col); it.col = COLS[(i + 1) % COLS.length]; commit(); }
+  else if (a === "edit") openEdit();
+  render();
+});
+
+/* ================= Pasos (animación) ================= */
+function renderDots() {
+  $("#dots").innerHTML = doc.frames.map((_, i) => `<button class="${i === doc.cur ? "on" : ""}" data-i="${i}">${i + 1}</button>`).join("");
+  $("#bDelFrame").disabled = doc.frames.length < 2;
+  $("#bPlay").disabled = doc.frames.length < 2;
+}
+$("#dots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || playing) return; doc.cur = +b.dataset.i; sel = null; save("pz_doc", doc); lastSnap = JSON.stringify(doc); renderAll(); });
+/* Paso nuevo: los elementos siguen las flechas del paso actual */
+function nextFrameFrom(f, field = doc.field) {
+  const k = fk(field), n = clone(f); n.lines = [];
+  const near = (o, x, y, d) => Math.hypot(o.x - x, o.y - y) <= d;
+  const ballOf = (fx, x, y, d) => fx.objs.filter((o) => o.t === "ball").sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y)).find((o) => near(o, x, y, d));
+  let movs = 0;
+  for (const l of f.lines) {
+    if (l.t === "line") continue;
+    const src = f.objs.find((o) => o.t !== "zone" && o.t !== "ball" && near(o, l.x1, l.y1, 1.6 * k));
+    const ball = ballOf(f, l.x1, l.y1, 3 * k);
+    if (l.t === "pass" || l.t === "shot") {
+      if (ball) { const b = n.objs.find((o) => o.id === ball.id); b.x = l.x2; b.y = l.y2; movs++; }
+    } else {
+      if (src) {
+        const o = n.objs.find((x) => x.id === src.id); o.x = l.x2; o.y = l.y2; movs++;
+        if (l.t === "drib" && ball) { const b = n.objs.find((x) => x.id === ball.id); b.x = r2(l.x2 + (ball.x - src.x)); b.y = r2(l.y2 + (ball.y - src.y)); }
+      } else if (ball && l.t === "drib") { const b = n.objs.find((x) => x.id === ball.id); b.x = l.x2; b.y = l.y2; movs++; }
+    }
+  }
+  return { n, movs };
+}
+$("#bAddFrame").addEventListener("click", () => {
+  if (playing) return;
+  const { n, movs } = nextFrameFrom(fr());
+  doc.frames.splice(doc.cur + 1, 0, n); doc.cur++; sel = null; commit(); renderAll();
+  toast(movs ? `Paso ${doc.cur + 1}: ${movs} movimiento${movs > 1 ? "s" : ""} siguiendo las flechas` : `Paso ${doc.cur + 1} creado. Mueve los jugadores y dibuja nuevas flechas.`);
+});
+$("#bDelFrame").addEventListener("click", () => {
+  if (playing || doc.frames.length < 2) return;
+  doc.frames.splice(doc.cur, 1); doc.cur = Math.max(0, doc.cur - 1); sel = null; commit(); renderAll();
+});
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+function interp(A, B, t) {
+  const k = fk(doc.field), out = { objs: [], lines: [] };
+  for (const b of B.objs) {
+    const a = A.objs.find((o) => o.id === b.id);
+    if (!a) { out.objs.push({ ...b, _o: t }); continue; }
+    const o = { ...b };
+    if (a.x !== b.x || a.y !== b.y) {
+      const l = A.lines.find((l) => l.t !== "line" && Math.hypot(l.x1 - a.x, l.y1 - a.y) < 1.6 * k && Math.hypot(l.x2 - b.x, l.y2 - b.y) < 0.5 * k);
+      if (l) { const [x, y] = bez(l, t); o.x = x; o.y = y; }
+      else { o.x = a.x + (b.x - a.x) * t; o.y = a.y + (b.y - a.y) * t; }
+    }
+    if (a.t === "zone") { o.w = a.w + (b.w - a.w) * t; o.h = a.h + (b.h - a.h) * t; }
+    out.objs.push(o);
+  }
+  for (const a of A.objs) if (!B.objs.find((o) => o.id === a.id)) out.objs.push({ ...a, _o: 1 - t });
+  A.lines.forEach((l) => out.lines.push({ ...l, _o: Math.max(0, 1 - t * 1.6) }));
+  B.lines.forEach((l) => out.lines.push({ ...l, _o: Math.max(0, (t - 0.75) / 0.25) }));
+  return out;
+}
+function stopPlay() { playing = false; $("#playBadge").classList.remove("on"); $("#bPlay").innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>`; renderAll(); }
+function play() {
+  if (playing) { stopPlay(); return; }
+  if (doc.frames.length < 2) return;
+  playing = true; sel = null; renderSelbar();
+  $("#playBadge").classList.add("on");
+  $("#bPlay").innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+  let i = 0; const DUR = 1300, PAUSA = 650;
+  const showStatic = (j) => { doc.cur = j; renderDots(); renderNow(doc.frames[j]); $("#playBadge").textContent = `Paso ${j + 1} de ${doc.frames.length}`; };
+  showStatic(0);
+  const nextT = () => {
+    if (!playing) return;
+    if (i >= doc.frames.length - 1) { setTimeout(() => playing && stopPlay(), PAUSA); return; }
+    const A = doc.frames[i], B = doc.frames[i + 1]; const t0 = performance.now();
+    const tick = (now) => {
+      if (!playing) return;
+      const t = Math.min(1, (now - t0) / DUR);
+      renderNow(interp(A, B, ease(t)));
+      if (t < 1) requestAnimationFrame(tick); else { i++; showStatic(i); setTimeout(nextT, PAUSA); }
+    };
+    requestAnimationFrame(tick);
+  };
+  setTimeout(nextT, PAUSA);
+}
+$("#bPlay").addEventListener("click", play);
+$("#bUndo").addEventListener("click", () => !playing && undo());
+$("#bRedo").addEventListener("click", () => !playing && redo());
+function updBar() {
+  $("#bUndo").disabled = !hist.length; $("#bRedo").disabled = !fut.length;
+  $("#bFieldTxt").textContent = FIELDS[doc.field].n;
+}
+function renderAll() { renderDots(); updBar(); renderNow(); if (vista === "pizarra") setHeader(); }
+
+/* ================= Formaciones ================= */
+const FORMS = {
+  f11: {
+    "4-4-2": [[.5,.95,"1"],[.12,.79,"3"],[.37,.82,"6"],[.63,.82,"2"],[.88,.79,"4"],[.12,.65,"11"],[.37,.68,"5"],[.63,.68,"8"],[.88,.65,"7"],[.37,.555,"10"],[.63,.555,"9"]],
+    "4-3-3": [[.5,.95,"1"],[.12,.79,"3"],[.37,.82,"6"],[.63,.82,"2"],[.88,.79,"4"],[.5,.71,"5"],[.3,.65,"8"],[.7,.65,"10"],[.15,.565,"11"],[.5,.545,"9"],[.85,.565,"7"]],
+    "4-2-3-1": [[.5,.95,"1"],[.12,.79,"3"],[.37,.82,"6"],[.63,.82,"2"],[.88,.79,"4"],[.38,.71,"5"],[.62,.71,"8"],[.15,.61,"11"],[.5,.62,"10"],[.85,.61,"7"],[.5,.545,"9"]],
+    "4-1-4-1": [[.5,.95,"1"],[.12,.79,"3"],[.37,.82,"6"],[.63,.82,"2"],[.88,.79,"4"],[.5,.72,"5"],[.12,.63,"11"],[.37,.65,"8"],[.63,.65,"10"],[.88,.63,"7"],[.5,.55,"9"]],
+    "3-5-2": [[.5,.95,"1"],[.27,.82,"3"],[.5,.83,"2"],[.73,.82,"4"],[.08,.67,"6"],[.32,.69,"8"],[.5,.72,"5"],[.68,.69,"10"],[.92,.67,"7"],[.38,.555,"9"],[.62,.555,"11"]],
+    "3-4-3": [[.5,.95,"1"],[.27,.82,"3"],[.5,.83,"2"],[.73,.82,"4"],[.1,.66,"6"],[.38,.69,"5"],[.62,.69,"8"],[.9,.66,"7"],[.17,.57,"11"],[.5,.55,"9"],[.83,.57,"10"]],
+    "5-3-2": [[.5,.95,"1"],[.07,.76,"6"],[.29,.82,"3"],[.5,.83,"2"],[.71,.82,"4"],[.93,.76,"7"],[.3,.68,"8"],[.5,.7,"5"],[.7,.68,"10"],[.38,.56,"9"],[.62,.56,"11"]],
+  },
+  f7: {
+    "2-3-1": [[.5,.94,"1"],[.3,.79,"2"],[.7,.79,"3"],[.14,.64,"7"],[.5,.67,"5"],[.86,.64,"8"],[.5,.55,"9"]],
+    "3-2-1": [[.5,.94,"1"],[.18,.78,"3"],[.5,.8,"2"],[.82,.78,"4"],[.33,.66,"5"],[.67,.66,"8"],[.5,.55,"9"]],
+    "3-1-2": [[.5,.94,"1"],[.18,.78,"3"],[.5,.8,"2"],[.82,.78,"4"],[.5,.67,"5"],[.33,.56,"9"],[.67,.56,"10"]],
+    "2-1-2-1": [[.5,.94,"1"],[.3,.8,"2"],[.7,.8,"3"],[.5,.71,"5"],[.18,.63,"7"],[.82,.63,"8"],[.5,.55,"9"]],
+  },
+  f5: {
+    "1-2-1 (rombo)": [[.5,.94,"1"],[.5,.79,"2"],[.18,.67,"3"],[.82,.67,"4"],[.5,.56,"9"]],
+    "2-2 (cuadrado)": [[.5,.94,"1"],[.28,.78,"2"],[.72,.78,"3"],[.28,.61,"4"],[.72,.61,"9"]],
+    "2-1-1": [[.5,.94,"1"],[.28,.8,"2"],[.72,.8,"3"],[.5,.68,"4"],[.5,.56,"9"]],
+  },
+};
+function applyForm(name, who) {
+  const F = FIELDS[doc.field], set = FORMS[doc.field][name], f = fr();
+  const add = (team) => {
+    const rival = team === "b";
+    const tA = rival ? "b" : "a", tG = rival ? "g2" : "gk";
+    f.objs = f.objs.filter((o) => !(o.t === "p" && (o.team === tA || o.team === tG)));
+    set.forEach(([x, y, n], i) => {
+      const X = rival ? 1 - x : x, Y = rival ? 1 - y : y;
+      f.objs.push({ id: uid(), t: "p", team: i === 0 ? tG : tA, n, name: "", x: r2(X * F.w), y: r2(Y * F.h) });
+    });
+  };
+  if (who !== "b") add("a");
+  if (who !== "a") add("b");
+  if (!f.objs.some((o) => o.t === "ball")) {
+    /* balón a los pies del delantero del equipo rojo, listo para dibujar la jugada */
+    const k = fk(doc.field), [x, y] = who === "b" ? [0.5, 0.5] : set.find((e) => e[2] === "9") || set[set.length - 1];
+    f.objs.push({ id: uid(), t: "ball", x: r2(x * F.w + (who === "b" ? 0 : 0.9 * k)), y: r2(y * F.h - (who === "b" ? 0 : 1.1 * k)) });
+  }
+  sel = null; commit(); renderAll();
+}
+</script>
+<script>
+"use strict";
+/* ================= Biblioteca de ejercicios (fútbol formativo y juvenil) ================= */
+const ETAPAS = { ini: "Iniciación · 6 a 9 años", for: "Formación · 10 a 13 años", juv: "Juvenil · 14 a 17 años" };
+const ETAPA_CORTA = { ini: "Iniciación", for: "Formación", juv: "Juvenil" };
+const CATS = ["Calentamiento", "Técnica", "Rondos", "Posesión", "Juegos reducidos", "Finalización", "Transiciones", "Defensa", "Juego final", "Vuelta a la calma"];
+
+const P = (team, x, y, n = "", name = "") => ({ id: uid(), t: "p", team, x, y, n: String(n), name });
+const O = (t, x, y, col, rot) => { const o = { id: uid(), t, x, y, col: col || DEF_COL[t] }; if (ROT[t]) o.rot = rot || 0; if (t === "ball") delete o.col; return o; };
+const BL = (x, y) => ({ id: uid(), t: "ball", x, y });
+const L = (t, x1, y1, x2, y2, cx, cy, col) => { const l = { id: uid(), t, x1, y1, x2, y2, col: col || (t === "shot" ? "#ffd21f" : "#ffffff") }; if (cx != null) { l.cx = cx; l.cy = cy; } return l; };
+const Z = (x, y, w, h, col) => ({ id: uid(), t: "zone", x, y, w, h, col: col || "#ffd21f" });
+const TX = (x, y, txt, col) => ({ id: uid(), t: "text", x, y, txt, col: col || "#ffffff" });
+const SQ = (x1, y1, x2, y2, t = "cone", col) => [O(t, x1, y1, col), O(t, x2, y1, col), O(t, x1, y2, col), O(t, x2, y2, col)];
+function mk(field, items, steps) {
+  const objs = [], lines = [];
+  items.flat().forEach((it) => (it.x1 != null ? lines.push(it) : objs.push(it)));
+  const frames = [{ objs, lines }];
+  if (steps) {
+    let cur = frames[0];
+    for (const ls of steps) { const { n } = nextFrameFrom(cur, field); n.lines = ls; frames.push(n); cur = n; }
+    frames.push(nextFrameFrom(cur, field).n);
+  }
+  return { field, frames };
+}
+
+const LIB_RAW = [
+/* ---------- CALENTAMIENTO ---------- */
+{ id: "l01", nom: "Pilla-pilla con balón", cat: "Calentamiento", et: ["ini", "for"], jug: "8 a 16", esp: "20 x 20 m", dur: 8, int: "Media", mat: "4 conos, 1 balón por jugador, petos",
+  obj: "Activar el cuerpo y mejorar la conducción con la cabeza levantada.",
+  desc: "Todos conducen un balón dentro del cuadrado. Dos o tres pilladores (con peto, sin balón) intentan tocar a los conductores. El jugador tocado cambia el rol con el pillador.",
+  reglas: ["El balón no puede salir del cuadrado.", "Si pierdes el balón, también quedas pillado.", "Cambio de pilladores cada 60 segundos."],
+  var: ["Conducir solo con el pie menos hábil.", "Los pilladores ahora también llevan balón.", "Zonas 'casa' (aros) donde puedes salvarte 3 segundos."],
+  cons: ["Mira arriba entre cada toque.", "Toques cortos para cambiar de dirección rápido.", "Protege el balón con el cuerpo."],
+  preg: ["¿Qué tienes que hacer para ver venir al pillador?", "¿Con qué parte del pie cambias más rápido de dirección?"],
+  board: () => mk("libre", [Z(4, 4, 32, 32, "#ffffff"), SQ(4, 4, 36, 36),
+    P("a", 10, 10), BL(11, 10.6), P("a", 28, 9), BL(29, 9.6), P("a", 18, 20), BL(19, 20.6), P("a", 31, 25), BL(32, 25.6), P("a", 9, 28), BL(10, 28.6), P("a", 22, 31), BL(23, 31.6),
+    P("b", 14, 15, "P"), P("b", 27, 18, "P"),
+    L("drib", 18, 20, 11, 22, 14, 25), L("run", 14, 15, 17, 19.2), L("drib", 31, 25, 33, 15, 35, 21), L("run", 27, 18, 30.5, 23.5)]) },
+
+{ id: "l02", nom: "El semáforo", cat: "Calentamiento", et: ["ini"], jug: "6 a 16", esp: "20 x 20 m", dur: 8, int: "Media", mat: "Conos de 3 colores, 1 balón por jugador",
+  obj: "Conducir variando el ritmo según una señal y reaccionar rápido.",
+  desc: "Los niños conducen libremente. El entrenador levanta (o nombra) un color: verde = conducir rápido, amarillo = conducir lento con la planta, rojo = parar el balón con la planta y sentarse encima.",
+  reglas: ["El último en parar el balón con el rojo hace un reto (5 toques con la planta).", "No chocar con los compañeros."],
+  var: ["Azul = cambiar de pie.", "Los niños son el semáforo por turnos.", "Señales con los brazos en vez de la voz (atención visual)."],
+  cons: ["Balón siempre cerca del pie.", "Mirar al entrenador sin perder el balón."],
+  preg: ["¿Cómo llevas el balón para poder frenar rápido?", "¿Dónde miras mientras conduces?"],
+  board: () => mk("libre", [Z(5, 5, 30, 28, "#ffffff"), SQ(5, 5, 35, 33),
+    P("a", 11, 11), BL(12, 11.6), P("a", 26, 10), BL(27, 10.6), P("a", 19, 19), BL(20, 19.6), P("a", 29, 24), BL(30, 24.6), P("a", 10, 26), BL(11, 26.6),
+    O("cone", 15, 37, "#e53935"), O("cone", 20, 37, "#ffd21f"), O("cone", 25, 37, "#7be36b"), P("k", 30.5, 37.2, "DT"),
+    L("drib", 11, 11, 17, 6, 11, 6), L("drib", 19, 19, 24, 15), L("drib", 10, 26, 18, 29, 12, 31)]) },
+
+{ id: "l03", nom: "Activación con escalera, vallas y pase", cat: "Calentamiento", et: ["for", "juv"], jug: "6 a 12", esp: "25 x 15 m", dur: 12, int: "Media", mat: "2 escaleras o 4 vallas, conos, balones",
+  obj: "Activar coordinación y frecuencia de pasos, terminando con control y pase.",
+  desc: "Dos estaciones en paralelo. En la escalera: apoyos rápidos (1 pie por espacio, luego 2 pies). En las vallas: saltos con caída controlada. Al salir, el jugador recibe el balón del compañero, controla y devuelve. Rota a la cola contraria.",
+  reglas: ["Calidad antes que velocidad en las primeras 3 pasadas.", "El pase de vuelta es de primera o con dos toques."],
+  var: ["Apoyos laterales en la escalera.", "Recibir con control orientado y pasar a otra cola.", "Terminar con remate a mini-arco."],
+  cons: ["Brazos acompañan, mirada al frente.", "Apoyos con la parte delantera del pie.", "Frenar y perfilarse antes de recibir."],
+  preg: ["¿Qué pasa con tu control si llegas sin frenar?"],
+  board: () => mk("libre", [O("ladder", 12, 20, null, 0), O("hurdle", 28, 25), O("hurdle", 28, 20.5), O("hurdle", 28, 16),
+    P("a", 12, 30), P("a", 10.5, 32.5), P("a", 28, 30), P("a", 29.5, 32.5), P("b", 12, 6), BL(12, 7.2), P("b", 28, 6), BL(28, 7.2),
+    L("run", 12, 30, 12, 12), L("run", 28, 30, 28, 12), L("pass", 12, 7.2, 12, 11), L("pass", 28, 7.2, 28, 11)]) },
+
+/* ---------- TÉCNICA ---------- */
+{ id: "l04", nom: "Conducción por las puertas", cat: "Técnica", et: ["ini", "for"], jug: "6 a 16", esp: "25 x 25 m", dur: 10, int: "Media", mat: "12 conos (6 puertas), 1 balón por jugador",
+  obj: "Conducir con cambios de dirección y percepción del espacio.",
+  desc: "Hay puertas de conos repartidas. Cada jugador conduce y pasa por la mayor cantidad de puertas posible en 45 segundos. No se puede pasar dos veces seguidas por la misma puerta.",
+  reglas: ["Cuentan solo las puertas atravesadas con el balón controlado.", "Si la puerta está ocupada, busca otra."],
+  var: ["Solo pie menos hábil.", "Pasar la puerta con un regate (bicicleta, cambio de dirección).", "En parejas: pasar la puerta con un pase al compañero."],
+  cons: ["Levanta la vista para buscar la puerta libre.", "Acelera después de pasar la puerta."],
+  preg: ["¿Cómo sabes cuál puerta está libre?", "¿Cuándo conviene acelerar?"],
+  board: () => mk("libre", [O("cone", 8, 9), O("cone", 11.5, 9), O("cone", 26, 8), O("cone", 29.5, 8), O("cone", 18, 17), O("cone", 18, 20.5), O("cone", 31, 21), O("cone", 31, 24.5), O("cone", 8, 28), O("cone", 11.5, 28), O("cone", 24, 31), O("cone", 27.5, 31),
+    P("a", 6, 17), BL(7, 17.6), P("a", 22, 13), BL(23, 13.6), P("a", 34, 15), BL(35, 15.6), P("a", 19, 27), BL(20, 27.6), P("a", 14, 35), BL(15, 35.6),
+    L("drib", 6, 17, 10, 5, 4, 9), L("drib", 22, 13, 15, 19, 15, 14), L("drib", 19, 27, 26, 34, 24, 27)]) },
+
+{ id: "l05", nom: "Pase y sigue en cuadrado", cat: "Técnica", et: ["for", "juv"], jug: "5 a 8 por cuadrado", esp: "12 x 12 m", dur: 12, int: "Media", mat: "4 conos, 2 balones",
+  obj: "Mejorar la calidad del pase raso, el control y el desmarque de apoyo.",
+  desc: "Un jugador en cada cono (dos en el de salida). Se pasa al siguiente cono y se corre detrás del pase hasta ocupar ese lugar.",
+  reglas: ["Pase raso con el interior.", "Cambiar el sentido cada 2 minutos.", "Agregar un segundo balón cuando la circulación sea fluida."],
+  var: ["Control con el pie lejano y pase.", "Pase de primera.", "Pared antes del pase largo."],
+  cons: ["Pierna de apoyo apuntando al compañero.", "Recibe perfilado, abierto al siguiente cono.", "Comunica: pide el balón con la voz y la mano."],
+  preg: ["¿Hacia dónde debe mirar tu cuerpo cuando recibes?", "¿Qué pierna usas para controlar si el pase va a la derecha?"],
+  board: () => mk("libre", [SQ(10, 10, 30, 30), P("a", 10, 31.5, "1"), P("a", 8, 34, "5"), P("a", 8.5, 10, "2"), P("a", 30, 8.5, "3"), P("a", 31.5, 30, "4"), BL(10.8, 30.6),
+    L("pass", 10, 31.5, 9, 11.2), L("run", 10, 31.5, 7.5, 12.5, 6, 22)],
+    [[L("pass", 8.5, 10, 29, 9.3), L("run", 8.5, 10, 28, 6.8, 18, 5)], [L("pass", 30, 8.5, 31, 28.6), L("run", 30, 8.5, 33, 28.5, 35, 18)]]) },
+
+{ id: "l06", nom: "Control orientado en triángulo", cat: "Técnica", et: ["for", "juv"], jug: "6 a 9", esp: "15 x 15 m", dur: 12, int: "Media", mat: "3 conos grandes, 3 puertas de platillos, balones",
+  obj: "Controlar orientando el balón hacia el espacio libre para jugar más rápido.",
+  desc: "Tres colas en triángulo. Delante de cada cola hay una puerta de platillos a un lado. El receptor controla pasando el balón por la puerta (control orientado) y pasa a la siguiente cola.",
+  reglas: ["El control debe atravesar la puerta.", "Máximo dos toques: control y pase."],
+  var: ["Un defensor pasivo presiona al receptor.", "El entrenador grita 'derecha' o 'izquierda' en el momento del pase."],
+  cons: ["Mira antes de recibir (perfil).", "Control con el pie lejano al pasador.", "El primer toque ya te deja en posición de pase."],
+  preg: ["¿Por qué controlar hacia la puerta te da ventaja?", "¿Qué miras justo antes de que llegue el balón?"],
+  board: () => mk("libre", [O("cone", 20, 6), O("cone", 6, 32), O("cone", 34, 32), P("a", 20, 8.5), P("a", 20, 4.5), P("a", 8, 30.5), P("a", 6.5, 34.5), P("a", 32, 30.5), P("a", 34, 34.5), BL(21, 9.2),
+    O("disc", 12.5, 27), O("disc", 12.5, 31), O("disc", 27.5, 27), O("disc", 27.5, 31), O("disc", 16, 12.5), O("disc", 24, 12.5),
+    L("pass", 20, 8.5, 8.8, 29), L("drib", 8, 30.5, 13.5, 29), L("pass", 14, 29, 31.2, 29.6), TX(20, 37.5, "Control por la puerta")]) },
+
+{ id: "l07", nom: "Tiro de precisión: derriba los conos", cat: "Técnica", et: ["ini"], jug: "6 a 12", esp: "15 x 20 m", dur: 10, int: "Baja", mat: "8 a 10 conos, 1 balón por jugador",
+  obj: "Mejorar la precisión del pase y golpear con el interior del pie.",
+  desc: "Los jugadores en una línea, cada uno con balón. Frente a ellos hay una fila de conos. Por turnos o todos a la vez, pasan para derribar conos. Gana el equipo que derribe más.",
+  reglas: ["Pasar desde detrás de la línea.", "Recoger el propio balón y volver conduciendo."],
+  var: ["Alejar la línea de pase.", "Solo con el pie menos hábil.", "Conos con puntaje distinto según color."],
+  cons: ["Pie de apoyo al lado del balón.", "Tobillo firme y golpe con el interior."],
+  preg: ["¿Dónde pones el pie de apoyo para que el balón vaya recto?"],
+  board: () => mk("libre", [O("cone", 8, 12, "#e53935"), O("cone", 13, 12), O("cone", 18, 12, "#1e6fd9"), O("cone", 23, 12), O("cone", 28, 12, "#e53935"), O("cone", 33, 12),
+    O("disc", 5, 30, "#ffffff"), O("disc", 35, 30, "#ffffff"),
+    P("a", 9, 33), BL(9, 31), P("a", 16, 33), BL(16, 31), P("b", 24, 33), BL(24, 31), P("b", 31, 33), BL(31, 31),
+    L("pass", 9, 31, 12.4, 13.3), L("pass", 24, 31, 22.6, 13.3), L("line", 3, 30, 37, 30)]) },
+
+/* ---------- RONDOS ---------- */
+{ id: "l08", nom: "Rondo 4 vs 1", cat: "Rondos", et: ["ini", "for", "juv"], jug: "5", esp: "8 x 8 m", dur: 10, int: "Media", mat: "4 conos, 1 balón",
+  obj: "Pase, control y apoyo al compañero en superioridad numérica.",
+  desc: "Cuatro jugadores en los lados del cuadrado mantienen el balón; uno al medio intenta interceptar. Si intercepta o el balón sale, entra al medio quien perdió el balón.",
+  reglas: ["Máximo dos toques (en iniciación, libre).", "10 pases seguidos = punto para los de afuera."],
+  var: ["Un toque.", "4 vs 2 en 10 x 10 m.", "Prohibido pasar al compañero de al lado."],
+  cons: ["Siempre dos líneas de pase abiertas.", "Perfil abierto antes de recibir.", "Pase al pie lejano del compañero."],
+  preg: ["¿Dónde te ubicas para que tu compañero pueda pasarte?", "¿Por qué el pase entre dos rivales es mejor?"],
+  board: () => mk("libre", [Z(12, 12, 16, 16, "#ffffff"), SQ(12, 12, 28, 28), P("a", 20, 11), BL(20.9, 12.3), P("a", 29, 20), P("a", 20, 29), P("a", 11, 20), P("b", 21, 19),
+    L("pass", 20.9, 12.3, 12.3, 19.2, 14, 14), L("run", 21, 19, 15.5, 18.5)]) },
+
+{ id: "l09", nom: "Rondo 5 vs 2 con presión tras pérdida", cat: "Rondos", et: ["for", "juv"], jug: "7", esp: "12 x 12 m", dur: 12, int: "Alta", mat: "4 conos, balones, petos",
+  obj: "Circulación rápida y reacción inmediata cuando se pierde el balón.",
+  desc: "Cinco mantienen el balón contra dos. Si los defensores recuperan, tienen que dar 3 pases entre ellos; los atacantes que perdieron deben presionar de inmediato para recuperar en 5 segundos.",
+  reglas: ["Dos toques.", "Cambia al medio la pareja que perdió el balón."],
+  var: ["Un toque al pasar entre los dos defensores.", "6 vs 3 en 15 x 15 m."],
+  cons: ["Juntarse cerca del balón para presionar tras perderlo.", "Pase tenso y raso.", "Los defensores cierran juntos el pase interior."],
+  preg: ["Cuando pierdes el balón, ¿qué es lo primero que haces?"],
+  board: () => mk("libre", [Z(9, 9, 22, 22, "#ffffff"), SQ(9, 9, 31, 31), P("a", 20, 8), BL(20.9, 9.2), P("a", 32, 17), P("a", 28, 32), P("a", 12, 32), P("a", 8, 17), P("b", 18, 18), P("b", 22, 23),
+    L("pass", 20.9, 9.2, 30.8, 16.5), L("run", 22, 23, 28.5, 18.5), L("run", 18, 18, 22, 14)]) },
+
+/* ---------- POSESIÓN ---------- */
+{ id: "l10", nom: "Posesión 4 vs 4 + 3 comodines", cat: "Posesión", et: ["for", "juv"], jug: "11", esp: "25 x 25 m", dur: 15, int: "Alta", mat: "Conos, petos de 3 colores, balones",
+  obj: "Mantener la posesión usando la superioridad, el apoyo y la amplitud.",
+  desc: "Dos equipos de 4 y 3 comodines que juegan siempre con el equipo que tiene el balón (2 en los lados afuera y 1 al centro). Se suma punto cada 8 pases seguidos.",
+  reglas: ["Comodines a un toque o dos.", "Los comodines de afuera no pueden pasarse entre ellos."],
+  var: ["Punto si el balón va de un comodín externo al otro pasando por el central.", "Reducir el espacio para más presión."],
+  cons: ["Abrir el campo: un jugador en cada esquina del espacio libre.", "Mirar antes de recibir.", "Tras perder: presionar de inmediato."],
+  preg: ["¿Dónde está el espacio libre cuando el rival presiona al balón?", "¿Cuándo conviene usar al comodín?"],
+  board: () => mk("libre", [Z(6, 6, 28, 28, "#ffffff"), SQ(6, 6, 34, 34), P("a", 11, 11), BL(12, 11.8), P("a", 29, 12), P("a", 13, 27), P("a", 27, 28), P("b", 16, 16), P("b", 25, 16.5), P("b", 17, 24.5), P("b", 26, 23), P("c", 20, 4.8), P("c", 20, 35.2), P("c", 21, 20),
+    L("pass", 12, 11.8, 19, 6), L("run", 29, 12, 32, 19, 33, 14), L("run", 13, 27, 10, 21)]) },
+
+{ id: "l11", nom: "Rondo de progresión en dos zonas", cat: "Posesión", et: ["juv"], jug: "9", esp: "30 x 30 m (2 zonas)", dur: 15, int: "Alta", mat: "Conos de 2 colores, petos, balones",
+  obj: "Combinar la conservación del balón con el pase de progresión al espacio siguiente.",
+  desc: "En la zona baja, 4 atacantes contra 2 defensores. Después de 4 pases pueden pasar a la zona alta, donde esperan 2 compañeros contra 1 defensor. El equipo que recibe en la zona alta tiene que asegurar el balón; luego se repite hacia abajo.",
+  reglas: ["El pase de progresión debe ser raso.", "Los defensores no cambian de zona.", "Si los defensores recuperan, sacan el balón por cualquier lado del cuadrado (punto)."],
+  var: ["Un atacante puede acompañar el pase y entrar a la otra zona (3 vs 1).", "Limitar a 2 toques."],
+  cons: ["Mover el balón para atraer a los defensores y abrir la línea de pase hacia arriba.", "Los receptores de arriba se mueven para quedar libres entre líneas."],
+  preg: ["¿Qué tiene que pasar en la zona baja para que se abra el pase hacia arriba?"],
+  board: () => mk("libre", [Z(5, 4, 30, 15, "#ffffff"), Z(5, 21, 30, 15, "#ffd21f"), P("a", 8, 24), P("a", 32, 24.5), BL(32, 23.2), P("a", 9, 33), P("a", 31, 33), P("b", 17, 27), P("b", 23, 30), P("a", 12, 9), P("a", 28, 10), P("b", 20, 12),
+    L("pass", 32, 23.2, 28.6, 11.6), L("run", 23, 30, 27, 24.5), L("run", 12, 9, 16, 6, 12, 6), TX(20, 38, "Pase de progresión")]) },
+
+/* ---------- JUEGOS REDUCIDOS ---------- */
+{ id: "l12", nom: "1 vs 1 a mini-arcos", cat: "Juegos reducidos", et: ["ini", "for", "juv"], jug: "4 a 12 (en colas)", esp: "10 x 15 m", dur: 12, int: "Alta", mat: "2 mini-arcos, conos, balones",
+  obj: "Atrevimiento para encarar y defender en 1 vs 1.",
+  desc: "El defensor pasa el balón al atacante y sale a defender. El atacante debe hacer gol en el mini-arco contrario; el defensor, si recupera, puede contraatacar al otro arco. Duración máxima de cada acción: 10 segundos.",
+  reglas: ["Tras la acción, cada uno vuelve a la cola contraria.", "Gol solo dentro de la mitad rival."],
+  var: ["2 vs 1, 2 vs 2.", "El defensor sale con 2 segundos de retraso (más éxito para el atacante en iniciación)."],
+  cons: ["Atacante: velocidad hacia el defensor, cambio de ritmo y de dirección.", "Defensor: frenar, perfilarse y orientar al atacante hacia afuera."],
+  preg: ["¿Cuándo es el mejor momento para regatear?", "Defendiendo, ¿hacia dónde quieres que vaya el atacante?"],
+  board: () => mk("libre", [Z(8, 6, 24, 28, "#ffffff"), SQ(8, 6, 32, 34), O("mgoal", 20, 5, null, 0), O("mgoal", 20, 35, null, 180), P("a", 20, 27), BL(20.9, 26.2), P("b", 20, 15), P("a", 4.5, 33), P("a", 4.5, 35.5), P("b", 35.5, 7), P("b", 35.5, 4.5),
+    L("drib", 20, 27, 24, 12, 27, 20), L("run", 20, 15, 22, 19.5)]) },
+
+{ id: "l13", nom: "Funiño 3 vs 3 a cuatro mini-arcos", cat: "Juegos reducidos", et: ["ini", "for"], jug: "6 (más rotaciones)", esp: "25 x 32 m", dur: 15, int: "Alta", mat: "4 mini-arcos, conos, petos, balones",
+  obj: "Tomar decisiones: atacar el arco que está libre y cambiar el juego de lado.",
+  desc: "Juego 3 vs 3 sin arqueros con dos mini-arcos por lado. Solo se puede marcar desde la zona de remate (6 m antes de los arcos). Juego muy adecuado para iniciación y formación: muchos contactos con el balón y muchas decisiones.",
+  reglas: ["Gol solo desde la zona de remate.", "Ningún defensor puede quedarse dentro de su zona de remate.", "Saque con conducción desde la línea de fondo."],
+  var: ["Gol tras un cambio de lado vale doble.", "4 vs 4 con un comodín."],
+  cons: ["Si un arco está tapado, mira el otro.", "Abre el campo: uno a cada lado.", "Pase atrás para cambiar el juego."],
+  preg: ["¿Qué arco conviene atacar y por qué?", "¿Cómo engañas a la defensa para atacar el otro arco?"],
+  board: () => mk("libre", [Z(5, 3, 30, 34, "#ffffff"), Z(5, 3, 30, 6, "#ffd21f"), Z(5, 31, 30, 6, "#ffd21f"), O("mgoal", 11, 2, null, 0), O("mgoal", 29, 2, null, 0), O("mgoal", 11, 38, null, 180), O("mgoal", 29, 38, null, 180),
+    P("a", 12, 26), BL(13, 26.6), P("a", 28, 24), P("a", 20, 19), P("b", 14, 13), P("b", 26, 14), P("b", 19, 9.5),
+    L("pass", 13, 26.6, 27, 23.8), L("run", 20, 19, 27, 11.5, 25, 17), TX(20, 6, "Zona de remate", "#ffffff")]) },
+
+{ id: "l14", nom: "4 vs 4 a gol línea", cat: "Juegos reducidos", et: ["for"], jug: "8", esp: "30 x 30 m", dur: 15, int: "Alta", mat: "Conos de 2 colores, petos, balones",
+  obj: "Progresar con el balón y atacar el espacio en profundidad.",
+  desc: "Dos equipos de 4. Se marca punto al conducir el balón y detenerlo con la planta dentro de la zona final rival (franja de 4 m).",
+  reglas: ["Solo un defensor dentro de la zona final.", "Saque desde la propia zona tras cada punto."],
+  var: ["Punto solo si se entra a la zona recibiendo un pase (desmarque de ruptura).", "Agregar 2 comodines por las bandas."],
+  cons: ["Si hay espacio delante, conduce.", "Desmarcarse a la espalda del defensor.", "Ocupar todo el ancho."],
+  preg: ["¿Cuándo conviene conducir y cuándo pasar?", "¿Dónde está el espacio para ganar la línea?"],
+  board: () => mk("libre", [Z(5, 5, 30, 30, "#ffffff"), Z(5, 5, 30, 4, "#ffd21f"), Z(5, 31, 30, 4, "#e53935"), P("a", 12, 25), P("a", 27, 26), P("a", 20, 21), BL(20.9, 20.3), P("a", 31, 17), P("b", 13, 16), P("b", 24, 14.5), P("b", 18, 11), P("b", 29, 22),
+    L("drib", 20, 21, 19, 7, 15, 14), L("run", 31, 17, 33, 7)]) },
+
+/* ---------- FINALIZACIÓN ---------- */
+{ id: "l15", nom: "Pared y remate", cat: "Finalización", et: ["for", "juv"], jug: "6 a 10 + arquero", esp: "Último tercio", dur: 12, int: "Media", mat: "Balones, 1 arco, conos",
+  obj: "Combinar con un compañero (pared) y rematar con precisión.",
+  desc: "El jugador pasa al pivote, corre al espacio, recibe la devolución y remata. El pasador pasa a ser pivote y el pivote va a la cola.",
+  reglas: ["Remate en máximo 2 toques tras la devolución.", "Alternar el lado del pivote."],
+  var: ["Defensor pasivo que sale cuando el pivote devuelve.", "Remate de primera.", "Pared doble antes de rematar."],
+  cons: ["Pase firme al pie del pivote.", "Acelerar justo después de pasar.", "Remate bajo y cruzado."],
+  preg: ["¿Por qué tienes que acelerar justo después del pase?", "¿Dónde le duele más al arquero un remate?"],
+  board: () => mk("tercio", [P("gk", 34, 1.6, "1"), P("a", 34, 30, "8"), BL(35, 29.4), P("a", 31.5, 33, "7"), P("a", 44, 21, "9"),
+    L("pass", 35, 29.4, 43, 22), L("run", 34, 30, 36, 15, 31, 22)],
+    [[L("pass", 44, 21, 36.5, 16.4)], [L("shot", 36, 15, 30.8, 0.4)]]) },
+
+{ id: "l16", nom: "Conducción en slalom y remate (por parejas)", cat: "Finalización", et: ["ini", "for"], jug: "6 a 14 + arquero", esp: "Último tercio", dur: 12, int: "Alta", mat: "6 picas, balones, 1 arco",
+  obj: "Conducir esquivando obstáculos y rematar con potencia y dirección.",
+  desc: "Dos colas compiten. A la señal, cada uno conduce entre las picas y remata al arco. Gana un punto el que marque primero.",
+  reglas: ["Si derribas una pica, vuelve a empezar desde la anterior.", "El remate es desde fuera del área."],
+  var: ["Remate con el pie menos hábil.", "Después del remate, el otro jugador defiende (1 vs 1)."],
+  cons: ["Toques cortos entre las picas, el último toque largo para preparar el remate.", "Mira el arco antes de rematar."],
+  preg: ["¿Qué toque te prepara mejor para el remate?"],
+  board: () => mk("tercio", [P("gk", 34, 1.6, "1"), O("pole", 25, 27), O("pole", 23, 23), O("pole", 25, 19), O("pole", 43, 27), O("pole", 45, 23), O("pole", 43, 19),
+    P("a", 24, 31), BL(25, 30.3), P("a", 22, 33.5), P("b", 44, 31), BL(45, 30.3), P("b", 46, 33.5),
+    L("drib", 24, 31, 27, 15, 20, 24), L("drib", 44, 31, 41, 15, 48, 24)],
+    [[L("shot", 27, 15, 31, 0.4), L("shot", 41, 15, 37.2, 0.4)]]) },
+
+{ id: "l17", nom: "Centros y remate en el área", cat: "Finalización", et: ["juv"], jug: "8 a 12 + arquero", esp: "Media cancha", dur: 15, int: "Alta", mat: "Balones, conos, 1 arco",
+  obj: "Llegar al área con buenos tiempos de desmarque y rematar centros.",
+  desc: "El extremo conduce por la banda y centra. Dos atacantes atacan el primer y segundo palo, con un defensor.",
+  reglas: ["El centro sale antes de la línea de fondo.", "Rotar: atacantes pasan a extremo por el otro lado."],
+  var: ["2 vs 2 en el área.", "Centro rasante al punto penal para un tercer atacante que llega de atrás."],
+  cons: ["Atacantes: no llegar antes que el balón; cruzarse en la carrera.", "Extremo: levanta la vista antes del centro.", "Remate de cabeza hacia abajo."],
+  preg: ["¿Cuándo debes empezar tu carrera al área?", "¿Por qué conviene que los dos atacantes se crucen?"],
+  board: () => mk("media", [P("gk", 34, 1.6, "1"), P("b", 36, 12, "4"), P("a", 60, 26, "7"), BL(60.9, 26.6), P("a", 30, 24, "9"), P("a", 40, 26, "10"), O("cone", 58, 18), O("cone", 64, 18),
+    L("drib", 60, 26, 62, 12), L("run", 30, 24, 31, 7, 26, 14), L("run", 40, 26, 40, 9.5, 44, 16), L("run", 36, 12, 33.5, 8.5)],
+    [[L("pass", 62, 12, 32, 7.6, 50, 1)], [L("shot", 31, 7, 33.5, 0.4)]]) },
+
+/* ---------- TRANSICIONES ---------- */
+{ id: "l18", nom: "3 vs 2 y vuelta 2 vs 1", cat: "Transiciones", et: ["for", "juv"], jug: "5 por oleada + 2 arqueros", esp: "Cancha de fútbol 7", dur: 15, int: "Alta", mat: "2 arcos, balones, petos",
+  obj: "Atacar rápido en superioridad y reaccionar cuando cambia la posesión.",
+  desc: "Tres atacantes contra dos defensores hacia el arco de arriba. Si los defensores recuperan o el arquero ataja, salen 2 vs 1 al arco contrario contra el atacante que perdió el balón.",
+  reglas: ["El ataque debe terminar en 10 segundos.", "Tras la vuelta, entra una nueva oleada."],
+  var: ["4 vs 3 y vuelta 3 vs 2.", "Gol en los primeros 6 segundos vale doble."],
+  cons: ["Atacar con amplitud: ocupar el centro y las dos bandas.", "Fijar al defensor antes de pasar.", "Tras perder: el más cercano presiona, los otros cierran."],
+  preg: ["¿Qué hace el jugador con balón para que quede un compañero libre?", "¿Qué haces apenas pierdes el balón?"],
+  board: () => mk("f7", [P("gk", 22.5, 1.4, "1"), P("g2", 22.5, 63.6, "1"), P("a", 22.5, 36), BL(23.4, 35.3), P("a", 10, 38), P("a", 35, 38), P("b", 16, 19), P("b", 29, 19),
+    L("drib", 22.5, 36, 22, 24), L("run", 10, 38, 11, 17, 7, 26), L("run", 35, 38, 34, 17, 38, 26), TX(22.5, 50, "Si recuperan: 2 vs 1")]) },
+
+{ id: "l19", nom: "4 vs 4 + arqueros: 5 segundos tras perder", cat: "Transiciones", et: ["juv"], jug: "8 + 2 arqueros", esp: "Cancha de fútbol 7 reducida", dur: 16, int: "Alta", mat: "2 arcos, petos, balones",
+  obj: "Presionar de inmediato después de perder el balón (contrapresión).",
+  desc: "Partido 4 vs 4 con arqueros. El equipo que pierde el balón tiene 5 segundos para recuperarlo; si lo logra, su próximo gol vale doble. Si no, se repliega.",
+  reglas: ["El entrenador cuenta en voz alta los 5 segundos.", "Bloques de 3 minutos con 1 minuto de pausa."],
+  var: ["Recuperar en zona de ataque y marcar en 8 segundos = 3 puntos.", "5 vs 5 con un comodín."],
+  cons: ["El más cercano presiona el balón, los demás cierran pases cortos.", "Presionar en grupo, no solo."],
+  preg: ["¿Por qué es más fácil recuperar el balón justo después de perderlo?"],
+  board: () => mk("f7", [P("gk", 22.5, 1.4, "1"), P("g2", 22.5, 63.6, "1"), P("a", 14, 26), P("a", 30, 24), P("a", 22, 38), P("a", 34, 42), P("b", 18, 22), BL(18.9, 21.4), P("b", 28, 32), P("b", 12, 40), P("b", 25, 49),
+    L("run", 14, 26, 17, 23.6), L("run", 30, 24, 21, 21, 26, 19), L("run", 22, 38, 25, 32, 21, 35), TX(22.5, 12, "¡5 segundos!", "#ffd21f")]) },
+
+/* ---------- DEFENSA ---------- */
+{ id: "l20", nom: "1 vs 1 defensivo: perfil y temporizar", cat: "Defensa", et: ["for", "juv"], jug: "4 a 12 (en colas)", esp: "8 x 25 m (pasillo)", dur: 12, int: "Alta", mat: "Conos, balones",
+  obj: "Aprender a defender: acercarse rápido, frenar, perfilarse y robar en el momento justo.",
+  desc: "El defensor pasa el balón al atacante y sale a defender. El atacante debe cruzar la línea del fondo conduciendo. El defensor gana si roba o saca el balón del pasillo.",
+  reglas: ["El atacante no puede salir del pasillo.", "Acción máxima: 8 segundos."],
+  var: ["Pasillo más ancho (más difícil defender).", "El atacante tiene un compañero de apoyo detrás (2 vs 1)."],
+  cons: ["Correr rápido al principio y frenar a 2 m del atacante.", "Piernas flexionadas, un pie adelantado, orientar hacia la banda.", "No lanzarse: esperar el toque largo."],
+  preg: ["¿Por qué no conviene lanzarse al balón?", "¿Hacia qué lado quieres que vaya el atacante?"],
+  board: () => mk("libre", [Z(12, 4, 16, 32, "#ffffff"), SQ(12, 4, 28, 36), P("b", 20, 7), BL(20, 8.4), P("a", 20, 33), P("b", 9, 4.5), P("a", 31, 35.5),
+    L("pass", 20, 8.4, 20, 31.5), L("run", 20, 7, 20, 23.5), L("drib", 20, 33, 25, 12, 27, 23)]) },
+
+{ id: "l21", nom: "Basculación de la línea de 4", cat: "Defensa", et: ["juv"], jug: "4 defensas + 6 atacantes + arquero", esp: "Media cancha", dur: 15, int: "Media", mat: "Balones, petos, 1 arco",
+  obj: "Que la línea defensiva se mueva junta hacia el lado del balón, cerrando espacios.",
+  desc: "Los atacantes se pasan el balón de banda a banda sin oposición inicial. La línea de 4 bascula hacia el balón, manteniendo distancias cortas. Luego el entrenador libera a los atacantes para atacar (6 vs 4 + arquero).",
+  reglas: ["Primero sin finalización, luego con ataque libre.", "Distancia entre defensas: 8 a 10 metros."],
+  var: ["Agregar 2 volantes defensivos (6 vs 6).", "Si la defensa recupera, sale a mini-arcos en la mitad de la cancha."],
+  cons: ["El defensa cercano al balón presiona; los demás cubren en diagonal.", "La línea se mueve junta, como unida por una cuerda.", "Hablar: el arquero ordena."],
+  preg: ["¿Qué pasa si un defensa no se mueve con la línea?"],
+  board: () => mk("media", [P("g2", 34, 1.6, "1"), P("b", 26, 16, "3"), P("b", 35, 17, "6"), P("b", 45, 16.5, "2"), P("b", 55, 18, "4"), P("a", 8, 32, "3"), P("a", 22, 36, "5"), P("a", 34, 33, "8"), P("a", 46, 36, "6"), P("a", 61, 30, "7"), BL(61.9, 30.7), P("a", 40, 25, "10"),
+    L("run", 26, 16, 31, 15.5), L("run", 35, 17, 40.5, 17), L("run", 45, 16.5, 50, 16.5), L("run", 55, 18, 59.5, 21), TX(34, 46, "Bascular hacia el balón")]) },
+
+/* ---------- JUEGO FINAL ---------- */
+{ id: "l22", nom: "Partido 7 vs 7: gol tras 5 pases vale doble", cat: "Juego final", et: ["for", "juv"], jug: "14", esp: "Cancha de fútbol 7", dur: 20, int: "Alta", mat: "2 arcos, petos, balones",
+  obj: "Aplicar en el juego real lo trabajado: posesión con intención de progresar.",
+  desc: "Partido formal 7 vs 7. Todo gol vale 1 punto, pero si antes del gol el equipo dio 5 pases seguidos, vale 2.",
+  reglas: ["Reglas normales de fútbol 7.", "El entrenador cuenta los pases en voz alta."],
+  var: ["Gol de cabeza o tras centro = 3 puntos.", "Todos deben pasar la mitad de la cancha para que el gol valga."],
+  cons: ["Dejar jugar: pocas detenciones.", "Corregir con preguntas en las pausas."],
+  preg: ["¿Qué hicimos bien cuando logramos los 5 pases?"],
+  board: () => { const F = FIELDS.f7, s = FORMS.f7["2-3-1"], o = [];
+    s.forEach(([x, y, n], i) => { o.push(P(i ? "a" : "gk", r2(x * F.w), r2(y * F.h), n)); o.push(P(i ? "b" : "g2", r2((1 - x) * F.w), r2((1 - y) * F.h), n)); });
+    o.push(BL(22.5, 32.5)); return mk("f7", [o]); } },
+
+{ id: "l23", nom: "Partido 3 vs 3 + comodín (fútbol 5)", cat: "Juego final", et: ["ini", "for"], jug: "7 + 2 arqueros", esp: "Cancha de baby fútbol", dur: 15, int: "Alta", mat: "2 arcos pequeños, petos, balones",
+  obj: "Jugar con superioridad y muchas participaciones con balón.",
+  desc: "Partido 3 vs 3 con arqueros y un comodín (amarillo) que juega siempre con el equipo que tiene el balón. Todos tocan mucho el balón y aparecen muchas situaciones de gol.",
+  reglas: ["El comodín no puede marcar gol.", "Saque de banda con el pie."],
+  var: ["Cambiar al comodín cada 3 minutos.", "Gol tras pase del comodín vale doble."],
+  cons: ["Buscar al comodín cuando hay presión.", "Celebrar el intento, no solo el gol."],
+  preg: ["¿Cuándo es mejor pasarle al comodín?"],
+  board: () => mk("f5", [P("gk", 12.5, 1.2, "1"), P("g2", 12.5, 38.8, "1"), P("a", 6, 27), P("a", 19, 26), BL(18.4, 25.1), P("a", 12.5, 19), P("b", 8, 14), P("b", 18, 13), P("b", 12.5, 22), P("c", 21.5, 19, "C"),
+    L("pass", 18.4, 25.1, 21.3, 20.3), L("run", 12.5, 19, 9, 9, 8, 16)]) },
+
+/* ---------- VUELTA A LA CALMA ---------- */
+{ id: "l24", nom: "Vuelta a la calma: elongación y reflexión", cat: "Vuelta a la calma", et: ["ini", "for", "juv"], jug: "Todo el grupo", esp: "Círculo", dur: 8, int: "Baja", mat: "Ninguno",
+  obj: "Bajar las pulsaciones, elongar y reflexionar sobre lo aprendido.",
+  desc: "En círculo, elongación suave guiada (gemelos, isquiotibiales, cuádriceps, aductores, cadera) de 20 a 30 segundos por grupo muscular. Al final, el entrenador pregunta qué aprendieron y destaca actitudes positivas.",
+  reglas: ["Respirar lento y profundo.", "Cada jugador dice una cosa que hizo bien."],
+  var: ["Un jugador distinto dirige un ejercicio de elongación cada sesión.", "Hidratación antes de la conversación."],
+  cons: ["Elongar sin rebotes.", "Valorar el esfuerzo y el compañerismo, no solo el resultado."],
+  preg: ["¿Qué aprendimos hoy?", "¿Qué le dirías a un compañero que hizo algo bien?"],
+  board: () => { const o = [P("k", 20, 20, "DT")]; for (let i = 0; i < 10; i++) { const a = (i / 10) * 2 * Math.PI; o.push(P(i % 2 ? "a" : "b", r2(20 + 9 * Math.cos(a)), r2(20 + 9 * Math.sin(a)))); }
+    return mk("libre", [o, TX(20, 34, "¿Qué aprendimos hoy?")]); } },
+];
+
+let LIB = [];
+function buildLib() { LIB = LIB_RAW.map((e) => { const { board, ...r } = e; return { ...r, src: "lib", board: board() }; }); }
+</script>
+<script>
+"use strict";
+/* ================= Hoja inferior ================= */
+let sheetClose = null;
+function openSheet(html, opt = {}) {
+  const s = $("#sheet"); s.className = opt.full ? "full" : "";
+  s.innerHTML = `<div class="grab"></div>` + html;
+  $("#sheetBg").classList.add("on"); sheetClose = opt.onClose || null; s.scrollTop = 0;
+}
+function closeSheet() { $("#sheetBg").classList.remove("on"); const f = sheetClose; sheetClose = null; if (f) f(); }
+$("#sheetBg").addEventListener("click", (e) => { if (e.target.id === "sheetBg" || e.target.closest("[data-close]")) closeSheet(); });
+const head = (t) => `<div class="sh-h"><h3>${t}</h3><button class="ib" data-close aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
+
+/* ================= Vistas ================= */
+let vista = "pizarra";
+function setView(v) {
+  vista = v;
+  $$(".view").forEach((x) => x.classList.toggle("on", x.id === "v-" + v));
+  $$(".nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "ejercicios") renderLib();
+  if (v === "sesiones") renderSes();
+  if (v === "pizarra") { stopIfPlaying(); renderAll(); }
+  setHeader();
+}
+function stopIfPlaying() { if (playing) stopPlay(); }
+$$(".nav button").forEach((b) => b.addEventListener("click", () => { if (playing) stopPlay(); setView(b.dataset.v); }));
+function setHeader() {
+  if (vista === "pizarra") { $("#hTitle").textContent = doc.title; $("#hSub").textContent = `${FIELDS[doc.field].n} · ${doc.frames.length} paso${doc.frames.length > 1 ? "s" : ""}`; }
+  else if (vista === "ejercicios") { $("#hTitle").textContent = "Ejercicios"; $("#hSub").textContent = `${LIB.length} de la biblioteca · ${myEx().length} propios`; }
+  else { $("#hTitle").textContent = "Sesiones"; $("#hSub").textContent = "Planifica y comparte tus entrenamientos"; }
+}
+$("#hTit").addEventListener("click", () => { if (vista === "pizarra") renameDoc(); });
+function renameDoc() {
+  openSheet(head("Nombre de la pizarra") + `<label class="fld"><span>Nombre</span><input id="inTit" value="${esc(doc.title)}" maxlength="60"></label><button class="btn pri blk" id="okTit">Guardar</button>`);
+  const i = $("#inTit"); setTimeout(() => { i.focus(); i.select(); }, 60);
+  const ok = () => { doc.title = i.value.trim() || "Pizarra sin título"; commit(); setHeader(); closeSheet(); };
+  $("#okTit").onclick = ok; i.onkeydown = (e) => { if (e.key === "Enter") ok(); };
+}
+
+/* ================= Cancha y formación ================= */
+$("#bField").addEventListener("click", () => {
+  if (playing) return;
+  openSheet(head("Tipo de cancha") + `<div class="opts">` + Object.entries(FIELDS).map(([k, F]) =>
+    `<button class="opt${k === doc.field ? " on" : ""}" data-f="${k}"><div style="height:74px;display:flex;justify-content:center;margin-bottom:6px">${fullSVG(k, { objs: [], lines: [] }).replace("<svg ", '<svg style="height:74px;border-radius:6px" ')}</div>${F.n}<small>${F.s}</small></button>`).join("") + `</div>`);
+  $$("#sheet [data-f]").forEach((b) => (b.onclick = () => { changeField(b.dataset.f); closeSheet(); }));
+});
+function changeField(nf) {
+  if (nf === doc.field) return;
+  const A = FIELDS[doc.field], B = FIELDS[nf], sx = B.w / A.w, sy = B.h / A.h;
+  for (const f of doc.frames) {
+    f.objs.forEach((o) => { o.x = r2(o.x * sx); o.y = r2(o.y * sy); if (o.t === "zone") { o.w = r2(o.w * sx); o.h = r2(o.h * sy); } });
+    f.lines.forEach((l) => { l.x1 = r2(l.x1 * sx); l.x2 = r2(l.x2 * sx); l.y1 = r2(l.y1 * sy); l.y2 = r2(l.y2 * sy); if (l.cx != null) { l.cx = r2(l.cx * sx); l.cy = r2(l.cy * sy); } });
+  }
+  doc.field = nf; sel = null; commit(); renderAll();
+}
+$("#bForm").addEventListener("click", () => {
+  if (playing) return;
+  const set = FORMS[doc.field];
+  if (!set) {
+    openSheet(head("Formaciones") + `<p>Las formaciones se ponen en una cancha completa. Elige una:</p><div class="opts"><button class="opt" data-f="f11">Fútbol 11</button><button class="opt" data-f="f7">Fútbol 7</button><button class="opt" data-f="f5">Fútbol 5 / Baby</button></div>`);
+    $$("#sheet [data-f]").forEach((b) => (b.onclick = () => { changeField(b.dataset.f); $("#bForm").click(); }));
+    return;
+  }
+  let who = "a";
+  openSheet(head("Formación · " + FIELDS[doc.field].s) +
+    `<div class="chips" id="fWho"><button class="chip on" data-w="a">Mi equipo (rojo)</button><button class="chip" data-w="b">Rival (azul)</button><button class="chip" data-w="ab">Ambos</button></div>
+     <div class="opts">${Object.keys(set).map((n) => `<button class="opt" data-n="${n}" style="font-size:18px">${n}</button>`).join("")}</div>
+     <p style="font-size:13px;color:var(--soft)">Reemplaza a los jugadores de ese equipo en el paso actual. Después puedes ponerles nombre tocándolos dos veces.</p>`);
+  $$("#fWho .chip").forEach((c) => (c.onclick = () => { who = c.dataset.w; $$("#fWho .chip").forEach((x) => x.classList.toggle("on", x === c)); }));
+  $$("#sheet [data-n]").forEach((b) => (b.onclick = () => { applyForm(b.dataset.n, who); closeSheet(); }));
+});
+
+/* ================= Editar elemento ================= */
+function openEdit() {
+  const S = findSel(); if (!S) return;
+  const it = S.item;
+  const fin = () => { commit(); render(); };
+  const colorRow = (cur) => `<div class="colors">${COLS.map((c) => `<button class="sw${c === cur ? " on" : ""}" data-c="${c}" style="background:${c}"></button>`).join("")}</div>`;
+  const bindColors = () => $$("#sheet .sw").forEach((b) => (b.onclick = () => { it.col = b.dataset.c; $$("#sheet .sw").forEach((x) => x.classList.toggle("on", x === b)); render(); }));
+  if (S.isLine) {
+    openSheet(head("Flecha") + `<div class="opts">${["pass", "drib", "run", "shot", "line"].map((t) => `<button class="opt${it.t === t ? " on" : ""}" data-t="${t}">${NOMBRE[t]}</button>`).join("")}</div>
+      <div class="fld"><span>Color</span>${colorRow(it.col)}</div>
+      <div class="row"><button class="btn" id="eRecta">Dejar recta</button><button class="btn" id="eInv">Invertir sentido</button></div>
+      <p style="font-size:13px;color:var(--soft)">Para curvarla, arrastra el punto del medio.</p>`, { onClose: fin });
+    $$("#sheet [data-t]").forEach((b) => (b.onclick = () => { it.t = b.dataset.t; $$("#sheet [data-t]").forEach((x) => x.classList.toggle("on", x === b)); render(); }));
+    bindColors();
+    $("#eRecta").onclick = () => { delete it.cx; delete it.cy; render(); };
+    $("#eInv").onclick = () => { [it.x1, it.x2] = [it.x2, it.x1]; [it.y1, it.y2] = [it.y2, it.y1]; render(); };
+    return;
+  }
+  if (it.t === "p") {
+    const roster = load("pz_roster", []);
+    openSheet(head("Jugador") + `<div class="two"><label class="fld"><span>Número</span><input id="eN" value="${esc(it.n)}" maxlength="3" inputmode="text"></label>
+      <label class="fld"><span>Nombre</span><input id="eNm" value="${esc(it.name || "")}" maxlength="18" placeholder="Opcional"></label></div>
+      ${roster.length ? `<div class="fld"><span>Mi plantel</span><div class="chips" style="flex-wrap:wrap">${roster.map((n) => `<button class="chip" data-r="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>` : `<p style="font-size:13px;color:var(--soft)">Consejo: carga los nombres de tu plantel en Menú → Mi plantel para asignarlos con un toque.</p>`}
+      <div class="fld"><span>Color</span><div class="colors">${Object.entries(TEAM).map(([k, t]) => `<button class="sw${it.team === k ? " on" : ""}" data-tm="${k}" style="background:${t.f}" title="${t.n}"></button>`).join("")}</div></div>
+      <button class="btn pri blk" data-close>Listo</button>`, { onClose: fin });
+    $("#eN").oninput = (e) => { it.n = e.target.value.trim(); render(); };
+    $("#eNm").oninput = (e) => { it.name = e.target.value; render(); };
+    $$("#sheet [data-r]").forEach((b) => (b.onclick = () => { it.name = b.dataset.r; $("#eNm").value = it.name; render(); }));
+    $$("#sheet [data-tm]").forEach((b) => (b.onclick = () => { it.team = b.dataset.tm; $$("#sheet [data-tm]").forEach((x) => x.classList.toggle("on", x === b)); render(); }));
+    return;
+  }
+  if (it.t === "text") {
+    openSheet(head("Texto") + `<label class="fld"><span>Texto</span><input id="eTx" value="${esc(it.txt)}" maxlength="40"></label><div class="fld"><span>Color</span>${colorRow(it.col)}</div><button class="btn pri blk" data-close>Listo</button>`, { onClose: fin });
+    const i = $("#eTx"); setTimeout(() => { i.focus(); i.select(); }, 60);
+    i.oninput = () => { it.txt = i.value || "Texto"; render(); };
+    bindColors(); return;
+  }
+  openSheet(head(NOMBRE[it.t] || "Elemento") + `<div class="fld"><span>Color</span>${colorRow(it.col)}</div><button class="btn pri blk" data-close>Listo</button>`, { onClose: fin });
+  bindColors();
+}
+
+/* ================= Menú ================= */
+$("#btnMenu").addEventListener("click", () => {
+  if (playing) stopPlay();
+  const it = (id, ic, t, s) => `<button class="menu-it" data-m="${id}"><span class="mi">${ic}</span><span>${t}${s ? `<small>${s}</small>` : ""}</span></button>`;
+  let h = head("Menú");
+  if (vista === "pizarra") {
+    h += it("nueva", "＋", "Nueva pizarra", "Empieza desde cero (puedes volver con Deshacer)") +
+      it("guardar", "★", doc.exId ? "Guardar cambios del ejercicio" : "Guardar como ejercicio", "Queda en Ejercicios → Mis ejercicios") +
+      it("pdf", "▤", "PDF de la pizarra", "Todos los pasos en una hoja") +
+      it("lineas", "↗", "Borrar flechas de este paso") +
+      it("limpiar", "⌫", "Vaciar este paso");
+  }
+  h += it("plantel", "👕", "Mi plantel", "Nombres para asignar a los jugadores") + it("respaldo", "⇅", "Respaldo", "Descargar o cargar todos tus datos") +
+    `<div class="ver">Pizarra Táctica · Fútbol Formativo · versión ${VERSION_APP}</div>`;
+  openSheet(h);
+  $$("#sheet [data-m]").forEach((b) => (b.onclick = () => menuAct(b.dataset.m)));
+});
+function menuAct(m) {
+  if (m === "nueva") { closeSheet(); const f = doc.field; setDoc(newDoc(f)); toast("Pizarra nueva. Si te equivocaste, toca Deshacer."); }
+  else if (m === "guardar") saveAsExercise();
+  else if (m === "pdf") { closeSheet(); pdfBoard(); }
+  else if (m === "lineas") { fr().lines = []; sel = null; commit(); renderAll(); closeSheet(); }
+  else if (m === "limpiar") { fr().objs = []; fr().lines = []; sel = null; commit(); renderAll(); closeSheet(); toast("Paso vacío. Toca Deshacer si fue un error."); }
+  else if (m === "plantel") rosterSheet();
+  else if (m === "respaldo") backupSheet();
+}
+function rosterSheet() {
+  const r = load("pz_roster", []);
+  openSheet(head("Mi plantel") + `<p style="font-size:14px;color:var(--soft);margin-top:0">Escribe un nombre por línea (nombre o apodo corto). Se guardan solo en este teléfono.</p>
+    <label class="fld"><textarea id="inRos" rows="10" placeholder="Bruno&#10;Vicho&#10;Roberto">${esc(r.join("\n"))}</textarea></label><button class="btn pri blk" id="okRos">Guardar plantel</button>`);
+  $("#okRos").onclick = () => { const v = $("#inRos").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 60); save("pz_roster", v); closeSheet(); toast(`Plantel guardado: ${v.length} jugadores`); };
+}
+
+/* ================= Guardar como ejercicio ================= */
+function myEx() { return load("pz_myex", []); }
+function saveAsExercise() {
+  const prev = doc.exId ? myEx().find((e) => e.id === doc.exId) : null;
+  const e = prev || { nom: doc.title !== "Pizarra sin título" ? doc.title : "", cat: "Juegos reducidos", et: [], jug: "", esp: "", dur: 10, int: "Media", mat: "", obj: "", desc: "", reglas: [], var: [], cons: [], preg: [] };
+  openSheet(head(prev ? "Editar ejercicio" : "Guardar como ejercicio") + `
+    <label class="fld"><span>Nombre *</span><input id="xNom" value="${esc(e.nom)}" maxlength="70" placeholder="Ej: Rondo 4 vs 2 con transición"></label>
+    <div class="two"><label class="fld"><span>Categoría</span><select id="xCat">${CATS.map((c) => `<option${c === e.cat ? " selected" : ""}>${c}</option>`).join("")}</select></label>
+    <label class="fld"><span>Duración (min)</span><input id="xDur" type="number" inputmode="numeric" min="1" max="90" value="${e.dur}"></label></div>
+    <div class="fld"><span>Etapa</span><div class="chk">${Object.keys(ETAPAS).map((k) => `<label><input type="checkbox" value="${k}"${e.et.includes(k) ? " checked" : ""}>${ETAPA_CORTA[k]}</label>`).join("")}</div></div>
+    <div class="two"><label class="fld"><span>Jugadores</span><input id="xJug" value="${esc(e.jug)}" placeholder="Ej: 10 a 14"></label>
+    <label class="fld"><span>Espacio</span><input id="xEsp" value="${esc(e.esp)}" placeholder="Ej: 20 x 25 m"></label></div>
+    <div class="two"><label class="fld"><span>Intensidad</span><select id="xInt">${["Baja", "Media", "Alta"].map((c) => `<option${c === e.int ? " selected" : ""}>${c}</option>`).join("")}</select></label>
+    <label class="fld"><span>Material</span><input id="xMat" value="${esc(e.mat)}" placeholder="Conos, petos…"></label></div>
+    <label class="fld"><span>Objetivo</span><input id="xObj" value="${esc(e.obj)}"></label>
+    <label class="fld"><span>Descripción / organización</span><textarea id="xDesc">${esc(e.desc)}</textarea></label>
+    <label class="fld"><span>Reglas (una por línea)</span><textarea id="xReg">${esc(e.reglas.join("\n"))}</textarea></label>
+    <label class="fld"><span>Consignas del entrenador (una por línea)</span><textarea id="xCons">${esc(e.cons.join("\n"))}</textarea></label>
+    <label class="fld"><span>Variantes / progresiones (una por línea)</span><textarea id="xVar">${esc(e.var.join("\n"))}</textarea></label>
+    <label class="fld"><span>Preguntas para el jugador (una por línea)</span><textarea id="xPreg">${esc(e.preg.join("\n"))}</textarea></label>
+    <div class="row"><button class="btn pri" id="xOk">${prev ? "Guardar cambios" : "Guardar ejercicio"}</button>${prev ? `<button class="btn" id="xNew">Guardar como nuevo</button>` : ""}</div>`, { full: true });
+  const go = (asNew) => {
+    const nom = $("#xNom").value.trim(); if (!nom) { toast("Ponle un nombre al ejercicio"); $("#xNom").focus(); return; }
+    const lines = (id) => $(id).value.split("\n").map((s) => s.trim()).filter(Boolean);
+    const ex = { id: !asNew && prev ? prev.id : "m" + uid(), src: "mine", nom, cat: $("#xCat").value, et: $$("#sheet .chk input:checked").map((i) => i.value),
+      jug: $("#xJug").value.trim(), esp: $("#xEsp").value.trim(), dur: Math.max(1, +$("#xDur").value || 10), int: $("#xInt").value, mat: $("#xMat").value.trim(),
+      obj: $("#xObj").value.trim(), desc: $("#xDesc").value.trim(), reglas: lines("#xReg"), cons: lines("#xCons"), var: lines("#xVar"), preg: lines("#xPreg"),
+      board: { field: doc.field, frames: clone(doc.frames) }, upd: Date.now() };
+    const all = myEx().filter((x) => x.id !== ex.id); all.unshift(ex); save("pz_myex", all);
+    doc.exId = ex.id; doc.title = nom; commit(); setHeader(); closeSheet(); toast("Ejercicio guardado en Mis ejercicios");
+  };
+  $("#xOk").onclick = () => go(false);
+  if (prev) $("#xNew").onclick = () => go(true);
+}
+
+/* ================= Biblioteca: vista ================= */
+let fEt = "todas", fCat = "Todas", fQ = "";
+function allEx() { return [...myEx(), ...LIB]; }
+function getEx(id) { return allEx().find((e) => e.id === id); }
+function filtra(list, et, cat, q) {
+  q = (q || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return list.filter((e) => (et === "todas" || (et === "mios" ? e.src === "mine" : e.et.includes(et))) && (cat === "Todas" || e.cat === cat) &&
+    (!q || (e.nom + " " + e.cat + " " + e.obj).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q)));
+}
+function cardHTML(e) {
+  return `<button class="card" data-ex="${e.id}"><div class="th">${thumbSVG(e.board)}</div><div class="bd"><div class="nm">${esc(e.nom)}</div>
+    <div class="mt">${esc(e.cat)} · ${e.dur} min${e.board.frames.length > 1 ? " · ▶ animado" : ""}</div>
+    <div>${e.src === "mine" ? `<span class="tag mio">Mío</span>` : ""}${e.et.map((k) => `<span class="tag ${k}">${ETAPA_CORTA[k]}</span>`).join("")}</div></div></button>`;
+}
+function chipsHTML(kind, cur) {
+  if (kind === "et") return [["todas", "Todas las etapas"], ["ini", "Iniciación 6–9"], ["for", "Formación 10–13"], ["juv", "Juvenil 14–17"], ["mios", "★ Mis ejercicios"]].map(([k, n]) => `<button class="chip${cur === k ? " on" : ""}" data-et="${k}">${n}</button>`).join("");
+  return ["Todas", ...CATS].map((c) => `<button class="chip${cur === c ? " on" : ""}" data-cat="${c}">${c}</button>`).join("");
+}
+function renderLib() {
+  $("#fEtapa").innerHTML = chipsHTML("et", fEt); $("#fCat").innerHTML = chipsHTML("cat", fCat);
+  const list = filtra(allEx(), fEt, fCat, fQ);
+  $("#exGrid").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty" style="grid-column:1/-1">${fEt === "mios" ? "Aún no guardas ejercicios propios. Dibuja uno en la Pizarra y usa Menú → Guardar como ejercicio." : "No hay ejercicios con esos filtros."}</div>`;
+  setHeader();
+}
+$("#fEtapa").addEventListener("click", (e) => { const b = e.target.closest("[data-et]"); if (b) { fEt = b.dataset.et; renderLib(); } });
+$("#fCat").addEventListener("click", (e) => { const b = e.target.closest("[data-cat]"); if (b) { fCat = b.dataset.cat; renderLib(); } });
+$("#q").addEventListener("input", (e) => { fQ = e.target.value; renderLib(); });
+$("#exGrid").addEventListener("click", (e) => { const c = e.target.closest("[data-ex]"); if (c) openExercise(getEx(c.dataset.ex)); });
+
+function fichaHTML(e) {
+  const ul = (t, a, cls) => (a && a.length ? `<h4>${t}</h4><ul${cls ? ` class="${cls}"` : ""}>${a.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
+  return `<div class="ficha"><dl><div><dt>Categoría</dt><dd>${esc(e.cat)}</dd></div><div><dt>Duración</dt><dd>${e.dur} min</dd></div>
+    <div><dt>Jugadores</dt><dd>${esc(e.jug || "—")}</dd></div><div><dt>Espacio</dt><dd>${esc(e.esp || "—")}</dd></div>
+    <div><dt>Intensidad</dt><dd>${esc(e.int || "—")}</dd></div><div><dt>Material</dt><dd>${esc(e.mat || "—")}</dd></div></dl>
+    ${e.obj ? `<h4>Objetivo</h4><p>${esc(e.obj)}</p>` : ""}${e.desc ? `<h4>Organización y desarrollo</h4><p>${esc(e.desc)}</p>` : ""}
+    ${ul("Reglas", e.reglas)}${ul("Consignas del entrenador", e.cons)}${ul("Variantes y progresiones", e.var)}${ul("Preguntas para el jugador", e.preg, "preg")}</div>`;
+}
+function openExercise(e, ctx) {
+  if (!e) return;
+  openSheet(head(esc(e.nom)) + `<div class="det-th">${thumbSVG(e.board)}</div>
+    <div style="margin:8px 0">${e.src === "mine" ? `<span class="tag mio">Mío</span>` : ""}${e.et.map((k) => `<span class="tag ${k}">${ETAPAS[k]}</span>`).join("")}</div>
+    <div class="row" style="margin:10px 0"><button class="btn pri" id="dBoard">${e.board.frames.length > 1 ? "▶ Ver animado en pizarra" : "Abrir en pizarra"}</button>${ctx ? "" : `<button class="btn oro" id="dSes">+ A una sesión</button>`}</div>
+    ${fichaHTML(e)}
+    <div class="row" style="margin-top:12px"><button class="btn" id="dPdf">PDF del ejercicio</button>${e.src === "mine" && !ctx ? `<button class="btn del" id="dDel">Borrar</button>` : ""}</div>`, { full: true });
+  $("#dBoard").onclick = () => {
+    closeSheet();
+    setDoc({ id: uid(), title: e.nom, field: e.board.field, frames: clone(e.board.frames), cur: 0, exId: e.src === "mine" ? e.id : null });
+    setView("pizarra");
+    if (e.board.frames.length > 1) setTimeout(play, 350); else toast("Ya puedes modificarlo. Para guardarlo como tuyo: Menú → Guardar.");
+  };
+  if (!ctx) $("#dSes").onclick = () => addToSessionSheet(e);
+  $("#dPdf").onclick = () => pdfExercise(e);
+  if ($("#dDel")) $("#dDel").onclick = () => { if (!confirm("¿Borrar este ejercicio tuyo?")) return; save("pz_myex", myEx().filter((x) => x.id !== e.id)); closeSheet(); renderLib(); toast("Ejercicio borrado"); };
+}
+
+/* ================= Sesiones ================= */
+const FASES = ["Activación", "Parte principal", "Juego final", "Vuelta a la calma"];
+const faseDe = (cat) => (cat === "Calentamiento" ? "Activación" : cat === "Juego final" ? "Juego final" : cat === "Vuelta a la calma" ? "Vuelta a la calma" : "Parte principal");
+function sesiones() { return load("pz_ses", []); }
+function saveSes(s) { const a = sesiones().filter((x) => x.id !== s.id); a.unshift(s); a.sort((x, y) => (y.fecha || "").localeCompare(x.fecha || "")); save("pz_ses", a); }
+const totalMin = (s) => s.bloques.reduce((a, b) => a + (+b.min || 0), 0);
+function newSes() { return { id: uid(), titulo: "Sesión de entrenamiento", fecha: hoyISO(), cat: "", obj: "", jug: "", notas: "", bloques: [] }; }
+function renderSes() {
+  const a = sesiones();
+  $("#sesList").innerHTML = a.length ? a.map((s) => `<button class="ses" data-s="${s.id}"><b>${esc(s.titulo)}</b><div class="mt">${fechaCL(s.fecha)}${s.cat ? " · " + esc(s.cat) : ""} · ${totalMin(s)} min · ${s.bloques.length} ejercicio${s.bloques.length === 1 ? "" : "s"}</div>${s.obj ? `<div class="mt">${esc(s.obj)}</div>` : ""}</button>`).join("")
+    : `<div class="empty">Aún no tienes sesiones.<br>Crea una nueva o prueba <b>Sesión automática</b>: elige etapa y foco y se arma sola con ejercicios de la biblioteca.</div>`;
+}
+$("#sesList").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (b) openSes(sesiones().find((s) => s.id === b.dataset.s)); });
+$("#bNewSes").addEventListener("click", () => { const s = newSes(); saveSes(s); openSes(s); });
+
+function openSes(s) {
+  if (!s) return;
+  const persist = () => { saveSes(s); };
+  const blq = (b, i, arr) => `<div class="blq"><div class="mini" data-ver="${b.id}">${thumbSVG(b.ex.board)}</div><div class="inf"><b data-ver="${b.id}">${esc(b.ex.nom)}</b>
+      <div class="step"><button data-mm="${b.id}">−</button><span>${b.min} min</span><button data-mp="${b.id}">+</button></div></div>
+      <div class="acc"><button data-up="${b.id}"${i === 0 ? " disabled style='opacity:.3'" : ""}>▲</button><button data-dn="${b.id}"${i === arr.length - 1 ? " disabled style='opacity:.3'" : ""}>▼</button><button data-rm="${b.id}" style="color:var(--rojo)">✕</button></div></div>`;
+  const draw = () => {
+    $("#sesBody").innerHTML = FASES.map((f) => { const arr = s.bloques.filter((b) => b.fase === f), m = arr.reduce((a, b) => a + b.min, 0);
+      return `<div class="fase"><div class="fase-h"><span>${f}</span><small>${m} min</small></div>${arr.map(blq).join("")}<button class="add-blq" data-add="${f}">+ Agregar ejercicio</button></div>`; }).join("");
+    $("#sesTot").textContent = `Total: ${totalMin(s)} min`;
+  };
+  openSheet(head("Sesión") + `
+    <label class="fld"><span>Título</span><input id="sT" value="${esc(s.titulo)}" maxlength="80"></label>
+    <div class="two"><label class="fld"><span>Fecha</span><input id="sF" type="date" value="${s.fecha}"></label>
+    <label class="fld"><span>Categoría</span><input id="sC" value="${esc(s.cat)}" list="cats" placeholder="Ej: Sub-15"></label></div>
+    <datalist id="cats">${["Sub-7", "Sub-8", "Sub-9", "Sub-10", "Sub-11", "Sub-12", "Sub-13", "Sub-14", "Sub-15", "Sub-16", "Sub-17"].map((c) => `<option value="${c}">`).join("")}</datalist>
+    <label class="fld"><span>Objetivo de la sesión</span><input id="sO" value="${esc(s.obj)}" placeholder="Ej: Mejorar la posesión para progresar"></label>
+    <div class="two"><label class="fld"><span>N° de jugadores</span><input id="sJ" value="${esc(s.jug)}" inputmode="numeric" placeholder="Ej: 16"></label>
+    <label class="fld"><span>Notas</span><input id="sN" value="${esc(s.notas)}" placeholder="Hidratación, lugar…"></label></div>
+    <div id="sesBody"></div>
+    <div class="row" style="margin:6px 0 4px"><button class="btn" id="sWa">WhatsApp</button><button class="btn" id="sDup">Duplicar</button><button class="btn del" id="sDel">Borrar</button></div>
+    <div class="total"><span class="t" id="sesTot"></span><button class="btn pri" id="sPdf">PDF de la sesión</button></div>`, { full: true, onClose: () => { persist(); if (vista === "sesiones") renderSes(); } });
+  const bindIn = (id, k) => ($(id).oninput = (e) => { s[k] = e.target.value; persist(); });
+  bindIn("#sT", "titulo"); bindIn("#sF", "fecha"); bindIn("#sC", "cat"); bindIn("#sO", "obj"); bindIn("#sJ", "jug"); bindIn("#sN", "notas");
+  draw();
+  $("#sesBody").onclick = (e) => {
+    const b = e.target.closest("button,[data-ver]"); if (!b) return;
+    const d = b.dataset, find = (id) => s.bloques.find((x) => x.id === id);
+    if (d.add) { pickExercise((ex) => { s.bloques.push({ id: uid(), fase: d.add, min: ex.dur, ex: clone(ex) }); persist(); openSes(s); }, () => openSes(s), d.add); return; }
+    if (d.ver) { const x = find(d.ver); openExercise({ ...x.ex, src: "ses" }, "ses"); const bk = $("#sheet .sh-h [data-close]"); bk.removeAttribute("data-close"); bk.onclick = () => openSes(s); return; }
+    if (d.mm || d.mp) { const x = find(d.mm || d.mp); x.min = Math.max(1, Math.min(90, x.min + (d.mm ? -1 : 1))); }
+    if (d.rm) s.bloques = s.bloques.filter((x) => x.id !== d.rm);
+    if (d.up || d.dn) {
+      const x = find(d.up || d.dn), same = s.bloques.filter((y) => y.fase === x.fase), i = same.indexOf(x), j = d.up ? i - 1 : i + 1;
+      if (j >= 0 && j < same.length) { const ia = s.bloques.indexOf(x), ib = s.bloques.indexOf(same[j]); [s.bloques[ia], s.bloques[ib]] = [s.bloques[ib], s.bloques[ia]]; }
+    }
+    persist(); draw();
+  };
+  $("#sPdf").onclick = () => { persist(); pdfSession(s); };
+  $("#sWa").onclick = () => { persist(); shareSesWA(s); };
+  $("#sDup").onclick = () => { const c = clone(s); c.id = uid(); c.titulo += " (copia)"; c.fecha = hoyISO(); saveSes(c); toast("Sesión duplicada"); openSes(c); };
+  $("#sDel").onclick = () => { if (!confirm("¿Borrar esta sesión?")) return; save("pz_ses", sesiones().filter((x) => x.id !== s.id)); sheetClose = null; closeSheet(); renderSes(); toast("Sesión borrada"); };
+}
+function pickExercise(onPick, onBack, fase) {
+  let et = "todas", cat = "Todas", q = "";
+  if (fase === "Activación") cat = "Calentamiento"; else if (fase === "Juego final") cat = "Juego final"; else if (fase === "Vuelta a la calma") cat = "Vuelta a la calma";
+  openSheet(`<div class="sh-h"><button class="ib" id="pkBack" aria-label="Volver" style="margin-left:-8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Elegir ejercicio</h3></div>
+    <div class="search"><input id="pkQ" type="search" placeholder="Buscar…"></div><div class="chips" id="pkEt"></div><div class="chips" id="pkCat"></div><div class="grid" id="pkGrid"></div>`, { full: true });
+  const draw = () => {
+    $("#pkEt").innerHTML = chipsHTML("et", et); $("#pkCat").innerHTML = chipsHTML("cat", cat);
+    const l = filtra(allEx(), et, cat, q); $("#pkGrid").innerHTML = l.length ? l.map(cardHTML).join("") : `<div class="empty" style="grid-column:1/-1">Sin resultados</div>`;
+  };
+  draw();
+  $("#pkBack").onclick = onBack;
+  $("#pkQ").oninput = (e) => { q = e.target.value; draw(); };
+  $("#pkEt").onclick = (e) => { const b = e.target.closest("[data-et]"); if (b) { et = b.dataset.et; draw(); } };
+  $("#pkCat").onclick = (e) => { const b = e.target.closest("[data-cat]"); if (b) { cat = b.dataset.cat; draw(); } };
+  $("#pkGrid").onclick = (e) => { const c = e.target.closest("[data-ex]"); if (c) { onPick(getEx(c.dataset.ex)); toast("Ejercicio agregado"); } };
+}
+function addToSessionSheet(ex) {
+  const a = sesiones();
+  openSheet(head("Agregar a una sesión") + `<p style="margin:0 0 8px;font-weight:700">${esc(ex.nom)}</p>
+    <button class="btn pri blk" id="aNew" style="margin-bottom:10px">+ Nueva sesión con este ejercicio</button>
+    ${a.map((s) => `<button class="ses" data-s="${s.id}"><b>${esc(s.titulo)}</b><div class="mt">${fechaCL(s.fecha)}${s.cat ? " · " + esc(s.cat) : ""} · ${totalMin(s)} min</div></button>`).join("")}`);
+  const add = (s) => { s.bloques.push({ id: uid(), fase: faseDe(ex.cat), min: ex.dur, ex: clone(ex) }); saveSes(s); toast(`Agregado a "${s.titulo}" (${faseDe(ex.cat)})`); openSes(s); };
+  $("#aNew").onclick = () => add(newSes());
+  $$("#sheet [data-s]").forEach((b) => (b.onclick = () => add(sesiones().find((s) => s.id === b.dataset.s))));
+}
+
+/* ---- Sesión automática ---- */
+const FOCOS = {
+  "Posesión": { cats: ["Posesión", "Rondos"], obj: "Mantener la posesión con apoyos y amplitud para progresar." },
+  "Finalización": { cats: ["Finalización", "Juegos reducidos"], obj: "Llegar al arco con ventaja y rematar con precisión." },
+  "Técnica": { cats: ["Técnica", "Juegos reducidos"], obj: "Mejorar la conducción, el pase y el control en situaciones de juego." },
+  "Toma de decisiones": { cats: ["Juegos reducidos", "Rondos"], obj: "Leer el juego y elegir la mejor opción en situaciones reducidas." },
+  "Transiciones": { cats: ["Transiciones", "Juegos reducidos"], obj: "Reaccionar rápido al ganar o perder el balón." },
+  "Defensa": { cats: ["Defensa", "Transiciones"], obj: "Defender juntos: presionar, cubrir y recuperar el balón." },
+};
+$("#bAutoSes").addEventListener("click", () => {
+  let et = "for", foco = "Posesión", dur = 75;
+  openSheet(head("Sesión automática") + `<p style="margin-top:0;color:var(--soft);font-size:14px">Se arma con ejercicios de la biblioteca adecuados a la edad. Después puedes cambiar lo que quieras.</p>
+    <div class="fld"><span>Etapa</span><div class="chips" id="auEt" style="flex-wrap:wrap">${Object.keys(ETAPAS).map((k) => `<button class="chip${k === et ? " on" : ""}" data-v="${k}">${ETAPAS[k]}</button>`).join("")}</div></div>
+    <div class="fld"><span>Foco</span><div class="chips" id="auFo" style="flex-wrap:wrap">${Object.keys(FOCOS).map((k) => `<button class="chip${k === foco ? " on" : ""}" data-v="${k}">${k}</button>`).join("")}</div></div>
+    <div class="fld"><span>Duración</span><div class="chips" id="auDu">${[45, 60, 75, 90].map((k) => `<button class="chip${k === dur ? " on" : ""}" data-v="${k}">${k} min</button>`).join("")}</div></div>
+    <div class="two"><label class="fld"><span>Categoría</span><input id="auCat" list="cats2" placeholder="Ej: Sub-15"></label><label class="fld"><span>Fecha</span><input id="auF" type="date" value="${hoyISO()}"></label></div>
+    <datalist id="cats2">${["Sub-8", "Sub-9", "Sub-10", "Sub-11", "Sub-12", "Sub-13", "Sub-14", "Sub-15", "Sub-16", "Sub-17"].map((c) => `<option value="${c}">`).join("")}</datalist>
+    <button class="btn oro blk" id="auGo">Armar sesión</button>`);
+  const grp = (id, set) => ($(id).onclick = (e) => { const b = e.target.closest("[data-v]"); if (!b) return; set(b.dataset.v); $$(id + " .chip").forEach((x) => x.classList.toggle("on", x === b)); });
+  grp("#auEt", (v) => (et = v)); grp("#auFo", (v) => (foco = v)); grp("#auDu", (v) => (dur = +v));
+  $("#auGo").onclick = () => { const s = autoSession(et, foco, dur, $("#auCat").value.trim(), $("#auF").value || hoyISO()); saveSes(s); renderSes(); openSes(s); toast("Sesión armada. Revisa y ajusta los minutos."); };
+});
+function autoSession(et, foco, dur, cat, fecha) {
+  const pool = allEx().filter((e) => e.et.includes(et));
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const pick = (cats, n, usados) => { const out = []; for (const c of cats) { const c2 = pool.filter((e) => e.cat === c && !usados.has(e.id)).sort(() => Math.random() - 0.5); for (const e of c2) { if (out.length >= n) break; out.push(e); usados.add(e.id); } } return out; };
+  const usados = new Set(), bl = [];
+  const act = pick(["Calentamiento"], 1, usados); if (et !== "ini") act.push(...pick(["Rondos"], 1, usados));
+  act.forEach((e) => bl.push({ fase: "Activación", ex: e }));
+  const prin = pick(FOCOS[foco].cats, dur >= 75 ? 3 : 2, usados);
+  if (prin.length < 2) prin.push(...pick(["Juegos reducidos", "Técnica", "Posesión", "Finalización"], 2 - prin.length, usados));
+  prin.forEach((e) => bl.push({ fase: "Parte principal", ex: e }));
+  const jf = pick(["Juego final"], 1, usados); jf.forEach((e) => bl.push({ fase: "Juego final", ex: e }));
+  const vc = pool.filter((e) => e.cat === "Vuelta a la calma"); if (vc.length) bl.push({ fase: "Vuelta a la calma", ex: rnd(vc) });
+  bl.forEach((b) => (b.min = b.ex.dur));
+  // Ajustar los minutos al tiempo total (se dejan 2 min de hidratación por cambio de bloque)
+  const objetivo = dur;
+  let diff = objetivo - bl.reduce((a, b) => a + b.min, 0);
+  const ajust = bl.filter((b) => b.fase === "Parte principal" || b.fase === "Juego final");
+  let i = 0; while (diff !== 0 && ajust.length && i < 400) { const b = ajust[i % ajust.length]; const st = diff > 0 ? 1 : -1; if (b.min + st >= 6) { b.min += st; diff -= st; } i++; }
+  return { id: uid(), titulo: `${foco} · ${ETAPA_CORTA[et]}`, fecha, cat, obj: FOCOS[foco].obj, jug: "", notas: "Pausas de hidratación de 2 min entre bloques.",
+    bloques: bl.map((b) => ({ id: uid(), fase: b.fase, min: b.min, ex: clone(b.ex) })) };
+}
+function shareSesWA(s) {
+  let t = `*${s.titulo}*\n${fechaCL(s.fecha)}${s.cat ? " · " + s.cat : ""} · ${totalMin(s)} min\n`;
+  if (s.obj) t += `Objetivo: ${s.obj}\n`;
+  for (const f of FASES) { const a = s.bloques.filter((b) => b.fase === f); if (!a.length) continue; t += `\n*${f}*\n`; a.forEach((b) => (t += `• ${b.ex.nom} (${b.min} min)\n`)); }
+  if (s.notas) t += `\n${s.notas}`;
+  window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
+}
+
+/* ================= Imagen PNG ================= */
+function loadImg(svgStr) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("No se pudo dibujar la imagen")); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr); }); }
+async function boardCanvas(field, frame, W = 1080, title, sub) {
+  const vb = viewBox(field), bh = Math.round((W * vb[3]) / vb[2]), hd = title ? Math.round(W * 0.1) : 0;
+  const img = await loadImg(fullSVG(field, frame, W));
+  const c = document.createElement("canvas"); c.width = W; c.height = bh + hd; const x = c.getContext("2d");
+  if (hd) {
+    x.fillStyle = "#0d5c2e"; x.fillRect(0, 0, W, hd);
+    x.fillStyle = "#ffffff"; x.font = `800 ${Math.round(hd * 0.36)}px -apple-system, Helvetica, Arial, sans-serif`; x.fillText(title, W * 0.035, hd * 0.5, W * 0.93);
+    x.fillStyle = "rgba(255,255,255,.8)"; x.font = `600 ${Math.round(hd * 0.22)}px -apple-system, Helvetica, Arial, sans-serif`; x.fillText(sub || "", W * 0.035, hd * 0.84, W * 0.93);
+  }
+  x.drawImage(img, 0, hd, W, bh);
+  return c;
+}
+const toBlob = (c, type = "image/png", q) => new Promise((r) => c.toBlob(r, type, q));
+const nombreArchivo = (s) => (s || "pizarra").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9 _.-]/g, "").trim().replace(/\s+/g, " ").slice(0, 50) || "pizarra";
+function deliverFile(blob, fname, title, previewURL) {
+  const file = new File([blob], fname, { type: blob.type }), url = URL.createObjectURL(blob);
+  const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+  openSheet(head(title) + (previewURL ? `<img class="prev-img" src="${previewURL}" alt="">` : `<p style="margin-top:0">${esc(fname)}</p>`) +
+    `<div class="row">${canShare ? `<button class="btn pri" id="dlShare">Compartir / Guardar</button>` : ""}<a class="btn${canShare ? "" : " pri"}" id="dlLink" href="${url}" download="${esc(fname)}" target="_blank" rel="noopener">Descargar</a></div>
+     ${previewURL ? `<p style="font-size:13px;color:var(--soft)">También puedes mantener el dedo sobre la imagen para guardarla en Fotos.</p>` : ""}`);
+  if (canShare) $("#dlShare").onclick = () => navigator.share({ files: [file], title: fname }).catch(() => {});
+}
+$("#bShare").addEventListener("click", async () => {
+  if (playing) return;
+  sel = null; render();
+  openSheet(head("Compartir") + `<button class="menu-it" id="shImg"><span class="mi">🖼</span><span>Imagen del paso ${doc.cur + 1}<small>PNG para WhatsApp o Instagram</small></span></button>
+    <button class="menu-it" id="shPdf"><span class="mi">▤</span><span>PDF con todos los pasos<small>Para imprimir o enviar</small></span></button>
+    <button class="menu-it" id="shSave"><span class="mi">★</span><span>${doc.exId ? "Guardar cambios del ejercicio" : "Guardar como ejercicio"}<small>Queda en tu biblioteca</small></span></button>`);
+  $("#shImg").onclick = async () => {
+    try {
+      const sub = `${FIELDS[doc.field].n}${doc.frames.length > 1 ? ` · Paso ${doc.cur + 1} de ${doc.frames.length}` : ""}`;
+      const c = await boardCanvas(doc.field, fr(), 1080, doc.title, sub); const b = await toBlob(c);
+      deliverFile(b, nombreArchivo(doc.title) + (doc.frames.length > 1 ? ` paso ${doc.cur + 1}` : "") + ".png", "Imagen lista", URL.createObjectURL(b));
+    } catch (err) { toast(err.message); }
+  };
+  $("#shPdf").onclick = () => pdfBoard();
+  $("#shSave").onclick = () => saveAsExercise();
+});
+
+/* ================= PDF ================= */
+let jsPDFp = null;
+function loadJsPDF() {
+  if (window.jspdf) return Promise.resolve();
+  if (jsPDFp) return jsPDFp;
+  jsPDFp = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.onload = res; s.onerror = () => { jsPDFp = null; rej(new Error("Para crear el PDF la primera vez se necesita internet")); }; document.head.appendChild(s); });
+  return jsPDFp;
+}
+const pdfTxt = (s) => String(s ?? "").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[^\u0000-ÿ–—•…]/g, "");
+async function boardJPEG(board, frameIdx = 0, W = 760) { const c = await boardCanvas(board.field, board.frames[frameIdx], W); return { url: c.toDataURL("image/jpeg", 0.9), w: c.width, h: c.height }; }
+function pdfBase(titulo, sub) {
+  const { jsPDF } = window.jspdf, pdf = new jsPDF({ unit: "mm", format: "a4" });
+  pdf.setProperties({ title: pdfTxt(titulo) });
+  const header = () => {
+    pdf.setFillColor(13, 92, 46); pdf.rect(0, 0, 210, 24, "F");
+    pdf.setTextColor(255, 255, 255); pdf.setFont("helvetica", "bold"); pdf.setFontSize(16); pdf.text(pdfTxt(titulo), 14, 11.5, { maxWidth: 182 });
+    pdf.setFont("helvetica", "normal"); pdf.setFontSize(9.5); pdf.text(pdfTxt(sub), 14, 18.5, { maxWidth: 182 });
+    pdf.setTextColor(20, 30, 22);
+  };
+  header();
+  return { pdf, header };
+}
+function pdfFooter(pdf) {
+  const n = pdf.getNumberOfPages();
+  for (let i = 1; i <= n; i++) { pdf.setPage(i); pdf.setFontSize(8); pdf.setTextColor(120, 130, 122); pdf.text(`Página ${i} de ${n}`, 196, 291, { align: "right" }); }
+}
+/* Bloque: diagrama a la izquierda, texto a la derecha. Devuelve la nueva Y. */
+async function pdfBlock(ctx, y, e, opt = {}) {
+  const { pdf } = ctx, img = await boardJPEG(e.board, 0);
+  const maxW = opt.imgW || 62, maxH = opt.imgH || 72;
+  let w = maxW, h = (img.h / img.w) * w; if (h > maxH) { h = maxH; w = (img.w / img.h) * h; }
+  const tx = 14 + maxW + 6, tw = 196 - tx;
+  const parts = [];
+  const add = (txt, size, style, color, gap = 1.2) => { pdf.setFont("helvetica", style); pdf.setFontSize(size); const ls = pdf.splitTextToSize(pdfTxt(txt), tw); parts.push({ ls, size, style, color, gap }); };
+  add(e.nom + (opt.min ? `  (${opt.min} min)` : ""), 11.5, "bold", [13, 92, 46], 1.5);
+  add([e.cat, e.jug && "Jugadores: " + e.jug, e.esp && "Espacio: " + e.esp, e.int && "Intensidad: " + e.int].filter(Boolean).join("  ·  "), 8.5, "normal", [90, 104, 94], 1.6);
+  if (e.mat) add("Material: " + e.mat, 8.5, "normal", [90, 104, 94], 1.6);
+  if (e.obj) { add("Objetivo", 9, "bold", [20, 30, 22], 0.3); add(e.obj, 9, "normal", [20, 30, 22]); }
+  if (e.desc) { add("Organización", 9, "bold", [20, 30, 22], 0.3); add(e.desc, 9, "normal", [20, 30, 22]); }
+  const lista = (t, a) => { if (a && a.length) { add(t, 9, "bold", [20, 30, 22], 0.3); a.forEach((x) => add("• " + x, 9, "normal", [20, 30, 22], 0.4)); parts[parts.length - 1].gap = 1.2; } };
+  lista("Reglas", e.reglas); lista("Consignas", e.cons);
+  if (opt.full) lista("Variantes y progresiones", e.var);
+  lista("Preguntas para el jugador", e.preg);
+  const lh = (p) => p.size * 0.42;
+  const textH = parts.reduce((a, p) => a + p.ls.length * lh(p) + p.gap, 0);
+  const blockH = Math.max(h, textH) + 4;
+  if (y + blockH > 284) { pdf.addPage(); ctx.header(); y = 32; }
+  pdf.addImage(img.url, "JPEG", 14 + (maxW - w) / 2, y, w, h);
+  let ty = y + 3.5;
+  for (const p of parts) { pdf.setFont("helvetica", p.style); pdf.setFontSize(p.size); pdf.setTextColor(...p.color); pdf.text(p.ls, tx, ty, { lineHeightFactor: 1.18 }); ty += p.ls.length * lh(p) + p.gap; }
+  pdf.setTextColor(20, 30, 22);
+  return y + blockH + 2;
+}
+async function makePDF(build, fname) {
+  toast("Creando PDF…");
+  try {
+    await loadJsPDF();
+    const pdf = await build();
+    pdfFooter(pdf);
+    const blob = pdf.output("blob");
+    deliverFile(blob, fname, "PDF listo");
+  } catch (err) { console.error(err); toast(err.message || "No se pudo crear el PDF"); }
+}
+function pdfSession(s) {
+  makePDF(async () => {
+    const sub = [fechaCL(s.fecha), s.cat, `${totalMin(s)} minutos`, s.jug && s.jug + " jugadores"].filter(Boolean).join("  ·  ");
+    const ctx = pdfBase(s.titulo, sub), { pdf } = ctx; let y = 31;
+    if (s.obj) { pdf.setFont("helvetica", "bold"); pdf.setFontSize(10); pdf.text("Objetivo de la sesión:", 14, y); pdf.setFont("helvetica", "normal"); const l = pdf.splitTextToSize(pdfTxt(s.obj), 140); pdf.text(l, 54, y); y += l.length * 4.4 + 2; }
+    if (s.notas) { pdf.setFont("helvetica", "bold"); pdf.setFontSize(10); pdf.text("Notas:", 14, y); pdf.setFont("helvetica", "normal"); const l = pdf.splitTextToSize(pdfTxt(s.notas), 165); pdf.text(l, 28, y); y += l.length * 4.4 + 2; }
+    for (const f of FASES) {
+      const arr = s.bloques.filter((b) => b.fase === f); if (!arr.length) continue;
+      if (y > 215) { pdf.addPage(); ctx.header(); y = 32; }
+      pdf.setFillColor(227, 243, 232); pdf.rect(14, y, 182, 8, "F"); pdf.setFont("helvetica", "bold"); pdf.setFontSize(10.5); pdf.setTextColor(13, 92, 46);
+      pdf.text(pdfTxt(f.toUpperCase()), 17, y + 5.5); pdf.text(`${arr.reduce((a, b) => a + b.min, 0)} min`, 193, y + 5.5, { align: "right" }); pdf.setTextColor(20, 30, 22);
+      y += 11;
+      for (const b of arr) y = await pdfBlock(ctx, y, b.ex, { min: b.min });
+    }
+    if (!s.bloques.length) { pdf.setFontSize(10); pdf.text("Esta sesión todavía no tiene ejercicios.", 14, y + 4); }
+    return pdf;
+  }, nombreArchivo(`${s.titulo} ${fechaCL(s.fecha)}`) + ".pdf");
+}
+function pdfExercise(e) {
+  makePDF(async () => {
+    const ctx = pdfBase(e.nom, [e.cat, e.dur + " min", e.et.map((k) => ETAPA_CORTA[k]).join(", ")].filter(Boolean).join("  ·  "));
+    let y = await pdfBlock(ctx, 31, e, { full: true, imgW: 80, imgH: 110 });
+    if (e.board.frames.length > 1) await pdfSteps(ctx, y, e.board);
+    return ctx.pdf;
+  }, nombreArchivo(e.nom) + ".pdf");
+}
+async function pdfSteps(ctx, y, board) {
+  const { pdf } = ctx, n = board.frames.length, cols = 3, w = 56, gap = 7;
+  if (y > 200) { pdf.addPage(); ctx.header(); y = 32; }
+  pdf.setFont("helvetica", "bold"); pdf.setFontSize(10.5); pdf.setTextColor(13, 92, 46); pdf.text("Secuencia paso a paso", 14, y + 4); pdf.setTextColor(20, 30, 22); y += 8;
+  for (let i = 0; i < n; i++) {
+    const img = await boardJPEG(board, i, 560), h = (img.h / img.w) * w, col = i % cols;
+    if (col === 0 && i > 0) y += h + 9;
+    if (y + h > 284) { pdf.addPage(); ctx.header(); y = 32; }
+    const x = 14 + col * (w + gap);
+    pdf.addImage(img.url, "JPEG", x, y, w, h);
+    pdf.setFont("helvetica", "bold"); pdf.setFontSize(9); pdf.text(`Paso ${i + 1}`, x, y + h + 4);
+  }
+}
+function pdfBoard() {
+  makePDF(async () => {
+    const ctx = pdfBase(doc.title, `${FIELDS[doc.field].n}  ·  ${doc.frames.length} paso${doc.frames.length > 1 ? "s" : ""}`);
+    if (doc.frames.length === 1) {
+      const img = await boardJPEG(doc, 0, 1000); let w = 150, h = (img.h / img.w) * w; if (h > 245) { h = 245; w = (img.w / img.h) * h; }
+      ctx.pdf.addImage(img.url, "JPEG", 105 - w / 2, 32, w, h);
+    } else await pdfSteps(ctx, 30, doc);
+    return ctx.pdf;
+  }, nombreArchivo(doc.title) + ".pdf");
+}
+
+/* ================= Respaldo ================= */
+function backupSheet() {
+  openSheet(head("Respaldo") + `<p style="margin-top:0;font-size:14px;color:var(--soft)">Tus ejercicios, sesiones y plantel se guardan en este teléfono. Descarga un respaldo de vez en cuando o para pasarlos a otro equipo.</p>
+    <div class="row"><button class="btn pri" id="bkDown">Descargar respaldo</button><label class="btn" style="position:relative;overflow:hidden">Cargar respaldo<input id="bkUp" type="file" accept=".json,application/json" style="position:absolute;inset:0;opacity:0"></label></div>`);
+  $("#bkDown").onclick = () => {
+    const data = { app: "pizarra-formativa", v: 1, fecha: new Date().toISOString(), myex: myEx(), ses: sesiones(), roster: load("pz_roster", []), doc };
+    const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+    deliverFile(blob, `respaldo pizarra ${fechaCL(hoyISO())}.json`, "Respaldo listo");
+  };
+  $("#bkUp").onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text()); if (d.app !== "pizarra-formativa") throw new Error();
+      const merge = (a, b) => { const m = new Map(a.map((x) => [x.id, x])); (b || []).forEach((x) => m.set(x.id, x)); return [...m.values()]; };
+      save("pz_myex", merge(myEx(), d.myex)); save("pz_ses", merge(sesiones(), d.ses));
+      if (d.roster && d.roster.length) save("pz_roster", [...new Set([...load("pz_roster", []), ...d.roster])]);
+      closeSheet(); toast(`Respaldo cargado: ${(d.myex || []).length} ejercicios y ${(d.ses || []).length} sesiones`); setView(vista);
+    } catch (_) { toast("Ese archivo no es un respaldo de esta app"); }
+  };
+}
+
+/* ================= Inicio ================= */
+buildLib();
+renderTools();
+renderAll();
+setHeader();
+window.addEventListener("resize", () => vista === "pizarra" && render());
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Pizarra Táctica · Fútbol Formativo",
+  "short_name": "Pizarra",
+  "description": "Pizarra táctica animada, ejercicios por edad y planificador de sesiones de fútbol formativo y juvenil",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f5f1",
+  "theme_color": "#0d5c2e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
