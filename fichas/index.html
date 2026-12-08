@@ -171,6 +171,7 @@ body.editando .editando-bar{display:flex}
 .t-res td{padding:7px 4px; border-bottom:1px solid var(--line)}
 .t-res td:nth-child(n+2), .t-res th:nth-child(n+2){text-align:right; white-space:nowrap}
 .t-res tr.bajo td{color:var(--mal)}
+.t-exp td:nth-child(2), .t-exp th:nth-child(2){text-align:left; white-space:nowrap} .t-exp td:first-child{color:var(--soft)}
 .t-res tr[data-al]{cursor:pointer}
 .fila-eq{display:flex; align-items:center; gap:10px; margin-bottom:6px}
 .fila-eq > span{font-weight:700; color:var(--soft); font-size:14px}
@@ -210,6 +211,31 @@ body.editando .editando-bar{display:flex}
 .g-fila button.on.mal{background:var(--mal); border-color:var(--mal)}
 .rev-foto{width:100%; max-height:300px; object-fit:contain; border-radius:10px; background:#eef3f6; margin-bottom:8px}
 .rev-tot{font-size:17px; margin:12px 0; text-align:center}
+.midia{background:var(--surface); border-radius:18px; padding:14px; margin-bottom:14px; box-shadow:0 1px 0 #d6e6ef, 0 0 0 1px #e1ecf2; cursor:pointer; border-top:4px solid #e0980f}
+.md-cab{display:flex; align-items:center; gap:12px; margin-bottom:6px}
+.md-cab .mos{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:#c27c00; background:#fdf1d8}
+.md-cab > div{flex:1} .md-cab .et{font-size:12px; font-weight:800; color:#b37300; letter-spacing:.3px} .md-cab h2{margin:0; font-size:18px}
+.md-cab .flecha{color:#9db2bf; width:18px; height:18px}
+.md-clase{display:flex; gap:12px; padding:7px 0; border-top:1px solid var(--line); font-size:14.5px; align-items:flex-start}
+.md-clase > b{flex:0 0 46px; color:var(--azul-oscuro); font-variant-numeric:tabular-nums}
+.md-clase > span{flex:1; min-width:0}
+.md-clase small{display:block; color:#b8392e; font-size:12.5px; margin-top:2px}
+.md-clase.grande{padding:10px 0} .md-clase.grande > b small{color:var(--soft); font-weight:600}
+.md-clase .md-av{display:inline-block; background:#fdecea; color:#a3241c; border-radius:999px; padding:2px 9px; margin:4px 4px 0 0}
+.md-acc{display:block; margin-top:6px} .md-acc .btn{min-height:38px; padding:6px 14px; font-size:14px}
+.md-avisos{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.md-avisos span{background:var(--azul-claro); color:var(--azul-oscuro); border-radius:999px; padding:4px 10px; font-size:12.5px; font-weight:600}
+.md-aviso{padding:9px 12px; border-radius:10px; background:var(--azul-claro); margin-bottom:6px; font-size:14px}
+.md-aviso.salud{background:#fdecea} .md-aviso.imp{background:#fff4dc} .md-aviso.aut{background:#ece6f8}
+.au-res{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; font-size:13.5px; font-weight:700}
+.au-res span{background:var(--surface-2); border-radius:999px; padding:4px 10px} .au-res .ok{background:var(--ok-claro); color:var(--ok)} .au-res .mal{background:var(--mal-claro); color:var(--mal)}
+.alumnos.au button.si{background:var(--ok-claro); color:var(--ok); border-color:#9fd8bd}
+.alumnos.au button.no{background:var(--mal-claro); color:var(--mal); border-color:#f1c4bf}
+.sa-est{font-weight:700; color:var(--soft)} .sa-est.ok{color:var(--ok)} .sa-est.pronto{color:#b37300} .sa-est.venc{color:var(--mal)}
+.im-cant{width:70px; flex:0 0 70px; min-height:40px; padding:6px 8px; text-align:center}
+.bi-ent{border-top:1px solid var(--line); padding:10px 0}
+.bi-cab{display:flex; align-items:center; gap:8px; font-size:14.5px} .bi-cab small{color:var(--soft)} .bi-cab .btn-ico{margin-left:auto}
+.bi-otra{display:grid; place-items:center; font-size:11px; color:var(--soft); text-align:center; padding:6px}
 .tf-fotos{display:flex; gap:8px; overflow-x:auto; margin-top:10px; padding-bottom:4px}
 .tf-f{position:relative; flex:0 0 86px; height:112px; border-radius:10px; overflow:hidden; background:#eef3f6}
 .tf-f img{width:100%; height:100%; object-fit:cover}
@@ -488,7 +514,7 @@ body{background:#eaf3f8}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Íconos: Lucide (lucide.dev), licencia ISC --><defs><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-arrow-down-a-z" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M20 8h-5" /> <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" /> <path d="M15 14h5l-5 6h5" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-ferris-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /> <path d="M12 2v4" /> <path d="m6.8 15-3.5 2" /> <path d="m20.7 7-3.5 2" /> <path d="M6.8 9 3.3 7" /> <path d="m20.7 17-3.5-2" /> <path d="m9 22 3-8 3 8" /> <path d="M8 22h8" /> <path d="M18 18.7a9 9 0 1 0-12 0" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="m2 21 9.6-9.6" /> <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" /> <circle cx="15.5" cy="7.5" r="5.5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-file-type-2" viewBox="0 0 24 24"><path d="M12 22h6a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v6" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M3 16v-1.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V16" /> <path d="M6 22h2" /> <path d="M7 14v8" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol><symbol id="i-arrow-right-left" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /></symbol><symbol id="i-arrow-down-1-0" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M17 10V4h-2" /> <path d="M15 10h4" /> <rect x="15" y="14" width="4" height="6" ry="2" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Íconos: Lucide (lucide.dev), licencia ISC --><defs><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-arrow-down-a-z" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M20 8h-5" /> <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" /> <path d="M15 14h5l-5 6h5" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-ferris-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /> <path d="M12 2v4" /> <path d="m6.8 15-3.5 2" /> <path d="m20.7 7-3.5 2" /> <path d="M6.8 9 3.3 7" /> <path d="m20.7 17-3.5-2" /> <path d="m9 22 3-8 3 8" /> <path d="M8 22h8" /> <path d="M18 18.7a9 9 0 1 0-12 0" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="m2 21 9.6-9.6" /> <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" /> <circle cx="15.5" cy="7.5" r="5.5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-file-type-2" viewBox="0 0 24 24"><path d="M12 22h6a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v6" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M3 16v-1.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V16" /> <path d="M6 22h2" /> <path d="M7 14v8" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol><symbol id="i-arrow-right-left" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /></symbol><symbol id="i-arrow-down-1-0" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M17 10V4h-2" /> <path d="M15 10h4" /> <rect x="15" y="14" width="4" height="6" ry="2" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2" /> <path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> <path d="M8 18h1" /></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path d="M12 12v6" /></symbol><symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol></defs></svg>
 
 <header class="top">
   <button class="btn-ico" id="btnVolver" style="display:none" aria-label="Volver">‹</button>
@@ -572,6 +598,7 @@ body{background:#eaf3f8}
   <!-- HERRAMIENTAS -->
   <section class="vista" id="v-herr">
     <div class="ventajas"><div><svg class="ic"><use href="#i-smartphone"/></svg>Sin nada que instalar</div><div><svg class="ic"><use href="#i-cloud"/></svg>Tus cursos de Evaluaciones EF</div><div><svg class="ic"><use href="#i-printer"/></svg>PDF listos para imprimir</div><div><svg class="ic"><use href="#i-chart-column"/></svg>Notas de 1,0 a 7,0</div></div>
+    <div id="miDia"></div>
     <div id="momentos"></div>
   </section>
 
@@ -742,7 +769,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.10.1";
+const VERSION_APP = "2.11.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1836,6 +1863,7 @@ $("#btnProbar").onclick = async ()=>{
 /* ---------- Navegación y ventanas ---------- */
 function ir(v){
   $$(".vista").forEach(x=>x.classList.toggle("on", x.id === "v-"+v));
+  if(v === "herr" && typeof pintarMiDia === "function") try{ pintarMiDia(); }catch(e){}
   $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v === v));
   document.body.classList.toggle("en-ficha", v === "ficha");
   const conVolver = v === "ficha" || v === "tool";
@@ -2120,7 +2148,7 @@ async function bajarKit(){
     Object.entries(K.kit.asistencia || {}).forEach(([cid, dias])=>{ asis[cid] = asis[cid] || {}; Object.entries(dias||{}).forEach(([f, r])=>{ if(!asis[cid][f] || (r.t||0) > (asis[cid][f].t||0)) asis[cid][f] = r; }); });
     K.kit.asistencia = asis;
     // pruebas, calendario y entrevistas: se juntan; gana la versión más reciente de cada una
-    ["corrector","calendario","entrevistas","transcripciones"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
+    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
       K.kit[k] = Object.values(m).filter(x=>!borradas.has(x.id)); });
     LS.set("fichas", fichas);
   }
@@ -2131,7 +2159,8 @@ async function subirKit(){
   if(!K.user){ try{ await conectar(); }catch(e){} }
   if(!K.sb || !K.user) return false;
   const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[],
-    asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[], transcripciones:K.kit.transcripciones||[]};
+    asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[], transcripciones:K.kit.transcripciones||[],
+    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[]};
   const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
   if(error){ console.warn("kit:", error.message); return false; }
   return true;
@@ -2233,11 +2262,11 @@ function beep(tipo){ const s = q.sonido; q.sonido = true; sonar(0); sonar(tipo);
    ===================================================================== */
 const MOMENTOS = [
   {n:"01", et:"Antes de la clase", ico:"📋", tit:"Prepara tu material", des:"Fichas, escalas, papel técnico, cálculos mentales y tickets listos para imprimir.", h:[
-    ["fichas","📝","Fichas y guías con IA"],["escala","📏","Escala de notas"],["papel","📐","Generador de papel técnico"],["calculos","🧮","Cálculos mentales"],["tickets","🎟️","Duplicador de tickets"],["estaciones","🏃","Tarjetas de estaciones"]]},
+    ["fichas","📝","Fichas y guías con IA"],["escala","📏","Escala de notas"],["papel","📐","Generador de papel técnico"],["calculos","🧮","Cálculos mentales"],["tickets","🎟️","Duplicador de tickets"],["estaciones","🏃","Tarjetas de estaciones"],["autorizaciones","📝","Autorizaciones con colilla"],["acto","📣","Libreto de actos y efemérides"]]},
   {n:"02", et:"En la sala", ico:"👥", tit:"Gestiona tu curso", des:"Pasa lista, ordena la sala, arma grupos y reparte la participación de forma justa.", h:[
-    ["asistencia","✅","Asistencia con historial"],["plano","🪑","Plano de sala"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["reloj","⏱️","Temporizador, cronómetro e intervalos"],["quiz","▶️","Quiz en la pizarra"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
+    ["asistencia","✅","Asistencia con historial"],["plano","🪑","Plano de sala"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["reloj","⏱️","Temporizador, cronómetro e intervalos"],["quiz","▶️","Quiz en la pizarra"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"],["salud","❤️","Indicaciones médicas"],["implementos","📦","Préstamo de implementos"],["accidente","🚑","Accidente escolar"],["bitacora","📷","Bitácora de clases con fotos"]]},
   {n:"03", et:"Al evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige pruebas con la cámara, registra décimas y organiza las evaluaciones.", h:[
-    ["registro","📊","Registro de calificaciones","Evaluaciones EF ↗"],["decimas","➕","Registro de décimas"],["planillas","🗒️","Planillas rápidas"],["promedios","🧮","Calculadora de promedios"],["corrector","📷","Corrector con cámara"],["calendario","📅","Calendario de evaluaciones"]]},
+    ["registro","📊","Registro de calificaciones","Evaluaciones EF ↗"],["decimas","➕","Registro de décimas"],["planillas","🗒️","Planillas rápidas"],["promedios","🧮","Calculadora de promedios"],["corrector","📷","Corrector con cámara"],["calendario","📅","Calendario de evaluaciones"],["exportar","📊","Exportar notas al libro"]]},
   {n:"04", et:"Después de clases", ico:"✉️", tit:"Comunica y registra", des:"Pasa fotos a documentos, redacta comunicaciones, informes y actas, y emite diplomas.", h:[
     ["comunicacion","✉️","Redactar comunicaciones"],["anotacion","🖊️","Redactar anotaciones"],["leccionario","📒","Redactar leccionario"],["transcribir","📷","Foto a documento"],["entrevistas","🤝","Registro de entrevistas"],["informe","🏠","Informe al hogar"],["diplomas","🏅","Generador de diplomas"]]}
 ];
@@ -2246,7 +2275,7 @@ function pintarMomentos(){
     m.h.map(([id, , nom, tag])=>`<button class="herr" data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(nom)}</span>${tag?`<small>${esc(tag)}</small>`:""}${ico("chevron-right","flecha")}</button>`).join("") + `</div>`; }).join("");
 }
 $("#momentos").addEventListener("click", e=>{ const b = e.target.closest(".herr"); if(b) abrirHerramienta(b.dataset.h); });
-const NOMBRES_H = {}; MOMENTOS.forEach(m=>m.h.forEach(([id,,nom])=>NOMBRES_H[id]=nom));
+const NOMBRES_H = {midia:"Mi día"}; MOMENTOS.forEach(m=>m.h.forEach(([id,,nom])=>NOMBRES_H[id]=nom));
 let herrActual = null;
 function abrirHerramienta(id){
   if(id === "fichas"){ ir("crear"); return; }
@@ -2675,7 +2704,7 @@ function panelRedaccion(c, cfg){
     c.innerHTML = (cfg.conCurso ? cursosHTML() : "") + `<div class="card">${cfg.campos(nom)}${cfg.foto ? `<button class="btn sec full" id="rdFoto" style="margin-top:4px">📷 Llenar desde una foto</button>` : ""}</div>
       <button class="btn pri full" id="rdIr">✨ Redactar</button>
       <div class="card" id="rdOut" style="display:none; margin-top:12px"><h2>Texto</h2><textarea class="inp" id="rdTxt" style="min-height:220px"></textarea>
-      <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button><button class="btn sec" id="rdOtra">↻ Otra versión</button></div>${cfg.pdf ? `<button class="btn oro full" id="rdPdf" style="margin-top:8px">🖨️ Ver e imprimir</button>` : ""}</div>`;
+      <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button><button class="btn sec" id="rdOtra">↻ Otra versión</button></div>${cfg.pdf ? `<button class="btn oro full" id="rdPdf" style="margin-top:8px">🖨️ Ver e imprimir</button>` : ""}${cfg.doc ? `<div class="fila2" style="margin-top:8px"><button class="btn oro" id="rdWord">📄 Word</button><button class="btn oro" id="rdDocPdf">🖨️ PDF</button></div>` : ""}</div>`;
     if(cfg.conCurso) activarCursos(pintar);
     if(cfg.despues) cfg.despues();
     if(cfg.foto) botonFoto("rdFoto", cfg.foto);
@@ -2694,6 +2723,8 @@ function panelRedaccion(c, cfg){
     };
     $("#rdIr").onclick = pedir; $("#rdOtra").onclick = pedir;
     $("#rdCop").onclick = async ()=> toast(await copiar($("#rdTxt").value) ? "Texto copiado ✓" : "No se pudo copiar");
+    if(cfg.doc){ $("#rdWord").onclick = ()=>{ const d = cfg.doc(); documentoWord(d.titulo, d.asig, $("#rdTxt").value); };
+      $("#rdDocPdf").onclick = ()=>{ const d = cfg.doc(); documentoPDF(d.titulo, d.asig, $("#rdTxt").value); }; }
     if(cfg.pdf) $("#rdPdf").onclick = async ()=>{
       const d = cfg.pdf(), firma = String(ajustes.enc4||"").replace(/^Profesor:\s*/i,"").replace(/\.$/,"");
       await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), tituloPDF(d.titulo), d.sub ? {text:d.sub, fontSize:10.5, color:"#444", alignment:"center", margin:[0,-4,0,14]} : "",
@@ -3555,7 +3586,7 @@ HERR.transcribir = (c)=>{
       <div class="fila2"><button class="btn pri" id="tfCam">📷 Sacar foto</button><button class="btn sec" id="tfGal">🖼️ Galería</button></div>
       <input type="file" id="tfInCam" accept="image/*" capture="environment" style="display:none"><input type="file" id="tfInGal" accept="image/*" multiple style="display:none">
       ${fotos.length ? `<div class="tf-fotos">${fotos.map((f,i)=>`<div class="tf-f"><img src="${f.url}" alt="Página ${i+1}"><span>${i+1}</span><button data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}
-      <label class="campo" style="margin-top:10px"><span>¿Cómo transcribir?</span><select class="inp" id="tfModo"><option value="ordenado">Ordenado: corrige ortografía y da formato</option><option value="exacto">Tal cual: palabra por palabra</option></select></label>
+      <label class="campo" style="margin-top:10px"><span>¿Cómo transcribir?</span><select class="inp" id="tfModo"><option value="ordenado">Ordenado: corrige ortografía y da formato</option><option value="exacto" ${LS.get("tfModo","")==="exacto"?"selected":""}>Tal cual: palabra por palabra</option></select></label>
       <button class="btn oro full" id="tfIr" ${fotos.length ? "" : "disabled"}>✨ Transcribir ${fotos.length > 1 ? fotos.length + " páginas" : ""}</button></div>
       ${doc ? `<div class="card" id="tfDoc"><h2>Documento</h2>
         <label class="campo"><span>Título</span><input class="inp" id="tfTit" value="${esc(doc.tit)}" placeholder="Ej: Acta de reunión de apoderados"></label>
@@ -3566,6 +3597,7 @@ HERR.transcribir = (c)=>{
         <div class="fila2" style="margin-top:8px"><button class="btn sec" id="tfCop">📋 Copiar</button><button class="btn sec" id="tfNuevo">Nuevo</button></div></div>` : ""}
       ${guardadas.length ? `<div class="card"><h2>Documentos guardados</h2>${guardadas.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${new Date(x.t).getDate()}</b>${MESES[new Date(x.t).getMonth()].slice(0,3)}</div><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit || "Sin título")}</b><br><small>${esc(x.txt.slice(0,70))}…</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`).join("")}</div>` : ""}`;
     const agregar = (fs)=>{ Array.from(fs).forEach(f=> fotos.push({file:f, url:URL.createObjectURL(f)})); pintar(); };
+    $("#tfModo").onchange = e=> LS.set("tfModo", e.target.value);
     $("#tfCam").onclick = ()=> $("#tfInCam").click(); $("#tfGal").onclick = ()=> $("#tfInGal").click();
     $("#tfInCam").onchange = e=>{ agregar(e.target.files); e.target.value = ""; };
     $("#tfInGal").onchange = e=>{ agregar(e.target.files); e.target.value = ""; };
@@ -3594,12 +3626,350 @@ HERR.transcribir = (c)=>{
   pintar();
 };
 
+/* =====================================================================
+   HERRAMIENTAS 2.11: mi día, accidente escolar, autorizaciones, indicaciones
+   médicas, implementos, bitácora con fotos, libreto de actos y exportar notas
+   ===================================================================== */
+const kitLista = (k)=> (K.kit[k] = K.kit[k] || []);
+const nombreProf = ()=> String(ajustes.enc4||"Felipe Sanhueza Cárdenas").replace(/^Profesor:\s*/i,"").replace(/\.$/,"");
+const selAl = (id, nom, val="")=> nom.length ? `<select class="inp" id="${id}"><option value="">— Elegir —</option>${nom.map(n=>`<option ${n===val?"selected":""}>${esc(n)}</option>`).join("")}</select>` : `<input class="inp" id="${id}" value="${esc(val)}" placeholder="Nombre del estudiante">`;
+const fechaLarga = (iso)=>{ const d = new Date(iso + "T12:00"); return `${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+const sumarDias = (iso, n)=>{ const d = new Date(iso + "T12:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); };
+const diasHasta = (iso)=> Math.round((new Date(iso + "T12:00") - new Date(hoyISO() + "T12:00")) / 864e5);
+
+/* ---------- Mi día: horario (de Horarios JP2) + avisos de todas las herramientas ---------- */
+const cursoDeHorario = (nombre)=>{ const m = String(nombre||"").match(/(\d)/); return m ? "c" + m[1] : null; };
+async function bajarHorario(){
+  await conectar(); if(!K.user) throw new Error("Inicia sesión con tu cuenta de Evaluaciones EF para ver tu horario.");
+  const { data, error } = await K.sb.from(SB_TABLA).select("contenido").eq("user_id", K.user.id).eq("curso_id", "horarios-jp2").maybeSingle();
+  if(error) throw error; if(!data || !data.contenido) throw new Error("No encontré un horario guardado. En Horarios JP2 entra con la misma cuenta para guardarlo en la nube.");
+  const H = data.contenido; LS.set("horarioCache", {S:H, t:Date.now()}); return H;
+}
+function miDocenteId(H){
+  let id = LS.get("miDocente", "");
+  if(!id || !(H.docentes||[]).some(d=>d.id === id)){ const d = (H.docentes||[]).find(d=> /sanhueza|felipe/i.test(d.nombre||"")); id = d ? d.id : ""; }
+  return id;
+}
+function clasesDelDia(H, iso){
+  const d = new Date(iso + "T12:00").getDay() - 1; if(d < 0 || d > 4 || !H) return [];
+  const yo = miDocenteId(H); if(!yo) return [];
+  const carga = {}; (H.cargas||[]).forEach(c=> carga[c.id] = c);
+  const cur = (id)=> (H.cursos||[]).find(c=>c.id === id) || {}, sala = (id)=> ((H.salas||[]).find(s=>s.id === id) || {}).nombre || "";
+  return (H.lecciones||[]).filter(L=>{ const c = carga[L.cargaId]; return c && L.d === d && L.h != null && (c.docenteId === yo || (L.co && c.coId === yo) || (c.div && c.div.docenteId === yo)); })
+    .sort((a,b)=>a.h-b.h).map(L=>{ const c = carga[L.cargaId], h0 = (H.horas||[])[L.h] || {}, h1 = (H.horas||[])[L.h + L.len - 1] || {};
+      const cursos = [c.cursoId].concat(c.juntos||[]).map(id=>cur(id).nombre).filter(Boolean);
+      return {ini:h0.ini||"", fin:h1.fin||"", asig: c.div && c.div.docenteId === yo ? c.div.asig : c.asig, cursos, cid:cursoDeHorario(cur(c.cursoId).nombre), sala: sala(c.div && c.div.docenteId === yo ? c.div.salaId : c.salaId)}; });
+}
+function avisosCurso(cid, iso){
+  const out = [];
+  const reg = Object.keys(asisCurso(cid)).filter(f=> f < iso).sort().pop();
+  if(reg){ const n = (asisCurso(cid)[reg].aus||[]).length; if(n) out.push(`${n} ausente${n===1?"":"s"} la clase anterior`); }
+  const sal = kitLista("salud").filter(x=> x.curso === cid && (!x.hasta || x.hasta >= iso));
+  if(sal.length) out.push(`${sal.length} con indicación médica`);
+  kitLista("calendario").filter(x=> x.curso === cid && x.fecha === iso).forEach(x=> out.push(`Hoy: ${x.tipo}`));
+  return out;
+}
+function avisosGenerales(iso){
+  const out = [];
+  const ev = kitLista("calendario").filter(x=> x.fecha > iso && x.fecha <= sumarDias(iso, 7)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  ev.forEach(x=> out.push({t:"ev", txt:`${diaSem(x.fecha)} ${fISO(x.fecha).slice(0,5)} · ${x.tipo} ${nombreCurso(x.curso)}`}));
+  const venc = kitLista("salud").filter(x=> x.hasta && diasHasta(x.hasta) >= 0 && diasHasta(x.hasta) <= 7);
+  venc.forEach(x=> out.push({t:"salud", txt:`Indicación de ${x.al} (${nombreCurso(x.curso)}) vence ${diasHasta(x.hasta) === 0 ? "hoy" : "en " + diasHasta(x.hasta) + " días"}`}));
+  const pres = kitLista("prestamos").filter(x=> !x.dev); if(pres.length) out.push({t:"imp", txt:`${pres.length} préstamo${pres.length===1?"":"s"} de implementos sin devolver`});
+  kitLista("autorizaciones").filter(a=> a.limite && a.limite >= iso).forEach(a=>{ const tot = nomina(a.curso).length, dev = Object.keys(a.est||{}).filter(k=>a.est[k]).length; if(tot && dev < tot) out.push({t:"aut", txt:`Autorización “${a.act}”: faltan ${tot - dev} de ${tot}`}); });
+  return out;
+}
+function pintarMiDia(){
+  const el = $("#miDia"); if(!el) return;
+  const iso = hoyISO(), c = LS.get("horarioCache", null), clases = c ? clasesDelDia(c.S, iso) : [], gen = avisosGenerales(iso);
+  el.innerHTML = `<div class="midia" role="button" tabindex="0"><div class="md-cab"><span class="mos">${ico("sun")}</span><div><div class="et">Mi día</div><h2>${esc(fechaLarga(iso).replace(/^./, x=>x.toUpperCase()))}</h2></div>${ico("chevron-right","flecha")}</div>
+    ${clases.length ? clases.map(k=>`<div class="md-clase"><b>${k.ini}</b><span>${esc(k.cursos.join(" + "))} · ${esc(k.asig)}${k.cid && avisosCurso(k.cid, iso).length ? `<small>${esc(avisosCurso(k.cid, iso).join(" · "))}</small>` : ""}</span></div>`).join("")
+      : `<p class="nota" style="margin:4px 0 0">${c ? "Hoy no tienes clases en tu horario." : "Toca aquí para conectar tu horario de Horarios JP2."}</p>`}
+    ${gen.length ? `<div class="md-avisos">${gen.slice(0,4).map(a=>`<span>${esc(a.txt)}</span>`).join("")}${gen.length > 4 ? `<span>y ${gen.length-4} más…</span>` : ""}</div>` : ""}</div>`;
+  el.firstChild.onclick = ()=> abrirHerramienta("midia");
+}
+HERR.midia = (c)=>{
+  let iso = hoyISO();
+  const pintar = ()=>{
+    const cache = LS.get("horarioCache", null), H = cache && cache.S, clases = H ? clasesDelDia(H, iso) : [], gen = avisosGenerales(iso);
+    c.innerHTML = `<div class="card"><div class="fila2"><button class="btn sec" id="mdAnt">‹ Día anterior</button><button class="btn sec" id="mdSig">Día siguiente ›</button></div>
+      <h2 style="margin:12px 0 0; text-align:center">${esc(fechaLarga(iso).replace(/^./, x=>x.toUpperCase()))}${iso === hoyISO() ? " · hoy" : ""}</h2></div>
+      <div class="card"><h2>Mis clases</h2>${!H ? `<p class="nota">Tu horario se trae desde Horarios JP2 (misma cuenta de Evaluaciones EF).</p>` :
+        clases.length ? clases.map(k=>`<div class="md-clase grande"><b>${k.ini}<br><small>${k.fin}</small></b><span><strong>${esc(k.cursos.join(" + "))}</strong> · ${esc(k.asig)}${k.sala ? ` · ${esc(k.sala)}` : ""}${k.cid ? avisosCurso(k.cid, iso).map(a=>`<small class="md-av">${esc(a)}</small>`).join("") : ""}
+          ${k.cid ? `<span class="md-acc"><button class="btn sec" data-asis="${k.cid}">Pasar lista</button></span>` : ""}</span></div>`).join("") : `<p class="nota">No tienes clases este día.</p>`}
+        ${H ? `<label class="campo" style="margin-top:10px"><span>Soy en el horario</span><select class="inp" id="mdYo">${(H.docentes||[]).map(d=>`<option value="${d.id}" ${d.id===miDocenteId(H)?"selected":""}>${esc(d.nombre)}</option>`).join("")}</select></label>` : ""}
+        <button class="btn ${H ? "sec" : "pri"} full" id="mdBajar">↻ ${H ? "Actualizar horario" : "Conectar mi horario"}</button>
+        ${cache ? `<p class="nota" style="margin-bottom:0">Horario actualizado el ${new Date(cache.t).toLocaleDateString("es-CL")}.</p>` : ""}</div>
+      <div class="card"><h2>Avisos</h2>${gen.length ? gen.map(a=>`<div class="md-aviso ${a.t}">${esc(a.txt)}</div>`).join("") : `<p class="nota">Sin avisos para los próximos 7 días.</p>`}</div>`;
+    $("#mdAnt").onclick = ()=>{ iso = sumarDias(iso, -1); pintar(); }; $("#mdSig").onclick = ()=>{ iso = sumarDias(iso, 1); pintar(); };
+    if($("#mdYo")) $("#mdYo").onchange = e=>{ LS.set("miDocente", e.target.value); pintar(); };
+    $("#mdBajar").onclick = async ()=>{ cargando(true, "Trayendo tu horario…", ""); try{ await bajarHorario(); toast("Horario actualizado ✓"); pintar(); }catch(e){ toast(e.message, 5000); } finally{ cargando(false); } };
+    c.querySelectorAll("[data-asis]").forEach(b=> b.onclick = ()=>{ K.curso = b.dataset.asis; LS.set("cursoK", K.curso); abrirHerramienta("asistencia"); });
+  };
+  pintar();
+};
+
+/* ---------- Accidente escolar ---------- */
+const LUGARES = ["Gimnasio","Patio","Cancha","Sala de clases","Camarines","Pasillo o escaleras","Salida pedagógica","Trayecto a la casa o al colegio"];
+HERR.accidente = (c)=>{
+  let edit = null;
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina(), e = edit || {fecha:hoyISO(), hora:new Date().toTimeString().slice(0,5), lugar:"Gimnasio", al:""};
+    const mias = kitLista("accidentes").filter(x=>x.curso === K.curso).sort((a,b)=> b.fecha.localeCompare(a.fecha));
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>${edit && edit.id ? "Editar registro" : "Registrar accidente"}</h2>
+      <label class="campo"><span>Estudiante</span>${selAl("acAl", al, e.al)}</label>
+      <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acF" value="${e.fecha}"></label><label class="campo"><span>Hora</span><input class="inp" type="time" id="acH" value="${e.hora}"></label></div>
+      <label class="campo"><span>Lugar</span><select class="inp" id="acL">${LUGARES.map(l=>`<option ${l===e.lugar?"selected":""}>${l}</option>`).join("")}</select></label>
+      <label class="campo"><span>¿Qué estaba haciendo?</span><input class="inp" id="acAct" value="${esc(e.act||"")}" placeholder="Ej: juego de persecución en la clase de EF"></label>
+      <label class="campo"><span>¿Qué pasó?</span><textarea class="inp" id="acDesc" placeholder="Ej: al correr tropezó con otro compañero y cayó sobre la mano derecha">${esc(e.desc||"")}</textarea></label>
+      <label class="campo"><span>Lesión o zona afectada</span><input class="inp" id="acLes" value="${esc(e.les||"")}" placeholder="Ej: dolor e hinchazón en muñeca derecha"></label>
+      <label class="campo"><span>Atención entregada</span><input class="inp" id="acAt" value="${esc(e.at||"")}" placeholder="Ej: hielo, inmovilización, aviso a inspectoría"></label>
+      <label class="campo"><span>Testigos</span><input class="inp" id="acTes" value="${esc(e.tes||"")}" placeholder="Nombres"></label>
+      <div class="fila2"><label class="campo"><span>¿Se derivó?</span><select class="inp" id="acDer">${["No","Sí, a centro asistencial","Retirado por apoderado"].map(x=>`<option ${x===e.der?"selected":""}>${x}</option>`).join("")}</select></label>
+      <label class="campo"><span>Aviso al apoderado</span><input class="inp" id="acAv" value="${esc(e.av||"")}" placeholder="Ej: 10:40, llamada a la madre"></label></div>
+      <button class="btn sec full" id="acIA">✨ Redactar relato formal</button>
+      <div class="fila2" style="margin-top:10px"><button class="btn sec" id="acLimpiar">${edit && edit.id ? "Cancelar" : "Limpiar"}</button><button class="btn pri" id="acG">Guardar</button></div></div>
+      <div class="card"><h2>Accidentes de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${diaSem(x.fecha)}</b>${fISO(x.fecha).slice(0,5)}</div><div class="cal-t" data-ed="${x.id}"><b>${esc(x.al)}</b> · ${esc(x.lugar)}<br><small>${esc((x.les||x.desc||"").slice(0,60))}</small></div><button class="btn-ico" data-wa="${x.id}" aria-label="Aviso">💬</button><button class="btn-ico" data-pdf="${x.id}" aria-label="PDF">🖨️</button></div>`).join("") : `<p class="nota">Sin accidentes registrados.</p>`}</div>`;
+    activarCursos(()=>{ edit = null; pintar(); });
+    const leer = ()=>({id:(edit && edit.id)||"", curso:K.curso, al:v_("acAl"), fecha:v_("acF"), hora:v_("acH"), lugar:v_("acL"), act:v_("acAct"), desc:v_("acDesc"), les:v_("acLes"), at:v_("acAt"), tes:v_("acTes"), der:v_("acDer"), av:v_("acAv")});
+    $("#acIA").onclick = async ()=>{ const d = leer(); if(!d.desc){ toast("Describe qué pasó"); return; }
+      if(!ajustes.clave){ toast("Para redactar con IA agrega tu clave de Gemini en Ajustes", 4000); return; }
+      cargando(true, "Redactando…", "");
+      try{ $("#acDesc").value = (await llamarGemini(`Redacta en 50 a 90 palabras el relato formal de un accidente escolar para un registro del colegio (Chile). Tercera persona, objetivo, solo hechos observables, sin culpas ni diagnósticos médicos, sin inventar datos.
+Estudiante: ${d.al || "el estudiante"} (${nombreCurso(K.curso)}). Fecha y hora: ${fISO(d.fecha)} ${d.hora}. Lugar: ${d.lugar}. Actividad: ${d.act}. Lo que pasó: ${d.desc}. Lesión observada: ${d.les}. Atención entregada: ${d.at}. Entrega solo el texto.`, null, {json:false, temp:0.3})).trim(); }
+      catch(err){ toast(err.message, 4500); } finally{ cargando(false); } };
+    $("#acLimpiar").onclick = ()=>{ edit = null; pintar(); };
+    $("#acG").onclick = ()=>{ const d = leer(); if(!d.al || !d.desc){ toast("Indica el estudiante y qué pasó"); return; } d.t = Date.now();
+      if(d.id){ const i = kitLista("accidentes").findIndex(x=>x.id === d.id); if(i >= 0) kitLista("accidentes")[i] = d; } else { d.id = "ac" + uid(); kitLista("accidentes").push(d); }
+      guardarKit(); edit = null; toast("Accidente registrado ✓"); pintar(); };
+    c.querySelectorAll("[data-ed]").forEach(x=> x.onclick = ()=>{ edit = Object.assign({}, kitLista("accidentes").find(y=>y.id === x.dataset.ed)); pintar(); window.scrollTo({top:0, behavior:"smooth"}); });
+    c.querySelectorAll("[data-wa]").forEach(b=> b.onclick = async ()=>{ const x = kitLista("accidentes").find(y=>y.id === b.dataset.wa);
+      const t = `Estimado/a apoderado/a:\nLe informo que hoy ${fISO(x.fecha)}, a las ${x.hora}, ${x.al} tuvo un accidente en ${x.lugar.toLowerCase()} durante ${x.act || "la jornada"}. ${x.les ? "Presenta " + x.les.charAt(0).toLowerCase() + x.les.slice(1) + "." : ""} ${x.at ? "Se le brindó la siguiente atención: " + x.at + "." : ""}\nEl colegio cuenta con el Seguro Escolar; si lo lleva a un centro de salud público, solicite en el colegio la Declaración Individual de Accidente Escolar.\nSaludos cordiales,\n${nombreProf()}\nProfesor de Educación Física y Salud`;
+      if(navigator.share){ try{ await navigator.share({text:t}); return; }catch(e){ if(e.name === "AbortError") return; } }
+      toast(await copiar(t) ? "Aviso copiado: pégalo en WhatsApp" : "No se pudo copiar"); });
+    c.querySelectorAll("[data-pdf]").forEach(b=> b.onclick = async ()=>{ const x = kitLista("accidentes").find(y=>y.id === b.dataset.pdf);
+      const fila = (k, v)=> [{text:k, bold:true}, v || " "], tabla = (rows)=>({table:{widths:[150,"*"], body:rows}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#aaa", vLineColor:()=>"#aaa", fillColor:(r,n,ci)=> ci===0 ? "#eef5fa" : null, paddingTop:()=>5, paddingBottom:()=>5}, fontSize:10.5, margin:[0,0,0,10]});
+      const sec = (t)=>({text:t, bold:true, color:"#0f3a52", fontSize:11.5, margin:[0,4,0,5]});
+      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(x.curso)), tituloPDF("Registro de accidente escolar"),
+        sec("A. Establecimiento"), tabla([fila("Nombre", "Colegio Juan Pablo Segundo"), fila("RBD", "31021"), fila("Dirección", "Balmaceda Sur 335, Los Lagos, Región de Los Ríos")]),
+        sec("B. Estudiante"), tabla([fila("Nombre", x.al), fila("Curso", nombreCurso(x.curso)), fila("RUT", ""), fila("Fecha de nacimiento", ""), fila("Domicilio", "")]),
+        sec("C. Accidente"), tabla([fila("Fecha y hora", `${diaSem(x.fecha)} ${fISO(x.fecha)}, ${x.hora} h`), fila("Tipo", /trayecto/i.test(x.lugar) ? "De trayecto" : "En el establecimiento"), fila("Lugar", x.lugar), fila("Actividad", x.act), fila("Circunstancias", sinEmoji(x.desc)), fila("Lesión o zona afectada", x.les), fila("Atención entregada", x.at), fila("Derivación", x.der), fila("Aviso al apoderado", x.av), fila("Testigos", x.tes)]),
+        {text:"Con estos datos se completa la Declaración Individual de Accidente Escolar (DIAE) en inspectoría o dirección.", fontSize:9, color:"#555", italics:true, margin:[0,4,0,0]},
+        {columns:[{width:"*", stack:[{canvas:[{type:"line", x1:20, y1:0, x2:200, y2:0, lineWidth:0.8}]}, {text:nombreProf(), alignment:"center", fontSize:10, margin:[0,4,0,0]}, {text:"Profesor a cargo", alignment:"center", fontSize:9, color:"#555"}]},
+          {width:"*", stack:[{canvas:[{type:"line", x1:20, y1:0, x2:200, y2:0, lineWidth:0.8}]}, {text:"Inspectoría / Dirección", alignment:"center", fontSize:10, margin:[0,4,0,0]}]}], margin:[0,50,0,0]}]}, `Accidente ${x.al} ${fISO(x.fecha)}`); });
+  };
+  pintar();
+};
+
+/* ---------- Autorizaciones con colilla ---------- */
+HERR.autorizaciones = (c)=>{
+  let abierta = null;
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const a = abierta && kitLista("autorizaciones").find(x=>x.id === abierta);
+    if(a) return pintarUna(a);
+    const mias = kitLista("autorizaciones").filter(x=>x.curso === K.curso).sort((x,y)=> (y.fecha||"").localeCompare(x.fecha||""));
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Nueva autorización</h2>
+      <label class="campo"><span>Actividad</span><input class="inp" id="auA" placeholder="Ej: Campeonato comunal de atletismo"></label>
+      <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="auF" value="${sumarDias(hoyISO(), 7)}"></label><label class="campo"><span>Lugar</span><input class="inp" id="auL" placeholder="Ej: Estadio Municipal"></label></div>
+      <div class="fila2"><label class="campo"><span>Salida</span><input class="inp" type="time" id="auS" value="09:00"></label><label class="campo"><span>Regreso</span><input class="inp" type="time" id="auR" value="13:00"></label></div>
+      <label class="campo"><span>Traslado</span><input class="inp" id="auT" placeholder="Ej: bus contratado por el colegio"></label>
+      <label class="campo"><span>Deben traer (opcional)</span><input class="inp" id="auM" placeholder="Ej: buzo del colegio, agua y colación saludable"></label>
+      <label class="campo"><span>Devolver la colilla hasta</span><input class="inp" type="date" id="auD" value="${sumarDias(hoyISO(), 4)}"></label>
+      <button class="btn pri full" id="auCrear">Crear autorización</button></div>
+      <div class="card"><h2>Autorizaciones de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>{ const tot = nomina(x.curso).length, dev = Object.values(x.est||{}).filter(Boolean).length;
+        return `<button class="herr" data-a="${x.id}"><span class="mos" style="--c:#7a4fc0;--ct:#ece6f8">${ico("file-pen-line")}</span><span>${esc(x.act)}<br><small style="background:none;padding:0;color:var(--soft)">${fISO(x.fecha)} · ${dev}/${tot} devueltas</small></span>${ico("chevron-right","flecha")}</button>`; }).join("") : `<p class="nota">Aún no hay autorizaciones.</p>`}</div>`;
+    activarCursos(pintar);
+    c.querySelectorAll("[data-a]").forEach(b=> b.onclick = ()=>{ abierta = b.dataset.a; pintar(); });
+    $("#auCrear").onclick = ()=>{ const act = v_("auA"); if(!act){ toast("Escribe la actividad"); return; }
+      const x = {id:"au" + uid(), t:Date.now(), curso:K.curso, act, fecha:v_("auF"), lugar:v_("auL"), sal:v_("auS"), reg:v_("auR"), tras:v_("auT"), mat:v_("auM"), limite:v_("auD"), est:{}};
+      kitLista("autorizaciones").push(x); guardarKit(); abierta = x.id; pintar(); };
+  };
+  const pintarUna = (a)=>{
+    const al = nomina(a.curso), si = al.filter(n=>a.est[n] === "si").length, no = al.filter(n=>a.est[n] === "no").length;
+    c.innerHTML = `<button class="btn sec" id="auVolver" style="margin-bottom:10px">‹ Autorizaciones de ${esc(nombreCurso(a.curso))}</button>
+      <div class="card"><h2>${esc(a.act)}</h2><p class="nota" style="margin-top:0">${diaSem(a.fecha)} ${fISO(a.fecha)} · ${esc(a.lugar||"")} · ${a.sal}–${a.reg} h</p>
+      <div class="fila2"><button class="btn pri" id="auPdfN">🖨️ Una por alumno</button><button class="btn sec" id="auPdfB">🖨️ En blanco</button></div></div>
+      <div class="card"><h2>Colillas devueltas</h2><p class="nota" style="margin-top:0">Toca un nombre: verde = autoriza, rojo = no autoriza, blanco = falta.</p>
+      <div class="au-res"><span class="ok">${si} autorizan</span><span class="mal">${no} no autorizan</span><span>${al.length - si - no} faltan</span></div>
+      <div class="alumnos au" id="auAl">${al.map(n=>`<button class="${a.est[n]||""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>
+      <div class="fila2"><button class="btn oro" id="auWa">💬 Recordar a quienes faltan</button><button class="btn peligro" id="auBorrar">Borrar</button></div>`;
+    $("#auVolver").onclick = ()=>{ abierta = null; pintar(); };
+    $("#auAl").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const n = b.dataset.n, sig = {"":"si", si:"no", no:""}[a.est[n]||""]; if(sig) a.est[n] = sig; else delete a.est[n]; a.t = Date.now(); guardarKit(); pintarUna(a); };
+    $("#auBorrar").onclick = ()=>{ if(confirm("¿Borrar esta autorización?")){ borrarDelKit("autorizaciones", a.id); abierta = null; pintar(); } };
+    $("#auWa").onclick = async ()=>{ const faltan = al.filter(n=>!a.est[n]);
+      const t = `Estimados apoderados del ${nombreCurso(a.curso)}:\nLes recuerdo devolver firmada la autorización para "${a.act}" (${diaSem(a.fecha)} ${fISO(a.fecha)}) a más tardar el ${fISO(a.limite)}.\nAún faltan: ${faltan.join(", ") || "nadie"}.\nSaludos cordiales,\n${nombreProf()}`;
+      if(navigator.share){ try{ await navigator.share({text:t}); return; }catch(e){ if(e.name === "AbortError") return; } }
+      toast(await copiar(t) ? "Mensaje copiado" : "No se pudo copiar"); };
+    const pdf = async (nombres)=>{
+      const cab = await cabPDF("Educación Física y Salud", nombreCurso(a.curso));
+      const hoja = (n, i)=>({stack:[JSON.parse(JSON.stringify(cab)), tituloPDF("Autorización · " + sinEmoji(a.act)),
+        {text:"Estimado/a apoderado/a:", margin:[0,0,0,6]},
+        {text:`Junto con saludar, informo que el ${nombreCurso(a.curso)} participará en la actividad "${sinEmoji(a.act)}", el ${fechaLarga(a.fecha)} de ${a.fecha.slice(0,4)}${a.lugar ? ", en " + sinEmoji(a.lugar) : ""}. La salida será a las ${a.sal} h y el regreso aproximado a las ${a.reg} h${a.tras ? ". Traslado: " + sinEmoji(a.tras) : ""}.`, lineHeight:1.3, alignment:"justify"},
+        a.mat ? {text:[{text:"Deben traer: ", bold:true}, sinEmoji(a.mat)], margin:[0,8,0,0]} : "",
+        {text:`Para participar es necesario devolver la colilla firmada a más tardar el ${fISO(a.limite)}.`, margin:[0,8,0,0]},
+        {text:"Saludos cordiales,", margin:[0,12,0,0]}, {text:nombreProf(), bold:true}, {text:"Profesor de Educación Física y Salud", fontSize:9.5, color:"#555"},
+        {canvas:[{type:"line", x1:0, y1:0, x2:532, y2:0, lineWidth:0.8, dash:{length:5, space:4}}], margin:[0,26,0,2]},
+        {text:"Recortar y devolver al profesor", fontSize:8.5, color:"#777", alignment:"center", margin:[0,0,0,14]},
+        {text:`AUTORIZACIÓN · ${sinEmoji(a.act).toUpperCase()} · ${fISO(a.fecha)}`, bold:true, fontSize:11, color:"#0f3a52", margin:[0,0,0,10]},
+        {text:[`Yo, ________________________________________, apoderado/a de `, n ? {text:n, bold:true} : "_______________________________", `, del ${nombreCurso(a.curso)}:`], lineHeight:1.6},
+        {columns:[{text:"(   )  SÍ autorizo su participación", width:"*"}, {text:"(   )  NO autorizo su participación", width:"*"}], margin:[0,10,0,10]},
+        {text:"Teléfono de emergencia: ____________________", lineHeight:1.6},
+        {columns:[{text:"", width:"*"}, {width:220, stack:[{canvas:[{type:"line", x1:0, y1:0, x2:220, y2:0, lineWidth:0.8}]}, {text:"Firma del apoderado/a", alignment:"center", fontSize:10, margin:[0,4,0,0]}]}], margin:[0,36,0,0]}
+      ], pageBreak: i ? "before" : undefined, fontSize:11.5});
+      await hacerPDF({content: nombres.map(hoja)}, "Autorización " + a.act);
+    };
+    $("#auPdfN").onclick = ()=>{ if(!al.length){ toast("El curso no tiene alumnos cargados"); return; } pdf(al); };
+    $("#auPdfB").onclick = ()=>{ const n = Math.max(1, Math.min(45, +prompt("¿Cuántas copias en blanco?", "30") || 0)); if(n) pdf(Array(n).fill("")); };
+  };
+  pintar();
+};
+
+/* ---------- Indicaciones médicas (solo lo necesario para la clase) ---------- */
+HERR.salud = (c)=>{
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina(), hoy = hoyISO(), mias = kitLista("salud").filter(x=>x.curso === K.curso).sort((a,b)=> (a.hasta||"9999").localeCompare(b.hasta||"9999"));
+    const estado = (x)=> !x.hasta ? ["Sin fecha de término", ""] : x.hasta < hoy ? ["Vencida el " + fISO(x.hasta), "venc"] : diasHasta(x.hasta) <= 7 ? [`Vence en ${diasHasta(x.hasta)} día${diasHasta(x.hasta)===1?"":"s"}`, "pronto"] : ["Hasta el " + fISO(x.hasta), "ok"];
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Agregar</h2><p class="nota" style="margin-top:0">Anota solo lo necesario para la clase (qué puede y qué no puede hacer). No anotes diagnósticos.</p>
+      <label class="campo"><span>Estudiante</span>${selAl("saAl", al)}</label>
+      <label class="campo"><span>Tipo</span><select class="inp" id="saT"><option>Certificado médico</option><option>Restricción parcial</option><option>Eximición temporal</option><option>Indicación del apoderado</option></select></label>
+      <label class="campo"><span>Indicación para la clase</span><input class="inp" id="saI" placeholder="Ej: no saltar ni correr; puede hacer flexibilidad"></label>
+      <label class="campo"><span>Hasta (vacío si no tiene término)</span><input class="inp" type="date" id="saH"></label>
+      <button class="btn pri full" id="saMas">＋ Agregar</button></div>
+      <div class="card"><h2>${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>{ const [t, cl] = estado(x); return `<div class="cal-fila ${cl==="venc"?"pasada":""}"><div class="cal-t"><b>${esc(x.al)}</b> · ${esc(x.tipo)}<br>${esc(x.ind)}<br><small class="sa-est ${cl}">${t}</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Quitar">✕</button></div>`; }).join("") : `<p class="nota">Nadie con indicaciones en este curso.</p>`}</div>`;
+    activarCursos(pintar);
+    $("#saMas").onclick = ()=>{ const a = v_("saAl"), i = v_("saI"); if(!a || !i){ toast("Indica el estudiante y la indicación"); return; }
+      kitLista("salud").push({id:"sa" + uid(), t:Date.now(), curso:K.curso, al:a, tipo:v_("saT"), ind:i, hasta:v_("saH")}); guardarKit(); toast("Agregado ✓"); pintar(); };
+    c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Quitar esta indicación?")){ borrarDelKit("salud", b.dataset.b); pintar(); } });
+  };
+  pintar();
+};
+
+/* ---------- Préstamo de implementos ---------- */
+HERR.implementos = (c)=>{
+  const pintar = ()=>{
+    const inv = kitLista("inventario"), pres = kitLista("prestamos"), pend = pres.filter(p=>!p.dev);
+    const fuera = (id)=> pend.filter(p=>p.item === id).reduce((s,p)=>s + (+p.cant||0), 0);
+    c.innerHTML = `<div class="card"><h2>Prestar</h2>
+      ${inv.length ? `<label class="campo"><span>Implemento</span><select class="inp" id="imI">${inv.map(i=>`<option value="${i.id}">${esc(i.nom)} (${Math.max(0, i.cant - fuera(i.id))} disponibles)</option>`).join("")}</select></label>
+      <div class="fila2"><label class="campo"><span>Cantidad</span><input class="inp" type="number" id="imC" value="1" min="1"></label><label class="campo"><span>Curso</span><select class="inp" id="imCu">${CURSOS_K.map(([id,l])=>`<option value="${id}" ${id===K.curso?"selected":""}>${l} básico</option>`).join("")}<option value="">Otro</option></select></label></div>
+      <label class="campo"><span>¿A quién?</span><input class="inp" id="imA" list="imLista" placeholder="Alumno, profesor o actividad"><datalist id="imLista">${nomina().map(n=>`<option value="${esc(n)}">`).join("")}</datalist></label>
+      <button class="btn pri full" id="imPrestar">Registrar préstamo</button>` : `<p class="nota">Primero agrega tus implementos al inventario.</p>`}</div>
+      <div class="card"><h2>Sin devolver (${pend.length})</h2>${pend.length ? pend.sort((a,b)=>a.t-b.t).map(p=>{ const i = inv.find(x=>x.id === p.item) || {nom:"(borrado)"}, dias = -diasHasta(p.fecha);
+        return `<div class="cal-fila"><div class="cal-t"><b>${p.cant} ${esc(i.nom)}</b> · ${esc(p.a)}${p.curso ? " (" + nombreCurso(p.curso) + ")" : ""}<br><small class="${dias > 2 ? "sa-est venc" : ""}">${dias === 0 ? "Hoy" : "Hace " + dias + " día" + (dias===1?"":"s")}</small></div><button class="btn sec" data-dev="${p.id}" style="min-height:40px">Devuelto</button></div>`; }).join("") : `<p class="nota">Todo devuelto ✓</p>`}</div>
+      <div class="card"><h2>Inventario</h2>${inv.map(i=>`<div class="cal-fila"><div class="cal-t"><b>${esc(i.nom)}</b><br><small>${i.cant} en total · ${fuera(i.id)} prestados</small></div><input class="inp im-cant" type="number" data-cant="${i.id}" value="${i.cant}" min="0"><button class="btn-ico" data-b="${i.id}" aria-label="Quitar">✕</button></div>`).join("")}
+      <div class="fila2" style="margin-top:10px"><input class="inp" id="imNom" placeholder="Ej: Balones de fútbol"><input class="inp" type="number" id="imNC" placeholder="Cantidad" min="1"></div>
+      <button class="btn sec full" id="imMas" style="margin-top:8px">＋ Agregar al inventario</button></div>`;
+    if($("#imPrestar")) $("#imPrestar").onclick = ()=>{ const a = v_("imA"); if(!a){ toast("Indica a quién se le presta"); return; }
+      pres.push({id:"pr" + uid(), t:Date.now(), item:v_("imI"), cant:Math.max(1, +v_("imC")||1), a, curso:v_("imCu"), fecha:hoyISO(), dev:""}); guardarKit(); toast("Préstamo registrado ✓"); pintar(); };
+    c.querySelectorAll("[data-dev]").forEach(b=> b.onclick = ()=>{ const p = pres.find(x=>x.id === b.dataset.dev); p.dev = hoyISO(); p.t = Date.now(); guardarKit(); toast("Devuelto ✓"); pintar(); });
+    c.querySelectorAll("[data-cant]").forEach(i=> i.onchange = ()=>{ const it = inv.find(x=>x.id === i.dataset.cant); it.cant = Math.max(0, +i.value||0); it.t = Date.now(); guardarKit(); pintar(); });
+    c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Quitar del inventario?")){ borrarDelKit("inventario", b.dataset.b); pintar(); } });
+    $("#imMas").onclick = ()=>{ const n = v_("imNom"); if(!n){ toast("Escribe el nombre del implemento"); return; } inv.push({id:"it" + uid(), t:Date.now(), nom:n, cant:Math.max(1, +v_("imNC")||1)}); guardarKit(); pintar(); };
+  };
+  if(!kitLista("inventario").length && !LS.get("invSembrado", false)){ ["Balones de fútbol","Balones de básquetbol","Balones de vóleibol","Conos","Aros","Cuerdas","Colchonetas","Petos"].forEach((n,i)=> kitLista("inventario").push({id:"it" + uid() + i, t:Date.now(), nom:n, cant:10})); LS.set("invSembrado", true); guardarKit(); }
+  pintar();
+};
+
+/* ---------- Bitácora de clases con fotos (las fotos quedan en este teléfono) ---------- */
+const FOTOS_DB = {db:null};
+function fotosDB(){ if(FOTOS_DB.db) return Promise.resolve(FOTOS_DB.db);
+  return new Promise((res, rej)=>{ const r = indexedDB.open("fichasjp2-fotos", 1); r.onupgradeneeded = ()=> r.result.createObjectStore("fotos"); r.onsuccess = ()=>{ FOTOS_DB.db = r.result; res(r.result); }; r.onerror = ()=> rej(r.error); }); }
+async function fotoGuardar(id, dataUrl){ const db = await fotosDB(); return new Promise((res, rej)=>{ const t = db.transaction("fotos", "readwrite"); t.objectStore("fotos").put(dataUrl, id); t.oncomplete = res; t.onerror = ()=> rej(t.error); }); }
+async function fotoLeer(id){ const db = await fotosDB(); return new Promise(res=>{ const r = db.transaction("fotos").objectStore("fotos").get(id); r.onsuccess = ()=> res(r.result || null); r.onerror = ()=> res(null); }); }
+async function fotoBorrar(id){ try{ const db = await fotosDB(); db.transaction("fotos", "readwrite").objectStore("fotos").delete(id); }catch(e){} }
+HERR.bitacora = (c)=>{
+  let nuevas = [], mes = hoyISO().slice(0,7), bo = {fecha:hoyISO(), oa:"", obj:"", nota:""}; // bo: lo escrito, para no perderlo al agregar fotos
+  const pintar = ()=>{
+    const todas = kitLista("bitacora").sort((a,b)=> b.fecha.localeCompare(a.fecha) || b.t - a.t);
+    const meses = Array.from(new Set(todas.map(x=>x.fecha.slice(0,7)).concat([hoyISO().slice(0,7)]))).sort().reverse();
+    const lista = todas.filter(x=> x.fecha.startsWith(mes) && x.curso === K.curso);
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Registrar clase</h2>
+      <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="biF" value="${bo.fecha}"></label><label class="campo"><span>OA</span><input class="inp" id="biOA" value="${esc(bo.oa)}" placeholder="Ej: OA 1"></label></div>
+      <label class="campo"><span>Objetivo o actividad</span><input class="inp" id="biObj" value="${esc(bo.obj)}" placeholder="Ej: Circuito de habilidades motrices"></label>
+      <label class="campo"><span>Comentario (opcional)</span><input class="inp" id="biN" value="${esc(bo.nota)}" placeholder="Ej: buena participación; repetir estación 3"></label>
+      <div class="fila2"><button class="btn sec" id="biCam">📷 Foto</button><button class="btn sec" id="biGal">🖼️ Galería</button></div>
+      <input type="file" id="biInCam" accept="image/*" capture="environment" style="display:none"><input type="file" id="biInGal" accept="image/*" multiple style="display:none">
+      ${nuevas.length ? `<div class="tf-fotos">${nuevas.map((u,i)=>`<div class="tf-f"><img src="${u}" alt=""><button data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}
+      <button class="btn pri full" id="biG" style="margin-top:10px">Guardar en la bitácora</button>
+      <p class="nota" style="margin-bottom:0">Las fotos quedan guardadas en este teléfono; el texto se respalda en tu cuenta.</p></div>
+      <div class="card"><div class="fila-eq"><span>Mes</span><select class="inp" id="biMes">${meses.map(m=>`<option value="${m}" ${m===mes?"selected":""}>${MESES[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join("")}</select></div>
+      ${lista.length ? lista.map(x=>`<div class="bi-ent"><div class="bi-cab"><div><b>${diaSem(x.fecha)} ${fISO(x.fecha).slice(0,5)}</b> · ${esc(x.obj)}${x.oa ? ` <small>(${esc(x.oa)})</small>` : ""}</div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>${x.nota ? `<p class="nota" style="margin:2px 0 6px">${esc(x.nota)}</p>` : ""}<div class="tf-fotos bi-fotos" data-fotos="${(x.fotos||[]).join(",")}"></div></div>`).join("") : `<p class="nota">Sin clases registradas este mes en ${esc(nombreCurso(K.curso))}.</p>`}</div>
+      ${lista.length ? `<button class="btn pri full" id="biPdf">🖨️ Bitácora del mes en PDF</button>` : ""}`;
+    activarCursos(pintar);
+    [["biF","fecha"],["biOA","oa"],["biObj","obj"],["biN","nota"]].forEach(([id,k])=> $("#" + id).addEventListener("input", e=>{ bo[k] = e.target.value; }));
+    c.querySelectorAll("[data-fotos]").forEach(async d=>{ for(const id of d.dataset.fotos.split(",").filter(Boolean)){ const u = await fotoLeer(id); d.insertAdjacentHTML("beforeend", u ? `<div class="tf-f"><img src="${u}" alt=""></div>` : `<div class="tf-f bi-otra">Foto en otro equipo</div>`); } });
+    const agregar = async (fs)=>{ cargando(true, "Preparando fotos…", ""); try{ for(const f of Array.from(fs)){ const r = await reducirImagen(f, 1400); nuevas.push("data:" + r.mime + ";base64," + r.data); } }finally{ cargando(false); } pintar(); };
+    $("#biCam").onclick = ()=> $("#biInCam").click(); $("#biGal").onclick = ()=> $("#biInGal").click();
+    $("#biInCam").onchange = e=>{ agregar(e.target.files); e.target.value = ""; }; $("#biInGal").onchange = e=>{ agregar(e.target.files); e.target.value = ""; };
+    c.querySelectorAll(".tf-f button[data-q]").forEach(b=> b.onclick = ()=>{ nuevas.splice(+b.dataset.q, 1); pintar(); });
+    $("#biMes").onchange = e=>{ mes = e.target.value; pintar(); };
+    $("#biG").onclick = async ()=>{ const obj = v_("biObj"); if(!obj){ toast("Escribe el objetivo o la actividad"); return; }
+      const id = "bi" + uid(), fotos = [];
+      for(let i=0;i<nuevas.length;i++){ const fid = id + "-" + i; await fotoGuardar(fid, nuevas[i]); fotos.push(fid); }
+      kitLista("bitacora").push({id, t:Date.now(), curso:K.curso, fecha:v_("biF") || hoyISO(), oa:v_("biOA"), obj, nota:v_("biN"), fotos}); guardarKit(); nuevas = []; mes = (v_("biF") || hoyISO()).slice(0,7); bo = {fecha:hoyISO(), oa:"", obj:"", nota:""}; toast("Clase guardada ✓"); pintar(); };
+    c.querySelectorAll(".bi-cab [data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar este registro y sus fotos?")){ const x = kitLista("bitacora").find(y=>y.id === b.dataset.b); (x.fotos||[]).forEach(fotoBorrar); borrarDelKit("bitacora", x.id); pintar(); } });
+    if($("#biPdf")) $("#biPdf").onclick = async ()=>{
+      const content = [await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), tituloPDF(`Bitácora de clases · ${nombreCurso(K.curso)} · ${MESES[+mes.slice(5)-1]} ${mes.slice(0,4)}`)];
+      for(const x of lista.slice().reverse()){
+        const imgs = []; for(const id of (x.fotos||[])){ const u = await fotoLeer(id); if(u) imgs.push(u); }
+        content.push({stack:[{text:[{text:`${diaSem(x.fecha)} ${fISO(x.fecha)}`, bold:true, color:"#0f3a52"}, x.oa ? `  ·  ${sinEmoji(x.oa)}` : ""], fontSize:11.5},
+          {text:sinEmoji(x.obj), fontSize:11, margin:[0,2,0,0]}, x.nota ? {text:sinEmoji(x.nota), fontSize:10, color:"#555", italics:true, margin:[0,2,0,0]} : "",
+          imgs.length ? {columns: imgs.slice(0,3).map(u=>({image:u, fit:[165, 125]})), columnGap:8, margin:[0,6,0,0]} : ""], unbreakable:true, margin:[0,0,0,14]});
+      }
+      await hacerPDF({content}, `Bitácora ${nombreCurso(K.curso)} ${MESES[+mes.slice(5)-1]}`);
+    };
+  };
+  pintar();
+};
+
+/* ---------- Libreto de actos y efemérides ---------- */
+HERR.acto = (c)=> panelRedaccion(c, {archivo:"Instrucción libreto de acto", conCurso:true,
+  doc:()=>({titulo:"Libreto · " + (v_("acTema") || v_("acTipo")), asig:""}),
+  campos:()=>`<label class="campo"><span>Tipo de acto</span><select class="inp" id="acTipo"><option>Acto cívico semanal</option><option>Efeméride</option><option>Día de la Actividad Física</option><option>Aniversario del colegio</option><option>Fiestas Patrias</option><option>Día del Profesor</option><option>Día del Alumno</option><option>Licenciatura</option><option>Otro</option></select></label>
+    <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acFe" value="${hoyISO()}"></label><label class="campo"><span>Duración</span><select class="inp" id="acDur"><option>15 minutos</option><option selected>20 minutos</option><option>30 minutos</option><option>45 minutos</option></select></label></div>
+    <label class="campo"><span>Tema o efeméride</span><input class="inp" id="acTema" placeholder="Ej: Día Mundial de la Actividad Física"></label>
+    <label class="campo"><span>Números del programa (uno por línea, opcional)</span><textarea class="inp" id="acNum" placeholder="Ej:&#10;Himno Nacional&#10;Baile del 4° básico&#10;Premiación del campeonato"></textarea></label>
+    <label class="campo"><span>Presentadores (opcional)</span><input class="inp" id="acPres" placeholder="Ej: dos estudiantes del 8° básico"></label>`,
+  prompt:()=>{ const tema = v_("acTema"), tipo = v_("acTipo");
+    return `Escribe el libreto completo para un ${tipo}${tema ? " sobre: " + tema : ""} en el Colegio Juan Pablo Segundo de Los Lagos (Chile), a cargo del ${nombreCurso(K.curso)}, el ${fISO(v_("acFe"))}. Duración: ${v_("acDur")}. Presentadores: ${v_("acPres") || "dos estudiantes"}.
+Números del programa: ${v_("acNum") ? v_("acNum").split("\n").filter(Boolean).join("; ") : "propón un programa breve y realista (himno, reseña, número artístico o deportivo, palabras finales)"}.
+Formato: líneas que empiezan con "# " para cada parte (Bienvenida, Himno, Reseña, cada número, Cierre); dentro, los textos que leen los presentadores con "Presentador 1:" y "Presentador 2:", y las indicaciones de escena entre corchetes. Incluye una reseña breve y correcta de la efeméride (si no estás seguro de un dato, no lo inventes). Lenguaje claro para estudiantes de básica, tono solemne pero cercano, español de Chile. Entrega solo el libreto.`; }});
+
+/* ---------- Exportar notas al libro digital ---------- */
+HERR.exportar = (c)=>{
+  const sel = new Set(LS.get("exportarSel", ["decimas"])); let sumar = "";
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const al = nomina(), pruebas = kitLista("corrector").filter(p=>p.curso === K.curso && Object.keys(p.res||{}).length);
+    const fuentes = pruebas.map(p=>({id:p.id, nom:p.nom, val:(n)=>{ const r = p.res[n]; if(!r) return null; let no = notaEscala(puntajePrueba(p, r.r), p.n, p.exig, 1); if(sumar === p.id) no = Math.min(7, Math.round((no + decimas(n))*10)/10); return no; }, nota:true}))
+      .concat([{id:"decimas", nom:"Décimas acumuladas", val:(n)=> decimas(n) || null, nota:false}, {id:"asis", nom:"Asistencia %", val:(n)=>{ const r = pctAsistencia(n); return r ? r.pct : null; }, nota:false}]);
+    function decimas(n){ return Math.round(((K.kit.decimas[K.curso]||{})[n]||[]).reduce((s,x)=>s+x.v,0)*10)/10; }
+    const cols = fuentes.filter(f=>sel.has(f.id)), fmt = (v, f)=> v == null ? "" : f.id === "asis" ? String(v).replace(".",",") : fmt1(v);
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>¿Qué columnas?</h2><div class="opcs">${fuentes.map(f=>`<label><input type="checkbox" data-f="${f.id}" ${sel.has(f.id)?"checked":""}> ${esc(f.nota ? "Nota: " + f.nom : f.nom)}</label>`).join("")}</div>
+      ${pruebas.length ? `<label class="campo" style="margin-top:10px"><span>Sumar las décimas a la nota de</span><select class="inp" id="exSum"><option value="">No sumar</option>${pruebas.map(p=>`<option value="${p.id}" ${sumar===p.id?"selected":""}>${esc(p.nom)}</option>`).join("")}</select></label>` : `<p class="nota">Las notas salen de las pruebas del Corrector con cámara.</p>`}</div>
+      <div class="card" style="overflow-x:auto"><table class="t-res t-exp"><tr><th>N°</th><th>Estudiante</th>${cols.map(f=>`<th>${esc(f.nom.length > 14 ? f.nom.slice(0,13) + "…" : f.nom)}</th>`).join("")}</tr>${al.map((n,i)=>`<tr><td>${i+1}</td><td>${esc(n)}</td>${cols.map(f=>`<td>${fmt(f.val(n), f)}</td>`).join("")}</tr>`).join("")}</table></div>
+      <div class="fila2"><button class="btn pri" id="exCop">📋 Copiar tabla</button><button class="btn sec" id="exCsv">⬇️ Excel</button></div>
+      <p class="nota">“Copiar tabla” se pega directo en Excel, Google Sheets o la planilla del libro digital.</p>`;
+    activarCursos(pintar);
+    c.querySelectorAll("[data-f]").forEach(i=> i.onchange = ()=>{ i.checked ? sel.add(i.dataset.f) : sel.delete(i.dataset.f); LS.set("exportarSel", Array.from(sel)); pintar(); });
+    if($("#exSum")) $("#exSum").onchange = e=>{ sumar = e.target.value; pintar(); };
+    const filas = (sep)=> [["N°","Estudiante"].concat(cols.map(f=>f.nom))].concat(al.map((n,i)=>[String(i+1), n].concat(cols.map(f=>fmt(f.val(n), f))))).map(r=>r.join(sep)).join("\n");
+    $("#exCop").onclick = async ()=> toast(await copiar(filas("\t")) ? "Tabla copiada: pégala en la planilla ✓" : "No se pudo copiar");
+    $("#exCsv").onclick = ()=> entregarArchivo(new Blob(["\ufeff" + filas(";")], {type:"text/csv"}), `Notas ${nombreCurso(K.curso)}.csv`);
+  };
+  pintar();
+};
+
 const COL_PL = {ficha:{c:"#1f7fb0",t:"#e0eff8"}, lectura:{c:"#7457c0",t:"#ece6f8"}, evaluacion:{c:"#e0583a",t:"#fce7e1"}, ticket:{c:"#c98a06",t:"#fbefd6"}, sopa:{c:"#0f9d9a",t:"#ddf3f2"}, registro:{c:"#1e8a5f",t:"#def2e8"}, repaso:{c:"#3d5a80",t:"#e3e9f2"}, tarea:{c:"#d1495b",t:"#fae3e6"}};
 const COL_NV = {refuerzo:{c:"#1e8a5f",t:"#e1f3ea"}, esperado:{c:"#1f7fb0",t:"#e0eff8"}, ampliacion:{c:"#7457c0",t:"#ece6f8"}};
 const ICO_PL = {ficha:"file-text", lectura:"book-open", evaluacion:"clipboard-check", ticket:"ticket", sopa:"grid-3x3", registro:"chart-column", repaso:"repeat", tarea:"house"};
 const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"ticket", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
-  estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text"};
+  estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
+  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"send"}];
 /* Los botones que empiezan con un emoji pasan a llevar su ícono dibujado */
 const EMOJI_ICO = {"🖼️":"image","✨":"sparkles","✏️":"pencil","📷":"camera","💬":"message-square","⬇️":"download","👁️":"eye","👁":"eye","🖨️":"printer","📋":"copy","📤":"share","▶️":"play","⏸":"pause","↺":"rotate-ccw",
