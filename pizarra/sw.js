@@ -1,6 +1,6 @@
 /* Caché propia de la Pizarra. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "pizarra-ff-1.0.1";
+const CACHE = "pizarra-ff-1.1.0";
 const CACHE_LIB = "pizarra-ff-lib-1";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const EXTERNOS = ["cdn.jsdelivr.net"];

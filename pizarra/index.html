@@ -42,9 +42,31 @@ input,select,textarea{font-size:16px}
 main{flex:1; min-height:0; position:relative}
 .view{position:absolute; inset:0; display:none; overflow:auto; -webkit-overflow-scrolling:touch}
 .view.on{display:block}
-#v-pizarra.on{display:grid; overflow:hidden; grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr) auto auto;
-  grid-template-areas:"bar" "board" "frames" "tools"}
+#v-pizarra.on{display:grid; overflow:hidden; grid-template-columns:100%; grid-template-rows:auto minmax(0,1fr) auto auto auto;
+  grid-template-areas:"bar" "board" "cap" "frames" "tools"}
 .pz-bar{grid-area:bar} .board-wrap{grid-area:board} .frames{grid-area:frames} .tools{grid-area:tools}
+/* Explicación del paso */
+.cap{grid-area:cap; display:none; background:#0f1d14; color:#fff; padding:7px 12px 8px}
+.cap.on{display:block}
+.cap-h{display:flex; align-items:center; gap:8px}
+.cap-h b{flex:1; font-size:14.5px; line-height:1.25; color:#ffd84d}
+.cap-h button{width:36px; height:32px; border:0; border-radius:9px; background:#ffffff1c; color:#fff; font-size:16px}
+.cap p{margin:3px 0 6px; font-size:14px; line-height:1.36; color:#e8f0ea; max-height:4.1em; overflow:auto}
+.cap-btns{display:flex; gap:6px}
+.cap-btns button{white-space:nowrap; height:34px; border:0; border-radius:10px; padding:0 12px; font-weight:700; font-size:13.5px; background:#ffffff1c; color:#fff}
+.cap-btns button#capAll{background:#e7b10a; color:#1d1600}
+.cap.min p,.cap.min .cap-btns{display:none}
+/* Funciones por jugador */
+.jug{display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); align-items:flex-start}
+.jug .nb{flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-weight:800; color:#fff; border:2px solid #fff; box-shadow:0 0 0 1px var(--line)}
+.jug b{display:block; font-size:15px} .jug small{color:var(--soft); font-weight:600}
+.jug p{margin:3px 0 0; font-size:14.5px; line-height:1.4}
+.mom{background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:8px 0}
+.mom.on{border-color:var(--verde-2); background:var(--verde-claro)}
+.mom b{display:block; color:var(--verde); font-size:14px; margin-bottom:3px}
+.mom p{margin:0; font-size:14.5px; line-height:1.4}
+.plan-btn{width:100%; min-height:64px; border:0; border-radius:14px; background:var(--verde); color:#fff; text-align:left; padding:10px 14px; font-weight:800; font-size:16px; margin:4px 0 12px}
+.plan-btn small{display:block; font-weight:500; font-size:13px; opacity:.85; margin-top:2px}
 
 /* ---------- Barra inferior ---------- */
 .nav{flex:none; display:flex; background:#fff; border-top:1px solid var(--line);
@@ -198,7 +220,8 @@ main{flex:1; min-height:0; position:relative}
   .nav{height:calc(48px + env(safe-area-inset-bottom))} .nav button{flex-direction:row; gap:6px}
   .nav button svg{width:21px; height:21px}
   #v-pizarra.on{grid-template-columns:minmax(0,1fr) 300px; grid-template-rows:auto auto minmax(0,1fr);
-    grid-template-areas:"board bar" "board frames" "board tools"; padding-right:env(safe-area-inset-right)}
+    grid-template-areas:"board bar" "board frames" "board cap" "board tools"; grid-template-rows:auto auto auto minmax(0,1fr); padding-right:env(safe-area-inset-right)}
+  .cap p{max-height:4.2em}
   .pz-bar,.frames,.tools{border-left:1px solid var(--line)}
   .pz-bar{flex-wrap:wrap; border-bottom:1px solid var(--line)}
   .frames{border-top:0; border-bottom:1px solid var(--line)}
@@ -234,6 +257,7 @@ main{flex:1; min-height:0; position:relative}
       <div class="playing-badge" id="playBadge">Reproduciendo…</div>
       <div class="selbar" id="selbar"></div>
     </div>
+    <div class="cap" id="cap"></div>
     <div class="frames">
       <button class="pill ic" id="bPlay" aria-label="Reproducir"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
       <div class="dots" id="dots"></div>
@@ -275,7 +299,7 @@ main{flex:1; min-height:0; position:relative}
 <div id="toast"></div>
 <script>
 "use strict";
-const VERSION_APP = "1.0.1";
+const VERSION_APP = "1.1.0";
 
 /* ================= Utilidades ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -708,12 +732,13 @@ const IC = {
   dup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>`,
   del: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>`,
   col: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>`,
+  fun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>`,
 };
 function renderSelbar() {
   const S = findSel(), bar = $("#selbar");
   if (!S || drag) { bar.classList.remove("on"); bar.innerHTML = ""; return; }
   const it = S.item;
-  let h = `<button data-a="edit">${IC.edit}Editar</button>`;
+  let h = (it.t === "p" && it.role && ROLE_TXT[it.role] ? `<button data-a="fun">${IC.fun}Función</button>` : "") + `<button data-a="edit">${IC.edit}Editar</button>`;
   if (!S.isLine && it.t !== "p" && it.t !== "ball" && it.t !== "text") h = `<button data-a="color">${IC.col}Color</button>`;
   if (!S.isLine && ROT[it.t]) h += `<button data-a="rot">${IC.rot}Girar</button>`;
   h += `<button data-a="dup">${IC.dup}Duplicar</button><button data-a="del" class="del">${IC.del}Borrar</button>`;
@@ -734,6 +759,7 @@ $("#selbar").addEventListener("click", (e) => {
   } else if (a === "rot") { it.rot = ((it.rot || 0) + 45) % 360; commit(); }
   else if (a === "color") { const i = COLS.indexOf(it.col); it.col = COLS[(i + 1) % COLS.length]; commit(); }
   else if (a === "edit") openEdit();
+  else if (a === "fun") { playerSheet(it); return; }
   render();
 });
 
@@ -745,7 +771,7 @@ function renderDots() {
 $("#dots").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || playing) return; doc.cur = +b.dataset.i; sel = null; save("pz_doc", doc); lastSnap = JSON.stringify(doc); renderAll(); });
 /* Paso nuevo: los elementos siguen las flechas del paso actual */
 function nextFrameFrom(f, field = doc.field) {
-  const k = fk(field), n = clone(f); n.lines = [];
+  const k = fk(field), n = clone(f); n.lines = []; delete n.note;
   const near = (o, x, y, d) => Math.hypot(o.x - x, o.y - y) <= d;
   const ballOf = (fx, x, y, d) => fx.objs.filter((o) => o.t === "ball").sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y)).find((o) => near(o, x, y, d));
   let movs = 0;
@@ -807,7 +833,7 @@ function play() {
   $("#playBadge").classList.add("on");
   $("#bPlay").innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
   let i = 0; const DUR = 1300, PAUSA = 650;
-  const showStatic = (j) => { doc.cur = j; renderDots(); renderNow(doc.frames[j]); $("#playBadge").textContent = `Paso ${j + 1} de ${doc.frames.length}`; };
+  const showStatic = (j) => { doc.cur = j; renderDots(); renderCap(j); renderNow(doc.frames[j]); $("#playBadge").textContent = `Paso ${j + 1} de ${doc.frames.length}`; };
   showStatic(0);
   const nextT = () => {
     if (!playing) return;
@@ -817,11 +843,11 @@ function play() {
       if (!playing) return;
       const t = Math.min(1, (now - t0) / DUR);
       renderNow(interp(A, B, ease(t)));
-      if (t < 1) requestAnimationFrame(tick); else { i++; showStatic(i); setTimeout(nextT, PAUSA); }
+      if (t < 1) requestAnimationFrame(tick); else { i++; showStatic(i); setTimeout(nextT, doc.frames[i].note ? PAUSA * 4 : PAUSA); }
     };
     requestAnimationFrame(tick);
   };
-  setTimeout(nextT, PAUSA);
+  setTimeout(nextT, doc.frames[0].note ? PAUSA * 4 : PAUSA);
 }
 $("#bPlay").addEventListener("click", play);
 $("#bUndo").addEventListener("click", () => !playing && undo());
@@ -830,51 +856,186 @@ function updBar() {
   $("#bUndo").disabled = !hist.length; $("#bRedo").disabled = !fut.length;
   $("#bFieldTxt").textContent = FIELDS[doc.field].n;
 }
-function renderAll() { renderDots(); updBar(); renderNow(); if (vista === "pizarra") setHeader(); }
+function renderAll() { renderDots(); updBar(); renderCap(); renderNow(); if (vista === "pizarra") setHeader(); }
 
-/* ================= Formaciones ================= */
+/* ================= Formaciones y plan de juego ================= */
+/* Cada jugador: [x en el ancho (0 = izquierda), número, función]. La altura sale de la función y del momento del partido. */
 const FORMS = {
   f11: {
-    "4-4-2": [[.5,.95,"1"],[.12,.79,"3"],[.37,.82,"6"],[.63,.82,"2"],[.88,.79,"4"],[.12,.65,"11"],[.37,.68,"5"],[.63,.68,"8"],[.88,.65,"7"],[.37,.555,"10"],[.63,.555,"9"]],
-    "4-3-3": [[.5,.95,"1"],[.12,.79,"3"],[.37,.82,"6"],[.63,.82,"2"],[.88,.79,"4"],[.5,.71,"5"],[.3,.65,"8"],[.7,.65,"10"],[.15,.565,"11"],[.5,.545,"9"],[.85,.565,"7"]],
-    "4-2-3-1": [[.5,.95,"1"],[.12,.79,"3"],[.37,.82,"6"],[.63,.82,"2"],[.88,.79,"4"],[.38,.71,"5"],[.62,.71,"8"],[.15,.61,"11"],[.5,.62,"10"],[.85,.61,"7"],[.5,.545,"9"]],
-    "4-1-4-1": [[.5,.95,"1"],[.12,.79,"3"],[.37,.82,"6"],[.63,.82,"2"],[.88,.79,"4"],[.5,.72,"5"],[.12,.63,"11"],[.37,.65,"8"],[.63,.65,"10"],[.88,.63,"7"],[.5,.55,"9"]],
-    "3-5-2": [[.5,.95,"1"],[.27,.82,"3"],[.5,.83,"2"],[.73,.82,"4"],[.08,.67,"6"],[.32,.69,"8"],[.5,.72,"5"],[.68,.69,"10"],[.92,.67,"7"],[.38,.555,"9"],[.62,.555,"11"]],
-    "3-4-3": [[.5,.95,"1"],[.27,.82,"3"],[.5,.83,"2"],[.73,.82,"4"],[.1,.66,"6"],[.38,.69,"5"],[.62,.69,"8"],[.9,.66,"7"],[.17,.57,"11"],[.5,.55,"9"],[.83,.57,"10"]],
-    "5-3-2": [[.5,.95,"1"],[.07,.76,"6"],[.29,.82,"3"],[.5,.83,"2"],[.71,.82,"4"],[.93,.76,"7"],[.3,.68,"8"],[.5,.7,"5"],[.7,.68,"10"],[.38,.56,"9"],[.62,.56,"11"]],
+    "4-4-2": [[.5,"1","POR"],[.12,"3","LAT"],[.37,"6","DFC"],[.63,"2","DFC"],[.88,"4","LAT"],[.12,"11","MB"],[.37,"5","MCD"],[.63,"8","MC"],[.88,"7","MB"],[.37,"10","DC2"],[.63,"9","DC"]],
+    "4-3-3": [[.5,"1","POR"],[.12,"3","LAT"],[.37,"6","DFC"],[.63,"2","DFC"],[.88,"4","LAT"],[.5,"5","MCD"],[.3,"8","MC"],[.7,"10","MC"],[.12,"11","EXT"],[.5,"9","DC"],[.88,"7","EXT"]],
+    "4-2-3-1": [[.5,"1","POR"],[.12,"3","LAT"],[.37,"6","DFC"],[.63,"2","DFC"],[.88,"4","LAT"],[.38,"5","MCD"],[.62,"8","MCD"],[.12,"11","EXT"],[.5,"10","MCO"],[.88,"7","EXT"],[.5,"9","DC"]],
+    "4-1-4-1": [[.5,"1","POR"],[.12,"3","LAT"],[.37,"6","DFC"],[.63,"2","DFC"],[.88,"4","LAT"],[.5,"5","MCD"],[.12,"11","MB"],[.36,"8","MC"],[.64,"10","MC"],[.88,"7","MB"],[.5,"9","DC"]],
+    "3-5-2": [[.5,"1","POR"],[.27,"3","DFC"],[.5,"2","DFC"],[.73,"4","DFC"],[.08,"6","CAR"],[.92,"7","CAR"],[.5,"5","MCD"],[.31,"8","MC"],[.69,"10","MC"],[.38,"9","DC"],[.62,"11","DC2"]],
+    "3-4-3": [[.5,"1","POR"],[.27,"3","DFC"],[.5,"2","DFC"],[.73,"4","DFC"],[.08,"6","CAR"],[.92,"7","CAR"],[.38,"5","MCD"],[.62,"8","MC"],[.14,"11","EXT"],[.5,"9","DC"],[.86,"10","EXT"]],
+    "5-3-2": [[.5,"1","POR"],[.08,"6","CAR"],[.29,"3","DFC"],[.5,"2","DFC"],[.71,"4","DFC"],[.92,"7","CAR"],[.3,"8","MC"],[.5,"5","MCD"],[.7,"10","MC"],[.38,"9","DC"],[.62,"11","DC2"]],
   },
   f7: {
-    "2-3-1": [[.5,.94,"1"],[.3,.79,"2"],[.7,.79,"3"],[.14,.64,"7"],[.5,.67,"5"],[.86,.64,"8"],[.5,.55,"9"]],
-    "3-2-1": [[.5,.94,"1"],[.18,.78,"3"],[.5,.8,"2"],[.82,.78,"4"],[.33,.66,"5"],[.67,.66,"8"],[.5,.55,"9"]],
-    "3-1-2": [[.5,.94,"1"],[.18,.78,"3"],[.5,.8,"2"],[.82,.78,"4"],[.5,.67,"5"],[.33,.56,"9"],[.67,.56,"10"]],
-    "2-1-2-1": [[.5,.94,"1"],[.3,.8,"2"],[.7,.8,"3"],[.5,.71,"5"],[.18,.63,"7"],[.82,.63,"8"],[.5,.55,"9"]],
+    "2-3-1": [[.5,"1","POR"],[.3,"2","DFC"],[.7,"3","DFC"],[.12,"7","MB"],[.5,"5","MCD"],[.88,"8","MB"],[.5,"9","DC"]],
+    "3-2-1": [[.5,"1","POR"],[.15,"3","LAT"],[.5,"2","DFC"],[.85,"4","LAT"],[.33,"5","MC"],[.67,"8","MC"],[.5,"9","DC"]],
+    "3-1-2": [[.5,"1","POR"],[.15,"3","LAT"],[.5,"2","DFC"],[.85,"4","LAT"],[.5,"5","MCD"],[.35,"9","DC"],[.65,"10","DC2"]],
+    "2-1-2-1": [[.5,"1","POR"],[.3,"2","DFC"],[.7,"3","DFC"],[.5,"5","MCD"],[.15,"7","MB"],[.85,"8","MB"],[.5,"9","DC"]],
   },
   f5: {
-    "1-2-1 (rombo)": [[.5,.94,"1"],[.5,.79,"2"],[.18,.67,"3"],[.82,.67,"4"],[.5,.56,"9"]],
-    "2-2 (cuadrado)": [[.5,.94,"1"],[.28,.78,"2"],[.72,.78,"3"],[.28,.61,"4"],[.72,.61,"9"]],
-    "2-1-1": [[.5,.94,"1"],[.28,.8,"2"],[.72,.8,"3"],[.5,.68,"4"],[.5,.56,"9"]],
+    "1-2-1 (rombo)": [[.5,"1","POR"],[.5,"2","DFC"],[.18,"3","MB"],[.82,"4","MB"],[.5,"9","DC"]],
+    "2-2 (cuadrado)": [[.5,"1","POR"],[.3,"2","DFC"],[.7,"3","DFC"],[.3,"4","MC"],[.7,"9","DC2"]],
+    "2-1-1": [[.5,"1","POR"],[.3,"2","DFC"],[.7,"3","DFC"],[.5,"4","MCD"],[.5,"9","DC"]],
   },
 };
+/* Altura (0 = arco rival, 1 = arco propio) y apertura a lo ancho de cada función en los 5 momentos:
+   0 posición base · 1 salida desde el arco · 2 ataque organizado · 3 presión tras pérdida · 4 repliegue y defensa */
+const ROLES = {
+  POR: { n: "Arquero", y: [.955, .965, .86, .82, .962], w: [0, 0, 0, 0, 0] },
+  DFC: { n: "Defensa central", y: [.8, .87, .58, .55, .84], w: [1, 1.6, 1.1, 1, .85] },
+  LAT: { n: "Lateral", lado: 1, y: [.77, .66, .4, .48, .82], w: [1, 1.25, 1.25, 1.1, .85] },
+  CAR: { n: "Carrilero", lado: 1, y: [.66, .56, .26, .4, .82], w: [1, 1, 1.02, 1, .95] },
+  MCD: { n: "Volante de contención", y: [.68, .76, .52, .44, .73], w: [1, 1, 1, .9, .9] },
+  MC:  { n: "Volante mixto", lado: 1, y: [.6, .58, .36, .34, .7], w: [1, 1.1, 1, .9, .8] },
+  MCO: { n: "Enganche", y: [.5, .52, .28, .27, .64], w: [1, 1, 1, 1, 1] },
+  MB:  { n: "Volante por banda", lado: 1, y: [.58, .5, .24, .32, .7], w: [1, 1.1, 1.15, .95, .85] },
+  EXT: { n: "Extremo", lado: 1, y: [.4, .36, .15, .21, .62], w: [1, 1.2, 1.25, .9, .8] },
+  DC:  { n: "Centrodelantero", y: [.33, .3, .11, .15, .56], w: [1, 1, 1, 1, .9] },
+  DC2: { n: "Segundo delantero", y: [.37, .33, .14, .18, .58], w: [1, 1, 1.1, 1, .9] },
+};
+const MOMENTOS = [
+  { t: "Posición base", d: "Así nos ubicamos en la cancha. Cada uno cuida su zona y mantiene unos 10 a 15 metros con sus compañeros más cercanos: ni muy juntos ni muy separados." },
+  { t: "Salida desde el arco", d: "Con la pelota en el arquero, el equipo se abre a lo ancho y a lo largo para tener opciones de pase: los centrales se abren, los laterales suben, el 5 baja a recibir y los de arriba estiran al rival." },
+  { t: "Ataque organizado", d: "Con la pelota en campo rival ocupamos todo el ancho y llegamos al área con varios jugadores. La defensa sube hasta la mitad de la cancha para que el equipo quede junto y nadie quede lejos." },
+  { t: "Perdimos la pelota: presión inmediata", d: "Apenas perdemos la pelota, el más cercano presiona al que la tiene y el resto cierra los pases cortos. El objetivo es recuperarla en 5 segundos, lejos de nuestro arco." },
+  { t: "Repliegue y defensa", d: "Si no la recuperamos, todos vuelven por detrás de la pelota. El equipo queda corto y junto: líneas cerca, centro cerrado, laterales cerrados hacia los centrales y extremos ayudando atrás." },
+];
+const ROLE_TXT = {
+  POR: ["Ordena a la defensa con la voz y está atento a los balones a la espalda de los centrales.",
+    "Inicia el juego corto con los centrales abiertos o con el 5. Si el rival presiona arriba, juega largo al delantero.",
+    "Se adelanta hasta el borde del área para cortar los pelotazos a la espalda de la defensa.",
+    "Atento a salir del área si el rival lanza un pase largo a la espalda de nuestra defensa.",
+    "Bajo los palos: ordena la línea, sale a cortar centros y habla con los centrales."],
+  DFC: ["Cuida el centro, delante de su arco. Se mantiene en línea con el otro central, a unos 10 metros.",
+    "Se abre al costado del área para recibir del arquero. Si tiene espacio, conduce hacia adelante y pasa al volante.",
+    "Sube hasta cerca de la mitad de la cancha. Vigila al delantero rival para cortar el contragolpe y da un pase de seguridad atrás.",
+    "Adelanta la línea para achicar espacios y deja al rival en fuera de juego. Corta el pase largo al delantero.",
+    "Defiende el área: marca al delantero, gana el juego aéreo y cubre al lateral cuando éste sale a marcar."],
+  LAT: ["Cuida su banda. No deja solo al extremo rival de su lado.",
+    "Se abre pegado a la línea y sube unos metros para ser una opción de pase por fuera.",
+    "Sube por la banda para dar amplitud y centrar. Si el extremo se mete al medio, él pasa por fuera.",
+    "Presiona al lateral o extremo rival de su lado y cierra el pase a la banda.",
+    "Se cierra hacia el central (que no quede espacio entre ellos). Marca al extremo y no lo deja centrar."],
+  CAR: ["Es dueño de toda la banda: defiende y ataca.",
+    "Se abre bien pegado a la línea y sube a la altura de los volantes.",
+    "Llega hasta el fondo para centrar. Es el que le da el ancho al equipo por su lado.",
+    "Salta a presionar al lateral rival de su banda.",
+    "Baja hasta la línea de defensa: el equipo defiende con cinco atrás."],
+  MCD: ["Es el equilibrio del equipo: se ubica delante de los centrales y tapa el pase por el centro.",
+    "Baja a recibir entre o delante de los centrales, se perfila y gira para jugar hacia adelante.",
+    "Se queda detrás de la jugada como apoyo para recibir atrás y para cortar los contragolpes.",
+    "Cierra el pase al volante rival y gana los rebotes y segundas pelotas.",
+    "Protege a los centrales y cubre al compañero que sale a presionar. Nunca deja el centro vacío."],
+  MC: ["Une la defensa con el ataque por su lado de la cancha.",
+    "Se ofrece entre las líneas rivales o se abre para ayudar al lateral en la salida.",
+    "Llega al borde del área para rematar o dar el último pase. Acompaña siempre la jugada.",
+    "Presiona al volante rival más cercano para que no pueda girar.",
+    "Vuelve a la línea de volantes, cierra el centro y ayuda al lateral de su lado."],
+  MCO: ["Se ubica detrás del delantero, entre la defensa y los volantes rivales.",
+    "Se muestra entre líneas para recibir, girar y jugar hacia adelante.",
+    "Crea el juego: último pase, pared con el 9 y remate de media distancia.",
+    "Presiona al volante central rival para que no pueda armar el juego.",
+    "Baja a la línea de volantes y marca al volante de contención rival."],
+  MB: ["Ocupa su banda en la línea de volantes.",
+    "Se abre y da una opción de pase por fuera, ayudando al lateral.",
+    "Ataca su banda: desborda y centra, o entra en diagonal para rematar.",
+    "Presiona al lateral rival de su lado y cierra el pase hacia adentro.",
+    "Retrocede para ayudar a su lateral: dos contra uno en la banda."],
+  EXT: ["Juega abierto, cerca de la línea, para estirar a la defensa rival.",
+    "Se queda bien abierto y arriba para fijar al lateral rival y dar un pase largo de salida.",
+    "Encara en el uno contra uno: desborda y centra, o entra en diagonal a rematar al segundo palo.",
+    "Presiona al central o lateral rival cerrando el pase hacia adentro.",
+    "Baja para ayudar a su lateral y no deja subir al lateral rival."],
+  DC: ["Es la referencia en ataque: se ubica entre los centrales rivales.",
+    "Pica al espacio para estirar al rival o baja a recibir y descargar con un toque.",
+    "Ataca el área: primer palo, segundo palo o punto penal. Fija a los centrales para abrir espacios.",
+    "Es el primer defensor: presiona al central con pelota y le corta el pase al otro central.",
+    "Queda adelante como salida para el contragolpe, molestando al volante rival."],
+  DC2: ["Acompaña al 9 moviéndose entre líneas.",
+    "Baja a ayudar en la creación o pica a la espalda de la defensa.",
+    "Juega cerca del 9: paredes, desmarques a la espalda de los centrales y remate.",
+    "Presiona junto al 9 a los centrales rivales.",
+    "Baja a cerrar el pase al volante central rival."],
+};
+const rolName = (role, x) => (ROLES[role].lado ? ROLES[role].n + (x < 0.5 ? " izquierdo" : " derecho") : ROLES[role].n);
+function formPos(x, role, ph) {
+  const R = ROLES[role] || ROLES.MC;
+  const X = role === "POR" ? 0.5 : Math.min(0.95, Math.max(0.05, 0.5 + (x - 0.5) * R.w[ph]));
+  return [X, R.y[ph]];
+}
 function applyForm(name, who) {
   const F = FIELDS[doc.field], set = FORMS[doc.field][name], f = fr();
   const add = (team) => {
     const rival = team === "b";
     const tA = rival ? "b" : "a", tG = rival ? "g2" : "gk";
     f.objs = f.objs.filter((o) => !(o.t === "p" && (o.team === tA || o.team === tG)));
-    set.forEach(([x, y, n], i) => {
-      const X = rival ? 1 - x : x, Y = rival ? 1 - y : y;
-      f.objs.push({ id: uid(), t: "p", team: i === 0 ? tG : tA, n, name: "", x: r2(X * F.w), y: r2(Y * F.h) });
+    set.forEach(([x, n, role]) => {
+      let [X, Y] = formPos(x, role, 0);
+      /* Con los dos equipos, cada uno se dibuja en su mitad para que no se mezclen */
+      if (who === "ab") Y = 0.53 + ((Y - 0.33) / (0.955 - 0.33)) * 0.42;
+      if (rival) { X = 1 - X; Y = 1 - Y; }
+      f.objs.push({ id: uid(), t: "p", team: role === "POR" ? tG : tA, n, name: "", role, rn: rolName(role, rival ? 1 - x : x), x: r2(X * F.w), y: r2(Y * F.h) });
     });
   };
   if (who !== "b") add("a");
   if (who !== "a") add("b");
   if (!f.objs.some((o) => o.t === "ball")) {
-    /* balón a los pies del delantero del equipo rojo, listo para dibujar la jugada */
-    const k = fk(doc.field), [x, y] = who === "b" ? [0.5, 0.5] : set.find((e) => e[2] === "9") || set[set.length - 1];
-    f.objs.push({ id: uid(), t: "ball", x: r2(x * F.w + (who === "b" ? 0 : 0.9 * k)), y: r2(y * F.h - (who === "b" ? 0 : 1.1 * k)) });
+    /* balón a los pies del 9 del equipo rojo, listo para dibujar la jugada */
+    const k = fk(doc.field), nueve = f.objs.find((o) => o.t === "p" && o.team === "a" && o.n === "9");
+    if (nueve && who !== "b") f.objs.push({ id: uid(), t: "ball", x: r2(nueve.x + 0.9 * k), y: r2(nueve.y - 1.1 * k) });
+    else f.objs.push({ id: uid(), t: "ball", x: F.w / 2, y: F.h / 2 });
   }
   sel = null; commit(); renderAll();
 }
+/* Plan de juego: 5 pasos animados con la explicación de cada momento y de cada jugador */
+function buildPlan(name) {
+  const field = doc.field, F = FIELDS[field], set = FORMS[field][name], k = fk(field);
+  const names = {};
+  fr().objs.forEach((o) => { if (o.t === "p" && (o.team === "a" || o.team === "gk") && o.name) names[o.n] = o.name; });
+  const pl = set.map(([x, n, role]) => ({ id: uid(), n, role, x, rn: rolName(role, x), name: names[n] || "" }));
+  const ballId = uid(), rivId = uid();
+  const frames = MOMENTOS.map((m, ph) => {
+    const objs = pl.map((p) => { const [X, Y] = formPos(p.x, p.role, ph); return { id: p.id, t: "p", team: p.role === "POR" ? "gk" : "a", n: p.n, name: p.name, role: p.role, rn: p.rn, x: r2(X * F.w), y: r2(Y * F.h) }; });
+    let bx, by;
+    if (ph === 0) { const d = objs.find((o) => o.role === "DC") || objs[objs.length - 1]; bx = d.x + 0.9 * k; by = d.y - 1.1 * k; }
+    else if (ph === 1) { bx = objs[0].x + 1.1 * k; by = objs[0].y - 1.1 * k; }
+    else if (ph === 2) { const w = objs.filter((o) => o.x > F.w * 0.6 && o.role !== "POR").sort((a, b) => a.y - b.y)[0] || objs[objs.length - 1]; bx = w.x - 0.9 * k; by = w.y - 1.1 * k; }
+    else if (ph === 3) { bx = F.w * 0.6; by = F.h * 0.1; }
+    else { bx = F.w * 0.8; by = F.h * 0.5; }
+    objs.push({ id: ballId, t: "ball", x: r2(bx), y: r2(by) });
+    if (ph >= 3) objs.push({ id: rivId, t: "p", team: "b", n: "R", name: "", x: r2(bx - 0.9 * k), y: r2(by + 1.1 * k) });
+    return { objs, lines: [], note: { t: ph === 0 ? `${m.t} · ${name}` : m.t, d: m.d, ph } };
+  });
+  for (let i = 0; i < frames.length - 1; i++) {
+    const A = frames[i], B = frames[i + 1];
+    A.objs.forEach((a) => {
+      if (a.t !== "p" || a.team === "b") return;
+      const b = B.objs.find((o) => o.id === a.id);
+      if (Math.hypot(b.x - a.x, b.y - a.y) > 2.5 * k) A.lines.push({ id: uid(), t: "run", x1: a.x, y1: a.y, x2: b.x, y2: b.y, col: "#ffffff" });
+    });
+  }
+  return { id: uid(), title: `Plan de juego ${name}`, field, frames, cur: 0, exId: null, plan: name };
+}
+
+/* ================= Explicación del paso ================= */
+let capMin = false;
+function renderCap(i = doc.cur) {
+  const c = $("#cap"), f = doc.frames[i], n = f && f.note;
+  if (!n) { c.classList.remove("on"); c.innerHTML = ""; return; }
+  c.classList.add("on"); c.classList.toggle("min", capMin);
+  c.innerHTML = `<div class="cap-h"><b>Paso ${i + 1} de ${doc.frames.length} · ${esc(n.t)}</b><button id="capTog" aria-label="Mostrar u ocultar">${capMin ? "▴" : "▾"}</button></div>
+    <p>${esc(n.d)}</p><div class="cap-btns">${n.ph != null ? `<button id="capAll">Qué hace cada jugador</button>` : ""}<button id="capEd">Editar</button></div>`;
+}
+$("#cap").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "capTog") { capMin = !capMin; renderCap(); render(); }
+  else if (b.id === "capAll") { if (playing) stopPlay(); rolesSheet(); }
+  else if (b.id === "capEd") { if (playing) stopPlay(); noteSheet(); }
+});
 </script>
 <script>
 "use strict";
@@ -1145,7 +1306,7 @@ const LIB_RAW = [
   cons: ["Dejar jugar: pocas detenciones.", "Corregir con preguntas en las pausas."],
   preg: ["¿Qué hicimos bien cuando logramos los 5 pases?"],
   board: () => { const F = FIELDS.f7, s = FORMS.f7["2-3-1"], o = [];
-    s.forEach(([x, y, n], i) => { o.push(P(i ? "a" : "gk", r2(x * F.w), r2(y * F.h), n)); o.push(P(i ? "b" : "g2", r2((1 - x) * F.w), r2((1 - y) * F.h), n)); });
+    s.forEach(([x, n, role], i) => { let [X, Y] = formPos(x, role, 0); Y = 0.53 + ((Y - 0.33) / (0.955 - 0.33)) * 0.42; o.push(P(i ? "a" : "gk", r2(X * F.w), r2(Y * F.h), n)); o.push(P(i ? "b" : "g2", r2((1 - X) * F.w), r2((1 - Y) * F.h), n)); });
     o.push(BL(22.5, 32.5)); return mk("f7", [o]); } },
 
 { id: "l23", nom: "Partido 3 vs 3 + comodín (fútbol 5)", cat: "Juego final", et: ["ini", "for"], jug: "7 + 2 arqueros", esp: "Cancha de baby fútbol", dur: 15, int: "Alta", mat: "2 arcos pequeños, petos, balones",
@@ -1236,13 +1397,26 @@ $("#bForm").addEventListener("click", () => {
     $$("#sheet [data-f]").forEach((b) => (b.onclick = () => { changeField(b.dataset.f); $("#bForm").click(); }));
     return;
   }
-  let who = "a";
+  let who = "a", modo = "plan";
   openSheet(head("Formación · " + FIELDS[doc.field].s) +
-    `<div class="chips" id="fWho"><button class="chip on" data-w="a">Mi equipo (rojo)</button><button class="chip" data-w="b">Rival (azul)</button><button class="chip" data-w="ab">Ambos</button></div>
+    `<div class="chips" id="fModo"><button class="chip on" data-m="plan">Plan de juego explicado</button><button class="chip" data-m="solo">Solo ubicar jugadores</button></div>
+     <p id="fModoTxt" style="font-size:13.5px;color:var(--soft);margin:2px 0 8px">Crea 5 pasos animados (posición base, salida, ataque, presión y repliegue) con la explicación de lo que hace cada jugador. Ideal para mostrarle al equipo.</p>
+     <div class="chips" id="fWho" style="display:none"><button class="chip on" data-w="a">Mi equipo (rojo)</button><button class="chip" data-w="b">Rival (azul)</button><button class="chip" data-w="ab">Ambos</button></div>
      <div class="opts">${Object.keys(set).map((n) => `<button class="opt" data-n="${n}" style="font-size:18px">${n}</button>`).join("")}</div>
-     <p style="font-size:13px;color:var(--soft)">Reemplaza a los jugadores de ese equipo en el paso actual. Después puedes ponerles nombre tocándolos dos veces.</p>`);
+     <p style="font-size:13px;color:var(--soft)">Consejo: si antes le pusiste nombre a tus jugadores, el plan de juego los mantiene según el número.</p>`);
   $$("#fWho .chip").forEach((c) => (c.onclick = () => { who = c.dataset.w; $$("#fWho .chip").forEach((x) => x.classList.toggle("on", x === c)); }));
-  $$("#sheet [data-n]").forEach((b) => (b.onclick = () => { applyForm(b.dataset.n, who); closeSheet(); }));
+  $$("#fModo .chip").forEach((c) => (c.onclick = () => {
+    modo = c.dataset.m; $$("#fModo .chip").forEach((x) => x.classList.toggle("on", x === c));
+    $("#fWho").style.display = modo === "solo" ? "" : "none";
+    $("#fModoTxt").textContent = modo === "plan" ? "Crea 5 pasos animados (posición base, salida, ataque, presión y repliegue) con la explicación de lo que hace cada jugador. Ideal para mostrarle al equipo." : "Pone a los jugadores en su posición base, repartidos en toda la cancha, en el paso actual.";
+  }));
+  $$("#sheet [data-n]").forEach((b) => (b.onclick = () => {
+    closeSheet();
+    if (modo === "solo") { applyForm(b.dataset.n, who); return; }
+    setDoc(buildPlan(b.dataset.n)); capMin = false; renderAll();
+    toast("Plan de juego listo: toca ▶ para verlo o un jugador → Función");
+    setTimeout(play, 500);
+  }));
 });
 
 /* ================= Editar elemento ================= */
@@ -1295,6 +1469,7 @@ $("#btnMenu").addEventListener("click", () => {
     h += it("nueva", "＋", "Nueva pizarra", "Empieza desde cero (puedes volver con Deshacer)") +
       it("guardar", "★", doc.exId ? "Guardar cambios del ejercicio" : "Guardar como ejercicio", "Queda en Ejercicios → Mis ejercicios") +
       it("pdf", "▤", "PDF de la pizarra", "Todos los pasos en una hoja") +
+      it("nota", "✎", fr().note ? "Editar explicación de este paso" : "Escribir explicación de este paso", "Se muestra bajo la cancha y en el PDF") +
       it("lineas", "↗", "Borrar flechas de este paso") +
       it("limpiar", "⌫", "Vaciar este paso");
   }
@@ -1307,6 +1482,7 @@ function menuAct(m) {
   if (m === "nueva") { closeSheet(); const f = doc.field; setDoc(newDoc(f)); toast("Pizarra nueva. Si te equivocaste, toca Deshacer."); }
   else if (m === "guardar") saveAsExercise();
   else if (m === "pdf") { closeSheet(); pdfBoard(); }
+  else if (m === "nota") noteSheet();
   else if (m === "lineas") { fr().lines = []; sel = null; commit(); renderAll(); closeSheet(); }
   else if (m === "limpiar") { fr().objs = []; fr().lines = []; sel = null; commit(); renderAll(); closeSheet(); toast("Paso vacío. Toca Deshacer si fue un error."); }
   else if (m === "plantel") rosterSheet();
@@ -1317,6 +1493,44 @@ function rosterSheet() {
   openSheet(head("Mi plantel") + `<p style="font-size:14px;color:var(--soft);margin-top:0">Escribe un nombre por línea (nombre o apodo corto). Se guardan solo en este teléfono.</p>
     <label class="fld"><textarea id="inRos" rows="10" placeholder="Bruno&#10;Vicho&#10;Roberto">${esc(r.join("\n"))}</textarea></label><button class="btn pri blk" id="okRos">Guardar plantel</button>`);
   $("#okRos").onclick = () => { const v = $("#inRos").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 60); save("pz_roster", v); closeSheet(); toast(`Plantel guardado: ${v.length} jugadores`); };
+}
+
+
+/* ================= Funciones de los jugadores ================= */
+function noteSheet() {
+  const f = fr(), n = f.note || { t: "", d: "" };
+  openSheet(head(`Explicación del paso ${doc.cur + 1}`) + `<label class="fld"><span>Título</span><input id="nT" value="${esc(n.t)}" maxlength="60" placeholder="Ej: Salida desde el arco"></label>
+    <label class="fld"><span>Explicación para el equipo</span><textarea id="nD" rows="5" placeholder="Qué tiene que hacer el equipo en este momento">${esc(n.d)}</textarea></label>
+    <div class="row"><button class="btn pri" id="nOk">Guardar</button>${f.note ? `<button class="btn del" id="nDel">Quitar</button>` : ""}</div>`);
+  $("#nOk").onclick = () => { const t = $("#nT").value.trim(), d = $("#nD").value.trim(); if (!t && !d) { delete f.note; } else f.note = { ...(f.note || {}), t: t || `Paso ${doc.cur + 1}`, d }; commit(); renderAll(); closeSheet(); };
+  if ($("#nDel")) $("#nDel").onclick = () => { delete f.note; commit(); renderAll(); closeSheet(); };
+}
+const colorDe = (o) => (TEAM[o.team] || TEAM.a);
+function jugadoresConRol(f) { return f.objs.filter((o) => o.t === "p" && o.role && ROLE_TXT[o.role] && o.team !== "b" && o.team !== "g2"); }
+function rolesSheet(ph) {
+  const f = fr(); if (ph == null) ph = f.note && f.note.ph != null ? f.note.ph : 0;
+  const lista = jugadoresConRol(f);
+  const draw = () => {
+    $("#rsBody").innerHTML = `<div class="mom on" style="margin-top:0"><b>${esc(MOMENTOS[ph].t)}</b><p>${esc(MOMENTOS[ph].d)}</p></div>` + lista.map((o) => {
+      const c = colorDe(o);
+      return `<div class="jug"><span class="nb" style="background:${c.f};color:${c.t}">${esc(o.n)}</span><div><b>${esc(o.rn || ROLES[o.role].n)}${o.name ? ` <small>· ${esc(o.name)}</small>` : ""}</b><p>${esc(ROLE_TXT[o.role][ph])}</p></div></div>`;
+    }).join("");
+    $$("#rsMom .chip").forEach((c) => c.classList.toggle("on", +c.dataset.p === ph));
+  };
+  openSheet(head("Qué hace cada jugador") + `<div class="chips" id="rsMom">${MOMENTOS.map((m, i) => `<button class="chip" data-p="${i}">${i + 1}. ${m.t.split(":")[0]}</button>`).join("")}</div><div id="rsBody"></div>`, { full: true });
+  draw();
+  $("#rsMom").onclick = (e) => {
+    const b = e.target.closest("[data-p]"); if (!b) return; ph = +b.dataset.p; draw();
+    const idx = doc.frames.findIndex((x) => x.note && x.note.ph === ph); if (idx >= 0) { doc.cur = idx; sel = null; save("pz_doc", doc); lastSnap = JSON.stringify(doc); renderAll(); }
+  };
+}
+function playerSheet(o) {
+  const f = fr(), cur = f.note && f.note.ph != null ? f.note.ph : -1, c = colorDe(o);
+  openSheet(head(`${esc(o.n)} · ${esc(o.rn || ROLES[o.role].n)}`) + (o.name ? `<p style="margin:0 0 6px;font-weight:700">${esc(o.name)}</p>` : "") +
+    `<p style="margin:0 0 4px;color:var(--soft);font-size:14px">${esc(ROLE_TXT[o.role][0])}</p>` +
+    MOMENTOS.slice(1).map((m, i) => `<div class="mom${cur === i + 1 ? " on" : ""}"><b>${i + 2}. ${esc(m.t)}</b><p>${esc(ROLE_TXT[o.role][i + 1])}</p></div>`).join("") +
+    `<div class="row" style="margin-top:10px"><button class="btn" id="psEd">Nombre y número</button><button class="btn pri" data-close>Listo</button></div>`);
+  $("#psEd").onclick = () => openEdit();
 }
 
 /* ================= Guardar como ejercicio ================= */
@@ -1576,7 +1790,7 @@ $("#bShare").addEventListener("click", async () => {
     <button class="menu-it" id="shSave"><span class="mi">★</span><span>${doc.exId ? "Guardar cambios del ejercicio" : "Guardar como ejercicio"}<small>Queda en tu biblioteca</small></span></button>`);
   $("#shImg").onclick = async () => {
     try {
-      const sub = `${FIELDS[doc.field].n}${doc.frames.length > 1 ? ` · Paso ${doc.cur + 1} de ${doc.frames.length}` : ""}`;
+      const sub = `${doc.frames.length > 1 ? `Paso ${doc.cur + 1} de ${doc.frames.length}` : FIELDS[doc.field].n}${fr().note ? " · " + fr().note.t : ""}`;
       const c = await boardCanvas(doc.field, fr(), 1080, doc.title, sub); const b = await toBlob(c);
       deliverFile(b, nombreArchivo(doc.title) + (doc.frames.length > 1 ? ` paso ${doc.cur + 1}` : "") + ".png", "Imagen lista", URL.createObjectURL(b));
     } catch (err) { toast(err.message); }
@@ -1687,7 +1901,42 @@ async function pdfSteps(ctx, y, board) {
     pdf.setFont("helvetica", "bold"); pdf.setFontSize(9); pdf.text(`Paso ${i + 1}`, x, y + h + 4);
   }
 }
+async function pdfPlan(ctx) {
+  /* Una hoja por momento: cancha grande, explicación y lo que hace cada jugador */
+  const { pdf } = ctx;
+  for (let i = 0; i < doc.frames.length; i++) {
+    if (i) { pdf.addPage(); ctx.header(); }
+    const f = doc.frames[i], n = f.note || {}, img = await boardJPEG(doc, i, 900);
+    let y = 31, w = 88, h = (img.h / img.w) * w; if (h > 128) { h = 128; w = (img.w / img.h) * h; }
+    pdf.addImage(img.url, "JPEG", 14, y, w, h);
+    const tx = 14 + w + 7, tw = 196 - tx - 1;
+    let ty = y + 4;
+    pdf.setTextColor(13, 92, 46); pdf.setFont("helvetica", "bold"); pdf.setFontSize(13);
+    let ls = pdf.splitTextToSize(pdfTxt(`Paso ${i + 1}${n.t ? " · " + n.t : ""}`), tw); pdf.text(ls, tx, ty, { lineHeightFactor: 1.18 }); ty += ls.length * 5.6 + 2;
+    pdf.setTextColor(20, 30, 22); pdf.setFont("helvetica", "normal"); pdf.setFontSize(10);
+    if (n.d) { ls = pdf.splitTextToSize(pdfTxt(n.d), tw); pdf.text(ls, tx, ty, { lineHeightFactor: 1.3 }); ty += ls.length * 5.4; }
+    const jug = n.ph != null ? jugadoresConRol(f) : [];
+    if (!jug.length) continue;
+    y = Math.max(y + h, ty) + 8;
+    pdf.setFont("helvetica", "bold"); pdf.setFontSize(11); pdf.setTextColor(13, 92, 46); pdf.text("Qué hace cada jugador", 14, y); y += 5;
+    const colW = 87, mitad = Math.ceil(jug.length / 2);
+    [jug.slice(0, mitad), jug.slice(mitad)].forEach((col, c) => {
+      let cy = y; const cx = 14 + c * (colW + 8);
+      col.forEach((o) => {
+        pdf.setFont("helvetica", "bold"); pdf.setFontSize(9.2); pdf.setTextColor(20, 30, 22);
+        const t1 = pdf.splitTextToSize(pdfTxt(`${o.n} · ${o.rn || ROLES[o.role].n}${o.name ? " (" + o.name + ")" : ""}`), colW - 2); pdf.text(t1, cx, cy + 3.5); cy += t1.length * 4 + 0.6;
+        pdf.setFont("helvetica", "normal"); pdf.setFontSize(9); pdf.setTextColor(60, 72, 64);
+        const t2 = pdf.splitTextToSize(pdfTxt(ROLE_TXT[o.role][n.ph]), colW - 2); pdf.text(t2, cx, cy + 3.5, { lineHeightFactor: 1.2 }); cy += t2.length * 4.4 + 3;
+      });
+    });
+    pdf.setTextColor(20, 30, 22);
+  }
+}
 function pdfBoard() {
+  if (doc.frames.some((f) => f.note)) {
+    makePDF(async () => { const ctx = pdfBase(doc.title, `${FIELDS[doc.field].n}  ·  ${doc.frames.length} pasos`); await pdfPlan(ctx); return ctx.pdf; }, nombreArchivo(doc.title) + ".pdf");
+    return;
+  }
   makePDF(async () => {
     const ctx = pdfBase(doc.title, `${FIELDS[doc.field].n}  ·  ${doc.frames.length} paso${doc.frames.length > 1 ? "s" : ""}`);
     if (doc.frames.length === 1) {
