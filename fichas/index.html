@@ -181,6 +181,14 @@ body.editando .editando-bar{display:flex}
 .oa-ind{display:flex; gap:9px; align-items:flex-start; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; font-size:13.5px; line-height:1.35; color:#33454f; cursor:pointer}
 .oa-ind input{width:20px; height:20px; margin:0; flex:0 0 auto; accent-color:var(--azul)}
 .oa-ind.on{border-color:var(--azul); background:#f1f8fd; color:#1d2a33}
+.oa-ind.propio{border-style:dashed; border-color:#d9a640; background:#fffaf0}
+.oa-ind.propio.on{background:#fff3da; border-style:solid}
+.oa-ind em{font-style:normal; display:inline-block; margin-left:6px; background:#f6e2b3; color:#8a5d00; font-size:11px; font-weight:800; border-radius:999px; padding:1px 7px; vertical-align:1px}
+.oa-ind span{flex:1}
+.oa-borrar{border:0; background:none; width:28px; height:28px; border-radius:50%; color:var(--soft); flex:0 0 auto; margin:-4px -4px 0 0}
+.oa-nuevo{display:flex; gap:8px; margin-top:8px}
+.oa-nuevo .inp{flex:1; min-width:0; min-height:44px; padding:8px 12px; font-size:16px}
+.oa-nuevo .btn{min-height:44px; padding:8px 12px; white-space:nowrap}
 .oa-chip .oa-n{display:block; color:var(--azul); font-weight:700; font-size:12px; margin-top:3px}
 .oa-pie{display:flex; align-items:center; gap:10px; justify-content:space-between; padding-top:10px; border-top:1px solid var(--line); flex:0 0 auto}
 .oa-pie span{font-weight:700; color:var(--soft); font-size:14px} .oa-pie .btn{min-width:130px}
@@ -806,7 +814,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.12.1";
+const VERSION_APP = "2.12.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -915,7 +923,7 @@ function pintarOAZona(){
     return;
   }
   z.innerHTML = `<button class="btn sec full" id="btnOA" type="button">🎯 ${st.oas.length ? "Cambiar objetivos (OA)" : "Elegir objetivos del programa (OA)"}</button>
-    ${st.oas.length ? `<div class="oa-elegidos">${st.oas.map((o,i)=>`<div class="oa-chip"><b>${esc(o.c)}</b><span>${esc(o.t.length > 110 ? o.t.slice(0,108) + "…" : o.t)}${o.total ? `<small class="oa-n">${o.elegidos ? `${o.i.length} de ${o.total} indicadores elegidos` : `Todos los indicadores (${o.total})`}</small>` : ""}</span><button type="button" data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}`;
+    ${st.oas.length ? `<div class="oa-elegidos">${st.oas.map((o,i)=>`<div class="oa-chip"><b>${esc(o.c)}</b><span>${esc(o.t.length > 110 ? o.t.slice(0,108) + "…" : o.t)}${o.total ? `<small class="oa-n">${o.elegidos ? `${o.i.length} de ${o.total} indicadores elegidos` : `Todos los indicadores (${o.total})`}${o.propios ? ` · ${o.propios} propio${o.propios===1?"":"s"}` : ""}</small>` : ""}</span><button type="button" data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}`;
   $("#btnOA").onclick = abrirOA;
   z.querySelectorAll("[data-q]").forEach(b=> b.onclick = ()=>{ st.oas.splice(+b.dataset.q, 1); pintarOAZona(); });
 }
@@ -929,30 +937,55 @@ async function abrirOA(){
   const ejes = Array.from(new Set(nv.oas.map(o=>o.e).filter(Boolean)));
   $("#oaEje").innerHTML = `<option value="">Todos los ejes</option>` + ejes.map(e=>`<option>${esc(e)}</option>`).join("");
   $("#oaBus").value = "";
-  const sel = new Set(st.oas.map(o=>o.c));
-  /* indicadores elegidos por OA (índices); vacío = se usan todos */
-  const ind = new Map(st.oas.map(o=>[o.c, new Set(o.isel || [])]));
+  const sel = new Set(st.oas.map(o=>o.c)), abiertos = new Set();
+  /* indicadores elegidos por OA (por texto); vacío = se usan todos */
+  const ind = new Map(st.oas.map(o=>[o.c, new Set(o.elegidos ? o.i : [])]));
   const indDe = (c)=>{ if(!ind.has(c)) ind.set(c, new Set()); return ind.get(c); };
+  /* indicadores propios del profesor, guardados en su cuenta */
+  const clave = (c)=> `${CURR_ARCH[asig]}|${n}|${c}`;
+  const propios = (c)=> (K.kit.indPropios = K.kit.indPropios || []).filter(x=> x.key === clave(c));
+  const todos = (o)=> o.i.map(t=>({t, propio:false})).concat(propios(o.c).map(x=>({t:x.txt, propio:true, id:x.id})));
   const norm = (t)=> String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const pintar = ()=>{
     const eje = $("#oaEje").value, q = norm($("#oaBus").value.trim());
-    const lista = nv.oas.filter(o=> (!eje || o.e === eje) && (!q || norm(o.c + " " + o.t + " " + o.i.join(" ")).includes(q)));
-    $("#oaLista").innerHTML = lista.length ? lista.map(o=>`<div class="oa-it ${sel.has(o.c)?"on":""}" data-c="${esc(o.c)}"><div class="oa-cab"><span class="oa-check"></span><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>
-      ${o.i.length ? (()=>{ const elegidos = indDe(o.c), n = elegidos.size;
-        return `<details ${n ? "open" : ""}><summary>Indicadores de evaluación (${n ? n + " de " + o.i.length + " elegidos" : o.i.length})</summary>
-        <p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan todos.</p>
-        <div class="oa-inds">${o.i.map((x,k)=>`<label class="oa-ind ${elegidos.has(k)?"on":""}"><input type="checkbox" data-ind="${k}" ${elegidos.has(k)?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div></details>`; })() : `<p class="oa-ayuda" style="margin-top:6px">Este OA no trae indicadores en el programa cargado.</p>`}</div>`).join("") : `<p class="nota">Ningún OA coincide con la búsqueda.</p>`;
+    const lista = nv.oas.filter(o=> (!eje || o.e === eje) && (!q || norm(o.c + " " + o.t + " " + todos(o).map(x=>x.t).join(" ")).includes(q)));
+    $("#oaLista").innerHTML = lista.length ? lista.map(o=>{ const L = todos(o), el = indDe(o.c), ne = L.filter(x=> el.has(x.t)).length, np = L.filter(x=>x.propio).length;
+      const abierto = abiertos.has(o.c) || ne > 0;
+      return `<div class="oa-it ${sel.has(o.c)?"on":""}" data-c="${esc(o.c)}"><div class="oa-cab"><span class="oa-check"></span><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>
+      <details ${abierto ? "open" : ""}><summary>Indicadores de evaluación (${L.length ? (ne ? ne + " de " + L.length + " elegidos" : L.length) : "sin indicadores oficiales"}${np ? ` · ${np} propio${np===1?"":"s"}` : ""})</summary>
+        ${L.length ? `<p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan todos.</p>` : `<p class="oa-ayuda">El programa cargado no trae indicadores para este OA. Puedes escribir los tuyos.</p>`}
+        <div class="oa-inds">${L.map((x,k)=>`<label class="oa-ind ${el.has(x.t)?"on":""} ${x.propio?"propio":""}"><input type="checkbox" data-ind="${k}" ${el.has(x.t)?"checked":""}><span>${esc(x.t)}${x.propio ? `<em>Propio</em>` : ""}</span>${x.propio ? `<button type="button" class="oa-borrar" data-borrar="${x.id}" aria-label="Borrar indicador">✕</button>` : ""}</label>`).join("")}</div>
+        <div class="oa-nuevo"><input class="inp" data-nuevo placeholder="Escribe tu indicador…" enterkeyhint="done"><button type="button" class="btn sec" data-agregar>＋ Agregar</button></div>
+      </details></div>`; }).join("") : `<p class="nota">Ningún OA coincide con la búsqueda.</p>`;
     $("#oaCuenta").textContent = sel.size ? `${sel.size} elegido${sel.size===1?"":"s"}` : "Ninguno elegido";
+    $$("#oaLista details").forEach(dt=> dt.addEventListener("toggle", ()=>{ const c = dt.closest(".oa-it").dataset.c; dt.open ? abiertos.add(c) : abiertos.delete(c); }));
+  };
+  const repintar = ()=>{ const y = $("#oaLista").scrollTop; pintar(); $("#oaLista").scrollTop = y; };
+  const elegirOA = (c)=>{ if(sel.has(c)) return true; if(sel.size >= MAX_OA){ toast(`Máximo ${MAX_OA} OA por ficha`); return false; } sel.add(c); return true; };
+  const agregar = (it)=>{
+    const inp = it.querySelector("[data-nuevo]"), txt = inp.value.trim().replace(/\s+/g, " "); if(!txt){ inp.focus(); return; }
+    const c = it.dataset.c, o = nv.oas.find(x=>x.c === c);
+    if(todos(o).some(x=> norm(x.t) === norm(txt))){ toast("Ese indicador ya está"); return; }
+    K.kit.indPropios.push({id:"ip" + uid(), t:Date.now(), key:clave(c), txt}); guardarKit();
+    abiertos.add(c); if(elegirOA(c)) indDe(c).add(txt); toast("Indicador agregado ✓"); repintar();
   };
   $("#oaEje").onchange = pintar; $("#oaBus").oninput = pintar;
-  $("#oaLista").onchange = e=>{ const cb = e.target.closest("[data-ind]"); if(!cb) return; const c = cb.closest(".oa-it").dataset.c, k = +cb.dataset.ind, el = indDe(c);
-    if(cb.checked){ if(!sel.has(c)){ if(sel.size >= MAX_OA){ cb.checked = false; toast(`Máximo ${MAX_OA} OA por ficha`); return; } sel.add(c); } el.add(k); } else el.delete(k);
-    const y = $("#oaLista").scrollTop; pintar(); $("#oaLista").scrollTop = y; };
-  $("#oaLista").onclick = e=>{ if(e.target.closest("details")) return; const it = e.target.closest(".oa-it"); if(!it) return; const c = it.dataset.c;
-    if(sel.has(c)){ sel.delete(c); indDe(c).clear(); } else { if(sel.size >= MAX_OA){ toast(`Máximo ${MAX_OA} OA por ficha`); return; } sel.add(c); }
-    const y = $("#oaLista").scrollTop; pintar(); $("#oaLista").scrollTop = y; };
-  $("#oaListo").onclick = ()=>{ st.oas = nv.oas.filter(o=> sel.has(o.c)).map(o=>{ const el = Array.from(indDe(o.c)).sort((a,b)=>a-b);
-      return {c:o.c, e:o.e, t:o.t, total:o.i.length, isel:el, elegidos: el.length > 0, i: el.length ? el.map(k=>o.i[k]) : o.i.slice(0,10)}; });
+  $("#oaLista").onchange = e=>{ const cb = e.target.closest("[data-ind]"); if(!cb) return; const it = cb.closest(".oa-it"), c = it.dataset.c, o = nv.oas.find(x=>x.c === c), t = todos(o)[+cb.dataset.ind].t, el = indDe(c);
+    if(cb.checked){ if(!elegirOA(c)){ cb.checked = false; return; } el.add(t); } else el.delete(t);
+    repintar(); };
+  $("#oaLista").onkeydown = e=>{ if(e.key === "Enter" && e.target.matches("[data-nuevo]")){ e.preventDefault(); agregar(e.target.closest(".oa-it")); } };
+  $("#oaLista").onclick = e=>{
+    const bAg = e.target.closest("[data-agregar]"); if(bAg){ agregar(bAg.closest(".oa-it")); return; }
+    const bBo = e.target.closest("[data-borrar]");
+    if(bBo){ e.preventDefault(); const x = (K.kit.indPropios||[]).find(y=>y.id === bBo.dataset.borrar);
+      if(x && confirm("¿Borrar este indicador propio?")){ const c = bBo.closest(".oa-it").dataset.c; indDe(c).delete(x.txt); borrarDelKit("indPropios", x.id); repintar(); } return; }
+    if(e.target.closest("details")) return;
+    const it = e.target.closest(".oa-it"); if(!it) return; const c = it.dataset.c;
+    if(sel.has(c)){ sel.delete(c); indDe(c).clear(); } else if(!elegirOA(c)) return;
+    repintar(); };
+  $("#oaListo").onclick = ()=>{
+    st.oas = nv.oas.filter(o=> sel.has(o.c)).map(o=>{ const L = todos(o), el = indDe(o.c), elegidos = L.filter(x=> el.has(x.t)).map(x=>x.t), np = L.filter(x=>x.propio).length;
+      return {c:o.c, e:o.e, t:o.t, total:L.length, propios:np, elegidos: elegidos.length > 0, i: elegidos.length ? elegidos : o.i.slice(0,10).concat(L.filter(x=>x.propio).map(x=>x.t))}; });
     cerrarVentanas(); pintarOAZona(); };
   pintar(); abrirVentana("#vOA"); $("#oaLista").scrollTop = 0;
 }
@@ -2254,7 +2287,7 @@ async function bajarKit(){
     Object.entries(K.kit.asistencia || {}).forEach(([cid, dias])=>{ asis[cid] = asis[cid] || {}; Object.entries(dias||{}).forEach(([f, r])=>{ if(!asis[cid][f] || (r.t||0) > (asis[cid][f].t||0)) asis[cid][f] = r; }); });
     K.kit.asistencia = asis;
     // pruebas, calendario y entrevistas: se juntan; gana la versión más reciente de cada una
-    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
+    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
       K.kit[k] = Object.values(m).filter(x=>!borradas.has(x.id)); });
     LS.set("fichas", fichas);
   }
@@ -2266,7 +2299,7 @@ async function subirKit(){
   if(!K.sb || !K.user) return false;
   const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[],
     asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[], transcripciones:K.kit.transcripciones||[],
-    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[]};
+    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[]};
   const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
   if(error){ console.warn("kit:", error.message); return false; }
   return true;
