@@ -158,6 +158,7 @@ body.editando .editando-bar{display:flex}
 .pauta-n:first-of-type{margin-top:4px}
 .resp{color:#1e6b49; font-weight:700}
 .oa-zona{margin:-2px 0 12px}
+#temaEt .opc{font-weight:600; color:var(--soft); font-size:.9em}
 .oa-elegidos{display:flex; flex-direction:column; gap:6px; margin-top:8px}
 .oa-chip{display:flex; gap:8px; align-items:flex-start; background:#eaf4fb; border:1px solid #cfe3f0; border-radius:12px; padding:8px 8px 8px 10px; font-size:13.5px; line-height:1.35}
 .oa-chip b{color:var(--azul-oscuro); white-space:nowrap} .oa-chip span{flex:1; color:#33454f}
@@ -593,7 +594,7 @@ body{background:#eaf3f8}
         <label class="campo"><span>Curso</span><select class="inp" id="selCurso"></select></label>
       </div>
       <div id="oaZona" class="oa-zona"></div>
-      <label class="campo"><span>Tema o idea</span>
+      <label class="campo"><span id="temaEt">Tema o idea</span>
         <textarea class="inp" id="txtTema" placeholder="Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física."></textarea>
       </label>
       <div class="fila2">
@@ -814,7 +815,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.12.2";
+const VERSION_APP = "2.12.3";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -916,8 +917,16 @@ async function curriculo(asig){
 }
 const nivelDeCurso = (c)=>{ const m = String(c||"").match(/^(\d)° básico/); return m ? m[1] : null; };
 const MAX_OA = 3;
+/* Con OA elegido el tema pasa a ser opcional: sirve para aterrizar el OA al curso */
+const PH_TEMA = "Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física.";
+function pintarTema(){
+  const con = (st.oas||[]).length > 0, t = $("#txtTema");
+  $("#temaEt").innerHTML = con ? `Tema o idea <small class="opc">(opcional)</small>` : "Tema o idea";
+  t.placeholder = con ? "Ej: usar el circuito del gimnasio, solo pulso en reposo y después del ejercicio, textos cortos." : PH_TEMA;
+}
 function pintarOAZona(){
   const z = $("#oaZona"), asig = $("#selAsig").value, n = nivelDeCurso($("#selCurso").value);
+  pintarTema();
   if(!CURR_ARCH[asig] || !n){
     z.innerHTML = /relig/i.test(asig) ? `<p class="nota" style="margin:0 0 10px">Religión no tiene OA en el currículum nacional: cada credo tiene su propio programa.</p>` : (n ? "" : `<p class="nota" style="margin:0 0 10px">Los OA del programa están disponibles de 1° a 8° básico.</p>`);
     return;
