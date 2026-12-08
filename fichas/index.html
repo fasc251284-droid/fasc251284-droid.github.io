@@ -742,7 +742,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.10.0";
+const VERSION_APP = "2.10.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1443,6 +1443,29 @@ $("#dPdf").onclick = async ()=>{
   finally{ cargando(false); }
 };
 /* Escudo en tamaño liviano para los PDF */
+/* Escudo muy tenue para la marca de agua de los diplomas */
+async function escudoTenue(){
+  if(escudoTenue._v) return escudoTenue._v;
+  const img = new Image(); img.src = "icon-512.png"; await new Promise((r, j)=>{ img.onload = r; img.onerror = j; });
+  const c = document.createElement("canvas"); c.width = c.height = 400; const x = c.getContext("2d");
+  x.globalAlpha = 0.035; x.drawImage(img, 0, 0, 400, 400);
+  return (escudoTenue._v = c.toDataURL("image/png"));
+}
+/* Letras de los diplomas (Cinzel y EB Garamond, licencia OFL), se cargan solo al usarlas */
+async function fuentesDiploma(){
+  if(fuentesDiploma._ok !== undefined) return fuentesDiploma._ok;
+  try{
+    await cargarPdfmake();
+    const arch = ["Cinzel-Regular.ttf","Cinzel-SemiBold.ttf","EBGaramond-Regular.ttf","EBGaramond-Medium.ttf","EBGaramond-MediumItalic.ttf"];
+    const datos = await Promise.all(arch.map(async a=>{ const r = await fetch("fuentes/" + a); if(!r.ok) throw new Error(a); const b = new Uint8Array(await r.arrayBuffer()); let s = ""; for(let i=0;i<b.length;i+=8192) s += String.fromCharCode.apply(null, b.subarray(i, i+8192)); return btoa(s); }));
+    arch.forEach((a,i)=> pdfMake.vfs[a] = datos[i]);
+    pdfMake.fonts = Object.assign({Roboto:{normal:"Roboto-Regular.ttf", bold:"Roboto-Medium.ttf", italics:"Roboto-Italic.ttf", bolditalics:"Roboto-MediumItalic.ttf"}}, pdfMake.fonts || {}, {
+      Cinzel:{normal:"Cinzel-Regular.ttf", bold:"Cinzel-SemiBold.ttf", italics:"Cinzel-Regular.ttf", bolditalics:"Cinzel-SemiBold.ttf"},
+      Garamond:{normal:"EBGaramond-Regular.ttf", bold:"EBGaramond-Medium.ttf", italics:"EBGaramond-MediumItalic.ttf", bolditalics:"EBGaramond-MediumItalic.ttf"}});
+    fuentesDiploma._ok = true;
+  }catch(e){ fuentesDiploma._ok = false; }
+  return fuentesDiploma._ok;
+}
 async function escudoDataURL(){
   if(escudoDataURL._v) return escudoDataURL._v;
   const img = new Image(); img.src = "icon-512.png";
@@ -2736,20 +2759,40 @@ HERR.diplomas = (c)=>{
       s.tit = $("#diT").value; s.mot = $("#diM").value; s.firma2 = $("#diF2").value.trim(); s.cargo2 = $("#diC2").value.trim(); LS.set("diploma", s);
       const lista = Array.from(elegidos).concat($("#diOtros").value.split("\n").map(x=>x.trim()).filter(Boolean));
       if(!lista.length){ toast("Elige al menos un nombre"); return; }
-      let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
-      const firma = (n, cargo)=>({width:"*", stack:[{canvas:[{type:"line", x1:30, y1:0, x2:220, y2:0, lineWidth:0.8}]}, {text:n, bold:true, alignment:"center", margin:[0,4,0,0]}, {text:cargo, fontSize:10, alignment:"center", color:"#444"}]});
-      const content = lista.map((n, i)=>({stack:[
-        escudo ? {image:escudo, width:84, alignment:"center", margin:[0,34,0,6]} : {text:"", margin:[0,40,0,0]},
-        {text:"Colegio Juan Pablo Segundo · Los Lagos", alignment:"center", fontSize:11, color:"#1f7fb0", bold:true},
-        {text:sinEmoji(s.tit).toUpperCase(), alignment:"center", fontSize:32, bold:true, color:"#0f3a52", margin:[0,22,0,16], characterSpacing:1},
-        {text:"Se otorga el presente diploma a", alignment:"center", fontSize:13, color:"#444"},
-        {text:n, alignment:"center", fontSize:36, bold:true, color:"#e0980f", margin:[0,12,0,16]},
-        {text:sinEmoji(s.mot), alignment:"center", fontSize:15, margin:[60,0,60,62]},
-        {columns: s.firma2 ? [firma("Felipe Sanhueza Cárdenas", "Profesor de Educación Física y Salud"), firma(s.firma2, s.cargo2)] : [{width:"*", text:""}, firma("Felipe Sanhueza Cárdenas", "Profesor de Educación Física y Salud"), {width:"*", text:""}]},
-        {text:$("#diFe").value, alignment:"center", fontSize:11, color:"#555", margin:[0,26,0,0]}
-      ], pageBreak: i ? "before" : undefined}));
-      await hacerPDF({pageOrientation:"landscape", pageMargins:[50,40,50,40],
-        background:()=>({canvas:[{type:"rect", x:18, y:18, w:756, h:576, lineWidth:6, lineColor:"#1f7fb0"}, {type:"rect", x:30, y:30, w:732, h:552, lineWidth:1.5, lineColor:"#e0980f"}]}),
+      let escudo = null, marca = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); marca = await escudoTenue(); }catch(e){} }
+      const F = await fuentesDiploma(), TIT = F ? "Cinzel" : "Roboto", SER = F ? "Garamond" : "Roboto";
+      const NAVY = "#123b52", ORO = "#b08d3c", GRIS = "#56646d";
+      const W = 792, H = 612, prof = String(ajustes.enc4||"Felipe Sanhueza Cárdenas").replace(/^Profesor:\s*/i,"").replace(/\.$/,"");
+      const tit = sinEmoji(s.tit).trim().toUpperCase(), tamTit = tit.length <= 22 ? 34 : tit.length <= 30 ? 28 : 23;
+      const firma = (n, cargo)=>({width:"*", stack:[{canvas:[{type:"line", x1:25, y1:0, x2:205, y2:0, lineWidth:0.7, lineColor:"#6b7a83"}]},
+        {text:n, font:SER, bold:true, fontSize:12.5, color:"#1d2a33", alignment:"center", margin:[0,5,0,0]}, {text:cargo, font:SER, fontSize:10.5, color:GRIS, alignment:"center"}], margin:[0,0,0,0]});
+      const adorno = (ancho)=>({svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="12" viewBox="0 0 ${ancho} 12"><line x1="0" y1="6" x2="${ancho/2-14}" y2="6" stroke="${ORO}" stroke-width="0.8"/><line x1="${ancho/2+14}" y1="6" x2="${ancho}" y2="6" stroke="${ORO}" stroke-width="0.8"/><polygon points="${ancho/2},1 ${ancho/2+5},6 ${ancho/2},11 ${ancho/2-5},6" fill="${ORO}"/><circle cx="${ancho/2-10}" cy="6" r="1.4" fill="${ORO}"/><circle cx="${ancho/2+10}" cy="6" r="1.4" fill="${ORO}"/></svg>`, width:ancho, alignment:"center"});
+      /* marco: línea azul, filete dorado y esquinas con rombo */
+      const esquina = (x, y, sx, sy)=>[
+        {type:"polyline", lineWidth:0.9, lineColor:ORO, points:[{x:x, y:y+sy*26}, {x:x, y:y}, {x:x+sx*26, y:y}]},
+        {type:"polyline", closePath:true, color:ORO, lineColor:ORO, points:[{x:x+sx*7, y:y+sy*2}, {x:x+sx*12, y:y+sy*7}, {x:x+sx*7, y:y+sy*12}, {x:x+sx*2, y:y+sy*7}]}];
+      const fondo = ()=>[
+        marca ? {image:marca, width:330, absolutePosition:{x:(W-330)/2, y:(H-330)/2 + 18}} : "",
+        {canvas:[
+          {type:"rect", x:22, y:22, w:W-44, h:H-44, lineWidth:1.6, lineColor:NAVY},
+          {type:"rect", x:29, y:29, w:W-58, h:H-58, lineWidth:0.5, lineColor:ORO},
+          ...esquina(36, 36, 1, 1), ...esquina(W-36, 36, -1, 1), ...esquina(36, H-36, 1, -1), ...esquina(W-36, H-36, -1, -1)]}];
+      const content = lista.map((n, i)=>{ const nom = n.trim(), tamN = nom.length <= 26 ? 40 : nom.length <= 34 ? 34 : 29;
+        return {stack:[
+          escudo ? {image:escudo, width:72, alignment:"center", margin:[0,4,0,8]} : {text:"", margin:[0,36,0,0]},
+          {text:"COLEGIO JUAN PABLO SEGUNDO", font:TIT, fontSize:10.5, characterSpacing:3, color:"#2b7fae", alignment:"center"},
+          {text:"Los Lagos · Región de Los Ríos", font:SER, fontSize:10.5, color:GRIS, alignment:"center", margin:[0,1,0,0]},
+          {text:tit, font:TIT, bold:true, fontSize:tamTit, characterSpacing:2.5, color:NAVY, alignment:"center", margin:[0,18,0,6]},
+          adorno(230),
+          {text:"Se otorga el presente diploma a", font:SER, fontSize:14, color:GRIS, alignment:"center", margin:[0,16,0,2]},
+          {text:nom, font:SER, italics:true, fontSize:tamN, color:NAVY, alignment:"center"},
+          {canvas:[{type:"line", x1:(W-100-340)/2, y1:2, x2:(W-100+340)/2, y2:2, lineWidth:0.6, lineColor:ORO}], margin:[0,0,0,12]},
+          {text:sinEmoji(s.mot), font:SER, fontSize:15.5, lineHeight:1.25, color:"#1d2a33", alignment:"center", margin:[70,0,70,0]},
+          {columns: s.firma2 ? [firma(prof, "Profesor de Educación Física y Salud"), firma(s.firma2, s.cargo2)] : [{width:"*", text:""}, firma(prof, "Profesor de Educación Física y Salud"), {width:"*", text:""}],
+            absolutePosition:{x:50, y:H-142}},
+          {text:$("#diFe").value, font:SER, italics:true, fontSize:11.5, color:GRIS, alignment:"center", absolutePosition:{x:0, y:H-72}}
+        ], pageBreak: i ? "before" : undefined}; });
+      await hacerPDF({pageOrientation:"landscape", pageMargins:[50,44,50,40], background:fondo,
         content}, `Diplomas ${s.tit}`);
     };
   };
