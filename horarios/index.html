@@ -174,6 +174,11 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .bloq button{border:1px solid var(--line); background:#fff; border-radius:8px; min-height:34px; font-size:12px}
 .bloq button.no{background:var(--mal-claro); border-color:#e8b3ad; color:var(--mal); font-weight:700}
 .bloq button:disabled{background:#eef2f4; border-color:#eef2f4}
+.bloq button.fuera{background:#eef2f4; border-color:#eef2f4; color:#9fb1bc; pointer-events:none}
+.dias-doc{display:flex; gap:6px}
+.dias-doc button{flex:1; min-height:44px; border:1.5px solid var(--line); background:#fff; border-radius:10px; font-weight:700; font-size:14px; color:var(--soft)}
+.dias-doc button.on{background:var(--azul, #1f7fb0); border-color:var(--azul, #1f7fb0); color:#fff}
+.consejo{background:#fff3d6; border:1.5px dashed #e0a92c; color:#8a5d00; border-radius:8px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center; padding:4px; z-index:1}
 .choque{background:var(--mal-claro); border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:14px; color:#7d241c}
 .choque b{display:block; margin-bottom:2px}
 .choque .btn{margin-top:8px; padding:6px 12px; min-height:36px; font-size:13.5px}
@@ -263,6 +268,10 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
       <div id="resJornada" class="nota" style="margin:0"></div>
     </div>
     <div class="tarjeta">
+      <h3>Guardar en la nube</h3>
+      <div id="nubeCaja"></div>
+    </div>
+    <div class="tarjeta">
       <h3>Respaldo</h3>
       <div class="opc">
         <button class="btn lin" onclick="descargarRespaldo()">Descargar respaldo (archivo)<small>Guárdalo en Drive o envíalo a otro equipo.</small></button>
@@ -305,7 +314,7 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 </nav>
 
 <script>
-const VERSION_APP = "1.2.0";
+const VERSION_APP = "1.3.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -340,7 +349,7 @@ function toast(t, ms=2600){ $$(".toast").forEach(x=>x.remove()); const d=documen
 function hoy(){ const d=new Date(); return String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear(); }
 
 /* ================= Datos ================= */
-function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(S)); }catch(e){ toast("No se pudo guardar en este equipo"); } }
+function guardar(){ S._editado = Date.now(); try{ localStorage.setItem(CLAVE, JSON.stringify(S)); }catch(e){ toast("No se pudo guardar en este equipo"); } if(typeof subirNubePronto === "function") subirNubePronto(); }
 function cargar(){
   try{ const t=localStorage.getItem(CLAVE); if(t){ S=normalizar(JSON.parse(t)); return true; } }catch(e){}
   return false;
@@ -352,7 +361,8 @@ function normalizar(o){
   if(!s.jornadaJP2){
     s.horas = JORNADA_JP2.map(h=>({...h})); s.diaHoras = [8,8,8,8,8]; s.jornadaJP2 = 1; s._jornadaNueva = true;
   }
-  s.docentes.forEach(d=>{ d.bloqueos ??= []; d.contrato = +d.contrato || 44; });
+  s.docentes.forEach(d=>{ d.bloqueos ??= []; d.contrato = +d.contrato || 44; if(!Array.isArray(d.dias) || d.dias.length!==5) d.dias=[1,1,1,1,1]; });
+  s.consejo ??= [];
   s.cargas.forEach(c=>{ c.horas=+c.horas||0; c.horasCo=+c.horasCo||0; });
   return s;
 }
@@ -392,13 +402,16 @@ function cargaDe(L){ if(!_cargaIdx){ _cargaIdx={}; S.cargas.forEach(c=>_cargaIdx
 function tocarCargas(){ _cargaIdx=null; }
 const nombreDoc = id => docente(id)?.nombre || "Sin docente";
 function docentesDe(L){ const c=cargaDe(L); const r=[]; if(c?.docenteId) r.push(c.docenteId); if(L.co && c?.coId && c.coId!==c.docenteId) r.push(c.coId); return r; }
-const totalSlots = () => S.diaHoras.reduce((a,b)=>a+b,0);
-const activa = (d,h) => h < (S.diaHoras[d]||0) && h < S.horas.length;
+const enConsejo = (d,h) => (S.consejo||[]).some(c=>c.d===d && h>=c.h && h<c.h+c.len);
+const activa = (d,h) => h < (S.diaHoras[d]||0) && h < S.horas.length && !enConsejo(d,h);
+const totalSlots = () => { let n=0; for(let d=0;d<5;d++) for(let h=0;h<S.horas.length;h++) if(activa(d,h)) n++; return n; };
+/* Tramos (bloques entre pausas) de la jornada: [{h, len, ini, fin}] */
+function tramos(){ const r=[]; let ini=0; S.horas.forEach((x,h)=>{ if(x.pausa || h===S.horas.length-1){ r.push({h:ini, len:h-ini+1, ini:S.horas[ini].ini, fin:x.fin}); ini=h+1; } }); return r; }
 function cabe(d,h,len){
   for(let k=0;k<len;k++){ if(!activa(d,h+k)) return false; if(k>0 && S.horas[h+k-1].pausa) return false; }
   return true;
 }
-const bloq = (t,d,h) => docente(t)?.bloqueos.includes(d+"-"+h);
+const bloq = (t,d,h) => { const x=docente(t); return !!x && ((x.dias && !x.dias[d]) || x.bloqueos.includes(d+"-"+h)); };
 function rango(d,h,len){ const a=S.horas[h], b=S.horas[Math.min(h+len-1,S.horas.length-1)]; return `${DIAS[d].toLowerCase()} ${a?.ini||""}–${b?.fin||""}`; }
 function pareja(h){ // la otra hora del mismo tramo de 2 (entre pausas)
   let ini=h; while(ini>0 && !S.horas[ini-1].pausa) ini--;
@@ -567,6 +580,9 @@ function avisos(){
     if(!ef.length) res.push({tipo:"Falta Ed. Física", texto:`${cu.nombre} no tiene Ed. Física y Salud (son ${HORAS_EF} h a la semana).`, ids:[], cursoId:cu.id});
     for(const c of ef){ const dias=[...new Set(S.lecciones.filter(L=>L.cargaId===c.id && L.d!=null).map(L=>L.d))].sort();
       for(let i=1;i<dias.length;i++) if(dias[i]-dias[i-1]===1) res.push({tipo:"Ed. Física en días seguidos", texto:`${cu.nombre}: Ed. Física el ${DIAS[dias[i-1]].toLowerCase()} y el ${DIAS[dias[i]].toLowerCase()}. Conviene dejar un día entre medio.`, ids:[], cursoId:cu.id}); } }
+  for(const t of S.docentes){ const hrs=horasDocente(t.id); if(!hrs) continue; let disp=0;
+    for(let d=0;d<5;d++) for(let h=0;h<S.horas.length;h++) if(activa(d,h) && !bloq(t.id,d,h)) disp++;
+    if(hrs>disp) res.push({tipo:"Docente sin horas suficientes", texto:`${t.nombre} tiene ${hrs} h de clases pero solo ${disp} h disponibles en los días que viene.`, ids:[], cursoId:S.cargas.find(c=>c.docenteId===t.id)?.cursoId||null}); }
   for(const k in porDia){ const arr=porDia[k], h=arr.reduce((a,L)=>a+L.len,0); if(h<=2) continue; const c=cargaDe(arr[0]);
     res.push({tipo:"Mucha carga de una asignatura en un día", texto:`${curso(c.cursoId)?.nombre} tiene ${h} horas de ${c.asig} el ${DIAS[arr[0].d].toLowerCase()}.`, ids:arr.map(L=>L.id), cursoId:c.cursoId}); }
   return res;
@@ -678,6 +694,7 @@ function grillaHTML(lecs){
     if(e) cls+= e.mal?" dest-mal":" dest-ok";
     html+=`<div class="${cls}" data-d="${d}" data-h="${e?e.h:h}" style="grid-row:${filaDe[h]};grid-column:${d+2}"></div>`;
   }
+  (S.consejo||[]).forEach(c=>{ if(c.h<nH) html+=`<div class="consejo" style="grid-row:${filaDe[c.h]} / span ${Math.min(c.len,nH-c.h)};grid-column:${c.d+2}">Consejo de profesores</div>`; });
   const idsChoque=new Set(); (UI.conf||[]).forEach(c=>c.ids.forEach(i=>idsChoque.add(i)));
   for(const M of lecs){
     if(M.h>=nH) continue;
@@ -810,13 +827,15 @@ function renderDatos(){
     return `<button class="item" onclick="editarCargas('${c.id}')"><div class="t"><b>${esc(c.nombre)}</b><span>${esc(c.sala||"")} · ${n} asignaturas</span></div><span class="tag ${h===tot?"ok":"mal"}">${h}/${tot} h</span>${flecha}</button>`; }).join("")
     : `<div class="vacio">Sin cursos todavía.</div>`;
   $("#listaDocentes").innerHTML = S.docentes.length ? S.docentes.map(d=>{ const h=horasDocente(d.id), mx=maxPed(d.contrato), nb=d.bloqueos.length;
-    return `<button class="item" onclick="editarDocente('${d.id}')"><div class="t"><b>${esc(d.nombre)}</b><span>${d.contrato} h contrato${nb?" · "+nb+" h no disponible":""}</span></div><span class="tag ${h>mx?"mal":""}">${h} h</span>${flecha}</button>`; }).join("")
+    return `<button class="item" onclick="editarDocente('${d.id}')"><div class="t"><b>${esc(d.nombre)}</b><span>${d.contrato} h contrato${d.dias && d.dias.some(x=>!x) ? " · viene "+DIAS_C.filter((_,i)=>d.dias[i]).join(", ") : ""}${nb?" · "+nb+" h no disponible":""}</span></div><span class="tag ${h>mx?"mal":""}">${h} h</span>${flecha}</button>`; }).join("")
     : `<div class="vacio">Sin docentes todavía.</div>`;
   $("#listaSalas").innerHTML = S.salas.map(s=>{ const n=S.cargas.filter(c=>c.salaId===s.id).reduce((a,c)=>a+c.horas,0);
     return `<button class="item" onclick="editarSala('${s.id}')"><div class="t"><b>${esc(s.nombre)}</b><span>${n} h a la semana</span></div>${flecha}</button>`; }).join("") || `<div class="vacio">Sin salas especiales.</div>`;
   $("#resJornada").innerHTML = `Año ${S.anio} · ${S.horas.length} horas pedagógicas por día · ${tot} h semanales<br>`+
-    DIAS_C.map((d,i)=>`${d}: ${S.horas[0]?.ini||""}–${S.horas[S.diaHoras[i]-1]?.fin||"—"}`).join(" · ");
+    DIAS_C.map((d,i)=>`${d}: ${S.horas[0]?.ini||""}–${S.horas[S.diaHoras[i]-1]?.fin||"—"}`).join(" · ") +
+    ((S.consejo||[]).length ? `<br>Consejo de profesores: ${DIAS[S.consejo[0].d].toLowerCase()} ${S.horas[S.consejo[0].h]?.ini}–${S.horas[S.consejo[0].h+S.consejo[0].len-1]?.fin} (sin clases)` : "");
   $("#verApp").textContent = "Versión "+VERSION_APP;
+  pintarNube();
 }
 const optsDoc = (sel,vacio="Sin docente") => `<option value="">${vacio}</option>`+S.docentes.map(d=>`<option value="${d.id}" ${d.id===sel?"selected":""}>${esc(d.nombre)}</option>`).join("");
 const optsSala = sel => `<option value="">Sala del curso</option>`+S.salas.map(s=>`<option value="${s.id}" ${s.id===sel?"selected":""}>${esc(s.nombre)}</option>`).join("");
@@ -871,20 +890,25 @@ function editarCargas(cursoId){
 }
 function editarDocente(id){
   const d=id?docente(id):{nombre:"",contrato:44,bloqueos:[]};
-  let bl=new Set(d.bloqueos);
+  let bl=new Set(d.bloqueos); const dias=(d.dias||[1,1,1,1,1]).slice();
   const nH=S.horas.length;
   let grid=`<div class="bloq"><div></div>${DIAS_C.map(x=>`<div><b>${x}</b></div>`).join("")}`;
   for(let h=0;h<nH;h++){ grid+=`<div>${S.horas[h].ini}</div>`; for(let dd=0;dd<5;dd++){ const k=dd+"-"+h; grid+=`<button type="button" data-k="${k}" class="${bl.has(k)&&activa(dd,h)?"no":""}" ${activa(dd,h)?"":"disabled"}>${bl.has(k)&&activa(dd,h)?"No":""}</button>`; } }
   grid+="</div>";
   hoja(id?"Editar docente":"Nuevo docente", `<label class="campo">Nombre (como aparecerá en el horario)<input class="in" id="fNom" value="${esc(d.nombre)}" placeholder="Ej: R. Díaz"></label>
     <label class="campo">Horas de contrato (cronológicas)<input class="in" id="fCon" type="text" inputmode="decimal" value="${String(d.contrato).replace(".",",")}"></label>
-    <h3 style="margin-top:6px">Disponibilidad</h3><p class="nota" style="margin-top:0">Toca las horas en que <b>no</b> puede hacer clases (otro colegio, permiso, etc.).</p>${grid}`,
+    <h3 style="margin-top:6px">Días que viene al colegio</h3><p class="nota" style="margin-top:0">Sus clases se ubican solo en estos días.</p>
+    <div class="dias-doc" id="fDias">${DIAS_C.map((x,i)=>`<button type="button" data-d="${i}" class="${dias[i]?"on":""}">${x}</button>`).join("")}</div>
+    <h3 style="margin-top:12px">Horas no disponibles</h3><p class="nota" style="margin-top:0">Dentro de esos días, toca las horas en que <b>no</b> puede hacer clases (otro colegio, permiso, etc.).</p>${grid}`,
     [...(id?[{t:"Eliminar",cls:"mal",fn:()=>{ if(!confirm("¿Eliminar a "+d.nombre+"? Sus asignaturas quedarán sin docente.")) return false;
         S.docentes=S.docentes.filter(x=>x.id!==id); S.cargas.forEach(c=>{ if(c.docenteId===id) c.docenteId=null; if(c.coId===id){ c.coId=null; c.horasCo=0; } }); sincronizarLecciones(); guardar(); render(); }}]:[]),
      {t:"Guardar",cls:"pri",fn:ov=>{ const n=$("#fNom",ov).value.trim(); if(!n){ toast("Escribe el nombre"); return false; }
-        const datos={nombre:n, contrato:Math.max(1,Math.min(44,Math.round((+String($("#fCon",ov).value).replace(",",".")||44)*2)/2)), bloqueos:[...bl]};
+        const datos={nombre:n, contrato:Math.max(1,Math.min(44,Math.round((+String($("#fCon",ov).value).replace(",",".")||44)*2)/2)), bloqueos:[...bl], dias:dias.slice()};
         if(id) Object.assign(d,datos); else S.docentes.push({id:uid(),...datos}); guardar(); render(); }}],
-    ov=>$$(".bloq button",ov).forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(bl.has(k)) bl.delete(k); else bl.add(k); b.classList.toggle("no",bl.has(k)); b.textContent=bl.has(k)?"No":""; }));
+    ov=>{ $$(".bloq button",ov).forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(bl.has(k)) bl.delete(k); else bl.add(k); b.classList.toggle("no",bl.has(k)); b.textContent=bl.has(k)?"No":""; });
+      const pintarCols=()=>$$(".bloq button",ov).forEach(b=>{ const dd=+b.dataset.k.split("-")[0]; b.classList.toggle("fuera", !dias[dd]); });
+      $$("#fDias button",ov).forEach(b=>b.onclick=()=>{ const i=+b.dataset.d; dias[i]=dias[i]?0:1; if(!dias.some(Boolean)){ dias[i]=1; toast("Debe venir al menos un día"); } b.classList.toggle("on",!!dias[i]); pintarCols(); });
+      pintarCols(); });
 }
 function editarSala(id){
   const s=id?sala(id):{nombre:""};
@@ -904,6 +928,10 @@ function editarJornada(){
     <div class="dos"><button class="btn lin" type="button" id="jMas">+ Hora</button><button class="btn lin" type="button" id="jMenos">− Última hora</button></div>
     <button class="btn lin" type="button" id="jColegio" style="width:100%; margin-top:8px">Usar jornada del colegio (9:00 a 16:15)</button>
     <h3 style="margin-top:14px">Horas por día</h3><div class="dos">${dias}</div>
+    <h3 style="margin-top:14px">Consejo de profesores</h3>
+    <p class="nota" style="margin-top:0">Ese bloque queda sin clases para todos los cursos y docentes.</p>
+    <div class="dos"><label class="campo">Día<select class="in" id="jConD"><option value="">Sin consejo en la jornada</option>${DIAS.map((x,i)=>`<option value="${i}" ${(S.consejo||[])[0]?.d===i?"selected":""}>${x}</option>`).join("")}</select></label>
+      <label class="campo">Bloque<select class="in" id="jConH">${tramos().map((t,i)=>`<option value="${t.h}" ${(S.consejo||[])[0]?.h===t.h?"selected":""}>${i+1}° bloque · ${t.ini}–${t.fin}</option>`).join("")}</select></label></div>
     <h3 style="margin-top:14px">Reglas del generador</h3>
     <label class="campo" style="display:flex; gap:10px; align-items:flex-start"><input type="checkbox" id="jExig" ${S.reglas?.exigentesTemprano?"checked":""} style="width:22px; height:22px; margin-top:2px">
       <span>Dejar Matemática, Lenguaje, Ciencias, Historia e Inglés fuera del último bloque (14:45–16:15) cuando se pueda</span></label>
@@ -914,6 +942,8 @@ function editarJornada(){
       if(S.horas.length) S.horas[S.horas.length-1].pausa="";
       S.diaHoras=$$(".j-dia",ov).map(s=>Math.min(+s.value,S.horas.length));
       S.reglas = Object.assign(S.reglas||{}, {exigentesTemprano: $("#jExig",ov).checked});
+      const cd=$("#jConD",ov).value, ch=+$("#jConH",ov).value, tr=tramos().find(t=>t.h===ch);
+      S.consejo = cd==="" || !tr ? [] : [{d:+cd, h:tr.h, len:tr.len}];
       guardar(); render(); if((UI.conf||[]).length) toast("Revisa: hay clases fuera de la nueva jornada. Usa 'Generar horario'.");
     }}],
     ov=>{
@@ -1072,6 +1102,60 @@ $("#tarjetaGrilla").onclick=e=>{
   if(slot && UI.mover){ intentarMover(+slot.dataset.d,+slot.dataset.h); }
 };
 
+/* ================= Nube: guardado en la cuenta de Evaluaciones EF =================
+   El horario completo se guarda en la tabla de Evaluaciones EF (fila "horarios-jp2"
+   del mismo usuario). Así se ve igual en el teléfono y en el computador. */
+const SB_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
+const SB_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
+const SB_TABLA = "evaluaciones_ef", FILA_NUBE = "horarios-jp2";
+const URL_SB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+const NUBE = {sb:null, user:null, estado:"", subiendo:null};
+async function conectarNube(){
+  if(NUBE.sb) return NUBE.sb;
+  await cargarLib(URL_SB, "supabase");
+  NUBE.sb = window.supabase.createClient(SB_URL, SB_KEY, {auth:{persistSession:true, autoRefreshToken:true, storageKey:"sb-horarios-auth"}});
+  const { data } = await NUBE.sb.auth.getSession(); NUBE.user = data?.session?.user || null;
+  return NUBE.sb;
+}
+function estadoNube(t){ NUBE.estado = t; const e=$("#nubeEstado"); if(e) e.textContent = t; }
+async function bajarNube(){
+  if(!NUBE.user) return;
+  const { data, error } = await NUBE.sb.from(SB_TABLA).select("contenido, actualizado").eq("user_id", NUBE.user.id).eq("curso_id", FILA_NUBE).maybeSingle();
+  if(error){ estadoNube("No se pudo leer la nube: " + error.message); return; }
+  const remoto = data?.contenido;
+  if(remoto && (remoto._editado||0) > (S._editado||0)){
+    S = normalizar(remoto); delete S._jornadaNueva; localStorage.setItem(CLAVE, JSON.stringify(S)); sincronizarLecciones(); render();
+    toast("Se cargó el horario guardado en tu cuenta ✓");
+  } else if(!remoto || (S._editado||0) > (remoto._editado||0)) await subirNube();
+  estadoNube("✓ Guardado en tu cuenta · " + new Date().toLocaleTimeString("es-CL",{hour:"2-digit", minute:"2-digit"}));
+}
+async function subirNube(){
+  if(!NUBE.user) return;
+  const { error } = await NUBE.sb.from(SB_TABLA).upsert({user_id:NUBE.user.id, curso_id:FILA_NUBE, contenido:S, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
+  estadoNube(error ? "No se pudo guardar en la nube (queda en este equipo)" : "✓ Guardado en tu cuenta · " + new Date().toLocaleTimeString("es-CL",{hour:"2-digit", minute:"2-digit"}));
+}
+function subirNubePronto(){ if(!NUBE.user) return; estadoNube("Guardando…"); clearTimeout(NUBE.subiendo); NUBE.subiendo = setTimeout(()=>subirNube().catch(()=>{}), 1500); }
+function pintarNube(){
+  const el=$("#nubeCaja"); if(!el) return;
+  if(NUBE.user){
+    el.innerHTML = `<p class="nota" style="margin-top:0">Conectado como <b>${esc(NUBE.user.email)}</b>. El horario se guarda solo en tu cuenta y lo ves igual en cualquier equipo.</p>
+      <p class="nota" id="nubeEstado" style="color:var(--ok)">${esc(NUBE.estado)}</p><button class="btn lin" id="nubeSalir">Cerrar sesión</button>`;
+    $("#nubeSalir").onclick = async ()=>{ await NUBE.sb.auth.signOut(); NUBE.user=null; localStorage.removeItem("horariosCorreo"); pintarNube(); };
+  } else {
+    el.innerHTML = `<p class="nota" style="margin-top:0">Entra con tu cuenta de Evaluaciones EF (mismo correo y contraseña) para guardar el horario en la nube y verlo también en el computador.</p>
+      <label class="campo">Correo<input class="in" id="nCorreo" type="email" autocomplete="username" value="${esc(localStorage.getItem("horariosCorreo")||"sanhueza88@hotmail.com")}"></label>
+      <label class="campo">Contraseña<input class="in" id="nClave" type="password" autocomplete="current-password"></label>
+      <button class="btn pri" id="nEntrar" style="width:100%">Entrar y guardar en la nube</button><p class="nota" id="nErr" style="color:var(--mal)"></p>`;
+    $("#nEntrar").onclick = async ()=>{
+      const b=$("#nEntrar"); b.disabled=true; $("#nErr").textContent="";
+      try{ await conectarNube(); const { data, error } = await NUBE.sb.auth.signInWithPassword({email:$("#nCorreo").value.trim(), password:$("#nClave").value});
+        if(error) throw new Error(/invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message);
+        NUBE.user = data.user; localStorage.setItem("horariosCorreo", $("#nCorreo").value.trim()); await bajarNube(); pintarNube(); toast("Horario conectado a tu cuenta ✓"); }
+      catch(e){ $("#nErr").textContent = e.message || "No se pudo entrar"; } finally{ b.disabled=false; }
+    };
+  }
+}
+
 /* ================= Inicio ================= */
 if(!cargar()){ S=ejemplo(); generar("rehacer"); }
 sincronizarLecciones();
@@ -1083,6 +1167,8 @@ if(S._jornadaNueva){
 }
 render();
 if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(localStorage.getItem("horariosCorreo")) conectarNube().then(()=>{ if(NUBE.user){ bajarNube().catch(()=>{}); pintarNube(); } }).catch(()=>{});
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && NUBE.user) bajarNube().catch(()=>{}); });
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* Caché propia de Horarios. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "horarios-jp2-1.2.0";
+const CACHE = "horarios-jp2-1.3.0";
 const CACHE_LIB = "horarios-jp2-lib-1";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const EXTERNOS = ["cdn.jsdelivr.net"];
