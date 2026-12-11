@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.5";
+const VERSION_APP = "1.9.6";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -356,6 +356,7 @@ function normalizarCurso(d, cursoId) {
     .map((a) => { if (corregirNumeros(a, c.id)) corregidoAlAbrir = true; return Object.assign(a, { filas: juntarRepetidos(a.filas, a.columnas.length) }); }),
     /* Profesor(a) jefe del curso, para los certificados. */
     jefe: String(d.jefe || jefeBase).slice(0, 80),
+    arreglos: Array.isArray(d.arreglos) ? d.arreglos.map(String) : [],
     jefeTitulo: d.jefe ? (d.jefeTitulo === "Profesor jefe" ? "Profesor jefe" : "Profesora jefe") : tituloBase };
 }
 
@@ -444,7 +445,44 @@ function corregirNumeros(a, cursoId) {
 }
 let corregidoAlAbrir = false;
 function aplicarNombresConocidos() {
+  if (aplicarNotasConocidas()) corregidoAlAbrir = true;
   if (corregidoAlAbrir) { corregidoAlAbrir = false; guardar(); }
+}
+/* Notas confirmadas por el profesor con la foto del libro. Se ponen una sola
+   vez (queda anotado en el curso), así después se pueden editar a mano.
+   Van en las mismas columnas que la fila de referencia, que en el libro
+   tiene sus notas en las mismas fechas. */
+const NOTAS_CONOCIDAS = {
+  c5: [{ id: "len-24", asig: /lengua/i, n: 24, notas: [5.2, 6.3, 6.2, 6.6, 6.9], ref: { n: 23, notas: [5.2, 5.0, 4.0, 4.5, 5.5] } }]
+};
+function aplicarNotasConocidas() {
+  const lista = NOTAS_CONOCIDAS[S.cursoId];
+  if (!lista || !S.datos) return false;
+  if (!Array.isArray(S.datos.arreglos)) S.datos.arreglos = [];
+  let cambio = false;
+  lista.forEach((c) => {
+    if (S.datos.arreglos.includes(c.id)) return;
+    const a = S.datos.asignaturas.find((x) => c.asig.test(paraBuscar(x.nombre)) && x.filas.length);
+    if (!a) return;
+    /* Columna donde parten las notas: donde calza la fila de referencia; si no, su primera nota. */
+    const ref = a.filas.find((f) => f.n === c.ref.n);
+    let ini = -1;
+    if (ref) {
+      for (let k = 0; k + c.ref.notas.length <= ref.notas.length && ini < 0; k++)
+        if (c.ref.notas.every((v, j) => ref.notas[k + j] === v)) ini = k;
+      if (ini < 0) ini = ref.notas.findIndex((v) => v !== null);
+    }
+    if (ini < 0) ini = 0;
+    while (a.columnas.length < ini + c.notas.length) { a.columnas.push("N" + (a.columnas.length + 1)); a.filas.forEach((f) => f.notas.push(null)); }
+    let f = a.filas.find((x) => x.n === c.n);
+    if (!f) { f = { n: c.n, nombre: "", notas: [], s1: null, s2: null }; a.filas.push(f); a.filas.sort((x, y) => x.n - y.n); }
+    f.notas = a.columnas.map((_, k) => (k >= ini && k < ini + c.notas.length ? c.notas[k - ini] : null));
+    f.s1 = null; f.s2 = null;
+    corregirNumeros(a, S.cursoId);
+    S.datos.arreglos.push(c.id);
+    cambio = true;
+  });
+  return cambio;
 }
 function nominaLocalEvaluaciones() {
   const d = lsGet("evalef:" + S.cursoId, null);
