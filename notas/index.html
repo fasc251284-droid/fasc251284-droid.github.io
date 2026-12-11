@@ -191,7 +191,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.6.2";
+const VERSION_APP = "1.6.3";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -824,8 +824,8 @@ function vistaAsignatura() {
     <h1>${esc(a.nombre)}</h1>
     <label class="interruptor"><input type="checkbox" data-a="conceptual" ${a.conceptual ? "checked" : ""}> Notas en conceptos (MB, B, S, I)</label>
     ${a.conceptual ? `<p class="sub" style="margin:-4px 0 4px;font-size:14px">Equivalencias: <b>MB</b> 6,0–7,0 · <b>B</b> 5,0–5,9 · <b>S</b> 4,0–4,9 · <b>I</b> 1,0–3,9.
-      Para promediar, las notas con número se usan tal cual y cada concepto vale el centro de su tramo (MB 6,5 · B 5,5 · S 4,5 · I 2,5); el resultado se pasa a concepto con la tabla. No entra en el promedio general.</p>` : ""}
-    ${a.conceptual ? "" : `<label class="interruptor"><input type="checkbox" data-a="promedia" ${a.promedia ? "checked" : ""}> Cuenta para el promedio general</label>`}
+      Para promediar, las notas con número se usan tal cual y cada concepto vale el centro de su tramo (MB 6,5 · B 5,5 · S 4,5 · I 2,5); el resultado se pasa a concepto con la tabla. No entra en el promedio final del estudiante.</p>` : ""}
+    ${a.conceptual ? "" : `<label class="interruptor"><input type="checkbox" data-a="promedia" ${a.promedia ? "checked" : ""}> Cuenta para el promedio final del estudiante</label>`}
     ${a.filas.length ? `
     <div class="metricas">
       <div class="metrica"><b id="m-prom">${num1(p)}</b><span>PROMEDIO CURSO</span></div>
@@ -883,7 +883,7 @@ function vistaAsignatura() {
 function vistaResumen() {
   const { asigs, estudiantes } = resumenCurso();
   if (!asigs.length) return `<div class="tarjeta vacio"><div class="ico">📊</div><h2>Todavía no hay notas</h2>
-    <p class="sub" style="margin:6px 0 14px">Cuando leas la página de alguna asignatura, aquí aparece el promedio de cada estudiante en cada asignatura y su promedio general.</p>
+    <p class="sub" style="margin:6px 0 14px">Cuando leas la página de alguna asignatura, aquí aparece el final de cada estudiante en cada asignatura y su promedio final con todas las asignaturas.</p>
     <button class="btn pri" data-a="ir" data-v="asignaturas">Ir a las asignaturas</button></div>`;
   const generales = estudiantes.map((e) => e.general).filter((x) => x !== null);
   const promCurso = promedio(generales);
@@ -892,9 +892,9 @@ function vistaResumen() {
   return `
   <div class="tarjeta">
     <h1>Promedios de ${esc(cursoActual().nombre)}</h1>
-    <p class="sub">Promedio de cada asignatura y promedio general de cada estudiante.${sinPromediar.length ? ` ${esc(sinPromediar.join(" y "))} no ${sinPromediar.length === 1 ? "entra" : "entran"} en el promedio general.` : ""}</p>
+    <p class="sub">El <b>promedio final</b> de cada estudiante es el promedio de sus finales en todas las asignaturas.${sinPromediar.length ? ` ${esc(sinPromediar.join(" y "))} no ${sinPromediar.length === 1 ? "entra" : "entran"}: por el Decreto 67, ${sinPromediar.length === 1 ? "esa asignatura no incide" : "esas asignaturas no inciden"} en el promedio final.` : ""}</p>
     <div class="metricas">
-      <div class="metrica"><b>${num1(promCurso)}</b><span>PROMEDIO GENERAL</span></div>
+      <div class="metrica"><b>${num1(promCurso)}</b><span>PROMEDIO FINAL CURSO</span></div>
       <div class="metrica"><b>${estudiantes.length}</b><span>ESTUDIANTES</span></div>
       <div class="metrica"><b>${conRojo}</b><span>CON ROJOS</span></div>
     </div>
@@ -902,7 +902,7 @@ function vistaResumen() {
   <div class="envoltura resumen">
     <table>
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
-        <th class="col-rot general-th">GENERAL</th>
+        <th class="col-rot general-th">PROM. FINAL</th>
         ${asigs.map((a) => `<th class="col-rot" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
       <tbody>${estudiantes.map((e) => `<tr><td class="col-n mono">${e.n}</td>
         <td class="izq fija nombre-r">${esc(e.nombre || "N° " + e.n)}</td>
@@ -1068,7 +1068,7 @@ async function descargarExcel() {
   });
   const libro = XLSX.utils.book_new();
   const filas = [[`Promedios · ${curso.nombre} · Colegio Juan Pablo Segundo`], [],
-    ["N°", "Estudiante", ...asigs.map((a) => a.nombre + (a.promedia ? "" : " (no promedia)")), "Promedio general"],
+    ["N°", "Estudiante", ...asigs.map((a) => a.nombre + (a.promedia ? "" : " (no promedia)")), "Promedio final"],
     ...estudiantes.map((e) => [e.n, e.nombre, ...e.proms.map((p) => p ?? ""), e.general ?? ""]), [],
     ["", "Promedio curso", ...asigs.map((a) => promAsig(a) ?? ""), promedio(estudiantes.map((e) => e.general)) ?? ""]];
   const h = XLSX.utils.aoa_to_sheet(filas);
@@ -1136,11 +1136,11 @@ function contenidoDocumento(tipo) {
       archivo: `Promedios-${curso.nivel}basico`,
       linea5: "Promedios por asignatura.",
       titulo: `Promedios de ${curso.nombre}`,
-      cabecera: ["N°", "Estudiante", "Prom. general", ...asigs.map((a) => a.sigla + (a.promedia ? "" : "*"))],
+      cabecera: ["N°", "Estudiante", "Prom. final", ...asigs.map((a) => a.sigla + (a.promedia ? "" : "*"))],
       filas: estudiantes.map((e) => [e.n, e.nombre || "N° " + e.n, e.general, ...e.proms]),
       pie: ["", "Promedio del curso", promedio(estudiantes.map((e) => e.general)), ...asigs.map((a) => promAsig(a))],
       destacada: 2,
-      nota: asigs.map((a) => `${a.sigla}: ${a.nombre}`).join(" · ") + (fuera.length ? ` · * No entra${fuera.length > 1 ? "n" : ""} en el promedio general.` : "")
+      nota: asigs.map((a) => `${a.sigla}: ${a.nombre}`).join(" · ") + (fuera.length ? ` · * No entra${fuera.length > 1 ? "n" : ""} en el promedio final (Decreto 67).` : "")
     };
   }
   const a = asigActual();
