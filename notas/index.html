@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.4";
+const VERSION_APP = "1.9.5";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -974,6 +974,15 @@ function vistaResumen() {
   const promCurso = promedio(generales);
   const conRojo = estudiantes.filter((e) => e.proms.some((p, k) => bajo(p) && asigs[k].promedia)).length;
   const sinPromediar = asigs.filter((a) => !a.promedia).map((a) => a.nombre);
+  /* En el libro el número de lista es el mismo en todas las asignaturas: si a
+     alguien le tocó otro número en una asignatura, esa foto pudo cruzar nombres. */
+  const cruces = [];
+  estudiantes.forEach((e) => {
+    const porN = new Map();
+    e.filas.forEach((f, k) => { if (f) porN.set(f.n, (porN.get(f.n) || []).concat(asigs[k].nombre)); });
+    if (porN.size > 1) cruces.push(`<b>${esc(e.nombre || "Sin nombre")}</b>: ` + [...porN.entries()].sort((x, y) => y[1].length - x[1].length)
+      .map(([n, ls]) => `N° ${n} en ${esc(ls.join(", "))}`).join("; "));
+  });
   return `
   <div class="tarjeta">
     <h1>Promedios de ${esc(cursoActual().nombre)}</h1>
@@ -984,6 +993,7 @@ function vistaResumen() {
       <div class="metrica"><b>${conRojo}</b><span>CON ROJOS</span></div>
     </div>
   </div>
+  ${cruces.length ? `<div class="aviso" style="margin:0 0 12px"><b>Revisa ${cruces.length === 1 ? "este caso" : "estos " + cruces.length + " casos"}:</b> el número de lista no calza entre asignaturas, así que esas notas pueden estar cruzadas con otro estudiante.<ul style="margin:6px 0 0 18px;padding:0">${cruces.slice(0, 12).map((c) => `<li>${c}</li>`).join("")}</ul>${cruces.length > 12 ? `<p style="margin:6px 0 0">…y ${cruces.length - 12} más.</p>` : ""}</div>` : `<p class="aviso" style="margin:0 0 12px;background:#eaf6ee;border-color:#a9d8b8;color:#1d5e33">✓ Cada estudiante tiene el mismo número de lista en todas las asignaturas: no hay notas cruzadas.</p>`}
   ${estudiantes.some((e) => !e.nombre) ? `<p class="aviso" style="margin:0 0 12px"><b>Hay filas sin nombre</b> (por ejemplo "N° ${estudiantes.find((e) => !e.nombre).n}"): alguna foto no traía el nombre y la numeración no calza con las otras asignaturas, así que la app no sabe quién es. Tócala y elige el estudiante para juntarla con sus otras notas.</p>` : ""}
   <div class="envoltura resumen">
     <table>
