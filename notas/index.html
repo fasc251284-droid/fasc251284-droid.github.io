@@ -156,8 +156,9 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
 .previa-cab small{display:block; color:var(--soft); font-size:13px; word-break:break-all}
 .btn-x{flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:0; background:var(--surface-2); font-size:26px; line-height:1; color:var(--ink)}
 .previa-marco{flex:1; overflow:auto; background:#7d8b94; padding:12px; -webkit-overflow-scrolling:touch}
-.previa-caja{margin:0 auto; position:relative; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,.35); background:#fff}
-.hoja{position:absolute; top:0; left:0; transform-origin:0 0; width:816px; min-height:1056px; background:#fff; color:#111; padding:46px 48px;
+.previa-caja{margin:0 auto; position:relative; overflow:hidden}
+.hojas{position:absolute; top:0; left:0; transform-origin:0 0; display:flex; flex-direction:column; gap:24px}
+.hoja{position:relative; box-shadow:0 2px 12px rgba(0,0,0,.35); width:816px; min-height:1056px; background:#fff; color:#111; padding:46px 48px;
   font-family:Roboto,"Helvetica Neue",Arial,sans-serif; box-sizing:border-box}
 .hoja.apaisada{width:1056px; min-height:816px}
 .h-cab{display:flex; gap:8px; align-items:flex-start; margin-bottom:12px}
@@ -191,7 +192,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.6.4";
+const VERSION_APP = "1.7.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -957,11 +958,18 @@ function vistaResumen() {
     </table>
   </div>
   <p class="sub" style="margin:0 4px 12px">${asigs.map((a) => `<b>${esc(a.sigla)}</b> ${esc(a.nombre)}`).join(" · ")}${sinPromediar.length ? " · * no promedia" : ""}</p>
+  <p class="sub" style="margin:0 4px 6px;font-weight:700">Todas las asignaturas en una tabla</p>
   <div class="descargas">
     <button class="btn" data-a="doc" data-f="pdf" data-t="resumen">📄 PDF</button>
     <button class="btn" data-a="doc" data-f="word" data-t="resumen">📝 Word</button>
     <button class="btn" data-a="excel">📊 Excel</button>
-  </div>`;
+  </div>
+  <p class="sub" style="margin:14px 4px 6px;font-weight:700">Cada asignatura en su hoja (todas juntas)</p>
+  <div class="descargas" style="grid-template-columns:1fr 1fr">
+    <button class="btn" data-a="doc" data-f="pdf" data-t="porAsignatura">📄 PDF</button>
+    <button class="btn" data-a="doc" data-f="word" data-t="porAsignatura">📝 Word</button>
+  </div>
+  <p class="sub" style="margin:8px 4px 0;font-size:14px">El Excel también trae una hoja por asignatura, además del resumen.</p>`;
 }
 
 /* Se recalcula solo lo que cambia: repintar todo cerraría el teclado. */
@@ -1203,13 +1211,39 @@ const esNotaCol = (k) => k >= 2;
 const textoCelda = (v, k) => (esNotaCol(k) ? (v === null || v === undefined || v === "" ? "" : num1(v)) : String(v ?? ""));
 const enRojo = (v, k) => esNotaCol(k) && bajo(v);
 
+/* Promedios de una asignatura en su propia hoja: estudiantes con 1° y 2° semestre y final. */
+function contenidoPromediosAsig(a) {
+  const curso = cursoActual(), sem = conSemestres(a);
+  const filas = [...a.filas].sort((x, y) => x.n - y.n);
+  return {
+    linea5: a.nombre + ".",
+    titulo: `Promedios de ${a.nombre} · ${curso.nombre}`,
+    cabecera: ["N°", "Estudiante", ...(sem ? ["1° Semestre", "2° Semestre"] : []), sem ? "Final" : "Promedio"],
+    filas: filas.map((f) => [f.n, nombreFila(f) || "N° " + f.n, ...(sem ? [f.s1, s2De(f, a)] : []), promFinal(f, a)]),
+    pie: ["", "Promedio del curso", ...(sem ? [prom(a, a.filas.map((f) => f.s1)), prom(a, a.filas.map(s2Num))] : []), promAsig(a)],
+    destacada: sem ? 4 : 2,
+    nota: (sem ? "Final: promedio del 1° y el 2° semestre, redondeado a la décima." : "Promedio de las notas de la asignatura.") +
+      (a.conceptual ? " En conceptos: MB 6,0–7,0 · B 5,0–5,9 · S 4,0–4,9 · I 1,0–3,9." : "")
+  };
+}
+/* Un documento puede tener varias hojas: "porAsignatura" deja cada asignatura en la suya. */
+function paginasDocumento(tipo) {
+  const curso = cursoActual();
+  if (tipo === "porAsignatura") {
+    const asigs = S.datos.asignaturas.filter((a) => a.filas.length);
+    return { archivo: `Promedios-por-asignatura-${curso.nivel}basico`, titulo: `Promedios por asignatura · ${curso.nombre}`, paginas: asigs.map(contenidoPromediosAsig) };
+  }
+  const c = contenidoDocumento(tipo);
+  return { archivo: c.archivo, titulo: c.titulo, paginas: [c] };
+}
 async function crearPDF(tipo) {
   await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts);
-  const c = contenidoDocumento(tipo);
-  const nCols = c.cabecera.length;
-  const apaisado = nCols > 11;
-  const AZUL = "#0f3a52", CELESTE = "#1f7fb0";
+  const d = paginasDocumento(tipo);
+  const apaisado = d.paginas.some((c) => c.cabecera.length > 11);
+  const AZUL = "#0f3a52";
   let escudo = null; try { escudo = await escudoPNG(); } catch {}
+  const bloque = (c) => {
+  const nCols = c.cabecera.length;
   const chica = nCols > 14 ? 7.5 : nCols > 10 ? 8.5 : 9.5;
   const anchos = c.cabecera.map((_, k) => (k === 0 ? 18 : k === 1 ? "*" : k === c.destacada ? 40 : 30));
   /* Una celda vacía en pdfmake descuadra la fila: se rellena con un espacio duro. */
@@ -1224,11 +1258,7 @@ async function crearPDF(tipo) {
   if (escudo) cols.push({ image: escudo, width: 42, height: 42 });
   cols.push({ width: "*", margin: [escudo ? 4 : 0, 1, 0, 0], stack: lineasEncabezado(c.linea5).map((l) => ({ text: l, fontSize: 8, lineHeight: 1.08 })) });
   cols.push({ text: fechaHoy(), fontSize: 8, color: "#555", width: 70, alignment: "right" });
-  const doc = {
-    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [36, 34, 36, 40],
-    defaultStyle: { fontSize: 10 },
-    footer: (p, total) => ({ text: `${c.titulo} · página ${p} de ${total}`, fontSize: 7.5, color: "#777", alignment: "center", margin: [0, 12, 0, 0] }),
-    content: [
+  return [
       { columns: cols, columnGap: 6, margin: [0, 0, 0, 10] },
       { text: c.titulo, fontSize: 15, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 10] },
       { table: { headerRows: 1, widths: anchos, body: cuerpo, dontBreakRows: true },
@@ -1236,22 +1266,30 @@ async function crearPDF(tipo) {
           paddingLeft: () => 3, paddingRight: () => 3, paddingTop: () => 3, paddingBottom: () => 3 } },
       c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 8, 0, 0] } : { text: "" },
       { text: "Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", fontSize: 7.5, color: "#666", margin: [0, 4, 0, 0] }
-    ],
-    info: { title: c.titulo, author: "Colegio Juan Pablo Segundo", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
+    ];
+  };
+  const doc = {
+    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [36, 34, 36, 40],
+    defaultStyle: { fontSize: 10 },
+    footer: (p, total) => ({ text: `${d.titulo} · página ${p} de ${total}`, fontSize: 7.5, color: "#777", alignment: "center", margin: [0, 12, 0, 0] }),
+    /* Cada asignatura parte en una hoja nueva. */
+    content: d.paginas.flatMap((c, i) => { const b = bloque(c); if (i > 0) b[0].pageBreak = "before"; return b; }),
+    info: { title: d.titulo, author: "Colegio Juan Pablo Segundo", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
   };
   const blob = await new Promise((res) => window.pdfMake.createPdf(doc).getBlob(res));
-  return { blob: new Blob([blob], { type: "application/pdf" }), nombre: c.archivo + ".pdf" };
+  return { blob: new Blob([blob], { type: "application/pdf" }), nombre: d.archivo + ".pdf" };
 }
 
 async function crearWord(tipo) {
   await cargarScript(LIB.docx);
   const D = window.docx;
-  const c = contenidoDocumento(tipo);
-  const nCols = c.cabecera.length;
-  const apaisado = nCols > 11;
+  const d = paginasDocumento(tipo);
+  const apaisado = d.paginas.some((c) => c.cabecera.length > 11);
   const ANCHO = apaisado ? 14400 : 10800; // carta, márgenes de 720
   const AZUL = "0F3A52";
   let escudo = null; try { escudo = await (await fetch("icon-512.png")).arrayBuffer(); } catch {}
+  const bloque = (c, hojaNueva) => {
+  const nCols = c.cabecera.length;
   const tam = nCols > 14 ? 15 : nCols > 10 ? 17 : 19;
   const T = (text, o = {}) => new D.TextRun(Object.assign({ text: String(text), font: "Arial", size: tam }, o));
   const P = (runs, o = {}) => new D.Paragraph(Object.assign({ children: Array.isArray(runs) ? runs : [runs], spacing: { after: 0 } }, o));
@@ -1293,19 +1331,22 @@ async function crearWord(tipo) {
   ];
   const tabla = new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: anchos, layout: D.TableLayoutType.FIXED, rows: filas });
 
-  const hijos = [encabezado, P(T(""), { spacing: { after: 80 } }),
+  const hijos = [...(hojaNueva ? [P(T(""), { pageBreakBefore: true })] : []), encabezado, P(T(""), { spacing: { after: 80 } }),
     P(T(c.titulo, { bold: true, size: 30, color: AZUL }), { alignment: D.AlignmentType.CENTER, spacing: { after: 160 } }),
     tabla];
   if (c.nota) hijos.push(P(T(c.nota, { size: 15, color: "444444" }), { spacing: { before: 120 } }));
   hijos.push(P(T("Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", { size: 15, color: "666666" }), { spacing: { before: 60 } }));
+  return hijos;
+  };
+  const hijos = d.paginas.flatMap((c, i) => bloque(c, i > 0));
 
   const documento = new D.Document({
-    creator: "Colegio Juan Pablo Segundo", title: c.titulo, description: "",
+    creator: "Colegio Juan Pablo Segundo", title: d.titulo, description: "",
     sections: [{ properties: { page: { size: { width: 12240, height: 15840, orientation: apaisado ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT },
       margin: { top: 720, bottom: 720, left: 720, right: 720 } } }, children: hijos }]
   });
   const blob = await D.Packer.toBlob(documento);
-  return { blob: new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), nombre: c.archivo + ".docx" };
+  return { blob: new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), nombre: d.archivo + ".docx" };
 }
 
 /* En el iPhone se comparte desde un toque nuevo: el permiso para compartir vence en segundos. */
@@ -1332,10 +1373,13 @@ function entregarArchivo(blob, nombre, que) {
    es lo que exige el iPhone. */
 const PREVIA = { formato: "", tipo: "", archivo: null, cargando: false, ampliada: false };
 
+function hojasPreviaHTML(d) {
+  return `<div class="hojas" id="hoja">${d.paginas.map(hojaPreviaHTML).join("")}</div>`;
+}
 function hojaPreviaHTML(c) {
   const apaisado = c.cabecera.length > 11;
   const td = (v, k, pie) => `<td class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}${enRojo(v, k) ? " rojo" : ""}">${esc(textoCelda(v, k))}</td>`;
-  return `<div class="hoja${apaisado ? " apaisada" : ""}" id="hoja">
+  return `<div class="hoja${apaisado ? " apaisada" : ""}">
     <div class="h-cab"><img src="icon-192.png" alt=""><div class="h-lineas">${lineasEncabezado(c.linea5).map(esc).join("<br>")}</div><div class="h-fecha">${fechaHoy()}</div></div>
     <div class="h-titulo">${esc(c.titulo)}</div>
     <table class="h-tabla" style="font-size:${((c.cabecera.length > 14 ? 7.5 : c.cabecera.length > 10 ? 8.5 : 9.5) * 1.333).toFixed(1)}px">
@@ -1363,7 +1407,7 @@ function ajustarHoja() {
 window.addEventListener("resize", ajustarHoja);
 
 async function abrirVistaPrevia(formato, tipo) {
-  const c = contenidoDocumento(tipo);
+  const c = paginasDocumento(tipo);
   const nombreFormato = formato === "pdf" ? "PDF" : "Word";
   Object.assign(PREVIA, { formato, tipo, archivo: null, cargando: true, ampliada: false });
   modal(`
@@ -1371,7 +1415,7 @@ async function abrirVistaPrevia(formato, tipo) {
       <div><b>Vista previa del ${nombreFormato}</b><small>${esc(c.archivo)}.${formato === "pdf" ? "pdf" : "docx"}</small></div>
       <button class="btn-x" data-a="cerrar" aria-label="Cerrar">×</button>
     </div>
-    <div class="previa-marco" id="previa-marco"><div class="previa-caja" id="previa-caja" data-a="previa-zoom">${hojaPreviaHTML(c)}</div></div>
+    <div class="previa-marco" id="previa-marco"><div class="previa-caja" id="previa-caja" data-a="previa-zoom">${hojasPreviaHTML(c)}</div></div>
     <p class="previa-ayuda">Toca la hoja para ampliarla</p>
     <div class="previa-pie">
       ${formato === "word" ? `<p class="sub" style="margin:0 0 8px;font-size:13px">En el Word podrás cambiar cualquier texto o nota después de abrirlo.</p>` : ""}
