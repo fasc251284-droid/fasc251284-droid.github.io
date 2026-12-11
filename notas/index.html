@@ -146,6 +146,8 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
 td.sem,th.sem{background:var(--oro-claro)}
 th.sem{color:#8a5a00}
 input.celda::placeholder{color:#8aa0ad; font-weight:600}
+.sin-nombre{border:1px dashed var(--oro); background:var(--oro-claro); color:#8a5a00; border-radius:8px; padding:6px 10px; font-weight:700; font-size:15px}
+.lista-nombres{max-height:45vh; overflow:auto}
 .descargas{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
 .descargas .btn{padding:10px 6px}
 /* Vista previa del PDF y Word */
@@ -194,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.8.1";
+const VERSION_APP = "1.8.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -945,13 +947,14 @@ function vistaResumen() {
       <div class="metrica"><b>${conRojo}</b><span>CON ROJOS</span></div>
     </div>
   </div>
+  ${estudiantes.some((e) => !e.nombre) ? `<p class="aviso" style="margin:0 0 12px"><b>Hay filas sin nombre</b> (por ejemplo "N° ${estudiantes.find((e) => !e.nombre).n}"): alguna foto no traía el nombre y la numeración no calza con las otras asignaturas, así que la app no sabe quién es. Tócala y elige el estudiante para juntarla con sus otras notas.</p>` : ""}
   <div class="envoltura resumen">
     <table>
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         <th class="col-rot general-th">PROM. FINAL</th>
         ${asigs.map((a) => `<th class="col-rot" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
       <tbody>${estudiantes.map((e) => `<tr><td class="col-n mono">${e.n}</td>
-        <td class="izq fija nombre-r">${esc(e.nombre || "N° " + e.n)}</td>
+        <td class="izq fija nombre-r">${e.nombre ? esc(e.nombre) : `<button class="sin-nombre" data-a="asignar-nombre" data-n="${e.n}">N° ${e.n} ✏️</button>`}</td>
         <td class="general ${bajo(e.general) ? "roja" : ""}">${num1(e.general)}</td>
         ${e.proms.map((p) => `<td class="nota ${bajo(p) ? "roja" : ""}">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr><td></td><td class="izq fija">Promedio curso</td>
@@ -1662,6 +1665,25 @@ document.addEventListener("click", async (evt) => {
   }
   if (a === "aplicar") { aplicarLectura(btn.dataset.modo); return; }
   if (a === "excel") { await descargarExcel(); return; }
+  if (a === "asignar-nombre") {
+    /* Filas sin nombre con ese número: se les pone el nombre y el resumen las junta con el resto. */
+    const n = +btn.dataset.n;
+    const enAsig = S.datos.asignaturas.filter((x) => x.filas.some((f) => f.n === n && !nombreFila(f)));
+    const conNombre = resumenCurso().estudiantes.filter((e) => e.nombre).sort((x, y) => paraBuscar(x.nombre).localeCompare(paraBuscar(y.nombre)));
+    modal(`<h3>¿Quién es el N° ${n}?</h3>
+      <p class="sub" style="margin:4px 0 10px">Aparece sin nombre en: ${esc(enAsig.map((x) => x.nombre).join(", "))}. Elige al estudiante o escribe su nombre.</p>
+      <input class="campo" id="nombre-nuevo" placeholder="Nombre del estudiante" autocomplete="off">
+      <div class="fila" style="margin:10px 0"><button class="btn pri" data-a="guardar-nombre" data-n="${n}">Guardar</button><button class="btn" data-a="cerrar">Cancelar</button></div>
+      <div class="lista-nombres">${conNombre.map((e) => `<button class="btn ancho" style="justify-content:flex-start;margin-bottom:6px" data-a="guardar-nombre" data-n="${n}" data-nombre="${esc(e.nombre)}">${esc(e.nombre)}</button>`).join("")}</div>`);
+    return;
+  }
+  if (a === "guardar-nombre") {
+    const n = +btn.dataset.n;
+    const nombre = (btn.dataset.nombre || ($("#nombre-nuevo") || {}).value || "").trim();
+    if (!nombre) return;
+    S.datos.asignaturas.forEach((x) => x.filas.forEach((f) => { if (f.n === n && !nombreFila(f)) f.nombre = nombre; }));
+    cerrarModal(); guardar(); pintar.mantenerScroll = true; pintar(); toast(`Listo: el N° ${n} es ${nombre}.`); return;
+  }
   if (a === "doc") { await abrirVistaPrevia(btn.dataset.f, btn.dataset.t); return; }
   if (a === "previa-otro") { await abrirVistaPrevia(btn.dataset.f, PREVIA.tipo); return; }
   if (a === "entregar") { await entregarPrevia(); return; }
