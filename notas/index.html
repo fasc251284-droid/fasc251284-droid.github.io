@@ -194,7 +194,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.8.0";
+const VERSION_APP = "1.8.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -513,7 +513,7 @@ Reglas:
 - "columnas": un rótulo corto por cada columna que tenga al menos una nota (el encabezado o la fecha si se ve, por ejemplo "N1" o "12/09"). Ignora columnas que no sean notas: asistencia, observaciones, firmas o el promedio final o anual si ya viene calculado.
 - "s1" y "s2": si la página trae el promedio del primer semestre y/o del segundo semestre de cada estudiante (columnas como "1° S", "Prom. 1er Sem.", "I Sem", "2° S", "II Sem"), escríbelos en "s1" y "s2" y NO los pongas en "notas" ni en "columnas". Si una de esas columnas no está, deja null.
 - "notas": una por columna, en el mismo orden, con punto decimal (6.5). Una nota escrita sin coma, como "65", es 6.5. Casilla vacía, raya, "A" o ausente: null.
-- Si en vez de números las notas son conceptos (MB = muy bueno, B = bueno, S = suficiente, I = insuficiente), como en Religión u Orientación, escribe cada una como texto: "MB", "B", "S" o "I" (también en "s1" y "s2").${asig.conceptual ? " En esta asignatura las notas son conceptos." : ""}
+- Si en vez de números las notas son conceptos (MB = muy bueno, B = bueno, S = suficiente, I = insuficiente), como en Religión u Orientación, escribe cada una como texto: "MB", "B", "S" o "I" (también en "s1" y "s2"). Mira cada concepto con cuidado: escrito a mano, "MB" (dos letras) se confunde con "B" o con "S"; si dudas entre dos, escribe tu mejor lectura y agrégalo a "dudosas".${asig.conceptual ? " En esta asignatura las notas son conceptos." : ""}
 - Cómo leer bien las notas manuscritas:
   · Sigue cada fila con la vista a lo largo de su línea horizontal, desde el número de lista hasta la última nota, para no pasarte a la fila de arriba o de abajo.
   · Las notas numéricas van de 2,0 a 7,0 y casi siempre se escriben con dos dígitos (65, 6,5 o 6.5). Si lees algo fuera de ese rango, miraste mal: vuelve a mirar esa casilla.
