@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.2.1";
+const VERSION_APP = "2.2.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1079,6 +1079,9 @@ function promFinal(f, a) {
   if (f.s1 === null && f.s2 === null) return prom(a, f.notas);
   return prom(a, [f.s1, s2Num(f)]);
 }
+/* A los retirados no se les calcula promedio: solo se muestran sus notas del libro, tachadas. */
+const finalDe = (f, a) => (retFila(f) ? null : promFinal(f, a));
+const s2Ver = (f, a) => (retFila(f) ? f.s2 : s2De(f, a));
 const promAsig = (a) => prom(a, vig(a).map((f) => promFinal(f, a)));
 
 /* Todos los estudiantes del curso, por número de lista, con su promedio en cada asignatura. */
@@ -1120,7 +1123,8 @@ function resumenCurso() {
     if (!antes || cuantasNotas(f) > cuantasNotas(antes)) e.filas.set(a.id, f);
   }));
   const estudiantes = est.sort((x, y) => x.n - y.n).map((e) => {
-    const proms = asigs.map((a) => { const f = e.filas.get(a.id); return f ? promFinal(f, a) : null; });
+    const ret = rotuloRetiro(e.nombre, e.n);
+    const proms = asigs.map((a) => { const f = e.filas.get(a.id); return f && !ret ? promFinal(f, a) : null; });
     const general = promedio(proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number"));
     return { n: e.n, nombre: e.nombre, proms, general, filas: asigs.map((a) => e.filas.get(a.id) || null), retirado: rotuloRetiro(e.nombre, e.n) };
   }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
@@ -1277,7 +1281,7 @@ function vistaAsignatura() {
   const promCol = a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k])));
   const sem = conSemestres(a);
   const celdaSem = (f, i, c) => {
-    const v = f[c], calc = c === "s2" && v === null ? s2De(f, a) : null;
+    const v = f[c], calc = c === "s2" && v === null ? s2Ver(f, a) : null;
     return `<td class="sem"><input class="celda" data-c="${c}" data-r="${i}" value="${enCelda(v)}" placeholder="${calc === null ? "" : enCelda(calc)}"
       ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${c === "s1" ? "1° semestre" : "2° semestre"} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`;
   };
@@ -1288,7 +1292,7 @@ function vistaAsignatura() {
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         ${a.columnas.map((c) => `<th>${esc(c)}</th>`).join("")}${sem ? `<th class="sem">1° SEM</th><th class="sem">2° SEM</th>` : ""}<th>${sem ? "FINAL" : "PROM."}</th></tr></thead>
       <tbody>${a.filas.map((f, i) => {
-        const pr = promFinal(f, a), ret = rotuloRetiro(f.nombre, f.n);
+        const pr = finalDe(f, a), ret = rotuloRetiro(f.nombre, f.n);
         return `<tr${ret ? ' class="retirado"' : ""}><td class="col-n mono">${f.n}</td>
           <td class="izq fija"><input class="nombre" data-c="nombre" data-r="${i}" value="${esc(nombreFila(f))}" placeholder="Nombre" autocomplete="off" spellcheck="false">${ret ? `<span class="tag-ret">${esc(ret)}</span>` : ""}</td>
           ${f.notas.map((n, k) => `<td><input class="celda${dudas.has(f.n + ":" + k) ? " duda" : ""}" data-c="nota" data-r="${i}" data-k="${k}"
@@ -1386,10 +1390,10 @@ function vistaResumen() {
 function refrescarCalculos(i) {
   const a = asigActual(); if (!a) return;
   const f = a.filas[i];
-  const pr = promFinal(f, a);
+  const pr = finalDe(f, a);
   const el = $("#p-" + i);
   const s2 = document.querySelector(`[data-c="s2"][data-r="${i}"]`);
-  if (s2) { const calc = f.s2 === null ? s2De(f, a) : null; s2.placeholder = calc === null ? "" : enCelda(calc); }
+  if (s2) { const calc = f.s2 === null ? s2Ver(f, a) : null; s2.placeholder = calc === null ? "" : enCelda(calc); }
   const ps1 = $("#c-s1"), ps2 = $("#c-s2");
   if (ps1) ps1.textContent = num1(prom(a, vig(a).map((x) => x.s1)));
   if (ps2) ps2.textContent = num1(prom(a, vig(a).map(s2Num)));
@@ -1557,7 +1561,7 @@ async function descargarExcel() {
   asigs.forEach((a) => {
     const sem = conSemestres(a);
     const fs = [[`${a.nombre} · ${curso.nombre}`], [], ["N°", "Estudiante", ...a.columnas, ...(sem ? ["1° semestre", "2° semestre"] : []), sem ? "Final" : "Promedio"],
-      ...a.filas.map((f) => [f.n, conRetiro(nombreFila(f), f.n), ...f.notas.map((n) => n ?? ""), ...(sem ? [f.s1 ?? "", s2De(f, a) ?? ""] : []), promFinal(f, a) ?? ""]), [],
+      ...a.filas.map((f) => [f.n, conRetiro(nombreFila(f), f.n), ...f.notas.map((n) => n ?? ""), ...(sem ? [f.s1 ?? "", s2Ver(f, a) ?? ""] : []), finalDe(f, a) ?? ""]), [],
       ["", "Promedio", ...a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k])) ?? ""),
         ...(sem ? [prom(a, vig(a).map((f) => f.s1)) ?? "", prom(a, vig(a).map(s2Num)) ?? ""] : []), promAsig(a) ?? ""]];
     const hs = XLSX.utils.aoa_to_sheet(fs);
@@ -1634,7 +1638,7 @@ function contenidoAsignatura(a) {
     linea5: a.nombre + ".",
     titulo: `Notas de ${a.nombre} · ${curso.nombre}`,
     cabecera: ["N°", "Estudiante", ...a.columnas, ...(conSemestres(a) ? ["1° Sem.", "2° Sem."] : []), conSemestres(a) ? "Final" : "Promedio"],
-    filas: a.filas.map((f) => [f.n, nombreFila(f) ? conRetiro(nombreFila(f), f.n) : "N° " + f.n, ...f.notas, ...(conSemestres(a) ? [f.s1, s2De(f, a)] : []), promFinal(f, a)]),
+    filas: a.filas.map((f) => [f.n, nombreFila(f) ? conRetiro(nombreFila(f), f.n) : "N° " + f.n, ...f.notas, ...(conSemestres(a) ? [f.s1, s2Ver(f, a)] : []), finalDe(f, a)]),
     tachadas: a.filas.map(retFila),
     pie: ["", "Promedio", ...a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k]))),
       ...(conSemestres(a) ? [prom(a, vig(a).map((f) => f.s1)), prom(a, vig(a).map(s2Num))] : []), promAsig(a)],
