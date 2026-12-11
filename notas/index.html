@@ -174,6 +174,8 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
 .h-tabla tfoot td{background:#f1f5f8; font-weight:700}
 .h-tabla tfoot td.dest{background:#cfe3f0}
 .h-tabla .rojo{color:#c0392b}
+.h-intro{font-size:14px; line-height:1.6; margin:0 0 14px}
+.h-cierre{font-size:14px; text-align:right; margin:36px 0 0}
 .h-nota{font-size:10px; color:#555; margin:8px 0 0}
 .previa-ayuda{margin:0; padding:6px 16px 0; text-align:center; font-size:13px; color:var(--soft); background:var(--surface)}
 .previa-caja{cursor:zoom-in}
@@ -192,7 +194,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.7.0";
+const VERSION_APP = "1.8.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -765,7 +767,7 @@ function resumenCurso() {
   const estudiantes = est.sort((x, y) => x.n - y.n).map((e) => {
     const proms = asigs.map((a) => { const f = e.filas.get(a.id); return f ? promFinal(f, a) : null; });
     const general = promedio(proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number"));
-    return { n: e.n, nombre: e.nombre, proms, general };
+    return { n: e.n, nombre: e.nombre, proms, general, filas: asigs.map((a) => e.filas.get(a.id) || null) };
   }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
   return { asigs, estudiantes };
 }
@@ -969,7 +971,12 @@ function vistaResumen() {
     <button class="btn" data-a="doc" data-f="pdf" data-t="porAsignatura">📄 PDF</button>
     <button class="btn" data-a="doc" data-f="word" data-t="porAsignatura">📝 Word</button>
   </div>
-  <p class="sub" style="margin:8px 4px 0;font-size:14px">El Excel también trae una hoja por asignatura, además del resumen.</p>`;
+  <p class="sub" style="margin:8px 4px 0;font-size:14px">El Excel también trae una hoja por asignatura, además del resumen.</p>
+  <p class="sub" style="margin:14px 4px 6px;font-weight:700">Certificado de notas de cada estudiante (uno por hoja)</p>
+  <div class="descargas" style="grid-template-columns:1fr 1fr">
+    <button class="btn" data-a="doc" data-f="pdf" data-t="certificados">📄 PDF</button>
+    <button class="btn" data-a="doc" data-f="word" data-t="certificados">📝 Word</button>
+  </div>`;
 }
 
 /* Se recalcula solo lo que cambia: repintar todo cerraría el teclado. */
@@ -1218,7 +1225,7 @@ function contenidoPromediosAsig(a) {
   return {
     linea5: a.nombre + ".",
     titulo: `Promedios de ${a.nombre} · ${curso.nombre}`,
-    cabecera: ["N°", "Estudiante", ...(sem ? ["1° Semestre", "2° Semestre"] : []), sem ? "Final" : "Promedio"],
+    cabecera: ["N°", "Estudiante", ...(sem ? ["1° Sem.", "2° Sem."] : []), sem ? "Final" : "Promedio"],
     filas: filas.map((f) => [f.n, nombreFila(f) || "N° " + f.n, ...(sem ? [f.s1, s2De(f, a)] : []), promFinal(f, a)]),
     pie: ["", "Promedio del curso", ...(sem ? [prom(a, a.filas.map((f) => f.s1)), prom(a, a.filas.map(s2Num))] : []), promAsig(a)],
     destacada: sem ? 4 : 2,
@@ -1226,9 +1233,37 @@ function contenidoPromediosAsig(a) {
       (a.conceptual ? " En conceptos: MB 6,0–7,0 · B 5,0–5,9 · S 4,0–4,9 · I 1,0–3,9." : "")
   };
 }
-/* Un documento puede tener varias hojas: "porAsignatura" deja cada asignatura en la suya. */
+/* Certificado de notas de un estudiante: sus finales (y semestres) en cada asignatura
+   y su promedio final. Las asignaturas de conceptos van al final y no promedian. */
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function contenidoCertificado(e, asigs) {
+  const curso = cursoActual(), hoy = new Date();
+  const sem = asigs.some(conSemestres);
+  const orden = asigs.map((a, k) => ({ a, k })).sort((x, y) => (x.a.conceptual - y.a.conceptual) || (x.k - y.k));
+  return {
+    linea5: "Certificado de notas.",
+    titulo: `Certificado de notas ${hoy.getFullYear()}`,
+    intro: [["Estudiante", e.nombre || "N° " + e.n], ["Curso", curso.nombre], ["N° de lista", String(e.n)], ["Año escolar", String(hoy.getFullYear())]],
+    cabecera: ["", "Asignatura", ...(sem ? ["1° Sem.", "2° Sem."] : []), "Final"],
+    filas: orden.map(({ a, k }, i) => {
+      const f = e.filas[k];
+      return [i + 1, a.nombre + (a.conceptual ? " *" : ""), ...(sem ? [f ? f.s1 : null, f ? s2De(f, a) : null] : []), e.proms[k]];
+    }),
+    pie: ["", "Promedio final", ...(sem ? [null, null] : []), e.general],
+    destacada: sem ? 4 : 2,
+    nota: asigs.some((a) => a.conceptual) ? "* En conceptos (MB 6,0–7,0 · B 5,0–5,9 · S 4,0–4,9 · I 1,0–3,9). Por el Decreto 67 no inciden en el promedio final." : "",
+    cierre: `Los Lagos, ${hoy.getDate()} de ${MESES[hoy.getMonth()]} de ${hoy.getFullYear()}.`
+  };
+}
+/* Un documento puede tener varias hojas: "porAsignatura" deja cada asignatura en la suya
+   y "certificados" deja a cada estudiante en la suya. */
 function paginasDocumento(tipo) {
   const curso = cursoActual();
+  if (tipo === "certificados") {
+    const { asigs, estudiantes } = resumenCurso();
+    return { archivo: `Certificados-de-notas-${curso.nivel}basico`, titulo: `Certificados de notas · ${curso.nombre}`,
+      paginas: estudiantes.filter((e) => e.proms.some((x) => x !== null)).map((e) => contenidoCertificado(e, asigs)) };
+  }
   if (tipo === "porAsignatura") {
     const asigs = S.datos.asignaturas.filter((a) => a.filas.length);
     return { archivo: `Promedios-por-asignatura-${curso.nivel}basico`, titulo: `Promedios por asignatura · ${curso.nombre}`, paginas: asigs.map(contenidoPromediosAsig) };
@@ -1261,17 +1296,20 @@ async function crearPDF(tipo) {
   return [
       { columns: cols, columnGap: 6, margin: [0, 0, 0, 10] },
       { text: c.titulo, fontSize: 15, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 10] },
+      c.intro ? { margin: [0, 0, 0, 12], stack: c.intro.map(([k, v]) => ({ text: [{ text: k + ": ", bold: true }, v], fontSize: 10.5, lineHeight: 1.25 })) } : { text: "" },
       { table: { headerRows: 1, widths: anchos, body: cuerpo, dontBreakRows: true },
         layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0",
           paddingLeft: () => 3, paddingRight: () => 3, paddingTop: () => 3, paddingBottom: () => 3 } },
       c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 8, 0, 0] } : { text: "" },
-      { text: "Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", fontSize: 7.5, color: "#666", margin: [0, 4, 0, 0] }
+      { text: "Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", fontSize: 7.5, color: "#666", margin: [0, 4, 0, 0] },
+      c.cierre ? { text: c.cierre, fontSize: 10.5, alignment: "right", margin: [0, 28, 0, 0] } : { text: "" }
     ];
   };
   const doc = {
     pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [36, 34, 36, 40],
     defaultStyle: { fontSize: 10 },
-    footer: (p, total) => ({ text: `${d.titulo} · página ${p} de ${total}`, fontSize: 7.5, color: "#777", alignment: "center", margin: [0, 12, 0, 0] }),
+    /* Cada certificado es un documento en sí: sin "página x de y". */
+    footer: tipo === "certificados" ? undefined : (p, total) => ({ text: `${d.titulo} · página ${p} de ${total}`, fontSize: 7.5, color: "#777", alignment: "center", margin: [0, 12, 0, 0] }),
     /* Cada asignatura parte en una hoja nueva. */
     content: d.paginas.flatMap((c, i) => { const b = bloque(c); if (i > 0) b[0].pageBreak = "before"; return b; }),
     info: { title: d.titulo, author: "Colegio Juan Pablo Segundo", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
@@ -1333,9 +1371,11 @@ async function crearWord(tipo) {
 
   const hijos = [...(hojaNueva ? [P(T(""), { pageBreakBefore: true })] : []), encabezado, P(T(""), { spacing: { after: 80 } }),
     P(T(c.titulo, { bold: true, size: 30, color: AZUL }), { alignment: D.AlignmentType.CENTER, spacing: { after: 160 } }),
+    ...(c.intro || []).map(([k, v], i, l) => P([T(k + ": ", { bold: true, size: 21 }), T(v, { size: 21 })], { spacing: { after: i === l.length - 1 ? 200 : 40 } })),
     tabla];
   if (c.nota) hijos.push(P(T(c.nota, { size: 15, color: "444444" }), { spacing: { before: 120 } }));
   hijos.push(P(T("Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", { size: 15, color: "666666" }), { spacing: { before: 60 } }));
+  if (c.cierre) hijos.push(P(T(c.cierre, { size: 21 }), { alignment: D.AlignmentType.RIGHT, spacing: { before: 560 } }));
   return hijos;
   };
   const hijos = d.paginas.flatMap((c, i) => bloque(c, i > 0));
@@ -1382,6 +1422,7 @@ function hojaPreviaHTML(c) {
   return `<div class="hoja${apaisado ? " apaisada" : ""}">
     <div class="h-cab"><img src="icon-192.png" alt=""><div class="h-lineas">${lineasEncabezado(c.linea5).map(esc).join("<br>")}</div><div class="h-fecha">${fechaHoy()}</div></div>
     <div class="h-titulo">${esc(c.titulo)}</div>
+    ${c.intro ? `<div class="h-intro">${c.intro.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>` : ""}
     <table class="h-tabla" style="font-size:${((c.cabecera.length > 14 ? 7.5 : c.cabecera.length > 10 ? 8.5 : 9.5) * 1.333).toFixed(1)}px">
       <thead><tr>${c.cabecera.map((t, k) => `<th class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}">${esc(t)}</th>`).join("")}</tr></thead>
       <tbody>${c.filas.map((f) => `<tr>${f.map((v, k) => td(v, k)).join("")}</tr>`).join("")}</tbody>
@@ -1389,6 +1430,7 @@ function hojaPreviaHTML(c) {
     </table>
     ${c.nota ? `<p class="h-nota">${esc(c.nota)}</p>` : ""}
     <p class="h-nota">Notas bajo 4,0 en rojo. Promedios redondeados a la décima.</p>
+    ${c.cierre ? `<p class="h-cierre">${esc(c.cierre)}</p>` : ""}
   </div>`;
 }
 
