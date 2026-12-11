@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.8.2";
+const VERSION_APP = "1.8.3";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -350,7 +350,9 @@ function normalizarCurso(d, cursoId) {
   if (!d || typeof d !== "object" || !Array.isArray(d.asignaturas)) return { asignaturas: asignaturasBase(c.nivel) };
   /* Al abrir también se juntan las filas repetidas que hayan quedado de lecturas anteriores. */
   return { asignaturas: d.asignaturas.filter((a) => a && typeof a === "object").map(normalizarAsig)
-    .map((a) => Object.assign(a, { filas: juntarRepetidos(a.filas, a.columnas.length) })) };
+    .map((a) => Object.assign(a, { filas: juntarRepetidos(a.filas, a.columnas.length) })),
+    /* Profesor(a) jefe del curso, para los certificados. */
+    jefe: String(d.jefe || "").slice(0, 80), jefeTitulo: d.jefeTitulo === "Profesor jefe" ? "Profesor jefe" : "Profesora jefe" };
 }
 
 /* ---------- Estado ---------- */
@@ -975,7 +977,9 @@ function vistaResumen() {
     <button class="btn" data-a="doc" data-f="word" data-t="porAsignatura">📝 Word</button>
   </div>
   <p class="sub" style="margin:8px 4px 0;font-size:14px">El Excel también trae una hoja por asignatura, además del resumen.</p>
-  <p class="sub" style="margin:14px 4px 6px;font-weight:700">Certificado de notas de cada estudiante (uno por hoja)</p>
+  <p class="sub" style="margin:14px 4px 2px;font-weight:700">Certificado de notas de cada estudiante (uno por hoja)</p>
+  <p class="sub" style="margin:0 4px 6px">${S.datos.jefe ? `${esc(S.datos.jefeTitulo)}: <b>${esc(S.datos.jefe)}</b>` : "Falta el profesor(a) jefe"}
+    <button class="enlace" style="padding:4px 6px" data-a="editar-jefe">${S.datos.jefe ? "Cambiar" : "Agregar"}</button></p>
   <div class="descargas" style="grid-template-columns:1fr 1fr">
     <button class="btn" data-a="doc" data-f="pdf" data-t="certificados">📄 PDF</button>
     <button class="btn" data-a="doc" data-f="word" data-t="certificados">📝 Word</button>
@@ -1016,6 +1020,19 @@ function pedirClaveNueva() {
     <input class="campo" id="clave-nueva-2" type="password" autocomplete="new-password">
     <p class="sub" id="aviso-clave" style="margin:8px 0 0;color:var(--rojo)"></p>
     <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="guardar-clave-nueva">Guardar contraseña</button></div>`);
+}
+/* Profesor(a) jefe del curso: se pide una vez por curso y queda guardado con sus notas. */
+function pedirJefe(luego) {
+  modal(`<h3>Profesor(a) jefe de ${esc(cursoActual().nombre)}</h3>
+    <p class="sub" style="margin:4px 0 6px">Aparece en el certificado de cada estudiante de este curso.</p>
+    <select class="campo" id="jefe-titulo">
+      <option${S.datos.jefeTitulo !== "Profesor jefe" ? " selected" : ""}>Profesora jefe</option>
+      <option${S.datos.jefeTitulo === "Profesor jefe" ? " selected" : ""}>Profesor jefe</option>
+    </select>
+    <input class="campo" id="jefe-nombre" placeholder="Nombre y apellido" value="${esc(S.datos.jefe || "")}" autocomplete="off" autocapitalize="words">
+    <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="guardar-jefe" data-luego="${luego || ""}">${luego ? "Guardar y ver certificados" : "Guardar"}</button>
+    <button class="btn" data-a="cerrar">Cancelar</button></div>`);
+  setTimeout(() => { const i = $("#jefe-nombre"); if (i && !i.value) i.focus(); }, 60);
 }
 function cerrarModal() { $("#capa").innerHTML = ""; }
 function toast(texto, conDeshacer) {
@@ -1246,7 +1263,7 @@ function contenidoCertificado(e, asigs) {
   return {
     linea5: "Certificado de notas.",
     titulo: `Certificado de notas ${hoy.getFullYear()}`,
-    intro: [["Estudiante", e.nombre || "N° " + e.n], ["Curso", curso.nombre], ["N° de lista", String(e.n)], ["Año escolar", String(hoy.getFullYear())]],
+    intro: [["Estudiante", e.nombre || "N° " + e.n], ["Curso", curso.nombre], ...(S.datos.jefe ? [[S.datos.jefeTitulo, S.datos.jefe]] : []), ["Año escolar", String(hoy.getFullYear())]],
     cabecera: ["", "Asignatura", ...(sem ? ["1° Sem.", "2° Sem."] : []), "Final"],
     filas: orden.map(({ a, k }, i) => {
       const f = e.filas[k];
@@ -1684,7 +1701,19 @@ document.addEventListener("click", async (evt) => {
     S.datos.asignaturas.forEach((x) => x.filas.forEach((f) => { if (f.n === n && !nombreFila(f)) f.nombre = nombre; }));
     cerrarModal(); guardar(); pintar.mantenerScroll = true; pintar(); toast(`Listo: el N° ${n} es ${nombre}.`); return;
   }
-  if (a === "doc") { await abrirVistaPrevia(btn.dataset.f, btn.dataset.t); return; }
+  if (a === "doc") {
+    if (btn.dataset.t === "certificados" && !S.datos.jefe) { pedirJefe(btn.dataset.f); return; }
+    await abrirVistaPrevia(btn.dataset.f, btn.dataset.t); return;
+  }
+  if (a === "editar-jefe") { pedirJefe(""); return; }
+  if (a === "guardar-jefe") {
+    const nombre = ($("#jefe-nombre").value || "").trim();
+    if (!nombre) { $("#jefe-nombre").focus(); return; }
+    S.datos.jefe = nombre; S.datos.jefeTitulo = $("#jefe-titulo").value;
+    guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar();
+    if (btn.dataset.luego) await abrirVistaPrevia(btn.dataset.luego, "certificados");
+    return;
+  }
   if (a === "previa-otro") { await abrirVistaPrevia(btn.dataset.f, PREVIA.tipo); return; }
   if (a === "entregar") { await entregarPrevia(); return; }
   if (a === "previa-zoom") {
