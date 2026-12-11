@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.8.7";
+const VERSION_APP = "1.9.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -975,7 +975,7 @@ function vistaResumen() {
     <button class="btn" data-a="doc" data-f="word" data-t="resumen">📝 Word</button>
     <button class="btn" data-a="excel">📊 Excel</button>
   </div>
-  <p class="sub" style="margin:14px 4px 6px;font-weight:700">Cada asignatura en su hoja (todas juntas)</p>
+  <p class="sub" style="margin:14px 4px 6px;font-weight:700">Todas las asignaturas, cada una en su hoja con sus notas (un solo archivo)</p>
   <div class="descargas" style="grid-template-columns:1fr 1fr">
     <button class="btn" data-a="doc" data-f="pdf" data-t="porAsignatura">📄 PDF</button>
     <button class="btn" data-a="doc" data-f="word" data-t="porAsignatura">📝 Word</button>
@@ -1227,7 +1227,11 @@ function contenidoDocumento(tipo) {
       nota: asigs.map((a) => `${a.sigla}: ${a.nombre}`).join(" · ") + (fuera.length ? ` · * No entra${fuera.length > 1 ? "n" : ""} en el promedio final (Decreto 67).` : "")
     };
   }
-  const a = asigActual();
+  return contenidoAsignatura(asigActual());
+}
+/* Hoja completa de una asignatura: cada nota, 1° y 2° semestre y final. */
+function contenidoAsignatura(a) {
+  const curso = cursoActual();
   return {
     archivo: `${a.nombre.replace(/[^\p{L}\p{N} ]/gu, "").trim().replace(/\s+/g, "-")}-${curso.nivel}basico`,
     linea5: a.nombre + ".",
@@ -1245,21 +1249,6 @@ const textoCelda = (v, k) => (esNotaCol(k) ? (v === null || v === undefined || v
 /* En los PDF y Word todas las notas van en negro (en la pantalla de la app siguen en rojo para ubicarlas rápido). */
 const enRojo = () => false;
 
-/* Promedios de una asignatura en su propia hoja: estudiantes con 1° y 2° semestre y final. */
-function contenidoPromediosAsig(a) {
-  const curso = cursoActual(), sem = conSemestres(a);
-  const filas = [...a.filas].sort((x, y) => x.n - y.n);
-  return {
-    linea5: a.nombre + ".",
-    titulo: `Promedios de ${a.nombre} · ${curso.nombre}`,
-    cabecera: ["N°", "Estudiante", ...(sem ? ["1° Sem.", "2° Sem."] : []), sem ? "Final" : "Promedio"],
-    filas: filas.map((f) => [f.n, nombreFila(f) || "N° " + f.n, ...(sem ? [f.s1, s2De(f, a)] : []), promFinal(f, a)]),
-    pie: ["", "Promedio del curso", ...(sem ? [prom(a, a.filas.map((f) => f.s1)), prom(a, a.filas.map(s2Num))] : []), promAsig(a)],
-    destacada: sem ? 4 : 2,
-    nota: (sem ? "Final: promedio del 1° y el 2° semestre, redondeado a la décima." : "Promedio de las notas de la asignatura.") +
-      (a.conceptual ? " En conceptos: MB 6,0–7,0 · B 5,0–5,9 · S 4,0–4,9 · I 1,0–3,9." : "")
-  };
-}
 /* Certificado de notas de un estudiante: sus finales (y semestres) en cada asignatura
    y su promedio final. Las asignaturas de conceptos van al final y no promedian. */
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -1293,7 +1282,8 @@ function paginasDocumento(tipo) {
   }
   if (tipo === "porAsignatura") {
     const asigs = S.datos.asignaturas.filter((a) => a.filas.length);
-    return { archivo: `Promedios-por-asignatura-${curso.nivel}basico`, titulo: `Promedios por asignatura · ${curso.nombre}`, paginas: asigs.map(contenidoPromediosAsig) };
+    /* La hoja completa de cada asignatura (notas, semestres y final), una tras otra. */
+    return { archivo: `Notas-por-asignatura-${curso.nivel}basico`, titulo: `Notas por asignatura · ${curso.nombre}`, paginas: asigs.map(contenidoAsignatura) };
   }
   const c = contenidoDocumento(tipo);
   return { archivo: c.archivo, titulo: c.titulo, paginas: [c] };
