@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.8.5";
+const VERSION_APP = "1.8.6";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1196,8 +1196,10 @@ function cargarScript(src) {
     document.head.appendChild(s);
   });
 }
+/* Encabezado del colegio; si el curso tiene profesor(a) jefe, va antes de la última línea. */
 const lineasEncabezado = (asignatura) => ["Colegio Juan Pablo Segundo.", "Balmaceda Sur 335. Los Lagos",
-  "Fono: (63) 2 461213 – Región De Los Ríos", asignatura];
+  "Fono: (63) 2 461213 – Región De Los Ríos",
+  ...(S.datos && S.datos.jefe ? [`${S.datos.jefeTitulo}: ${S.datos.jefe}.`] : []), asignatura];
 const fechaHoy = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`; };
 async function escudoPNG() {
   if (escudoPNG.v) return escudoPNG.v;
