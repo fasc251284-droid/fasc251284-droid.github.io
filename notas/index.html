@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.2";
+const VERSION_APP = "1.9.3";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -396,6 +396,7 @@ async function cargarCurso() {
   const local = lsGet(PRE + "datos:" + S.cursoId, null);
   S.datos = normalizarCurso(local, S.cursoId);
   S.nomina = lsGet(PRE + "nomina:" + S.cursoId, null) || nominaLocalEvaluaciones();
+  aplicarNombresConocidos();
   pintar();
   const u = await usuario();
   if (!u) return;
@@ -417,7 +418,20 @@ async function cargarCurso() {
     const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
     if (r && r.some(Boolean)) { S.nomina = r; lsSet(PRE + "nomina:" + S.cursoId, r); }
   } catch {}
+  aplicarNombresConocidos();
   pintar();
+}
+/* Nombres que el profesor indicó para filas que la foto trajo sin nombre
+   (curso → número de lista → nombre). Se ponen una vez y quedan guardados. */
+const NOMBRES_CONOCIDOS = { c5: { 24: "Vergara Diego" } };
+function aplicarNombresConocidos() {
+  const lista = NOMBRES_CONOCIDOS[S.cursoId];
+  if (!lista || !S.datos) return;
+  let cambio = false;
+  S.datos.asignaturas.forEach((a) => a.filas.forEach((f) => {
+    if (lista[f.n] && !nombreFila(f)) { f.nombre = lista[f.n]; cambio = true; }
+  }));
+  if (cambio) guardar();
 }
 function nominaLocalEvaluaciones() {
   const d = lsGet("evalef:" + S.cursoId, null);
