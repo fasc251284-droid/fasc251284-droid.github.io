@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.1.2";
+const VERSION_APP = "2.1.3";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -750,7 +750,13 @@ function marcarFilas(base) {
     const ver = analizarFilas(trasponer(g.G, g.w, g.h), g.h, g.w);
     const ph = hor ? hor.puntaje : 0, pv = ver ? ver.puntaje : 0;
     if (Math.max(ph, pv) < 8) return { canvas: base, franjas: 0 };
-    let c = pv > ph ? girarCanvas(base, 270) : base;
+    /* En el libro abierto las filas van a lo largo del lado largo de la foto:
+       si en esa dirección también se ven filas parejas, se prefiere esa. */
+    const largoVertical = g.h > g.w;
+    let vertical = pv > ph;
+    if (largoVertical && pv >= 8 && pv >= 0.6 * ph) vertical = true;
+    if (!largoVertical && ph >= 8 && ph >= 0.6 * pv) vertical = false;
+    let c = vertical ? girarCanvas(base, 270) : base;
     let g2 = grisDe(c, 1000), a = analizarFilas(g2.G, g2.w, g2.h);
     if (!a || !a.Y) return { canvas: c, franjas: 0 };
     const cx = c.getContext("2d"), s = 1 / g2.k, W = c.width;
