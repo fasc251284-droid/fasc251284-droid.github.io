@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.1";
+const VERSION_APP = "1.9.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -928,6 +928,7 @@ function vistaAsignatura() {
   <div class="fila">
     <button class="btn" data-a="leer-abrir">📷 Agregar otra foto</button>
     <button class="btn" data-a="columna">➕ Agregar una nota</button>
+    <button class="btn" data-a="agregar-estudiante">👤 Agregar estudiante</button>
     <button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
     <button class="btn peligro" data-a="vaciar-asig">🗑️ Borrar notas</button>
   </div>
@@ -1670,6 +1671,24 @@ document.addEventListener("click", async (evt) => {
       guardar(); pintar();
     }
     btn.closest(".toast").remove(); return;
+  }
+  if (a === "agregar-estudiante") {
+    /* Para cuando la foto no trajo a alguien (por ejemplo, la última fila quedó fuera). */
+    modal(`<h3>Agregar estudiante</h3>
+      <p class="sub" style="margin:4px 0 6px">Queda al final de la tabla de ${esc(asigActual().nombre)}; después escribe sus notas en la fila nueva.</p>
+      <input class="campo" id="est-nombre" placeholder="Nombre del estudiante" autocomplete="off" autocapitalize="words">
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="guardar-estudiante">Agregar</button><button class="btn" data-a="cerrar">Cancelar</button></div>`);
+    setTimeout(() => $("#est-nombre") && $("#est-nombre").focus(), 60);
+    return;
+  }
+  if (a === "guardar-estudiante") {
+    const as = asigActual(), nombre = ($("#est-nombre").value || "").trim();
+    if (!nombre) return;
+    const n = Math.max(0, ...as.filas.map((f) => f.n)) + 1;
+    as.filas.push({ n, nombre, notas: as.columnas.map(() => null), s1: null, s2: null });
+    cerrarModal(); guardar(); pintar.mantenerScroll = true; pintar();
+    setTimeout(() => { const c = document.querySelector(`[data-r="${as.filas.length - 1}"][data-c="nota"], [data-r="${as.filas.length - 1}"][data-c="s1"]`); if (c) { c.scrollIntoView({ block: "center" }); c.focus(); } }, 80);
+    return;
   }
   if (a === "columna") {
     const as = asigActual(); as.columnas.push("N" + (as.columnas.length + 1)); as.filas.forEach((f) => f.notas.push(null));
