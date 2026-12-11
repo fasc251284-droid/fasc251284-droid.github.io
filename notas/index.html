@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.2.0";
+const VERSION_APP = "2.2.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -472,6 +472,7 @@ let corregidoAlAbrir = false;
 function aplicarNombresConocidos() {
   if (aplicarNotasConocidas()) corregidoAlAbrir = true;
   if (S.datos && restaurarArchivo()) corregidoAlAbrir = true;
+  if (S.datos && completarRetirados()) corregidoAlAbrir = true;
   /* En todas las asignaturas, cada promedio de semestre vuelve a su fila. */
   if (S.datos) {
     const planes = S.datos.asignaturas.map((a) => planRealinear(a)).filter((p) => p.length);
@@ -493,6 +494,25 @@ const retFila = (f) => esRetirado(f.nombre, f.n);
 const vig = (a) => a.filas.filter((f) => !retFila(f));
 const rotuloRetiro = (nombre, n) => { const r = retiradosDe(S.cursoId).find((x) => (nombre ? mismaPersona(nombre, x.nombre) : n === x.n)); return r ? r.etiqueta || "retirado" : ""; };
 const conRetiro = (nombre, n) => { const r = rotuloRetiro(nombre, n); return r ? `${nombre} (${r})` : nombre; };
+/* Cada asignatura muestra a los retirados en su número aunque la foto no traiga
+   su fila (estaba tachada): se agrega la fila vacía, que no cuenta para nada. */
+function completarRetirados() {
+  const lista = retiradosDe(S.cursoId);
+  if (!lista.length) return false;
+  let cambio = false;
+  const todos = S.datos.asignaturas.flatMap((a) => a.filas);
+  S.datos.asignaturas.forEach((a) => {
+    if (!a.filas.length) return;
+    lista.forEach((r) => {
+      if (a.filas.some((f) => (f.nombre ? mismaPersona(f.nombre, r.nombre) : f.n === r.n))) return;
+      const otro = todos.find((f) => f.nombre && mismaPersona(f.nombre, r.nombre));
+      a.filas.push({ n: r.n, nombre: otro ? otro.nombre : r.nombre, notas: a.columnas.map(() => null), s1: null, s2: null });
+      a.filas.sort((x, y) => x.n - y.n);
+      cambio = true;
+    });
+  });
+  return cambio;
+}
 /* Los retirados vuelven a la lista (con su nombre y sus notas tachadas) si antes se habían guardado aparte. */
 function restaurarArchivo() {
   if (!Array.isArray(S.datos.archivo) || !S.datos.archivo.length) return false;
@@ -1499,6 +1519,7 @@ function aplicarLectura(modo) {
     a.columnas = nuevo.columnas; a.filas = nuevo.filas; a.dudas = nuevo.dudas;
   }
   planRealinear(a).forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; });
+  completarRetirados();
   LECTURA.resultado = null; LECTURA.fotos = [];
   cerrarModal(); guardar(); pintar(); window.scrollTo(0, 0);
   if (deshacer) toast(deshacer.texto, true);
