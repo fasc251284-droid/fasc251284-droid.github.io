@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.0.1";
+const VERSION_APP = "2.1.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -589,6 +589,189 @@ function claveGemini() {
    En el iPhone la memoria para dibujar fotos es poca: la foto se dibuja una
    sola vez, los recortes salen de ese dibujo y cada lienzo se suelta apenas
    se usa. Si no, Safari a veces descarta la foto y hay que elegirla de nuevo. */
+/* ---------- Seguir la línea de cada fila ----------
+   Con la foto inclinada o el libro curvo, las filas no van derechas: la nota de
+   la derecha puede quedar a la altura del nombre de abajo. Aquí se mide la
+   foto: se buscan las líneas del libro, se sigue cada una de izquierda a
+   derecha y se pinta cada fila con una franja de color numerada, para que al
+   leer se tome lo que está en la misma franja que el nombre. */
+function grisDe(canvas, lado) {
+  const k = Math.min(1, lado / Math.max(canvas.width, canvas.height));
+  const w = Math.max(1, Math.round(canvas.width * k)), h = Math.max(1, Math.round(canvas.height * k));
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const cx = c.getContext("2d"); cx.drawImage(canvas, 0, 0, w, h);
+  const px = cx.getImageData(0, 0, w, h).data; c.width = c.height = 0;
+  const G = new Float32Array(w * h);
+  for (let i = 0, j = 0; i < G.length; i++, j += 4) G[i] = 0.3 * px[j] + 0.59 * px[j + 1] + 0.11 * px[j + 2];
+  return { G, w, h, k };
+}
+function trasponer(G, w, h) {
+  const T = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) T[x * h + y] = G[y * w + x];
+  return T;
+}
+const mediana = (arr) => { const v = arr.filter((x) => x != null).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : 0; };
+/* Líneas de las filas en una imagen donde las filas van de izquierda a derecha.
+   1) En cada franja vertical se mide dónde hay líneas horizontales.
+   2) Se toman las líneas de la zona más pareja (cerca del centro).
+   3) Se busca la inclinación que mejor calza con TODA la foto a la vez: cada
+      línea puede inclinarse distinto (perspectiva) y curvarse un poco (libro
+      abierto). Así una línea débil en las columnas vacías no se pierde.
+   4) Cada línea se ajusta a lo que se ve cerca de ella. */
+function analizarFilas(G, w, h) {
+  const NZ = 32, zw = Math.floor(w / NZ);
+  if (zw < 4 || h < 60) return null;
+  const P = [], Pn = [];
+  const pct = (p, f) => { const v = Array.from(p).sort((a, b) => a - b); return v[Math.min(v.length - 1, Math.floor(v.length * f))]; };
+  for (let z = 0; z < NZ; z++) {
+    const p = new Float32Array(h);
+    for (let y = 2; y < h - 2; y++) {
+      let s = 0;
+      for (let x = z * zw, f = (y - 2) * w, c = y * w, b = (y + 2) * w; x < (z + 1) * zw; x++) {
+        const v = (G[f + x] + G[b + x]) / 2 - G[c + x];
+        if (v > 0) s += v;
+      }
+      p[y] = s / zw;
+    }
+    const q = new Float32Array(h);
+    for (let y = 1; y < h - 1; y++) q[y] = (p[y - 1] + p[y] + p[y + 1]) / 3;
+    P.push(q);
+    const t = pct(q, 0.95) || 1, qn = new Float32Array(h);
+    for (let y = 0; y < h; y++) qn[y] = q[y] / t;
+    Pn.push(qn);
+  }
+  /* Distancia entre filas. */
+  const tot = new Float32Array(h); P.forEach((p) => { for (let y = 0; y < h; y++) tot[y] += p[y]; });
+  let m = 0; for (let y = 0; y < h; y++) m += tot[y]; m /= h;
+  const maxLag = Math.floor(h / 6); let per = 6, mejorAc = -Infinity;
+  let ac0 = 0; for (let y = 0; y < h; y++) ac0 += (tot[y] - m) ** 2;
+  for (let L = 6; L <= maxLag; L++) { let s = 0; for (let y = 0; y + L < h; y++) s += (tot[y] - m) * (tot[y + L] - m); if (s > mejorAc) { mejorAc = s; per = L; } }
+  /* Sin una repetición clara (o demasiado chica) no son filas de una tabla. */
+  if (per < 9 || !ac0 || mejorAc / ac0 < 0.12) return { puntaje: 0 };
+  const Q = Array.from({ length: NZ }, (_, z) => { const a = Math.max(0, z - 1), b = Math.min(NZ - 1, z + 1), q = new Float32Array(h); for (let k = a; k <= b; k++) for (let y = 0; y < h; y++) q[y] += P[k][y] / (b - a + 1); return q; });
+  const umbralDe = (p) => { const base = pct(p, 0.5), top = pct(p, 0.95); return base + 0.3 * (top - base); };
+  const minQ = Q.map(umbralDe);
+  const maxEn = (p, a, b) => { a = Math.max(2, Math.round(a)); b = Math.min(h - 3, Math.round(b)); let y = a; for (let t = a; t <= b; t++) if (p[t] > p[y]) y = t; return y; };
+  const caminar = (p, min) => {
+    const ini = maxEn(p, h / 4, (3 * h) / 4), out = [ini];
+    for (const sg of [-1, 1]) {
+      let cur = ini, pl = per, falla = 0;
+      while (true) {
+        const pred = cur + sg * pl, v = 0.25 * pl;
+        if (pred - v < 2 || pred + v > h - 3) break;
+        let y = maxEn(p, pred - v, pred + v);
+        if (p[y] < min) { falla++; y = Math.round(pred); } else falla = 0;
+        if (falla >= 2) { if (sg < 0) out.shift(); else out.pop(); break; }
+        pl = 0.8 * pl + 0.2 * Math.abs(y - cur);
+        if (sg < 0) out.unshift(y); else out.push(y);
+        cur = y;
+      }
+    }
+    return out;
+  };
+  const regularesDe = (L) => L.slice(1).filter((y, i) => { const d = y - L[i]; return d > 0.8 * per && d < 1.25 * per; }).length;
+  const cands = [];
+  for (let z = 1; z < NZ - 1; z++) cands.push({ z, r: regularesDe(caminar(Q[z], minQ[z])) });
+  const mx = Math.max(...cands.map((c) => c.r));
+  if (mx < 8) return { puntaje: mx };
+  /* Entre las zonas más parejas, la de espaciado más regular (menos letra encima). */
+  const desv = (L) => { let t = 0; for (let i = 1; i < L.length; i++) t += Math.abs(L[i] - L[i - 1] - per); return t / Math.max(1, L.length - 1); };
+  const z0 = cands.filter((c) => c.r >= 0.8 * mx).map((c) => ({ ...c, d: desv(caminar(Q[c.z], minQ[c.z])) }))
+    .sort((a, b) => a.d - b.d || Math.abs(a.z - NZ / 2) - Math.abs(b.z - NZ / 2))[0].z;
+  const A = caminar(Q[z0], minQ[z0]), n = A.length;
+  const x0 = (z0 + 0.5) * zw, ymid = A.reduce((s, y) => s + y, 0) / n;
+  const dx = Array.from({ length: NZ }, (_, z) => (z + 0.5) * zw - x0);
+  /* Inclinación que mejor calza con todas las líneas en toda la foto. */
+  const puntaje = (p, q, r) => {
+    let s = 0;
+    for (let i = 0; i < n; i++) { const b = p + q * (A[i] - ymid); for (let z = 0; z < NZ; z++) { const y = Math.round(A[i] + b * dx[z] + r * dx[z] * dx[z]); if (y >= 0 && y < h) s += Pn[z][y]; } }
+    return s;
+  };
+  let mejor = { s: -1, p: 0, q: 0, r: 0 };
+  for (let p = -0.1; p <= 0.1001; p += 0.005) for (let q = -3e-4; q <= 3.001e-4; q += 2e-5) for (let r = -6e-5; r <= 6.01e-5; r += 3e-5) { const s = puntaje(p, q, r); if (s > mejor.s) mejor = { s, p, q, r }; }
+  const g0 = { ...mejor };
+  for (let p = g0.p - 0.005; p <= g0.p + 0.0051; p += 0.00125) for (let q = g0.q - 2e-5; q <= g0.q + 2.01e-5; q += 5e-6) for (let r = g0.r - 3e-5; r <= g0.r + 3.01e-5; r += 1e-5) { const s = puntaje(p, q, r); if (s > mejor.s) mejor = { s, p, q, r }; }
+  /* Cada línea se corre entera a donde más calza en toda la foto (corrige el punto de partida). */
+  const A2 = A.map((a) => {
+    const b = mejor.p + mejor.q * (a - ymid);
+    let mejorE = 0, mejorS = -1;
+    for (let e = -Math.round(0.3 * per); e <= Math.round(0.3 * per); e++) {
+      let s = 0; for (let z = 0; z < NZ; z++) { const y = Math.round(a + e + b * dx[z] + mejor.r * dx[z] * dx[z]); if (y >= 0 && y < h) s += Pn[z][y]; }
+      if (s > mejorS) { mejorS = s; mejorE = e; }
+    }
+    return a + mejorE;
+  });
+  /* Ajuste fino de cada línea a lo que se ve cerca (curva suave). */
+  const Y = A2.map((a, i) => {
+    const b = mejor.p + mejor.q * (A[i] - ymid);
+    const base = dx.map((d) => a + b * d + mejor.r * d * d);
+    const pts = [];
+    for (let z = 0; z < NZ; z++) {
+      const y = maxEn(Q[z], base[z] - 0.15 * per, base[z] + 0.15 * per);
+      if (Q[z][y] >= minQ[z]) pts.push([dx[z], y - base[z]]);
+    }
+    if (pts.length < 4) return base;
+    /* Mínimos cuadrados para c0 + c1·d + c2·d². */
+    const S = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], T = [0, 0, 0];
+    pts.forEach(([d, e]) => { const v = [1, d, d * d]; for (let r = 0; r < 3; r++) { T[r] += v[r] * e; for (let c = 0; c < 3; c++) S[r][c] += v[r] * v[c]; } });
+    const det = (M) => M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+    const D = det(S); if (!D) return base;
+    const c = [0, 1, 2].map((k) => det(S.map((fila, r) => fila.map((v, j) => (j === k ? T[r] : v)))) / D);
+    const lim = 0.3 * per;
+    return base.map((y, z) => y + Math.max(-lim, Math.min(lim, c[0] + c[1] * dx[z] + c[2] * dx[z] * dx[z])));
+  });
+  /* Se agregan dos filas más arriba y abajo (por ejemplo, un nombre escrito a mano al final). */
+  const extra = (i, j) => Y[i].map((y, z) => 2 * y - Y[j][z]);
+  for (let k = 0; k < 2 && Y.length >= 2; k++) {
+    const arriba = extra(0, 1); if (Math.min(...arriba) > 0) Y.unshift(arriba);
+    const abajo = extra(Y.length - 1, Y.length - 2); if (Math.max(...abajo) < h - 1) Y.push(abajo);
+  }
+  return { Y, NZ, zw, per, puntaje: mx };
+}
+function girarCanvas(src, grados) {
+  if (!grados) return src;
+  const c = document.createElement("canvas");
+  const recto = grados % 180 === 0;
+  c.width = recto ? src.width : src.height; c.height = recto ? src.height : src.width;
+  const cx = c.getContext("2d");
+  cx.translate(c.width / 2, c.height / 2); cx.rotate((grados * Math.PI) / 180);
+  cx.drawImage(src, -src.width / 2, -src.height / 2);
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  return c;
+}
+/* Deja la foto con las filas de izquierda a derecha y pinta una franja por fila.
+   Si no encuentra con seguridad las líneas, devuelve la foto tal cual. */
+function marcarFilas(base) {
+  try {
+    const g = grisDe(base, 1000);
+    const hor = analizarFilas(g.G, g.w, g.h);
+    const ver = analizarFilas(trasponer(g.G, g.w, g.h), g.h, g.w);
+    const ph = hor ? hor.puntaje : 0, pv = ver ? ver.puntaje : 0;
+    if (Math.max(ph, pv) < 8) return { canvas: base, franjas: 0 };
+    let c = pv > ph ? girarCanvas(base, 270) : base;
+    let g2 = grisDe(c, 1000), a = analizarFilas(g2.G, g2.w, g2.h);
+    if (!a || !a.Y) return { canvas: c, franjas: 0 };
+    const cx = c.getContext("2d"), s = 1 / g2.k, W = c.width;
+    const xIni = 0, xFin = W;
+    const camino = (i) => [[0, a.Y[i][0] * s], ...a.Y[i].map((y, z) => [(z + 0.5) * a.zw * s, y * s]), [W, a.Y[i][a.NZ - 1] * s]];
+    for (let i = 0; i + 1 < a.Y.length; i++) {
+      const arriba = camino(i), abajo = camino(i + 1).reverse();
+      cx.beginPath(); [...arriba, ...abajo].forEach(([x, y], t) => (t ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.closePath();
+      cx.fillStyle = i % 2 ? "rgba(255,200,0,0.20)" : "rgba(0,150,255,0.14)"; cx.fill();
+    }
+    const fs = Math.max(10, Math.round(a.per * s * 0.5));
+    cx.font = `bold ${fs}px sans-serif`; cx.textBaseline = "middle";
+    for (let i = 0; i + 1 < a.Y.length; i++) {
+      for (const [x, z] of [[xIni + 2, 0], [xFin - fs * 1.4 - 2, a.NZ - 1]]) {
+        const y = ((a.Y[i][z] + a.Y[i + 1][z]) / 2) * s;
+        cx.fillStyle = "rgba(255,255,255,0.85)"; cx.fillRect(x, y - fs * 0.6, fs * 1.4, fs * 1.2);
+        cx.fillStyle = "#c00"; cx.fillText(String(i + 1), x + 2, y);
+      }
+    }
+    return { canvas: c, franjas: a.Y.length - 1 };
+  } catch { return { canvas: base, franjas: 0 }; }
+}
+
 function fotoParaLeer(file) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file);
@@ -600,13 +783,17 @@ function fotoParaLeer(file) {
         base.width = Math.round(img.naturalWidth * k0); base.height = Math.round(img.naturalHeight * k0);
         base.getContext("2d").drawImage(img, 0, 0, base.width, base.height);
         URL.revokeObjectURL(url); img.src = "";
-        const W = base.width, H = base.height;
+        /* Se endereza la foto y se marca cada fila siguiendo su línea. */
+        const marca = marcarFilas(base);
+        const lienzo = marca.canvas;
+        if (lienzo !== base) base.width = base.height = 0;
+        const W = lienzo.width, H = lienzo.height;
         const recorte = (y0, y1, max, q) => {
           const sy = Math.round(H * y0), sh = Math.round(H * (y1 - y0));
           const k = Math.min(1, max / Math.max(W, sh));
           const c = document.createElement("canvas");
           c.width = Math.round(W * k); c.height = Math.round(sh * k);
-          c.getContext("2d").drawImage(base, 0, sy, W, sh, 0, 0, c.width, c.height);
+          c.getContext("2d").drawImage(lienzo, 0, sy, W, sh, 0, 0, c.width, c.height);
           const d = c.toDataURL("image/jpeg", q);
           c.width = c.height = 0;
           if (d.length < 1000) throw new Error("vacía");
@@ -615,8 +802,8 @@ function fotoParaLeer(file) {
         const completa = recorte(0, 1, 2400, 0.88);
         const trozos = [recorte(0, 0.56, 2400, 0.9), recorte(0.44, 1, 2400, 0.9)].map((d) => d.split(",")[1]);
         const vista = recorte(0, 1, 360, 0.7);
-        base.width = base.height = 0;
-        res({ mime: "image/jpeg", data: completa.split(",")[1], vista, trozos });
+        lienzo.width = lienzo.height = 0;
+        res({ mime: "image/jpeg", data: completa.split(",")[1], vista, trozos, franjas: marca.franjas });
       } catch { rej(new Error("El teléfono no alcanzó a preparar la foto. Ciérrala y elígela de nuevo.")); }
     };
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No se pudo abrir la foto.")); };
@@ -636,7 +823,9 @@ Reglas:
 - "notas": una por columna, en el mismo orden, con punto decimal (6.5). Una nota escrita sin coma, como "65", es 6.5. Casilla vacía, raya, "A" o ausente: null.
 - Si en vez de números las notas son conceptos (MB = muy bueno, B = bueno, S = suficiente, I = insuficiente), como en Religión u Orientación, escribe cada una como texto: "MB", "B", "S" o "I" (también en "s1" y "s2"). Mira cada concepto con cuidado: escrito a mano, "MB" (dos letras) se confunde con "B" o con "S"; si dudas entre dos, escribe tu mejor lectura y agrégalo a "dudosas".${asig.conceptual ? " En esta asignatura las notas son conceptos." : ""}
 - Cómo leer bien las notas manuscritas:
-  · Sigue cada fila con la vista a lo largo de su línea horizontal, desde el número de lista hasta la última nota, para no pasarte a la fila de arriba o de abajo.
+  · Sigue cada fila con la vista a lo largo de su línea horizontal, desde el número de lista hasta la última nota, para no pasarte a la fila de arriba o de abajo.${LECTURA.fotos.some((f) => f.franjas) ? `
+  · En las fotos, cada fila del libro viene marcada con una franja de color (se alternan celeste y amarillo) que sigue la línea de esa fila aunque la foto esté inclinada o la hoja curva, y tiene un número rojo de franja en los bordes. Para cada estudiante, toma SOLO lo que está dentro de su misma franja: sus notas y, al extremo derecho, sus promedios de semestre. Sigue la franja de punta a punta, no la altura en la foto.
+  · Una franja sin notas (por ejemplo, un estudiante tachado o retirado) es una fila vacía: escríbela con sus notas en null y no le pases las notas de la franja de al lado.` : ""}
   · Las notas numéricas van de 2,0 a 7,0 y casi siempre se escriben con dos dígitos (65, 6,5 o 6.5). Si lees algo fuera de ese rango, miraste mal: vuelve a mirar esa casilla.
   · En el libro las notas bajo 4,0 se escriben con lápiz rojo y las demás con azul o negro. Usa el color para comprobar: una nota roja no puede ser 4,0 o más, y una azul no puede ser menor que 4,0.
   · Los dígitos escritos a mano que más se confunden son 1 y 7, 4 y 9, 5 y 6, 3 y 8, 2 y 7. Compara con cómo escribe esa misma persona esos números en otras casillas de la página.
