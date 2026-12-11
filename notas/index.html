@@ -191,7 +191,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.6.0";
+const VERSION_APP = "1.6.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -258,8 +258,12 @@ function concepto(x) {
   if (CONCEPTOS.includes(t)) return t;
   const palabras = { MUYBUENO: "MB", BUENO: "B", SUFICIENTE: "S", INSUFICIENTE: "I" };
   if (palabras[t]) return palabras[t];
-  const n = nota(x);
-  return n === null ? null : n >= 6 ? "MB" : n >= 5 ? "B" : n >= 4 ? "S" : "I";
+  /* Tabla del colegio: MB 6,0–7,0 · B 5,0–5,9 · S 4,0–4,9 · I 1,0–3,9. */
+  let t2 = String(x).trim().replace(",", ".");
+  if (/^\d{2}$/.test(t2)) t2 = t2[0] + "." + t2[1];
+  const n = Number(t2);
+  if (!Number.isFinite(n) || n < 1 || n > 7) return null;
+  return n >= 6 ? "MB" : n >= 5 ? "B" : n >= 4 ? "S" : "I";
 }
 /* Promedio de conceptos: MB=4, B=3, S=2, I=1; se redondea y vuelve a concepto. */
 const promConceptos = (v) => CONCEPTOS[Math.round(v.reduce((s, c) => s + CONCEPTOS.indexOf(c) + 1, 0) / v.length + 1e-9) - 1];
@@ -805,7 +809,7 @@ function vistaAsignatura() {
   <div class="tarjeta">
     <h1>${esc(a.nombre)}</h1>
     <label class="interruptor"><input type="checkbox" data-a="conceptual" ${a.conceptual ? "checked" : ""}> Notas en conceptos (MB, B, S, I)</label>
-    ${a.conceptual ? `<p class="sub" style="margin:-4px 0 4px;font-size:14px">El promedio de conceptos se saca con MB = 4, B = 3, S = 2, I = 1, se redondea y vuelve a concepto. No entra en el promedio general.</p>` : ""}
+    ${a.conceptual ? `<p class="sub" style="margin:-4px 0 4px;font-size:14px">Equivalencias: <b>MB</b> 6,0–7,0 · <b>B</b> 5,0–5,9 · <b>S</b> 4,0–4,9 · <b>I</b> 1,0–3,9. Si escribes una nota con número, se pasa sola a su concepto. No entra en el promedio general.</p>` : ""}
     ${a.conceptual ? "" : `<label class="interruptor"><input type="checkbox" data-a="promedia" ${a.promedia ? "checked" : ""}> Cuenta para el promedio general</label>`}
     ${a.filas.length ? `
     <div class="metricas">
