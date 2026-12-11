@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.8";
+const VERSION_APP = "1.9.9";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -357,6 +357,8 @@ function normalizarCurso(d, cursoId) {
     /* Profesor(a) jefe del curso, para los certificados. */
     jefe: String(d.jefe || jefeBase).slice(0, 80),
     arreglos: Array.isArray(d.arreglos) ? d.arreglos.map(String) : [],
+    /* Filas de estudiantes retirados: no se muestran ni se promedian, pero no se borran. */
+    archivo: Array.isArray(d.archivo) ? d.archivo.filter((x) => x && typeof x === "object") : [],
     jefeTitulo: d.jefe ? (d.jefeTitulo === "Profesor jefe" ? "Profesor jefe" : "Profesora jefe") : tituloBase };
 }
 
@@ -463,7 +465,19 @@ function corregirNumeros(a, cursoId) {
 let corregidoAlAbrir = false;
 function aplicarNombresConocidos() {
   if (aplicarNotasConocidas()) corregidoAlAbrir = true;
+  if (S.datos && S.datos.asignaturas.some((a) => archivarRetirados(a))) corregidoAlAbrir = true;
   if (corregidoAlAbrir) { corregidoAlAbrir = false; guardar(); }
+}
+/* Estudiantes retirados del curso (confirmados por el profesor). */
+const retiradosDe = (cursoId) => (Array.isArray(corrDe(cursoId).retirados) ? corrDe(cursoId).retirados : []);
+const esRetirado = (nombre, n, cursoId) => retiradosDe(cursoId || S.cursoId).some((r) => nombre ? mismaPersona(nombre, r.nombre) : n === r.n);
+function archivarRetirados(a) {
+  const quitar = a.filas.filter((f) => esRetirado(f.nombre, f.n));
+  if (!quitar.length) return false;
+  if (!Array.isArray(S.datos.archivo)) S.datos.archivo = [];
+  quitar.forEach((f) => S.datos.archivo.push({ asig: a.nombre, fila: f, fecha: new Date().toISOString().slice(0, 10) }));
+  a.filas = a.filas.filter((f) => !quitar.includes(f));
+  return true;
 }
 /* Notas exactas confirmadas con la foto del libro. Se ponen una sola vez
    (queda anotado en el curso), así después se pueden editar a mano. Van en
@@ -846,7 +860,7 @@ const cuantasNotas = (f) => f.notas.filter((x) => x !== null).length + (f.s1 !==
 function resumenCurso() {
   const asigs = S.datos.asignaturas.filter((a) => a.filas.length);
   const est = [];
-  S.nomina.forEach((nom, i) => { if (nom) est.push({ n: i + 1, nombre: nom, filas: new Map() }); });
+  S.nomina.forEach((nom, i) => { if (nom && !esRetirado(nom, i + 1)) est.push({ n: i + 1, nombre: nom, filas: new Map() }); });
   asigs.forEach((a) => a.filas.forEach((f) => {
     /* Dos filas distintas de una misma foto son dos personas distintas: solo se
        junta con alguien que aún no tenga fila en esta asignatura (salvo nombre idéntico). */
@@ -1211,6 +1225,7 @@ function aplicarLectura(modo) {
   const conceptual = a.conceptual || leida.conceptual;
   const nuevo = normalizarAsig(Object.assign({}, leida, { nombre: a.nombre, conceptual }));
   corregirNumeros(nuevo, S.cursoId);
+  nuevo.filas = nuevo.filas.filter((f) => !esRetirado(f.nombre, f.n));
   if (conceptual && !a.conceptual) Object.assign(a, normalizarAsig(Object.assign({}, a, { conceptual: true })));
   if (modo === "agregar" && a.filas.length) {
     anotarDeshacer("Se sumaron notas");
