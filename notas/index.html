@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.8.4";
+const VERSION_APP = "1.8.5";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1325,7 +1325,7 @@ async function crearPDF(tipo) {
         layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0",
           paddingLeft: () => 3, paddingRight: () => 3, paddingTop: () => 3, paddingBottom: () => 3 } },
       c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 8, 0, 0] } : { text: "" },
-      { text: "Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", fontSize: 7.5, color: "#666", margin: [0, 4, 0, 0] },
+      { text: "Promedios redondeados a la décima.", fontSize: 7.5, color: "#666", margin: [0, 4, 0, 0] },
       c.cierre ? { text: c.cierre, fontSize: 10.5, alignment: "right", margin: [0, 28, 0, 0] } : { text: "" }
     ];
   };
@@ -1398,7 +1398,7 @@ async function crearWord(tipo) {
     ...(c.intro || []).map(([k, v], i, l) => P([T(k + ": ", { bold: true, size: 21 }), T(v, { size: 21 })], { spacing: { after: i === l.length - 1 ? 200 : 40 } })),
     tabla];
   if (c.nota) hijos.push(P(T(c.nota, { size: 15, color: "444444" }), { spacing: { before: 120 } }));
-  hijos.push(P(T("Notas bajo 4,0 en rojo. Promedios redondeados a la décima.", { size: 15, color: "666666" }), { spacing: { before: 60 } }));
+  hijos.push(P(T("Promedios redondeados a la décima.", { size: 15, color: "666666" }), { spacing: { before: 60 } }));
   if (c.cierre) hijos.push(P(T(c.cierre, { size: 21 }), { alignment: D.AlignmentType.RIGHT, spacing: { before: 560 } }));
   return hijos;
   };
@@ -1453,7 +1453,7 @@ function hojaPreviaHTML(c) {
       <tfoot><tr>${c.pie.map((v, k) => td(v, k, true)).join("")}</tr></tfoot>
     </table>
     ${c.nota ? `<p class="h-nota">${esc(c.nota)}</p>` : ""}
-    <p class="h-nota">Notas bajo 4,0 en rojo. Promedios redondeados a la décima.</p>
+    <p class="h-nota">Promedios redondeados a la décima.</p>
     ${c.cierre ? `<p class="h-cierre">${esc(c.cierre)}</p>` : ""}
   </div>`;
 }
