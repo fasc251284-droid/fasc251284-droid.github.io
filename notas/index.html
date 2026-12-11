@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.3";
+const VERSION_APP = "1.9.4";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -353,7 +353,7 @@ function normalizarCurso(d, cursoId) {
   if (!d || typeof d !== "object" || !Array.isArray(d.asignaturas)) return { asignaturas: asignaturasBase(c.nivel), jefe: jefeBase, jefeTitulo: tituloBase };
   /* Al abrir también se juntan las filas repetidas que hayan quedado de lecturas anteriores. */
   return { asignaturas: d.asignaturas.filter((a) => a && typeof a === "object").map(normalizarAsig)
-    .map((a) => Object.assign(a, { filas: juntarRepetidos(a.filas, a.columnas.length) })),
+    .map((a) => { if (corregirNumeros(a, c.id)) corregidoAlAbrir = true; return Object.assign(a, { filas: juntarRepetidos(a.filas, a.columnas.length) }); }),
     /* Profesor(a) jefe del curso, para los certificados. */
     jefe: String(d.jefe || jefeBase).slice(0, 80),
     jefeTitulo: d.jefe ? (d.jefeTitulo === "Profesor jefe" ? "Profesor jefe" : "Profesora jefe") : tituloBase };
@@ -421,17 +421,30 @@ async function cargarCurso() {
   aplicarNombresConocidos();
   pintar();
 }
-/* Nombres que el profesor indicó para filas que la foto trajo sin nombre
-   (curso → número de lista → nombre). Se ponen una vez y quedan guardados. */
-const NOMBRES_CONOCIDOS = { c5: { 24: "Vergara Diego" } };
-function aplicarNombresConocidos() {
-  const lista = NOMBRES_CONOCIDOS[S.cursoId];
-  if (!lista || !S.datos) return;
+/* Números de lista confirmados por el profesor (curso → número → nombre).
+   Manda el número del libro: esa fila es de esa persona en todas las
+   asignaturas, aunque la foto haya leído otro nombre o ninguno. */
+const NOMBRES_CONOCIDOS = { c5: { 23: "Delgado Martina", 24: "Vergara Diego" } };
+function corregirNumeros(a, cursoId) {
+  const lista = NOMBRES_CONOCIDOS[cursoId];
+  if (!lista || !a || !Array.isArray(a.filas)) return false;
+  const fijos = Object.entries(lista).map(([n, nom]) => [Number(n), nom]);
   let cambio = false;
-  S.datos.asignaturas.forEach((a) => a.filas.forEach((f) => {
-    if (lista[f.n] && !nombreFila(f)) { f.nombre = lista[f.n]; cambio = true; }
-  }));
-  if (cambio) guardar();
+  a.filas.forEach((f) => {
+    const propio = lista[f.n];
+    if (propio) {
+      if (!f.nombre || !mismaPersona(f.nombre, propio)) { f.nombre = propio; cambio = true; }
+      return;
+    }
+    /* Un nombre confirmado en otro número quedó mal leído: se le quita
+       si esa asignatura ya tiene la fila correcta de esa persona. */
+    if (f.nombre && fijos.some(([n, nom]) => mismaPersona(f.nombre, nom) && a.filas.some((x) => x.n === n))) { f.nombre = ""; cambio = true; }
+  });
+  return cambio;
+}
+let corregidoAlAbrir = false;
+function aplicarNombresConocidos() {
+  if (corregidoAlAbrir) { corregidoAlAbrir = false; guardar(); }
 }
 function nominaLocalEvaluaciones() {
   const d = lsGet("evalef:" + S.cursoId, null);
@@ -1121,6 +1134,7 @@ function aplicarLectura(modo) {
   /* Si la asignatura o la foto vienen en conceptos, todo queda en conceptos. */
   const conceptual = a.conceptual || leida.conceptual;
   const nuevo = normalizarAsig(Object.assign({}, leida, { nombre: a.nombre, conceptual }));
+  corregirNumeros(nuevo, S.cursoId);
   if (conceptual && !a.conceptual) Object.assign(a, normalizarAsig(Object.assign({}, a, { conceptual: true })));
   if (modo === "agregar" && a.filas.length) {
     anotarDeshacer("Se sumaron notas");
