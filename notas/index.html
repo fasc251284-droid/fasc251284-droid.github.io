@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.0.0";
+const VERSION_APP = "2.0.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -466,6 +466,17 @@ let corregidoAlAbrir = false;
 function aplicarNombresConocidos() {
   if (aplicarNotasConocidas()) corregidoAlAbrir = true;
   if (S.datos && S.datos.asignaturas.some((a) => archivarRetirados(a))) corregidoAlAbrir = true;
+  /* En todas las asignaturas, cada promedio de semestre vuelve a su fila. */
+  if (S.datos) {
+    const planes = S.datos.asignaturas.map((a) => planRealinear(a)).filter((p) => p.length);
+    const total = planes.reduce((n, p) => n + p.length, 0);
+    if (total) {
+      anotarDeshacer(`Se ordenaron ${total} ${total === 1 ? "promedio" : "promedios"} de semestre que la foto había corrido`);
+      planes.forEach((p) => p.forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; }));
+      corregidoAlAbrir = true;
+      setTimeout(() => { if (deshacer) toast(deshacer.texto, true); }, 600);
+    }
+  }
   if (corregidoAlAbrir) { corregidoAlAbrir = false; guardar(); }
 }
 /* Estudiantes retirados del curso (confirmados por el profesor). */
@@ -1269,6 +1280,7 @@ function aplicarLectura(modo) {
     if (a.filas.length) anotarDeshacer("Se reemplazaron las notas");
     a.columnas = nuevo.columnas; a.filas = nuevo.filas; a.dudas = nuevo.dudas;
   }
+  planRealinear(a).forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; });
   LECTURA.resultado = null; LECTURA.fotos = [];
   cerrarModal(); guardar(); pintar(); window.scrollTo(0, 0);
   if (deshacer) toast(deshacer.texto, true);
