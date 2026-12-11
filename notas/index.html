@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.9";
+const VERSION_APP = "2.0.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -491,6 +491,11 @@ function aplicarNotasConocidas() {
     if (!c || !c.id || S.datos.arreglos.includes(c.id)) return;
     const a = S.datos.asignaturas.find((x) => paraBuscar(x.nombre).includes(paraBuscar(c.asig)) && x.filas.length);
     if (!a) return;
+    /* Pedido del profesor: poner cada promedio de semestre en su fila. */
+    if (c.realinear) {
+      planRealinear(a).forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; });
+      S.datos.arreglos.push(c.id); cambio = true; return;
+    }
     /* La fila: por nombre si viene, si no por número de lista. */
     let f = (c.nombre && a.filas.find((x) => x.nombre && mismaPersona(x.nombre, c.nombre))) || a.filas.find((x) => x.n === c.n);
     if (Array.isArray(c.notas)) {
@@ -972,12 +977,28 @@ function semestreCorrido(a) {
   return a.filas.filter((f) => typeof f.s2 === "number" && f.notas.filter((x) => typeof x === "number").length >= 2 &&
     Math.abs(promedio(f.notas) - f.s2) > 0.11);
 }
+/* Arreglo de filas corridas: a cada fila que no calza se le buscan, entre las
+   dos filas de arriba y las dos de abajo, los semestres cuyo 2° semestre sea
+   justo el promedio de sus notas. Solo se usa si hay un único candidato. */
+function planRealinear(a) {
+  const antes = a.filas.map((f) => ({ s1: f.s1, s2: f.s2 }));
+  const plan = [];
+  semestreCorrido(a).forEach((f) => {
+    const i = a.filas.indexOf(f), meta = promedio(f.notas);
+    const cand = [];
+    for (let j = Math.max(0, i - 2); j <= Math.min(a.filas.length - 1, i + 2); j++)
+      if (j !== i && typeof antes[j].s2 === "number" && Math.abs(antes[j].s2 - meta) < 0.01) cand.push(j);
+    if (cand.length === 1) plan.push({ f, s1: antes[cand[0]].s1, s2: antes[cand[0]].s2 });
+  });
+  return plan;
+}
 function vistaAsignatura() {
   const a = asigActual();
   const dudas = new Set(a.dudas);
   const p = promAsig(a);
   const proms = a.filas.map((f) => promFinal(f, a)).filter((x) => x !== null);
   const corridos = semestreCorrido(a);
+  const arreglables = planRealinear(a).length;
   const sobre4 = proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—";
   const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
   const cab = `
@@ -997,7 +1018,8 @@ function vistaAsignatura() {
     ${dudas.size ? `<p class="aviso" id="aviso-duda"><b>${dudas.size} ${dudas.size === 1 ? "nota" : "notas"} en amarillo:</b> no se leyeron con seguridad.
       Compáralas con el libro; al corregirlas o tocarlas se quita el color.</p>` : ""}
     ${corridos.length ? `<p class="aviso"><b>Revisa el 2° semestre de ${corridos.map((f) => esc(nombreFila(f) || "N° " + f.n)).join(", ")}:</b>
-      no calza con el promedio de sus notas. Puede que la foto haya corrido los promedios a la fila de otro estudiante.</p>` : ""}` : `
+      no calza con el promedio de sus notas. Puede que la foto haya corrido los promedios a la fila de otro estudiante.
+      ${arreglables ? `<button class="btn pri" style="margin-top:8px" data-a="realinear">🔧 Poner cada promedio en su fila (${arreglables})</button>` : ""}</p>` : ""}` : `
     <div class="vacio"><div class="ico">📷</div>
       <p class="sub" style="margin:6px 0 14px">Sácale una foto a la página de ${esc(a.nombre)} en el libro y la app arma la tabla con los promedios.</p>
       <button class="btn pri" data-a="leer-abrir">📷 Leer foto del libro</button></div>`}
@@ -1831,6 +1853,13 @@ document.addEventListener("click", async (evt) => {
     return;
   }
   if (a === "aplicar") { aplicarLectura(btn.dataset.modo); return; }
+  if (a === "realinear") {
+    const as = asigActual(), plan = planRealinear(as);
+    if (!plan.length) return;
+    anotarDeshacer(`Se ordenaron ${plan.length} ${plan.length === 1 ? "promedio" : "promedios"} de semestre`);
+    plan.forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; });
+    guardar(); pintar.mantenerScroll = true; pintar(); toast(deshacer.texto, true); return;
+  }
   if (a === "excel") { await descargarExcel(); return; }
   if (a === "asignar-nombre") {
     /* Filas sin nombre con ese número: se les pone el nombre y el resumen las junta con el resto. */
