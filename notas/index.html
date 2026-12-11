@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.1.0";
+const VERSION_APP = "2.1.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1217,8 +1217,8 @@ function vistaAsignatura() {
     </div>
     ${dudas.size ? `<p class="aviso" id="aviso-duda"><b>${dudas.size} ${dudas.size === 1 ? "nota" : "notas"} en amarillo:</b> no se leyeron con seguridad.
       Compáralas con el libro; al corregirlas o tocarlas se quita el color.</p>` : ""}
-    ${corridos.length ? `<p class="aviso"><b>Revisa el 2° semestre de ${corridos.map((f) => esc(nombreFila(f) || "N° " + f.n)).join(", ")}:</b>
-      no calza con el promedio de sus notas. Puede que la foto haya corrido los promedios a la fila de otro estudiante.
+    ${corridos.length ? `<p class="aviso"><b>Compara con el libro ${corridos.length === 1 ? "esta fila" : "estas filas"}:</b> el promedio de sus notas no da el 2° semestre que se leyó, así que una nota o ese promedio quedó mal leído.
+      ${corridos.map((f) => `<br>• <b>${esc(nombreFila(f) || "N° " + f.n)}</b>: sus notas dan ${num1(promedio(f.notas))} y el 2° semestre dice ${num1(f.s2)}`).join("")}
       ${arreglables ? `<button class="btn pri" style="margin-top:8px" data-a="realinear">🔧 Poner cada promedio en su fila (${arreglables})</button>` : ""}</p>` : ""}` : `
     <div class="vacio"><div class="ico">📷</div>
       <p class="sub" style="margin:6px 0 14px">Sácale una foto a la página de ${esc(a.nombre)} en el libro y la app arma la tabla con los promedios.</p>
