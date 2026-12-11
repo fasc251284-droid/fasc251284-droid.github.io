@@ -191,7 +191,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.5.0";
+const VERSION_APP = "1.6.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -231,7 +231,7 @@ const CURSOS = Array.from({ length: 8 }, (_, i) => ({ id: "c" + (i + 1), nombre:
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const num1 = (x) => (x === null || x === undefined || !Number.isFinite(x) ? "—" : x.toFixed(1).replace(".", ","));
+const num1 = (x) => (typeof x === "string" ? x : x === null || x === undefined || !Number.isFinite(x) ? "—" : x.toFixed(1).replace(".", ","));
 const paraBuscar = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
@@ -248,10 +248,32 @@ function nota(x) {
   if (!Number.isFinite(v) || v < 2 || v > 7) return null;
   return Math.round(v * 10) / 10;
 }
+/* Notas en conceptos (Religión, Orientación): MB, B, S, I.
+   Un número en una asignatura de conceptos se pasa a concepto por tramos. */
+const CONCEPTOS = ["I", "S", "B", "MB"];
+function concepto(x) {
+  if (x === null || x === undefined) return null;
+  const t = String(x).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s.]/g, "");
+  if (!t) return null;
+  if (CONCEPTOS.includes(t)) return t;
+  const palabras = { MUYBUENO: "MB", BUENO: "B", SUFICIENTE: "S", INSUFICIENTE: "I" };
+  if (palabras[t]) return palabras[t];
+  const n = nota(x);
+  return n === null ? null : n >= 6 ? "MB" : n >= 5 ? "B" : n >= 4 ? "S" : "I";
+}
+/* Promedio de conceptos: MB=4, B=3, S=2, I=1; se redondea y vuelve a concepto. */
+const promConceptos = (v) => CONCEPTOS[Math.round(v.reduce((s, c) => s + CONCEPTOS.indexOf(c) + 1, 0) / v.length + 1e-9) - 1];
+/* Bajo lo esperado: nota bajo 4,0 o concepto I. Se marca en rojo. */
+const bajo = (v) => (typeof v === "string" ? v === "I" : typeof v === "number" && v < 4);
 /* Redondeo a la décima como en el libro: 5,45 → 5,5. */
 const redondeo = (x) => Math.round(x * 10 + 1e-9) / 10;
-const promedio = (arr) => { const v = arr.filter((n) => n !== null && n !== undefined); return v.length ? redondeo(v.reduce((a, b) => a + b, 0) / v.length) : null; };
-const enCelda = (n) => (n === null ? "" : n.toFixed(1).replace(".", ","));
+const promedio = (arr) => {
+  const v = arr.filter((n) => n !== null && n !== undefined);
+  if (!v.length) return null;
+  if (v.some((x) => typeof x === "string")) return promConceptos(v.filter((x) => typeof x === "string"));
+  return redondeo(v.reduce((a, b) => a + b, 0) / v.length);
+};
+const enCelda = (n) => (n === null || n === undefined ? "" : typeof n === "string" ? n : n.toFixed(1).replace(".", ","));
 
 /* ---------- Asignaturas ---------- */
 function asignaturasBase(nivel) {
@@ -263,7 +285,8 @@ function asignaturasBase(nivel) {
   if (nivel >= 7) l[0] = ["Lengua y Literatura", "LEN"];
   if (nivel >= 5) l.splice(4, 0, ["Inglés", "ING"]);
   return [...l.map(([n, s]) => nuevaAsignatura(n, s, true)),
-    nuevaAsignatura("Orientación", "ORI", false), nuevaAsignatura("Religión", "REL", false)];
+    Object.assign(nuevaAsignatura("Orientación", "ORI", false), { conceptual: true }),
+    Object.assign(nuevaAsignatura("Religión", "REL", false), { conceptual: true })];
 }
 function nuevaAsignatura(nombre, sigla, promedia) {
   return { id: "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nombre, sigla: sigla || siglaDe(nombre),
@@ -278,16 +301,24 @@ function normalizarAsig(a) {
     const c = Array.isArray(a.columnas) ? a.columnas[k] : "";
     return String(c == null || String(c).trim() === "" ? "N" + (k + 1) : c).trim().slice(0, 16);
   });
+  /* ¿Notas en conceptos? Lo que diga la asignatura; si no lo dice, Religión y
+     Orientación sí, y cualquiera cuya foto traiga MB, B, S o I en vez de números. */
+  const crudos = crudas.flatMap((f) => [...(Array.isArray(f.notas) ? f.notas : []), f.s1, f.s2])
+    .filter((x) => x !== null && x !== undefined && String(x).trim() !== "");
+  const hayConceptos = crudos.some((x) => typeof x === "string" && nota(x) === null && concepto(x) !== null);
+  const conceptual = typeof a.conceptual === "boolean" ? a.conceptual : (/religi|orientaci/i.test(String(a.nombre || "")) || hayConceptos);
+  const valor = conceptual ? concepto : nota;
   return {
     id: String(a.id || nuevaAsignatura("x").id), nombre: String(a.nombre || "Asignatura").slice(0, 60),
-    sigla: String(a.sigla || siglaDe(a.nombre)).slice(0, 4), promedia: a.promedia !== false,
+    sigla: String(a.sigla || siglaDe(a.nombre)).slice(0, 4), promedia: a.promedia !== false && !conceptual,
+    conceptual,
     columnas,
     filas: crudas.map((f, i) => ({
       n: Number.isFinite(+f.n) && +f.n > 0 ? Math.round(+f.n) : i + 1,
       nombre: String(f.nombre || "").trim().slice(0, 80),
-      notas: columnas.map((_, k) => nota(Array.isArray(f.notas) ? f.notas[k] : null)),
+      notas: columnas.map((_, k) => valor(Array.isArray(f.notas) ? f.notas[k] : null)),
       /* Promedios de 1° y 2° semestre cuando la página del libro los trae. */
-      s1: nota(f.s1), s2: nota(f.s2)
+      s1: valor(f.s1), s2: valor(f.s2)
     })),
     dudas: (Array.isArray(a.dudas) ? a.dudas : []).map(String).filter((d) => /^\d+:\d+$/.test(d))
   };
@@ -460,9 +491,10 @@ Reglas:
 - "columnas": un rótulo corto por cada columna que tenga al menos una nota (el encabezado o la fecha si se ve, por ejemplo "N1" o "12/09"). Ignora columnas que no sean notas: asistencia, observaciones, firmas o el promedio final o anual si ya viene calculado.
 - "s1" y "s2": si la página trae el promedio del primer semestre y/o del segundo semestre de cada estudiante (columnas como "1° S", "Prom. 1er Sem.", "I Sem", "2° S", "II Sem"), escríbelos en "s1" y "s2" y NO los pongas en "notas" ni en "columnas". Si una de esas columnas no está, deja null.
 - "notas": una por columna, en el mismo orden, con punto decimal (6.5). Una nota escrita sin coma, como "65", es 6.5. Casilla vacía, raya, "A" o ausente: null.
+- Si en vez de números las notas son conceptos (MB = muy bueno, B = bueno, S = suficiente, I = insuficiente), como en Religión u Orientación, escribe cada una como texto: "MB", "B", "S" o "I" (también en "s1" y "s2").${asig.conceptual ? " En esta asignatura las notas son conceptos." : ""}
 - Cómo leer bien las notas manuscritas:
   · Sigue cada fila con la vista a lo largo de su línea horizontal, desde el número de lista hasta la última nota, para no pasarte a la fila de arriba o de abajo.
-  · Las notas van de 2,0 a 7,0 y casi siempre se escriben con dos dígitos (65, 6,5 o 6.5). Si lees algo fuera de ese rango, miraste mal: vuelve a mirar esa casilla.
+  · Las notas numéricas van de 2,0 a 7,0 y casi siempre se escriben con dos dígitos (65, 6,5 o 6.5). Si lees algo fuera de ese rango, miraste mal: vuelve a mirar esa casilla.
   · En el libro las notas bajo 4,0 se escriben con lápiz rojo y las demás con azul o negro. Usa el color para comprobar: una nota roja no puede ser 4,0 o más, y una azul no puede ser menor que 4,0.
   · Los dígitos escritos a mano que más se confunden son 1 y 7, 4 y 9, 5 y 6, 3 y 8, 2 y 7. Compara con cómo escribe esa misma persona esos números en otras casillas de la página.
   · Si vienen imágenes de acercamiento, muestran las mismas filas en grande: úsalas para leer cada número, pero no repitas filas.
@@ -684,7 +716,7 @@ function resumenCurso() {
   }));
   const estudiantes = [...porN.values()].sort((a, b) => a.n - b.n).map((e) => {
     const proms = asigs.map((a) => { const f = a.filas.find((x) => x.n === e.n); return f ? promFinal(f) : null; });
-    const general = promedio(proms.filter((_, k) => asigs[k].promedia));
+    const general = promedio(proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number"));
     return { ...e, proms, general };
   }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
   return { asigs, estudiantes };
@@ -753,7 +785,7 @@ function vistaAsignaturas() {
     return `<button class="asig" data-a="abrir-asig" data-id="${a.id}">
       <div class="nom"><b>${esc(a.nombre)}${a.promedia ? "" : `<span class="etq">no promedia</span>`}</b>
       <small>${a.filas.length ? `${a.columnas.length} ${a.columnas.length === 1 ? "nota" : "notas"} · ${nNotas} registradas` : "Sin notas todavía"}</small></div>
-      <div class="prom ${p !== null && p < 4 ? "roja" : "azul"}">${p === null ? "📷" : num1(p)}</div>
+      <div class="prom ${bajo(p) ? "roja" : "azul"}">${p === null ? "📷" : num1(p)}</div>
       <div class="flecha">›</div>
     </button>`;
   }).join("")}
@@ -766,17 +798,19 @@ function vistaAsignatura() {
   const dudas = new Set(a.dudas);
   const p = promAsig(a);
   const proms = a.filas.map(promFinal).filter((x) => x !== null);
-  const sobre4 = proms.length ? Math.round((proms.filter((x) => x >= 4).length / proms.length) * 100) + "%" : "—";
+  const sobre4 = proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—";
   const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
   const cab = `
   <button class="enlace" data-a="ir" data-v="asignaturas" style="margin:-6px 0 4px">‹ Asignaturas</button>
   <div class="tarjeta">
     <h1>${esc(a.nombre)}</h1>
-    <label class="interruptor"><input type="checkbox" data-a="promedia" ${a.promedia ? "checked" : ""}> Cuenta para el promedio general</label>
+    <label class="interruptor"><input type="checkbox" data-a="conceptual" ${a.conceptual ? "checked" : ""}> Notas en conceptos (MB, B, S, I)</label>
+    ${a.conceptual ? `<p class="sub" style="margin:-4px 0 4px;font-size:14px">El promedio de conceptos se saca con MB = 4, B = 3, S = 2, I = 1, se redondea y vuelve a concepto. No entra en el promedio general.</p>` : ""}
+    ${a.conceptual ? "" : `<label class="interruptor"><input type="checkbox" data-a="promedia" ${a.promedia ? "checked" : ""}> Cuenta para el promedio general</label>`}
     ${a.filas.length ? `
     <div class="metricas">
       <div class="metrica"><b id="m-prom">${num1(p)}</b><span>PROMEDIO CURSO</span></div>
-      <div class="metrica"><b id="m-sobre">${sobre4}</b><span>SOBRE 4,0</span></div>
+      <div class="metrica"><b id="m-sobre">${sobre4}</b><span>${a.conceptual ? "S O MÁS" : "SOBRE 4,0"}</span></div>
       <div class="metrica"><b id="m-notas">${nNotas}</b><span>NOTAS</span></div>
     </div>
     ${dudas.size ? `<p class="aviso" id="aviso-duda"><b>${dudas.size} ${dudas.size === 1 ? "nota" : "notas"} en amarillo:</b> no se leyeron con seguridad.
@@ -792,7 +826,7 @@ function vistaAsignatura() {
   const celdaSem = (f, i, c) => {
     const v = f[c], calc = c === "s2" && v === null ? s2De(f) : null;
     return `<td class="sem"><input class="celda" data-c="${c}" data-r="${i}" value="${enCelda(v)}" placeholder="${calc === null ? "" : enCelda(calc)}"
-      inputmode="decimal" autocomplete="off" aria-label="${c === "s1" ? "1° semestre" : "2° semestre"} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`;
+      ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${c === "s1" ? "1° semestre" : "2° semestre"} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`;
   };
   return cab + `
   ${sem ? `<p class="sub" style="margin:0 4px 10px">El <b>final</b> es el promedio del 1° y el 2° semestre. Si falta el del 2° semestre, se calcula con las notas (aparece en gris).</p>` : ""}
@@ -805,9 +839,9 @@ function vistaAsignatura() {
         return `<tr><td class="col-n mono">${f.n}</td>
           <td class="izq fija"><input class="nombre" data-c="nombre" data-r="${i}" value="${esc(nombreFila(f))}" placeholder="Nombre" autocomplete="off" spellcheck="false"></td>
           ${f.notas.map((n, k) => `<td><input class="celda${dudas.has(f.n + ":" + k) ? " duda" : ""}" data-c="nota" data-r="${i}" data-k="${k}"
-            value="${enCelda(n)}" inputmode="decimal" autocomplete="off" aria-label="${esc(a.columnas[k])} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`).join("")}
+            value="${enCelda(n)}" ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${esc(a.columnas[k])} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`).join("")}
           ${sem ? celdaSem(f, i, "s1") + celdaSem(f, i, "s2") : ""}
-          <td class="prom-celda ${pr !== null && pr < 4 ? "roja" : "azul"}" id="p-${i}">${num1(pr)}</td></tr>`;
+          <td class="prom-celda ${bajo(pr) ? "roja" : "azul"}" id="p-${i}">${num1(pr)}</td></tr>`;
       }).join("")}</tbody>
       <tfoot><tr><td></td><td class="izq fija">Promedio de la nota</td>
         ${promCol.map((x, k) => `<td class="mono" id="c-${k}">${num1(x)}</td>`).join("")}
@@ -834,7 +868,7 @@ function vistaResumen() {
     <button class="btn pri" data-a="ir" data-v="asignaturas">Ir a las asignaturas</button></div>`;
   const generales = estudiantes.map((e) => e.general).filter((x) => x !== null);
   const promCurso = promedio(generales);
-  const conRojo = estudiantes.filter((e) => e.proms.some((p, k) => p !== null && p < 4 && asigs[k].promedia)).length;
+  const conRojo = estudiantes.filter((e) => e.proms.some((p, k) => bajo(p) && asigs[k].promedia)).length;
   const sinPromediar = asigs.filter((a) => !a.promedia).map((a) => a.nombre);
   return `
   <div class="tarjeta">
@@ -853,8 +887,8 @@ function vistaResumen() {
         ${asigs.map((a) => `<th class="col-rot" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
       <tbody>${estudiantes.map((e) => `<tr><td class="col-n mono">${e.n}</td>
         <td class="izq fija nombre-r">${esc(e.nombre || "N° " + e.n)}</td>
-        <td class="general ${e.general !== null && e.general < 4 ? "roja" : ""}">${num1(e.general)}</td>
-        ${e.proms.map((p) => `<td class="nota ${p !== null && p < 4 ? "roja" : ""}">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
+        <td class="general ${bajo(e.general) ? "roja" : ""}">${num1(e.general)}</td>
+        ${e.proms.map((p) => `<td class="nota ${bajo(p) ? "roja" : ""}">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr><td></td><td class="izq fija">Promedio curso</td>
         <td class="mono general">${num1(promCurso)}</td>
         ${asigs.map((a) => `<td class="mono">${num1(promAsig(a))}</td>`).join("")}</tr></tfoot>
@@ -879,13 +913,13 @@ function refrescarCalculos(i) {
   const ps1 = $("#c-s1"), ps2 = $("#c-s2");
   if (ps1) ps1.textContent = num1(promedio(a.filas.map((x) => x.s1)));
   if (ps2) ps2.textContent = num1(promedio(a.filas.map(s2De)));
-  if (el) { el.textContent = num1(pr); el.className = "prom-celda " + (pr !== null && pr < 4 ? "roja" : "azul"); }
+  if (el) { el.textContent = num1(pr); el.className = "prom-celda " + (bajo(pr) ? "roja" : "azul"); }
   a.columnas.forEach((_, k) => { const c = $("#c-" + k); if (c) c.textContent = num1(promedio(a.filas.map((x) => x.notas[k]))); });
   const p = promAsig(a);
   const proms = a.filas.map(promFinal).filter((x) => x !== null);
   const pon = (id, t) => { const e = $(id); if (e) e.textContent = t; };
   pon("#m-prom", num1(p)); pon("#c-curso", num1(p));
-  pon("#m-sobre", proms.length ? Math.round((proms.filter((x) => x >= 4).length / proms.length) * 100) + "%" : "—");
+  pon("#m-sobre", proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—");
   pon("#m-notas", String(a.filas.reduce((s, x) => s + x.notas.filter((n) => n !== null).length, 0)));
 }
 
@@ -963,8 +997,12 @@ function mostrarLectura(l) {
     <button class="enlace" style="margin-top:8px" data-a="cerrar">Cancelar</button>`);
 }
 function aplicarLectura(modo) {
-  const nuevo = LECTURA.resultado, a = asigActual();
-  if (!nuevo || !a) return;
+  const leida = LECTURA.resultado, a = asigActual();
+  if (!leida || !a) return;
+  /* Si la asignatura o la foto vienen en conceptos, todo queda en conceptos. */
+  const conceptual = a.conceptual || leida.conceptual;
+  const nuevo = normalizarAsig(Object.assign({}, leida, { nombre: a.nombre, conceptual }));
+  if (conceptual && !a.conceptual) Object.assign(a, normalizarAsig(Object.assign({}, a, { conceptual: true })));
   if (modo === "agregar" && a.filas.length) {
     anotarDeshacer("Se sumaron notas");
     const off = a.columnas.length, nc = nuevo.columnas.length;
@@ -1101,7 +1139,7 @@ function contenidoDocumento(tipo) {
 }
 const esNotaCol = (k) => k >= 2;
 const textoCelda = (v, k) => (esNotaCol(k) ? (v === null || v === undefined || v === "" ? "" : num1(v)) : String(v ?? ""));
-const enRojo = (v, k) => esNotaCol(k) && typeof v === "number" && v < 4;
+const enRojo = (v, k) => esNotaCol(k) && bajo(v);
 
 async function crearPDF(tipo) {
   await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts);
@@ -1352,7 +1390,7 @@ document.addEventListener("click", async (evt) => {
   const a = btn.dataset.a;
   /* Tocar fuera no cierra las ventanas de lectura: solo su botón. */
   if (a === "cerrar-velo") { if (evt.target === btn && !LECTURA.leyendo && !$("#espera-servidor")) cerrarModal(); return; }
-  if (a === "promedia") return;
+  if (a === "promedia" || a === "conceptual") return;
   if (a === "cerrar") { cerrarModal(); return; }
   if (a === "ir") { S.vista = btn.dataset.v; S.asigId = null; pintar(); window.scrollTo(0, 0); return; }
   if (a === "abrir-asig") { S.vista = "asignatura"; S.asigId = btn.dataset.id; pintar(); window.scrollTo(0, 0); return; }
@@ -1502,6 +1540,15 @@ document.addEventListener("change", async (evt) => {
   if (el.id === "selector-fotos") { await fotosElegidas(el); return; }
   if (el.id === "sel-curso") { S.cursoId = el.value; lsSet(PRE + "curso", S.cursoId); S.vista = S.vista === "resumen" ? "resumen" : "asignaturas"; S.asigId = null; await cargarCurso(); return; }
   if (el.dataset && el.dataset.a === "promedia") { asigActual().promedia = el.checked; guardar(); return; }
+  if (el.dataset && el.dataset.a === "conceptual") {
+    /* Pasar a conceptos convierte los números por tramos (6,0 o más = MB…); volver a números
+       deja vacías las casillas con concepto, por eso se puede deshacer. */
+    const a = asigActual();
+    anotarDeshacer(el.checked ? "Se pasó a conceptos" : "Se pasó a notas con números");
+    const i = S.datos.asignaturas.indexOf(a);
+    S.datos.asignaturas[i] = normalizarAsig(Object.assign({}, a, { conceptual: el.checked, promedia: el.checked ? false : a.promedia }));
+    guardar(); pintar.mantenerScroll = true; pintar(); toast(deshacer.texto, true); return;
+  }
   if (el.dataset && el.dataset.c === "nota") {
     const f = asigActual().filas[+el.dataset.r];
     if (f && f.notas[+el.dataset.k] !== null) { el.value = enCelda(f.notas[+el.dataset.k]); el.classList.remove("mala"); }
@@ -1519,12 +1566,12 @@ document.addEventListener("input", (evt) => {
   if (el.dataset.c === "nombre") { f.nombre = el.value.trim(); guardar(); return; }
   if (el.dataset.c === "s1" || el.dataset.c === "s2") {
     const t = el.value.trim();
-    f[el.dataset.c] = nota(t);
+    f[el.dataset.c] = (a.conceptual ? concepto : nota)(t);
     el.classList.toggle("mala", t !== "" && f[el.dataset.c] === null);
     guardar(); refrescarCalculos(i); return;
   }
   const k = +el.dataset.k, t = el.value.trim();
-  f.notas[k] = nota(t);
+  f.notas[k] = (a.conceptual ? concepto : nota)(t);
   el.classList.toggle("mala", t !== "" && f.notas[k] === null);
   quitarDuda(a, f, k, el);
   guardar(); refrescarCalculos(i);
