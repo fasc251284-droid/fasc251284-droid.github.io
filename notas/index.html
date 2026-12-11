@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.6";
+const VERSION_APP = "1.9.7";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -419,15 +419,32 @@ async function cargarCurso() {
     const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
     if (r && r.some(Boolean)) { S.nomina = r; lsSet(PRE + "nomina:" + S.cursoId, r); }
   } catch {}
+  if (await traerCorrecciones()) S.datos = normalizarCurso(S.datos, S.cursoId);
   aplicarNombresConocidos();
   pintar();
 }
-/* Números de lista confirmados por el profesor (curso → número → nombre).
-   Manda el número del libro: esa fila es de esa persona en todas las
-   asignaturas, aunque la foto haya leído otro nombre o ninguno. */
-const NOMBRES_CONOCIDOS = { c5: { 23: "Delgado Martina", 24: "Vergara Diego" } };
+/* Correcciones confirmadas por el profesor (números de lista y notas exactas).
+   No van en esta página pública: llegan del servidor solo con sesión iniciada
+   y quedan guardadas en este equipo. */
+let CORR = lsGet(PRE + "correcciones", {});
+const corrDe = (cursoId) => (CORR && typeof CORR === "object" && CORR[cursoId]) || {};
+async function traerCorrecciones() {
+  if (!sb) return false;
+  let token = "";
+  try { const { data } = await sb.auth.getSession(); token = data.session ? data.session.access_token : ""; } catch {}
+  if (!token) return false;
+  try {
+    const r = await fetch(LECTOR_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ accion: "correcciones", token }) });
+    if (!r.ok) return false;
+    const j = await r.json();
+    if (!j || typeof j.correcciones !== "object") return false;
+    const nuevo = JSON.stringify(j.correcciones) !== JSON.stringify(CORR);
+    CORR = j.correcciones; lsSet(PRE + "correcciones", CORR);
+    return nuevo;
+  } catch { return false; }
+}
 function corregirNumeros(a, cursoId) {
-  const lista = NOMBRES_CONOCIDOS[cursoId];
+  const lista = corrDe(cursoId).nombres;
   if (!lista || !a || !Array.isArray(a.filas)) return false;
   const fijos = Object.entries(lista).map(([n, nom]) => [Number(n), nom]);
   let cambio = false;
@@ -448,21 +465,17 @@ function aplicarNombresConocidos() {
   if (aplicarNotasConocidas()) corregidoAlAbrir = true;
   if (corregidoAlAbrir) { corregidoAlAbrir = false; guardar(); }
 }
-/* Notas confirmadas por el profesor con la foto del libro. Se ponen una sola
-   vez (queda anotado en el curso), así después se pueden editar a mano.
-   Van en las mismas columnas que la fila de referencia, que en el libro
-   tiene sus notas en las mismas fechas. */
-const NOTAS_CONOCIDAS = {
-  c5: [{ id: "len-24", asig: /lengua/i, n: 24, notas: [5.2, 6.3, 6.2, 6.6, 6.9], ref: { n: 23, notas: [5.2, 5.0, 4.0, 4.5, 5.5] } }]
-};
+/* Notas exactas confirmadas con la foto del libro. Se ponen una sola vez
+   (queda anotado en el curso), así después se pueden editar a mano. Van en
+   las mismas columnas que la fila de referencia (mismas fechas en el libro). */
 function aplicarNotasConocidas() {
-  const lista = NOTAS_CONOCIDAS[S.cursoId];
-  if (!lista || !S.datos) return false;
+  const lista = corrDe(S.cursoId).notas;
+  if (!Array.isArray(lista) || !S.datos) return false;
   if (!Array.isArray(S.datos.arreglos)) S.datos.arreglos = [];
   let cambio = false;
   lista.forEach((c) => {
     if (S.datos.arreglos.includes(c.id)) return;
-    const a = S.datos.asignaturas.find((x) => c.asig.test(paraBuscar(x.nombre)) && x.filas.length);
+    const a = S.datos.asignaturas.find((x) => paraBuscar(x.nombre).includes(paraBuscar(c.asig)) && x.filas.length);
     if (!a) return;
     /* Columna donde parten las notas: donde calza la fila de referencia; si no, su primera nota. */
     const ref = a.filas.find((f) => f.n === c.ref.n);
@@ -477,7 +490,7 @@ function aplicarNotasConocidas() {
     let f = a.filas.find((x) => x.n === c.n);
     if (!f) { f = { n: c.n, nombre: "", notas: [], s1: null, s2: null }; a.filas.push(f); a.filas.sort((x, y) => x.n - y.n); }
     f.notas = a.columnas.map((_, k) => (k >= ini && k < ini + c.notas.length ? c.notas[k - ini] : null));
-    f.s1 = null; f.s2 = null;
+    f.s1 = c.s1 ?? null; f.s2 = c.s2 ?? null;
     corregirNumeros(a, S.cursoId);
     S.datos.arreglos.push(c.id);
     cambio = true;
@@ -803,7 +816,7 @@ const promAsig = (a) => prom(a, a.filas.map((f) => promFinal(f, a)));
 
 /* Todos los estudiantes del curso, por número de lista, con su promedio en cada asignatura. */
 /* ¿Es la misma persona? Los nombres pueden venir en otro orden o incompletos
-   ("Martina Delgado" y "Delgado Ruiz Martina"): basta que todas las palabras del
+   ("Ana Rojas" y "Rojas Pérez Ana"): basta que todas las palabras del
    nombre más corto estén en el otro. */
 const palabrasNombre = (s) => paraBuscar(s).replace(/[^a-zñ ]/g, " ").split(/\s+/).filter((t) => t.length > 1);
 function mismaPersona(x, y) {
