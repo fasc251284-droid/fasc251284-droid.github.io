@@ -103,6 +103,10 @@ th.col-rot{writing-mode:vertical-rl; transform:rotate(180deg); height:96px; padd
 .resumen td.general{border-right:2px solid var(--line); min-width:48px; background:var(--azul-claro); font-family:var(--mono); font-weight:800; font-size:16px}
 .resumen td.nombre-r{font-weight:600; white-space:nowrap; max-width:170px; overflow:hidden; text-overflow:ellipsis; padding-left:8px}
 
+tr.retirado td:not(.izq) input, tr.retirado td:not(.izq){text-decoration:line-through; color:#8a8f98}
+tr.retirado td.izq input, tr.retirado .nombre-r{color:#6b7280}
+.tag-ret{display:inline-block; margin-left:6px; padding:1px 6px; border-radius:8px; background:#eef0f3; color:#555; font-size:12px; font-weight:700; text-decoration:none; vertical-align:middle}
+.h-tabla td.tachado{text-decoration:line-through; color:#777}
 .aviso{padding:10px 12px; border-radius:var(--r-s); background:#fff7da; border:1px solid #f0d27a; color:#6b4f00; font-size:15px; margin:12px 0 0}
 .aviso.error{background:var(--rojo-claro); border-color:#efc4bf; color:#8a2318}
 .vacio{text-align:center; padding:26px 16px}
@@ -196,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.1.3";
+const VERSION_APP = "2.2.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -467,7 +471,7 @@ function corregirNumeros(a, cursoId) {
 let corregidoAlAbrir = false;
 function aplicarNombresConocidos() {
   if (aplicarNotasConocidas()) corregidoAlAbrir = true;
-  if (S.datos && S.datos.asignaturas.some((a) => archivarRetirados(a))) corregidoAlAbrir = true;
+  if (S.datos && restaurarArchivo()) corregidoAlAbrir = true;
   /* En todas las asignaturas, cada promedio de semestre vuelve a su fila. */
   if (S.datos) {
     const planes = S.datos.asignaturas.map((a) => planRealinear(a)).filter((p) => p.length);
@@ -484,12 +488,23 @@ function aplicarNombresConocidos() {
 /* Estudiantes retirados del curso (confirmados por el profesor). */
 const retiradosDe = (cursoId) => (Array.isArray(corrDe(cursoId).retirados) ? corrDe(cursoId).retirados : []);
 const esRetirado = (nombre, n, cursoId) => retiradosDe(cursoId || S.cursoId).some((r) => nombre ? mismaPersona(nombre, r.nombre) : n === r.n);
-function archivarRetirados(a) {
-  const quitar = a.filas.filter((f) => esRetirado(f.nombre, f.n));
-  if (!quitar.length) return false;
-  if (!Array.isArray(S.datos.archivo)) S.datos.archivo = [];
-  quitar.forEach((f) => S.datos.archivo.push({ asig: a.nombre, fila: f, fecha: new Date().toISOString().slice(0, 10) }));
-  a.filas = a.filas.filter((f) => !quitar.includes(f));
+const retFila = (f) => esRetirado(f.nombre, f.n);
+/* Filas que cuentan para los promedios del curso (sin retirados). */
+const vig = (a) => a.filas.filter((f) => !retFila(f));
+const rotuloRetiro = (nombre, n) => { const r = retiradosDe(S.cursoId).find((x) => (nombre ? mismaPersona(nombre, x.nombre) : n === x.n)); return r ? r.etiqueta || "retirado" : ""; };
+const conRetiro = (nombre, n) => { const r = rotuloRetiro(nombre, n); return r ? `${nombre} (${r})` : nombre; };
+/* Los retirados vuelven a la lista (con su nombre y sus notas tachadas) si antes se habían guardado aparte. */
+function restaurarArchivo() {
+  if (!Array.isArray(S.datos.archivo) || !S.datos.archivo.length) return false;
+  S.datos.archivo.forEach((x) => {
+    const a = x && S.datos.asignaturas.find((y) => y.nombre === x.asig);
+    if (!a || !x.fila) return;
+    const f = normalizarAsig({ nombre: a.nombre, conceptual: a.conceptual, columnas: a.columnas, filas: [x.fila] }).filas[0];
+    f.notas = a.columnas.map((_, k) => (f.notas[k] === undefined ? null : f.notas[k]));
+    if (a.filas.some((y) => y.n === f.n && (!y.nombre || !f.nombre || mismaPersona(y.nombre, f.nombre)))) return;
+    a.filas.push(f); a.filas.sort((p, q) => p.n - q.n);
+  });
+  S.datos.archivo = [];
   return true;
 }
 /* Notas exactas confirmadas con la foto del libro. Se ponen una sola vez
@@ -1044,7 +1059,7 @@ function promFinal(f, a) {
   if (f.s1 === null && f.s2 === null) return prom(a, f.notas);
   return prom(a, [f.s1, s2Num(f)]);
 }
-const promAsig = (a) => prom(a, a.filas.map((f) => promFinal(f, a)));
+const promAsig = (a) => prom(a, vig(a).map((f) => promFinal(f, a)));
 
 /* Todos los estudiantes del curso, por número de lista, con su promedio en cada asignatura. */
 /* ¿Es la misma persona? Los nombres pueden venir en otro orden o incompletos
@@ -1073,7 +1088,7 @@ const cuantasNotas = (f) => f.notas.filter((x) => x !== null).length + (f.s1 !==
 function resumenCurso() {
   const asigs = S.datos.asignaturas.filter((a) => a.filas.length);
   const est = [];
-  S.nomina.forEach((nom, i) => { if (nom && !esRetirado(nom, i + 1)) est.push({ n: i + 1, nombre: nom, filas: new Map() }); });
+  S.nomina.forEach((nom, i) => { if (nom) est.push({ n: i + 1, nombre: nom, filas: new Map() }); });
   asigs.forEach((a) => a.filas.forEach((f) => {
     /* Dos filas distintas de una misma foto son dos personas distintas: solo se
        junta con alguien que aún no tenga fila en esta asignatura (salvo nombre idéntico). */
@@ -1087,7 +1102,7 @@ function resumenCurso() {
   const estudiantes = est.sort((x, y) => x.n - y.n).map((e) => {
     const proms = asigs.map((a) => { const f = e.filas.get(a.id); return f ? promFinal(f, a) : null; });
     const general = promedio(proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number"));
-    return { n: e.n, nombre: e.nombre, proms, general, filas: asigs.map((a) => e.filas.get(a.id) || null) };
+    return { n: e.n, nombre: e.nombre, proms, general, filas: asigs.map((a) => e.filas.get(a.id) || null), retirado: rotuloRetiro(e.nombre, e.n) };
   }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
   return { asigs, estudiantes };
 }
@@ -1182,7 +1197,7 @@ function vistaAsignaturas() {
    Si no calza, lo más probable es que la lectura lo haya puesto en otra fila. */
 function semestreCorrido(a) {
   if (a.conceptual) return [];
-  return a.filas.filter((f) => !f.ok && typeof f.s2 === "number" && f.notas.filter((x) => typeof x === "number").length >= 2 &&
+  return a.filas.filter((f) => !f.ok && !retFila(f) && typeof f.s2 === "number" && f.notas.filter((x) => typeof x === "number").length >= 2 &&
     Math.abs(promedio(f.notas) - f.s2) > 0.11);
 }
 /* Arreglo de filas corridas: a cada fila que no calza se le buscan, entre las
@@ -1213,7 +1228,7 @@ function vistaAsignatura() {
   const a = asigActual();
   const dudas = new Set(a.dudas);
   const p = promAsig(a);
-  const proms = a.filas.map((f) => promFinal(f, a)).filter((x) => x !== null);
+  const proms = vig(a).map((f) => promFinal(f, a)).filter((x) => x !== null);
   const sobre4 = proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—";
   const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
   const cab = `
@@ -1239,7 +1254,7 @@ function vistaAsignatura() {
   </div>`;
   if (!a.filas.length) return cab + `<div class="fila"><button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
     <button class="btn peligro" data-a="borrar-asig">🗑️ Quitar asignatura</button></div>`;
-  const promCol = a.columnas.map((_, k) => prom(a, a.filas.map((f) => f.notas[k])));
+  const promCol = a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k])));
   const sem = conSemestres(a);
   const celdaSem = (f, i, c) => {
     const v = f[c], calc = c === "s2" && v === null ? s2De(f, a) : null;
@@ -1253,9 +1268,9 @@ function vistaAsignatura() {
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         ${a.columnas.map((c) => `<th>${esc(c)}</th>`).join("")}${sem ? `<th class="sem">1° SEM</th><th class="sem">2° SEM</th>` : ""}<th>${sem ? "FINAL" : "PROM."}</th></tr></thead>
       <tbody>${a.filas.map((f, i) => {
-        const pr = promFinal(f, a);
-        return `<tr><td class="col-n mono">${f.n}</td>
-          <td class="izq fija"><input class="nombre" data-c="nombre" data-r="${i}" value="${esc(nombreFila(f))}" placeholder="Nombre" autocomplete="off" spellcheck="false"></td>
+        const pr = promFinal(f, a), ret = rotuloRetiro(f.nombre, f.n);
+        return `<tr${ret ? ' class="retirado"' : ""}><td class="col-n mono">${f.n}</td>
+          <td class="izq fija"><input class="nombre" data-c="nombre" data-r="${i}" value="${esc(nombreFila(f))}" placeholder="Nombre" autocomplete="off" spellcheck="false">${ret ? `<span class="tag-ret">${esc(ret)}</span>` : ""}</td>
           ${f.notas.map((n, k) => `<td><input class="celda${dudas.has(f.n + ":" + k) ? " duda" : ""}" data-c="nota" data-r="${i}" data-k="${k}"
             value="${enCelda(n)}" ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${esc(a.columnas[k])} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`).join("")}
           ${sem ? celdaSem(f, i, "s1") + celdaSem(f, i, "s2") : ""}
@@ -1263,7 +1278,7 @@ function vistaAsignatura() {
       }).join("")}</tbody>
       <tfoot><tr><td></td><td class="izq fija">Promedio de la nota</td>
         ${promCol.map((x, k) => `<td class="mono" id="c-${k}">${num1(x)}</td>`).join("")}
-        ${sem ? `<td class="mono sem" id="c-s1">${num1(prom(a, a.filas.map((f) => f.s1)))}</td><td class="mono sem" id="c-s2">${num1(prom(a, a.filas.map(s2Num)))}</td>` : ""}
+        ${sem ? `<td class="mono sem" id="c-s1">${num1(prom(a, vig(a).map((f) => f.s1)))}</td><td class="mono sem" id="c-s2">${num1(prom(a, vig(a).map(s2Num)))}</td>` : ""}
         <td class="mono" id="c-curso">${num1(p)}</td></tr></tfoot>
     </table>
   </div>
@@ -1285,9 +1300,10 @@ function vistaResumen() {
   if (!asigs.length) return `<div class="tarjeta vacio"><div class="ico">📊</div><h2>Todavía no hay notas</h2>
     <p class="sub" style="margin:6px 0 14px">Cuando leas la página de alguna asignatura, aquí aparece el final de cada estudiante en cada asignatura y su promedio final con todas las asignaturas.</p>
     <button class="btn pri" data-a="ir" data-v="asignaturas">Ir a las asignaturas</button></div>`;
-  const generales = estudiantes.map((e) => e.general).filter((x) => x !== null);
+  const vigentes = estudiantes.filter((e) => !e.retirado);
+  const generales = vigentes.map((e) => e.general).filter((x) => x !== null);
   const promCurso = promedio(generales);
-  const conRojo = estudiantes.filter((e) => e.proms.some((p, k) => bajo(p) && asigs[k].promedia)).length;
+  const conRojo = vigentes.filter((e) => e.proms.some((p, k) => bajo(p) && asigs[k].promedia)).length;
   const sinPromediar = asigs.filter((a) => !a.promedia).map((a) => a.nombre);
   /* En el libro el número de lista es el mismo en todas las asignaturas: si a
      alguien le tocó otro número en una asignatura, esa foto pudo cruzar nombres. */
@@ -1304,7 +1320,7 @@ function vistaResumen() {
     <p class="sub">El <b>promedio final</b> de cada estudiante es el promedio de sus finales en todas las asignaturas.${sinPromediar.length ? ` ${esc(sinPromediar.join(" y "))} no ${sinPromediar.length === 1 ? "entra" : "entran"}: por el Decreto 67, ${sinPromediar.length === 1 ? "esa asignatura no incide" : "esas asignaturas no inciden"} en el promedio final.` : ""}</p>
     <div class="metricas">
       <div class="metrica"><b>${num1(promCurso)}</b><span>PROMEDIO FINAL CURSO</span></div>
-      <div class="metrica"><b>${estudiantes.length}</b><span>ESTUDIANTES</span></div>
+      <div class="metrica"><b>${vigentes.length}</b><span>ESTUDIANTES</span></div>
       <div class="metrica"><b>${conRojo}</b><span>CON ROJOS</span></div>
     </div>
   </div>
@@ -1315,8 +1331,8 @@ function vistaResumen() {
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         <th class="col-rot general-th">PROM. FINAL</th>
         ${asigs.map((a) => `<th class="col-rot" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
-      <tbody>${estudiantes.map((e) => `<tr><td class="col-n mono">${e.n}</td>
-        <td class="izq fija nombre-r">${e.nombre ? esc(e.nombre) : `<button class="sin-nombre" data-a="asignar-nombre" data-n="${e.n}">N° ${e.n} ✏️</button>`}</td>
+      <tbody>${estudiantes.map((e) => `<tr${e.retirado ? ' class="retirado"' : ""}><td class="col-n mono">${e.n}</td>
+        <td class="izq fija nombre-r">${e.nombre ? esc(e.nombre) + (e.retirado ? `<br><span class="tag-ret" style="margin-left:0">${esc(e.retirado)}</span>` : "") : `<button class="sin-nombre" data-a="asignar-nombre" data-n="${e.n}">N° ${e.n} ✏️</button>`}</td>
         <td class="general ${bajo(e.general) ? "roja" : ""}">${num1(e.general)}</td>
         ${e.proms.map((p) => `<td class="nota ${bajo(p) ? "roja" : ""}">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr><td></td><td class="izq fija">Promedio curso</td>
@@ -1355,12 +1371,12 @@ function refrescarCalculos(i) {
   const s2 = document.querySelector(`[data-c="s2"][data-r="${i}"]`);
   if (s2) { const calc = f.s2 === null ? s2De(f, a) : null; s2.placeholder = calc === null ? "" : enCelda(calc); }
   const ps1 = $("#c-s1"), ps2 = $("#c-s2");
-  if (ps1) ps1.textContent = num1(prom(a, a.filas.map((x) => x.s1)));
-  if (ps2) ps2.textContent = num1(prom(a, a.filas.map(s2Num)));
+  if (ps1) ps1.textContent = num1(prom(a, vig(a).map((x) => x.s1)));
+  if (ps2) ps2.textContent = num1(prom(a, vig(a).map(s2Num)));
   if (el) { el.textContent = num1(pr); el.className = "prom-celda " + (bajo(pr) ? "roja" : "azul"); }
-  a.columnas.forEach((_, k) => { const c = $("#c-" + k); if (c) c.textContent = num1(prom(a, a.filas.map((x) => x.notas[k]))); });
+  a.columnas.forEach((_, k) => { const c = $("#c-" + k); if (c) c.textContent = num1(prom(a, vig(a).map((x) => x.notas[k]))); });
   const p = promAsig(a);
-  const proms = a.filas.map((f) => promFinal(f, a)).filter((x) => x !== null);
+  const proms = vig(a).map((f) => promFinal(f, a)).filter((x) => x !== null);
   const pon = (id, t) => { const e = $(id); if (e) e.textContent = t; };
   pon("#m-prom", num1(p)); pon("#c-curso", num1(p));
   pon("#m-sobre", proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—");
@@ -1461,7 +1477,6 @@ function aplicarLectura(modo) {
   const conceptual = a.conceptual || leida.conceptual;
   const nuevo = normalizarAsig(Object.assign({}, leida, { nombre: a.nombre, conceptual }));
   corregirNumeros(nuevo, S.cursoId);
-  nuevo.filas = nuevo.filas.filter((f) => !esRetirado(f.nombre, f.n));
   if (conceptual && !a.conceptual) Object.assign(a, normalizarAsig(Object.assign({}, a, { conceptual: true })));
   if (modo === "agregar" && a.filas.length) {
     anotarDeshacer("Se sumaron notas");
@@ -1511,8 +1526,8 @@ async function descargarExcel() {
   const libro = XLSX.utils.book_new();
   const filas = [[`Promedios · ${curso.nombre} · Colegio Juan Pablo Segundo`], [],
     ["N°", "Estudiante", ...asigs.map((a) => a.nombre + (a.promedia ? "" : " (no promedia)")), "Promedio final"],
-    ...estudiantes.map((e) => [e.n, e.nombre, ...e.proms.map((p) => p ?? ""), e.general ?? ""]), [],
-    ["", "Promedio curso", ...asigs.map((a) => promAsig(a) ?? ""), promedio(estudiantes.map((e) => e.general)) ?? ""]];
+    ...estudiantes.map((e) => [e.n, e.retirado ? `${e.nombre} (${e.retirado})` : e.nombre, ...e.proms.map((p) => p ?? ""), e.general ?? ""]), [],
+    ["", "Promedio curso", ...asigs.map((a) => promAsig(a) ?? ""), promedio(estudiantes.filter((e) => !e.retirado).map((e) => e.general)) ?? ""]];
   const h = XLSX.utils.aoa_to_sheet(filas);
   h["!cols"] = [{ wch: 5 }, { wch: 32 }, ...asigs.map(() => ({ wch: 14 })), { wch: 16 }];
   formatear(h, 2);
@@ -1521,9 +1536,9 @@ async function descargarExcel() {
   asigs.forEach((a) => {
     const sem = conSemestres(a);
     const fs = [[`${a.nombre} · ${curso.nombre}`], [], ["N°", "Estudiante", ...a.columnas, ...(sem ? ["1° semestre", "2° semestre"] : []), sem ? "Final" : "Promedio"],
-      ...a.filas.map((f) => [f.n, nombreFila(f), ...f.notas.map((n) => n ?? ""), ...(sem ? [f.s1 ?? "", s2De(f, a) ?? ""] : []), promFinal(f, a) ?? ""]), [],
-      ["", "Promedio", ...a.columnas.map((_, k) => prom(a, a.filas.map((f) => f.notas[k])) ?? ""),
-        ...(sem ? [prom(a, a.filas.map((f) => f.s1)) ?? "", prom(a, a.filas.map(s2Num)) ?? ""] : []), promAsig(a) ?? ""]];
+      ...a.filas.map((f) => [f.n, conRetiro(nombreFila(f), f.n), ...f.notas.map((n) => n ?? ""), ...(sem ? [f.s1 ?? "", s2De(f, a) ?? ""] : []), promFinal(f, a) ?? ""]), [],
+      ["", "Promedio", ...a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k])) ?? ""),
+        ...(sem ? [prom(a, vig(a).map((f) => f.s1)) ?? "", prom(a, vig(a).map(s2Num)) ?? ""] : []), promAsig(a) ?? ""]];
     const hs = XLSX.utils.aoa_to_sheet(fs);
     hs["!cols"] = [{ wch: 5 }, { wch: 32 }, ...a.columnas.map(() => ({ wch: 8 })), ...(sem ? [{ wch: 12 }, { wch: 12 }] : []), { wch: 10 }];
     formatear(hs, 2);
@@ -1581,8 +1596,9 @@ function contenidoDocumento(tipo) {
       linea5: "Promedios por asignatura.",
       titulo: `Promedios de ${curso.nombre}`,
       cabecera: ["N°", "Estudiante", "Prom. final", ...asigs.map((a) => a.sigla + (a.promedia ? "" : "*"))],
-      filas: estudiantes.map((e) => [e.n, e.nombre || "N° " + e.n, e.general, ...e.proms]),
-      pie: ["", "Promedio del curso", promedio(estudiantes.map((e) => e.general)), ...asigs.map((a) => promAsig(a))],
+      filas: estudiantes.map((e) => [e.n, e.nombre ? (e.retirado ? `${e.nombre} (${e.retirado})` : e.nombre) : "N° " + e.n, e.general, ...e.proms]),
+      tachadas: estudiantes.map((e) => !!e.retirado),
+      pie: ["", "Promedio del curso", promedio(estudiantes.filter((e) => !e.retirado).map((e) => e.general)), ...asigs.map((a) => promAsig(a))],
       destacada: 2,
       nota: asigs.map((a) => `${a.sigla}: ${a.nombre}`).join(" · ") + (fuera.length ? ` · * No entra${fuera.length > 1 ? "n" : ""} en el promedio final (Decreto 67).` : "")
     };
@@ -1597,9 +1613,10 @@ function contenidoAsignatura(a) {
     linea5: a.nombre + ".",
     titulo: `Notas de ${a.nombre} · ${curso.nombre}`,
     cabecera: ["N°", "Estudiante", ...a.columnas, ...(conSemestres(a) ? ["1° Sem.", "2° Sem."] : []), conSemestres(a) ? "Final" : "Promedio"],
-    filas: a.filas.map((f) => [f.n, nombreFila(f) || "N° " + f.n, ...f.notas, ...(conSemestres(a) ? [f.s1, s2De(f, a)] : []), promFinal(f, a)]),
-    pie: ["", "Promedio", ...a.columnas.map((_, k) => prom(a, a.filas.map((f) => f.notas[k]))),
-      ...(conSemestres(a) ? [prom(a, a.filas.map((f) => f.s1)), prom(a, a.filas.map(s2Num))] : []), promAsig(a)],
+    filas: a.filas.map((f) => [f.n, nombreFila(f) ? conRetiro(nombreFila(f), f.n) : "N° " + f.n, ...f.notas, ...(conSemestres(a) ? [f.s1, s2De(f, a)] : []), promFinal(f, a)]),
+    tachadas: a.filas.map(retFila),
+    pie: ["", "Promedio", ...a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k]))),
+      ...(conSemestres(a) ? [prom(a, vig(a).map((f) => f.s1)), prom(a, vig(a).map(s2Num))] : []), promAsig(a)],
     destacada: 2 + a.columnas.length + (conSemestres(a) ? 2 : 0),
     nota: conSemestres(a) ? "Final: promedio del 1° y el 2° semestre, redondeado a la décima." : ""
   };
@@ -1638,7 +1655,7 @@ function paginasDocumento(tipo) {
   if (tipo === "certificados") {
     const { asigs, estudiantes } = resumenCurso();
     return { archivo: `Certificados-de-notas-${curso.nivel}basico`, titulo: `Certificados de notas · ${curso.nombre}`,
-      paginas: estudiantes.filter((e) => e.proms.some((x) => x !== null)).map((e) => contenidoCertificado(e, asigs)) };
+      paginas: estudiantes.filter((e) => !e.retirado && e.proms.some((x) => x !== null)).map((e) => contenidoCertificado(e, asigs)) };
   }
   if (tipo === "porAsignatura") {
     const asigs = S.datos.asignaturas.filter((a) => a.filas.length);
@@ -1670,7 +1687,7 @@ async function crearPDF(tipo) {
     color: enRojo(v, k) ? "#c0392b" : "#111", bold: k === c.destacada, fillColor: k === c.destacada ? "#e4f0f8" : undefined }, extra || {});
   const cuerpo = [
     c.cabecera.map((t, k) => ({ text: t, fontSize: chica - 0.5, bold: true, color: AZUL, fillColor: "#dbeaf4", alignment: k === 1 ? "left" : "center" })),
-    ...c.filas.map((f) => f.map((v, k) => celda(v, k))),
+    ...c.filas.map((f, i) => f.map((v, k) => celda(v, k, c.tachadas && c.tachadas[i] && k >= 2 ? { decoration: "lineThrough", color: "#777" } : undefined))),
     c.pie.map((v, k) => celda(v, k, { bold: true, fillColor: k === c.destacada ? "#cfe3f0" : "#f1f5f8" }))
   ];
   const cols = [];
@@ -1749,11 +1766,11 @@ async function crearWord(tipo) {
   const celda = (v, k, o = {}) => new D.TableCell({ borders: bordes, width: { size: anchos[k], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
     shading: o.fondo ? { fill: o.fondo, type: D.ShadingType.CLEAR, color: "auto" } : (k === c.destacada ? { fill: "E4F0F8", type: D.ShadingType.CLEAR, color: "auto" } : undefined),
     margins: { top: margen, bottom: margen, left: 70, right: 70 },
-    children: [P(T(o.texto !== undefined ? o.texto : textoCelda(v, k), { bold: o.negrita || k === c.destacada, color: o.color || (enRojo(v, k) ? "C0392B" : "111111") }),
+    children: [P(T(o.texto !== undefined ? o.texto : textoCelda(v, k), Object.assign({ bold: o.negrita || k === c.destacada, color: o.color || (enRojo(v, k) ? "C0392B" : "111111") }, o.tachar ? { strike: true, color: "777777" } : {})),
       { alignment: k === 1 ? D.AlignmentType.LEFT : D.AlignmentType.CENTER })] });
   const filas = [
     new D.TableRow({ tableHeader: true, children: c.cabecera.map((t, k) => celda(null, k, { texto: t, negrita: true, color: AZUL, fondo: "DBEAF4" })) }),
-    ...c.filas.map((f) => new D.TableRow({ cantSplit: true, children: f.map((v, k) => celda(v, k)) })),
+    ...c.filas.map((f, i) => new D.TableRow({ cantSplit: true, children: f.map((v, k) => celda(v, k, { tachar: !!(c.tachadas && c.tachadas[i] && k >= 2) })) })),
     new D.TableRow({ children: c.pie.map((v, k) => celda(v, k, { negrita: true, fondo: k === c.destacada ? "CFE3F0" : "F1F5F8" })) })
   ];
   const tabla = new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: anchos, layout: D.TableLayoutType.FIXED, rows: filas });
@@ -1807,14 +1824,14 @@ function hojasPreviaHTML(d) {
 }
 function hojaPreviaHTML(c) {
   const apaisado = c.cabecera.length > 11;
-  const td = (v, k, pie) => `<td class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}${enRojo(v, k) ? " rojo" : ""}">${esc(textoCelda(v, k))}</td>`;
+  const td = (v, k, pie, tachar) => `<td class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}${enRojo(v, k) ? " rojo" : ""}${tachar && k >= 2 ? " tachado" : ""}">${esc(textoCelda(v, k))}</td>`;
   return `<div class="hoja${apaisado ? " apaisada" : ""}">
     <div class="h-cab"><img src="icon-192.png" alt=""><div class="h-lineas">${lineasEncabezado(c.linea5).map(esc).join("<br>")}</div><div class="h-fecha">${fechaHoy()}</div></div>
     <div class="h-titulo">${esc(c.titulo)}</div>
     ${c.intro ? `<div class="h-intro">${c.intro.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>` : ""}
     <table class="h-tabla" style="font-size:${((c.cabecera.length > 14 ? 7.5 : c.cabecera.length > 10 ? 8.5 : 9.5) * 1.333).toFixed(1)}px">
       <thead><tr>${c.cabecera.map((t, k) => `<th class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}">${esc(t)}</th>`).join("")}</tr></thead>
-      <tbody>${c.filas.map((f) => `<tr>${f.map((v, k) => td(v, k)).join("")}</tr>`).join("")}</tbody>
+      <tbody>${c.filas.map((f, i) => `<tr>${f.map((v, k) => td(v, k, false, c.tachadas && c.tachadas[i])).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr>${c.pie.map((v, k) => td(v, k, true)).join("")}</tr></tfoot>
     </table>
     ${c.nota ? `<p class="h-nota">${esc(c.nota)}</p>` : ""}
