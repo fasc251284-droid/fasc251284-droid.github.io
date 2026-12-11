@@ -191,7 +191,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.6.1";
+const VERSION_APP = "1.6.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -265,18 +265,31 @@ function concepto(x) {
   if (!Number.isFinite(n) || n < 1 || n > 7) return null;
   return n >= 6 ? "MB" : n >= 5 ? "B" : n >= 4 ? "S" : "I";
 }
-/* Promedio de conceptos: MB=4, B=3, S=2, I=1; se redondea y vuelve a concepto. */
-const promConceptos = (v) => CONCEPTOS[Math.round(v.reduce((s, c) => s + CONCEPTOS.indexOf(c) + 1, 0) / v.length + 1e-9) - 1];
+/* En una asignatura de conceptos una casilla puede traer el concepto o la nota con número
+   (algunos libros anotan Religión con números): el número se guarda tal cual. */
+function valorConceptual(x) {
+  if (x === null || x === undefined || String(x).trim() === "") return null;
+  if (typeof x === "number" || /^\s*\d/.test(String(x))) {
+    let t = String(x).trim().replace(",", ".");
+    if (/^\d{2}$/.test(t)) t = t[0] + "." + t[1];
+    const n = Number(t);
+    return Number.isFinite(n) && n >= 1 && n <= 7 ? Math.round(n * 10) / 10 : null;
+  }
+  return concepto(x);
+}
+/* Para promediar, cada concepto vale el centro de su tramo en la tabla del colegio;
+   el promedio se vuelve a pasar a concepto con la misma tabla. */
+const VALOR_CONCEPTO = { MB: 6.5, B: 5.5, S: 4.5, I: 2.5 };
 /* Bajo lo esperado: nota bajo 4,0 o concepto I. Se marca en rojo. */
 const bajo = (v) => (typeof v === "string" ? v === "I" : typeof v === "number" && v < 4);
 /* Redondeo a la décima como en el libro: 5,45 → 5,5. */
 const redondeo = (x) => Math.round(x * 10 + 1e-9) / 10;
 const promedio = (arr) => {
-  const v = arr.filter((n) => n !== null && n !== undefined);
-  if (!v.length) return null;
-  if (v.some((x) => typeof x === "string")) return promConceptos(v.filter((x) => typeof x === "string"));
-  return redondeo(v.reduce((a, b) => a + b, 0) / v.length);
+  const v = arr.filter((n) => n !== null && n !== undefined).map((x) => (typeof x === "string" ? VALOR_CONCEPTO[x] : x)).filter((x) => typeof x === "number");
+  return v.length ? redondeo(v.reduce((a, b) => a + b, 0) / v.length) : null;
 };
+/* Promedio dentro de una asignatura: en las de conceptos se muestra como concepto. */
+const prom = (a, arr) => { const p = promedio(arr); return a && a.conceptual && p !== null ? concepto(p) : p; };
 const enCelda = (n) => (n === null || n === undefined ? "" : typeof n === "string" ? n : n.toFixed(1).replace(".", ","));
 
 /* ---------- Asignaturas ---------- */
@@ -311,7 +324,7 @@ function normalizarAsig(a) {
     .filter((x) => x !== null && x !== undefined && String(x).trim() !== "");
   const hayConceptos = crudos.some((x) => typeof x === "string" && nota(x) === null && concepto(x) !== null);
   const conceptual = typeof a.conceptual === "boolean" ? a.conceptual : (/religi|orientaci/i.test(String(a.nombre || "")) || hayConceptos);
-  const valor = conceptual ? concepto : nota;
+  const valor = conceptual ? valorConceptual : nota;
   return {
     id: String(a.id || nuevaAsignatura("x").id), nombre: String(a.nombre || "Asignatura").slice(0, 60),
     sigla: String(a.sigla || siglaDe(a.nombre)).slice(0, 4), promedia: a.promedia !== false && !conceptual,
@@ -701,12 +714,13 @@ const nombreFila = (f) => f.nombre || S.nomina[f.n - 1] || "";
      2° y hay notas sueltas, esas notas son las del 2° semestre;
    - si no hay semestrales, es el promedio de las notas. */
 const conSemestres = (a) => a.filas.some((f) => f.s1 !== null || f.s2 !== null);
-const s2De = (f) => (f.s2 !== null ? f.s2 : f.s1 !== null ? promedio(f.notas) : null);
-function promFinal(f) {
-  if (f.s1 === null && f.s2 === null) return promedio(f.notas);
-  return promedio([f.s1, s2De(f)]);
+const s2Num = (f) => (f.s2 !== null ? f.s2 : f.s1 !== null ? promedio(f.notas) : null);
+const s2De = (f, a) => { const v = s2Num(f); return a && a.conceptual && typeof v === "number" ? concepto(v) : v; };
+function promFinal(f, a) {
+  if (f.s1 === null && f.s2 === null) return prom(a, f.notas);
+  return prom(a, [f.s1, s2Num(f)]);
 }
-const promAsig = (a) => promedio(a.filas.map(promFinal));
+const promAsig = (a) => prom(a, a.filas.map((f) => promFinal(f, a)));
 
 /* Todos los estudiantes del curso, por número de lista, con su promedio en cada asignatura. */
 function resumenCurso() {
@@ -719,7 +733,7 @@ function resumenCurso() {
     porN.set(f.n, e);
   }));
   const estudiantes = [...porN.values()].sort((a, b) => a.n - b.n).map((e) => {
-    const proms = asigs.map((a) => { const f = a.filas.find((x) => x.n === e.n); return f ? promFinal(f) : null; });
+    const proms = asigs.map((a) => { const f = a.filas.find((x) => x.n === e.n); return f ? promFinal(f, a) : null; });
     const general = promedio(proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number"));
     return { ...e, proms, general };
   }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
@@ -801,7 +815,7 @@ function vistaAsignatura() {
   const a = asigActual();
   const dudas = new Set(a.dudas);
   const p = promAsig(a);
-  const proms = a.filas.map(promFinal).filter((x) => x !== null);
+  const proms = a.filas.map((f) => promFinal(f, a)).filter((x) => x !== null);
   const sobre4 = proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—";
   const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
   const cab = `
@@ -809,7 +823,8 @@ function vistaAsignatura() {
   <div class="tarjeta">
     <h1>${esc(a.nombre)}</h1>
     <label class="interruptor"><input type="checkbox" data-a="conceptual" ${a.conceptual ? "checked" : ""}> Notas en conceptos (MB, B, S, I)</label>
-    ${a.conceptual ? `<p class="sub" style="margin:-4px 0 4px;font-size:14px">Equivalencias: <b>MB</b> 6,0–7,0 · <b>B</b> 5,0–5,9 · <b>S</b> 4,0–4,9 · <b>I</b> 1,0–3,9. Si escribes una nota con número, se pasa sola a su concepto. No entra en el promedio general.</p>` : ""}
+    ${a.conceptual ? `<p class="sub" style="margin:-4px 0 4px;font-size:14px">Equivalencias: <b>MB</b> 6,0–7,0 · <b>B</b> 5,0–5,9 · <b>S</b> 4,0–4,9 · <b>I</b> 1,0–3,9.
+      Para promediar, las notas con número se usan tal cual y cada concepto vale el centro de su tramo (MB 6,5 · B 5,5 · S 4,5 · I 2,5); el resultado se pasa a concepto con la tabla. No entra en el promedio general.</p>` : ""}
     ${a.conceptual ? "" : `<label class="interruptor"><input type="checkbox" data-a="promedia" ${a.promedia ? "checked" : ""}> Cuenta para el promedio general</label>`}
     ${a.filas.length ? `
     <div class="metricas">
@@ -825,10 +840,10 @@ function vistaAsignatura() {
   </div>`;
   if (!a.filas.length) return cab + `<div class="fila"><button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
     <button class="btn peligro" data-a="borrar-asig">🗑️ Quitar asignatura</button></div>`;
-  const promCol = a.columnas.map((_, k) => promedio(a.filas.map((f) => f.notas[k])));
+  const promCol = a.columnas.map((_, k) => prom(a, a.filas.map((f) => f.notas[k])));
   const sem = conSemestres(a);
   const celdaSem = (f, i, c) => {
-    const v = f[c], calc = c === "s2" && v === null ? s2De(f) : null;
+    const v = f[c], calc = c === "s2" && v === null ? s2De(f, a) : null;
     return `<td class="sem"><input class="celda" data-c="${c}" data-r="${i}" value="${enCelda(v)}" placeholder="${calc === null ? "" : enCelda(calc)}"
       ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${c === "s1" ? "1° semestre" : "2° semestre"} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`;
   };
@@ -839,7 +854,7 @@ function vistaAsignatura() {
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         ${a.columnas.map((c) => `<th>${esc(c)}</th>`).join("")}${sem ? `<th class="sem">1° SEM</th><th class="sem">2° SEM</th>` : ""}<th>${sem ? "FINAL" : "PROM."}</th></tr></thead>
       <tbody>${a.filas.map((f, i) => {
-        const pr = promFinal(f);
+        const pr = promFinal(f, a);
         return `<tr><td class="col-n mono">${f.n}</td>
           <td class="izq fija"><input class="nombre" data-c="nombre" data-r="${i}" value="${esc(nombreFila(f))}" placeholder="Nombre" autocomplete="off" spellcheck="false"></td>
           ${f.notas.map((n, k) => `<td><input class="celda${dudas.has(f.n + ":" + k) ? " duda" : ""}" data-c="nota" data-r="${i}" data-k="${k}"
@@ -849,7 +864,7 @@ function vistaAsignatura() {
       }).join("")}</tbody>
       <tfoot><tr><td></td><td class="izq fija">Promedio de la nota</td>
         ${promCol.map((x, k) => `<td class="mono" id="c-${k}">${num1(x)}</td>`).join("")}
-        ${sem ? `<td class="mono sem" id="c-s1">${num1(promedio(a.filas.map((f) => f.s1)))}</td><td class="mono sem" id="c-s2">${num1(promedio(a.filas.map(s2De)))}</td>` : ""}
+        ${sem ? `<td class="mono sem" id="c-s1">${num1(prom(a, a.filas.map((f) => f.s1)))}</td><td class="mono sem" id="c-s2">${num1(prom(a, a.filas.map(s2Num)))}</td>` : ""}
         <td class="mono" id="c-curso">${num1(p)}</td></tr></tfoot>
     </table>
   </div>
@@ -910,17 +925,17 @@ function vistaResumen() {
 function refrescarCalculos(i) {
   const a = asigActual(); if (!a) return;
   const f = a.filas[i];
-  const pr = promFinal(f);
+  const pr = promFinal(f, a);
   const el = $("#p-" + i);
   const s2 = document.querySelector(`[data-c="s2"][data-r="${i}"]`);
-  if (s2) { const calc = f.s2 === null ? s2De(f) : null; s2.placeholder = calc === null ? "" : enCelda(calc); }
+  if (s2) { const calc = f.s2 === null ? s2De(f, a) : null; s2.placeholder = calc === null ? "" : enCelda(calc); }
   const ps1 = $("#c-s1"), ps2 = $("#c-s2");
-  if (ps1) ps1.textContent = num1(promedio(a.filas.map((x) => x.s1)));
-  if (ps2) ps2.textContent = num1(promedio(a.filas.map(s2De)));
+  if (ps1) ps1.textContent = num1(prom(a, a.filas.map((x) => x.s1)));
+  if (ps2) ps2.textContent = num1(prom(a, a.filas.map(s2Num)));
   if (el) { el.textContent = num1(pr); el.className = "prom-celda " + (bajo(pr) ? "roja" : "azul"); }
-  a.columnas.forEach((_, k) => { const c = $("#c-" + k); if (c) c.textContent = num1(promedio(a.filas.map((x) => x.notas[k]))); });
+  a.columnas.forEach((_, k) => { const c = $("#c-" + k); if (c) c.textContent = num1(prom(a, a.filas.map((x) => x.notas[k]))); });
   const p = promAsig(a);
-  const proms = a.filas.map(promFinal).filter((x) => x !== null);
+  const proms = a.filas.map((f) => promFinal(f, a)).filter((x) => x !== null);
   const pon = (id, t) => { const e = $(id); if (e) e.textContent = t; };
   pon("#m-prom", num1(p)); pon("#c-curso", num1(p));
   pon("#m-sobre", proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—");
@@ -1064,9 +1079,9 @@ async function descargarExcel() {
   asigs.forEach((a) => {
     const sem = conSemestres(a);
     const fs = [[`${a.nombre} · ${curso.nombre}`], [], ["N°", "Estudiante", ...a.columnas, ...(sem ? ["1° semestre", "2° semestre"] : []), sem ? "Final" : "Promedio"],
-      ...a.filas.map((f) => [f.n, nombreFila(f), ...f.notas.map((n) => n ?? ""), ...(sem ? [f.s1 ?? "", s2De(f) ?? ""] : []), promFinal(f) ?? ""]), [],
-      ["", "Promedio", ...a.columnas.map((_, k) => promedio(a.filas.map((f) => f.notas[k])) ?? ""),
-        ...(sem ? [promedio(a.filas.map((f) => f.s1)) ?? "", promedio(a.filas.map(s2De)) ?? ""] : []), promAsig(a) ?? ""]];
+      ...a.filas.map((f) => [f.n, nombreFila(f), ...f.notas.map((n) => n ?? ""), ...(sem ? [f.s1 ?? "", s2De(f, a) ?? ""] : []), promFinal(f, a) ?? ""]), [],
+      ["", "Promedio", ...a.columnas.map((_, k) => prom(a, a.filas.map((f) => f.notas[k])) ?? ""),
+        ...(sem ? [prom(a, a.filas.map((f) => f.s1)) ?? "", prom(a, a.filas.map(s2Num)) ?? ""] : []), promAsig(a) ?? ""]];
     const hs = XLSX.utils.aoa_to_sheet(fs);
     hs["!cols"] = [{ wch: 5 }, { wch: 32 }, ...a.columnas.map(() => ({ wch: 8 })), ...(sem ? [{ wch: 12 }, { wch: 12 }] : []), { wch: 10 }];
     formatear(hs, 2);
@@ -1134,9 +1149,9 @@ function contenidoDocumento(tipo) {
     linea5: a.nombre + ".",
     titulo: `Notas de ${a.nombre} · ${curso.nombre}`,
     cabecera: ["N°", "Estudiante", ...a.columnas, ...(conSemestres(a) ? ["1° Sem.", "2° Sem."] : []), conSemestres(a) ? "Final" : "Promedio"],
-    filas: a.filas.map((f) => [f.n, nombreFila(f) || "N° " + f.n, ...f.notas, ...(conSemestres(a) ? [f.s1, s2De(f)] : []), promFinal(f)]),
-    pie: ["", "Promedio", ...a.columnas.map((_, k) => promedio(a.filas.map((f) => f.notas[k]))),
-      ...(conSemestres(a) ? [promedio(a.filas.map((f) => f.s1)), promedio(a.filas.map(s2De))] : []), promAsig(a)],
+    filas: a.filas.map((f) => [f.n, nombreFila(f) || "N° " + f.n, ...f.notas, ...(conSemestres(a) ? [f.s1, s2De(f, a)] : []), promFinal(f, a)]),
+    pie: ["", "Promedio", ...a.columnas.map((_, k) => prom(a, a.filas.map((f) => f.notas[k]))),
+      ...(conSemestres(a) ? [prom(a, a.filas.map((f) => f.s1)), prom(a, a.filas.map(s2Num))] : []), promAsig(a)],
     destacada: 2 + a.columnas.length + (conSemestres(a) ? 2 : 0),
     nota: conSemestres(a) ? "Final: promedio del 1° y el 2° semestre, redondeado a la décima." : ""
   };
@@ -1570,12 +1585,12 @@ document.addEventListener("input", (evt) => {
   if (el.dataset.c === "nombre") { f.nombre = el.value.trim(); guardar(); return; }
   if (el.dataset.c === "s1" || el.dataset.c === "s2") {
     const t = el.value.trim();
-    f[el.dataset.c] = (a.conceptual ? concepto : nota)(t);
+    f[el.dataset.c] = (a.conceptual ? valorConceptual : nota)(t);
     el.classList.toggle("mala", t !== "" && f[el.dataset.c] === null);
     guardar(); refrescarCalculos(i); return;
   }
   const k = +el.dataset.k, t = el.value.trim();
-  f.notas[k] = (a.conceptual ? concepto : nota)(t);
+  f.notas[k] = (a.conceptual ? valorConceptual : nota)(t);
   el.classList.toggle("mala", t !== "" && f.notas[k] === null);
   quitarDuda(a, f, k, el);
   guardar(); refrescarCalculos(i);
