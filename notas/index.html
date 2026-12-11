@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.7";
+const VERSION_APP = "1.9.8";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -474,23 +474,28 @@ function aplicarNotasConocidas() {
   if (!Array.isArray(S.datos.arreglos)) S.datos.arreglos = [];
   let cambio = false;
   lista.forEach((c) => {
-    if (S.datos.arreglos.includes(c.id)) return;
+    if (!c || !c.id || S.datos.arreglos.includes(c.id)) return;
     const a = S.datos.asignaturas.find((x) => paraBuscar(x.nombre).includes(paraBuscar(c.asig)) && x.filas.length);
     if (!a) return;
-    /* Columna donde parten las notas: donde calza la fila de referencia; si no, su primera nota. */
-    const ref = a.filas.find((f) => f.n === c.ref.n);
-    let ini = -1;
-    if (ref) {
-      for (let k = 0; k + c.ref.notas.length <= ref.notas.length && ini < 0; k++)
-        if (c.ref.notas.every((v, j) => ref.notas[k + j] === v)) ini = k;
-      if (ini < 0) ini = ref.notas.findIndex((v) => v !== null);
+    /* La fila: por nombre si viene, si no por número de lista. */
+    let f = (c.nombre && a.filas.find((x) => x.nombre && mismaPersona(x.nombre, c.nombre))) || a.filas.find((x) => x.n === c.n);
+    if (Array.isArray(c.notas)) {
+      /* Columna donde parten las notas: donde calza la fila de referencia; si no, su primera nota. */
+      const ref = c.ref ? a.filas.find((x) => x.n === c.ref.n) : null;
+      let ini = -1;
+      if (ref && Array.isArray(c.ref.notas)) {
+        for (let k = 0; k + c.ref.notas.length <= ref.notas.length && ini < 0; k++)
+          if (c.ref.notas.every((v, j) => ref.notas[k + j] === v)) ini = k;
+        if (ini < 0) ini = ref.notas.findIndex((v) => v !== null);
+      }
+      if (ini < 0) ini = 0;
+      while (a.columnas.length < ini + c.notas.length) { a.columnas.push("N" + (a.columnas.length + 1)); a.filas.forEach((x) => x.notas.push(null)); }
+      if (!f) { f = { n: c.n, nombre: c.nombre || "", notas: [], s1: null, s2: null }; a.filas.push(f); a.filas.sort((x, y) => x.n - y.n); }
+      f.notas = a.columnas.map((_, k) => (k >= ini && k < ini + c.notas.length ? c.notas[k - ini] : null));
     }
-    if (ini < 0) ini = 0;
-    while (a.columnas.length < ini + c.notas.length) { a.columnas.push("N" + (a.columnas.length + 1)); a.filas.forEach((f) => f.notas.push(null)); }
-    let f = a.filas.find((x) => x.n === c.n);
-    if (!f) { f = { n: c.n, nombre: "", notas: [], s1: null, s2: null }; a.filas.push(f); a.filas.sort((x, y) => x.n - y.n); }
-    f.notas = a.columnas.map((_, k) => (k >= ini && k < ini + c.notas.length ? c.notas[k - ini] : null));
-    f.s1 = c.s1 ?? null; f.s2 = c.s2 ?? null;
+    if (!f) return;
+    if ("s1" in c) f.s1 = c.s1;
+    if ("s2" in c) f.s2 = c.s2;
     corregirNumeros(a, S.cursoId);
     S.datos.arreglos.push(c.id);
     cambio = true;
@@ -946,11 +951,19 @@ function vistaAsignaturas() {
   <p class="version">Versión ${VERSION_APP}</p>`;
 }
 
+/* En el libro, el promedio del 2° semestre es el promedio de las notas de la hoja.
+   Si no calza, lo más probable es que la lectura lo haya puesto en otra fila. */
+function semestreCorrido(a) {
+  if (a.conceptual) return [];
+  return a.filas.filter((f) => typeof f.s2 === "number" && f.notas.filter((x) => typeof x === "number").length >= 2 &&
+    Math.abs(promedio(f.notas) - f.s2) > 0.11);
+}
 function vistaAsignatura() {
   const a = asigActual();
   const dudas = new Set(a.dudas);
   const p = promAsig(a);
   const proms = a.filas.map((f) => promFinal(f, a)).filter((x) => x !== null);
+  const corridos = semestreCorrido(a);
   const sobre4 = proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—";
   const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
   const cab = `
@@ -968,7 +981,9 @@ function vistaAsignatura() {
       <div class="metrica"><b id="m-notas">${nNotas}</b><span>NOTAS</span></div>
     </div>
     ${dudas.size ? `<p class="aviso" id="aviso-duda"><b>${dudas.size} ${dudas.size === 1 ? "nota" : "notas"} en amarillo:</b> no se leyeron con seguridad.
-      Compáralas con el libro; al corregirlas o tocarlas se quita el color.</p>` : ""}` : `
+      Compáralas con el libro; al corregirlas o tocarlas se quita el color.</p>` : ""}
+    ${corridos.length ? `<p class="aviso"><b>Revisa el 2° semestre de ${corridos.map((f) => esc(nombreFila(f) || "N° " + f.n)).join(", ")}:</b>
+      no calza con el promedio de sus notas. Puede que la foto haya corrido los promedios a la fila de otro estudiante.</p>` : ""}` : `
     <div class="vacio"><div class="ico">📷</div>
       <p class="sub" style="margin:6px 0 14px">Sácale una foto a la página de ${esc(a.nombre)} en el libro y la app arma la tabla con los promedios.</p>
       <button class="btn pri" data-a="leer-abrir">📷 Leer foto del libro</button></div>`}
