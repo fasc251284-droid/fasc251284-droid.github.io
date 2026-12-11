@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.9.0";
+const VERSION_APP = "1.9.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -765,7 +765,9 @@ function resumenCurso() {
   const est = [];
   S.nomina.forEach((nom, i) => { if (nom) est.push({ n: i + 1, nombre: nom, filas: new Map() }); });
   asigs.forEach((a) => a.filas.forEach((f) => {
-    let e = f.nombre ? elegirPersona(f.nombre, est, f.n) : null;
+    /* Dos filas distintas de una misma foto son dos personas distintas: solo se
+       junta con alguien que aún no tenga fila en esta asignatura (salvo nombre idéntico). */
+    let e = f.nombre ? elegirPersona(f.nombre, est.filter((x) => !x.filas.has(a.id) || paraBuscar(x.nombre) === paraBuscar(f.nombre)), f.n) : null;
     if (!e) e = est.find((x) => x.n === f.n && (!f.nombre || !x.nombre)) || null;
     if (!e) { e = { n: f.n, nombre: "", filas: new Map() }; est.push(e); }
     if (!e.nombre && f.nombre) e.nombre = f.nombre;
@@ -784,7 +786,8 @@ function resumenCurso() {
 function juntarRepetidos(filas, ncol) {
   const quedan = [];
   filas.forEach((f) => {
-    const igual = f.nombre ? elegirPersona(f.nombre, quedan.filter((x) => x.nombre), f.n) : null;
+    /* Repetida = mismo nombre exacto, o nombre parecido con el mismo número de lista. */
+    const igual = f.nombre ? quedan.find((x) => x.nombre && (paraBuscar(x.nombre) === paraBuscar(f.nombre) || (x.n === f.n && mismaPersona(x.nombre, f.nombre)))) : null;
     if (!igual) { quedan.push(f); return; }
     for (let k = 0; k < ncol; k++) if (igual.notas[k] === null) igual.notas[k] = f.notas[k];
     if (igual.s1 === null) igual.s1 = f.s1;
@@ -1296,7 +1299,14 @@ async function crearPDF(tipo) {
   let escudo = null; try { escudo = await escudoPNG(); } catch {}
   const bloque = (c) => {
   const nCols = c.cabecera.length;
-  const chica = nCols > 14 ? 7.5 : nCols > 10 ? 8.5 : 9.5;
+  /* Que cada hoja quepa en una página: si la tabla es larga, se achica un poco la
+     letra y el relleno de las celdas (sin bajar de 6 pt) en vez de dejar las
+     notas del pie solas en una hoja aparte. */
+  let chica = nCols > 14 ? 7.5 : nCols > 10 ? 8.5 : 9.5, pad = 3;
+  const altoHoja = (apaisado ? 612 : 792) - 28 - 32;
+  const fijo = 62 + 32 + (c.intro ? c.intro.length * 14 + 12 : 0) + (c.nota ? 24 : 0) + 16 + (c.cierre ? 44 : 0);
+  const altoTabla = () => (c.filas.length + 3) * (chica * 1.22 + 2 * pad + 0.5);
+  while (fijo + altoTabla() > altoHoja && chica > 6) { chica -= 0.5; pad = Math.max(1, pad - 0.4); }
   const anchos = c.cabecera.map((_, k) => (k === 0 ? 18 : k === 1 ? "*" : k === c.destacada ? 40 : 30));
   /* Una celda vacía en pdfmake descuadra la fila: se rellena con un espacio duro. */
   const celda = (v, k, extra) => Object.assign({ text: textoCelda(v, k) || "\u00a0", fontSize: chica, alignment: k === 1 ? "left" : "center",
@@ -1316,17 +1326,17 @@ async function crearPDF(tipo) {
       c.intro ? { margin: [0, 0, 0, 12], stack: c.intro.map(([k, v]) => ({ text: [{ text: k + ": ", bold: true }, v], fontSize: 10.5, lineHeight: 1.25 })) } : { text: "" },
       { table: { headerRows: 1, widths: anchos, body: cuerpo, dontBreakRows: true },
         layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0",
-          paddingLeft: () => 3, paddingRight: () => 3, paddingTop: () => 3, paddingBottom: () => 3 } },
+          paddingLeft: () => 3, paddingRight: () => 3, paddingTop: () => pad, paddingBottom: () => pad } },
       c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 8, 0, 0] } : { text: "" },
       { text: "Promedios redondeados a la décima.", fontSize: 7.5, color: "#666", margin: [0, 4, 0, 0] },
       c.cierre ? { text: c.cierre, fontSize: 10.5, alignment: "right", margin: [0, 28, 0, 0] } : { text: "" }
     ];
   };
   const doc = {
-    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [36, 34, 36, 40],
+    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [36, 28, 36, 32],
     defaultStyle: { fontSize: 10 },
     /* Cada certificado es un documento en sí: sin "página x de y". */
-    footer: tipo === "certificados" ? undefined : (p, total) => ({ text: `${d.titulo} · página ${p} de ${total}`, fontSize: 7.5, color: "#777", alignment: "center", margin: [0, 12, 0, 0] }),
+    footer: tipo === "certificados" ? undefined : (p, total) => ({ text: `${d.titulo} · página ${p} de ${total}`, fontSize: 7, color: "#777", alignment: "center", margin: [0, 10, 0, 0] }),
     /* Cada asignatura parte en una hoja nueva. */
     content: d.paginas.flatMap((c, i) => { const b = bloque(c); if (i > 0) b[0].pageBreak = "before"; return b; }),
     info: { title: d.titulo, author: "Colegio Juan Pablo Segundo", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
@@ -1345,7 +1355,12 @@ async function crearWord(tipo) {
   let escudo = null; try { escudo = await (await fetch("icon-512.png")).arrayBuffer(); } catch {}
   const bloque = (c, hojaNueva) => {
   const nCols = c.cabecera.length;
-  const tam = nCols > 14 ? 15 : nCols > 10 ? 17 : 19;
+  /* Igual que en el PDF: si la tabla no cabe en la página, letra y márgenes algo menores. */
+  let tam = nCols > 14 ? 15 : nCols > 10 ? 17 : 19, margen = 40;
+  const altoPagina = (apaisado ? 12240 : 15840) - 1440;   // en veinteavos de punto
+  const fijoW = 1500 + 640 + (c.intro ? c.intro.length * 300 + 200 : 0) + (c.nota ? 420 : 0) + 280 + (c.cierre ? 900 : 0);
+  const altoTablaW = () => (c.filas.length + 3) * (tam * 10 * 1.2 + 2 * margen + 20);
+  while (fijoW + altoTablaW() > altoPagina && tam > 13) { tam -= 1; margen = Math.max(15, margen - 8); }
   const T = (text, o = {}) => new D.TextRun(Object.assign({ text: String(text), font: "Arial", size: tam }, o));
   const P = (runs, o = {}) => new D.Paragraph(Object.assign({ children: Array.isArray(runs) ? runs : [runs], spacing: { after: 0 } }, o));
   const NO = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" };
@@ -1376,7 +1391,7 @@ async function crearWord(tipo) {
   anchos[1] = ANCHO - anchos.reduce((s, x) => s + x, 0);
   const celda = (v, k, o = {}) => new D.TableCell({ borders: bordes, width: { size: anchos[k], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
     shading: o.fondo ? { fill: o.fondo, type: D.ShadingType.CLEAR, color: "auto" } : (k === c.destacada ? { fill: "E4F0F8", type: D.ShadingType.CLEAR, color: "auto" } : undefined),
-    margins: { top: 40, bottom: 40, left: 70, right: 70 },
+    margins: { top: margen, bottom: margen, left: 70, right: 70 },
     children: [P(T(o.texto !== undefined ? o.texto : textoCelda(v, k), { bold: o.negrita || k === c.destacada, color: o.color || (enRojo(v, k) ? "C0392B" : "111111") }),
       { alignment: k === 1 ? D.AlignmentType.LEFT : D.AlignmentType.CENTER })] });
   const filas = [
