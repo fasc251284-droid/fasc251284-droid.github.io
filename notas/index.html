@@ -196,7 +196,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.1.1";
+const VERSION_APP = "2.1.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -340,7 +340,9 @@ function normalizarAsig(a) {
       nombre: String(f.nombre || "").trim().slice(0, 80),
       notas: columnas.map((_, k) => valor(Array.isArray(f.notas) ? f.notas[k] : null)),
       /* Promedios de 1° y 2° semestre cuando la página del libro los trae. */
-      s1: valor(f.s1), s2: valor(f.s2)
+      s1: valor(f.s1), s2: valor(f.s2),
+      /* El profesor revisó en el libro que esta fila está bien aunque no calce. */
+      ...(f.ok === true ? { ok: true } : {})
     })),
     dudas: (Array.isArray(a.dudas) ? a.dudas : []).map(String).filter((d) => /^\d+:\d+$/.test(d))
   };
@@ -1174,7 +1176,7 @@ function vistaAsignaturas() {
    Si no calza, lo más probable es que la lectura lo haya puesto en otra fila. */
 function semestreCorrido(a) {
   if (a.conceptual) return [];
-  return a.filas.filter((f) => typeof f.s2 === "number" && f.notas.filter((x) => typeof x === "number").length >= 2 &&
+  return a.filas.filter((f) => !f.ok && typeof f.s2 === "number" && f.notas.filter((x) => typeof x === "number").length >= 2 &&
     Math.abs(promedio(f.notas) - f.s2) > 0.11);
 }
 /* Arreglo de filas corridas: a cada fila que no calza se le buscan, entre las
@@ -1192,13 +1194,20 @@ function planRealinear(a) {
   });
   return plan;
 }
+/* Aviso de filas que no calzan: se rehace al corregir una casilla y desaparece cuando ya no queda ninguna. */
+function htmlCorridos(a) {
+  const corridos = semestreCorrido(a);
+  if (!corridos.length) return "";
+  const arreglables = planRealinear(a).length;
+  return `<p class="aviso"><b>Compara con el libro ${corridos.length === 1 ? "esta fila" : "estas filas"}:</b> el promedio de sus notas no da el 2° semestre que se leyó, así que una nota o ese promedio quedó mal leído. Corrige la casilla y el aviso se quita solo.
+      ${corridos.map((f) => `<br>• <b>${esc(nombreFila(f) || "N° " + f.n)}</b>: sus notas dan ${num1(promedio(f.notas))} y el 2° semestre dice ${num1(f.s2)}. <button class="enlace" style="padding:2px 4px;min-height:0" data-a="semestre-ok" data-n="${f.n}">Está bien así</button>`).join("")}
+      ${arreglables ? `<br><button class="btn pri" style="margin-top:8px" data-a="realinear">🔧 Poner cada promedio en su fila (${arreglables})</button>` : ""}</p>`;
+}
 function vistaAsignatura() {
   const a = asigActual();
   const dudas = new Set(a.dudas);
   const p = promAsig(a);
   const proms = a.filas.map((f) => promFinal(f, a)).filter((x) => x !== null);
-  const corridos = semestreCorrido(a);
-  const arreglables = planRealinear(a).length;
   const sobre4 = proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—";
   const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
   const cab = `
@@ -1217,9 +1226,7 @@ function vistaAsignatura() {
     </div>
     ${dudas.size ? `<p class="aviso" id="aviso-duda"><b>${dudas.size} ${dudas.size === 1 ? "nota" : "notas"} en amarillo:</b> no se leyeron con seguridad.
       Compáralas con el libro; al corregirlas o tocarlas se quita el color.</p>` : ""}
-    ${corridos.length ? `<p class="aviso"><b>Compara con el libro ${corridos.length === 1 ? "esta fila" : "estas filas"}:</b> el promedio de sus notas no da el 2° semestre que se leyó, así que una nota o ese promedio quedó mal leído.
-      ${corridos.map((f) => `<br>• <b>${esc(nombreFila(f) || "N° " + f.n)}</b>: sus notas dan ${num1(promedio(f.notas))} y el 2° semestre dice ${num1(f.s2)}`).join("")}
-      ${arreglables ? `<button class="btn pri" style="margin-top:8px" data-a="realinear">🔧 Poner cada promedio en su fila (${arreglables})</button>` : ""}</p>` : ""}` : `
+    <div id="aviso-corridos">${htmlCorridos(a)}</div>` : `
     <div class="vacio"><div class="ico">📷</div>
       <p class="sub" style="margin:6px 0 14px">Sácale una foto a la página de ${esc(a.nombre)} en el libro y la app arma la tabla con los promedios.</p>
       <button class="btn pri" data-a="leer-abrir">📷 Leer foto del libro</button></div>`}
@@ -1352,6 +1359,7 @@ function refrescarCalculos(i) {
   pon("#m-prom", num1(p)); pon("#c-curso", num1(p));
   pon("#m-sobre", proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—");
   pon("#m-notas", String(a.filas.reduce((s, x) => s + x.notas.filter((n) => n !== null).length, 0)));
+  const av = $("#aviso-corridos"); if (av) av.innerHTML = htmlCorridos(a);
 }
 
 /* ---------- Modales ---------- */
@@ -2054,6 +2062,11 @@ document.addEventListener("click", async (evt) => {
     return;
   }
   if (a === "aplicar") { aplicarLectura(btn.dataset.modo); return; }
+  if (a === "semestre-ok") {
+    const as = asigActual(), f = as && as.filas.find((x) => x.n === +btn.dataset.n);
+    if (f) { f.ok = true; guardar(); const av = $("#aviso-corridos"); if (av) av.innerHTML = htmlCorridos(as); }
+    return;
+  }
   if (a === "realinear") {
     const as = asigActual(), plan = planRealinear(as);
     if (!plan.length) return;
@@ -2146,11 +2159,13 @@ document.addEventListener("input", (evt) => {
   if (el.dataset.c === "s1" || el.dataset.c === "s2") {
     const t = el.value.trim();
     f[el.dataset.c] = (a.conceptual ? valorConceptual : nota)(t);
+    delete f.ok;
     el.classList.toggle("mala", t !== "" && f[el.dataset.c] === null);
     guardar(); refrescarCalculos(i); return;
   }
   const k = +el.dataset.k, t = el.value.trim();
   f.notas[k] = (a.conceptual ? valorConceptual : nota)(t);
+  delete f.ok;
   el.classList.toggle("mala", t !== "" && f.notas[k] === null);
   quitarDuda(a, f, k, el);
   guardar(); refrescarCalculos(i);
