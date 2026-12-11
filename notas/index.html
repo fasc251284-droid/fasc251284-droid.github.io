@@ -191,7 +191,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "1.6.3";
+const VERSION_APP = "1.6.4";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -343,7 +343,9 @@ function normalizarAsig(a) {
 function normalizarCurso(d, cursoId) {
   const c = CURSOS.find((x) => x.id === cursoId) || CURSOS[0];
   if (!d || typeof d !== "object" || !Array.isArray(d.asignaturas)) return { asignaturas: asignaturasBase(c.nivel) };
-  return { asignaturas: d.asignaturas.filter((a) => a && typeof a === "object").map(normalizarAsig) };
+  /* Al abrir también se juntan las filas repetidas que hayan quedado de lecturas anteriores. */
+  return { asignaturas: d.asignaturas.filter((a) => a && typeof a === "object").map(normalizarAsig)
+    .map((a) => Object.assign(a, { filas: juntarRepetidos(a.filas, a.columnas.length) })) };
 }
 
 /* ---------- Estado ---------- */
@@ -613,6 +615,7 @@ function jsonDeRespuesta(txt) {
 }
 function lecturaDesdeJSON(j) {
   const l = normalizarAsig({ nombre: "x", columnas: j.columnas, filas: j.filas });
+  l.filas = juntarRepetidos(l.filas, l.columnas.length);
   if (!l.filas.length || (!l.columnas.length && !conSemestres(l))) throw new Error("No se encontraron notas en la foto. Prueba con una foto más derecha y con más luz.");
   l.dudas = (Array.isArray(j.dudosas) ? j.dudosas : []).filter((d) => Array.isArray(d) && d.length >= 2)
     .map((d) => `${Math.round(+d[0])}:${Math.round(+d[1])}`).filter((d) => /^\d+:\d+$/.test(d));
@@ -723,21 +726,61 @@ function promFinal(f, a) {
 const promAsig = (a) => prom(a, a.filas.map((f) => promFinal(f, a)));
 
 /* Todos los estudiantes del curso, por número de lista, con su promedio en cada asignatura. */
+/* ¿Es la misma persona? Los nombres pueden venir en otro orden o incompletos
+   ("Martina Delgado" y "Delgado Ruiz Martina"): basta que todas las palabras del
+   nombre más corto estén en el otro. */
+const palabrasNombre = (s) => paraBuscar(s).replace(/[^a-zñ ]/g, " ").split(/\s+/).filter((t) => t.length > 1);
+function mismaPersona(x, y) {
+  const a = palabrasNombre(x), b = palabrasNombre(y);
+  if (!a.length || !b.length) return false;
+  const [c, l] = a.length <= b.length ? [a, b] : [b, a];
+  return c.length >= 2 ? c.every((t) => l.includes(t)) : a.join(" ") === b.join(" ");
+}
+/* Entre varios candidatos, el que calza exacto; si no, el único parecido. */
+function elegirPersona(nombre, candidatos, n) {
+  const exactos = candidatos.filter((e) => paraBuscar(e.nombre) === paraBuscar(nombre));
+  if (exactos.length === 1) return exactos[0];
+  const parecidos = candidatos.filter((e) => e.nombre && mismaPersona(e.nombre, nombre));
+  if (parecidos.length === 1) return parecidos[0];
+  return parecidos.find((e) => e.n === n) || null;
+}
+const cuantasNotas = (f) => f.notas.filter((x) => x !== null).length + (f.s1 !== null) + (f.s2 !== null);
+
+/* Todos los estudiantes del curso con su final en cada asignatura. Se juntan por
+   nombre (cada foto puede numerar distinto) y, si la fila no trae nombre, por
+   número de lista. Así una misma estudiante no aparece dos veces. */
 function resumenCurso() {
   const asigs = S.datos.asignaturas.filter((a) => a.filas.length);
-  const porN = new Map();
-  S.nomina.forEach((n, i) => { if (n) porN.set(i + 1, { n: i + 1, nombre: n }); });
+  const est = [];
+  S.nomina.forEach((nom, i) => { if (nom) est.push({ n: i + 1, nombre: nom, filas: new Map() }); });
   asigs.forEach((a) => a.filas.forEach((f) => {
-    const e = porN.get(f.n) || { n: f.n, nombre: "" };
+    let e = f.nombre ? elegirPersona(f.nombre, est, f.n) : null;
+    if (!e) e = est.find((x) => x.n === f.n && (!f.nombre || !x.nombre)) || null;
+    if (!e) { e = { n: f.n, nombre: "", filas: new Map() }; est.push(e); }
     if (!e.nombre && f.nombre) e.nombre = f.nombre;
-    porN.set(f.n, e);
+    const antes = e.filas.get(a.id);
+    if (!antes || cuantasNotas(f) > cuantasNotas(antes)) e.filas.set(a.id, f);
   }));
-  const estudiantes = [...porN.values()].sort((a, b) => a.n - b.n).map((e) => {
-    const proms = asigs.map((a) => { const f = a.filas.find((x) => x.n === e.n); return f ? promFinal(f, a) : null; });
+  const estudiantes = est.sort((x, y) => x.n - y.n).map((e) => {
+    const proms = asigs.map((a) => { const f = e.filas.get(a.id); return f ? promFinal(f, a) : null; });
     const general = promedio(proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number"));
-    return { ...e, proms, general };
+    return { n: e.n, nombre: e.nombre, proms, general };
   }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
   return { asigs, estudiantes };
+}
+/* Si la foto trae dos veces a la misma persona (pasa con los acercamientos que se
+   traslapan), se deja una sola fila con todas sus notas. */
+function juntarRepetidos(filas, ncol) {
+  const quedan = [];
+  filas.forEach((f) => {
+    const igual = f.nombre ? elegirPersona(f.nombre, quedan.filter((x) => x.nombre), f.n) : null;
+    if (!igual) { quedan.push(f); return; }
+    for (let k = 0; k < ncol; k++) if (igual.notas[k] === null) igual.notas[k] = f.notas[k];
+    if (igual.s1 === null) igual.s1 = f.s1;
+    if (igual.s2 === null) igual.s2 = f.s2;
+    igual.n = Math.min(igual.n, f.n);
+  });
+  return quedan;
 }
 
 /* ---------- Pintar ---------- */
