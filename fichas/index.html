@@ -327,6 +327,23 @@ body.editando .editando-bar{display:flex}
 .g-sec h2 > span .ic{width:18px; height:18px}
 .g-sec p{font-size:15.5px; line-height:1.55; margin:0 0 10px; color:#26343c}
 .g-ul{margin:0 0 12px; padding-left:20px} .g-ul li{font-size:15px; line-height:1.5; margin-bottom:6px}
+.g-esencial{background:#fff; border-radius:14px; padding:12px 14px; margin:10px 0 4px; box-shadow:0 0 0 1px #e3edf3; text-align:left}
+.g-esencial > b{display:flex; align-items:center; gap:6px; font-size:14px; color:var(--c)} .g-esencial .ic{width:17px; height:17px}
+.g-esencial ul{margin:6px 0 0; padding-left:18px; font-size:14.5px; line-height:1.45} .g-esencial li{margin-bottom:4px}
+.g-pasos{list-style:none; padding:0; margin:6px 0 14px} .g-pasos li{display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--line)} .g-pasos li:last-child{border-bottom:0}
+.g-pn{flex:0 0 28px; height:28px; border-radius:50%; background:var(--c, var(--azul)); color:#fff; font-weight:800; display:grid; place-items:center; font-size:14px}
+.g-pasos b{display:block; font-size:15.5px} .g-pasos p{margin:2px 0 0; font-size:14.5px; color:#33444f; line-height:1.45}
+.g-caso, .g-dato, .g-efb{border-radius:14px; padding:12px 14px; margin:6px 0 14px; font-size:15px; line-height:1.5}
+.g-caso{background:#f6f2fb; border:1px solid #e4dbf3} .g-dato{background:#fff8e6; border:1px solid #f1e0b0} .g-efb{background:#e9f6ef; border:1px solid #c9e8d6}
+.g-tag{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; margin-bottom:4px} .g-tag .ic{width:16px; height:16px}
+.g-caso .g-tag{color:#6a4bb0} .g-dato .g-tag{color:#8a5d00} .g-efb .g-tag{color:#1e7a4f}
+.g-caso > b{display:block; font-size:15.5px; margin-bottom:2px} .g-caso p, .g-dato p, .g-efb p{margin:0}
+.g-dato small{display:block; margin-top:6px; font-size:12.5px; color:#7a6a40; font-style:italic}
+.g-fuentes{padding-left:18px; font-size:14px; color:#33444f; line-height:1.45} .g-fuentes li{margin-bottom:6px}
+.g-quiz{margin:6px 0 12px} .g-q{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:10px} .g-q > p{margin:0 0 8px; font-size:15px}
+.g-q-ops{display:flex; flex-direction:column; gap:6px} .g-q-ops button{text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:11px; padding:10px 12px; font-size:14.5px; min-height:44px; color:#1d2a33}
+.g-q-ops button.ok{border-color:#2f9e6a; background:#e9f6ef; font-weight:700} .g-q-ops button.mal{border-color:#d0533f; background:#fdf0ee} .g-q-ops button.off{opacity:.55}
+.g-q-r{margin-top:8px; font-size:14px; line-height:1.45; border-radius:10px; padding:8px 10px} .g-q-r.bien{background:#e9f6ef} .g-q-r.mal{background:#fdf0ee}
 .g-clave, .g-ojo{border-radius:12px; padding:12px 14px; margin:4px 0 12px; font-size:15px; line-height:1.5}
 .g-clave{background:#eef6fc; border-left:4px solid var(--azul)} .g-ojo{background:#fdf0ee; border-left:4px solid var(--mal)}
 .g-clave b, .g-ojo b{display:block; font-size:12px; letter-spacing:.3px; margin-bottom:2px} .g-clave b{color:var(--azul)} .g-ojo b{color:var(--mal)}
@@ -990,7 +1007,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.16.1";
+const VERSION_APP = "2.17.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4360,10 +4377,21 @@ function bloqueGuia(b, p){
     case "ej": return `<div class="g-ej"><b>${ico("pen-line")} Tu turno</b><p>${marcar(b.x)}</p><textarea class="inp" data-ej="${b.id}" placeholder="Escribe aquí. Se guarda solo.">${esc(p.resp[b.id]||"")}</textarea></div>`;
     case "check": { const s = new Set(p.checks[b.id]||[]); return `<div class="g-check" data-ck="${b.id}"><div class="g-check-cab">${ico("list-checks")} Lista de revisión <span>${s.size} de ${b.x.length}</span></div>${b.x.map((x,i)=>`<label class="${s.has(i)?"on":""}"><input type="checkbox" data-i="${i}" ${s.has(i)?"checked":""}><span>${marcar(x)}</span></label>`).join("")}</div>`; }
     case "frases": return `<div class="g-frases">${b.x.map(([no,si])=>`<div class="g-par"><div class="no"><span>En vez de</span>${marcar(no)}</div><div class="si"><span>Prueba con</span>${marcar(si)}</div></div>`).join("")}</div>`;
-    case "mitos": { const r = p.mitos || {}, ok = b.x.filter((m,i)=> r[i] && r[i] === m[1]).length, resp = b.x.filter((m,i)=> r[i]).length;
-      return `<div class="g-mitos">${resp ? `<div class="g-mitos-tot">Llevas ${ok} de ${resp} correctas${resp === b.x.length ? " · ¡completaste el desafío!" : ""}</div>` : ""}${b.x.map(([a,v,e],i)=>`<div class="g-mito ${r[i] ? (r[i]===v ? "bien" : "mal") : ""}" data-m="${i}"><p>${marcar(a)}</p>
+    case "mitos": { const r0 = p.mitos || {}, km = (m)=> m[0].slice(0,40), r = b.x.map(m=> r0[km(m)]), ok = b.x.filter((m,i)=> r[i] && r[i] === m[1]).length, resp = b.x.filter((m,i)=> r[i]).length;
+      return `<div class="g-mitos">${resp ? `<div class="g-mitos-tot">Llevas ${ok} de ${resp} correctas${resp === b.x.length ? " · ¡completaste el desafío!" : ""}</div>` : ""}${b.x.map(([a,v,e],i)=>`<div class="g-mito ${r[i] ? (r[i]===v ? "bien" : "mal") : ""}" data-m="${esc(a.slice(0,40))}"><p>${marcar(a)}</p>
         ${r[i] ? `<div class="g-mito-r"><b>${v === "mito" ? "Mito" : "Evidencia"}</b>${r[i] === v ? " · acertaste" : " · tu respuesta: " + (r[i] === "mito" ? "mito" : "evidencia")}<br>${marcar(e)}</div>`
           : `<div class="g-mito-b"><button data-r="mito">Mito</button><button data-r="evidencia">Evidencia</button></div>`}</div>`).join("")}${resp ? `<button class="btn sec" data-mreset style="margin-top:6px">↻ Volver a intentar</button>` : ""}</div>`; }
+    case "pasos": return `<ol class="g-pasos">${b.x.map(([t,x],i)=>`<li><span class="g-pn">${i+1}</span><div><b>${marcar(t)}</b>${x ? `<p>${marcar(x)}</p>` : ""}</div></li>`).join("")}</ol>`;
+    case "caso": return `<div class="g-caso"><div class="g-tag">${ico("users")} Caso</div><b>${marcar(b.t)}</b><p>${marcar(b.x)}</p></div>`;
+    case "dato": return `<div class="g-dato"><div class="g-tag">${ico("lightbulb")} Qué dice la evidencia</div><p>${marcar(b.x)}</p><small>${esc(b.f)}</small></div>`;
+    case "ef": return `<div class="g-efb"><div class="g-tag">${ico("heart-pulse")} En Educación Física</div><p>${marcar(b.x)}</p></div>`;
+    case "fuentes": return `<ul class="g-fuentes">${b.x.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+    case "quiz": { const r = p.quiz || {}, hechas = b.x.filter(q=> r[q.id] !== undefined), ok = hechas.filter(q=> r[q.id] === q.ok).length;
+      return `<div class="g-quiz">${hechas.length ? `<div class="g-mitos-tot">Llevas ${ok} de ${hechas.length} correctas${hechas.length === b.x.length ? (ok === b.x.length ? " · ¡todas correctas!" : " · revisa las explicaciones") : ""}</div>` : ""}
+        ${b.x.map((q,n)=>{ const elegida = r[q.id];
+          return `<div class="g-q" data-q="${q.id}"><p><b>${n+1}.</b> ${marcar(q.q)}</p><div class="g-q-ops">${q.o.map((o,i)=>`<button data-o="${i}" class="${elegida === undefined ? "" : i === q.ok ? "ok" : i === elegida ? "mal" : "off"}" ${elegida === undefined ? "" : "disabled"}>${marcar(o)}</button>`).join("")}</div>
+            ${elegida === undefined ? "" : `<div class="g-q-r ${elegida === q.ok ? "bien" : "mal"}"><b>${elegida === q.ok ? "Correcto." : "No es la correcta."}</b> ${marcar(q.e)}</div>`}</div>`; }).join("")}
+        ${hechas.length ? `<button class="btn sec" data-qreset style="margin-top:6px">↻ Volver a responder</button>` : ""}</div>`; }
     case "prompt": return `<div class="g-prompt"><b>${ico("sparkles")} ${esc(b.t)}</b><p>${esc(b.x).replace(/\[([^\]]+)\]/g, "<mark>[$1]</mark>")}</p><button class="btn sec" data-copiar="${esc(b.x)}">📋 Copiar instrucción</button></div>`;
   }
   return "";
@@ -4377,7 +4405,7 @@ async function abrirGuia(id, mantener){
   const leidas = new Set(p.leidas), n = g.sec.length;
   c.innerHTML = `<button class="btn sec" id="gVolver" style="margin-bottom:12px">‹ Guías</button>
     <div class="g-portada" style="--c:${C.c};--ct:${C.ct}"><span class="g-ico grande">${ico(g.ico)}</span><span class="g-cat">${esc(C.n)}</span><h1>${esc(g.tit)}</h1><p class="g-sub">${esc(g.sub)}</p>
-      <p class="g-res">${esc(g.resumen)}</p><div class="g-meta">${g.min} min de lectura · ${n} secciones${(g.anx||[]).length ? ` · ${g.anx.length} anexos para imprimir` : ""}</div>
+      <p class="g-res">${esc(g.resumen)}</p>${(g.esencial||[]).length ? `<div class="g-esencial"><b>${ico("target")} Lo esencial en un minuto</b><ul>${g.esencial.map(x=>`<li>${marcar(x)}</li>`).join("")}</ul></div>` : ""}<div class="g-meta">${g.min} min de lectura · ${n} secciones${(g.anx||[]).length ? ` · ${g.anx.length} anexos para imprimir` : ""}</div>
       <div class="g-prog"><i class="g-barra"><i style="width:${Math.round(leidas.size*100/n)}%"></i></i><span>${leidas.size} de ${n} leídas</span></div>
       <div class="g-acc"><button class="btn sec" id="gFav">${p.fav ? "★ Favorita" : "☆ Favorita"}</button><button class="btn sec" id="gPdf">🖨️ PDF</button></div>
       <button class="btn oro full" id="gAdaptarIr" style="margin-top:8px">✨ Adaptar a mi curso</button></div>
@@ -4410,9 +4438,13 @@ async function abrirGuia(id, mantener){
     p.checks[box.dataset.ck] = Array.from(s); guardar(); e.target.closest("label").classList.toggle("on", e.target.checked);
     box.querySelector(".g-check-cab span").textContent = `${s.size} de ${box.querySelectorAll("label").length}`; });
   c.querySelectorAll(".g-mitos").forEach(box=> box.onclick = e=>{
-    if(e.target.closest("[data-mreset]")){ p.mitos = {}; guardar(); const y = window.scrollY; abrirGuia(id, true).then(()=> window.scrollTo({top:y})); return; }
+    if(e.target.closest("[data-mreset]")){ p.mitos = p.mitos || {}; box.querySelectorAll("[data-m]").forEach(x=> delete p.mitos[x.dataset.m]); guardar(); const y = window.scrollY; abrirGuia(id, true).then(()=> window.scrollTo({top:y})); return; }
     const b = e.target.closest("[data-r]"); if(!b) return; p.mitos = p.mitos || {}; p.mitos[b.closest("[data-m]").dataset.m] = b.dataset.r; guardar();
     const y = window.scrollY; abrirGuia(id, true).then(()=> window.scrollTo({top:y})); });
+  c.querySelectorAll(".g-quiz").forEach(box=> box.onclick = e=>{ p.quiz = p.quiz || {};
+    if(e.target.closest("[data-qreset]")) box.querySelectorAll("[data-q]").forEach(x=> delete p.quiz[x.dataset.q]);
+    else { const b = e.target.closest("[data-o]"); if(!b || b.disabled) return; p.quiz[b.closest("[data-q]").dataset.q] = +b.dataset.o; }
+    guardar(); const y = window.scrollY; abrirGuia(id, true).then(()=> window.scrollTo({top:y})); });
   c.querySelectorAll("[data-copiar]").forEach(b=> b.onclick = async ()=> toast(await copiar(b.dataset.copiar) ? "Instrucción copiada: completa lo que está entre corchetes" : "No se pudo copiar", 3500));
   let tN; $("#gNotas").oninput = e=>{ p.notas = e.target.value; clearTimeout(tN); tN = setTimeout(guardar, 600); };
   const activarPlan = ()=>{ if(!$("#gaTxt")) return; let tP;
@@ -4423,7 +4455,7 @@ async function abrirGuia(id, mantener){
   $("#gaIr").onclick = async ()=>{
     const sit = v_("gaSit"); if(!sit){ toast("Cuéntale tu situación para adaptar el plan"); $("#gaSit").focus(); return; }
     if(!ajustes.clave){ toast("Para adaptar con IA agrega tu clave de Gemini en Ajustes", 4500); return; }
-    const resumen = g.sec.map(s=> `## ${s.t}\n` + s.b.map(b=> b.k === "p" || b.k === "clave" || b.k === "ojo" ? b.x : b.k === "lista" ? b.x.map(x=>"- " + x).join("\n") : b.k === "tabla" ? b.filas.map(f=>"- " + f.join(": ")).join("\n") : b.k === "frases" ? b.x.map(f=>`- En vez de ${f[0]}, prueba con ${f[1]}`).join("\n") : "").filter(Boolean).join("\n")).join("\n\n");
+    const resumen = g.sec.map(s=> `## ${s.t}\n` + s.b.map(b=> b.k === "p" || b.k === "clave" || b.k === "ojo" ? b.x : b.k === "lista" ? b.x.map(x=>"- " + x).join("\n") : b.k === "tabla" ? b.filas.map(f=>"- " + f.join(": ")).join("\n") : b.k === "frases" ? b.x.map(f=>`- En vez de ${f[0]}, prueba con ${f[1]}`).join("\n") : b.k === "pasos" ? b.x.map((f,i)=>`${i+1}. ${f[0]}: ${f[1]}`).join("\n") : b.k === "caso" ? `Caso: ${b.t}. ${b.x}` : b.k === "dato" || b.k === "ef" ? b.x : "").filter(Boolean).join("\n")).join("\n\n");
     cargando(true, "Armando tu plan…", "");
     try{
       const t = await llamarGemini(`Eres un asesor pedagógico con experiencia en colegios de Chile. Un profesor de Educación Física y Salud (también puede tener jefatura) leyó la guía "${g.tit}" y quiere aplicarla.
@@ -4525,7 +4557,8 @@ async function guiaPDF(g, p){
   const C = CAT_G[g.cat], col = C.c, txt = (t)=> sinEmoji(String(t)).replace(/\*\*/g, "");
   const content = [await cabPDF("", ""), {text:C.n.toUpperCase(), fontSize:9, bold:true, color:col, characterSpacing:1, margin:[0,0,0,2]},
     {text:txt(g.tit), fontSize:20, bold:true, color:"#0f3a52"}, {text:txt(g.sub), fontSize:12, color:"#444", margin:[0,2,0,8]},
-    {text:txt(g.resumen), fontSize:10.5, italics:true, color:"#555", margin:[0,0,0,12]}];
+    {text:txt(g.resumen), fontSize:10.5, italics:true, color:"#555", margin:[0,0,0,(g.esencial||[]).length ? 6 : 12]}];
+  if((g.esencial||[]).length) content.push({table:{widths:["*"], body:[[{stack:[{text:"Lo esencial en un minuto", bold:true, color:col, margin:[0,0,0,3]}, {ul:g.esencial.map(txt)}], margin:[6,5,6,5], fillColor:"#eef3f7"}]]}, layout:"noBorders", margin:[0,0,0,12]});
   const tabla = (body, widths, header=true)=>({table:{headerRows: header ? 1 : 0, widths, body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r)=> header && r===0 ? "#eef3f7" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:9.5, margin:[0,2,0,10]});
   g.sec.forEach((s,i)=>{
     content.push({text:`${i+1}. ${txt(s.t)}`, fontSize:14, bold:true, color:col, margin:[0,10,0,6], headlineLevel:1});
@@ -4541,6 +4574,11 @@ async function guiaPDF(g, p){
       else if(b.k === "check"){ const ok = new Set((p.checks||{})[b.id]||[]); content.push({text:"Lista de revisión", bold:true, color:col, margin:[0,4,0,4]}); content.push({stack:b.x.map((x,k)=>({text:`${ok.has(k) ? "(x)" : "(  )"}  ${txt(x)}`, margin:[0,0,0,3]})), margin:[0,0,0,10]}); }
       else if(b.k === "frases") content.push(tabla([[{text:"En vez de", bold:true}, {text:"Prueba con", bold:true}]].concat(b.x.map(f=>[{text:txt(f[0]), color:"#8a3b33"}, {text:txt(f[1]), color:"#1e6b49"}])), ["*","*"]));
       else if(b.k === "mitos") content.push(tabla([[{text:"Afirmación", bold:true}, {text:"Respuesta", bold:true}, {text:"Explicación", bold:true}]].concat(b.x.map(m=>[txt(m[0]), {text:m[1] === "mito" ? "Mito" : "Evidencia", bold:true}, txt(m[2])])), ["*", 60, "*"]));
+      else if(b.k === "pasos") content.push({stack:b.x.map(([t,x],k)=>({columns:[{width:18, text:String(k+1), bold:true, color:col}, {width:"*", text:[{text:txt(t), bold:true}, x ? {text:". " + txt(x)} : ""]}], margin:[0,0,0,4]})), margin:[0,0,0,8]});
+      else if(b.k === "caso" || b.k === "dato" || b.k === "ef"){ const et = {caso:"Caso", dato:"Qué dice la evidencia", ef:"En Educación Física"}[b.k], fondo = {caso:"#f6f2fb", dato:"#fff8e6", ef:"#e9f6ef"}[b.k];
+        content.push({table:{widths:["*"], body:[[{stack:[{text:et, bold:true, fontSize:9, color:col}, b.t ? {text:txt(b.t), bold:true, margin:[0,2,0,2]} : "", {text:txt(b.x)}, b.f ? {text:txt(b.f), fontSize:8.5, italics:true, color:"#666", margin:[0,3,0,0]} : ""], margin:[6,4,6,4], fillColor:fondo}]]}, layout:"noBorders", margin:[0,2,0,10]}); }
+      else if(b.k === "fuentes") content.push({ul:b.x.map(x=>({text:txt(x), fontSize:9.5})), margin:[0,0,0,8]});
+      else if(b.k === "quiz") b.x.forEach((q,k)=>{ content.push({text:`${k+1}. ${txt(q.q)}`, bold:true, margin:[0,4,0,2]}); content.push({ul:q.o.map((o,i)=>({text:txt(o), bold: i === q.ok})), type:"circle", margin:[10,0,0,2]}); content.push({text:"Respuesta: " + txt(q.o[q.ok]) + ". " + txt(q.e), fontSize:9, italics:true, color:"#555", margin:[10,0,0,6]}); });
       else if(b.k === "prompt") content.push({table:{widths:["*"], body:[[{stack:[{text:txt(b.t), bold:true, color:col}, {text:txt(b.x), fontSize:9.5}], margin:[6,4,6,4]}]]}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#ccc", vLineColor:()=>"#ccc"}, margin:[0,2,0,8]});
     });
   });
