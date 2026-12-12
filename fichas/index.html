@@ -343,6 +343,12 @@ body.editando .editando-bar{display:flex}
 .g-prompt{border:1px solid #cfe3f0; background:#f6fafd; border-radius:14px; padding:12px; margin:6px 0 12px}
 .g-prompt > b{display:flex; align-items:center; gap:6px; color:var(--azul-oscuro)} .g-prompt > b .ic{width:17px; height:17px}
 .g-prompt p{font-size:14px; margin:6px 0 10px} .g-prompt mark{background:#fff1c2; border-radius:4px; padding:0 2px; color:inherit}
+.g-anx{display:flex; flex-direction:column; gap:8px}
+.g-anx button{display:flex; align-items:center; gap:12px; text-align:left; border:1.5px solid var(--line); border-radius:14px; background:#fff; padding:10px 12px; min-height:56px; color:#1d2a33}
+.g-anx button > span:nth-child(2){flex:1; min-width:0} .g-anx b{display:block; font-size:15px; line-height:1.3} .g-anx small{color:var(--soft); font-size:12.5px}
+.g-anx button > .ic{color:var(--azul); width:22px; height:22px; flex:0 0 auto}
+.g-anx-n{width:30px; height:30px; border-radius:9px; background:var(--azul-claro); color:var(--azul-oscuro); font-weight:800; display:grid; place-items:center; flex:0 0 auto}
+.g-indice button.anx span{background:var(--azul-claro); color:var(--azul-oscuro)} .g-indice button.anx span .ic{width:15px; height:15px}
 .g-leida{display:block; width:100%; margin-top:6px; min-height:46px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface-2); font-weight:800; font-size:15px; color:var(--soft)}
 .g-leida.on{background:var(--ok-claro); border-color:#9fd8bd; color:var(--ok)}
 .tf-fotos{display:flex; gap:8px; overflow-x:auto; margin-top:10px; padding-bottom:4px}
@@ -891,7 +897,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.13.0";
+const VERSION_APP = "2.14.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4227,7 +4233,7 @@ function pintarListaGuias(){
     <div class="g-chips">${chips.map(([k,n])=>`<button class="${G.cat===k?"on":""}" data-cat="${k}">${esc(n)}</button>`).join("")}</div>
     ${lista.length ? `<div class="g-grid">${lista.map(g=>{ const p = prog(g.id), v = pct(g), C = CAT_G[g.cat];
       return `<button class="g-card" data-g="${g.id}" style="--c:${C.c};--ct:${C.ct}"><span class="g-tapa"><span class="g-ico">${ico(g.ico)}</span>${p.fav ? `<span class="g-fav">★</span>` : ""}${v === 100 ? `<span class="g-ok">✓</span>` : ""}</span>
-        <span class="g-cat">${esc(C.n)}</span><b>${esc(g.tit)}</b><small>${g.min} min · ${g.n} secciones</small>${v ? `<i class="g-barra"><i style="width:${v}%"></i></i>` : ""}</button>`; }).join("")}</div>`
+        <span class="g-cat">${esc(C.n)}</span><b>${esc(g.tit)}</b><small>${g.min} min · ${g.na ? g.na + " anexos" : g.n + " secciones"}</small>${v ? `<i class="g-barra"><i style="width:${v}%"></i></i>` : ""}</button>`; }).join("")}</div>`
       : `<p class="nota" style="text-align:center; margin-top:20px">${G.cat === "fav" ? "Aún no marcas guías como favoritas." : G.cat === "prog" ? "No tienes guías a medio leer." : "Ninguna guía coincide con la búsqueda."}</p>`}`;
   $("#gQ").oninput = e=>{ G.q = e.target.value; const pos = e.target.selectionStart; pintarListaGuias(); const i = $("#gQ"); i.focus(); try{ i.setSelectionRange(pos, pos); }catch(err){} };
   $$("#gLista [data-cat]").forEach(b=> b.onclick = ()=>{ G.cat = b.dataset.cat; pintarListaGuias(); });
@@ -4264,13 +4270,18 @@ async function abrirGuia(id, mantener){
   const leidas = new Set(p.leidas), n = g.sec.length;
   c.innerHTML = `<button class="btn sec" id="gVolver" style="margin-bottom:12px">‹ Guías</button>
     <div class="g-portada" style="--c:${C.c};--ct:${C.ct}"><span class="g-ico grande">${ico(g.ico)}</span><span class="g-cat">${esc(C.n)}</span><h1>${esc(g.tit)}</h1><p class="g-sub">${esc(g.sub)}</p>
-      <p class="g-res">${esc(g.resumen)}</p><div class="g-meta">${g.min} min de lectura · ${n} secciones</div>
+      <p class="g-res">${esc(g.resumen)}</p><div class="g-meta">${g.min} min de lectura · ${n} secciones${(g.anx||[]).length ? ` · ${g.anx.length} anexos para imprimir` : ""}</div>
       <div class="g-prog"><i class="g-barra"><i style="width:${Math.round(leidas.size*100/n)}%"></i></i><span>${leidas.size} de ${n} leídas</span></div>
       <div class="g-acc"><button class="btn sec" id="gFav">${p.fav ? "★ Favorita" : "☆ Favorita"}</button><button class="btn sec" id="gPdf">🖨️ PDF</button></div>
       <button class="btn oro full" id="gAdaptarIr" style="margin-top:8px">✨ Adaptar a mi curso</button></div>
-    <div class="g-indice">${g.sec.map((s,i)=>`<button data-ir="${i}" class="${leidas.has(i)?"ok":""}"><span>${leidas.has(i) ? "✓" : i+1}</span>${esc(s.t)}</button>`).join("")}</div>
+    <div class="g-indice">${g.sec.map((s,i)=>`<button data-ir="${i}" class="${leidas.has(i)?"ok":""}"><span>${leidas.has(i) ? "✓" : i+1}</span>${esc(s.t)}</button>`).join("")}${(g.anx||[]).length ? `<button data-ir="anx" class="anx"><span>${ico("printer")}</span>Anexos para imprimir (${g.anx.length})</button>` : ""}</div>
     ${g.sec.map((s,i)=>`<section class="g-sec" id="gs${i}" data-s="${i}"><h2><span>${i+1}</span>${esc(s.t)}</h2>${s.b.map(b=>bloqueGuia(b, p)).join("")}
       <button class="g-leida ${leidas.has(i)?"on":""}" data-leida="${i}">${leidas.has(i) ? "✓ Sección leída" : "Marcar como leída"}</button></section>`).join("")}
+    ${(g.anx||[]).length ? `<section class="g-sec" id="gAnexos"><h2><span>${ico("printer")}</span>Anexos para imprimir</h2>
+      <p>Formatos listos para usar, con el encabezado del colegio.${g.anx.some(anexoConCurso) ? " Las listas salen con los nombres del curso que elijas." : ""}</p>
+      ${g.anx.some(anexoConCurso) ? `<label class="campo"><span>Curso para las listas</span><select class="inp" id="gaxCurso">${CURSOS_K.map(([id,l])=>`<option value="${id}" ${id===LS.get("anxCurso", K.curso)?"selected":""}>${l} básico${nomina(id).length ? "" : " (sin nómina)"}</option>`).join("")}<option value="" ${LS.get("anxCurso", K.curso)===""?"selected":""}>En blanco</option></select></label>` : ""}
+      <div class="g-anx">${g.anx.map((a,i)=>`<button data-anx="${i}"><span class="g-anx-n">${i+1}</span><span><b>${esc(a.t)}</b><small>${a.r ? `${a.r} por hoja, para recortar` : anexoHoriz(a) ? "Hoja horizontal" : "Hoja vertical"}${anexoConCurso(a) ? " · con nómina" : ""}</small></span>${ico("printer")}</button>`).join("")}</div>
+      ${g.anx.length > 1 ? `<button class="btn pri full" id="gAnxTodos" style="margin-top:10px">🖨️ Imprimir todos los anexos (${g.anx.length})</button>` : ""}</section>` : ""}
     <section class="g-sec" id="gAdaptar"><h2><span>✨</span>Adaptar a mi curso</h2>
       <p>Cuéntale a la IA tu situación y te propone un plan concreto basado en esta guía.</p>
       <label class="campo"><span>Curso</span><select class="inp" id="gaCurso">${CURSOS.slice(0, 8).map(x=>`<option>${x}</option>`).join("")}<option>Varios cursos</option></select></label>
@@ -4284,7 +4295,7 @@ async function abrirGuia(id, mantener){
   $("#gVolver").onclick = ()=>{ G.abierta = null; pintarGuias(); window.scrollTo({top:0}); };
   $("#gFav").onclick = ()=>{ p.fav = !p.fav; guardar(); $("#gFav").textContent = p.fav ? "★ Favorita" : "☆ Favorita"; toast(p.fav ? "Agregada a favoritas" : "Quitada de favoritas"); };
   $("#gAdaptarIr").onclick = ()=> $("#gAdaptar").scrollIntoView({behavior:"smooth"});
-  $$(".g-indice [data-ir]").forEach(b=> b.onclick = ()=> $("#gs" + b.dataset.ir).scrollIntoView({behavior:"smooth"}));
+  $$(".g-indice [data-ir]").forEach(b=> b.onclick = ()=> (b.dataset.ir === "anx" ? $("#gAnexos") : $("#gs" + b.dataset.ir)).scrollIntoView({behavior:"smooth"}));
   $$("[data-leida]").forEach(b=> b.onclick = ()=>{ const i = +b.dataset.leida, s = new Set(p.leidas); s.has(i) ? s.delete(i) : s.add(i); p.leidas = Array.from(s).sort((a,b)=>a-b); guardar();
     if(s.has(i) && s.size === n) toast("¡Terminaste la guía! ✓", 3000); const y = window.scrollY; abrirGuia(id, true).then(()=> window.scrollTo({top:y})); });
   let tEj; c.querySelectorAll("[data-ej]").forEach(t=> t.oninput = ()=>{ p.resp[t.dataset.ej] = t.value; clearTimeout(tEj); tEj = setTimeout(guardar, 600); });
@@ -4326,6 +4337,81 @@ Usa solo lo que sea coherente con la guía; no inventes leyes, cifras ni program
     }catch(e){ toast(e.message, 4500); } finally{ cargando(false); }
   };
   $("#gPdf").onclick = ()=> guiaPDF(g, p);
+  const cursoAnx = ()=>{ const s = $("#gaxCurso"); return s ? s.value : ""; };
+  if($("#gaxCurso")) $("#gaxCurso").onchange = e=> LS.set("anxCurso", e.target.value);
+  $$("[data-anx]").forEach(b=> b.onclick = ()=>{ const a = g.anx[+b.dataset.anx]; imprimirAnexos(g, [a], anexoConCurso(a) ? cursoAnx() : "", a.t); });
+  if($("#gAnxTodos")) $("#gAnxTodos").onclick = ()=> imprimirAnexos(g, g.anx, cursoAnx(), "Anexos · " + g.tit);
+}
+
+/* ---------- Anexos imprimibles de las guías ---------- */
+const anexoHoriz = (a)=> a.b.some(b=> (b.k === "t" || b.k === "tl") && b.cols.length >= 5);
+const anexoConCurso = (a)=> a.b.some(b=> b.k === "t" && b.n === "curso");
+function anexoNodos(a, cid){
+  const H = anexoHoriz(a);
+  const NAVY = "#0f3a52", NO = [false,false,false,false], BAJO = [false,false,false,true];
+  const linea = {hLineWidth:(i,n)=> 0.7, vLineWidth:()=>0, hLineColor:()=>"#555", paddingLeft:()=>2, paddingRight:()=>2, paddingTop:()=>3, paddingBottom:()=>2};
+  const grid = (enc)=>({hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(r)=> enc && r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4});
+  const txt = (t)=> sinEmoji(String(t||""));
+  const nombres = cid ? nomina(cid) : [];
+  const out = [];
+  a.b.forEach(b=>{
+    if(b.k === "x") out.push({text:txt(b.x), fontSize:10.5, lineHeight:1.25, margin:[0,0,0,8], color:"#222"});
+    else if(b.k === "s") out.push({text:txt(b.x), fontSize:12, bold:true, color:NAVY, margin:[0,6,0,6]});
+    else if(b.k === "c"){
+      const fila = [], anchos = [];
+      b.x.forEach((l,i)=>{ if(i){ fila.push({text:"", border:NO}); anchos.push(16); } fila.push({text:txt(l) + ":", bold:true, border:NO, fontSize:10.5}); anchos.push("auto"); fila.push({text:" ", border:BAJO}); anchos.push("*"); });
+      out.push({table:{widths:anchos, body:[fila]}, layout:linea, margin:[0,2,0,8]});
+    }
+    else if(b.k === "a"){
+      if(b.x) out.push({text:txt(b.x), bold:true, fontSize:10.5, margin:[0,2,0,0]});
+      out.push({table:{widths:["*"], heights:Array(b.n).fill(17), body:Array.from({length:b.n}, ()=>[{text:" ", border:BAJO}])}, layout:linea, margin:[0,0,0,7]});
+    }
+    else if(b.k === "k") out.push({stack:b.x.map(x=>({columns:[{canvas:[{type:"rect", x:0, y:2, w:10, h:10, lineWidth:0.9, lineColor:"#333"}], width:18}, {text:txt(x), fontSize:10.5}], margin:[0,0,0,6]})), margin:[0,2,0,8]});
+    else if(b.k === "f") out.push({columns:b.x.map(l=>({width:"*", stack:[{canvas:[{type:"line", x1:10, y1:0, x2:160, y2:0, lineWidth:0.8}]}, {text:txt(l), fontSize:9.5, alignment:"left", margin:[10,3,0,0]}]})), columnGap:16, margin:[0,30,0,6]});
+    else if(b.k === "t" || b.k === "tl"){
+      if(b.x) out.push({text:txt(b.x), bold:true, fontSize:11, color:NAVY, margin:[0,4,0,4]});
+      const iN = b.cols.indexOf("N°"), iE = b.cols.findIndex(c=> /^Estudiante$/.test(c));
+      let filas;
+      if(b.k === "tl") filas = b.filas.map(f=> f.map((x,k)=> ({text:txt(x), bold: k === 0 && x.length < 40})));
+      else { const n = b.n === "curso" ? (nombres.length || 30) : b.n;
+        filas = Array.from({length:n}, (_,r)=> b.cols.map((c,k)=> k === iN ? {text:String(r+1), color:"#555"} : k === iE && nombres[r] ? {text:nombres[r]} : {text:" "})); }
+      const anchos = b.cols.map((c,k)=> k === iN ? 22 : k === iE ? 150 : (b.k === "tl" && k === 0 && b.filas.every(f=> f[0].length <= 18)) ? Math.max(40, Math.min(130, Math.max(c.length, ...b.filas.map(f=>f[0].length)) * 6 + 12)) : "*");
+      if(!anchos.includes("*")) anchos[anchos.length-1] = "*";
+      const lista = b.k === "t" && b.n === "curso", altoF = lista ? (H ? 12 : 15) : b.k === "t" ? (H ? 18 : 20) : 19;
+      out.push({table:{headerRows:1, widths:anchos, heights:(r)=> r === 0 ? 0 : altoF,
+        body:[b.cols.map(c=>({text:txt(c), bold:true, fontSize:9}))].concat(filas)},
+        layout:Object.assign(grid(true), lista ? {paddingTop:(r)=> r ? (H ? 1 : 2) : 3, paddingBottom:(r)=> r ? (H ? 0.5 : 1) : 2} : {paddingTop:()=>3, paddingBottom:()=>2}), fontSize: lista ? (H ? 8.5 : 9) : 9.5, lineHeight: lista ? 1 : 1.15, margin:[0,0,0,6]});
+    }
+    else if(b.k === "e") out.push({table:{headerRows:1, widths:["*"].concat(b.op.map(()=>58)), body:[[{text:"", border:NO}].concat(b.op.map(o=>({text:txt(o), bold:true, fontSize:9, alignment:"center"})))].concat(b.x.map(x=>[{text:txt(x), fontSize:10}].concat(b.op.map(()=>({text:" "})))))},
+      layout:{hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(r,n,c)=> r === 0 && c > 0 ? "#e4eef5" : null, paddingTop:()=>5, paddingBottom:()=>5}, margin:[0,2,0,10]});
+  });
+  return out;
+}
+/* Arma las páginas de un anexo: encabezado del colegio y título; los recortables se repiten en la hoja */
+async function anexoPaginas(a, g, cid, primero){
+  const horiz = anexoHoriz(a), cab = await cabPDF("", cid ? nombreCurso(cid) : "");
+  const salto = primero ? {} : {pageBreak:"before", pageOrientation: horiz ? "landscape" : "portrait"};
+  if(a.r){
+    const pieza = ()=> [{text:txt2(a.t).replace(/\s*\(\d+ por hoja\)/, ""), bold:true, fontSize:11, color:"#0f3a52", margin:[0,0,0,6]}].concat(anexoNodos(a, cid));
+    const piezas = []; for(let i=0;i<a.r;i++){ if(i) piezas.push({canvas:[{type:"line", x1:0, y1:0, x2:532, y2:0, lineWidth:0.7, dash:{length:4, space:3}, lineColor:"#999"}], margin:[0,6,0,10]}); piezas.push({stack:pieza(), unbreakable:true}); }
+    // con 4 u 8 piezas se usan dos columnas para que quepan en una hoja
+    if(a.r >= 4){ const col = (par)=>({width:"*", stack: piezas.filter((x,i)=> !x.canvas).filter((x,i)=> i % 2 === par).flatMap((x,i)=> i ? [{canvas:[{type:"line", x1:0, y1:0, x2:250, y2:0, lineWidth:0.7, dash:{length:4, space:3}, lineColor:"#999"}], margin:[0,6,0,10]}, x] : [x])});
+      return [Object.assign({columns:[col(0), col(1)], columnGap:22}, salto)]; }
+    return [Object.assign({stack:piezas}, salto)];
+  }
+  if(horiz){ // hoja horizontal: encabezado en una línea para que la lista del curso quepa en una hoja
+    let esc_ = null; if(ajustes.escudo){ try{ esc_ = await escudoDataURL(); }catch(e){} }
+    const linea = lineasEnc({cfg:{asig:"Educación Física y Salud"}}).filter(l=> l !== ".").join("  ·  ");
+    return [Object.assign({stack:[{columns:[esc_ ? {image:esc_, width:28} : {text:"", width:0}, {text:linea, fontSize:7.5, color:"#333", margin:[6,9,0,0]}, {text: cid ? nombreCurso(cid) : "", width:"auto", fontSize:10, bold:true, color:"#0f3a52", margin:[0,8,0,0]}]},
+      {text:txt2(a.t), fontSize:14, bold:true, color:"#0f3a52", alignment:"center", margin:[0,4,0,8]}].concat(anexoNodos(a, cid))}, salto)];
+  }
+  return [Object.assign({stack:[cab, {text:txt2(a.t), fontSize:15, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,3]},
+    {text:txt2(g.tit), fontSize:8.5, color:"#777", alignment:"center", margin:[0,0,0,10]}].concat(anexoNodos(a, cid))}, salto)];
+}
+const txt2 = (t)=> sinEmoji(String(t||""));
+async function imprimirAnexos(g, lista, cid, nombre){
+  const content = []; for(let i=0;i<lista.length;i++) content.push(...await anexoPaginas(lista[i], g, cid, i === 0));
+  await hacerPDF({pageOrientation: anexoHoriz(lista[0]) ? "landscape" : "portrait", pageMargins:[36,30,36,30], content}, nombre);
 }
 
 async function guiaPDF(g, p){
@@ -4352,6 +4438,7 @@ async function guiaPDF(g, p){
     });
   });
   if(p.notas) content.push({text:"Mis notas", fontSize:13, bold:true, color:col, margin:[0,12,0,4]}, {text:txt(p.notas)});
+  for(const a of (g.anx||[])) content.push(...await anexoPaginas(a, g, LS.get("anxCurso", K.curso), false));
   await hacerPDF({defaultStyle:{font:"Roboto", fontSize:10.5, lineHeight:1.2}, content, pageBreakBefore:(n, sig)=> n.headlineLevel === 1 && sig.length === 0}, g.tit);
 }
 
