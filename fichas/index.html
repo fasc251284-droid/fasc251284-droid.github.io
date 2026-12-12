@@ -1007,7 +1007,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.17.0";
+const VERSION_APP = "2.17.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3461,17 +3461,50 @@ HERR.marcador = (c)=>{
 };
 
 /* ---------- Semáforo de ruido (micrófono) ---------- */
+/* Alarma larga y reconocible para el semáforo de ruido (sin archivos de audio) */
+const SONIDOS_RU = {sirena:"Sirena", timbre:"Timbre", silbato:"Silbato"};
+function alarmaRuido(ctx, tipo, seg){
+  const t0 = ctx.currentTime + 0.05, fin = t0 + seg, sal = ctx.createGain(); sal.gain.value = 0.9; sal.connect(ctx.destination);
+  const tono = (forma, f, ini, dur, vol, barrido)=>{ const o = ctx.createOscillator(), g = ctx.createGain(); o.type = forma; o.frequency.setValueAtTime(f, ini);
+    if(barrido) o.frequency.linearRampToValueAtTime(barrido, ini + dur);
+    g.gain.setValueAtTime(0.0001, ini); g.gain.exponentialRampToValueAtTime(vol, ini + 0.02); g.gain.setValueAtTime(vol, ini + dur - 0.04); g.gain.exponentialRampToValueAtTime(0.0001, ini + dur);
+    o.connect(g); g.connect(sal); o.start(ini); o.stop(ini + dur + 0.02); };
+  if(tipo === "timbre"){ // timbre de colegio: golpes rápidos y continuos
+    for(let t = t0; t < fin; t += 0.07){ tono("square", 1050, t, 0.06, 0.35); tono("sine", 2100, t, 0.06, 0.15); }
+  } else if(tipo === "silbato"){ // tres pitazos largos con vibrato
+    const n = Math.max(2, Math.round(seg / 1.2)), d = seg / n;
+    for(let k = 0; k < n; k++){ const ini = t0 + k*d, dur = d*0.75, o = ctx.createOscillator(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 2800; lfo.frequency.value = 28; lg.gain.value = 120; lfo.connect(lg); lg.connect(o.frequency);
+      g.gain.setValueAtTime(0.0001, ini); g.gain.exponentialRampToValueAtTime(0.6, ini + 0.03); g.gain.setValueAtTime(0.6, ini + dur - 0.05); g.gain.exponentialRampToValueAtTime(0.0001, ini + dur);
+      o.connect(g); g.connect(sal); o.start(ini); lfo.start(ini); o.stop(ini + dur + 0.02); lfo.stop(ini + dur + 0.02); }
+  } else { // sirena que sube y baja
+    for(let t = t0, k = 0; t < fin; t += 0.55, k++) tono("sawtooth", k % 2 ? 1250 : 650, t, Math.min(0.55, fin - t), 0.5, k % 2 ? 650 : 1250);
+  }
+  return seg * 1000 + 100;
+}
 HERR.ruido = (c)=>{
-  const s = LS.get("ruido", {umbral:60, sonido:false});
+  const s = Object.assign({umbral:60, sonido:true, tipo:"sirena", dur:4, repetir:true}, LS.get("ruido", {}));
   c.innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Usa el micrófono del teléfono, tablet o computador conectado al proyector. Verde: bien. Amarillo: bajen la voz. Rojo: demasiado ruido.</p>
     <label class="campo"><span>Sensibilidad: el rojo empieza en <b id="ruV">${s.umbral}</b></span><input type="range" id="ruU" min="30" max="90" value="${s.umbral}" style="width:100%"></label>
     <p class="nota" style="margin:0">Más a la izquierda, más exigente. En gimnasio o cancha conviene 70–80.</p>
-    <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="ruS" ${s.sonido?"checked":""}> Sonar al pasar a rojo</label></label></div>
+    <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="ruS" ${s.sonido?"checked":""}> Sonar al pasar a rojo</label></label>
+    <div id="ruOpc" style="${s.sonido ? "" : "display:none"}">
+      <div class="fila2"><label class="campo"><span>Sonido</span><select class="inp" id="ruTipo">${Object.entries(SONIDOS_RU).map(([k,l])=>`<option value="${k}" ${k===s.tipo?"selected":""}>${l}</option>`).join("")}</select></label>
+        <label class="campo"><span>Duración</span><select class="inp" id="ruDur">${[2,3,4,6,8].map(n=>`<option value="${n}" ${n===s.dur?"selected":""}>${n} segundos</option>`).join("")}</select></label></div>
+      <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="ruRep" ${s.repetir?"checked":""}> Repetir mientras siga en rojo</label></label>
+      <button class="btn sec full" id="ruProbar">🔈 Probar sonido</button>
+      <p class="nota" style="margin:6px 0 0">Para que se escuche en toda la sala o el gimnasio, conecta el teléfono a un parlante o al proyector.</p></div></div>
     <button class="btn pri full" id="ruIr">🔊 Iniciar y proyectar</button>`;
   $("#ruU").oninput = e=>{ s.umbral = +e.target.value; $("#ruV").textContent = s.umbral; LS.set("ruido", s); };
-  $("#ruS").onchange = e=>{ s.sonido = e.target.checked; LS.set("ruido", s); };
+  $("#ruS").onchange = e=>{ s.sonido = e.target.checked; LS.set("ruido", s); $("#ruOpc").style.display = s.sonido ? "" : "none"; };
+  $("#ruTipo").onchange = e=>{ s.tipo = e.target.value; LS.set("ruido", s); };
+  $("#ruDur").onchange = e=>{ s.dur = +e.target.value; LS.set("ruido", s); };
+  $("#ruRep").onchange = e=>{ s.repetir = e.target.checked; LS.set("ruido", s); };
+  let ctxPrueba = null;
+  $("#ruProbar").onclick = ()=>{ try{ ctxPrueba = ctxPrueba || new (window.AudioContext || window.webkitAudioContext)(); ctxPrueba.resume(); alarmaRuido(ctxPrueba, s.tipo, s.dur); }catch(e){ toast("Este equipo no permitió reproducir el sonido."); } };
   $("#ruIr").onclick = async ()=>{
-    let flujo, ctx, raf, nivel = 0, rojos = 0, estado = "", desdeRojo = 0;
+    let flujo, ctx, raf, nivel = 0, rojos = 0, estado = "", desdeRojo = 0, sonandoHasta = 0, ultimaAlarma = 0;
+    const alarma = ()=>{ if(!s.sonido) return; try{ ctx.resume(); sonandoHasta = Date.now() + alarmaRuido(ctx, s.tipo, s.dur) + 800; ultimaAlarma = Date.now(); }catch(e){} };
     try{ flujo = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}}); }
     catch(e){ toast("Permite el uso del micrófono para medir el ruido (en Ajustes del iPhone → Safari → Micrófono).", 5000); return; }
     ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = ctx.createAnalyser(); an.fftSize = 2048; ctx.createMediaStreamSource(flujo).connect(an);
@@ -3479,12 +3512,14 @@ HERR.ruido = (c)=>{
     abrirProy(`<div class="ru-luz" id="ruLuz"></div><div class="ru-txt" id="ruTxt"></div><div class="ru-barra"><i id="ruBar"></i><b style="left:${s.umbral}%"></b><b class="am" style="left:${s.umbral-15}%"></b></div><div class="reloj-et" id="ruCont" style="margin-top:18px">Veces en rojo: 0</div>`, ()=>{
       cancelAnimationFrame(raf); try{ flujo.getTracks().forEach(t=>t.stop()); }catch(e){} try{ ctx.close(); }catch(e){} $("#proy").style.background = ""; });
     const paso = ()=>{
+      if(Date.now() < sonandoHasta){ raf = requestAnimationFrame(paso); return; } // no medir el propio sonido de la alarma
+      if(estado === "rojo" && s.repetir && nivel >= s.umbral && Date.now() - ultimaAlarma > s.dur*1000 + 4000) alarma();
       an.getFloatTimeDomainData(buf); let sum = 0; for(let i=0;i<buf.length;i++) sum += buf[i]*buf[i];
       const db = 20*Math.log10(Math.sqrt(sum/buf.length) + 1e-9), v = Math.max(0, Math.min(100, (db + 62) * 1.9));
       nivel = v > nivel ? nivel*0.7 + v*0.3 : nivel*0.96 + v*0.04;
       const e = nivel >= s.umbral ? "rojo" : nivel >= s.umbral - 15 ? "amarillo" : "verde";
       if(e !== estado){
-        if(e === "rojo"){ if(Date.now() - desdeRojo > 1500){ rojos++; $("#ruCont").textContent = "Veces en rojo: " + rojos; if(s.sonido) beep("fin"); } desdeRojo = Date.now(); }
+        if(e === "rojo"){ if(Date.now() - desdeRojo > 1500){ rojos++; $("#ruCont").textContent = "Veces en rojo: " + rojos; alarma(); } desdeRojo = Date.now(); }
         estado = e; $("#proy").style.background = {verde:"#1e7a4c", amarillo:"#b07d00", rojo:"#a3241c"}[e];
         $("#ruLuz").className = "ru-luz " + e; $("#ruTxt").textContent = {verde:"Muy bien, buen volumen", amarillo:"Ojo: bajen la voz", rojo:"¡Demasiado ruido!"}[e];
       }
