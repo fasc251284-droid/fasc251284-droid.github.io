@@ -349,6 +349,47 @@ body.editando .editando-bar{display:flex}
 .g-anx button > .ic{color:var(--azul); width:22px; height:22px; flex:0 0 auto}
 .g-anx-n{width:30px; height:30px; border-radius:9px; background:var(--azul-claro); color:var(--azul-oscuro); font-weight:800; display:grid; place-items:center; flex:0 0 auto}
 .g-indice button.anx span{background:var(--azul-claro); color:var(--azul-oscuro)} .g-indice button.anx span .ic{width:15px; height:15px}
+/* favoritas */
+.h-star{margin-left:auto; width:36px; height:36px; display:grid; place-items:center; font-size:20px; color:#9fb3c0; border-radius:50%; flex:0 0 auto}
+.h-star.on{color:#e0a100}
+.herr .h-star + .flecha{margin-left:0}
+.fav-h{background:var(--surface); border-radius:18px; padding:12px; margin-bottom:14px; box-shadow:0 0 0 1px #e1ecf2; border-top:4px solid #e0a100}
+.fav-cab{font-weight:800; color:#a87400; font-size:14px; margin-bottom:8px}
+.fav-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.fav-grid button{display:flex; align-items:center; gap:8px; text-align:left; border:1px solid var(--line); background:#fff; border-radius:12px; padding:8px; min-height:52px; font-size:13.5px; font-weight:700; color:#1d2a33; line-height:1.2}
+.fav-grid .mos{width:32px; height:32px; border-radius:10px; display:grid; place-items:center; background:#fdf1d8; color:#b37300; flex:0 0 auto} .fav-grid .mos .ic{width:18px; height:18px}
+.fav-vacio{font-size:13px; color:var(--soft); margin:0 0 12px; text-align:center}
+/* banco de preguntas */
+.bc-acc{display:flex; align-items:center; justify-content:space-between; margin:4px 0 8px; font-size:14px; color:var(--soft); font-weight:700} .bc-acc .btn{min-height:38px; padding:6px 12px}
+.bc-it{display:flex; gap:10px; align-items:flex-start; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:10px 12px; margin-bottom:8px; cursor:pointer}
+.bc-it.on{border-color:var(--azul); background:#f1f8fd}
+.bc-it input{width:21px; height:21px; margin-top:2px; flex:0 0 auto; accent-color:var(--azul)}
+.bc-it > span{flex:1; min-width:0} .bc-it b{display:block; font-size:15px; line-height:1.35; margin:3px 0 2px; font-weight:700}
+.bc-it em{display:block; font-style:normal; font-size:13px; color:#33454f; line-height:1.4}
+.bc-tipo, .bc-oa{display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; margin-right:4px}
+.bc-tipo{background:var(--azul-claro); color:var(--azul-oscuro)} .bc-oa{background:#fdf1d8; color:#8a5d00}
+.bc-de{display:block; color:var(--soft); font-size:12px; margin-top:3px}
+.bc-barra{position:sticky; bottom:calc(76px + env(safe-area-inset-bottom)); display:none; align-items:center; justify-content:space-between; gap:10px; background:#0f3a52; color:#fff; border-radius:16px; padding:10px 12px; margin-top:10px; box-shadow:0 8px 24px rgba(0,0,0,.22); z-index:5}
+.bc-barra.on{display:flex} .bc-barra span{font-weight:700; font-size:14px} .bc-barra .btn{min-height:42px}
+/* rúbricas */
+.ru-crit{border:1px solid var(--line); border-radius:14px; padding:10px; margin-bottom:10px}
+.ru-cab{display:flex; align-items:center; gap:8px; margin-bottom:6px} .ru-cab > span{width:28px; height:28px; border-radius:8px; background:var(--azul); color:#fff; font-weight:800; display:grid; place-items:center; flex:0 0 auto}
+.ru-cab .inp{flex:1; min-width:0; font-weight:700; min-height:42px; padding:6px 10px}
+.ru-niv{display:block; margin-top:6px} .ru-niv small{display:block; font-weight:800; font-size:12px; margin-bottom:2px}
+.ru-niv textarea{min-height:56px; font-size:14.5px; padding:8px 10px}
+.ru-niv.n0 small{color:#1e6b49} .ru-niv.n1 small{color:#5a7a1e} .ru-niv.n2 small{color:#a87400} .ru-niv.n3 small{color:#b3261e}
+/* banco de juegos */
+.j-tog{display:flex; gap:16px; flex-wrap:wrap; font-size:14px; font-weight:700; color:var(--soft); margin-top:8px} .j-tog input{width:18px; height:18px; vertical-align:-3px; accent-color:var(--azul)}
+.j-it{background:var(--surface); border-radius:16px; margin-bottom:10px; box-shadow:0 0 0 1px #e1ecf2; border-left:5px solid var(--c); overflow:hidden}
+.j-cab{display:flex; align-items:center; gap:8px; padding:10px 8px 10px 10px; cursor:pointer}
+.j-sel{display:grid; place-items:center; width:34px; height:34px; flex:0 0 auto} .j-sel input{width:21px; height:21px; accent-color:var(--azul)}
+.j-tit{flex:1; min-width:0} .j-tit small{display:block; color:var(--c); font-weight:800; font-size:11.5px} .j-tit b{display:block; font-size:16px; line-height:1.25} .j-tit span{font-size:12.5px; color:var(--soft)}
+.j-int{display:inline-flex; gap:2px; vertical-align:middle; margin-left:2px} .j-int i{width:7px; height:7px; border-radius:50%; background:#d4dee5} .j-int i.on{background:var(--c)}
+.j-fav{border:0; background:none; font-size:22px; width:40px; height:40px; color:#9fb3c0} .j-fav.on{color:#e0a100}
+.j-det{padding:0 14px 14px} .j-det h4{margin:12px 0 4px; font-size:14px; color:var(--azul-oscuro)} .j-det p{margin:0; font-size:15px; line-height:1.5}
+.j-obj{font-weight:700; color:#26343c}
+.j-meta{display:flex; flex-direction:column; gap:4px; margin:10px 0 0; font-size:13.5px; color:#33454f} .j-meta span{display:flex; gap:6px; align-items:center} .j-meta .ic{width:16px; height:16px; color:var(--soft)}
+.j-var{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0} .j-var > div{background:var(--surface-2); border-radius:12px; padding:9px 10px; font-size:13.5px; line-height:1.4} .j-var b{display:block; font-size:12px; color:var(--azul-oscuro)}
 .g-leida{display:block; width:100%; margin-top:6px; min-height:46px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface-2); font-weight:800; font-size:15px; color:var(--soft)}
 .g-leida.on{background:var(--ok-claro); border-color:#9fd8bd; color:var(--ok)}
 .tf-fotos{display:flex; gap:8px; overflow-x:auto; margin-top:10px; padding-bottom:4px}
@@ -715,6 +756,7 @@ body{background:#eaf3f8}
   <section class="vista" id="v-herr">
     <div class="ventajas"><div><svg class="ic"><use href="#i-smartphone"/></svg>Sin nada que instalar</div><div><svg class="ic"><use href="#i-cloud"/></svg>Tus cursos de Evaluaciones EF</div><div><svg class="ic"><use href="#i-printer"/></svg>PDF listos para imprimir</div><div><svg class="ic"><use href="#i-chart-column"/></svg>Notas de 1,0 a 7,0</div></div>
     <div id="miDia"></div>
+    <div id="favH"></div>
     <div id="momentos"></div>
   </section>
 
@@ -897,7 +939,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.14.0";
+const VERSION_APP = "2.15.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2095,6 +2137,7 @@ function ir(v){
   $$(".vista").forEach(x=>x.classList.toggle("on", x.id === "v-"+v));
   if(v === "herr" && typeof pintarMiDia === "function") try{ pintarMiDia(); }catch(e){}
   if(v === "guias" && typeof pintarGuias === "function") try{ pintarGuias(); }catch(e){}
+  if(v === "herr" && typeof pintarFavH === "function") try{ pintarFavH(); }catch(e){}
   $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v === v));
   document.body.classList.toggle("en-ficha", v === "ficha");
   const conVolver = v === "ficha" || v === "tool";
@@ -2379,7 +2422,7 @@ async function bajarKit(){
     Object.entries(K.kit.asistencia || {}).forEach(([cid, dias])=>{ asis[cid] = asis[cid] || {}; Object.entries(dias||{}).forEach(([f, r])=>{ if(!asis[cid][f] || (r.t||0) > (asis[cid][f].t||0)) asis[cid][f] = r; }); });
     K.kit.asistencia = asis;
     // pruebas, calendario y entrevistas: se juntan; gana la versión más reciente de cada una
-    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
+    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
       K.kit[k] = Object.values(m).filter(x=>!borradas.has(x.id)); });
     LS.set("fichas", fichas);
   }
@@ -2391,7 +2434,7 @@ async function subirKit(){
   if(!K.sb || !K.user) return false;
   const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[],
     asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[], transcripciones:K.kit.transcripciones||[],
-    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[]};
+    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[]};
   const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
   if(error){ console.warn("kit:", error.message); return false; }
   return true;
@@ -2493,19 +2536,20 @@ function beep(tipo){ const s = q.sonido; q.sonido = true; sonar(0); sonar(tipo);
    ===================================================================== */
 const MOMENTOS = [
   {n:"01", et:"Antes de la clase", ico:"📋", tit:"Prepara tu material", des:"Fichas, escalas, papel técnico, cálculos mentales y tickets listos para imprimir.", h:[
-    ["fichas","📝","Fichas y guías con IA"],["escala","📏","Escala de notas"],["papel","📐","Generador de papel técnico"],["calculos","🧮","Cálculos mentales"],["tickets","🎟️","Duplicador de tickets"],["estaciones","🏃","Tarjetas de estaciones"],["autorizaciones","📝","Autorizaciones con colilla"],["acto","📣","Libreto de actos y efemérides"]]},
+    ["fichas","📝","Fichas y guías con IA"],["escala","📏","Escala de notas"],["papel","📐","Generador de papel técnico"],["calculos","🧮","Cálculos mentales"],["tickets","🎟️","Duplicador de tickets"],["estaciones","🏃","Tarjetas de estaciones"],["juegos","🎪","Banco de juegos de EF"],["autorizaciones","📝","Autorizaciones con colilla"],["acto","📣","Libreto de actos y efemérides"]]},
   {n:"02", et:"En la sala", ico:"👥", tit:"Gestiona tu curso", des:"Pasa lista, ordena la sala, arma grupos y reparte la participación de forma justa.", h:[
     ["asistencia","✅","Asistencia con historial"],["plano","🪑","Plano de sala"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["reloj","⏱️","Temporizador, cronómetro e intervalos"],["quiz","▶️","Quiz en la pizarra"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"],["salud","❤️","Indicaciones médicas"],["implementos","📦","Préstamo de implementos"],["accidente","🚑","Accidente escolar"],["bitacora","📷","Bitácora de clases con fotos"]]},
   {n:"03", et:"Al evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige pruebas con la cámara, registra décimas y organiza las evaluaciones.", h:[
-    ["registro","📊","Registro de calificaciones","Evaluaciones EF ↗"],["decimas","➕","Registro de décimas"],["planillas","🗒️","Planillas rápidas"],["promedios","🧮","Calculadora de promedios"],["corrector","📷","Corrector con cámara"],["calendario","📅","Calendario de evaluaciones"],["exportar","📊","Exportar notas al libro"]]},
+    ["registro","📊","Registro de calificaciones","Evaluaciones EF ↗"],["decimas","➕","Registro de décimas"],["planillas","🗒️","Planillas rápidas"],["promedios","🧮","Calculadora de promedios"],["corrector","📷","Corrector con cámara"],["calendario","📅","Calendario de evaluaciones"],["rubrica","📐","Rúbricas desde el OA"],["banco","🗂️","Banco de preguntas"],["exportar","📊","Exportar notas al libro"]]},
   {n:"04", et:"Después de clases", ico:"✉️", tit:"Comunica y registra", des:"Pasa fotos a documentos, redacta comunicaciones, informes y actas, y emite diplomas.", h:[
     ["comunicacion","✉️","Redactar comunicaciones"],["anotacion","🖊️","Redactar anotaciones"],["leccionario","📒","Redactar leccionario"],["transcribir","📷","Foto a documento"],["entrevistas","🤝","Registro de entrevistas"],["informe","🏠","Informe al hogar"],["diplomas","🏅","Generador de diplomas"]]}
 ];
 function pintarMomentos(){
   $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; return `<div class="mom" style="--c:${c.c}; --ct:${c.ct}"><div class="cab-m"><span class="mos">${ico(c.i)}</span><div><div class="et">${m.n} · ${esc(m.et)}</div><h2>${esc(m.tit)}</h2></div></div><p>${esc(m.des)}</p>` +
-    m.h.map(([id, , nom, tag])=>`<button class="herr" data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(nom)}</span>${tag?`<small>${esc(tag)}</small>`:""}${ico("chevron-right","flecha")}</button>`).join("") + `</div>`; }).join("");
+    m.h.map(([id, , nom, tag])=>`<button class="herr" data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(nom)}</span>${tag?`<small>${esc(tag)}</small>`:""}${["fichas","registro","quiz"].includes(id) ? "" : `<span class="h-star" data-fav="${id}" role="button" aria-label="Agregar a favoritas">☆</span>`}${ico("chevron-right","flecha")}</button>`).join("") + `</div>`; }).join("");
+  if(typeof pintarFavH === "function") pintarFavH();
 }
-$("#momentos").addEventListener("click", e=>{ const b = e.target.closest(".herr"); if(b) abrirHerramienta(b.dataset.h); });
+$("#momentos").addEventListener("click", e=>{ const st_ = e.target.closest("[data-fav]"); if(st_){ e.stopPropagation(); alternarFavH(st_.dataset.fav); return; } const b = e.target.closest(".herr"); if(b) abrirHerramienta(b.dataset.h); });
 const NOMBRES_H = {midia:"Mi día"}; MOMENTOS.forEach(m=>m.h.forEach(([id,,nom])=>NOMBRES_H[id]=nom));
 let herrActual = null;
 function abrirHerramienta(id){
@@ -4442,13 +4486,254 @@ async function guiaPDF(g, p){
   await hacerPDF({defaultStyle:{font:"Roboto", fontSize:10.5, lineHeight:1.2}, content, pageBreakBefore:(n, sig)=> n.headlineLevel === 1 && sig.length === 0}, g.tit);
 }
 
+/* =====================================================================
+   2.15: favoritos en Herramientas, banco de preguntas, rúbricas por OA y banco de juegos de EF
+   ===================================================================== */
+
+/* ---------- Favoritos ---------- */
+const herrFav = ()=> LS.get("herrFav", []);
+function pintarFavH(){
+  const el = $("#favH"); if(!el) return;
+  const f = herrFav().filter(id=> NOMBRES_H[id]);
+  el.innerHTML = f.length ? `<div class="fav-h"><div class="fav-cab">★ Tus favoritas</div><div class="fav-grid">${f.map(id=>`<button data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(NOMBRES_H[id])}</span></button>`).join("")}</div></div>`
+    : `<p class="fav-vacio">Toca la ☆ de una herramienta para fijarla aquí arriba.</p>`;
+  el.querySelectorAll("[data-h]").forEach(b=> b.onclick = ()=> abrirHerramienta(b.dataset.h));
+  $$("#momentos [data-fav]").forEach(s=>{ const on = f.includes(s.dataset.fav); s.textContent = on ? "★" : "☆"; s.classList.toggle("on", on); s.setAttribute("aria-label", on ? "Quitar de favoritas" : "Agregar a favoritas"); });
+}
+function alternarFavH(id){ let f = herrFav(); f = f.includes(id) ? f.filter(x=>x !== id) : f.concat(id); LS.set("herrFav", f); pintarFavH(); toast(f.includes(id) ? "Agregada a favoritas ★" : "Quitada de favoritas"); }
+
+/* ---------- Banco de preguntas (sale de todas las fichas guardadas) ---------- */
+const TIPO_BANCO = {seleccion:"Selección múltiple", vf:"Verdadero o falso", completar:"Completar", abierta:"Desarrollo", unir:"Unir", ordenar:"Ordenar"};
+function itemsBanco(){
+  const out = [];
+  fichas.forEach(f=>{ const d = f.data || {}, cfg = f.cfg || {}, oas = String(d.oa||"").split(/\s*,\s*/).filter(x=>/^OA/i.test(x));
+    (d.niveles||[]).forEach((nv, ni)=> (nv.secciones||[]).forEach((s, si)=>{
+      const base = {fid:f.id, ft:d.titulo||"Ficha", asig:cfg.asig||"", curso:cfg.curso||"", oas, nivel:nv.nivel, tipo:s.tipo, t:f.actualizada||0};
+      const add = (ii, txt, dato)=> out.push(Object.assign({}, base, {key:`${f.id}|${ni}|${si}|${ii}`, txt, dato}));
+      if(s.tipo === "seleccion") (s.items||[]).forEach((it,ii)=> it.pregunta && add(ii, it.pregunta, it));
+      else if(s.tipo === "vf") (s.items||[]).forEach((it,ii)=> it.afirmacion && add(ii, it.afirmacion, it));
+      else if(s.tipo === "completar") (s.items||[]).forEach((it,ii)=> it.texto && add(ii, it.texto, it));
+      else if(s.tipo === "abierta") (s.items||[]).forEach((it,ii)=> it.pregunta && add(ii, it.pregunta, it));
+      else if(s.tipo === "unir" && (s.pares||[]).length) add("s", `${s.titulo || "Unir"}: ${s.pares.map(p=>p.a).join(" · ")}`, {titulo:s.titulo, consigna:s.consigna, pares:s.pares});
+      else if(s.tipo === "ordenar" && (s.items||[]).length) add("s", `${s.titulo || "Ordenar"}: ${s.items.join(" · ")}`, {titulo:s.titulo, consigna:s.consigna, items:s.items});
+    })); });
+  // sin duplicados exactos (la misma pregunta en dos niveles)
+  const vistos = new Set(); return out.sort((a,b)=>b.t-a.t).filter(x=>{ const k = x.tipo + "|" + x.txt.trim().toLowerCase(); if(vistos.has(k)) return false; vistos.add(k); return true; });
+}
+HERR.banco = (c)=>{
+  const F = {asig:"", curso:"", oa:"", tipo:"", q:""}, sel = new Map();
+  const pintar = ()=>{
+    const todos = itemsBanco();
+    if(!todos.length){ c.innerHTML = `<div class="card"><p class="nota" style="margin:0">El banco se arma solo con las preguntas de tus fichas guardadas. Crea una prueba o ficha y sus preguntas aparecerán aquí, ordenadas por asignatura, curso y OA.</p></div><button class="btn pri full" id="bcCrear">Crear una ficha</button>`; $("#bcCrear").onclick = ()=> ir("crear"); return; }
+    const opts = (k)=> Array.from(new Set(todos.map(x=>x[k]).filter(Boolean))).sort();
+    const oasT = Array.from(new Set(todos.flatMap(x=>x.oas))).sort((a,b)=> (parseInt(a.replace(/\D/g,""))||0) - (parseInt(b.replace(/\D/g,""))||0));
+    const norm = (t)=> String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const lista = todos.filter(x=> (!F.asig || x.asig === F.asig) && (!F.curso || x.curso === F.curso) && (!F.oa || x.oas.includes(F.oa)) && (!F.tipo || x.tipo === F.tipo) && (!F.q || norm(x.txt + " " + x.ft).includes(norm(F.q))));
+    const sopt = (id, lab, arr, v, fmt=(x)=>x)=> `<label class="campo"><span>${lab}</span><select class="inp" id="${id}"><option value="">Todos</option>${arr.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(fmt(x))}</option>`).join("")}</select></label>`;
+    c.innerHTML = `<div class="card"><p class="nota" style="margin-top:0">${todos.length} preguntas de tus fichas guardadas. Elige las que quieras y arma una prueba nueva.</p>
+      <div class="fila2">${sopt("bcA","Asignatura",opts("asig"),F.asig)}${sopt("bcC","Curso",opts("curso"),F.curso)}</div>
+      <div class="fila2">${sopt("bcO","OA",oasT,F.oa)}${sopt("bcT","Tipo",Object.keys(TIPO_BANCO).filter(t=>todos.some(x=>x.tipo===t)),F.tipo,(t)=>TIPO_BANCO[t])}</div>
+      <input class="inp" type="search" id="bcQ" placeholder="Buscar palabra…" value="${esc(F.q)}"></div>
+      <div class="bc-acc"><span>${lista.length} resultado${lista.length===1?"":"s"}</span><button class="btn sec" id="bcTodas">${lista.length && lista.every(x=>sel.has(x.key)) ? "Quitar todas" : "Elegir todas"}</button></div>
+      <div id="bcLista">${lista.map(x=>`<label class="bc-it ${sel.has(x.key)?"on":""}"><input type="checkbox" data-k="${esc(x.key)}" ${sel.has(x.key)?"checked":""}><span><small class="bc-tipo">${TIPO_BANCO[x.tipo]}</small>${x.oas.length ? `<small class="bc-oa">${esc(x.oas.join(", "))}</small>` : ""}<b>${esc(x.txt)}</b>
+        ${x.tipo === "seleccion" ? `<em>${(x.dato.opciones||[]).map((o,i)=>`${"ABCDE"[i]}) ${esc(o)}${i === x.dato.correcta ? " ✓" : ""}`).join(" · ")}</em>` : x.tipo === "vf" ? `<em>Respuesta: ${x.dato.respuesta ? "Verdadero" : "Falso"}</em>` : x.tipo === "completar" && x.dato.respuesta ? `<em>Respuesta: ${esc(x.dato.respuesta)}</em>` : ""}
+        <small class="bc-de">${esc(x.ft)} · ${esc(x.curso)}</small></span></label>`).join("") || `<p class="nota">Ninguna pregunta coincide con los filtros.</p>`}</div>
+      <div class="bc-barra ${sel.size ? "on" : ""}"><span>${sel.size} elegida${sel.size===1?"":"s"}</span><button class="btn pri" id="bcArmar">Armar prueba</button></div>`;
+    [["bcA","asig"],["bcC","curso"],["bcO","oa"],["bcT","tipo"]].forEach(([id,k])=> $("#"+id).onchange = e=>{ F[k] = e.target.value; pintar(); });
+    $("#bcQ").oninput = e=>{ F.q = e.target.value; const p = e.target.selectionStart; pintar(); const i = $("#bcQ"); i.focus(); try{ i.setSelectionRange(p,p); }catch(err){} };
+    $("#bcLista").onchange = e=>{ const k = e.target.dataset.k; if(!k) return; const x = lista.find(y=>y.key === k); e.target.checked ? sel.set(k, x) : sel.delete(k); e.target.closest("label").classList.toggle("on", e.target.checked); pintarBarra(); };
+    $("#bcTodas").onclick = ()=>{ const todas = lista.every(x=>sel.has(x.key)); lista.forEach(x=> todas ? sel.delete(x.key) : sel.set(x.key, x)); pintar(); };
+    $("#bcArmar").onclick = armar;
+  };
+  const pintarBarra = ()=>{ const b = $(".bc-barra"); b.classList.toggle("on", sel.size > 0); b.querySelector("span").textContent = `${sel.size} elegida${sel.size===1?"":"s"}`; };
+  const armar = ()=>{
+    const elegidas = Array.from(sel.values()); if(!elegidas.length) return;
+    const tit = prompt("Título de la prueba", "Prueba de " + (elegidas[0].asig || "la unidad")); if(tit === null) return;
+    const por = (t)=> elegidas.filter(x=>x.tipo === t), secs = [];
+    if(por("seleccion").length) secs.push({tipo:"seleccion", titulo:"Selección múltiple", consigna:"Marca la alternativa correcta.", puntaje:por("seleccion").length, items:por("seleccion").map(x=>JSON.parse(JSON.stringify(x.dato)))});
+    if(por("vf").length) secs.push({tipo:"vf", titulo:"Verdadero o falso", consigna:"Escribe V si es verdadero y F si es falso.", puntaje:por("vf").length, items:por("vf").map(x=>JSON.parse(JSON.stringify(x.dato)))});
+    if(por("completar").length) secs.push({tipo:"completar", titulo:"Completar", consigna:"Completa con la palabra correcta.", puntaje:por("completar").length, banco:por("completar").map(x=>x.dato.respuesta).filter(Boolean).sort(()=>Math.random()-.5), items:por("completar").map(x=>JSON.parse(JSON.stringify(x.dato)))});
+    por("unir").forEach(x=> secs.push(Object.assign({tipo:"unir", titulo:x.dato.titulo||"Unir", consigna:x.dato.consigna||"Une cada concepto con su definición.", puntaje:x.dato.pares.length}, {pares:JSON.parse(JSON.stringify(x.dato.pares))})));
+    por("ordenar").forEach(x=> secs.push({tipo:"ordenar", titulo:x.dato.titulo||"Ordenar", consigna:x.dato.consigna||"Ordena los pasos.", puntaje:x.dato.items.length, items:x.dato.items.slice()}));
+    if(por("abierta").length) secs.push({tipo:"abierta", titulo:"Desarrollo", consigna:"Responde con tus palabras.", puntaje:por("abierta").length * 2, items:por("abierta").map(x=>JSON.parse(JSON.stringify(x.dato)))});
+    const oas = Array.from(new Set(elegidas.flatMap(x=>x.oas))), asig = elegidas[0].asig || "Educación Física y Salud", curso = elegidas[0].curso || "6° básico";
+    const cfg = {origen:"cero", plantilla:"evaluacion", tipos:[], asig, curso, tema:tit, cant:"normal", tiempo:"45 min", niveles:["esperado"], pauta:true, oas:[]};
+    const data = {titulo:tit.trim() || "Prueba", objetivo:"Evaluar los aprendizajes trabajados en la unidad.", oa:oas.join(", "), niveles:[{nivel:"esperado", instrucciones:"Lee con atención cada pregunta antes de responder.", secciones:secs}]};
+    const f = {id:"f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada:Date.now(), actualizada:Date.now(), cfg, data};
+    st.ficha = f; guardarFicha(); abrirFicha(f); toast(`Prueba armada con ${elegidas.length} preguntas ✓`, 3000);
+  };
+  pintar();
+};
+
+/* ---------- Rúbricas desde el OA ---------- */
+const NIV_RUB = ["Logrado","Casi logrado","En desarrollo","No logrado"];
+HERR.rubrica = (c)=>{
+  let r = null; // rúbrica en edición
+  const B = {asig:"Educación Física y Salud", curso:"6° básico", oa:"", ind:new Set(), tarea:"", n:4};
+  const lista = ()=> kitLista("rubricas");
+  const pintar = async ()=>{
+    const n = nivelDeCurso(B.curso); let nv = null;
+    try{ const d = await curriculo(B.asig); nv = d && d.niveles[n]; }catch(e){}
+    const oa = nv && nv.oas.find(o=>o.c === B.oa);
+    const props = oa ? (K.kit.indPropios||[]).filter(x=> x.key === `${CURR_ARCH[B.asig]}|${n}|${oa.c}`).map(x=>x.txt) : [];
+    const inds = oa ? oa.i.concat(props) : [];
+    const mias = lista().slice().sort((a,b)=>b.t-a.t);
+    c.innerHTML = `<div class="card"><h2>Nueva rúbrica</h2>
+      <div class="fila2"><label class="campo"><span>Asignatura</span><select class="inp" id="ruA">${Object.keys(CURR_ARCH).map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+      <label class="campo"><span>Curso</span><select class="inp" id="ruC">${CURSOS.slice(0,8).map(x=>`<option ${x===B.curso?"selected":""}>${x}</option>`).join("")}</select></label></div>
+      <label class="campo"><span>OA</span><select class="inp" id="ruO"><option value="">— Elegir OA —</option>${(nv ? nv.oas : []).filter(o=>o.k !== "actitud").map(o=>`<option value="${esc(o.c)}" ${o.c===B.oa?"selected":""}>${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("")}</select></label>
+      ${oa ? `<p class="nota" style="margin:-4px 0 8px">${esc(oa.t)}</p>${inds.length ? `<div class="campo"><span>Indicadores a evaluar (se transforman en criterios)</span><div class="oa-inds">${inds.map((x,k)=>`<label class="oa-ind ${B.ind.has(x)?"on":""} ${k >= oa.i.length ? "propio" : ""}"><input type="checkbox" data-ri="${k}" ${B.ind.has(x)?"checked":""}><span>${esc(x)}${k >= oa.i.length ? "<em>Propio</em>" : ""}</span></label>`).join("")}</div></div>` : `<p class="nota">Este OA no trae indicadores: la IA propondrá los criterios.</p>`}` : ""}
+      <label class="campo"><span>¿Qué van a hacer o entregar?</span><input class="inp" id="ruT" value="${esc(B.tarea)}" placeholder="Ej: presentación de una coreografía grupal"></label>
+      <label class="campo"><span>Cantidad de criterios</span><select class="inp" id="ruN">${[3,4,5,6].map(x=>`<option ${x===B.n?"selected":""}>${x}</option>`).join("")}</select></label>
+      <button class="btn pri full" id="ruIr">✨ Crear rúbrica</button></div>
+      <div id="ruEd"></div>
+      ${mias.length ? `<div class="card"><h2>Mis rúbricas</h2>${mias.map(x=>`<div class="cal-fila"><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit)}</b><br><small>${esc(x.curso)} · ${esc(x.oa || x.asig)} · ${x.crit.length} criterios</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`).join("")}</div>` : ""}`;
+    $("#ruA").onchange = e=>{ B.asig = e.target.value; B.oa = ""; B.ind.clear(); pintar(); };
+    $("#ruC").onchange = e=>{ B.curso = e.target.value; B.oa = ""; B.ind.clear(); pintar(); };
+    $("#ruO").onchange = e=>{ B.oa = e.target.value; B.ind.clear(); pintar(); };
+    $("#ruT").oninput = e=> B.tarea = e.target.value; $("#ruN").onchange = e=> B.n = +e.target.value;
+    c.querySelectorAll("[data-ri]").forEach(cb=> cb.onchange = ()=>{ const x = inds[+cb.dataset.ri]; cb.checked ? B.ind.add(x) : B.ind.delete(x); cb.closest("label").classList.toggle("on", cb.checked); });
+    c.querySelectorAll("[data-ab]").forEach(x=> x.onclick = ()=>{ r = lista().find(y=>y.id === x.dataset.ab); editor(); $("#ruEd").scrollIntoView({behavior:"smooth"}); });
+    c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar esta rúbrica?")){ borrarDelKit("rubricas", b.dataset.b); if(r && r.id === b.dataset.b) r = null; pintar(); } });
+    $("#ruIr").onclick = async ()=>{
+      if(!oa && !B.tarea.trim()){ toast("Elige un OA o describe la tarea"); return; }
+      const elegidos = Array.from(B.ind), base = {id:"ru" + uid(), t:Date.now(), asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", oaTxt: oa ? oa.t : "", tarea:B.tarea.trim(), tit: (B.tarea.trim() || (oa ? oa.c : "Rúbrica")).replace(/^./, x=>x.toUpperCase())};
+      if(!ajustes.clave){
+        const fuente = elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []);
+        if(!fuente.length){ toast("Sin clave de Gemini: elige indicadores para armar la rúbrica", 4500); return; }
+        r = Object.assign(base, {crit: fuente.slice(0, 6).map(x=>({n:x.length > 60 ? x.slice(0,58) + "…" : x, d:[`Lo hace de forma completa y autónoma: ${x.charAt(0).toLowerCase() + x.slice(1)}`, `Lo hace con errores menores o apoyo ocasional.`, `Lo hace parcialmente y necesita apoyo constante.`, `Aún no lo logra, incluso con apoyo.`]}))});
+        toast("Rúbrica base armada con tus indicadores. Puedes editar cada nivel.", 4500);
+      } else {
+        cargando(true, "Creando la rúbrica…", "");
+        try{
+          const t = await llamarGemini(`Eres profesor de ${B.asig} en Chile. Crea una rúbrica analítica para ${B.curso}${B.tarea ? ", para evaluar: " + B.tarea : ""}.
+${oa ? `Objetivo de Aprendizaje (texto oficial): ${oa.c}: ${oa.t}` : ""}
+${elegidos.length ? "Indicadores de evaluación que debe evaluar (uno o más criterios por indicador):\n- " + elegidos.join("\n- ") : ""}
+Debe tener ${B.n} criterios observables y 4 niveles: Logrado (4 puntos), Casi logrado (3), En desarrollo (2), No logrado (1). Cada descriptor en una oración concreta, observable y en lenguaje que entienda un estudiante de ${B.curso}, sin usar solo adverbios como "bien" o "mal".
+Responde solo JSON: {"titulo":"...","criterios":[{"nombre":"...","niveles":["logrado","casi logrado","en desarrollo","no logrado"]}]}`, null, {temp:0.4});
+          const j = extraerJSON(t);
+          r = Object.assign(base, {tit: String(j.titulo || base.tit), crit:(j.criterios||[]).map(x=>({n:String(x.nombre||""), d:(x.niveles||[]).slice(0,4).map(String).concat(["","","",""]).slice(0,4)}))});
+        }catch(e){ toast(e.message, 4500); return; } finally{ cargando(false); }
+      }
+      lista().push(r); guardarKit(); editor(); $("#ruEd").scrollIntoView({behavior:"smooth"});
+    };
+    if(r) editor();
+  };
+  const editor = ()=>{
+    if(!r) return;
+    const tot = r.crit.length * 4;
+    $("#ruEd").innerHTML = `<div class="card"><h2>Rúbrica</h2>
+      <label class="campo"><span>Título</span><input class="inp" id="reT" value="${esc(r.tit)}"></label>
+      <p class="nota" style="margin:-4px 0 8px">${esc(r.curso)} · ${esc(r.asig)}${r.oa ? " · " + esc(r.oa) : ""} · Puntaje máximo ${tot}</p>
+      ${r.crit.map((cr,i)=>`<div class="ru-crit" data-i="${i}"><div class="ru-cab"><span>${i+1}</span><input class="inp" data-n value="${esc(cr.n)}"><button class="btn-ico" data-q aria-label="Quitar criterio">✕</button></div>
+        ${NIV_RUB.map((nv,k)=>`<label class="ru-niv n${k}"><small>${nv} · ${4-k} pts</small><textarea class="inp" data-d="${k}" rows="2">${esc(cr.d[k]||"")}</textarea></label>`).join("")}</div>`).join("")}
+      <button class="btn sec full" id="reMas">＋ Agregar criterio</button>
+      <div class="fila2" style="margin-top:10px"><button class="btn pri" id="rePdf">🖨️ Rúbrica</button><button class="btn pri" id="reLista">🖨️ Pauta con nómina</button></div>
+      <p class="nota" style="margin-bottom:0">La pauta con nómina trae a tus estudiantes con una columna por criterio para anotar puntajes.</p></div>`;
+    const guardar = ()=>{ r.t = Date.now(); guardarKit(); };
+    $("#reT").oninput = e=>{ r.tit = e.target.value; guardar(); };
+    $$(".ru-crit").forEach(div=>{ const cr = r.crit[+div.dataset.i];
+      div.querySelector("[data-n]").oninput = e=>{ cr.n = e.target.value; guardar(); };
+      div.querySelectorAll("[data-d]").forEach(t=> t.oninput = ()=>{ cr.d[+t.dataset.d] = t.value; guardar(); });
+      div.querySelector("[data-q]").onclick = ()=>{ if(r.crit.length <= 1) return; r.crit.splice(+div.dataset.i, 1); guardar(); editor(); }; });
+    $("#reMas").onclick = ()=>{ r.crit.push({n:"Nuevo criterio", d:["","","",""]}); guardar(); editor(); };
+    $("#rePdf").onclick = async ()=>{
+      const NAVY = "#0f3a52", colN = ["#e5f4ec","#eef6e2","#fdf3dc","#fbe9e7"];
+      const body = [[{text:"Criterio", bold:true}].concat(NIV_RUB.map((x,k)=>({text:`${x} (${4-k})`, bold:true, alignment:"center", fillColor:colN[k]})))].concat(r.crit.map(cr=>[{text:sinEmoji(cr.n), bold:true}].concat(cr.d.map(d=>({text:sinEmoji(d), fontSize:9})))));
+      await hacerPDF({pageOrientation:"landscape", pageMargins:[30,28,30,28], content:[await cabPDF(r.asig, r.curso), {text:sinEmoji(r.tit), fontSize:16, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,4]},
+        r.oa ? {text:`${r.oa}: ${sinEmoji(r.oaTxt)}`, fontSize:9, color:"#555", alignment:"center", margin:[30,0,30,8]} : "",
+        {table:{headerRows:1, widths:[120,"*","*","*","*"], body}, layout:{hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(row,node,col)=> row === 0 && col === 0 ? "#e4eef5" : null, paddingTop:()=>5, paddingBottom:()=>5}, fontSize:9.5},
+        {columns:[{text:`Puntaje máximo: ${tot} puntos`, bold:true, fontSize:10}, {text:"Puntaje obtenido: ______   Nota: ______", fontSize:10, alignment:"right"}], margin:[0,10,0,0]},
+        {text:"Nombre del estudiante: ________________________________________", fontSize:10, margin:[0,8,0,0]}]}, "Rúbrica " + r.tit);
+    };
+    $("#reLista").onclick = async ()=>{
+      const cid = "c" + (nivelDeCurso(r.curso) || ""), noms = nomina(cid);
+      const fil = (noms.length ? noms : Array(30).fill("")).map((n,i)=>[{text:String(i+1), color:"#555"}, n].concat(r.crit.map(()=>" ")).concat([" "," "]));
+      const enc = [{text:"N°", bold:true}, {text:"Estudiante", bold:true}].concat(r.crit.map((cr,i)=>({text:`${i+1}. ${sinEmoji(cr.n)}`, bold:true, fontSize:7.5}))).concat([{text:`Total (${tot})`, bold:true}, {text:"Nota", bold:true}]);
+      let esc_ = null; if(ajustes.escudo){ try{ esc_ = await escudoDataURL(); }catch(e){} }
+      await hacerPDF({pageOrientation:"landscape", pageMargins:[30,26,30,26], content:[
+        {columns:[esc_ ? {image:esc_, width:28} : {text:"", width:0}, {text:lineasEnc({cfg:{asig:r.asig}}).filter(l=>l !== ".").join("  ·  "), fontSize:7.5, margin:[6,9,0,0]}, {text:r.curso, width:"auto", bold:true, fontSize:10, color:"#0f3a52", margin:[0,8,0,0]}]},
+        {text:"Pauta de corrección · " + sinEmoji(r.tit), fontSize:13, bold:true, color:"#0f3a52", alignment:"center", margin:[0,4,0,6]},
+        {table:{headerRows:1, widths:[18,140].concat(r.crit.map(()=>"*")).concat([44,34]), heights:(i)=> i ? 12 : 0, body:[enc].concat(fil)},
+          layout:{hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(row)=> row === 0 ? "#e4eef5" : null, paddingTop:(i)=> i ? 1 : 3, paddingBottom:(i)=> i ? 0.5 : 3}, fontSize:8.5, lineHeight:1},
+        {text:`Niveles: 4 = Logrado · 3 = Casi logrado · 2 = En desarrollo · 1 = No logrado`, fontSize:8, color:"#555", margin:[0,4,0,0]}]}, "Pauta " + r.tit);
+    };
+  };
+  pintar();
+};
+
+/* ---------- Banco de juegos de Educación Física ---------- */
+const CAT_J = {locomocion:"Locomoción", manipulacion:"Manipulación", estabilidad:"Estabilidad", colectivos:"Juegos colectivos", expresion:"Expresión y danza", condicion:"Vida activa", cooperativos:"Cooperativos y tradicionales", aire:"Aire libre"};
+const COL_J = {locomocion:"#1f7fb0", manipulacion:"#c27c00", estabilidad:"#6d46b8", colectivos:"#cf4a2c", expresion:"#b83a72", condicion:"#1e8a5f", cooperativos:"#0f6b78", aire:"#5a7a1e"};
+let JUEGOS = null;
+async function cargarJuegos(){ if(!JUEGOS){ const r = await fetch("juegos.json"); if(!r.ok) throw new Error("No se pudo cargar el banco de juegos"); JUEGOS = await r.json(); } return JUEGOS; }
+HERR.juegos = async (c)=>{
+  const F = {curso:"", cat:"", esp:"", sinMat:false, q:"", fav:false}, abiertos = new Set(), sesion = new Set();
+  c.innerHTML = `<p class="nota">Cargando juegos…</p>`;
+  let J; try{ J = await cargarJuegos(); }catch(e){ c.innerHTML = `<p class="nota">${esc(e.message)}</p>`; return; }
+  const favs = ()=> LS.get("juegosFav", []);
+  const pintar = ()=>{
+    const norm = (t)=> String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const n = F.curso ? +F.curso : 0;
+    const lista = J.filter(j=> (!n || (j.cursos[0] <= n && n <= j.cursos[1])) && (!F.cat || j.cat === F.cat) && (!F.esp || j.esp.includes(F.esp)) && (!F.sinMat || j.mat.includes("ninguno")) && (!F.fav || favs().includes(j.id)) && (!F.q || norm(j.n + " " + j.obj + " " + j.des + " " + j.mat.join(" ")).includes(norm(F.q))));
+    const esps = Array.from(new Set(J.flatMap(j=>j.esp))).filter(e=>!/todo el colegio|pasillo/.test(e));
+    const dots = (i)=> `<span class="j-int" title="Intensidad ${i}">${[1,2,3].map(k=>`<i class="${k <= ({baja:1,media:2,alta:3}[i]) ? "on" : ""}"></i>`).join("")}</span>`;
+    c.innerHTML = `<div class="card"><div class="fila2"><label class="campo"><span>Curso</span><select class="inp" id="jC"><option value="">Todos</option>${[1,2,3,4,5,6,7,8].map(k=>`<option value="${k}" ${String(k)===F.curso?"selected":""}>${k}° básico</option>`).join("")}</select></label>
+      <label class="campo"><span>Espacio</span><select class="inp" id="jE"><option value="">Cualquiera</option>${esps.map(e=>`<option ${e===F.esp?"selected":""}>${esc(e)}</option>`).join("")}</select></label></div>
+      <input class="inp" type="search" id="jQ" placeholder="Buscar: balón, salto, cooperativo…" value="${esc(F.q)}">
+      <div class="g-chips" style="margin-bottom:-6px">${[["","Todos"]].concat(Object.entries(CAT_J)).map(([k,v])=>`<button data-cat="${k}" class="${F.cat===k?"on":""}">${esc(v)}</button>`).join("")}</div>
+      <div class="j-tog"><label><input type="checkbox" id="jSin" ${F.sinMat?"checked":""}> Sin material</label><label><input type="checkbox" id="jFav" ${F.fav?"checked":""}> ★ Mis favoritos</label></div></div>
+      <p class="nota">${lista.length} juego${lista.length===1?"":"s"}. Toca uno para ver cómo se juega.</p>
+      <div id="jLista">${lista.map(j=>{ const ab = abiertos.has(j.id), fav = favs().includes(j.id);
+        return `<div class="j-it ${ab?"ab":""}" data-j="${j.id}" style="--c:${COL_J[j.cat]}"><div class="j-cab"><label class="j-sel" title="Agregar a la sesión"><input type="checkbox" data-s="${j.id}" ${sesion.has(j.id)?"checked":""}></label><div class="j-tit"><small>${esc(CAT_J[j.cat])}</small><b>${esc(j.n)}</b><span>${j.cursos[0]}° a ${j.cursos[1]}° · ${j.min} min · ${dots(j.int)}</span></div><button class="j-fav ${fav?"on":""}" data-f="${j.id}" aria-label="Favorito">${fav ? "★" : "☆"}</button></div>
+          ${ab ? `<div class="j-det"><p class="j-obj">${esc(j.obj)}</p>
+            <div class="j-meta"><span>${ico("house")} ${esc(j.esp.join(", "))}</span><span>${ico("package")} ${esc(j.mat.join(", "))}</span></div>
+            <h4>Organización</h4><p>${esc(j.org)}</p><h4>Cómo se juega</h4><p>${esc(j.des)}</p>
+            <div class="j-var"><div><b>Más fácil</b>${esc(j.fac)}</div><div><b>Más difícil</b>${esc(j.dif)}</div></div>
+            <div class="g-clave"><b>Para incluir a todos</b>${esc(j.inc)}</div><div class="g-ojo"><b>Seguridad</b>${esc(j.seg)}</div>
+            <h4>Puntos clave</h4><ul class="g-ul">${j.cla.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+            <div class="fila2"><button class="btn sec" data-est="${j.id}">＋ A estaciones</button><button class="btn sec" data-pdf="${j.id}">🖨️ Tarjeta</button></div></div>` : ""}</div>`; }).join("") || `<p class="nota">Ningún juego coincide con los filtros.</p>`}</div>
+      <div class="bc-barra ${sesion.size ? "on" : ""}"><span>${sesion.size} en la sesión · ${J.filter(j=>sesion.has(j.id)).reduce((s,j)=>s+j.min,0)} min</span><button class="btn pri" id="jSesion">🖨️ Plan de sesión</button></div>`;
+    $("#jC").onchange = e=>{ F.curso = e.target.value; pintar(); }; $("#jE").onchange = e=>{ F.esp = e.target.value; pintar(); };
+    $("#jSin").onchange = e=>{ F.sinMat = e.target.checked; pintar(); }; $("#jFav").onchange = e=>{ F.fav = e.target.checked; pintar(); };
+    $("#jQ").oninput = e=>{ F.q = e.target.value; const p = e.target.selectionStart; pintar(); const i = $("#jQ"); i.focus(); try{ i.setSelectionRange(p,p); }catch(err){} };
+    c.querySelectorAll(".g-chips [data-cat]").forEach(b=> b.onclick = ()=>{ F.cat = b.dataset.cat; pintar(); });
+    $("#jLista").onclick = e=>{
+      const f = e.target.closest("[data-f]"); if(f){ let l = favs(); l = l.includes(f.dataset.f) ? l.filter(x=>x !== f.dataset.f) : l.concat(f.dataset.f); LS.set("juegosFav", l); pintar(); return; }
+      if(e.target.closest(".j-sel")) return;
+      const est = e.target.closest("[data-est]"); if(est){ const j = J.find(x=>x.id === est.dataset.est), s = LS.get("estaciones", {tit:"Circuito", tiempo:"45 segundos", tam:2, lista:[]});
+        s.lista.push({ej:j.n, det:j.obj, dib:adivinarPicto(j.n + " " + j.des)}); LS.set("estaciones", s); toast(`“${j.n}” agregado a Tarjetas de estaciones ✓`, 3000); return; }
+      const pdf = e.target.closest("[data-pdf]"); if(pdf){ planJuegos([J.find(x=>x.id === pdf.dataset.pdf)], true); return; }
+      if(e.target.closest(".j-det")) return;
+      const it = e.target.closest(".j-it"); if(!it) return; abiertos.has(it.dataset.j) ? abiertos.delete(it.dataset.j) : abiertos.add(it.dataset.j); const y = window.scrollY; pintar(); window.scrollTo({top:y});
+    };
+    $("#jLista").onchange = e=>{ const s = e.target.dataset.s; if(!s) return; e.target.checked ? sesion.add(s) : sesion.delete(s); const b = $(".bc-barra"); b.classList.toggle("on", sesion.size > 0); b.querySelector("span").textContent = `${sesion.size} en la sesión · ${J.filter(j=>sesion.has(j.id)).reduce((s,j)=>s+j.min,0)} min`; };
+    $("#jSesion").onclick = ()=> planJuegos(J.filter(j=>sesion.has(j.id)), false);
+  };
+  async function planJuegos(js, unaTarjeta){
+    if(!js.length) return;
+    const NAVY = "#0f3a52", content = [await cabPDF("Educación Física y Salud", F.curso ? F.curso + "° básico" : ""),
+      {text: unaTarjeta ? sinEmoji(js[0].n) : "Plan de sesión de juegos", fontSize:17, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,2]},
+      unaTarjeta ? {text:CAT_J[js[0].cat], alignment:"center", fontSize:10, color:"#666", margin:[0,0,0,10]} : {text:`${js.length} actividades · ${js.reduce((s,j)=>s+j.min,0)} minutos en total`, alignment:"center", fontSize:10, color:"#666", margin:[0,0,0,10]}];
+    js.forEach((j,i)=>{
+      const fila = (k, v)=> [{text:k, bold:true, color:NAVY}, sinEmoji(v)];
+      content.push({stack:[unaTarjeta ? "" : {text:`${i+1}. ${sinEmoji(j.n)}  ·  ${j.min} min`, fontSize:13, bold:true, color:COL_J[j.cat], margin:[0,6,0,4]},
+        {table:{widths:[95,"*"], body:[fila("Objetivo", j.obj), fila("Cursos", `${j.cursos[0]}° a ${j.cursos[1]}° básico · intensidad ${j.int}`), fila("Espacio y material", `${j.esp.join(", ")} · ${j.mat.join(", ")}`), fila("Organización", j.org), fila("Cómo se juega", j.des), fila("Más fácil", j.fac), fila("Más difícil", j.dif), fila("Inclusión", j.inc), fila("Seguridad", j.seg), fila("Puntos clave", j.cla.join(" · "))]},
+          layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#ccc", vLineColor:()=>"#ccc", fillColor:(r,n,ci)=> ci === 0 ? "#f1f6fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:10}], unbreakable:true, margin:[0,0,0,8]});
+    });
+    if(!unaTarjeta) content.push({text:"Observaciones de la clase", bold:true, color:NAVY, margin:[0,8,0,4]}, {canvas:[0,1,2].map(k=>({type:"line", x1:0, y1:20*(k+1), x2:515, y2:20*(k+1), lineWidth:0.5, lineColor:"#aaa"}))});
+    await hacerPDF({content}, unaTarjeta ? js[0].n : "Plan de sesión");
+  }
+  pintar();
+};
+
 const COL_PL = {ficha:{c:"#1f7fb0",t:"#e0eff8"}, lectura:{c:"#7457c0",t:"#ece6f8"}, evaluacion:{c:"#e0583a",t:"#fce7e1"}, ticket:{c:"#c98a06",t:"#fbefd6"}, sopa:{c:"#0f9d9a",t:"#ddf3f2"}, registro:{c:"#1e8a5f",t:"#def2e8"}, repaso:{c:"#3d5a80",t:"#e3e9f2"}, tarea:{c:"#d1495b",t:"#fae3e6"}};
 const COL_NV = {refuerzo:{c:"#1e8a5f",t:"#e1f3ea"}, esperado:{c:"#1f7fb0",t:"#e0eff8"}, ampliacion:{c:"#7457c0",t:"#ece6f8"}};
 const ICO_PL = {ficha:"file-text", lectura:"book-open", evaluacion:"clipboard-check", ticket:"ticket", sopa:"grid-3x3", registro:"chart-column", repaso:"repeat", tarea:"house"};
 const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"ticket", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
-  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun"};
+  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", rubrica:"grid-3x3", banco:"layout-grid"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"send"}];
 /* Los botones que empiezan con un emoji pasan a llevar su ícono dibujado */
 const EMOJI_ICO = {"🎯":"target","🖼️":"image","✨":"sparkles","✏️":"pencil","📷":"camera","💬":"message-square","⬇️":"download","👁️":"eye","👁":"eye","🖨️":"printer","📋":"copy","📤":"share","▶️":"play","⏸":"pause","↺":"rotate-ccw",
