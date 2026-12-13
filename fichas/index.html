@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fichas JP2">
-<meta name="theme-color" content="#1f7fb0">
+<meta name="theme-color" content="#13365c">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -709,6 +709,69 @@ body{background:#eaf3f8}
 .tipos button.on{border-color:var(--coral); background:#fce7e1; box-shadow:inset 0 0 0 1px var(--coral)}
 .tipos button .chk-t{color:var(--coral); stroke-width:3}
 
+
+/* ===== Diseño 2.19: identidad del colegio (azul marino y dorado), botones y tarjetas renovados ===== */
+:root{--marino:#13365c; --marino-2:#1d5a8c; --bg:#eef3f7; --line:#dbe5ec; --sombra:0 1px 2px rgba(16,43,66,.06), 0 6px 18px rgba(16,43,66,.06); --sombra-btn:0 6px 14px rgba(19,54,92,.22)}
+body{background:var(--bg) linear-gradient(180deg, #e3ecf3 0, var(--bg) 220px) no-repeat}
+/* Cabecera */
+.top{background:linear-gradient(120deg, var(--marino) 0%, var(--marino-2) 100%); box-shadow:0 2px 0 #e6a817, 0 6px 18px rgba(19,54,92,.18)}
+.top .tit b{font-size:18px; font-weight:800; letter-spacing:-.3px}
+.top img{box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.top .btn-ico{background:rgba(255,255,255,.14); border-radius:12px}
+.top .btn-ico:active{background:rgba(255,255,255,.26)}
+/* Tarjetas */
+.card, .mom, .fav-h, .g-card{border:0; border-radius:20px; box-shadow:var(--sombra)}
+.card{padding:16px}
+.card h2{font-size:17px; font-weight:800; letter-spacing:-.25px}
+/* Botones */
+.btn{border-radius:14px; min-height:50px; font-weight:750; letter-spacing:-.1px; transition:transform .12s ease, box-shadow .15s ease, background .15s ease, filter .15s}
+.btn:active{transform:scale(.975)}
+.btn.pri{background:linear-gradient(135deg, var(--marino-2) 0%, var(--marino) 100%); color:#fff; box-shadow:var(--sombra-btn)}
+.btn.pri:active{box-shadow:0 2px 6px rgba(19,54,92,.25); filter:brightness(1.08)}
+.btn.oro{background:linear-gradient(135deg, #f0b72e 0%, #d9940a 100%); color:#3a2600; box-shadow:0 6px 14px rgba(217,148,10,.28)}
+.btn.oro:active{box-shadow:0 2px 6px rgba(217,148,10,.3)}
+.btn.sec{background:#fff; color:var(--marino); border:1.5px solid #d3e0ea; box-shadow:0 1px 2px rgba(16,43,66,.05)}
+.btn.sec:active{background:#f1f6fa}
+.btn.sec .ic{color:var(--marino-2)}
+.btn.peligro{background:#fff; color:var(--mal); border:1.5px solid #f2cdc8}
+.btn.peligro:active{background:var(--mal-claro)}
+.btn[disabled]{opacity:.45; box-shadow:none; transform:none}
+.btn .ic{width:19px; height:19px}
+/* Selector segmentado al estilo iPhone */
+.seg{background:#e3ebf1; border-radius:14px; padding:4px; gap:4px}
+.seg button{border-radius:11px; color:#4b6273; font-weight:700}
+.seg button.on{background:#fff; color:var(--marino); box-shadow:0 1px 2px rgba(16,43,66,.12), 0 3px 8px rgba(16,43,66,.08)}
+.seg button.on .ic{color:var(--marino-2)}
+/* Campos */
+.inp{background:#f7fafc; border:1.5px solid var(--line); border-radius:13px; transition:border-color .15s, box-shadow .15s, background .15s}
+.inp:focus{background:#fff; border-color:var(--marino-2); box-shadow:0 0 0 4px rgba(29,90,140,.14)}
+.campo > span{font-size:13.5px; font-weight:700; color:#3d5566; margin-bottom:5px}
+input.inp[type=range]{background:none}
+/* Cursos */
+.cursos button{border:0; background:#fff; box-shadow:0 1px 2px rgba(16,43,66,.08), inset 0 0 0 1.5px var(--line); color:var(--marino)}
+.cursos button.on{background:linear-gradient(135deg, var(--marino-2), var(--marino)); color:#fff; box-shadow:var(--sombra-btn)}
+/* Plantillas y tipos */
+.pl, .tipos button, .bc-tipos label{border-radius:15px; transition:border-color .15s, background .15s, transform .12s}
+.pl:active, .tipos button:active{transform:scale(.98)}
+.pl.on{border-color:var(--marino-2); background:#eef5fb; box-shadow:inset 0 0 0 1px var(--marino-2)}
+/* Herramientas */
+.herr{border-radius:12px; transition:background .12s}
+.herr:active{background:#f1f6fa}
+.herr .h-star{flex:0 0 auto; width:34px; height:34px; font-size:18px} .herr .h-star + .flecha{margin-left:-4px}
+.herr .mos{box-shadow:inset 0 0 0 1px rgba(0,0,0,.03)}
+.mom .cab-m .mos{box-shadow:0 6px 14px color-mix(in srgb, var(--c) 30%, transparent)}
+.h-buscar .inp{background-color:#fff; box-shadow:var(--sombra); border-color:transparent; min-height:50px; border-radius:16px}
+/* Barra inferior */
+.nav{border-top:0; box-shadow:0 -4px 18px rgba(16,43,66,.08)}
+.nav button{font-weight:700}
+/* Chips de estudiantes y opciones */
+.chips button{background:#fff; border:1.5px solid var(--line); font-weight:600}
+/* Estado vacío */
+.vacio{background:#fff; border-radius:20px; box-shadow:var(--sombra); padding:34px 22px; margin-top:6px; color:#4b6273}
+.vacio .btn{margin-top:16px}
+/* Ventanas y avisos */
+.ventana{box-shadow:0 -10px 40px rgba(16,43,66,.25)}
+.toast{border-radius:14px; box-shadow:0 10px 30px rgba(16,43,66,.3); background:var(--marino)}
 /* ===== Computador (pantallas anchas) ===== */
 @media (min-width:1000px){
   :root{--lado:232px}
@@ -1016,7 +1079,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.18.0";
+const VERSION_APP = "2.19.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2143,7 +2206,7 @@ async function crearWord(partes){
 
 /* ---------- Mis fichas ---------- */
 function pintarLista(){
-  if(!fichas.length){ $("#lista").innerHTML = `<div class="vacio"><i>${ico("folder-open")}</i>Aún no tienes fichas.<br>Crea la primera en “Crear”.</div>`; return; }
+  if(!fichas.length){ $("#lista").innerHTML = `<div class="vacio"><i>${ico("folder-open")}</i><b style="display:block; font-size:17px; color:var(--marino); margin-bottom:4px">Aún no tienes fichas</b>Las fichas, pruebas y guías que crees quedarán guardadas aquí.<br><button class="btn pri" id="vacioCrear">${ico("sparkles")} Crear mi primera ficha</button></div>`; $("#vacioCrear").onclick = ()=> ir("crear"); return; }
   $("#lista").innerHTML = fichas.map(f=>{
     const pl = PLANTILLAS.find(p=>p.id===f.cfg.plantilla) || PLANTILLAS[0];
     const pts = f.data.niveles.map(n=> (NIVELES.find(x=>x.id===n.nivel)||{}).pt).join(" ");
