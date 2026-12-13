@@ -209,6 +209,8 @@ body.editando .editando-bar{display:flex}
 .pf-op{display:flex; align-items:center; gap:9px; text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:9px 10px; min-height:54px; color:var(--ink)}
 .pf-op .ic{width:20px; height:20px; color:#9fb3c0; flex:0 0 auto} .pf-op b{display:block; font-size:14px} .pf-op small{display:block; font-size:11.5px; color:var(--soft); line-height:1.25}
 .pf-op.on{border-color:var(--marino-2, #1d5a8c); background:#eef5fb} .pf-op.on .ic{color:var(--marino-2, #1d5a8c)}
+.obj-campo{margin-bottom:16px} .obj-campo em{font-style:normal; font-weight:500; color:var(--soft)} .obj-campo textarea{min-height:68px}
+.obj-pie{display:flex; gap:10px; align-items:flex-start; margin-top:6px} .obj-pie small{flex:1; color:var(--soft); font-size:12.5px; line-height:1.35} .obj-pie .btn{min-height:40px; padding:6px 12px; font-size:14px; flex:0 0 auto}
 .simce-op{display:flex; gap:10px; align-items:flex-start; border:1.5px solid var(--line); border-radius:15px; padding:11px 12px; background:#fff}
 .simce-op input{width:22px; height:22px; margin-top:1px; accent-color:#1d5a8c; flex:0 0 auto} .simce-op b{display:block; font-size:15px} .simce-op small{display:block; color:var(--soft); font-size:13px; line-height:1.35; margin-top:2px}
 .simce-op:has(input:checked){border-color:#1d5a8c; background:#eef5fb}
@@ -867,6 +869,9 @@ input.inp[type=range]{background:none}
       <label class="campo"><span id="temaEt">Tema o idea</span>
         <textarea class="inp" id="txtTema" placeholder="Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física."></textarea>
       </label>
+      <div class="campo obj-campo"><span>Objetivo de la clase <em>(opcional)</em></span>
+        <textarea class="inp" id="txtObjetivo" rows="2" placeholder="Ej: Identificar los efectos de la actividad física en el cuerpo, midiendo su pulso antes y después de correr."></textarea>
+        <div class="obj-pie"><small>Si lo escribes, sale tal cual en la ficha y las actividades se alinean a él. Si lo dejas vacío, la app lo redacta desde el OA o el tema.</small><button class="btn sec" id="btnObjIA" type="button">✨ Proponer</button></div></div>
       <div class="fila2">
         <label class="campo"><span>Cantidad de actividades</span>
           <select class="inp" id="selCant"><option value="pocas">Pocas (corta)</option><option value="normal" selected>Normal</option><option value="muchas">Muchas (larga)</option></select>
@@ -1099,7 +1104,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.20.1";
+const VERSION_APP = "2.21.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1349,6 +1354,18 @@ function pintarTipos(){
   $("#simceZona").style.display = st.plantilla === "evaluacion" ? "block" : "none"; $("#chkSimce").checked = !!st.simce;
   $("#tipos").innerHTML = TIPOS_ITEM.map(t=>`<button class="${st.tipos.includes(t.id)?"on":""}" data-t="${t.id}">${ico(t.ico)}<span>${esc(t.nom)}</span>${st.tipos.includes(t.id)?ico("check","chk-t"):""}</button>`).join("");
 }
+$("#btnObjIA").onclick = async ()=>{
+  if(!ajustes.clave){ toast("Activa «Crear automáticamente (gratis)» en Ajustes para proponer el objetivo", 4000); return; }
+  const tema = $("#txtTema").value.trim(), oas = st.oas || [];
+  if(!tema && !oas.length){ toast("Elige un OA o escribe el tema primero"); return; }
+  const b = $("#btnObjIA"); b.disabled = true; b.textContent = "Pensando…";
+  try{
+    const t = await llamarGemini(`Eres profesor de ${$("#selAsig").value} en Chile, curso ${$("#selCurso").value}. Redacta el objetivo de una clase.
+${oas.length ? "OA del programa: " + oas.map(o=>`${o.c}: ${o.t}`).join(" / ") + "\n" : ""}${tema ? "Tema o idea: " + tema + "\n" : ""}Formato: una sola oración, verbo en infinitivo + contenido + cómo o para qué (por ejemplo: "Identificar los efectos de la actividad física en el cuerpo, midiendo el pulso antes y después de correr"). Que se pueda lograr en una clase y lo entienda un estudiante de ese curso. Responde solo con la oración, sin comillas.`, null, {temp:0.5});
+    $("#txtObjetivo").value = String(t).trim().replace(/^["«“]|["»”]$/g, "").replace(/^objetivo( de la clase)?:\s*/i, "");
+  }catch(e){ toast(esErrorRed(e) ? SIN_RED : "No se pudo proponer el objetivo", 4000); }
+  b.disabled = false; b.innerHTML = "✨ Proponer";
+};
 $("#chkSimce").onchange = e=>{ st.simce = e.target.checked; if(st.simce) toast("Estilo SIMCE: alternativas A–D y hoja de respuestas", 2600); };
 $("#tipos").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; const id = b.dataset.t;
   st.tipos = st.tipos.includes(id) ? st.tipos.filter(x=>x!==id) : TIPOS_ITEM.map(x=>x.id).filter(x=> x===id || st.tipos.includes(x)); pintarTipos(); });
@@ -1393,7 +1410,7 @@ function reducirImagen(file, max){
 /* ---------- Instrucción para la IA ---------- */
 const ESQUEMA = `{
   "titulo": "Título atractivo y corto",
-  "objetivo": "Objetivo de aprendizaje redactado para el estudiante (una oración)",
+  "objetivo": "Objetivo de la clase en una oración: verbo en infinitivo + contenido + cómo o para qué, en lenguaje que entienda el estudiante",
   "oa": "Código del OA del programa Mineduc, ej: OA 9",
   "niveles": [
     {
@@ -1445,6 +1462,9 @@ Tema o idea del profesor: ${cfg.tema || (cfg.oas && cfg.oas.length ? "el que mej
 Objetivos de Aprendizaje del Programa de Estudio (texto oficial del Mineduc) que la ficha debe trabajar:
 ${cfg.oas.map(o=>`- ${o.c}${o.e ? " (" + o.e + ")" : ""}: ${o.t}${o.i && o.i.length ? (o.elegidos ? "\n  Indicadores de evaluación ELEGIDOS por el profesor (diseña los ítems para evaluar solo estos): " : "\n  Indicadores de evaluación: ") + o.i.join(" | ") : ""}`).join("\n")}
 Diseña cada actividad para que los estudiantes logren estos OA, usando los indicadores de evaluación como guía para los ítems. El "objetivo" de la ficha debe desprenderse de estos OA, redactado para el estudiante. En "oa" escribe exactamente: ${cfg.oas.map(o=>o.c).join(", ")}.
+`;
+  if(cfg.objetivo) t += `
+Objetivo de la clase escrito por el profesor (cópialo textual en "objetivo" y alinea TODAS las actividades a él): ${cfg.objetivo}
 `;
   if(cfg.plantilla === "evaluacion") t += `
 Indicadores evaluados: agrega en el JSON raíz "indicadores": la lista (de 2 a 6) de indicadores de evaluación que mide esta prueba${cfg.oas && cfg.oas.length ? ", copiados del programa" : ", redactados como en los Programas de Estudio"}. En cada ítem de "seleccion", "vf", "completar" y "abierta" agrega "ind": el texto exacto del indicador que evalúa ese ítem (uno de la lista).
@@ -1649,7 +1669,7 @@ function hojaHTML(ni, opts={}){
   h += cabecera(f, meta);
   h += `<div class="blk">${E("titulo", d.titulo, "div", "h-tit")}</div>`;
   h += `<div class="h-campos blk"><div>Nombre:</div><div class="medio">Curso:</div><div class="corto">Fecha:</div>${esPrueba?`<div class="corto">Puntaje: &nbsp;&nbsp;&nbsp;/${total||""}</div>`:""}</div>`;
-  if(d.objetivo) h += `<div class="h-obj blk"><b>Objetivo${d.oa?` (${esc(d.oa)})`:""}:</b> ${E("objetivo", d.objetivo)}</div>`;
+  if(d.objetivo) h += `<div class="h-obj blk"><b>${etObjetivo(f)}${d.oa?` (${esc(d.oa)})`:""}:</b> ${E("objetivo", d.objetivo)}</div>`;
   const inds = esPrueba ? indicadoresVer(f) : [];
   if(inds.length) h += `<div class="h-ind blk"><b>Indicadores de evaluación:</b><ul>${(d.indicadores||[]).map((x,k)=> String(x).trim() ? `<li>${E(`indicadores.${k}`, x)}</li>` : "").join("")}</ul></div>`;
   if(esSimce(f)) h += `<div class="h-ins h-simce blk"><b>Instrucciones:</b> ${esc(textoSimce(f, nv))}</div>`;
@@ -1668,6 +1688,7 @@ function hojaRespHTML(f, nv, meta, opts={}){
     <div class="hr-ej">Rellena completamente el círculo: <span class="hr-ok"></span> así sí &nbsp;&nbsp; <span class="hr-mal">✓</span> <span class="hr-mal">✕</span> así no. Usa lápiz grafito.</div>
     <div class="hr-grid">${cols.map(c=>`<div>${c.map(fila).join("")}</div>`).join("")}</div></div>`;
 }
+const etObjetivo = (f)=> f.cfg.plantilla === "evaluacion" ? "Objetivo de la evaluación" : "Objetivo de la clase";
 function cabecera(f, meta, extra){
   return `<div class="h-cab blk">${ajustes.escudo?`<img src="icon-512.png" alt="">`:""}<div class="c1">${lineasEnc(f).map(esc).join("<br>")}</div><div class="ver">${extra || (meta?meta.pt:"")}</div></div>`;
 }
@@ -1859,7 +1880,7 @@ function guardarFichaPronto(){ clearTimeout(guardarFichaPronto._t); guardarFicha
 function leerCfg(){
   return {origen:st.origen, plantilla:st.plantilla, tipos: CON_TIPOS.includes(st.plantilla) ? st.tipos.slice() : [], asig:$("#selAsig").value, curso:$("#selCurso").value, tema:$("#txtTema").value.trim(),
     cant:$("#selCant").value, tiempo:$("#selTiempo").value, niveles:st.niveles.slice(), pauta:$("#chkPauta").checked, oas:(st.oas||[]).slice(),
-    simce: st.plantilla === "evaluacion" && !!st.simce, verInd: true};
+    simce: st.plantilla === "evaluacion" && !!st.simce, verInd: true, objetivo: $("#txtObjetivo").value.trim()};
 }
 $("#btnCrear").onclick = async ()=>{
   const cfg = leerCfg();
@@ -2146,7 +2167,7 @@ async function crearPDF(partes){
     const esPrueba = f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
     const total = nv.secciones.reduce((s,x)=>s+(x.puntaje||0),0);
     const out = [cab(meta.pt.length), titulo(d.titulo), campos(esPrueba, total)];
-    if(d.objetivo) out.push({table:{widths:["*"], body:[[{text:[{text:"Objetivo" + (d.oa ? ` (${d.oa})` : "") + ": ", bold:true}, d.objetivo], fontSize:9.5}]]},
+    if(d.objetivo) out.push({table:{widths:["*"], body:[[{text:[{text:etObjetivo(f) + (d.oa ? ` (${d.oa})` : "") + ": ", bold:true}, d.objetivo], fontSize:9.5}]]},
       layout:{hLineWidth:()=>0, vLineWidth:(i)=> i === 0 ? 3 : 0, vLineColor:()=>CELESTE, fillColor:()=>"#eef5fa", paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>4, paddingBottom:()=>4}, margin:[0,0,0,6]});
     const inds = esPrueba ? indicadoresVer(f) : [];
     if(inds.length) out.push({stack:[{text:"Indicadores de evaluación:", bold:true, fontSize:9.5, margin:[0,0,0,2]}, {ul:inds.map(x=>({text:x, fontSize:9})), margin:[4,0,0,0]}], margin:[0,0,0,6]});
@@ -2274,7 +2295,7 @@ async function crearWord(partes){
     kL = 1; const encabezado = cab(meta.pt); kL = letraDe(f);
     const out = encabezado.concat([titulo(d.titulo),
       P(T("Nombre: ______________________________   Curso: ________   Fecha: ________" + (esPrueba ? `   Puntaje: ____/${total||""}` : ""), {size:20}), {spacing:{after:160}})]);
-    if(d.objetivo) out.push(P([T("Objetivo" + (d.oa ? ` (${d.oa})` : "") + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], {shading:{fill:"EEF5FA", type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:"1F7FB0", space:6}}, spacing:{after:120}}));
+    if(d.objetivo) out.push(P([T(etObjetivo(f) + (d.oa ? ` (${d.oa})` : "") + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], {shading:{fill:"EEF5FA", type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:"1F7FB0", space:6}}, spacing:{after:120}}));
     const inds = esPrueba ? indicadoresVer(f) : [];
     if(inds.length){ out.push(P(T("Indicadores de evaluación:", {bold:true, size:20}), {spacing:{after:40}})); inds.forEach(x=> out.push(P(T("• " + x, {size:19}), {indent:{left:300}, spacing:{after:20}}))); out.push(P(T(""), {spacing:{after:80}})); }
     const sim = esSimce(f);
@@ -3547,6 +3568,7 @@ async function pedirIA_(prompts, foto, pend, alAvance){
 /* Arma la ficha con las respuestas (una por versión, o una sola con todas) */
 /* Si el profesor eligió indicadores del OA, esos son los indicadores evaluados de la prueba */
 function completarPrueba(data, cfg){
+  if(cfg.objetivo) data.objetivo = cfg.objetivo;
   if(cfg.plantilla !== "evaluacion") return data;
   const elegidos = (cfg.oas||[]).filter(o=> o.elegidos && (o.i||[]).length).flatMap(o=> o.i);
   if(elegidos.length) data.indicadores = elegidos.slice(0, 8);
