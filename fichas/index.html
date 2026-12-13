@@ -56,8 +56,8 @@ textarea.inp{resize:vertical; min-height:96px; line-height:1.4}
 .fila2 > *, .campo{min-width:0}
 /* iPhone: fecha, hora y listas con la misma altura y sin salirse de su columna */
 input.inp, select.inp{height:48px; min-height:48px; font-size:16px; line-height:1.25}
-input.inp[type=date], input.inp[type=time], input.inp[type=month]{-webkit-appearance:none; appearance:none; display:block; width:100%; max-width:100%; min-width:0; text-align:left; padding-top:0; padding-bottom:0}
-input.inp[type=date]::-webkit-date-and-time-value, input.inp[type=time]::-webkit-date-and-time-value, input.inp[type=month]::-webkit-date-and-time-value{text-align:left; margin:0}
+input.inp[type=date], input.inp[type=time], input.inp[type=month]{-webkit-appearance:none; appearance:none; display:block; width:100%; max-width:100%; min-width:0; text-align:left; padding-top:0; padding-bottom:0; line-height:44px}
+input.inp[type=date]::-webkit-date-and-time-value, input.inp[type=time]::-webkit-date-and-time-value, input.inp[type=month]::-webkit-date-and-time-value{text-align:left; margin:0; padding:0; line-height:44px; min-height:44px}
 input.inp[type=date]::-webkit-datetime-edit, input.inp[type=time]::-webkit-datetime-edit{padding:0}
 select.inp{-webkit-appearance:none; appearance:none; padding-right:38px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b7383' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center}
@@ -1099,7 +1099,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.20.0";
+const VERSION_APP = "2.20.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
