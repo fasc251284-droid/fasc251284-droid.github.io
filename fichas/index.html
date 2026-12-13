@@ -1105,7 +1105,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.22.0";
+const VERSION_APP = "2.22.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1362,7 +1362,8 @@ $("#btnObjIA").onclick = async ()=>{
   const b = $("#btnObjIA"); b.disabled = true; b.textContent = "Pensando…";
   try{
     const t = await llamarGemini(`Eres profesor de ${$("#selAsig").value} en Chile, curso ${$("#selCurso").value}. Redacta el objetivo de una clase.
-${oas.length ? "OA del programa: " + oas.map(o=>`${o.c}: ${o.t}`).join(" / ") + "\n" : ""}${tema ? "Tema o idea: " + tema + "\n" : ""}Formato: una sola oración, verbo en infinitivo + contenido + cómo o para qué (por ejemplo: "Identificar los efectos de la actividad física en el cuerpo, midiendo el pulso antes y después de correr"). Que se pueda lograr en una clase y lo entienda un estudiante de ese curso. Responde solo con la oración, sin comillas.`, null, {temp:0.5});
+${oas.length ? oas.map(o=>`OA del programa: ${o.c}: ${o.t}${(o.i||[]).length ? `\nIndicadores de evaluación${o.elegidos ? " elegidos por el profesor" : ""}: ` + o.i.join(" | ") : ""}`).join("\n") + "\n" : ""}${tema ? "Tema o idea: " + tema + "\n" : ""}El objetivo de la clase se construye desde el OA y sus indicadores: toma la habilidad y el contenido del OA y concrétalos en lo que muestran ${oas.some(o=>o.elegidos) ? "los indicadores elegidos" : "uno o dos de los indicadores"}, para que se pueda observar y evaluar en la clase.
+Formato: una sola oración, verbo en infinitivo + contenido + cómo o para qué (por ejemplo: "Identificar los efectos de la actividad física en el cuerpo, midiendo el pulso antes y después de correr"). Que se pueda lograr en una clase y lo entienda un estudiante de ese curso. Responde solo con la oración, sin comillas.`, null, {temp:0.5});
     $("#txtObjetivo").value = String(t).trim().replace(/^["«“]|["»”]$/g, "").replace(/^objetivo( de la clase)?:\s*/i, "");
   }catch(e){ toast(esErrorRed(e) ? SIN_RED : "No se pudo proponer el objetivo", 4000); }
   b.disabled = false; b.innerHTML = "✨ Proponer";
@@ -1462,11 +1463,12 @@ Tema o idea del profesor: ${cfg.tema || (cfg.oas && cfg.oas.length ? "el que mej
   if(cfg.oas && cfg.oas.length) t += `
 Objetivos de Aprendizaje del Programa de Estudio (texto oficial del Mineduc) que la ficha debe trabajar:
 ${cfg.oas.map(o=>`- ${o.c}${o.e ? " (" + o.e + ")" : ""}: ${o.t}${o.i && o.i.length ? (o.elegidos ? "\n  Indicadores de evaluación ELEGIDOS por el profesor (diseña los ítems para evaluar solo estos): " : "\n  Indicadores de evaluación: ") + o.i.join(" | ") : ""}`).join("\n")}
-Diseña cada actividad para que los estudiantes logren estos OA, usando los indicadores de evaluación como guía para los ítems. El "objetivo" de la ficha debe desprenderse de estos OA, redactado para el estudiante. En "oa" escribe exactamente: ${cfg.oas.map(o=>o.c).join(", ")}.
+Diseña cada actividad para que los estudiantes logren estos OA, usando los indicadores de evaluación como guía para los ítems. El "objetivo" (objetivo de la clase) se construye desde el OA y sus indicadores: toma la habilidad y el contenido del OA y concrétalos en lo que muestran los indicadores${cfg.oas.some(o=>o.elegidos) ? " ELEGIDOS" : ""}, de modo que lo que dice el objetivo se pueda observar y evaluar con esos indicadores. En "oa" escribe exactamente: ${cfg.oas.map(o=>o.c).join(", ")}.
 `;
   if(!(cfg.oas && cfg.oas.length) && (cfg._lista||[]).length) t += `
 Objetivos de Aprendizaje del Programa de Estudio de ${cfg.curso} (texto oficial). Elige el o los OA (máximo 2) que trabaja la ficha y escribe en "oa" solo sus códigos, por ejemplo "OA 9":
-${cfg._lista.map(o=>`- ${o.c}: ${o.t}`).join("\n")}
+${cfg._lista.map(o=>`- ${o.c}: ${o.t}${(o.i||[]).length ? "\n  Indicadores: " + o.i.join(" | ") : ""}`).join("\n")}
+El "objetivo" (objetivo de la clase) se construye desde el OA elegido y sus indicadores: toma la habilidad y el contenido del OA y concrétalos en lo que muestran uno o dos de sus indicadores, de modo que se pueda observar y evaluar en la clase.
 `;
   if(cfg.objetivo) t += `
 Objetivo de la clase escrito por el profesor (cópialo textual en "objetivo" y alinea TODAS las actividades a él): ${cfg.objetivo}
@@ -1909,7 +1911,7 @@ $("#btnCrear").onclick = async ()=>{
   if(cfg.origen === "foto" && !st.foto){ toast("Primero elige la foto de la ficha"); return; }
   if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length){ toast("Escribe el tema o elige un OA del programa"); $("#txtTema").focus(); return; }
   LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:cfg.niveles, tipos:st.tipos, simce:!!st.simce});
-  if(!cfg.oas.length){ try{ const cu = await curriculo(cfg.asig), nv = cu && cu.niveles[nivelDeCurso(cfg.curso)]; if(nv){ cfg._lista = nv.oas.filter(o=> o.k !== "actitud").map(o=>({c:o.c, t:o.t})); cfg.oaLista = true; } }catch(e){} }
+  if(!cfg.oas.length){ try{ const cu = await curriculo(cfg.asig), nv = cu && cu.niveles[nivelDeCurso(cfg.curso)]; if(nv){ cfg._lista = nv.oas.filter(o=> o.k !== "actitud").map(o=>({c:o.c, t:o.t, i:(o.i||[]).slice(0, 8)})); cfg.oaLista = true; } }catch(e){} }
   const prompt = construirPrompt(cfg);
   const recibir = (txt)=>{
     const data = normalizar(extraerJSON(txt), cfg.niveles);
