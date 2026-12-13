@@ -205,6 +205,22 @@ body.editando .editando-bar{display:flex}
 .oa-pie{display:flex; align-items:center; gap:10px; justify-content:space-between; padding-top:10px; border-top:1px solid var(--line); flex:0 0 auto}
 .oa-pie span{font-weight:700; color:var(--soft); font-size:14px} .oa-pie .btn{min-width:130px}
 .letra-fila{display:flex; align-items:center; gap:10px; margin:0 0 10px}
+.prueba-fila{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin:0 0 10px} .prueba-fila:empty{display:none}
+.pf-op{display:flex; align-items:center; gap:9px; text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:9px 10px; min-height:54px; color:var(--ink)}
+.pf-op .ic{width:20px; height:20px; color:#9fb3c0; flex:0 0 auto} .pf-op b{display:block; font-size:14px} .pf-op small{display:block; font-size:11.5px; color:var(--soft); line-height:1.25}
+.pf-op.on{border-color:var(--marino-2, #1d5a8c); background:#eef5fb} .pf-op.on .ic{color:var(--marino-2, #1d5a8c)}
+.simce-op{display:flex; gap:10px; align-items:flex-start; border:1.5px solid var(--line); border-radius:15px; padding:11px 12px; background:#fff}
+.simce-op input{width:22px; height:22px; margin-top:1px; accent-color:#1d5a8c; flex:0 0 auto} .simce-op b{display:block; font-size:15px} .simce-op small{display:block; color:var(--soft); font-size:13px; line-height:1.35; margin-top:2px}
+.simce-op:has(input:checked){border-color:#1d5a8c; background:#eef5fb}
+.h-ind{font-size:.85em; margin:-2px 0 8px; padding:5px 10px; border:1px solid #d6e2ea; border-radius:6px} .h-ind ul{margin:2px 0 0; padding-left:18px} .h-ind li{margin:0}
+.h-simce{border:1.5px solid #555; border-radius:6px; padding:7px 10px}
+.ops.simce{gap:4px; margin-left:22px} .ops.simce .op .l{border-radius:50%; font-size:.78em}
+.vf-sim{font-size:.8em; color:#666}
+.hr-sub{text-align:center; color:#555; font-size:.87em; margin:-6px 0 10px}
+.hr-ej{font-size:.87em; margin:4px 0 16px} .hr-ok{display:inline-block; width:14px; height:14px; border-radius:50%; background:#222; vertical-align:-2px} .hr-mal{display:inline-block; width:16px; height:16px; border-radius:50%; border:1.2px solid #333; text-align:center; line-height:14px; font-size:11px}
+.hr-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:0 26px} .hr-f{display:flex; align-items:center; gap:8px; margin-bottom:9px}
+.hr-f b{width:26px; text-align:right; font-size:.95em} .hr-f span{width:24px; height:24px; border:1.3px solid #222; border-radius:50%; display:grid; place-items:center; font-size:.73em; font-weight:700; color:#333}
+.pauta-te{font-weight:700; color:#0f3a52; margin:14px 0 6px} .tabla.te td:first-child, .tabla.te th:first-child{width:40px; text-align:center} .tabla.te td:nth-child(2){width:110px}
 .letra-fila > span{font-size:14px; font-weight:700; color:var(--soft); white-space:nowrap}
 .letra-fila .seg{flex:1}
 .letra-fila .seg button{min-height:40px; padding:7px 4px; font-size:14px}
@@ -801,7 +817,7 @@ input.inp[type=range]{background:none}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Íconos: Lucide (lucide.dev), licencia ISC --><defs><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-arrow-down-a-z" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M20 8h-5" /> <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" /> <path d="M15 14h5l-5 6h5" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-ferris-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /> <path d="M12 2v4" /> <path d="m6.8 15-3.5 2" /> <path d="m20.7 7-3.5 2" /> <path d="M6.8 9 3.3 7" /> <path d="m20.7 17-3.5-2" /> <path d="m9 22 3-8 3 8" /> <path d="M8 22h8" /> <path d="M18 18.7a9 9 0 1 0-12 0" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="m2 21 9.6-9.6" /> <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" /> <circle cx="15.5" cy="7.5" r="5.5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-file-type-2" viewBox="0 0 24 24"><path d="M12 22h6a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v6" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M3 16v-1.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V16" /> <path d="M6 22h2" /> <path d="M7 14v8" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol><symbol id="i-arrow-right-left" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /></symbol><symbol id="i-arrow-down-1-0" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M17 10V4h-2" /> <path d="M15 10h4" /> <rect x="15" y="14" width="4" height="6" ry="2" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2" /> <path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> <path d="M8 18h1" /></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path d="M12 12v6" /></symbol><symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-battery-medium" viewBox="0 0 24 24"><rect width="16" height="10" x="2" y="7" rx="2" ry="2" /> <line x1="22" x2="22" y1="11" y2="13" /> <line x1="6" x2="6" y1="11" y2="13" /> <line x1="10" x2="10" y1="11" y2="13" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Íconos: Lucide (lucide.dev), licencia ISC --><defs><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-arrow-down-a-z" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M20 8h-5" /> <path d="M15 10V6.5a2.5 2.5 0 0 1 5 0V10" /> <path d="M15 14h5l-5 6h5" /></symbol><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /></symbol><symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></symbol><symbol id="i-ferris-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /> <path d="M12 2v4" /> <path d="m6.8 15-3.5 2" /> <path d="m20.7 7-3.5 2" /> <path d="M6.8 9 3.3 7" /> <path d="m20.7 17-3.5-2" /> <path d="m9 22 3-8 3 8" /> <path d="M8 22h8" /> <path d="M18 18.7a9 9 0 1 0-12 0" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-grid-3x3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="m2 21 9.6-9.6" /> <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" /> <circle cx="15.5" cy="7.5" r="5.5" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol><symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-file-type-2" viewBox="0 0 24 24"><path d="M12 22h6a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v6" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M3 16v-1.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5V16" /> <path d="M6 22h2" /> <path d="M7 14v8" /></symbol><symbol id="i-file-down" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /></symbol><symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M12 4v16" /> <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /> <path d="M9 20h6" /></symbol><symbol id="i-arrow-right-left" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /></symbol><symbol id="i-arrow-down-1-0" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4" /> <path d="M7 20V4" /> <path d="M17 10V4h-2" /> <path d="M15 10h4" /> <rect x="15" y="14" width="4" height="6" ry="2" /></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-scan-line" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z" /> <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /></symbol><symbol id="i-file-pen-line" viewBox="0 0 24 24"><path d="m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2" /> <path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> <path d="M8 18h1" /></symbol><symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /> <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path d="M12 12v6" /></symbol><symbol id="i-file-spreadsheet" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-battery-medium" viewBox="0 0 24 24"><rect width="16" height="10" x="2" y="7" rx="2" ry="2" /> <line x1="22" x2="22" y1="11" y2="13" /> <line x1="6" x2="6" y1="11" y2="13" /> <line x1="10" x2="10" y1="11" y2="13" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol></defs></svg>
 
 <header class="top">
   <button class="btn-ico" id="btnVolver" style="display:none" aria-label="Volver">‹</button>
@@ -831,6 +847,9 @@ input.inp[type=range]{background:none}
     <div class="card">
       <h2><span class="tit-ic" style="--c:#e0980f"><svg class="ic"><use href="#i-layout-grid"/></svg></span>Elige una plantilla</h2>
       <div class="plantillas" id="plantillas"></div>
+      <div id="simceZona" style="display:none; margin-top:14px">
+        <label class="simce-op"><input type="checkbox" id="chkSimce"><span><b>Estilo SIMCE</b><small>Preguntas de alternativas A, B, C, D y hoja de respuestas aparte para marcar. Se puede corregir con la cámara.</small></span></label>
+      </div>
       <div id="tiposZona" style="display:none; margin-top:14px">
         <b style="display:block; font-size:15px">¿Qué tipos de pregunta quieres?</b>
         <p class="nota" style="margin:2px 0 6px">Elige uno o varios. Si no eliges ninguno, se mezclan solos.</p>
@@ -873,6 +892,7 @@ input.inp[type=range]{background:none}
     <div class="editando-bar"><span style="flex:1">✏️ Toca cualquier texto de la ficha para cambiarlo.</span><button class="btn pri" id="btnListoEd" style="min-height:40px;padding:8px 14px">Listo</button></div>
     <div class="tabs" id="tabs"></div>
     <button class="btn oro full" id="btnQuiz" style="margin-bottom:10px">▶️ Quiz en la pizarra</button>
+    <div class="prueba-fila" id="pruebaFila"></div>
     <div class="letra-fila"><span>Letra</span><div class="seg" id="segLetra"><button data-k="1">Normal</button><button data-k="1.15">Grande</button><button data-k="1.3">Muy grande</button></div></div>
     <div class="hoja-marco" id="marco"><div id="medida" style="overflow:hidden"><div class="hoja-escala" id="escala"></div></div></div>
   </section>
@@ -1079,7 +1099,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.19.0";
+const VERSION_APP = "2.20.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1159,6 +1179,27 @@ const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ROM = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
 const LET = "abcdefghijklmnop";
+/* Pruebas estilo SIMCE e indicadores evaluados */
+const LETM = "ABCDEFGH";
+const NUMERADOS = ["seleccion","vf","completar","abierta"];
+const esSimce = (f)=> !!(f && f.cfg && f.cfg.simce);
+const esPruebaF = (f, nv)=> f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
+const indicadoresVer = (f)=> f.cfg.verInd === false ? [] : (f.data.indicadores||[]).map(x=>String(x).trim()).filter(Boolean);
+function inicioNum(f, nv, si){ if(!esSimce(f)) return 0; let n = 0; for(let k=0;k<si;k++){ const s = nv.secciones[k]; if(NUMERADOS.includes(s.tipo)) n += s.items.length; } return n; }
+/* Lista de preguntas numeradas de una versión: número, tipo, respuesta e indicador (para la hoja de respuestas y la tabla de especificaciones) */
+function preguntasNum(f, nv){
+  const out = []; let n = 0;
+  nv.secciones.forEach((s, si)=>{ if(!NUMERADOS.includes(s.tipo)) return; const o = inicioNum(f, nv, si);
+    s.items.forEach((it, i)=>{ n++; const num = esSimce(f) ? o + i + 1 : i + 1;
+      const resp = s.tipo === "seleccion" ? (esSimce(f) ? LETM : LET)[it.correcta] || "?" : s.tipo === "vf" ? (it.respuesta ? "V" : "F") : s.tipo === "completar" ? it.respuesta : (it.respuesta || "Respuesta personal");
+      out.push({num, si, tipo:s.tipo, ops:(it.opciones||[]).length, resp, ind:it.ind || ""}); }); });
+  return out;
+}
+const conHojaResp = (f, nv)=> esSimce(f) && preguntasNum(f, nv).some(q=> q.tipo === "seleccion" || q.tipo === "vf");
+function textoSimce(f, nv){
+  const q = preguntasNum(f, nv), marcar = q.filter(x=> x.tipo === "seleccion" || x.tipo === "vf").length, escribir = q.length - marcar;
+  return `Esta prueba tiene ${q.length} pregunta${q.length===1?"":"s"}. Lee cada una con atención antes de responder. Marca tus respuestas en la Hoja de respuestas rellenando completamente el círculo de la alternativa que elijas. Si te equivocas, borra bien y marca de nuevo.${escribir ? " Las preguntas que no tienen alternativas se responden en este cuadernillo." : ""}`;
+}
 function toast(t, ms=2400){ const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(()=>e.classList.remove("on"), ms); }
 function cargando(on, t, sub){ $("#cargando").classList.toggle("on", on); if(t) $("#cargandoTxt").textContent = t; $("#cargandoSub").textContent = sub || "Esto toma unos segundos"; }
 function hoyTxt(){ const d = new Date(); return String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear(); }
@@ -1276,6 +1317,7 @@ function armarCrear(){
   if(ult.plantilla) st.plantilla = ult.plantilla;
   if(ult.niveles && ult.niveles.length) st.niveles = ult.niveles;
   if(Array.isArray(ult.tipos)) st.tipos = ult.tipos.filter(t=>TIPOS_ITEM.some(x=>x.id===t));
+  st.simce = !!ult.simce;
   pintarPlantillas(); pintarNiveles(); notaModo();
 }
 function pintarPlantillas(){
@@ -1304,8 +1346,10 @@ const TIPOS_ITEM = [
 const CON_TIPOS = ["evaluacion","ficha","repaso"];
 function pintarTipos(){
   $("#tiposZona").style.display = CON_TIPOS.includes(st.plantilla) ? "block" : "none";
+  $("#simceZona").style.display = st.plantilla === "evaluacion" ? "block" : "none"; $("#chkSimce").checked = !!st.simce;
   $("#tipos").innerHTML = TIPOS_ITEM.map(t=>`<button class="${st.tipos.includes(t.id)?"on":""}" data-t="${t.id}">${ico(t.ico)}<span>${esc(t.nom)}</span>${st.tipos.includes(t.id)?ico("check","chk-t"):""}</button>`).join("");
 }
+$("#chkSimce").onchange = e=>{ st.simce = e.target.checked; if(st.simce) toast("Estilo SIMCE: alternativas A–D y hoja de respuestas", 2600); };
 $("#tipos").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; const id = b.dataset.t;
   st.tipos = st.tipos.includes(id) ? st.tipos.filter(x=>x!==id) : TIPOS_ITEM.map(x=>x.id).filter(x=> x===id || st.tipos.includes(x)); pintarTipos(); });
 $("#niveles").addEventListener("click", e=>{
@@ -1401,6 +1445,17 @@ Tema o idea del profesor: ${cfg.tema || (cfg.oas && cfg.oas.length ? "el que mej
 Objetivos de Aprendizaje del Programa de Estudio (texto oficial del Mineduc) que la ficha debe trabajar:
 ${cfg.oas.map(o=>`- ${o.c}${o.e ? " (" + o.e + ")" : ""}: ${o.t}${o.i && o.i.length ? (o.elegidos ? "\n  Indicadores de evaluación ELEGIDOS por el profesor (diseña los ítems para evaluar solo estos): " : "\n  Indicadores de evaluación: ") + o.i.join(" | ") : ""}`).join("\n")}
 Diseña cada actividad para que los estudiantes logren estos OA, usando los indicadores de evaluación como guía para los ítems. El "objetivo" de la ficha debe desprenderse de estos OA, redactado para el estudiante. En "oa" escribe exactamente: ${cfg.oas.map(o=>o.c).join(", ")}.
+`;
+  if(cfg.plantilla === "evaluacion") t += `
+Indicadores evaluados: agrega en el JSON raíz "indicadores": la lista (de 2 a 6) de indicadores de evaluación que mide esta prueba${cfg.oas && cfg.oas.length ? ", copiados del programa" : ", redactados como en los Programas de Estudio"}. En cada ítem de "seleccion", "vf", "completar" y "abierta" agrega "ind": el texto exacto del indicador que evalúa ese ítem (uno de la lista).
+`;
+  if(cfg.plantilla === "evaluacion" && cfg.simce) t += `
+FORMATO SIMCE (muy importante): la prueba se responde como el SIMCE, marcando en una hoja de respuestas aparte.
+- Las preguntas cerradas son de selección múltiple ("seleccion") con 4 alternativas y una sola correcta. No uses "vf", "completar", "unir" ni "ordenar".
+- Cada pregunta tiene un enunciado completo y claro; las alternativas son plausibles, de largo parecido y sin "todas las anteriores" ni "ninguna de las anteriores".
+- Agrupa preguntas que se refieren a un mismo texto, tabla o situación: pon una sección "texto" con ese estímulo y después la sección de preguntas sobre él.
+- Incluye preguntas de distinta habilidad: reconocer, comprender, aplicar y analizar o evaluar.${(cfg.tipos||[]).includes("desarrollo") ? `
+- Al final, agrega 1 o 2 preguntas abiertas ("abierta") que se responden en el cuadernillo.` : ""}
 `;
   t += `
 Extensión: ${cant} por versión. Tiempo estimado: ${cfg.tiempo}.
@@ -1504,6 +1559,7 @@ function extraerJSON(txt){
 }
 function normalizar(d, nivelesPedidos){
   const out = {titulo: String(d.titulo||"Ficha de trabajo"), objetivo: String(d.objetivo||""), oa: String(d.oa||""), niveles: []};
+  if(Array.isArray(d.indicadores)) out.indicadores = d.indicadores.map(x=>String(x||"").trim()).filter(Boolean).slice(0, 8);
   let nv = Array.isArray(d.niveles) ? d.niveles : (Array.isArray(d.secciones) ? [{nivel:"esperado", secciones:d.secciones, instrucciones:d.instrucciones}] : []);
   nv.forEach((n, i)=>{
     let id = String(n.nivel||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -1527,14 +1583,14 @@ function normSec(s){
     case "texto": return Object.assign(base, {contenido:String(s.contenido||s.texto||"")});
     case "seleccion": case "seleccion multiple":
       base.tipo = "seleccion";
-      return Object.assign(base, {items: arr(s.items).map(it=>({pregunta:String(it.pregunta||""), opciones:arr(it.opciones).map(String), correcta: Math.max(0, parseInt(it.correcta,10)||0)}))});
+      return Object.assign(base, {items: arr(s.items).map(it=>Object.assign({pregunta:String(it.pregunta||""), opciones:arr(it.opciones).map(String), correcta: Math.max(0, parseInt(it.correcta,10)||0)}, it.ind ? {ind:String(it.ind)} : {}))});
     case "vf": case "verdadero o falso":
       base.tipo = "vf";
-      return Object.assign(base, {items: arr(s.items).map(it=>({afirmacion:String(it.afirmacion||it.texto||""), respuesta: it.respuesta === true || /^(v|true|verdadero)/i.test(String(it.respuesta))}))});
-    case "completar": return Object.assign(base, {banco: arr(s.banco).map(String), items: arr(s.items).map(it=>({texto:String(it.texto||""), respuesta:String(it.respuesta||"")}))});
+      return Object.assign(base, {items: arr(s.items).map(it=>Object.assign({afirmacion:String(it.afirmacion||it.texto||""), respuesta: it.respuesta === true || /^(v|true|verdadero)/i.test(String(it.respuesta))}, it.ind ? {ind:String(it.ind)} : {}))});
+    case "completar": return Object.assign(base, {banco: arr(s.banco).map(String), items: arr(s.items).map(it=>Object.assign({texto:String(it.texto||""), respuesta:String(it.respuesta||"")}, it.ind ? {ind:String(it.ind)} : {}))});
     case "unir": return Object.assign(base, {pares: arr(s.pares).map(p=>({a:String(p.a||""), b:String(p.b||"")}))});
     case "ordenar": return Object.assign(base, {items: arr(s.items).map(x=> typeof x === "string" ? x : String(x.texto||x.paso||""))});
-    case "abierta": return Object.assign(base, {items: arr(s.items).map(it=>({pregunta:String(it.pregunta||""), lineas: Math.min(10, Math.max(1, parseInt(it.lineas,10)||3)), respuesta:String(it.respuesta||"")}))});
+    case "abierta": return Object.assign(base, {items: arr(s.items).map(it=>Object.assign({pregunta:String(it.pregunta||""), lineas: Math.min(10, Math.max(1, parseInt(it.lineas,10)||3)), respuesta:String(it.respuesta||"")}, it.ind ? {ind:String(it.ind)} : {}))});
     case "sopa": case "sopa de letras": base.tipo = "sopa"; return Object.assign(base, {palabras: arr(s.palabras).map(String).filter(Boolean)});
     case "tabla": {
       const cols = arr(s.columnas).map(String);
@@ -1594,16 +1650,29 @@ function hojaHTML(ni, opts={}){
   h += `<div class="blk">${E("titulo", d.titulo, "div", "h-tit")}</div>`;
   h += `<div class="h-campos blk"><div>Nombre:</div><div class="medio">Curso:</div><div class="corto">Fecha:</div>${esPrueba?`<div class="corto">Puntaje: &nbsp;&nbsp;&nbsp;/${total||""}</div>`:""}</div>`;
   if(d.objetivo) h += `<div class="h-obj blk"><b>Objetivo${d.oa?` (${esc(d.oa)})`:""}:</b> ${E("objetivo", d.objetivo)}</div>`;
-  if(nv.instrucciones) h += `<div class="h-ins blk"><b>Instrucciones:</b> ${E(`niveles.${ni}.instrucciones`, nv.instrucciones)}</div>`;
+  const inds = esPrueba ? indicadoresVer(f) : [];
+  if(inds.length) h += `<div class="h-ind blk"><b>Indicadores de evaluación:</b><ul>${(d.indicadores||[]).map((x,k)=> String(x).trim() ? `<li>${E(`indicadores.${k}`, x)}</li>` : "").join("")}</ul></div>`;
+  if(esSimce(f)) h += `<div class="h-ins h-simce blk"><b>Instrucciones:</b> ${esc(textoSimce(f, nv))}</div>`;
+  else if(nv.instrucciones) h += `<div class="h-ins blk"><b>Instrucciones:</b> ${E(`niveles.${ni}.instrucciones`, nv.instrucciones)}</div>`;
   nv.secciones.forEach((s, si)=>{ h += seccionHTML(s, ni, si); });
   h += `</div>`;
+  if(conHojaResp(f, nv)) h += hojaRespHTML(f, nv, meta, opts);
   return h;
+}
+function hojaRespHTML(f, nv, meta, opts={}){
+  const q = preguntasNum(f, nv).filter(x=> x.tipo === "seleccion" || x.tipo === "vf");
+  const fila = (x)=> `<div class="hr-f"><b>${x.num}</b>${(x.tipo === "vf" ? ["V","F"] : LETM.slice(0, x.ops).split("")).map(l=>`<span>${l}</span>`).join("")}</div>`;
+  const col = Math.ceil(q.length / 3), cols = [q.slice(0,col), q.slice(col,2*col), q.slice(2*col)].filter(c=>c.length);
+  return `<div class="hoja hoja-resp ${opts.pdf?"pdf":""}">${cabecera(f, meta)}<div class="h-tit">Hoja de respuestas</div><div class="hr-sub">${esc(f.data.titulo)} · ${esc(f.cfg.asig)} · ${esc(f.cfg.curso)}</div>
+    <div class="h-campos"><div>Nombre:</div><div class="medio">Curso:</div><div class="corto">Fecha:</div></div>
+    <div class="hr-ej">Rellena completamente el círculo: <span class="hr-ok"></span> así sí &nbsp;&nbsp; <span class="hr-mal">✓</span> <span class="hr-mal">✕</span> así no. Usa lápiz grafito.</div>
+    <div class="hr-grid">${cols.map(c=>`<div>${c.map(fila).join("")}</div>`).join("")}</div></div>`;
 }
 function cabecera(f, meta, extra){
   return `<div class="h-cab blk">${ajustes.escudo?`<img src="icon-512.png" alt="">`:""}<div class="c1">${lineasEnc(f).map(esc).join("<br>")}</div><div class="ver">${extra || (meta?meta.pt:"")}</div></div>`;
 }
 function seccionHTML(s, ni, si){
-  const p = `niveles.${ni}.secciones.${si}`;
+  const p = `niveles.${ni}.secciones.${si}`, F_ = st.ficha, sim = esSimce(F_), o = inicioNum(F_, F_.data.niveles[ni], si);
   let h = `<div class="sec">`;
   h += `<div class="sec-t blk"><span>${ROM[si]||si+1}.</span>${E(p+".titulo", tituloSec(s))}${s.puntaje?`<span class="pts">(${s.puntaje} pts)</span>`:""}</div>`;
   if(s.consigna && s.tipo !== "dibujo") h += `<div class="sec-c">${E(p+".consigna", s.consigna)}</div>`;
@@ -1616,17 +1685,18 @@ function seccionHTML(s, ni, si){
     }
     case "seleccion":
       s.items.forEach((it, i)=>{
-        const largo = it.opciones.some(o=>o.length>34);
-        h += `<div class="it${nb(i)}"><span class="n">${i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="ops ${largo?"una":""}">` +
-          it.opciones.map((o,k)=>`<div class="op"><span class="l">${LET[k]}</span>${E(`${p}.items.${i}.opciones.${k}`, o)}</div>`).join("") + `</div></div>`;
+        const largo = sim || it.opciones.some(o=>o.length>34);
+        h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="ops ${largo?"una":""} ${sim?"simce":""}">` +
+          it.opciones.map((op,k)=>`<div class="op"><span class="l">${(sim ? LETM : LET)[k]}</span>${E(`${p}.items.${i}.opciones.${k}`, op)}</div>`).join("") + `</div></div>`;
       });
       break;
     case "vf":
-      s.items.forEach((it, i)=>{ h += `<div class="it vf${nb(i)}"><span class="caja">V / F</span><span><span class="n">${i+1}.</span>${E(`${p}.items.${i}.afirmacion`, it.afirmacion)}</span></div>`; });
+      s.items.forEach((it, i)=>{ h += sim ? `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.afirmacion`, it.afirmacion)} <span class="vf-sim">(V o F en tu hoja de respuestas)</span></div>`
+        : `<div class="it vf${nb(i)}"><span class="caja">V / F</span><span><span class="n">${i+1}.</span>${E(`${p}.items.${i}.afirmacion`, it.afirmacion)}</span></div>`; });
       break;
     case "completar":
       if(s.banco.length) h += `<div class="banco"><b>Palabras:</b>${s.banco.map((w,k)=>E(`${p}.banco.${k}`, w)).join("")}</div>`;
-      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${i+1}.</span>${conBlancos(`${p}.items.${i}.texto`, it.texto)}</div>`; });
+      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${conBlancos(`${p}.items.${i}.texto`, it.texto)}</div>`; });
       break;
     case "unir": {
       const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si));
@@ -1642,7 +1712,7 @@ function seccionHTML(s, ni, si){
       break;
     }
     case "abierta":
-      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="lineas">${"<div></div>".repeat(it.lineas)}</div></div>`; });
+      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="lineas">${"<div></div>".repeat(it.lineas)}</div></div>`; });
       break;
     case "sopa": {
       const sp = generarSopa(s.palabras, st.ficha.data.niveles[ni].nivel, semillaDe(ni, si));
@@ -1661,7 +1731,7 @@ function seccionHTML(s, ni, si){
   return h + `</div>`;
 }
 /* Título de sección sin "Ítem I:" repetido (la numeración romana ya la pone la hoja) */
-function tituloSec(s){ const t = String(s.titulo||"").replace(/^\s*(?:[ií]tem|parte|secci[oó]n|actividad)\s+(?:[ivxlc]+|\d+)\s*[:.\-–)]\s*/i, "").replace(/^\s*(?:[ivxlc]+|\d+)\s*[.)\-–]\s+/i, "").trim(); return t || tituloPorTipo(s.tipo); }
+function tituloSec(s){ if(s.tipo === "seleccion" && esSimce(st.ficha) && /encierra/i.test(String(s.titulo||"") || "encierra")) return "Selección múltiple"; const t = String(s.titulo||"").replace(/^\s*(?:[ií]tem|parte|secci[oó]n|actividad)\s+(?:[ivxlc]+|\d+)\s*[:.\-–)]\s*/i, "").replace(/^\s*(?:[ivxlc]+|\d+)\s*[.)\-–]\s+/i, "").trim(); return t || tituloPorTipo(s.tipo); }
 function tituloPorTipo(t){ return {texto:"Lee con atención", seleccion:"Encierra la alternativa correcta", vf:"Escribe V si es verdadero o F si es falso", completar:"Completa las oraciones", unir:"Une cada concepto con su definición", ordenar:"Ordena escribiendo 1, 2, 3…", abierta:"Responde", sopa:"Encuentra las palabras", tabla:"Registra tus datos", dibujo:"Dibuja"}[t] || ""; }
 
 function pautaHTML(opts={}){
@@ -1674,13 +1744,14 @@ function pautaHTML(opts={}){
     nv.secciones.forEach((s, si)=>{
       const p = `niveles.${ni}.secciones.${si}`;
       let r = "";
+      const o = inicioNum(f, nv, si), L_ = esSimce(f) ? LETM : LET;
       switch(s.tipo){
-        case "seleccion": r = s.items.map((it,i)=>`${i+1}) <span class="resp">${LET[it.correcta]||"?"}</span>`).join(" &nbsp; "); break;
-        case "vf": r = s.items.map((it,i)=>`${i+1}) <span class="resp">${it.respuesta?"V":"F"}</span>`).join(" &nbsp; "); break;
-        case "completar": r = s.items.map((it,i)=>`${i+1}) <span class="resp">${E(`${p}.items.${i}.respuesta`, it.respuesta)}</span>`).join(" &nbsp; "); break;
+        case "seleccion": r = s.items.map((it,i)=>`${o+i+1}) <span class="resp">${L_[it.correcta]||"?"}</span>`).join(" &nbsp; "); break;
+        case "vf": r = s.items.map((it,i)=>`${o+i+1}) <span class="resp">${it.respuesta?"V":"F"}</span>`).join(" &nbsp; "); break;
+        case "completar": r = s.items.map((it,i)=>`${o+i+1}) <span class="resp">${E(`${p}.items.${i}.respuesta`, it.respuesta)}</span>`).join(" &nbsp; "); break;
         case "unir": { const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si)); r = s.pares.map((pr,i)=>`${esc(pr.b)} → <span class="resp">${i+1}</span>`).join("<br>"); void orden; break; }
         case "ordenar": r = s.items.map((x,i)=>`<span class="resp">${i+1}</span> ${esc(x)}`).join("<br>"); break;
-        case "abierta": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta?`<span class="resp">${E(`${p}.items.${i}.respuesta`, it.respuesta)}</span>`:"Respuesta personal."}`).join("<br>"); break;
+        case "abierta": r = s.items.map((it,i)=>`${o+i+1}) ${it.respuesta?`<span class="resp">${E(`${p}.items.${i}.respuesta`, it.respuesta)}</span>`:"Respuesta personal."}`).join("<br>"); break;
         case "sopa": {
           const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const hl = new Set(sp.puestas.flatMap(x=>x.celdas));
           r = `<div class="sopa"><table>${sp.g.map((row,y)=>`<tr>${row.map((c,x)=>`<td class="${hl.has(y+","+x)?"hl":""}">${c}</td>`).join("")}</tr>`).join("")}</table></div>`; break;
@@ -1689,6 +1760,8 @@ function pautaHTML(opts={}){
       }
       h += `<div class="it blk"><b>${ROM[si]||si+1}. ${esc(s.titulo||tituloPorTipo(s.tipo))}</b><div style="margin:3px 0 0 14px">${r}</div></div>`;
     });
+    const q = preguntasNum(f, nv);
+    if(esPruebaF(f, nv) && q.some(x=>x.ind)) h += `<div class="blk"><div class="pauta-te">Tabla de especificaciones</div><table class="tabla te"><tr><th>N°</th><th>Respuesta</th><th>Indicador que evalúa</th></tr>${q.map(x=>`<tr><td>${x.num}</td><td>${esc(x.resp)}</td><td>${esc(x.ind || "—")}</td></tr>`).join("")}</table></div>`;
   });
   return h + `</div>`;
 }
@@ -1708,6 +1781,7 @@ function pintarHoja(){
   pintarTabs();
   const k = letraDe(st.ficha); $$("#segLetra button").forEach(b=> b.classList.toggle("on", +b.dataset.k === k));
   $(".letra-fila").style.display = st.tab === "pauta" ? "none" : "";
+  pintarPruebaFila();
   $("#escala").innerHTML = st.tab === "pauta" ? pautaHTML() : hojaHTML(st.tab);
   $$("#escala .ed").forEach(e=> e.contentEditable = document.body.classList.contains("editando") ? "true" : "false");
   ajustarEscala();
@@ -1730,6 +1804,42 @@ $("#escala").addEventListener("input", e=>{
   setPath(st.ficha.data, el.dataset.p, el.innerText.replace(/\n+$/,""));
   guardarFichaPronto();
 });
+function pintarPruebaFila(){
+  const f = st.ficha, z = $("#pruebaFila");
+  const es = f && (f.cfg.plantilla === "evaluacion" || f.data.niveles.some(nv=> nv.secciones.some(s=>s.puntaje)));
+  if(!es || st.tab === "pauta"){ z.innerHTML = ""; return; }
+  const hayInd = (f.data.indicadores||[]).some(x=>String(x).trim()), nv = f.data.niveles[st.tab] || f.data.niveles[0];
+  const soloAlt = preguntasNum(f, nv).length && preguntasNum(f, nv).every(q=> q.tipo === "seleccion");
+  z.innerHTML = `<button class="pf-op ${esSimce(f)?"on":""}" data-pf="simce">${ico(esSimce(f)?"circle-check":"circle")}<span><b>Estilo SIMCE</b><small>Alternativas A–D y hoja de respuestas</small></span></button>
+    <button class="pf-op ${hayInd && f.cfg.verInd !== false?"on":""}" data-pf="ind">${ico(hayInd && f.cfg.verInd !== false?"circle-check":"circle")}<span><b>Indicadores</b><small>${hayInd ? "En la identificación" : "Agregar indicadores"}</small></span></button>
+    ${esSimce(f) && soloAlt ? `<button class="btn sec full" data-pf="corregir" style="grid-column:1/-1">${ico("scan-line")} Corregir con la cámara</button>` : ""}`;
+}
+$("#pruebaFila").addEventListener("click", e=>{
+  const b = e.target.closest("[data-pf]"), f = st.ficha; if(!b || !f) return;
+  const k = b.dataset.pf;
+  if(k === "simce"){ f.cfg.simce = !esSimce(f); guardarFicha(); pintarHoja(); toast(f.cfg.simce ? "Estilo SIMCE: numeración seguida, alternativas A–D y hoja de respuestas al final" : "Formato normal", 3200); return; }
+  if(k === "ind"){
+    if(!(f.data.indicadores||[]).some(x=>String(x).trim())){ editarIndicadores(f); return; }
+    f.cfg.verInd = f.cfg.verInd === false; guardarFicha(); pintarHoja(); return; }
+  if(k === "corregir") pruebaAlCorrector(f);
+});
+async function editarIndicadores(f){
+  let sugeridos = [];
+  try{ const cods = String(f.data.oa||"").split(/\s*,\s*/).filter(Boolean), d = await curriculo(f.cfg.asig), nv = d && d.niveles[nivelDeCurso(f.cfg.curso)];
+    if(nv) sugeridos = nv.oas.filter(o=> cods.includes(o.c)).flatMap(o=> o.i||[]); }catch(e){}
+  const txt = prompt("Indicadores de evaluación de esta prueba (uno por línea)" + (sugeridos.length ? ". Te dejo los del OA; borra los que no evalúas:" : ":"), sugeridos.join("\n"));
+  if(txt === null) return;
+  f.data.indicadores = txt.split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0, 8); f.cfg.verInd = true; guardarFicha(); pintarHoja();
+}
+/* Pasa la pauta de una prueba SIMCE al Corrector con cámara */
+function pruebaAlCorrector(f){
+  const nv = f.data.niveles[st.tab] || f.data.niveles[0], q = preguntasNum(f, nv);
+  const n = nivelDeCurso(f.cfg.curso), cid = n ? "c" + n : K.curso;
+  const pr = {id:"pr" + uid(), t:Date.now(), curso:cid, nom:f.data.titulo + (f.data.niveles.length > 1 ? " · " + NIVELES.find(x=>x.id===nv.nivel).nom : ""), n:q.length, alt:Math.max(3, ...q.map(x=>x.ops)), pauta:q.map(x=>x.resp), exig:60, res:{}};
+  (K.kit.corrector = K.kit.corrector || []).push(pr); guardarKit();
+  K.curso = cid; abrirHerramienta("corrector"); setTimeout(()=>{ const b = document.querySelector(`#herrBody [data-p="${pr.id}"], [data-p="${pr.id}"]`); if(b) b.click(); }, 150);
+  toast("Pauta lista en el Corrector: fotografía las hojas de respuestas", 3500);
+}
 $("#segLetra").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b || !st.ficha) return;
   st.ficha.cfg.letra = +b.dataset.k; guardarFicha(); pintarHoja(); });
 $("#btnEditar").onclick = ()=>{ document.body.classList.toggle("editando"); pintarHoja(); if(document.body.classList.contains("editando")) toast("Toca un texto para cambiarlo"); };
@@ -1748,17 +1858,19 @@ function guardarFichaPronto(){ clearTimeout(guardarFichaPronto._t); guardarFicha
 /* ---------- Crear ---------- */
 function leerCfg(){
   return {origen:st.origen, plantilla:st.plantilla, tipos: CON_TIPOS.includes(st.plantilla) ? st.tipos.slice() : [], asig:$("#selAsig").value, curso:$("#selCurso").value, tema:$("#txtTema").value.trim(),
-    cant:$("#selCant").value, tiempo:$("#selTiempo").value, niveles:st.niveles.slice(), pauta:$("#chkPauta").checked, oas:(st.oas||[]).slice()};
+    cant:$("#selCant").value, tiempo:$("#selTiempo").value, niveles:st.niveles.slice(), pauta:$("#chkPauta").checked, oas:(st.oas||[]).slice(),
+    simce: st.plantilla === "evaluacion" && !!st.simce, verInd: true};
 }
 $("#btnCrear").onclick = async ()=>{
   const cfg = leerCfg();
   if(cfg.origen === "foto" && !st.foto){ toast("Primero elige la foto de la ficha"); return; }
   if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length){ toast("Escribe el tema o elige un OA del programa"); $("#txtTema").focus(); return; }
-  LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:cfg.niveles, tipos:st.tipos});
+  LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:cfg.niveles, tipos:st.tipos, simce:!!st.simce});
   const prompt = construirPrompt(cfg);
   const recibir = (txt)=>{
     const data = normalizar(extraerJSON(txt), cfg.niveles);
     if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
+    completarPrueba(data, cfg);
     const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
     st.ficha = f; guardarFicha(); abrirFicha(f);
     toast("¡Ficha lista!");
@@ -1971,6 +2083,7 @@ async function crearPDF(partes){
     return h * kL;
   }
   function seccionPDF(s, ni, si, nivel){
+    const sim = esSimce(f), o = inicioNum(f, d.niveles[ni], si), num = (i)=>({text:`${o+i+1}. `, bold:true});
     const cabSec = {text:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, color:AZUL, fontSize:12}, s.puntaje ? {text:`   (${s.puntaje} pts)`, fontSize:9, color:"#555"} : ""], margin:[0,10,0,3]};
     const inicio = [cabSec]; if(s.consigna && s.tipo !== "dibujo") inicio.push({text:s.consigna, fontSize:10, color:"#333", margin:[0,0,0,4]});
     const items = []; // cada uno queda entero en su página
@@ -1980,12 +2093,13 @@ async function crearPDF(partes){
           layout:{hLineWidth:()=>0.7, vLineWidth:()=>0.7, hLineColor:()=>"#c9d6de", vLineColor:()=>"#c9d6de", fillColor:()=>"#fbfdfe", paddingLeft:()=>9, paddingRight:()=>9, paddingTop:()=>7, paddingBottom:()=>3}, margin:[0,0,0,4]});
         break;
       case "seleccion": s.items.forEach((it, i)=>{
-        const largo = it.opciones.some(o=>o.length>34);
-        const ops = it.opciones.map((o,k)=>({text:[{text:`${LET[k]}) `, bold:true}, o], margin:[0,1,0,1]}));
+        const largo = sim || it.opciones.some(o=>o.length>34);
+        const ops = it.opciones.map((op,k)=>({text:[{text: sim ? `${LETM[k]}.   ` : `${LET[k]}) `, bold:true}, op], margin:[0, sim ? 2 : 1, 0, sim ? 2 : 1]}));
         const filas = []; if(largo) ops.forEach(o=>filas.push([o])); else for(let k=0;k<ops.length;k+=2) filas.push([ops[k], ops[k+1] || ""]);
         items.push({stack:[{text:[num(i), it.pregunta]}, {table:{widths: largo ? ["*"] : ["*","*"], body:filas}, layout:sinBordes, margin:[16,2,0,0]}], margin:[0,0,0,7]});
       }); break;
-      case "vf": s.items.forEach((it, i)=> items.push({columns:[
+      case "vf": if(sim){ s.items.forEach((it, i)=> items.push({text:[num(i), it.afirmacion, {text:"  (V o F en tu hoja de respuestas)", fontSize:8.5, color:"#666"}], margin:[0,0,0,7]})); break; }
+        s.items.forEach((it, i)=> items.push({columns:[
           {width:30, canvas:[{type:"rect", x:0, y:0, w:24, h:15, r:2, lineWidth:0.9, lineColor:"#333"}]},
           {width:"*", text:[num(i), it.afirmacion], margin:[0,1,0,0]}], columnGap:4, margin:[0,0,0,7]})); break;
       case "completar":
@@ -2022,7 +2136,7 @@ async function crearPDF(partes){
     }
     // una sección corta va entera en la misma página; una larga se corta entre preguntas,
     // nunca dentro de una pregunta y nunca dejando el título solo al final de la hoja
-    if(altoSeccion(s) <= 430) return [{stack: inicio.concat(items), unbreakable: true}];
+    if(altoSeccion(s) <= 430 && !(sim && s.tipo === "seleccion")) return [{stack: inicio.concat(items), unbreakable: true}];
     const out = [{stack: inicio.concat(items.length ? [items[0]] : []), unbreakable: true}];
     items.slice(1).forEach(x=> out.push({stack:[x], unbreakable: true}));
     return out;
@@ -2034,10 +2148,23 @@ async function crearPDF(partes){
     const out = [cab(meta.pt.length), titulo(d.titulo), campos(esPrueba, total)];
     if(d.objetivo) out.push({table:{widths:["*"], body:[[{text:[{text:"Objetivo" + (d.oa ? ` (${d.oa})` : "") + ": ", bold:true}, d.objetivo], fontSize:9.5}]]},
       layout:{hLineWidth:()=>0, vLineWidth:(i)=> i === 0 ? 3 : 0, vLineColor:()=>CELESTE, fillColor:()=>"#eef5fa", paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>4, paddingBottom:()=>4}, margin:[0,0,0,6]});
-    if(nv.instrucciones) out.push({text:[{text:"Instrucciones: ", bold:true}, nv.instrucciones], fontSize:10, margin:[0,0,0,4]});
+    const inds = esPrueba ? indicadoresVer(f) : [];
+    if(inds.length) out.push({stack:[{text:"Indicadores de evaluación:", bold:true, fontSize:9.5, margin:[0,0,0,2]}, {ul:inds.map(x=>({text:x, fontSize:9})), margin:[4,0,0,0]}], margin:[0,0,0,6]});
+    if(esSimce(f)) out.push({table:{widths:["*"], body:[[{text:[{text:"Instrucciones: ", bold:true}, textoSimce(f, nv)], fontSize:9.5}]]}, layout:{hLineWidth:()=>0.8, vLineWidth:()=>0.8, hLineColor:()=>"#555", vLineColor:()=>"#555", paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>5, paddingBottom:()=>5}, margin:[0,0,0,6]});
+    else if(nv.instrucciones) out.push({text:[{text:"Instrucciones: ", bold:true}, nv.instrucciones], fontSize:10, margin:[0,0,0,4]});
     nv.secciones.forEach((s, si)=> seccionPDF(s, ni, si, nv.nivel).forEach(x=>out.push(x)));
-    if(kL === 1) return out;
-    return [out[0], {stack: out.slice(1).map(agrandar), fontSize: Math.round(11 * kL * 10) / 10}];
+    const res = kL === 1 ? out : [out[0], {stack: out.slice(1).map(agrandar), fontSize: Math.round(11 * kL * 10) / 10}];
+    if(conHojaResp(f, nv)) hojaRespPDF(nv, meta).forEach((x, k)=> res.push(k === 0 ? Object.assign(x, {pageBreak:"before"}) : x));
+    return res;
+  }
+  function hojaRespPDF(nv, meta){
+    const q = preguntasNum(f, nv).filter(x=> x.tipo === "seleccion" || x.tipo === "vf");
+    const circ = (l)=>({stack:[{canvas:[{type:"ellipse", x:9.5, y:9.5, r1:8.5, r2:8.5, lineWidth:1.1, lineColor:"#222"}]}, {text:l, bold:true, fontSize:8.5, color:"#333", alignment:"center", width:19, relativePosition:{x:0, y:-13.8}}], width:19});
+    const fila = (x)=>({columns:[{text:String(x.num), bold:true, width:22, alignment:"right", margin:[0,3,6,0]}].concat((x.tipo === "vf" ? ["V","F"] : LETM.slice(0, x.ops).split("")).map(circ)), columnGap:5, margin:[0,0,0,5]});
+    const col = Math.ceil(q.length / 3), cols = [q.slice(0,col), q.slice(col,2*col), q.slice(2*col)].filter(c=>c.length);
+    return [cab(meta.pt.length), titulo("Hoja de respuestas"), {text:`${d.titulo} · ${f.cfg.asig} · ${f.cfg.curso}`, fontSize:9.5, color:"#555", alignment:"center", margin:[0,-4,0,8]}, campos(false, 0),
+      {text:[{text:"Rellena completamente el círculo de tu respuesta. ", bold:true}, "No marques con visto ni con cruz. Usa lápiz grafito y, si te equivocas, borra bien."], fontSize:9.5, margin:[0,0,0,12]},
+      {columns: cols.map(c=>({width:"*", stack:c.map(fila)})), columnGap:16}];
   }
   function pautaPDF(){
     const out = [cab("PAUTA"), titulo("Pauta: " + d.titulo)];
@@ -2046,14 +2173,14 @@ async function crearPDF(partes){
       out.push({text:meta.nom, bold:true, fontSize:13, color:AZUL, margin:[0,10,0,4]});
       out.push({canvas:[{type:"line", x1:0, y1:0, x2:ANCHO, y2:0, lineWidth:0.6, lineColor:"#ccc"}], margin:[0,0,0,4]});
       nv.secciones.forEach((s, si)=>{
-        let r = null;
+        let r = null; const o = inicioNum(f, nv, si), L_ = esSimce(f) ? LETM : LET;
         switch(s.tipo){
-          case "seleccion": r = [s.items.map((it,i)=>`${i+1}) ${LET[it.correcta]||"?"}`).join("     ")]; break;
-          case "vf": r = [s.items.map((it,i)=>`${i+1}) ${it.respuesta?"V":"F"}`).join("     ")]; break;
-          case "completar": r = [s.items.map((it,i)=>`${i+1}) ${it.respuesta}`).join("     ")]; break;
+          case "seleccion": r = [s.items.map((it,i)=>`${o+i+1}) ${L_[it.correcta]||"?"}`).join("     ")]; break;
+          case "vf": r = [s.items.map((it,i)=>`${o+i+1}) ${it.respuesta?"V":"F"}`).join("     ")]; break;
+          case "completar": r = [s.items.map((it,i)=>`${o+i+1}) ${it.respuesta}`).join("     ")]; break;
           case "unir": r = s.pares.map((pr,i)=>`${pr.b}  =  ${i+1}`); break;
           case "ordenar": r = s.items.map((x,i)=>`${i+1}. ${x}`); break;
-          case "abierta": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta || "Respuesta personal."}`); break;
+          case "abierta": r = s.items.map((it,i)=>`${o+i+1}) ${it.respuesta || "Respuesta personal."}`); break;
           case "sopa": {
             const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const hl = new Set(sp.puestas.flatMap(x=>x.celdas)); const lado = Math.min(16, Math.floor(300 / sp.g.length));
             out.push({stack:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, margin:[0,6,0,3]},
@@ -2065,6 +2192,9 @@ async function crearPDF(partes){
         if(r == null) return;
         out.push({stack:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, margin:[0,6,0,2]}].concat(r.map(l=>({text:l, color:"#1e6b49", margin:[14,0,0,2]}))), unbreakable:true});
       });
+      const q = preguntasNum(f, nv);
+      if(esPruebaF(f, nv) && q.some(x=>x.ind)) out.push({stack:[{text:"Tabla de especificaciones", bold:true, color:AZUL, margin:[0,10,0,4]},
+        {table:{headerRows:1, widths:[26, 90, "*"], body:[[{text:"N°", bold:true, fillColor:"#e4f0f8"}, {text:"Respuesta", bold:true, fillColor:"#e4f0f8"}, {text:"Indicador que evalúa", bold:true, fillColor:"#e4f0f8"}]].concat(q.map(x=>[String(x.num), String(x.resp), x.ind || "—"]))}, layout:bordeGris, fontSize:9}]});
     });
     return out;
   }
@@ -2145,20 +2275,25 @@ async function crearWord(partes){
     const out = encabezado.concat([titulo(d.titulo),
       P(T("Nombre: ______________________________   Curso: ________   Fecha: ________" + (esPrueba ? `   Puntaje: ____/${total||""}` : ""), {size:20}), {spacing:{after:160}})]);
     if(d.objetivo) out.push(P([T("Objetivo" + (d.oa ? ` (${d.oa})` : "") + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], {shading:{fill:"EEF5FA", type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:"1F7FB0", space:6}}, spacing:{after:120}}));
-    if(nv.instrucciones) out.push(P([T("Instrucciones: ", {bold:true}), T(nv.instrucciones)], {spacing:{after:160}}));
+    const inds = esPrueba ? indicadoresVer(f) : [];
+    if(inds.length){ out.push(P(T("Indicadores de evaluación:", {bold:true, size:20}), {spacing:{after:40}})); inds.forEach(x=> out.push(P(T("• " + x, {size:19}), {indent:{left:300}, spacing:{after:20}}))); out.push(P(T(""), {spacing:{after:80}})); }
+    const sim = esSimce(f);
+    if(sim) out.push(P([T("Instrucciones: ", {bold:true}), T(textoSimce(f, nv))], {border:{top:{style:D.BorderStyle.SINGLE,size:6,color:"555555",space:4}, bottom:{style:D.BorderStyle.SINGLE,size:6,color:"555555",space:4}, left:{style:D.BorderStyle.SINGLE,size:6,color:"555555",space:4}, right:{style:D.BorderStyle.SINGLE,size:6,color:"555555",space:4}}, spacing:{after:160}}));
+    else if(nv.instrucciones) out.push(P([T("Instrucciones: ", {bold:true}), T(nv.instrucciones)], {spacing:{after:160}}));
     nv.secciones.forEach((s, si)=>{
+      const o = inicioNum(f, nv, si);
       out.push(P([T(`${ROM[si]||si+1}. ${tituloSec(s)}`, {bold:true, color:AZUL, size:23}), T(s.puntaje ? `   (${s.puntaje} pts)` : "", {size:20, color:"555555"})], {spacing:{before:240, after:80}, keepNext:true}));
       if(s.consigna) out.push(P(T(s.consigna, {size:21, color:"333333"}), {keepNext:true}));
       switch(s.tipo){
         case "texto": s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).forEach(x=> out.push(P(T(x), {alignment:D.AlignmentType.JUSTIFIED, spacing:{after:120}}))); break;
-        case "seleccion": s.items.forEach((it,i)=>{ out.push(P([T(`${i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); it.opciones.forEach((o,k)=> out.push(P(T(`${LET[k]}) ${o}`), {indent:{left:500}, spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
-        case "vf": s.items.forEach((it,i)=> out.push(P([T("____  ", {bold:true}), T(`${i+1}. `, {bold:true}), T(it.afirmacion)]))); break;
+        case "seleccion": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); it.opciones.forEach((op,k)=> out.push(P(T(sim ? `${LETM[k]}.   ${op}` : `${LET[k]}) ${op}`), {indent:{left:500}, spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
+        case "vf": s.items.forEach((it,i)=> out.push(sim ? P([T(`${o+i+1}. `, {bold:true}), T(it.afirmacion), T("  (V o F en tu hoja de respuestas)", {size:17, color:"666666"})]) : P([T("____  ", {bold:true}), T(`${i+1}. `, {bold:true}), T(it.afirmacion)]))); break;
         case "completar":
           if(s.banco.length) out.push(P([T("Palabras: ", {bold:true, color:"1F7FB0"}), T(s.banco.join("     "))], {border:{top:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, bottom:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, left:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, right:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}}, spacing:{after:160}}));
-          s.items.forEach((it,i)=> out.push(P([T(`${i+1}. `, {bold:true}), T(it.texto.replace(/_{2,}/g, "______________"))], {spacing:{after:120}}))); break;
+          s.items.forEach((it,i)=> out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.texto.replace(/_{2,}/g, "______________"))], {spacing:{after:120}}))); break;
         case "unir": { const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si)); out.push(tablaSimple(s.pares.map((pr,i)=> [`${i+1}. ${pr.a}`, `(____) ${s.pares[orden[i]].b}`]), false)); break; }
         case "ordenar": { const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si)); orden.forEach(j=> out.push(P([T("(____)  ", {bold:true}), T(s.items[j])]))); break; }
-        case "abierta": s.items.forEach((it,i)=>{ out.push(P([T(`${i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
+        case "abierta": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
         case "sopa": {
           const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const lado = Math.min(520, Math.floor(ANCHO*0.7 / sp.g.length));
           out.push(new D.Table({width:{size:lado*sp.g.length, type:D.WidthType.DXA}, columnWidths:Array(sp.g.length).fill(lado), layout:D.TableLayoutType.FIXED, rows: sp.g.map(r=> new D.TableRow({height:{value:lado, rule:D.HeightRule.EXACT}, children: r.map(c=> new D.TableCell({borders:{top:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},bottom:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},left:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},right:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"}},
@@ -2170,6 +2305,18 @@ async function crearWord(partes){
         case "dibujo": out.push(new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows:[new D.TableRow({height:{value:3400, rule:D.HeightRule.EXACT}, children:[new D.TableCell({borders:bordes, children:[P(T(""))]})]})]})); break;
       }
     });
+    if(conHojaResp(f, nv)){ // hoja de respuestas en página aparte
+      const q = preguntasNum(f, nv).filter(x=> x.tipo === "seleccion" || x.tipo === "vf");
+      out.push(new D.Paragraph({children:[], pageBreakBefore:true}));
+      kL = 1; cab(meta.pt).forEach(x=> out.push(x));
+      out.push(titulo("Hoja de respuestas"));
+      out.push(P(T(`${d.titulo} · ${f.cfg.asig} · ${f.cfg.curso}`, {size:19, color:"555555"}), {alignment:D.AlignmentType.CENTER, spacing:{after:120}}));
+      out.push(P(T("Nombre: ______________________________   Curso: ________   Fecha: ________", {size:20}), {spacing:{after:160}}));
+      out.push(P([T("Rellena completamente el círculo de tu respuesta. ", {bold:true, size:19}), T("No marques con visto ni con cruz. Usa lápiz grafito.", {size:19})], {spacing:{after:200}}));
+      const col = Math.ceil(q.length / 3), cols = [q.slice(0,col), q.slice(col,2*col), q.slice(2*col)];
+      const filas = Array.from({length:col}, (_,r)=> cols.map(c=> c[r] ? `${c[r].num}.   ` + (c[r].tipo === "vf" ? ["V","F"] : LETM.slice(0, c[r].ops).split("")).map(l=>`(${l})`).join("  ") : ""));
+      out.push(tablaSimple(filas, false));
+    }
     return out;
   }
   function bloquePauta(){
@@ -2179,20 +2326,22 @@ async function crearWord(partes){
       const meta = NIVELES.find(n=>n.id===nv.nivel);
       out.push(P(T(`${meta.pt} ${meta.nom}`, {bold:true, size:26, color:AZUL}), {spacing:{before:240, after:80}, border:{bottom:{style:D.BorderStyle.SINGLE,size:4,color:"CCCCCC",space:2}}}));
       nv.secciones.forEach((s, si)=>{
-        let r = null;
+        let r = null; const o = inicioNum(f, nv, si), L_ = esSimce(f) ? LETM : LET;
         switch(s.tipo){
-          case "seleccion": r = s.items.map((it,i)=>`${i+1}) ${LET[it.correcta]||"?"}`).join("    "); break;
-          case "vf": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta?"V":"F"}`).join("    "); break;
-          case "completar": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta}`).join("    "); break;
+          case "seleccion": r = s.items.map((it,i)=>`${o+i+1}) ${L_[it.correcta]||"?"}`).join("    "); break;
+          case "vf": r = s.items.map((it,i)=>`${o+i+1}) ${it.respuesta?"V":"F"}`).join("    "); break;
+          case "completar": r = s.items.map((it,i)=>`${o+i+1}) ${it.respuesta}`).join("    "); break;
           case "unir": r = s.pares.map((pr,i)=>`${pr.b} → ${i+1}`).join("\n"); break;
           case "ordenar": r = s.items.map((x,i)=>`${i+1}. ${x}`).join("\n"); break;
-          case "abierta": r = s.items.map((it,i)=>`${i+1}) ${it.respuesta || "Respuesta personal."}`).join("\n"); break;
+          case "abierta": r = s.items.map((it,i)=>`${o+i+1}) ${it.respuesta || "Respuesta personal."}`).join("\n"); break;
           case "sopa": r = s.palabras.join(" · "); break;
         }
         if(r == null) return;
         out.push(P(T(`${ROM[si]||si+1}. ${tituloSec(s)}`, {bold:true}), {spacing:{before:120, after:40}}));
         r.split("\n").forEach(l=> out.push(P(T(l, {color:"1E6B49"}), {indent:{left:300}, spacing:{after:40}})));
       });
+      const q = preguntasNum(f, nv);
+      if(esPruebaF(f, nv) && q.some(x=>x.ind)){ out.push(P(T("Tabla de especificaciones", {bold:true, color:AZUL}), {spacing:{before:200, after:80}})); out.push(tablaSimple([["N°","Respuesta","Indicador que evalúa"]].concat(q.map(x=>[String(x.num), String(x.resp), x.ind || "—"])), true)); }
     });
     return out;
   }
@@ -3396,15 +3545,24 @@ async function pedirIA_(prompts, foto, pend, alAvance){
   return Promise.all(prompts.map(async p=>{ const t = await llamarGemini(p, foto); listas++; if(alAvance) alAvance(listas); return t; }));
 }
 /* Arma la ficha con las respuestas (una por versión, o una sola con todas) */
+/* Si el profesor eligió indicadores del OA, esos son los indicadores evaluados de la prueba */
+function completarPrueba(data, cfg){
+  if(cfg.plantilla !== "evaluacion") return data;
+  const elegidos = (cfg.oas||[]).filter(o=> o.elegidos && (o.i||[]).length).flatMap(o=> o.i);
+  if(elegidos.length) data.indicadores = elegidos.slice(0, 8);
+  else if(!(data.indicadores||[]).length){ const de = Array.from(new Set(data.niveles.flatMap(nv=> nv.secciones.flatMap(s=> (s.items||[]).map(it=> it && it.ind).filter(Boolean))))); if(de.length) data.indicadores = de.slice(0, 8); }
+  return data;
+}
 function fichaDesdeRespuestas(cfg, textos){
   let data;
   if(textos.length === 1) data = normalizar(extraerJSON(textos[0]), cfg.niveles);
   else {
     const res = textos.map((t, i)=>{ const nv = cfg.niveles[i]; const d = normalizar(extraerJSON(t), [nv]); const v = d.niveles[0]; v.nivel = nv; return {d, v}; });
     const base = (res[cfg.niveles.indexOf("esperado")] || res[0]).d;
-    data = {titulo:base.titulo, objetivo:base.objetivo, oa:base.oa, niveles:res.map(x=>x.v)};
+    data = {titulo:base.titulo, objetivo:base.objetivo, oa:base.oa, indicadores:base.indicadores, niveles:res.map(x=>x.v)};
   }
   if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
+  completarPrueba(data, cfg);
   const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
   st.ficha = f; guardarFicha(); abrirFicha(f); toast("¡Ficha lista!");
 }
