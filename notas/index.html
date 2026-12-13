@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.3.0";
+const VERSION_APP = "2.3.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -626,6 +626,45 @@ function claveGemini() {
    En el iPhone la memoria para dibujar fotos es poca: la foto se dibuja una
    sola vez, los recortes salen de ese dibujo y cada lienzo se suelta apenas
    se usa. Si no, Safari a veces descarta la foto y hay que elegirla de nuevo. */
+/* ---------- Notas más claras ----------
+   Se empareja la luz de la foto (sombras, reflejo del plástico) dejando el papel
+   blanco, y se oscurece la tinta y el lápiz para que cada nota se lea nítida. */
+function realzarFoto(canvas) {
+  try {
+    const W = canvas.width, H = canvas.height;
+    /* Fondo: el papel visto de lejos, sin la tinta (se toma lo más claro de cada zona). */
+    const k = 1 / 12, w = Math.max(8, Math.round(W * k)), h = Math.max(8, Math.round(H * k));
+    const chico = document.createElement("canvas"); chico.width = w; chico.height = h;
+    const cc = chico.getContext("2d"); cc.drawImage(canvas, 0, 0, w, h);
+    const max = document.createElement("canvas"); max.width = w; max.height = h;
+    const cm = max.getContext("2d"); cm.drawImage(chico, 0, 0);
+    cm.globalCompositeOperation = "lighten";
+    for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [2, 2], [-2, 2], [2, -2]]) cm.drawImage(chico, dx, dy);
+    cm.globalCompositeOperation = "source-over";
+    const fondo = document.createElement("canvas"); fondo.width = W; fondo.height = H;
+    const cf = fondo.getContext("2d"); cf.imageSmoothingEnabled = true; cf.imageSmoothingQuality = "high";
+    cf.filter = "blur(2px)"; cf.drawImage(max, 0, 0, W, H); cf.filter = "none";
+    chico.width = chico.height = max.width = max.height = 0;
+    const ctx = canvas.getContext("2d");
+    /* Por franjas horizontales para no ocupar tanta memoria en el iPhone. */
+    const paso = Math.max(64, Math.floor(4e6 / W));
+    const curva = new Uint8ClampedArray(256);
+    for (let v = 0; v < 256; v++) curva[v] = Math.round(255 * Math.pow(v / 255, 2.3));
+    for (let y0 = 0; y0 < H; y0 += paso) {
+      const hh = Math.min(paso, H - y0);
+      const img = ctx.getImageData(0, y0, W, hh), f = cf.getImageData(0, y0, W, hh).data, d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        for (let c = 0; c < 3; c++) {
+          const b = Math.max(40, f[i + c]);
+          d[i + c] = curva[Math.min(255, Math.round((d[i + c] * 255) / b))];
+        }
+      }
+      ctx.putImageData(img, 0, y0);
+    }
+    fondo.width = fondo.height = 0;
+  } catch { /* si algo falla, la foto queda como estaba */ }
+  return canvas;
+}
 /* ---------- Seguir la línea de cada fila ----------
    Con la foto inclinada o el libro curvo, las filas no van derechas: la nota de
    la derecha puede quedar a la altura del nombre de abajo. Aquí se mide la
@@ -841,7 +880,7 @@ function marcarFilas(base) {
       for (let i = 0; i + 1 < a.Y.length; i++) {
         const arriba = camino(i), abajo = camino(i + 1).reverse();
         cx.beginPath(); [...arriba, ...abajo].forEach(([x, y], t) => (t ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.closePath();
-        cx.fillStyle = i % 2 ? "rgba(255,200,0,0.20)" : "rgba(0,150,255,0.14)"; cx.fill();
+        cx.fillStyle = i % 2 ? "rgba(255,200,0,0.16)" : "rgba(0,150,255,0.11)"; cx.fill();
       }
       const fs = Math.max(10, Math.round(a.per * s * 0.5));
       cx.font = `bold ${fs}px sans-serif`; cx.textBaseline = "middle";
@@ -873,7 +912,8 @@ function fotoParaLeer(file) {
         base.width = Math.round(img.naturalWidth * k0); base.height = Math.round(img.naturalHeight * k0);
         base.getContext("2d").drawImage(img, 0, 0, base.width, base.height);
         URL.revokeObjectURL(url); img.src = "";
-        /* Se endereza la foto y se marca cada fila siguiendo su línea. */
+        /* Notas más nítidas; luego se endereza la foto y se marca cada fila siguiendo su línea. */
+        realzarFoto(base);
         const marca = marcarFilas(base);
         const lienzo = marca.canvas;
         if (lienzo !== base) base.width = base.height = 0;
