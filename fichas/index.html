@@ -1118,7 +1118,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.23.2";
+const VERSION_APP = "2.23.3";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1204,7 +1204,9 @@ const LETM = "ABCDEFGH";
 const NUMERADOS = ["seleccion","vf","completar","abierta"];
 const esSimce = (f)=> !!(f && f.cfg && f.cfg.simce);
 const esPruebaF = (f, nv)=> f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
-const indicadoresVer = (f)=> f.cfg.verInd === false ? [] : (f.data.indicadores||[]).map(x=>String(x).trim()).filter(Boolean);
+/* Un indicador válido se redacta en presente y tercera persona plural ("Describen…", "Identifican…"); se descartan fragmentos del OA ("describiendo…") */
+const indValido = (x)=>{ x = String(x||"").trim(); if(!x || !/^[A-ZÁÉÍÓÚÑ]/.test(x)) return false; const w = x.split(/\s+/)[0].replace(/[,;:]$/,"").toLowerCase(); return !/(ando|iendo|yendo)$/.test(w) && !/(ar|er|ir)$/.test(w); };
+const indicadoresVer = (f)=> f.cfg.verInd === false ? [] : (f.data.indicadores||[]).map(x=>String(x).trim()).filter(indValido);
 function inicioNum(f, nv, si){ if(!esSimce(f)) return 0; let n = 0; for(let k=0;k<si;k++){ const s = nv.secciones[k]; if(NUMERADOS.includes(s.tipo)) n += s.items.length; } return n; }
 /* Lista de preguntas numeradas de una versión: número, tipo, respuesta e indicador (para la hoja de respuestas y la tabla de especificaciones) */
 function preguntasNum(f, nv){
@@ -1237,7 +1239,7 @@ const CURR_ARCH = {"Educación Física y Salud":"educacion_fisica_salud","Lengua
 const CURR = {};
 async function curriculo(asig){
   const a = CURR_ARCH[asig]; if(!a) return null;
-  if(!CURR[a]){ const r = await fetch("curriculo/" + a + ".json"); if(!r.ok) throw new Error("No se pudo cargar el programa de " + asig); CURR[a] = await r.json(); }
+  if(!CURR[a]){ const r = await fetch("curriculo/" + a + ".json?v=" + VERSION_APP); if(!r.ok) throw new Error("No se pudo cargar el programa de " + asig); CURR[a] = await r.json(); }
   return CURR[a];
 }
 const nivelDeCurso = (c)=>{ const m = String(c||"").match(/^(\d)° básico/); return m ? m[1] : null; };
@@ -1496,7 +1498,7 @@ Ticket de salida: agrega en el JSON raíz "ticket": {"items":[{"q":"pregunta bre
 Objetivo de la clase escrito por el profesor (cópialo textual en "objetivo" y alinea TODAS las actividades a él): ${cfg.objetivo}
 `;
   if(cfg.plantilla === "evaluacion") t += `
-Indicadores evaluados: agrega en el JSON raíz "indicadores": la lista (de 2 a 6) de indicadores de evaluación que mide esta prueba${cfg.oas && cfg.oas.length ? ", copiados del programa" : ", redactados como en los Programas de Estudio"}. En cada ítem de "seleccion", "vf", "completar" y "abierta" agrega "ind": el texto exacto del indicador que evalúa ese ítem (uno de la lista).
+Indicadores evaluados: agrega en el JSON raíz "indicadores": la lista (de 2 a 6) de indicadores de evaluación que mide esta prueba${cfg.oas && cfg.oas.length ? ", copiados del programa" : ", redactados como en los Programas de Estudio"}. Cada indicador va en presente y tercera persona plural, empezando con mayúscula, por ejemplo "Describen los ambientes de una narración" o "Identifican el problema y la solución de un cuento"; nunca en gerundio ("describiendo…") ni en infinitivo ("describir…"). En cada ítem de "seleccion", "vf", "completar" y "abierta" agrega "ind": el texto exacto del indicador que evalúa ese ítem (uno de la lista).
 `;
   if(cfg.plantilla === "evaluacion" && cfg.simce) t += `
 FORMATO SIMCE (muy importante): la prueba se responde como el SIMCE, marcando en una hoja de respuestas aparte.
@@ -1609,7 +1611,7 @@ function extraerJSON(txt){
 function normalizar(d, nivelesPedidos){
   const out = {titulo: String(d.titulo||"Ficha de trabajo"), objetivo: String(d.objetivo||""), oa: String(d.oa||""), niveles: []};
   if(d.ticket && Array.isArray(d.ticket.items)){ const its = d.ticket.items.map(it=>({q:String(it.q||it.pregunta||"").trim(), ops:(Array.isArray(it.ops||it.opciones) ? (it.ops||it.opciones) : []).map(String).filter(Boolean).slice(0,4), resp:String(it.resp||it.respuesta||"").trim()})).filter(it=>it.q).slice(0,4); if(its.length) out.ticket = {items:its}; }
-  if(Array.isArray(d.indicadores)) out.indicadores = d.indicadores.map(x=>String(x||"").trim()).filter(Boolean).slice(0, 8);
+  if(Array.isArray(d.indicadores)) out.indicadores = d.indicadores.map(x=>String(x||"").trim()).filter(indValido).slice(0, 8);
   let nv = Array.isArray(d.niveles) ? d.niveles : (Array.isArray(d.secciones) ? [{nivel:"esperado", secciones:d.secciones, instrucciones:d.instrucciones}] : []);
   nv.forEach((n, i)=>{
     let id = String(n.nivel||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
@@ -1703,7 +1705,7 @@ function hojaHTML(ni, opts={}){
   if(oat.length) h += `<div class="h-obj blk"><div><b>Objetivo de aprendizaje:</b> ${oat.map((o,k)=>`<b>${esc(o.c)}</b> ${E(`oaTxt.${k}.t`, o.t)}`).join(" ")}</div>${d.objetivo ? `<div class="h-obj2"><b>${etObjetivo(f)}:</b> ${E("objetivo", d.objetivo)}</div>` : ""}</div>`;
   else if(d.objetivo) h += `<div class="h-obj blk"><b>${etObjetivo(f)}${d.oa?` (${esc(d.oa)})`:""}:</b> ${E("objetivo", d.objetivo)}</div>`;
   const inds = esPrueba ? indicadoresVer(f) : [];
-  if(inds.length) h += `<div class="h-ind blk"><b>Indicadores de evaluación:</b><ul>${(d.indicadores||[]).map((x,k)=> String(x).trim() ? `<li>${E(`indicadores.${k}`, x)}</li>` : "").join("")}</ul></div>`;
+  if(inds.length) h += `<div class="h-ind blk"><b>Indicadores de evaluación:</b><ul>${(d.indicadores||[]).map((x,k)=> indValido(x) ? `<li>${E(`indicadores.${k}`, x)}</li>` : "").join("")}</ul></div>`;
   if(esSimce(f)) h += `<div class="h-ins h-simce blk"><b>Instrucciones:</b> ${esc(textoSimce(f, nv))}</div>`;
   else if(nv.instrucciones) h += `<div class="h-ins blk"><b>Instrucciones:</b> ${E(`niveles.${ni}.instrucciones`, nv.instrucciones)}</div>`;
   nv.secciones.forEach((s, si)=>{ h += seccionHTML(s, ni, si); });
@@ -1907,7 +1909,7 @@ function pintarPruebaFila(){
   const es = f && (f.cfg.plantilla === "evaluacion" || f.data.niveles.some(nv=> nv.secciones.some(s=>s.puntaje)));
   const objs = f ? filaObjetivos(f) : "";
   if(!es || st.tab === "pauta" || st.tab === "ticket"){ z.innerHTML = objs; llenarSelOA(f); return; }
-  const hayInd = (f.data.indicadores||[]).some(x=>String(x).trim()), nv = f.data.niveles[st.tab] || f.data.niveles[0];
+  const hayInd = (f.data.indicadores||[]).some(indValido), nv = f.data.niveles[st.tab] || f.data.niveles[0];
   const soloAlt = preguntasNum(f, nv).length && preguntasNum(f, nv).every(q=> q.tipo === "seleccion");
   z.innerHTML = `<button class="pf-op ${esSimce(f)?"on":""}" data-pf="simce">${ico(esSimce(f)?"circle-check":"circle")}<span><b>Estilo SIMCE</b><small>Alternativas A–D y hoja de respuestas</small></span></button>
     <button class="pf-op ${hayInd && f.cfg.verInd !== false?"on":""}" data-pf="ind">${ico(hayInd && f.cfg.verInd !== false?"circle-check":"circle")}<span><b>Indicadores</b><small>${hayInd ? "En la identificación" : "Agregar indicadores"}</small></span></button>
@@ -1919,7 +1921,7 @@ $("#pruebaFila").addEventListener("click", e=>{
   const k = b.dataset.pf;
   if(k === "simce"){ f.cfg.simce = !esSimce(f); guardarFicha(); pintarHoja(); toast(f.cfg.simce ? "Estilo SIMCE: numeración seguida, alternativas A–D y hoja de respuestas al final" : "Formato normal", 3200); return; }
   if(k === "ind"){
-    if(!(f.data.indicadores||[]).some(x=>String(x).trim())){ editarIndicadores(f); return; }
+    if(!(f.data.indicadores||[]).some(indValido)){ editarIndicadores(f); return; }
     f.cfg.verInd = f.cfg.verInd === false; guardarFicha(); pintarHoja(); return; }
   if(k === "corregir") pruebaAlCorrector(f);
   if(k === "oa"){ const c = $("#fOA").value; if(!c){ toast("Elige un OA de la lista"); return; }
@@ -1945,8 +1947,8 @@ Formato: una sola oración, verbo en infinitivo + contenido + cómo o para qué,
 }
 async function editarIndicadores(f){
   let sugeridos = [];
-  try{ const cods = String(f.data.oa||"").split(/\s*,\s*/).filter(Boolean), d = await curriculo(f.cfg.asig), nv = d && d.niveles[nivelDeCurso(f.cfg.curso)];
-    if(nv) sugeridos = nv.oas.filter(o=> cods.includes(o.c)).flatMap(o=> o.i||[]); }catch(e){}
+  try{ const cods = Array.from(String(f.data.oa||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> "OA " + m[1]), d = await curriculo(f.cfg.asig), nv = d && d.niveles[nivelDeCurso(f.cfg.curso)];
+    if(nv) sugeridos = nv.oas.filter(o=> cods.includes(o.c)).flatMap(o=> o.i||[]).filter(indValido); }catch(e){}
   const txt = prompt("Indicadores de evaluación de esta prueba (uno por línea)" + (sugeridos.length ? ". Te dejo los del OA; borra los que no evalúas:" : ":"), sugeridos.join("\n"));
   if(txt === null) return;
   f.data.indicadores = txt.split(/\n+/).map(x=>x.trim()).filter(Boolean).slice(0, 8); f.cfg.verInd = true; guardarFicha(); pintarHoja();
