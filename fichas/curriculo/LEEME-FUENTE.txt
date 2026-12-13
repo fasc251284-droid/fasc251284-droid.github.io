@@ -30,3 +30,7 @@ Every record carries a `source_url` pointing back to the page it was read from.
 This is an independent, unofficial project. It is not affiliated with, endorsed
 by, or supported by MINEDUC. Always treat curriculumnacional.cl and the
 published *Bases Curriculares* as authoritative.
+
+
+## Limpieza aplicada en Fichas JP2 (dic 2026)
+Se quitaron de los indicadores los fragmentos del enunciado del OA que el scraper dejó como indicadores (en gerundio, infinitivo, en minúscula, con encabezados o con códigos de OA). Los OA que quedaron sin indicadores aparecen como "sin indicadores oficiales".
