@@ -1118,7 +1118,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.23.3";
+const VERSION_APP = "2.23.4";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1289,8 +1289,9 @@ async function abrirOA(){
       const abierto = abiertos.has(o.c) || ne > 0;
       return `<div class="oa-it ${sel.has(o.c)?"on":""}" data-c="${esc(o.c)}"><div class="oa-cab"><span class="oa-check"></span><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>
       <details ${abierto ? "open" : ""}><summary>Indicadores de evaluación (${L.length ? (ne ? ne + " de " + L.length + " elegidos" : L.length) : "sin indicadores oficiales"}${np ? ` · ${np} propio${np===1?"":"s"}` : ""})</summary>
-        ${L.length ? `<p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan todos.</p>` : `<p class="oa-ayuda">El programa cargado no trae indicadores para este OA. Puedes escribir los tuyos.</p>`}
+        ${L.length ? `<p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan todos.${o.i.length ? "" : " Estos indicadores son propios (no vienen del programa cargado)."}</p>` : `<p class="oa-ayuda">El programa cargado no trae indicadores para este OA. Puedes pedir que la IA los proponga o escribir los tuyos.</p>`}
         <div class="oa-inds">${L.map((x,k)=>`<label class="oa-ind ${el.has(x.t)?"on":""} ${x.propio?"propio":""}"><input type="checkbox" data-ind="${k}" ${el.has(x.t)?"checked":""}><span>${esc(x.t)}${x.propio ? `<em>Propio</em>` : ""}</span>${x.propio ? `<button type="button" class="oa-borrar" data-borrar="${x.id}" aria-label="Borrar indicador">✕</button>` : ""}</label>`).join("")}</div>
+        ${o.i.length ? "" : `<button type="button" class="btn sec full" data-proponer style="margin:4px 0 8px">✨ Proponer indicadores con IA</button>`}
         <div class="oa-nuevo"><input class="inp" data-nuevo placeholder="Escribe tu indicador…" enterkeyhint="done"><button type="button" class="btn sec" data-agregar>＋ Agregar</button></div>
       </details></div>`; }).join("") : `<p class="nota">Ningún OA coincide con la búsqueda.</p>`;
     $("#oaCuenta").textContent = sel.size ? `${sel.size} elegido${sel.size===1?"":"s"}` : "Ninguno elegido";
@@ -1305,6 +1306,21 @@ async function abrirOA(){
     K.kit.indPropios.push({id:"ip" + uid(), t:Date.now(), key:clave(c), txt}); guardarKit();
     abiertos.add(c); if(elegirOA(c)) indDe(c).add(txt); toast("Indicador agregado ✓"); repintar();
   };
+  /* OA sin indicadores oficiales cargados: la IA propone indicadores en el formato del programa; quedan como propios */
+  const proponerInd = async (b)=>{
+    if(!ajustes.clave){ toast("Activa «Crear automáticamente (gratis)» en Ajustes", 4000); return; }
+    const it = b.closest(".oa-it"), c = it.dataset.c, o = nv.oas.find(x=>x.c === c);
+    b.disabled = true; b.textContent = "Proponiendo…";
+    try{
+      const t = await llamarGemini(`Eres especialista en currículum chileno. Para ${asig}, ${n}° básico, propone de 4 a 6 indicadores de evaluación para este Objetivo de Aprendizaje, al estilo de los Programas de Estudio del Mineduc:
+${o.c}: ${o.t}
+Reglas: cada indicador es una conducta observable, en presente y tercera persona plural, empezando con mayúscula (por ejemplo "Leen en voz alta pronunciando las palabras con precisión" o "Describen sus fortalezas en lo familiar y escolar"). Nunca en gerundio ni en infinitivo. Responde solo con los indicadores, uno por línea, sin numerar.`, null, {temp:0.3});
+      const nuevos = String(t).split(/\n+/).map(x=> x.replace(/^[\s\-•*\d.)]+/, "").trim()).filter(indValido).filter(x=> !todos(o).some(y=> norm(y.t) === norm(x))).slice(0, 6);
+      if(!nuevos.length) throw new Error("La IA no devolvió indicadores válidos. Intenta de nuevo.");
+      nuevos.forEach(txt=> K.kit.indPropios.push({id:"ip" + uid(), t:Date.now(), key:clave(c), txt})); guardarKit();
+      abiertos.add(c); toast(`${nuevos.length} indicadores propuestos ✓ Revísalos y marca los que uses`, 3500); repintar();
+    }catch(e){ toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudieron proponer"), 4500); b.disabled = false; b.textContent = "✨ Proponer indicadores con IA"; }
+  };
   $("#oaEje").onchange = pintar; $("#oaBus").oninput = pintar;
   $("#oaLista").onchange = e=>{ const cb = e.target.closest("[data-ind]"); if(!cb) return; const it = cb.closest(".oa-it"), c = it.dataset.c, o = nv.oas.find(x=>x.c === c), t = todos(o)[+cb.dataset.ind].t, el = indDe(c);
     if(cb.checked){ if(!elegirOA(c)){ cb.checked = false; return; } el.add(t); } else el.delete(t);
@@ -1312,6 +1328,7 @@ async function abrirOA(){
   $("#oaLista").onkeydown = e=>{ if(e.key === "Enter" && e.target.matches("[data-nuevo]")){ e.preventDefault(); agregar(e.target.closest(".oa-it")); } };
   $("#oaLista").onclick = e=>{
     const bAg = e.target.closest("[data-agregar]"); if(bAg){ agregar(bAg.closest(".oa-it")); return; }
+    const bPr = e.target.closest("[data-proponer]"); if(bPr){ proponerInd(bPr); return; }
     const bBo = e.target.closest("[data-borrar]");
     if(bBo){ e.preventDefault(); const x = (K.kit.indPropios||[]).find(y=>y.id === bBo.dataset.borrar);
       if(x && confirm("¿Borrar este indicador propio?")){ const c = bBo.closest(".oa-it").dataset.c; indDe(c).delete(x.txt); borrarDelKit("indPropios", x.id); repintar(); } return; }
