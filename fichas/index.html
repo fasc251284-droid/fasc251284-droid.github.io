@@ -1116,7 +1116,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.23.0";
+const VERSION_APP = "2.23.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1126,7 +1126,7 @@ const PLANTILLAS = [
   {id:"ficha", ico:"📝", nom:"Ficha de trabajo", des:"Actividades variadas", guia:"Ficha de trabajo con 3 a 5 secciones de tipos distintos (por ejemplo selección, completar, unir, respuesta abierta)."},
   {id:"lectura", ico:"📖", nom:"Comprensión lectora", des:"Texto + preguntas", guia:"Comprensión lectora: una sección 'texto' con una lectura breve adecuada a la edad sobre el tema, seguida de preguntas de selección múltiple, verdadero o falso y respuesta abierta (literales, inferenciales y de opinión)."},
   {id:"evaluacion", ico:"✅", nom:"Prueba", des:"Con puntajes", guia:"Prueba o evaluación escrita: cada sección lleva 'puntaje' (número entero). Ítems claros, sin ambigüedad, con dificultad progresiva."},
-  {id:"ticket", ico:"🎟️", nom:"Ticket de salida", des:"3 preguntas breves", guia:"Ticket de salida muy breve (media hoja): 2 o 3 secciones cortas para verificar lo aprendido en la clase, incluida una pregunta de autoevaluación."},
+  {id:"ticket", oculta:true, ico:"🎟️", nom:"Ticket de salida", des:"3 preguntas breves", guia:"Ticket de salida muy breve (media hoja): 2 o 3 secciones cortas para verificar lo aprendido en la clase, incluida una pregunta de autoevaluación."},
   {id:"sopa", ico:"🔤", nom:"Sopa de letras", des:"Vocabulario del tema", guia:"Una sección 'sopa' con 8 a 12 palabras clave del tema (para refuerzo 6 a 8), más una o dos secciones breves que usen ese vocabulario (completar o unir)."},
   {id:"registro", ico:"📊", nom:"Registro de actividad", des:"Tablas para anotar", guia:"Ficha de registro práctica: secciones 'tabla' para anotar datos (por ejemplo frecuencia cardiaca, repeticiones, tiempos, hábitos diarios), con instrucciones claras de cómo medir, y una o dos preguntas de reflexión."},
   {id:"repaso", ico:"🔁", nom:"Guía de repaso", des:"Resumen + ejercicios", guia:"Guía de repaso: una sección 'texto' corta con un resumen de los contenidos clave, seguida de ejercicios variados para practicar."},
@@ -1332,7 +1332,7 @@ function armarCrear(){
   st.oas = [];
   ["#selAsig","#selCurso"].forEach(id=> $(id).addEventListener("change", ()=>{ st.oas = []; pintarOAZona(); }));
   pintarOAZona();
-  if(ult.plantilla) st.plantilla = ult.plantilla;
+  if(ult.plantilla) st.plantilla = ult.plantilla === "ticket" ? "guia" : ult.plantilla;
   if(ult.niveles && ult.niveles.length) st.niveles = ult.niveles;
   if(Array.isArray(ult.tipos)) st.tipos = ult.tipos.filter(t=>TIPOS_ITEM.some(x=>x.id===t));
   st.simce = !!ult.simce;
@@ -1340,7 +1340,7 @@ function armarCrear(){
 }
 function pintarPlantillas(){
   if(typeof pintarTipos === "function" && $("#tipos")) setTimeout(pintarTipos);
-  $("#plantillas").innerHTML = PLANTILLAS.map(p=>`<button class="pl ${p.id===st.plantilla?"on":""}" data-id="${p.id}" style="--c:${COL_PL[p.id].c}; --ct:${COL_PL[p.id].t}"><span class="mos">${ico(ICO_PL[p.id]||"file-text")}</span><span><b>${esc(p.nom)}</b><small>${esc(p.des)}</small></span></button>`).join("");
+  $("#plantillas").innerHTML = PLANTILLAS.filter(p=> !p.oculta).map(p=>`<button class="pl ${p.id===st.plantilla?"on":""}" data-id="${p.id}" style="--c:${COL_PL[p.id].c}; --ct:${COL_PL[p.id].t}"><span class="mos">${ico(ICO_PL[p.id]||"file-text")}</span><span><b>${esc(p.nom)}</b><small>${esc(p.des)}</small></span></button>`).join("");
 }
 function pintarNiveles(){
   $("#niveles").innerHTML = NIVELES.map(n=>`<button class="nivel ${st.niveles.includes(n.id)?"on":""}" data-id="${n.id}" style="--c:${COL_NV[n.id].c}; --ct:${COL_NV[n.id].t}"><span class="chk">✓</span><span class="t"><b>${esc(n.nom)}</b><small>${esc(n.des)}</small></span><span class="pt">${n.pt}</span></button>`).join("");
@@ -1487,6 +1487,7 @@ ${cfg._lista.map(o=>`- ${o.c}: ${o.t}${(o.i||[]).length ? "\n  Indicadores: " + 
 El "objetivo" (objetivo de la clase) se construye desde el OA elegido y sus indicadores: toma la habilidad y el contenido del OA y concrétalos en lo que muestran uno o dos de sus indicadores, de modo que se pueda observar y evaluar en la clase.
 `;
   if(cfg.conTicket) t += `
+Para no repetir: la verificación del aprendizaje y la autoevaluación van SOLO en el ticket de salida. Dentro de la ficha no agregues preguntas de autoevaluación ("¿cómo me sentí?", "¿qué me costó?") ni un ticket.${cfg.plantilla === "guia" ? " El Cierre de la guía es una síntesis breve del contenido (por ejemplo completar un organizador o una idea clave), no una autoevaluación." : ""}
 Ticket de salida: agrega en el JSON raíz "ticket": {"items":[{"q":"pregunta breve","ops":["alternativa","alternativa","alternativa"],"resp":"respuesta correcta"},{"q":"pregunta breve de respuesta corta","resp":"respuesta esperada"},{"q":"...","resp":"..."}]} con exactamente 3 preguntas breves que verifiquen si se logró el objetivo de la clase (alineadas a sus indicadores). Al menos una de alternativas (con "ops", 3 alternativas) y al menos una de respuesta corta (sin "ops"). Que se respondan en 3 a 5 minutos.
 `;
   if(cfg.objetivo) t += `
@@ -2941,7 +2942,7 @@ function beep(tipo){ const s = q.sonido; q.sonido = true; sonar(0); sonar(tipo);
    ===================================================================== */
 const MOMENTOS = [
   {n:"01", et:"Preparar", ico:"📋", tit:"Prepara tus clases", des:"Juegos, estaciones y material listo para imprimir.", h:[
-    ["juegos","🎪","Banco de juegos de EF"],["estaciones","🏃","Tarjetas de estaciones"],["calculos","🧮","Cálculos mentales"],["papel","📐","Papel técnico"],["tickets","🎟️","Duplicador de tickets"]]},
+    ["juegos","🎪","Banco de juegos de EF"],["estaciones","🏃","Tarjetas de estaciones"],["calculos","🧮","Cálculos mentales"],["papel","📐","Papel técnico"],["tickets","✂️","Tarjetas para recortar"]]},
   {n:"02", et:"En clases", ico:"👥", tit:"Dirige la clase", des:"Pasa lista, organiza grupos y maneja los tiempos.", h:[
     ["asistencia","✅","Asistencia"],["reloj","⏱️","Temporizador e intervalos"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["plano","🪑","Plano de sala"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
   {n:"03", et:"Evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige, crea rúbricas y pruebas, y calcula notas.", h:[
@@ -3090,7 +3091,7 @@ HERR.calculos = (c)=>{
 
 /* Duplicador de tickets */
 HERR.tickets = (c)=>{
-  const s = LS.get("ticket", {tit:"Ticket de salida", txt:"1. ¿Qué aprendí hoy?\n\n2. ¿Qué me costó más?\n\n3. ¿Cómo me sentí en la clase?\n(   ) Bien      (   ) Más o menos      (   ) Me costó", por:4});
+  const s = LS.get("ticket", {tit:"Vale", txt:"Vale por 5 minutos de juego libre.\n\nFirma del profesor: ____________", por:4});
   c.innerHTML = `<div class="card"><label class="campo"><span>Título</span><input class="inp" id="tTit" value="${esc(s.tit)}"></label>
     <label class="campo"><span>Contenido</span><textarea class="inp" id="tTxt" style="min-height:150px">${esc(s.txt)}</textarea></label>
     <label class="campo"><span>Copias por hoja</span><div class="seg" id="tPor">${[2,4,6,8].map(n=>`<button data-n="${n}" class="${n===s.por?"on":""}">${n}</button>`).join("")}</div></label>
@@ -5316,7 +5317,7 @@ HERR.juegos = async (c)=>{
 const COL_PL = {guia:{c:"#0f6b78",t:"#dcf0f2"}, ficha:{c:"#1f7fb0",t:"#e0eff8"}, lectura:{c:"#7457c0",t:"#ece6f8"}, evaluacion:{c:"#e0583a",t:"#fce7e1"}, ticket:{c:"#c98a06",t:"#fbefd6"}, sopa:{c:"#0f9d9a",t:"#ddf3f2"}, registro:{c:"#1e8a5f",t:"#def2e8"}, repaso:{c:"#3d5a80",t:"#e3e9f2"}, tarea:{c:"#d1495b",t:"#fae3e6"}};
 const COL_NV = {refuerzo:{c:"#1e8a5f",t:"#e1f3ea"}, esperado:{c:"#1f7fb0",t:"#e0eff8"}, ampliacion:{c:"#7457c0",t:"#ece6f8"}};
 const ICO_PL = {guia:"compass", ficha:"file-text", lectura:"book-open", evaluacion:"clipboard-check", ticket:"ticket", sopa:"grid-3x3", registro:"chart-column", repaso:"repeat", tarea:"house"};
-const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"ticket", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
+const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
   autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", rubrica:"grid-3x3", banco:"layout-grid"};
@@ -5329,7 +5330,7 @@ const CLAVES_H = {asistencia:"lista ausentes presentes pasar lista", reloj:"cron
   comunicacion:"apoderados mensaje familia", entrevistas:"apoderados acta reunion", informe:"familia apoderados comentario", autorizaciones:"salida permiso colilla apoderados",
   anotacion:"conducta hoja de vida registro", salud:"certificado medico restriccion exento", accidente:"seguro escolar lesion golpe",
   leccionario:"libro de clases actividades registro", bitacora:"evidencias fotos portafolio", transcribir:"foto texto escanear word documento", acto:"acto civico efemeride libreto",
-  diplomas:"reconocimiento premio certificado", implementos:"material balones prestamo inventario", calculos:"matematica calculo mental", papel:"cuadriculado milimetrado hoja", tickets:"vales recortar"};
+  diplomas:"reconocimiento premio certificado", implementos:"material balones prestamo inventario", calculos:"matematica calculo mental", papel:"cuadriculado milimetrado hoja", tickets:"vales recortar tarjetas duplicar fichas cortas"};
 /* Los botones que empiezan con un emoji pasan a llevar su ícono dibujado */
 const EMOJI_ICO = {"🎯":"target","🖼️":"image","✨":"sparkles","✏️":"pencil","📷":"camera","💬":"message-square","⬇️":"download","👁️":"eye","👁":"eye","🖨️":"printer","📋":"copy","📤":"share","▶️":"play","⏸":"pause","↺":"rotate-ccw",
   "🔀":"shuffle","🔤":"arrow-down-a-z","🧩":"puzzle","📺":"monitor","🎡":"ferris-wheel","🏁":"flag","🏅":"award","➕":"plus","↻":"refresh-cw","👀":"eye","💻":"monitor","🔑":"key","🙈":"eye-off",
