@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.2.2";
+const VERSION_APP = "2.3.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -719,9 +719,11 @@ function analizarFilas(G, w, h) {
   const x0 = (z0 + 0.5) * zw, ymid = A.reduce((s, y) => s + y, 0) / n;
   const dx = Array.from({ length: NZ }, (_, z) => (z + 0.5) * zw - x0);
   /* Inclinación que mejor calza con todas las líneas en toda la foto. */
+  /* La hoja de la derecha pesa el doble: en el libro abierto ahí están los nombres pegados, las notas y los promedios. */
+  const peso = Array.from({ length: NZ }, (_, z) => (z >= NZ / 2 ? 2 : 1));
   const puntaje = (p, q, r) => {
     let s = 0;
-    for (let i = 0; i < n; i++) { const b = p + q * (A[i] - ymid); for (let z = 0; z < NZ; z++) { const y = Math.round(A[i] + b * dx[z] + r * dx[z] * dx[z]); if (y >= 0 && y < h) s += Pn[z][y]; } }
+    for (let i = 0; i < n; i++) { const b = p + q * (A[i] - ymid); for (let z = 0; z < NZ; z++) { const y = Math.round(A[i] + b * dx[z] + r * dx[z] * dx[z]); if (y >= 0 && y < h) s += peso[z] * Pn[z][y]; } }
     return s;
   };
   let mejor = { s: -1, p: 0, q: 0, r: 0 };
@@ -733,7 +735,7 @@ function analizarFilas(G, w, h) {
     const b = mejor.p + mejor.q * (a - ymid);
     let mejorE = 0, mejorS = -1;
     for (let e = -Math.round(0.3 * per); e <= Math.round(0.3 * per); e++) {
-      let s = 0; for (let z = 0; z < NZ; z++) { const y = Math.round(a + e + b * dx[z] + mejor.r * dx[z] * dx[z]); if (y >= 0 && y < h) s += Pn[z][y]; }
+      let s = 0; for (let z = 0; z < NZ; z++) { const y = Math.round(a + e + b * dx[z] + mejor.r * dx[z] * dx[z]); if (y >= 0 && y < h) s += peso[z] * Pn[z][y]; }
       if (s > mejorS) { mejorS = s; mejorE = e; }
     }
     return a + mejorE;
@@ -757,13 +759,34 @@ function analizarFilas(G, w, h) {
     const lim = 0.3 * per;
     return base.map((y, z) => y + Math.max(-lim, Math.min(lim, c[0] + c[1] * dx[z] + c[2] * dx[z] * dx[z])));
   });
+  /* Cuánto calzan las líneas con lo que se ve en cada zona (bajo = otra hoja o fuera del libro). */
+  const calce = Array.from({ length: NZ }, (_, z) => { let t = 0; Y.forEach((r) => { const y = Math.round(r[z]); if (y >= 0 && y < h) t += Pn[z][y]; }); return t / Y.length; });
   /* Se agregan dos filas más arriba y abajo (por ejemplo, un nombre escrito a mano al final). */
   const extra = (i, j) => Y[i].map((y, z) => 2 * y - Y[j][z]);
   for (let k = 0; k < 2 && Y.length >= 2; k++) {
     const arriba = extra(0, 1); if (Math.min(...arriba) > 0) Y.unshift(arriba);
     const abajo = extra(Y.length - 1, Y.length - 2); if (Math.max(...abajo) < h - 1) Y.push(abajo);
   }
-  return { Y, NZ, zw, per, puntaje: mx };
+  return { Y, NZ, zw, per, puntaje: mx, calce };
+}
+function columnas(G, w, h, x0, x1) {
+  const W = x1 - x0, C = new Float32Array(W * h);
+  for (let y = 0; y < h; y++) C.set(G.subarray(y * w + x0, y * w + x1), y * W);
+  return C;
+}
+/* Tramo seguido de zonas donde las líneas calzan bien (una sola hoja del libro). */
+function tramoBueno(a) {
+  const v = a.calce.slice().sort((p, q) => q - p), ref = v[Math.floor(v.length / 4)] || 0;
+  const ok = a.calce.map((c) => c >= 0.45 * ref);
+  let mejor = [0, -1], i = 0;
+  while (i < a.NZ) {
+    if (!ok[i]) { i++; continue; }
+    let j = i, malas = 0, fin = i;
+    while (j + 1 < a.NZ) { j++; if (ok[j]) { fin = j; malas = 0; } else if (++malas > 3) break; }
+    if (fin - i > mejor[1] - mejor[0]) mejor = [i, fin];
+    i = fin + 1;
+  }
+  return mejor;
 }
 function girarCanvas(src, grados) {
   if (!grados) return src;
@@ -792,26 +815,50 @@ function marcarFilas(base) {
     if (largoVertical && pv >= 8 && pv >= 0.6 * ph) vertical = true;
     if (!largoVertical && ph >= 8 && ph >= 0.6 * pv) vertical = false;
     let c = vertical ? girarCanvas(base, 270) : base;
-    let g2 = grisDe(c, 1000), a = analizarFilas(g2.G, g2.w, g2.h);
-    if (!a || !a.Y) return { canvas: c, franjas: 0 };
-    const cx = c.getContext("2d"), s = 1 / g2.k, W = c.width;
-    const xIni = 0, xFin = W;
-    const camino = (i) => [[0, a.Y[i][0] * s], ...a.Y[i].map((y, z) => [(z + 0.5) * a.zw * s, y * s]), [W, a.Y[i][a.NZ - 1] * s]];
-    for (let i = 0; i + 1 < a.Y.length; i++) {
-      const arriba = camino(i), abajo = camino(i + 1).reverse();
-      cx.beginPath(); [...arriba, ...abajo].forEach(([x, y], t) => (t ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.closePath();
-      cx.fillStyle = i % 2 ? "rgba(255,200,0,0.20)" : "rgba(0,150,255,0.14)"; cx.fill();
-    }
-    const fs = Math.max(10, Math.round(a.per * s * 0.5));
-    cx.font = `bold ${fs}px sans-serif`; cx.textBaseline = "middle";
-    for (let i = 0; i + 1 < a.Y.length; i++) {
-      for (const [x, z] of [[xIni + 2, 0], [xFin - fs * 1.4 - 2, a.NZ - 1]]) {
-        const y = ((a.Y[i][z] + a.Y[i + 1][z]) / 2) * s;
-        cx.fillStyle = "rgba(255,255,255,0.85)"; cx.fillRect(x, y - fs * 0.6, fs * 1.4, fs * 1.2);
-        cx.fillStyle = "#c00"; cx.fillText(String(i + 1), x + 2, y);
+    const g2 = grisDe(c, 1000);
+    /* Cada hoja del libro abierto se mide por separado: sus líneas no siguen de una hoja a la otra. */
+    const tramos = [];
+    const medir = (x0, x1) => {
+      if (x1 - x0 < 120) return;
+      const a = analizarFilas(columnas(g2.G, g2.w, g2.h, x0, x1), x1 - x0, g2.h);
+      if (!a || !a.Y) return;
+      const [zi, zf] = tramoBueno(a);
+      if (zf - zi < 5) return;
+      const xa = x0 + zi * a.zw, xb = x0 + (zf + 1) * a.zw;
+      tramos.push({ a, x0, zi, zf, xa, xb });
+      /* Lo que queda a los lados solo se mide si es otra hoja entera (libro abierto). */
+      if (xa - x0 > 0.3 * g2.w) medir(x0, xa - 2);
+      if (x1 - xb > 0.3 * g2.w) medir(xb + 2, x1);
+    };
+    medir(0, g2.w);
+    if (!tramos.length) return { canvas: c, franjas: 0 };
+    const cx = c.getContext("2d"), s = 1 / g2.k;
+    let franjas = 0;
+    tramos.forEach(({ a, x0, zi, zf, xa, xb }) => {
+      const zonas = []; for (let z = zi; z <= zf; z++) zonas.push(z);
+      const X = (z) => (x0 + (z + 0.5) * a.zw) * s;
+      const camino = (i) => [[xa * s, a.Y[i][zi] * s], ...zonas.map((z) => [X(z), a.Y[i][z] * s]), [xb * s, a.Y[i][zf] * s]];
+      for (let i = 0; i + 1 < a.Y.length; i++) {
+        const arriba = camino(i), abajo = camino(i + 1).reverse();
+        cx.beginPath(); [...arriba, ...abajo].forEach(([x, y], t) => (t ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.closePath();
+        cx.fillStyle = i % 2 ? "rgba(255,200,0,0.20)" : "rgba(0,150,255,0.14)"; cx.fill();
       }
-    }
-    return { canvas: c, franjas: a.Y.length - 1 };
+      const fs = Math.max(10, Math.round(a.per * s * 0.5));
+      cx.font = `bold ${fs}px sans-serif`; cx.textBaseline = "middle";
+      for (let i = 0; i + 1 < a.Y.length; i++) {
+        /* Los números solo van en los bordes de la foto, para no tapar nombres ni notas. */
+        const lados = [];
+        if (xa < 0.05 * g2.w) lados.push([2, zi]);
+        if (xb > 0.95 * g2.w) lados.push([c.width - fs * 1.4 - 2, zf]);
+        for (const [x, z] of lados) {
+          const y = ((a.Y[i][z] + a.Y[i + 1][z]) / 2) * s;
+          cx.fillStyle = "rgba(255,255,255,0.85)"; cx.fillRect(x, y - fs * 0.6, fs * 1.4, fs * 1.2);
+          cx.fillStyle = "#c00"; cx.fillText(String(i + 1), x + 2, y);
+        }
+      }
+      franjas = Math.max(franjas, a.Y.length - 1);
+    });
+    return { canvas: c, franjas };
   } catch { return { canvas: base, franjas: 0 }; }
 }
 
