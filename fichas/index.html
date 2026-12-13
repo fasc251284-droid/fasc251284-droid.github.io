@@ -211,6 +211,8 @@ body.editando .editando-bar{display:flex}
 .pf-op .ic{width:20px; height:20px; color:#9fb3c0; flex:0 0 auto} .pf-op b{display:block; font-size:14px} .pf-op small{display:block; font-size:11.5px; color:var(--soft); line-height:1.25}
 .pf-op.on{border-color:var(--marino-2, #1d5a8c); background:#eef5fb} .pf-op.on .ic{color:var(--marino-2, #1d5a8c)}
 .obj-campo{margin-bottom:16px}
+.obj-falta{display:flex; flex-direction:column; gap:10px; background:#fff8e6; border:1.5px solid #f1dca4; border-radius:14px; padding:10px 12px} .obj-falta b{font-size:14px; color:#6b4a00}
+.obj-sel{display:flex; gap:8px; margin-top:6px} .obj-sel select{flex:1; min-width:0} .obj-sel .btn{min-height:48px; flex:0 0 auto}
 .hoja-tk{padding:28px 34px} .tk-grid{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; min-height:960px}
 .tk{padding:16px 18px; font-size:.95em; line-height:1.4; border-right:1.5px dashed #999; border-bottom:1.5px dashed #999} .tk:nth-child(2n){border-right:0} .tk:nth-child(n+3){border-bottom:0}
 .tk-cab{display:flex; justify-content:space-between; align-items:baseline; gap:8px} .tk-cab b{color:#1f7fb0; font-size:1.2em} .tk-cab span{font-size:.78em; color:#666}
@@ -1116,7 +1118,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.23.1";
+const VERSION_APP = "2.23.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1725,7 +1727,7 @@ async function completarOA(f){
   try{
     const d = f.data; if(oaTextos(f).length || !d.oa) return;
     if(!(f.cfg.oas||[]).length && !f.cfg.oaLista) return; // fichas antiguas: el código lo inventó la IA sin la lista oficial
-    const cods = String(d.oa).split(/\s*[,;y]\s*/).map(x=>x.trim().replace(/^oa\s*/i, "OA ")).filter(x=>/^OA \d+/.test(x));
+    const cods = Array.from(new Set(Array.from(String(d.oa).matchAll(/OA\s*0*(\d+)/gi)).map(m=> "OA " + m[1])));
     const desdeCfg = (f.cfg.oas||[]).filter(o=> o.t).map(o=>({c:o.c, t:o.t}));
     let lista = desdeCfg;
     if(!lista.length){ const cu = await curriculo(f.cfg.asig), nv = cu && cu.niveles[nivelDeCurso(f.cfg.curso)]; if(nv) lista = cods.map(c=> nv.oas.find(o=> o.c === c)).filter(Boolean).map(o=>({c:o.c, t:o.t})); }
@@ -1885,15 +1887,32 @@ $("#escala").addEventListener("input", e=>{
   setPath(st.ficha.data, el.dataset.p, el.innerText.replace(/\n+$/,""));
   guardarFichaPronto();
 });
+function filaObjetivos(f){
+  if(st.tab === "pauta" || st.tab === "ticket") return "";
+  const faltaOA = !oaTextos(f).length, faltaObj = !String(f.data.objetivo||"").trim();
+  if(!faltaOA && !faltaObj) return "";
+  return `<div class="obj-falta" style="grid-column:1/-1">${faltaOA ? `<div><b>Falta el objetivo de aprendizaje (OA)</b><div class="obj-sel"><select class="inp" id="fOA"><option value="">Cargando OA de ${esc(f.cfg.curso)}…</option></select><button class="btn sec" data-pf="oa">Agregar</button></div></div>` : ""}
+    ${faltaObj ? `<div><b>Falta el objetivo de la clase</b><button class="btn sec full" data-pf="obj" style="margin-top:6px">✨ Crearlo desde el OA y sus indicadores</button></div>` : ""}</div>`;
+}
+async function llenarSelOA(f){
+  const sel = $("#fOA"); if(!sel) return;
+  try{ const cu = await curriculo(f.cfg.asig), nv = cu && cu.niveles[nivelDeCurso(f.cfg.curso)];
+    const lista = nv ? nv.oas.filter(o=> o.k !== "actitud") : [];
+    sel.innerHTML = lista.length ? `<option value="">Elige el OA que trabaja esta ficha</option>` + lista.map(o=>`<option value="${esc(o.c)}">${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("") : `<option value="">No hay OA cargados para este curso</option>`;
+    const sug = (String(f.data.oa||"").match(/OA\s*0*(\d+)/i)||[])[1]; if(sug && lista.some(o=>o.c === "OA " + sug)) sel.value = "OA " + sug;
+  }catch(e){ sel.innerHTML = `<option value="">Sin conexión para cargar los OA</option>`; }
+}
 function pintarPruebaFila(){
   const f = st.ficha, z = $("#pruebaFila");
   const es = f && (f.cfg.plantilla === "evaluacion" || f.data.niveles.some(nv=> nv.secciones.some(s=>s.puntaje)));
-  if(!es || st.tab === "pauta" || st.tab === "ticket"){ z.innerHTML = ""; return; }
+  const objs = f ? filaObjetivos(f) : "";
+  if(!es || st.tab === "pauta" || st.tab === "ticket"){ z.innerHTML = objs; llenarSelOA(f); return; }
   const hayInd = (f.data.indicadores||[]).some(x=>String(x).trim()), nv = f.data.niveles[st.tab] || f.data.niveles[0];
   const soloAlt = preguntasNum(f, nv).length && preguntasNum(f, nv).every(q=> q.tipo === "seleccion");
   z.innerHTML = `<button class="pf-op ${esSimce(f)?"on":""}" data-pf="simce">${ico(esSimce(f)?"circle-check":"circle")}<span><b>Estilo SIMCE</b><small>Alternativas A–D y hoja de respuestas</small></span></button>
     <button class="pf-op ${hayInd && f.cfg.verInd !== false?"on":""}" data-pf="ind">${ico(hayInd && f.cfg.verInd !== false?"circle-check":"circle")}<span><b>Indicadores</b><small>${hayInd ? "En la identificación" : "Agregar indicadores"}</small></span></button>
-    ${esSimce(f) && soloAlt ? `<button class="btn sec full" data-pf="corregir" style="grid-column:1/-1">${ico("scan-line")} Corregir con la cámara</button>` : ""}`;
+    ${esSimce(f) && soloAlt ? `<button class="btn sec full" data-pf="corregir" style="grid-column:1/-1">${ico("scan-line")} Corregir con la cámara</button>` : ""}` + objs;
+  llenarSelOA(f);
 }
 $("#pruebaFila").addEventListener("click", e=>{
   const b = e.target.closest("[data-pf]"), f = st.ficha; if(!b || !f) return;
@@ -1903,7 +1922,27 @@ $("#pruebaFila").addEventListener("click", e=>{
     if(!(f.data.indicadores||[]).some(x=>String(x).trim())){ editarIndicadores(f); return; }
     f.cfg.verInd = f.cfg.verInd === false; guardarFicha(); pintarHoja(); return; }
   if(k === "corregir") pruebaAlCorrector(f);
+  if(k === "oa"){ const c = $("#fOA").value; if(!c){ toast("Elige un OA de la lista"); return; }
+    curriculo(f.cfg.asig).then(cu=>{ const o = cu.niveles[nivelDeCurso(f.cfg.curso)].oas.find(x=> x.c === c); if(!o) return;
+      f.data.oa = o.c; f.data.oaTxt = [{c:o.c, t:o.t}]; f.cfg.oaLista = true; guardarFicha(); pintarHoja(); toast("Objetivo de aprendizaje agregado ✓"); }); }
+  if(k === "obj") crearObjetivoClase(f, b);
 });
+async function crearObjetivoClase(f, b){
+  if(!ajustes.clave){ toast("Activa «Crear automáticamente (gratis)» en Ajustes", 4000); return; }
+  b.disabled = true; b.textContent = "Creando…";
+  try{
+    let inds = [];
+    try{ const cu = await curriculo(f.cfg.asig), nv = cu && cu.niveles[nivelDeCurso(f.cfg.curso)]; inds = nv ? oaTextos(f).flatMap(o=> (nv.oas.find(x=>x.c===o.c)||{}).i || []) : []; }catch(e){}
+    if((f.data.indicadores||[]).length) inds = f.data.indicadores;
+    const t = await llamarGemini(`Eres profesor de ${f.cfg.asig} en Chile, curso ${f.cfg.curso}. Redacta el objetivo de la clase para esta ficha: «${f.data.titulo}».
+${oaTextos(f).map(o=>`OA del programa: ${o.c}: ${o.t}`).join("\n")}
+${inds.length ? "Indicadores de evaluación: " + inds.slice(0,8).join(" | ") : ""}
+El objetivo de la clase se construye desde el OA y sus indicadores: toma la habilidad y el contenido del OA y concrétalos en lo que muestran uno o dos indicadores, para que se pueda observar y evaluar en la clase.
+Formato: una sola oración, verbo en infinitivo + contenido + cómo o para qué, que la entienda un estudiante de ese curso. Responde solo con la oración, sin comillas.`, null, {temp:0.4});
+    f.data.objetivo = String(t).trim().replace(/^["«“]|["»”]$/g, "").replace(/^objetivo( de la clase)?:\s*/i, "");
+    guardarFicha(); pintarHoja(); toast("Objetivo de la clase listo ✓");
+  }catch(e){ toast(esErrorRed(e) ? SIN_RED : "No se pudo crear el objetivo", 4000); b.disabled = false; b.textContent = "✨ Crearlo desde el OA y sus indicadores"; }
+}
 async function editarIndicadores(f){
   let sugeridos = [];
   try{ const cods = String(f.data.oa||"").split(/\s*,\s*/).filter(Boolean), d = await curriculo(f.cfg.asig), nv = d && d.niveles[nivelDeCurso(f.cfg.curso)];
