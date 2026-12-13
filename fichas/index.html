@@ -402,6 +402,15 @@ body.editando .editando-bar{display:flex}
 .bc-tipo, .bc-oa{display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; margin-right:4px}
 .bc-tipo{background:var(--azul-claro); color:var(--azul-oscuro)} .bc-oa{background:#fdf1d8; color:#8a5d00}
 .bc-de{display:block; color:var(--soft); font-size:12px; margin-top:3px}
+.bc-it.nueva{box-shadow:0 0 0 2px #f2c14e inset} .bc-nueva{display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; background:#fde9b5; color:#7a5200}
+.bc-it em{margin:4px 0 2px}
+.bc-resp{margin:6px 0 2px; font-size:13.5px} .bc-resp summary{color:var(--azul); font-weight:700; cursor:pointer; padding:4px 0; list-style-position:inside}
+.bc-resp p{margin:4px 0; background:#f3f8f5; border-radius:8px; padding:6px 8px; line-height:1.4} .bc-resp p b{display:inline; font-size:13.5px; margin:0}
+.bc-del{border:0; background:none; color:#b3402f; font-weight:700; font-size:12px; padding:0; text-decoration:underline}
+.bc-oatxt{background:#f1f8fd; border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.45; margin:-2px 0 12px} .bc-oatxt details{margin-top:6px} .bc-oatxt summary{color:var(--azul); font-weight:700; cursor:pointer}
+.bc-oatxt ul{margin:6px 0 0; padding-left:18px; font-size:13.5px}
+.bc-tipos{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px} .bc-tipos label{display:flex; align-items:center; gap:8px; border:1.5px solid var(--line); border-radius:11px; padding:9px 10px; font-size:14px; background:#fff}
+.bc-tipos label.on{border-color:var(--azul); background:#f1f8fd} .bc-tipos input{width:19px; height:19px; accent-color:var(--azul)}
 .bc-barra{position:sticky; bottom:calc(76px + env(safe-area-inset-bottom)); display:none; align-items:center; justify-content:space-between; gap:10px; background:#0f3a52; color:#fff; border-radius:16px; padding:10px 12px; margin-top:10px; box-shadow:0 8px 24px rgba(0,0,0,.22); z-index:5}
 .bc-barra.on{display:flex} .bc-barra span{font-weight:700; font-size:14px} .bc-barra .btn{min-height:42px}
 /* rúbricas */
@@ -1007,7 +1016,7 @@ body{background:#eaf3f8}
 
 <script>
 "use strict";
-const VERSION_APP = "2.17.1";
+const VERSION_APP = "2.18.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2490,7 +2499,7 @@ async function bajarKit(){
     Object.entries(K.kit.asistencia || {}).forEach(([cid, dias])=>{ asis[cid] = asis[cid] || {}; Object.entries(dias||{}).forEach(([f, r])=>{ if(!asis[cid][f] || (r.t||0) > (asis[cid][f].t||0)) asis[cid][f] = r; }); });
     K.kit.asistencia = asis;
     // pruebas, calendario y entrevistas: se juntan; gana la versión más reciente de cada una
-    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
+    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
       K.kit[k] = Object.values(m).filter(x=>!borradas.has(x.id)); });
     LS.set("fichas", fichas);
   }
@@ -2502,7 +2511,7 @@ async function subirKit(){
   if(!K.sb || !K.user) return false;
   const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[],
     asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[], transcripciones:K.kit.transcripciones||[],
-    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[]};
+    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[], bancoPreg:K.kit.bancoPreg||[]};
   const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
   if(error){ console.warn("kit:", error.message); return false; }
   return true;
@@ -4640,11 +4649,14 @@ function alternarFavH(id){ let f = herrFav(); f = f.includes(id) ? f.filter(x=>x
 
 /* ---------- Banco de preguntas (sale de todas las fichas guardadas) ---------- */
 const TIPO_BANCO = {seleccion:"Selección múltiple", vf:"Verdadero o falso", completar:"Completar", abierta:"Desarrollo", unir:"Unir", ordenar:"Ordenar"};
+/* Preguntas del banco: las creadas con IA desde un OA (lista "bancoPreg", sincronizada) + las de tus fichas guardadas */
 function itemsBanco(){
   const out = [];
+  kitLista("bancoPreg").forEach(x=>{ const d = x.dato || {}, txt = d.pregunta || d.afirmacion || d.texto || "";
+    if(txt) out.push({key:"b|" + x.id, bid:x.id, ft:"Creada desde el OA", asig:x.asig, curso:x.curso, oas:x.oas||[], tipo:x.tipo, txt, dato:d, exp:x.exp||"", t:x.t||0}); });
   fichas.forEach(f=>{ const d = f.data || {}, cfg = f.cfg || {}, oas = String(d.oa||"").split(/\s*,\s*/).filter(x=>/^OA/i.test(x));
     (d.niveles||[]).forEach((nv, ni)=> (nv.secciones||[]).forEach((s, si)=>{
-      const base = {fid:f.id, ft:d.titulo||"Ficha", asig:cfg.asig||"", curso:cfg.curso||"", oas, nivel:nv.nivel, tipo:s.tipo, t:f.actualizada||0};
+      const base = {fid:f.id, ft:"De tu ficha «" + (d.titulo||"Ficha") + "»", asig:cfg.asig||"", curso:cfg.curso||"", oas, nivel:nv.nivel, tipo:s.tipo, t:f.actualizada||0, exp:""};
       const add = (ii, txt, dato)=> out.push(Object.assign({}, base, {key:`${f.id}|${ni}|${si}|${ii}`, txt, dato}));
       if(s.tipo === "seleccion") (s.items||[]).forEach((it,ii)=> it.pregunta && add(ii, it.pregunta, it));
       else if(s.tipo === "vf") (s.items||[]).forEach((it,ii)=> it.afirmacion && add(ii, it.afirmacion, it));
@@ -4656,29 +4668,128 @@ function itemsBanco(){
   // sin duplicados exactos (la misma pregunta en dos niveles)
   const vistos = new Set(); return out.sort((a,b)=>b.t-a.t).filter(x=>{ const k = x.tipo + "|" + x.txt.trim().toLowerCase(); if(vistos.has(k)) return false; vistos.add(k); return true; });
 }
+/* Respuesta correcta en texto, para mostrarla y para el PDF de respuestas */
+function respuestaBanco(x){
+  const d = x.dato || {};
+  if(x.tipo === "seleccion") return (d.opciones||[])[d.correcta] != null ? `${"ABCDE"[d.correcta]}) ${d.opciones[d.correcta]}` : "";
+  if(x.tipo === "vf") return d.respuesta ? "Verdadero" : "Falso";
+  if(x.tipo === "completar" || x.tipo === "abierta") return d.respuesta || "";
+  if(x.tipo === "unir") return (d.pares||[]).map(p=>`${p.a} → ${p.b}`).join(" · ");
+  if(x.tipo === "ordenar") return (d.items||[]).map((t,i)=>`${i+1}. ${t}`).join(" · ");
+  return "";
+}
+const TIPOS_IA_BANCO = {seleccion:"Selección múltiple", vf:"Verdadero o falso", completar:"Completar", abierta:"Desarrollo"};
 HERR.banco = (c)=>{
+  const B = Object.assign({asig:"Educación Física y Salud", curso:"6° básico", oa:"", n:10, tipos:["seleccion","vf","completar","abierta"]}, LS.get("bancoB", {}));
   const F = {asig:"", curso:"", oa:"", tipo:"", q:""}, sel = new Map();
-  const pintar = ()=>{
+  let pest = "crear", recien = new Set();
+  const guardarB = ()=> LS.set("bancoB", {asig:B.asig, curso:B.curso, oa:B.oa, n:B.n, tipos:B.tipos});
+  const pintar = async ()=>{
     const todos = itemsBanco();
-    if(!todos.length){ c.innerHTML = `<div class="card"><p class="nota" style="margin:0">El banco se arma solo con las preguntas de tus fichas guardadas. Crea una prueba o ficha y sus preguntas aparecerán aquí, ordenadas por asignatura, curso y OA.</p></div><button class="btn pri full" id="bcCrear">Crear una ficha</button>`; $("#bcCrear").onclick = ()=> ir("crear"); return; }
-    const opts = (k)=> Array.from(new Set(todos.map(x=>x[k]).filter(Boolean))).sort();
-    const oasT = Array.from(new Set(todos.flatMap(x=>x.oas))).sort((a,b)=> (parseInt(a.replace(/\D/g,""))||0) - (parseInt(b.replace(/\D/g,""))||0));
+    c.innerHTML = `<div class="seg" style="margin-bottom:12px"><button data-pest="crear" class="${pest==="crear"?"on":""}">Crear preguntas</button><button data-pest="banco" class="${pest==="banco"?"on":""}">Mi banco (${todos.length})</button></div><div id="bcCuerpo"></div>`;
+    c.querySelectorAll("[data-pest]").forEach(b=> b.onclick = ()=>{ pest = b.dataset.pest; pintar(); });
+    if(pest === "crear") await pintarCrear(todos); else await pintarBanco(todos);
+  };
+
+  /* ---- Crear preguntas desde el OA del programa ---- */
+  const pintarCrear = async (todos)=>{
+    const n = nivelDeCurso(B.curso); let nv = null;
+    try{ const d = await curriculo(B.asig); nv = d && d.niveles[n]; }catch(e){}
+    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], oa = oas.find(o=> o.c === B.oa);
+    const ya = (o)=> todos.filter(x=> x.asig === B.asig && x.curso === B.curso && x.oas.includes(o.c)).length;
+    $("#bcCuerpo").innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Elige el curso y el OA del programa oficial. Se crean preguntas con su respuesta correcta y una explicación de por qué es la correcta, para que sepas qué deben haber aprendido los estudiantes.</p>
+      <div class="fila2"><label class="campo"><span>Asignatura</span><select class="inp" id="bkA">${Object.keys(CURR_ARCH).map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+      <label class="campo"><span>Curso</span><select class="inp" id="bkC">${CURSOS.slice(0,8).map(x=>`<option ${x===B.curso?"selected":""}>${x}</option>`).join("")}</select></label></div>
+      <label class="campo"><span>Objetivo de aprendizaje (OA)</span><select class="inp" id="bkO"><option value="">— Elegir OA (${oas.length} en ${esc(B.curso)}) —</option>${oas.map(o=>{ const k = ya(o); return `<option value="${esc(o.c)}" ${o.c===B.oa?"selected":""}>${esc(o.c)}${k ? ` (${k} en tu banco)` : ""}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`; }).join("")}</select></label>
+      ${oa ? `<div class="bc-oatxt"><b>${esc(oa.c)}</b> ${esc(oa.t)}${(oa.i||[]).length ? `<details><summary>Indicadores del programa (${oa.i.length})</summary><ul>${oa.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>` : ""}
+      <div class="campo"><span>Tipos de pregunta</span><div class="bc-tipos">${Object.entries(TIPOS_IA_BANCO).map(([k,l])=>`<label class="${B.tipos.includes(k)?"on":""}"><input type="checkbox" data-tp="${k}" ${B.tipos.includes(k)?"checked":""}> ${l}</label>`).join("")}</div></div>
+      <label class="campo"><span>Cantidad</span><select class="inp" id="bkN">${[5,10,15,20].map(x=>`<option value="${x}" ${x===B.n?"selected":""}>${x} preguntas</option>`).join("")}</select></label>
+      <button class="btn pri full" id="bkIr">✨ Crear preguntas</button>
+      ${ajustes.clave ? "" : `<p class="nota" style="margin:8px 0 0">Para crear preguntas necesitas activar «Crear automáticamente (gratis)» en <a href="#" id="bkAj">Ajustes</a>.</p>`}</div>`;
+    $("#bkA").onchange = e=>{ B.asig = e.target.value; B.oa = ""; guardarB(); pintar(); };
+    $("#bkC").onchange = e=>{ B.curso = e.target.value; B.oa = ""; guardarB(); pintar(); };
+    $("#bkO").onchange = e=>{ B.oa = e.target.value; guardarB(); pintar(); };
+    $("#bkN").onchange = e=>{ B.n = +e.target.value; guardarB(); };
+    c.querySelectorAll("[data-tp]").forEach(cb=> cb.onchange = ()=>{ B.tipos = Array.from(c.querySelectorAll("[data-tp]:checked")).map(x=>x.dataset.tp); cb.closest("label").classList.toggle("on", cb.checked); guardarB(); });
+    const aj = $("#bkAj"); if(aj) aj.onclick = (e)=>{ e.preventDefault(); ir("ajustes"); };
+    $("#bkIr").onclick = ()=> crear(oa, todos);
+  };
+  const crear = async (oa, todos)=>{
+    if(!oa){ toast("Elige un OA"); return; }
+    if(!B.tipos.length){ toast("Elige al menos un tipo de pregunta"); return; }
+    if(!ajustes.clave){ toast("Activa «Crear automáticamente (gratis)» en Ajustes", 4000); return; }
+    const previas = todos.filter(x=> x.curso === B.curso && x.oas.includes(oa.c)).map(x=> "- " + x.txt).slice(0, 40).join("\n");
+    cargando(true, "Creando preguntas…", oa.c + " · " + B.curso);
+    try{
+      const t = await llamarGemini(`Eres profesor de ${B.asig} en Chile. Crea ${B.n} preguntas para evaluar a estudiantes de ${B.curso}.
+Objetivo de Aprendizaje (texto oficial del programa): ${oa.c}: ${oa.t}
+${(oa.i||[]).length ? "Indicadores de evaluación del programa:\n" + oa.i.map(x=>"- " + x).join("\n") : ""}
+Tipos de pregunta, repartidos de forma pareja: ${B.tipos.map(k=>TIPOS_IA_BANCO[k]).join(", ")}.
+Requisitos:
+- Cada pregunta evalúa el OA y alguno de sus indicadores, con contenidos que se enseñan en ${B.curso} según el programa.
+- Lenguaje claro y adecuado a la edad. Nada de contenidos de otros niveles.
+- Una sola respuesta correcta, sin ambigüedad. En selección múltiple, 4 alternativas plausibles.
+- "explicacion": 1 o 2 oraciones para el profesor que digan por qué esa es la respuesta correcta, con el contenido que el estudiante debió aprender en clases.
+- En Educación Física: pregunta por conceptos, reglas, seguridad, efectos del ejercicio en el cuerpo y descripción de la técnica, no por ejecutar movimientos.
+- En "completar" usa ____ donde va la palabra que falta.
+${previas ? "No repitas estas preguntas que ya están en el banco:\n" + previas : ""}
+Responde SOLO con JSON con esta forma:
+{"preguntas":[{"tipo":"seleccion","pregunta":"...","opciones":["...","...","...","..."],"correcta":0,"explicacion":"..."},{"tipo":"vf","afirmacion":"...","respuesta":true,"explicacion":"..."},{"tipo":"completar","texto":"... ____ ...","respuesta":"...","explicacion":"..."},{"tipo":"abierta","pregunta":"...","respuesta":"respuesta esperada breve","explicacion":"..."}]}`, null, {temp:0.6});
+      const j = extraerJSON(t), arr = Array.isArray(j) ? j : (j.preguntas || []), nuevas = [];
+      arr.forEach(q=>{
+        const tipo = String(q.tipo||"").toLowerCase().startsWith("sel") ? "seleccion" : /^(vf|verdadero)/.test(String(q.tipo||"").toLowerCase()) ? "vf" : String(q.tipo||"").toLowerCase().startsWith("comp") ? "completar" : String(q.tipo||"").toLowerCase().startsWith("abier") || String(q.tipo||"").toLowerCase().startsWith("des") ? "abierta" : "";
+        let dato = null;
+        if(tipo === "seleccion"){ const op = (q.opciones||[]).map(String).filter(Boolean), k = parseInt(q.correcta,10); if(q.pregunta && op.length >= 3 && k >= 0 && k < op.length) dato = {pregunta:String(q.pregunta), opciones:op, correcta:k}; }
+        else if(tipo === "vf" && q.afirmacion) dato = {afirmacion:String(q.afirmacion), respuesta: q.respuesta === true || /^(v|true|verdadero)/i.test(String(q.respuesta))};
+        else if(tipo === "completar" && q.texto && q.respuesta) dato = {texto:String(q.texto).includes("____") ? String(q.texto) : String(q.texto).replace(String(q.respuesta), "____"), respuesta:String(q.respuesta)};
+        else if(tipo === "abierta" && q.pregunta) dato = {pregunta:String(q.pregunta), lineas:3, respuesta:String(q.respuesta||"")};
+        if(dato) nuevas.push({id:"bp" + uid(), t:Date.now(), asig:B.asig, curso:B.curso, oas:[oa.c], tipo, dato, exp:String(q.explicacion||"").trim()});
+      });
+      if(!nuevas.length) throw new Error("La respuesta no traía preguntas válidas. Intenta de nuevo.");
+      kitLista("bancoPreg").push(...nuevas); guardarKit();
+      recien = new Set(nuevas.map(x=>"b|" + x.id));
+      Object.assign(F, {asig:B.asig, curso:B.curso, oa:oa.c, tipo:"", q:""}); pest = "banco";
+      cargando(false); toast(`${nuevas.length} preguntas nuevas en tu banco ✓`, 3000); pintar();
+    }catch(e){ cargando(false); toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudieron crear las preguntas"), 5000); }
+  };
+
+  /* ---- Mi banco: filtrar, revisar respuestas y armar una prueba ---- */
+  const pintarBanco = async (todos)=>{
+    if(!todos.length){ $("#bcCuerpo").innerHTML = `<div class="card"><p class="nota" style="margin:0">Tu banco está vacío. Ve a «Crear preguntas», elige curso y OA, y las preguntas quedarán guardadas aquí. También aparecen solas las preguntas de tus fichas guardadas.</p></div>`; return; }
+    let oasNv = [];
+    if(F.asig && F.curso){ try{ const d = await curriculo(F.asig), nv = d && d.niveles[nivelDeCurso(F.curso)]; oasNv = nv ? nv.oas.filter(o=>o.k !== "actitud") : []; }catch(e){} }
+    const enUso = Array.from(new Set(todos.filter(x=> (!F.asig || x.asig === F.asig) && (!F.curso || x.curso === F.curso)).flatMap(x=>x.oas)));
+    const oasOpc = oasNv.length ? oasNv.map(o=>o.c).filter(o=> enUso.includes(o)) : enUso.sort((a,b)=> (parseInt(a.replace(/\D/g,""))||0) - (parseInt(b.replace(/\D/g,""))||0));
     const norm = (t)=> String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-    const lista = todos.filter(x=> (!F.asig || x.asig === F.asig) && (!F.curso || x.curso === F.curso) && (!F.oa || x.oas.includes(F.oa)) && (!F.tipo || x.tipo === F.tipo) && (!F.q || norm(x.txt + " " + x.ft).includes(norm(F.q))));
+    const lista = todos.filter(x=> (!F.asig || x.asig === F.asig) && (!F.curso || x.curso === F.curso) && (!F.oa || x.oas.includes(F.oa)) && (!F.tipo || x.tipo === F.tipo) && (!F.q || norm(x.txt + " " + x.ft).includes(norm(F.q))))
+      .sort((a,b)=> (recien.has(b.key) - recien.has(a.key)) || b.t - a.t);
+    const cuenta = (k, v)=> todos.filter(x=> x[k] === v).length;
     const sopt = (id, lab, arr, v, fmt=(x)=>x)=> `<label class="campo"><span>${lab}</span><select class="inp" id="${id}"><option value="">Todos</option>${arr.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(fmt(x))}</option>`).join("")}</select></label>`;
-    c.innerHTML = `<div class="card"><p class="nota" style="margin-top:0">${todos.length} preguntas de tus fichas guardadas. Elige las que quieras y arma una prueba nueva.</p>
-      <div class="fila2">${sopt("bcA","Asignatura",opts("asig"),F.asig)}${sopt("bcC","Curso",opts("curso"),F.curso)}</div>
-      <div class="fila2">${sopt("bcO","OA",oasT,F.oa)}${sopt("bcT","Tipo",Object.keys(TIPO_BANCO).filter(t=>todos.some(x=>x.tipo===t)),F.tipo,(t)=>TIPO_BANCO[t])}</div>
+    $("#bcCuerpo").innerHTML = `<div class="card">
+      <div class="fila2">${sopt("bcA","Asignatura",Object.keys(CURR_ARCH),F.asig,(a)=>`${a} (${cuenta("asig",a)})`)}${sopt("bcC","Curso",CURSOS.slice(0,8),F.curso,(x)=>`${x} (${cuenta("curso",x)})`)}</div>
+      <div class="fila2">${sopt("bcO","OA",oasOpc,F.oa)}${sopt("bcT","Tipo",Object.keys(TIPO_BANCO).filter(t=>todos.some(x=>x.tipo===t)),F.tipo,(t)=>TIPO_BANCO[t])}</div>
       <input class="inp" type="search" id="bcQ" placeholder="Buscar palabra…" value="${esc(F.q)}"></div>
-      <div class="bc-acc"><span>${lista.length} resultado${lista.length===1?"":"s"}</span><button class="btn sec" id="bcTodas">${lista.length && lista.every(x=>sel.has(x.key)) ? "Quitar todas" : "Elegir todas"}</button></div>
-      <div id="bcLista">${lista.map(x=>`<label class="bc-it ${sel.has(x.key)?"on":""}"><input type="checkbox" data-k="${esc(x.key)}" ${sel.has(x.key)?"checked":""}><span><small class="bc-tipo">${TIPO_BANCO[x.tipo]}</small>${x.oas.length ? `<small class="bc-oa">${esc(x.oas.join(", "))}</small>` : ""}<b>${esc(x.txt)}</b>
-        ${x.tipo === "seleccion" ? `<em>${(x.dato.opciones||[]).map((o,i)=>`${"ABCDE"[i]}) ${esc(o)}${i === x.dato.correcta ? " ✓" : ""}`).join(" · ")}</em>` : x.tipo === "vf" ? `<em>Respuesta: ${x.dato.respuesta ? "Verdadero" : "Falso"}</em>` : x.tipo === "completar" && x.dato.respuesta ? `<em>Respuesta: ${esc(x.dato.respuesta)}</em>` : ""}
-        <small class="bc-de">${esc(x.ft)} · ${esc(x.curso)}</small></span></label>`).join("") || `<p class="nota">Ninguna pregunta coincide con los filtros.</p>`}</div>
+      <div class="bc-acc"><span>${lista.length} pregunta${lista.length===1?"":"s"}</span>${lista.length ? `<button class="btn sec" id="bcTodas">${lista.every(x=>sel.has(x.key)) ? "Quitar todas" : "Elegir todas"}</button>` : ""}</div>
+      <div id="bcLista">${lista.map(x=>`<div class="bc-it ${sel.has(x.key)?"on":""} ${recien.has(x.key)?"nueva":""}" data-it="${esc(x.key)}"><input type="checkbox" data-k="${esc(x.key)}" ${sel.has(x.key)?"checked":""} aria-label="Elegir pregunta"><span>
+          <small class="bc-tipo">${TIPO_BANCO[x.tipo]}</small>${x.oas.length ? `<small class="bc-oa">${esc(x.oas.join(", "))}</small>` : ""}${recien.has(x.key) ? `<small class="bc-nueva">Nueva</small>` : ""}
+          <b>${esc(x.txt)}</b>${x.tipo === "seleccion" ? `<em>${(x.dato.opciones||[]).map((o,i)=>`${"ABCDE"[i]}) ${esc(o)}`).join("<br>")}</em>` : ""}
+          <details class="bc-resp"><summary>Ver respuesta${x.exp ? " y explicación" : ""}</summary><p><b>Respuesta:</b> ${esc(respuestaBanco(x)) || "Respuesta personal del estudiante."}</p>${x.exp ? `<p><b>Por qué:</b> ${esc(x.exp)}</p>` : ""}</details>
+          <small class="bc-de">${esc(x.ft)} · ${esc(x.curso || "sin curso")}${x.bid ? ` · <button class="bc-del" data-del="${x.bid}">Quitar del banco</button>` : ""}</small></span></div>`).join("") || `<p class="nota">Ninguna pregunta coincide con los filtros. Puedes crearlas en «Crear preguntas».</p>`}</div>
       <div class="bc-barra ${sel.size ? "on" : ""}"><span>${sel.size} elegida${sel.size===1?"":"s"}</span><button class="btn pri" id="bcArmar">Armar prueba</button></div>`;
-    [["bcA","asig"],["bcC","curso"],["bcO","oa"],["bcT","tipo"]].forEach(([id,k])=> $("#"+id).onchange = e=>{ F[k] = e.target.value; pintar(); });
-    $("#bcQ").oninput = e=>{ F.q = e.target.value; const p = e.target.selectionStart; pintar(); const i = $("#bcQ"); i.focus(); try{ i.setSelectionRange(p,p); }catch(err){} };
-    $("#bcLista").onchange = e=>{ const k = e.target.dataset.k; if(!k) return; const x = lista.find(y=>y.key === k); e.target.checked ? sel.set(k, x) : sel.delete(k); e.target.closest("label").classList.toggle("on", e.target.checked); pintarBarra(); };
-    $("#bcTodas").onclick = ()=>{ const todas = lista.every(x=>sel.has(x.key)); lista.forEach(x=> todas ? sel.delete(x.key) : sel.set(x.key, x)); pintar(); };
+    $("#bcA").onchange = e=>{ F.asig = e.target.value; F.oa = ""; pintar(); };
+    $("#bcC").onchange = e=>{ F.curso = e.target.value; F.oa = ""; pintar(); };
+    $("#bcO").onchange = e=>{ F.oa = e.target.value; pintar(); };
+    $("#bcT").onchange = e=>{ F.tipo = e.target.value; pintar(); };
+    $("#bcQ").oninput = e=>{ F.q = e.target.value; const p = e.target.selectionStart; pintar().then(()=>{ const i = $("#bcQ"); i.focus(); try{ i.setSelectionRange(p,p); }catch(err){} }); };
+    $("#bcLista").onclick = e=>{
+      const del = e.target.closest("[data-del]");
+      if(del){ if(confirm("¿Quitar esta pregunta del banco?")){ borrarDelKit("bancoPreg", del.dataset.del); sel.delete("b|" + del.dataset.del); pintar(); } return; }
+      if(e.target.closest("details")) return;
+      const card = e.target.closest("[data-it]"); if(!card) return;
+      const cb = card.querySelector("input"); if(e.target !== cb) cb.checked = !cb.checked;
+      const x = lista.find(y=>y.key === card.dataset.it); cb.checked ? sel.set(x.key, x) : sel.delete(x.key); card.classList.toggle("on", cb.checked); pintarBarra();
+    };
+    const t = $("#bcTodas"); if(t) t.onclick = ()=>{ const todas = lista.every(x=>sel.has(x.key)); lista.forEach(x=> todas ? sel.delete(x.key) : sel.set(x.key, x)); pintar(); };
     $("#bcArmar").onclick = armar;
   };
   const pintarBarra = ()=>{ const b = $(".bc-barra"); b.classList.toggle("on", sel.size > 0); b.querySelector("span").textContent = `${sel.size} elegida${sel.size===1?"":"s"}`; };
