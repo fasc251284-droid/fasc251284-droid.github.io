@@ -357,6 +357,9 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .acc-rejilla .acc-pri{grid-column:1 / -1; color:#fff; border:0; background:linear-gradient(135deg,#175f85,#1f7fb0)}
 .asig-vista .acc-rejilla .acc-pri{background:linear-gradient(135deg,var(--c),var(--c2)); box-shadow:0 6px 14px -6px var(--c)}
 .h-graf{display:block; margin:2px auto 6px}
+.h-explica{background:#f1f5f8; border:1px solid #c9d6df; padding:8px 10px; margin:10px 0 4px; font-size:11.5px; line-height:1.35; text-align:justify}
+.h-explica b{color:#0f3a52; font-size:12.5px}
+.h-explica ul{margin:4px 0 0; padding-left:16px}
 .h-sec{font-size:15px; font-weight:700; color:#0f3a52; margin:16px 0 6px}
 </style>
 </head>
@@ -372,7 +375,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.8.0";
+const VERSION_APP = "2.8.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -2155,7 +2158,7 @@ const fechaCol = (a, k) => { const c = a.columnas[k] || ""; return /^N\d+$/.test
 /* Gráfico de barras dibujado en un lienzo y devuelto como imagen PNG (sirve igual
    para el PDF, el Word y la vista previa). Una sola serie y un solo color: el valor
    va escrito en la punta de cada barra; una línea punteada marca el 4,0 si se pide. */
-function grafico({ etiquetas, valores, max, horizontal, formato, ref, ancho = 520, alto }) {
+function grafico({ etiquetas, valores, max, paso, horizontal, formato, etiquetaValor, ref, ancho = 520, alto }) {
   const n = etiquetas.length;
   alto = alto || (horizontal ? 32 + n * 22 : 160);
   const K = 3, cv = document.createElement("canvas");
@@ -2163,7 +2166,7 @@ function grafico({ etiquetas, valores, max, horizontal, formato, ref, ancho = 52
   const g = cv.getContext("2d"); g.scale(K, K);
   g.fillStyle = "#fff"; g.fillRect(0, 0, ancho, alto);
   const TINTA = "#1d2b36", SUAVE = "#5b6b78", REJILLA = "#e3e8ec", BARRA = "#1f6f9e";
-  const fmt = formato || ((v) => String(v));
+  const fmt = formato || ((v) => String(v)), fmtBarra = etiquetaValor || fmt;
   const fuente = (t, b) => `${b ? "bold " : ""}${t}px Arial, Helvetica, sans-serif`;
   const redondo = (x, y, w, h, r, lado) => {
     g.beginPath();
@@ -2171,7 +2174,7 @@ function grafico({ etiquetas, valores, max, horizontal, formato, ref, ancho = 52
     else { g.moveTo(x, y + h); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h); }
     g.closePath(); g.fill();
   };
-  const marcas = max <= 7 ? [0, 1, 2, 3, 4, 5, 6, 7].filter((x) => x <= max) : [0, Math.round(max / 2), max];
+  const marcas = paso ? Array.from({ length: Math.floor(max / paso) + 1 }, (_, i) => i * paso) : [0, 1, 2, 3, 4, 5, 6, 7].filter((x) => x <= max);
   if (horizontal) {
     g.font = fuente(11);
     const izq = Math.min(190, Math.max(...etiquetas.map((t) => g.measureText(t).width)) + 12), der = ancho - 40, arriba = 8, abajo = alto - 22;
@@ -2185,7 +2188,7 @@ function grafico({ etiquetas, valores, max, horizontal, formato, ref, ancho = 52
       g.fillText(t, izq - 8, y + grosor / 2);
       if (typeof v === "number") {
         g.fillStyle = BARRA; redondo(izq, y, Math.max(2, X(v) - izq), grosor, 4, "der");
-        g.fillStyle = TINTA; g.font = fuente(11, true); g.textAlign = "left"; g.fillText(fmt(v), X(v) + 5, y + grosor / 2);
+        g.fillStyle = TINTA; g.font = fuente(11, true); g.textAlign = "left"; g.fillText(fmtBarra(v, i), X(v) + 5, y + grosor / 2);
       }
     });
     if (ref !== undefined) { g.strokeStyle = "#b07a10"; g.setLineDash([4, 3]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(ref), arriba - 2); g.lineTo(X(ref), abajo); g.stroke(); g.setLineDash([]); }
@@ -2200,7 +2203,7 @@ function grafico({ etiquetas, valores, max, horizontal, formato, ref, ancho = 52
       const x = izq + i * paso + (paso - grosor) / 2, v = valores[i];
       if (typeof v === "number") {
         g.fillStyle = BARRA; redondo(x, Y(v), grosor, Math.max(2, abajo - Y(v)), 4, "arriba");
-        g.fillStyle = TINTA; g.font = fuente(11, true); g.textAlign = "center"; g.textBaseline = "bottom"; g.fillText(fmt(v), x + grosor / 2, Y(v) - 3);
+        g.fillStyle = TINTA; g.font = fuente(11, true); g.textAlign = "center"; g.textBaseline = "bottom"; g.fillText(fmtBarra(v, i), x + grosor / 2, Y(v) - 3);
       }
       g.fillStyle = TINTA; g.font = fuente(10.5); g.textAlign = "center"; g.textBaseline = "top"; g.fillText(t, x + grosor / 2, abajo + 7);
     });
@@ -2210,9 +2213,6 @@ function grafico({ etiquetas, valores, max, horizontal, formato, ref, ancho = 52
   return { url: cv.toDataURL("image/png"), ancho, alto };
 }
 const notaFmt = (v) => num1(v);
-function graficoTramos(tramos) {
-  return grafico({ etiquetas: tramos.map((t) => t[0]), valores: tramos.map((t) => t[1]), max: Math.max(4, ...tramos.map((t) => t[1])), formato: (v) => String(Math.round(v)) });
-}
 
 function datosAsig(a) {
   const filas = vig(a).map((f) => ({ f, fin: promFinal(f, a) })).filter((x) => x.fin !== null && x.fin !== undefined);
@@ -2230,80 +2230,99 @@ function datosAsig(a) {
   return { filas, conc, tramos, ok, finBajo, parc, porEval, prom: promAsig(a) };
 }
 const nomInf = (f) => nombreFila(f) || "N° " + f.n;
-function seccionesAsig(a, d, conTitulo) {
+/* Cómo se calcula cada cosa: va al comienzo del informe, una sola vez. */
+function explicacion(conc, curso) {
+  return [
+    "Nota final de una asignatura: promedio del 1° y del 2° semestre. Si el libro no trae el promedio del 2° semestre, se calcula con las notas registradas; si la asignatura no tiene semestres, es el promedio de sus notas.",
+    ...(curso ? ["Promedio final del estudiante: promedio de sus notas finales en las asignaturas que inciden en la promoción. Religión y Orientación no inciden (Decreto 67)."] : []),
+    "Nota parcial: cada nota registrada en la hoja del libro de la asignatura.",
+    ...(conc ? ["Asignatura en conceptos: MB (6,0 a 7,0), B (5,0 a 5,9), S (4,0 a 4,9) e I (bajo 4,0). Para promediar, cada concepto vale el centro de su tramo."] : []),
+    "Los porcentajes se calculan sobre los estudiantes que tienen nota final. No se consideran los estudiantes retirados.",
+    "Todos los promedios están redondeados a la décima (desde 0,05 se sube)."
+  ];
+}
+function graficoTramos(tramos, total) {
+  /* Eje con divisiones parejas (de 1, 2, 5, 10… estudiantes). */
+  const mayor = Math.max(4, ...tramos.map((t) => t[1]));
+  const paso = [1, 2, 5, 10, 20, 50].find((p) => mayor / p <= 5) || 100;
+  return grafico({ etiquetas: tramos.map((t) => t[0]), valores: tramos.map((t) => t[1]), max: Math.ceil(mayor / paso) * paso, paso,
+    formato: (v) => String(Math.round(v)), etiquetaValor: (v) => (total ? `${v} (${Math.round((v / total) * 100)}%)` : String(v)) });
+}
+/* Secciones de una asignatura. En el informe del curso no se repite la lista de
+   finales bajo 4,0: ya está en la primera página, con todas las asignaturas juntas. */
+function seccionesAsig(a, d, enCurso) {
   const bajoTxt = d.conc ? "I" : "bajo 4,0";
-  const pre = conTitulo ? a.nombre + ": " : "";
   const evalNum = d.porEval.filter((x) => typeof x.prom === "number");
   return [
-    { titulo: pre + "Finales por tramo", grafico: graficoTramos(d.tramos.map(([t, c]) => [t.replace(/ \(.*\)$/, ""), c])),
-      cabecera: ["Tramo", "Estudiantes", "%"], anchos: ["*", 90, 70],
-      filas: d.tramos.map(([t, c]) => [t, String(c), porc(c, d.filas.length)]) },
-    ...(d.porEval.length ? [{ titulo: pre + "Resultado de cada evaluación",
+    { titulo: "Notas finales por tramo", grafico: graficoTramos(d.tramos.map(([t, c]) => [t.replace(/ \(.*\)$/, ""), c]), d.filas.length),
+      pie: `Cantidad de estudiantes en cada tramo de nota final (entre paréntesis, el % de los ${d.filas.length} estudiantes con nota final).` },
+    ...(d.porEval.length ? [{ titulo: "Resultado de cada evaluación",
       grafico: evalNum.length ? grafico({ etiquetas: evalNum.map((x) => fechaCol(a, x.k)), valores: evalNum.map((x) => x.prom), max: 7, formato: notaFmt, ref: 4 }) : null,
-      pie: evalNum.length ? "Promedio del curso en cada evaluación. La línea punteada marca el 4,0." : "",
-      cabecera: ["Evaluación", "Promedio", "Notas", `Notas ${bajoTxt}`], anchos: ["*", 80, 70, 90],
-      filas: d.porEval.map((x) => [fechaCol(a, x.k), num1(x.prom), String(x.n), String(x.bajos)]) }] : []),
-    { titulo: pre + `Estudiantes con final ${bajoTxt}`, cabecera: ["N°", "Estudiante", "Final"], anchos: [28, "*", 70],
-      filas: d.finBajo.length ? d.finBajo.map(({ f, fin }) => [String(f.n), nomInf(f), num1(fin)]) : [["—", `Ningún estudiante tiene final ${bajoTxt}.`, ""]] },
-    { titulo: pre + `Estudiantes con alguna nota parcial ${bajoTxt}`, cabecera: ["N°", "Estudiante", `Notas ${bajoTxt} (evaluación: nota)`], anchos: [28, 150, "*"],
+      pie: evalNum.length ? "Promedio del curso en cada evaluación, según su fecha en el libro. La línea punteada marca el 4,0." : "",
+      cabecera: ["Evaluación (fecha)", "Estudiantes con nota", `Notas ${bajoTxt}`], anchos: ["*", 120, 110],
+      filas: d.porEval.map((x) => [fechaCol(a, x.k), String(x.n), String(x.bajos)]) }] : []),
+    ...(enCurso ? [] : [{ titulo: `Estudiantes con nota final ${bajoTxt}`, cabecera: ["N°", "Estudiante", "Nota final"], anchos: [28, "*", 70],
+      filas: d.finBajo.length ? d.finBajo.map(({ f, fin }) => [String(f.n), nomInf(f), num1(fin)]) : [["—", `Ningún estudiante tiene nota final ${bajoTxt}.`, ""]] }]),
+    { titulo: `Estudiantes con notas parciales ${bajoTxt}`, cabecera: ["N°", "Estudiante", `Evaluación (fecha) y nota`], anchos: [28, 150, "*"],
       filas: d.parc.length ? d.parc.map(({ f, l }) => [String(f.n), nomInf(f), l.map((x) => `${fechaCol(a, x.k)}: ${num1(x.v)}`).join(" · ")]) : [["—", `Ningún estudiante tiene notas parciales ${bajoTxt}.`, ""]] },
   ];
 }
 function introJefe() { return S.datos.jefe ? [[S.datos.jefeTitulo, S.datos.jefe]] : []; }
-function informeAsignatura(a) {
+function informeAsignatura(a, enCurso) {
   const curso = cursoActual(), d = datosAsig(a);
-  const bajoTxt = d.conc ? "I" : "bajo 4,0";
+  const bajoTxt = d.conc ? "I" : "bajo 4,0", n = d.filas.length;
   return { informe: true, cabecera: [],
     archivo: `Informe-${a.nombre.replace(/[^\p{L}\p{N} ]/gu, "").trim().replace(/\s+/g, "-")}-${curso.nivel}basico`,
     linea5: a.nombre + ".", titulo: `Informe de resultados · ${a.nombre} · ${curso.nombre}`,
-    intro: [["Curso", curso.nombre], ["Asignatura", a.nombre], ...introJefe(),
-      ["Estudiantes con final", String(d.filas.length)], ["Promedio del curso", num1(d.prom)],
-      [`Con final ${d.conc ? "S o más" : "4,0 o más"}`, `${d.ok} de ${d.filas.length} (${porc(d.ok, d.filas.length)})`],
-      [`Con final ${bajoTxt}`, `${d.finBajo.length} (${porc(d.finBajo.length, d.filas.length)})`],
-      [`Con alguna nota parcial ${bajoTxt}`, `${d.parc.length} (${porc(d.parc.length, d.filas.length)})`]],
-    secciones: seccionesAsig(a, d, false),
-    nota: "No incluye a los estudiantes retirados." };
+    explica: enCurso ? null : explicacion(d.conc, false),
+    /* El título ya dice el curso y la asignatura; los tramos van en el gráfico. */
+    intro: [...(enCurso ? [] : introJefe()),
+      ["Estudiantes con nota final", String(n)], ["Promedio del curso en la asignatura", num1(d.prom)],
+      [`Con nota final ${d.conc ? "S o más" : "4,0 o más"}`, `${d.ok} de ${n} (${porc(d.ok, n)})`],
+      [`Con al menos una nota parcial ${bajoTxt}`, `${d.parc.length} de ${n} (${porc(d.parc.length, n)})`]],
+    secciones: seccionesAsig(a, d, enCurso) };
 }
 function informeCurso() {
   const curso = cursoActual();
   const { asigs, estudiantes } = resumenCurso();
   const vigentes = estudiantes.filter((e) => !e.retirado && !e.vacio);
   const conG = vigentes.filter((e) => typeof e.general === "number");
+  const nG = conG.length;
   const aprob = conG.filter((e) => e.general >= 4).length;
   const todoSobre = vigentes.filter((e) => e.proms.every((p, k) => !(asigs[k].promedia && bajo(p)))).length;
   const tramos = [["6,0 – 7,0", (g) => g >= 6], ["5,0 – 5,9", (g) => g >= 5 && g < 6], ["4,0 – 4,9", (g) => g >= 4 && g < 5], ["Bajo 4,0", (g) => g < 4]]
     .map(([t, fn]) => [t, conG.filter((e) => fn(e.general)).length]);
   const finalesBajos = vigentes.map((e) => ({ e, l: asigs.map((a, k) => ({ a, p: e.proms[k] })).filter((x) => x.a.promedia && bajo(x.p)) })).filter((x) => x.l.length);
-  const parciales = vigentes.map((e) => ({ e, l: asigs.map((a, k) => ({ a, f: e.filas[k] })).filter((x) => x.f)
-    .map((x) => ({ a: x.a, l: x.f.notas.map((v, k) => ({ v, k })).filter((y) => bajo(y.v)) })).filter((x) => x.l.length) })).filter((x) => x.l.length);
   const porAsig = asigs.map((a) => ({ a, d: datosAsig(a) })).filter((x) => x.d.filas.length);
+  const conProm = porAsig.filter((x) => typeof x.d.prom === "number");
+  const conc = porAsig.some((x) => x.d.conc);
   const general = { informe: true, cabecera: [], archivo: `Informe-de-resultados-${curso.nivel}basico`,
     linea5: "Informe de resultados.", titulo: `Informe de resultados · ${curso.nombre}`,
-    intro: [["Curso", curso.nombre], ...introJefe(), ["Estudiantes", String(vigentes.length)], ["Promedio final del curso", num1(promedio(conG.map((e) => e.general)))],
-      ["Con promedio final 4,0 o más", `${aprob} de ${conG.length} (${porc(aprob, conG.length)})`],
-      ["Con todas las asignaturas sobre 4,0", `${todoSobre} de ${vigentes.length} (${porc(todoSobre, vigentes.length)})`],
-      ["Con algún final bajo 4,0", `${finalesBajos.length} (${porc(finalesBajos.length, vigentes.length)})`]],
+    explica: explicacion(conc, true),
+    intro: [...introJefe(), ["Estudiantes", String(vigentes.length)], ["Promedio final del curso", num1(promedio(conG.map((e) => e.general)))],
+      ["Con promedio final 4,0 o más", `${aprob} de ${nG} (${porc(aprob, nG)})`],
+      ["Con nota final 4,0 o más en todas las asignaturas que inciden", `${todoSobre} de ${vigentes.length} (${porc(todoSobre, vigentes.length)})`],
+      ["Con al menos una nota final bajo 4,0", `${finalesBajos.length} de ${vigentes.length} (${porc(finalesBajos.length, vigentes.length)})`]],
     secciones: [
-      { titulo: "Promedio final por tramo", grafico: graficoTramos(tramos), cabecera: ["Tramo", "Estudiantes", "%"], anchos: ["*", 90, 70], filas: tramos.map(([t, c]) => [t, String(c), porc(c, conG.length)]) },
+      { titulo: "Promedio final por tramo", grafico: graficoTramos(tramos, nG),
+        pie: `Cantidad de estudiantes según su promedio final (entre paréntesis, el % de los ${nG} estudiantes).` },
       { titulo: "Resultados por asignatura",
-        grafico: (() => { const l = porAsig.filter((x) => typeof x.d.prom === "number"); return l.length ? grafico({ etiquetas: l.map((x) => x.a.nombre), valores: l.map((x) => x.d.prom), max: 7, horizontal: true, formato: notaFmt, ref: 4 }) : null; })(),
-        pie: "Promedio del curso en cada asignatura. La línea punteada marca el 4,0.", cabecera: ["Asignatura", "Promedio", "Final 4,0 o más", "Final bajo 4,0", "Notas parciales bajo 4,0"], anchos: ["*", 55, 70, 65, 80],
-        filas: porAsig.map(({ a, d }) => [a.nombre + (a.promedia ? "" : " *"), num1(d.prom), porc(d.ok, d.filas.length), String(d.finBajo.length),
+        grafico: conProm.length ? grafico({ etiquetas: conProm.map((x) => x.a.nombre), valores: conProm.map((x) => x.d.prom), max: 7, horizontal: true, formato: notaFmt, ref: 4 }) : null,
+        pie: "Promedio del curso en cada asignatura. La línea punteada marca el 4,0.",
+        cabecera: ["Asignatura", "% con nota final 4,0 o más", "Estudiantes con nota final bajo 4,0", "Notas parciales bajo 4,0"], anchos: ["*", 85, 95, 80],
+        filas: porAsig.map(({ a, d }) => [a.nombre + (a.promedia ? "" : " *"), porc(d.ok, d.filas.length), String(d.finBajo.length),
           String(d.parc.reduce((s, x) => s + x.l.length, 0))]) },
-      { titulo: "Estudiantes con final bajo 4,0", cabecera: ["N°", "Estudiante", "Asignatura y final"], anchos: [28, 150, "*"],
+      { titulo: "Estudiantes con nota final bajo 4,0", cabecera: ["N°", "Estudiante", "Asignatura: nota final"], anchos: [28, 150, "*"],
         filas: finalesBajos.length ? finalesBajos.map(({ e, l }) => [String(e.n), e.nombre, l.map((x) => `${x.a.nombre}: ${num1(x.p)}`).join(" · ")])
-          : [["—", "Ningún estudiante tiene final bajo 4,0.", ""]] },
-      { titulo: "Estudiantes con alguna nota parcial bajo 4,0", cabecera: ["N°", "Estudiante", "Asignatura, evaluación y nota"], anchos: [28, 150, "*"],
-        filas: parciales.length ? parciales.map(({ e, l }) => [String(e.n), e.nombre, l.map((x) => `${x.a.sigla} ${x.l.map((y) => `${fechaCol(x.a, y.k)}: ${num1(y.v)}`).join(", ")}`).join(" · ")])
-          : [["—", "Ningún estudiante tiene notas parciales bajo 4,0.", ""]] },
+          : [["—", "Ningún estudiante tiene nota final bajo 4,0.", ""]] },
     ],
-    nota: (asigs.some((a) => !a.promedia) ? "* No incide en el promedio final (Decreto 67). " : "") + "No incluye a los estudiantes retirados. Las páginas siguientes traen el detalle de cada asignatura." };
-  return [general, ...porAsig.map(({ a }) => informeAsignatura(a))];
+    nota: (asigs.some((a) => !a.promedia) ? "* No incide en el promedio final (Decreto 67). " : "") + "Desde la página siguiente, el detalle de cada asignatura: sus tramos, cada evaluación y quiénes tienen notas parciales bajo 4,0." };
+  return [general, ...porAsig.map(({ a }) => informeAsignatura(a, true))];
 }
 
 function paginasDocumento(tipo) {
   const curso = cursoActual();
-  if (tipo === "informeAsig") { const c = informeAsignatura(asigActual()); return { archivo: c.archivo, titulo: c.titulo, paginas: [c] }; }
+  if (tipo === "informeAsig") { const c = informeAsignatura(asigActual(), false); return { archivo: c.archivo, titulo: c.titulo, paginas: [c] }; }
   if (tipo === "informeCurso") { const l = informeCurso(); return { archivo: l[0].archivo, titulo: l[0].titulo, paginas: l }; }
   if (tipo === "certificados") {
     const { asigs, estudiantes } = resumenCurso();
@@ -2335,15 +2354,20 @@ async function crearPDF(tipo) {
     cabeceraPDF(c),
     { text: c.titulo, fontSize: 15, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 10] },
     { margin: [0, 0, 0, 4], stack: c.intro.map(([k, v]) => ({ text: [{ text: k + ": ", bold: true }, v], fontSize: 10, lineHeight: 1.2 })) },
+    ...(c.explica ? [{ margin: [0, 6, 0, 2], table: { widths: ["*"], body: [[{ fillColor: "#f1f5f8", margin: [6, 4, 6, 4], stack: [
+      { text: "Cómo leer este informe", bold: true, fontSize: 9.5, color: AZUL, margin: [0, 0, 0, 3] },
+      { ul: c.explica.map((t) => ({ text: t, fontSize: 8.5, lineHeight: 1.15, alignment: "justify" })), markerColor: "#5b6b78" }] }]] },
+      layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#c9d6df", vLineColor: () => "#c9d6df" } }] : []),
     /* Cada sección (título, gráfico y tabla) va junta en la misma hoja si cabe. */
-    ...c.secciones.map((sec) => ({ unbreakable: sec.filas.length <= 22, stack: [
+    ...c.secciones.map((sec) => ({ unbreakable: !sec.filas || sec.filas.length <= 22, stack: [
       { text: sec.titulo, fontSize: 11.5, bold: true, color: AZUL, margin: [0, 10, 0, 4] },
       ...(sec.grafico ? [{ image: sec.grafico.url, width: Math.min(420, sec.grafico.ancho * 0.8), alignment: "center", margin: [0, 2, 0, sec.pie ? 2 : 6] }] : []),
       ...(sec.grafico && sec.pie ? [{ text: sec.pie, fontSize: 7.5, color: "#555", alignment: "center", margin: [0, 0, 0, 6] }] : []),
+      ...(sec.cabecera ? [
       { table: { headerRows: 1, widths: sec.anchos, body: [
           sec.cabecera.map((t, k) => ({ text: t, fontSize: 9, bold: true, color: AZUL, fillColor: "#dbeaf4", alignment: sec.anchos[k] === "*" || k === 1 ? "left" : "center" })),
           ...sec.filas.map((f) => f.map((v, k) => ({ text: String(v ?? "") || "\u00a0", fontSize: 9, alignment: sec.anchos[k] === "*" || k === 1 ? "left" : "center" })))], dontBreakRows: true, keepWithHeaderRows: 1 },
-        layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0", paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2, paddingBottom: () => 2 } }] })),
+        layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0", paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2, paddingBottom: () => 2 } }] : [])] })),
     c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 10, 0, 0] } : { text: "" }
   ];
   const bloque = (c) => {
@@ -2505,6 +2529,15 @@ async function crearWord(tipo) {
     const hijos = [...(hojaNueva ? [P(T(""), { pageBreakBefore: true })] : []), encabezado, P(T(""), { spacing: { after: 80 } }),
       P(T(c.titulo, { bold: true, size: 30, color: AZUL }), { alignment: D.AlignmentType.CENTER, spacing: { after: 160 } }),
       ...c.intro.map(([k, v]) => P([T(k + ": ", { bold: true, size: 21 }), T(v, { size: 21 })], { spacing: { after: 40 } }))];
+    if (c.explica) {
+      const caja = { style: D.BorderStyle.SINGLE, size: 4, color: "C9D6DF" };
+      hijos.push(P(T(""), { spacing: { after: 60 } }));
+      hijos.push(new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: [ANCHO], layout: D.TableLayoutType.FIXED, rows: [new D.TableRow({ children: [
+        new D.TableCell({ borders: { top: caja, bottom: caja, left: caja, right: caja }, width: { size: ANCHO, type: D.WidthType.DXA },
+          shading: { fill: "F1F5F8", type: D.ShadingType.CLEAR, color: "auto" }, margins: { top: 80, bottom: 80, left: 140, right: 140 },
+          children: [P(T("Cómo leer este informe", { bold: true, size: 19, color: AZUL }), { spacing: { after: 60 } }),
+            ...c.explica.map((t) => P(T("• " + t, { size: 17 }), { alignment: D.AlignmentType.JUSTIFIED, spacing: { after: 40 }, indent: { left: 180, hanging: 180 } }))] })] })] }));
+    }
     c.secciones.forEach((sec) => {
       hijos.push(P(T(sec.titulo, { bold: true, size: 23, color: AZUL }), { spacing: { before: 240, after: 100 }, keepNext: true }));
       if (sec.grafico) {
@@ -2515,7 +2548,7 @@ async function crearWord(tipo) {
           children: [new D.ImageRun({ type: "png", data: bytes, transformation: { width: w, height: h } })] }));
         if (sec.pie) hijos.push(P(T(sec.pie, { size: 15, color: "555555" }), { alignment: D.AlignmentType.CENTER, spacing: { after: 100 }, keepNext: true }));
       }
-      hijos.push(tablaSec(sec));
+      if (sec.cabecera) hijos.push(tablaSec(sec));
     });
     if (c.nota) hijos.push(P(T(c.nota, { size: 15, color: "444444" }), { spacing: { before: 160 } }));
     return hijos;
@@ -2563,11 +2596,12 @@ function hojaPreviaHTML(c) {
     <div class="h-cab"><img src="icon-192.png" alt=""><div class="h-lineas">${lineasEncabezado(c.linea5).map(esc).join("<br>")}</div><div class="h-fecha">${fechaHoy()}</div></div>
     <div class="h-titulo">${esc(c.titulo)}</div>
     <div class="h-intro">${c.intro.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>
+    ${c.explica ? `<div class="h-explica"><b>Cómo leer este informe</b><ul>${c.explica.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
     ${c.secciones.map((sec) => `<div class="h-sec">${esc(sec.titulo)}</div>
       ${sec.grafico ? `<img class="h-graf" src="${sec.grafico.url}" alt="" style="width:${Math.round(Math.min(420, sec.grafico.ancho * 0.8) * 1.333)}px">${sec.pie ? `<p class="h-nota" style="text-align:center;margin:0 0 6px">${esc(sec.pie)}</p>` : ""}` : ""}
-      <table class="h-tabla" style="table-layout:fixed;font-size:12.7px"><colgroup>${sec.anchos.map((w) => `<col${w === "*" ? "" : ` style="width:${Math.round(w * 1.333)}px"`}>`).join("")}</colgroup>
+      ${sec.cabecera ? `<table class="h-tabla" style="table-layout:fixed;font-size:12.7px"><colgroup>${sec.anchos.map((w) => `<col${w === "*" ? "" : ` style="width:${Math.round(w * 1.333)}px"`}>`).join("")}</colgroup>
       <thead><tr>${sec.cabecera.map((t, k) => `<th class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(t)}</th>`).join("")}</tr></thead>
-      <tbody>${sec.filas.map((f) => `<tr>${f.map((v, k) => `<td class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(String(v ?? ""))}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("")}
+      <tbody>${sec.filas.map((f) => `<tr>${f.map((v, k) => `<td class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(String(v ?? ""))}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}`).join("")}
     ${c.nota ? `<p class="h-nota">${esc(c.nota)}</p>` : ""}
   </div>`;
   const apaisado = c.cabecera.length > 11;
