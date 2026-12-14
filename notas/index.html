@@ -356,6 +356,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .acc-rejilla .btn{width:100%; min-height:50px; padding:10px 4px; font-size:14px; white-space:nowrap; gap:5px; letter-spacing:-.1px; justify-content:center; text-align:center}
 .acc-rejilla .acc-pri{grid-column:1 / -1; color:#fff; border:0; background:linear-gradient(135deg,#175f85,#1f7fb0)}
 .asig-vista .acc-rejilla .acc-pri{background:linear-gradient(135deg,var(--c),var(--c2)); box-shadow:0 6px 14px -6px var(--c)}
+.h-graf{display:block; margin:2px auto 6px}
 .h-sec{font-size:15px; font-weight:700; color:#0f3a52; margin:16px 0 6px}
 </style>
 </head>
@@ -371,7 +372,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.7.1";
+const VERSION_APP = "2.8.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -2151,6 +2152,68 @@ function contenidoCertificado(e, asigs) {
    cada una con su título y su tabla. Todo va como texto ya formateado. */
 const porc = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
 const fechaCol = (a, k) => { const c = a.columnas[k] || ""; return /^N\d+$/.test(c) ? "Nota " + (k + 1) : c; };
+/* Gráfico de barras dibujado en un lienzo y devuelto como imagen PNG (sirve igual
+   para el PDF, el Word y la vista previa). Una sola serie y un solo color: el valor
+   va escrito en la punta de cada barra; una línea punteada marca el 4,0 si se pide. */
+function grafico({ etiquetas, valores, max, horizontal, formato, ref, ancho = 520, alto }) {
+  const n = etiquetas.length;
+  alto = alto || (horizontal ? 32 + n * 22 : 160);
+  const K = 3, cv = document.createElement("canvas");
+  cv.width = ancho * K; cv.height = alto * K;
+  const g = cv.getContext("2d"); g.scale(K, K);
+  g.fillStyle = "#fff"; g.fillRect(0, 0, ancho, alto);
+  const TINTA = "#1d2b36", SUAVE = "#5b6b78", REJILLA = "#e3e8ec", BARRA = "#1f6f9e";
+  const fmt = formato || ((v) => String(v));
+  const fuente = (t, b) => `${b ? "bold " : ""}${t}px Arial, Helvetica, sans-serif`;
+  const redondo = (x, y, w, h, r, lado) => {
+    g.beginPath();
+    if (lado === "der") { g.moveTo(x, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x, y + h); }
+    else { g.moveTo(x, y + h); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h); }
+    g.closePath(); g.fill();
+  };
+  const marcas = max <= 7 ? [0, 1, 2, 3, 4, 5, 6, 7].filter((x) => x <= max) : [0, Math.round(max / 2), max];
+  if (horizontal) {
+    g.font = fuente(11);
+    const izq = Math.min(190, Math.max(...etiquetas.map((t) => g.measureText(t).width)) + 12), der = ancho - 40, arriba = 8, abajo = alto - 22;
+    const X = (v) => izq + (v / max) * (der - izq);
+    g.strokeStyle = REJILLA; g.lineWidth = 1; g.fillStyle = SUAVE; g.font = fuente(10); g.textAlign = "center";
+    marcas.forEach((m) => { g.beginPath(); g.moveTo(X(m), arriba); g.lineTo(X(m), abajo); g.stroke(); g.fillText(fmt(m), X(m), alto - 8); });
+    const paso = (abajo - arriba) / n, grosor = Math.min(14, paso - 7);
+    etiquetas.forEach((t, i) => {
+      const y = arriba + i * paso + (paso - grosor) / 2, v = valores[i];
+      g.fillStyle = TINTA; g.font = fuente(11); g.textAlign = "right"; g.textBaseline = "middle";
+      g.fillText(t, izq - 8, y + grosor / 2);
+      if (typeof v === "number") {
+        g.fillStyle = BARRA; redondo(izq, y, Math.max(2, X(v) - izq), grosor, 4, "der");
+        g.fillStyle = TINTA; g.font = fuente(11, true); g.textAlign = "left"; g.fillText(fmt(v), X(v) + 5, y + grosor / 2);
+      }
+    });
+    if (ref !== undefined) { g.strokeStyle = "#b07a10"; g.setLineDash([4, 3]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(ref), arriba - 2); g.lineTo(X(ref), abajo); g.stroke(); g.setLineDash([]); }
+    g.strokeStyle = "#9aa7b1"; g.lineWidth = 1; g.beginPath(); g.moveTo(izq, arriba); g.lineTo(izq, abajo); g.stroke();
+  } else {
+    const izq = 30, der = ancho - 8, arriba = 18, abajo = alto - 30;
+    const Y = (v) => abajo - (v / max) * (abajo - arriba);
+    g.strokeStyle = REJILLA; g.lineWidth = 1; g.fillStyle = SUAVE; g.font = fuente(10); g.textAlign = "right"; g.textBaseline = "middle";
+    marcas.forEach((m) => { g.beginPath(); g.moveTo(izq, Y(m)); g.lineTo(der, Y(m)); g.stroke(); g.fillText(fmt(m), izq - 6, Y(m)); });
+    const paso = (der - izq) / n, grosor = Math.min(54, paso * 0.6);
+    etiquetas.forEach((t, i) => {
+      const x = izq + i * paso + (paso - grosor) / 2, v = valores[i];
+      if (typeof v === "number") {
+        g.fillStyle = BARRA; redondo(x, Y(v), grosor, Math.max(2, abajo - Y(v)), 4, "arriba");
+        g.fillStyle = TINTA; g.font = fuente(11, true); g.textAlign = "center"; g.textBaseline = "bottom"; g.fillText(fmt(v), x + grosor / 2, Y(v) - 3);
+      }
+      g.fillStyle = TINTA; g.font = fuente(10.5); g.textAlign = "center"; g.textBaseline = "top"; g.fillText(t, x + grosor / 2, abajo + 7);
+    });
+    if (ref !== undefined) { g.strokeStyle = "#b07a10"; g.setLineDash([4, 3]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(izq, Y(ref)); g.lineTo(der, Y(ref)); g.stroke(); g.setLineDash([]); }
+    g.strokeStyle = "#9aa7b1"; g.lineWidth = 1; g.beginPath(); g.moveTo(izq, abajo); g.lineTo(der, abajo); g.stroke();
+  }
+  return { url: cv.toDataURL("image/png"), ancho, alto };
+}
+const notaFmt = (v) => num1(v);
+function graficoTramos(tramos) {
+  return grafico({ etiquetas: tramos.map((t) => t[0]), valores: tramos.map((t) => t[1]), max: Math.max(4, ...tramos.map((t) => t[1])), formato: (v) => String(Math.round(v)) });
+}
+
 function datosAsig(a) {
   const filas = vig(a).map((f) => ({ f, fin: promFinal(f, a) })).filter((x) => x.fin !== null && x.fin !== undefined);
   const conc = a.conceptual;
@@ -2170,10 +2233,15 @@ const nomInf = (f) => nombreFila(f) || "N° " + f.n;
 function seccionesAsig(a, d, conTitulo) {
   const bajoTxt = d.conc ? "I" : "bajo 4,0";
   const pre = conTitulo ? a.nombre + ": " : "";
+  const evalNum = d.porEval.filter((x) => typeof x.prom === "number");
   return [
-    { titulo: pre + "Finales por tramo", cabecera: ["Tramo", "Estudiantes", "%"], anchos: ["*", 90, 70],
+    { titulo: pre + "Finales por tramo", grafico: graficoTramos(d.tramos.map(([t, c]) => [t.replace(/ \(.*\)$/, ""), c])),
+      cabecera: ["Tramo", "Estudiantes", "%"], anchos: ["*", 90, 70],
       filas: d.tramos.map(([t, c]) => [t, String(c), porc(c, d.filas.length)]) },
-    ...(d.porEval.length ? [{ titulo: pre + "Resultado de cada evaluación", cabecera: ["Evaluación", "Promedio", "Notas", `Notas ${bajoTxt}`], anchos: ["*", 80, 70, 90],
+    ...(d.porEval.length ? [{ titulo: pre + "Resultado de cada evaluación",
+      grafico: evalNum.length ? grafico({ etiquetas: evalNum.map((x) => fechaCol(a, x.k)), valores: evalNum.map((x) => x.prom), max: 7, formato: notaFmt, ref: 4 }) : null,
+      pie: evalNum.length ? "Promedio del curso en cada evaluación. La línea punteada marca el 4,0." : "",
+      cabecera: ["Evaluación", "Promedio", "Notas", `Notas ${bajoTxt}`], anchos: ["*", 80, 70, 90],
       filas: d.porEval.map((x) => [fechaCol(a, x.k), num1(x.prom), String(x.n), String(x.bajos)]) }] : []),
     { titulo: pre + `Estudiantes con final ${bajoTxt}`, cabecera: ["N°", "Estudiante", "Final"], anchos: [28, "*", 70],
       filas: d.finBajo.length ? d.finBajo.map(({ f, fin }) => [String(f.n), nomInf(f), num1(fin)]) : [["—", `Ningún estudiante tiene final ${bajoTxt}.`, ""]] },
@@ -2216,8 +2284,10 @@ function informeCurso() {
       ["Con todas las asignaturas sobre 4,0", `${todoSobre} de ${vigentes.length} (${porc(todoSobre, vigentes.length)})`],
       ["Con algún final bajo 4,0", `${finalesBajos.length} (${porc(finalesBajos.length, vigentes.length)})`]],
     secciones: [
-      { titulo: "Promedio final por tramo", cabecera: ["Tramo", "Estudiantes", "%"], anchos: ["*", 90, 70], filas: tramos.map(([t, c]) => [t, String(c), porc(c, conG.length)]) },
-      { titulo: "Resultados por asignatura", cabecera: ["Asignatura", "Promedio", "Final 4,0 o más", "Final bajo 4,0", "Notas parciales bajo 4,0"], anchos: ["*", 55, 70, 65, 80],
+      { titulo: "Promedio final por tramo", grafico: graficoTramos(tramos), cabecera: ["Tramo", "Estudiantes", "%"], anchos: ["*", 90, 70], filas: tramos.map(([t, c]) => [t, String(c), porc(c, conG.length)]) },
+      { titulo: "Resultados por asignatura",
+        grafico: (() => { const l = porAsig.filter((x) => typeof x.d.prom === "number"); return l.length ? grafico({ etiquetas: l.map((x) => x.a.nombre), valores: l.map((x) => x.d.prom), max: 7, horizontal: true, formato: notaFmt, ref: 4 }) : null; })(),
+        pie: "Promedio del curso en cada asignatura. La línea punteada marca el 4,0.", cabecera: ["Asignatura", "Promedio", "Final 4,0 o más", "Final bajo 4,0", "Notas parciales bajo 4,0"], anchos: ["*", 55, 70, 65, 80],
         filas: porAsig.map(({ a, d }) => [a.nombre + (a.promedia ? "" : " *"), num1(d.prom), porc(d.ok, d.filas.length), String(d.finBajo.length),
           String(d.parc.reduce((s, x) => s + x.l.length, 0))]) },
       { titulo: "Estudiantes con final bajo 4,0", cabecera: ["N°", "Estudiante", "Asignatura y final"], anchos: [28, 150, "*"],
@@ -2265,12 +2335,15 @@ async function crearPDF(tipo) {
     cabeceraPDF(c),
     { text: c.titulo, fontSize: 15, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 10] },
     { margin: [0, 0, 0, 4], stack: c.intro.map(([k, v]) => ({ text: [{ text: k + ": ", bold: true }, v], fontSize: 10, lineHeight: 1.2 })) },
-    ...c.secciones.flatMap((sec) => [
+    /* Cada sección (título, gráfico y tabla) va junta en la misma hoja si cabe. */
+    ...c.secciones.map((sec) => ({ unbreakable: sec.filas.length <= 22, stack: [
       { text: sec.titulo, fontSize: 11.5, bold: true, color: AZUL, margin: [0, 10, 0, 4] },
+      ...(sec.grafico ? [{ image: sec.grafico.url, width: Math.min(420, sec.grafico.ancho * 0.8), alignment: "center", margin: [0, 2, 0, sec.pie ? 2 : 6] }] : []),
+      ...(sec.grafico && sec.pie ? [{ text: sec.pie, fontSize: 7.5, color: "#555", alignment: "center", margin: [0, 0, 0, 6] }] : []),
       { table: { headerRows: 1, widths: sec.anchos, body: [
           sec.cabecera.map((t, k) => ({ text: t, fontSize: 9, bold: true, color: AZUL, fillColor: "#dbeaf4", alignment: sec.anchos[k] === "*" || k === 1 ? "left" : "center" })),
-          ...sec.filas.map((f) => f.map((v, k) => ({ text: String(v ?? "") || "\u00a0", fontSize: 9, alignment: sec.anchos[k] === "*" || k === 1 ? "left" : "center" })))], dontBreakRows: true },
-        layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0", paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2, paddingBottom: () => 2 } }]),
+          ...sec.filas.map((f) => f.map((v, k) => ({ text: String(v ?? "") || "\u00a0", fontSize: 9, alignment: sec.anchos[k] === "*" || k === 1 ? "left" : "center" })))], dontBreakRows: true, keepWithHeaderRows: 1 },
+        layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0", paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2, paddingBottom: () => 2 } }] })),
     c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 10, 0, 0] } : { text: "" }
   ];
   const bloque = (c) => {
@@ -2432,7 +2505,18 @@ async function crearWord(tipo) {
     const hijos = [...(hojaNueva ? [P(T(""), { pageBreakBefore: true })] : []), encabezado, P(T(""), { spacing: { after: 80 } }),
       P(T(c.titulo, { bold: true, size: 30, color: AZUL }), { alignment: D.AlignmentType.CENTER, spacing: { after: 160 } }),
       ...c.intro.map(([k, v]) => P([T(k + ": ", { bold: true, size: 21 }), T(v, { size: 21 })], { spacing: { after: 40 } }))];
-    c.secciones.forEach((sec) => { hijos.push(P(T(sec.titulo, { bold: true, size: 23, color: AZUL }), { spacing: { before: 240, after: 100 }, keepNext: true })); hijos.push(tablaSec(sec)); });
+    c.secciones.forEach((sec) => {
+      hijos.push(P(T(sec.titulo, { bold: true, size: 23, color: AZUL }), { spacing: { before: 240, after: 100 }, keepNext: true }));
+      if (sec.grafico) {
+        const bin = atob(sec.grafico.url.split(",")[1]), bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const w = Math.min(500, sec.grafico.ancho * 0.96), h = Math.round(sec.grafico.alto * (w / sec.grafico.ancho));
+        hijos.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, keepNext: true, spacing: { after: sec.pie ? 20 : 100 },
+          children: [new D.ImageRun({ type: "png", data: bytes, transformation: { width: w, height: h } })] }));
+        if (sec.pie) hijos.push(P(T(sec.pie, { size: 15, color: "555555" }), { alignment: D.AlignmentType.CENTER, spacing: { after: 100 }, keepNext: true }));
+      }
+      hijos.push(tablaSec(sec));
+    });
     if (c.nota) hijos.push(P(T(c.nota, { size: 15, color: "444444" }), { spacing: { before: 160 } }));
     return hijos;
   }
@@ -2480,6 +2564,7 @@ function hojaPreviaHTML(c) {
     <div class="h-titulo">${esc(c.titulo)}</div>
     <div class="h-intro">${c.intro.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>
     ${c.secciones.map((sec) => `<div class="h-sec">${esc(sec.titulo)}</div>
+      ${sec.grafico ? `<img class="h-graf" src="${sec.grafico.url}" alt="" style="width:${Math.round(Math.min(420, sec.grafico.ancho * 0.8) * 1.333)}px">${sec.pie ? `<p class="h-nota" style="text-align:center;margin:0 0 6px">${esc(sec.pie)}</p>` : ""}` : ""}
       <table class="h-tabla" style="table-layout:fixed;font-size:12.7px"><colgroup>${sec.anchos.map((w) => `<col${w === "*" ? "" : ` style="width:${Math.round(w * 1.333)}px"`}>`).join("")}</colgroup>
       <thead><tr>${sec.cabecera.map((t, k) => `<th class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(t)}</th>`).join("")}</tr></thead>
       <tbody>${sec.filas.map((f) => `<tr>${f.map((v, k) => `<td class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(String(v ?? ""))}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("")}
