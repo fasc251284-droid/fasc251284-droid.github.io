@@ -1143,7 +1143,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.24.0";
+const VERSION_APP = "2.24.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4255,34 +4255,59 @@ Formato: un párrafo "Desarrollo:" (objetivo, en tercera persona, sin juicios ni
 };
 
 /* ---------- Informe al hogar ---------- */
-const FORT = ["Participa activamente","Trabaja bien en equipo","Respeta las normas y a sus compañeros","Se esfuerza y no se rinde","Ha mejorado su condición física","Cuida su higiene y presentación","Demuestra liderazgo positivo","Ayuda a sus compañeros"];
-const MEJ = ["Traer buzo y útiles de aseo","Seguir instrucciones","Participar más en clases","Controlar sus emociones en el juego","Mejorar su condición física","Hábitos de vida saludable","Puntualidad","Respetar turnos y normas"];
-const chipsHTML = (id, arr)=> `<div class="chips sel" id="${id}">${arr.map(t=>`<button type="button">${esc(t)}</button>`).join("")}</div>`;
+/* Informe al hogar: sirve para cualquier asignatura o como profesor jefe. Frases comunes + propias de cada asignatura */
+const JEFE_INF = "Profesor/a jefe (informe general)";
+const FRASES_INF = {
+  comun:{f:["Participa activamente","Trabaja bien en equipo","Respeta las normas y a sus compañeros","Se esfuerza y no se rinde","Es responsable con sus tareas y materiales","Ayuda a sus compañeros"],
+         m:["Seguir instrucciones","Participar más en clases","Cumplir con tareas y materiales","Mantener la atención en clases","Puntualidad y asistencia","Respetar turnos y normas"]},
+  "Educación Física y Salud":{f:["Ha mejorado su condición física","Cuida su higiene y presentación","Demuestra liderazgo positivo"], m:["Traer buzo y útiles de aseo","Controlar sus emociones en el juego","Mejorar su condición física","Hábitos de vida saludable"]},
+  "Lenguaje y Comunicación":{f:["Lee con fluidez","Comprende lo que lee","Se expresa con claridad","Escribe textos ordenados"], m:["Leer en casa a diario","Mejorar la comprensión lectora","Cuidar la ortografía y la letra","Ampliar su vocabulario"]},
+  "Matemática":{f:["Domina las operaciones básicas","Resuelve problemas con estrategias propias","Explica cómo llegó a su respuesta","Calcula mentalmente con rapidez"], m:["Practicar las tablas de multiplicar","Leer con atención los problemas","Revisar sus cálculos","Ordenar el desarrollo en el cuaderno"]},
+  "Ciencias Naturales":{f:["Formula preguntas y predicciones","Observa y registra con cuidado","Trabaja de forma segura en experimentos"], m:["Registrar sus observaciones","Usar el vocabulario científico","Repasar los contenidos en casa"]},
+  "Historia, Geografía y Cs. Sociales":{f:["Ubica hechos en el tiempo y el espacio","Usa fuentes para responder","Opina con argumentos"], m:["Leer mapas y líneas de tiempo","Estudiar con resúmenes","Fundamentar sus opiniones"]},
+  "Inglés":{f:["Comprende instrucciones en inglés","Participa en diálogos breves","Pronuncia con claridad"], m:["Repasar el vocabulario","Escuchar canciones o videos en inglés","Perder el miedo a hablar"]},
+  "Artes Visuales":{f:["Es creativo en sus trabajos","Cuida los detalles y terminaciones","Usa bien los materiales"], m:["Traer los materiales","Terminar sus trabajos a tiempo","Cuidar el orden y la limpieza"]},
+  "Música":{f:["Mantiene el pulso y el ritmo","Interpreta con su instrumento o voz","Escucha con atención"], m:["Practicar el instrumento en casa","Traer su instrumento","Participar en las interpretaciones"]},
+  "Tecnología":{f:["Diseña soluciones creativas","Usa herramientas con seguridad","Trabaja en equipo en proyectos"], m:["Planificar sus trabajos","Cumplir con las etapas del proyecto","Usar la tecnología de forma responsable"]},
+  "Orientación":{f:["Reconoce y expresa sus emociones","Resuelve conflictos con diálogo","Se relaciona bien con sus compañeros"], m:["Manejar la frustración","Pedir ayuda cuando la necesita","Organizar sus tiempos y hábitos de estudio"]},
+  [JEFE_INF]:{f:["Tiene buena asistencia","Mantiene una buena convivencia","Es organizado con sus deberes","Muestra buenos hábitos de estudio"], m:["Mejorar la asistencia","Organizar el estudio en casa","Revisar la libreta y comunicaciones","Mejorar la convivencia con sus compañeros"]}
+};
+const frasesInf = (asig, k)=> FRASES_INF.comun[k].concat((FRASES_INF[asig]||{})[k] || []);
+const chipsHTML = (id, arr, on=[])=> `<div class="chips sel" id="${id}">${arr.map(t=>`<button type="button" class="${on.includes(t)?"on":""}">${esc(t)}</button>`).join("")}</div>`;
 const chipsSel = (id)=> $$("#" + id + " button.on").map(b=>b.textContent);
+const asigInf = ()=> v_("inAsig") || LS.get("inAsig", "Educación Física y Salud");
 HERR.informe = (c)=> panelRedaccion(c, {archivo:"Instrucción informe al hogar", conCurso:true,
-  campos:(nom)=> selAlumno(nom) + `<label class="campo"><span>Desempeño general</span><select class="inp" id="inDes"><option>Destacado</option><option selected>Adecuado</option><option>En desarrollo</option><option>Requiere apoyo</option></select></label>
-    <div class="campo"><span>Fortalezas</span>${chipsHTML("inF", FORT)}</div>
-    <div class="campo"><span>A mejorar</span>${chipsHTML("inM", MEJ)}</div>
+  campos:(nom)=>{ const a = LS.get("inAsig", "Educación Física y Salud");
+    return `<label class="campo"><span>Asignatura</span><select class="inp" id="inAsig">${Object.keys(CURR_ARCH).concat(JEFE_INF).map(x=>`<option ${x===a?"selected":""}>${esc(x)}</option>`).join("")}</select></label>` +
+    selAlumno(nom) + `<label class="campo"><span>Desempeño general</span><select class="inp" id="inDes"><option>Destacado</option><option selected>Adecuado</option><option>En desarrollo</option><option>Requiere apoyo</option></select></label>
+    <div class="campo"><span>Fortalezas</span><div id="inFz">${chipsHTML("inF", frasesInf(a, "f"))}</div></div>
+    <div class="campo"><span>A mejorar</span><div id="inMz">${chipsHTML("inM", frasesInf(a, "m"))}</div></div>
     <div class="fila2"><label class="campo"><span>Promedio (opcional)</span><input class="inp" id="inNota" inputmode="decimal" placeholder="Ej: 6,2"></label>
     <label class="campo"><span>Período</span><select class="inp" id="inPer"><option>Primer semestre</option><option selected>Segundo semestre</option><option>Anual</option></select></label></div>
     <label class="campo"><span>Algo más (opcional)</span><input class="inp" id="inOtro" placeholder="Ej: fue seleccionado para el campeonato comunal"></label>
-    <p class="nota" id="inDatos" style="margin:0"></p>`,
+    <p class="nota" id="inDatos" style="margin:0"></p>`; },
   despues:()=>{
-    $$(".chips.sel").forEach(g=> g.onclick = e=>{ const b = e.target.closest("button"); if(b) b.classList.toggle("on"); });
-    const datos = ()=>{ const a = v_("rdAl"); if(!a){ $("#inDatos").textContent = ""; return; }
+    const activar = ()=> $$(".chips.sel").forEach(g=> g.onclick = e=>{ const b = e.target.closest("button"); if(b) b.classList.toggle("on"); });
+    activar();
+    const esEF = ()=> asigInf() === "Educación Física y Salud";
+    const datos = ()=>{ const a = v_("rdAl"); if(!a || !esEF()){ $("#inDatos").textContent = ""; return; }
       const r = pctAsistencia(a), dec = ((K.kit.decimas[K.curso]||{})[a]||[]).reduce((s,x)=>s+x.v,0);
       $("#inDatos").textContent = [r ? `Asistencia a EF: ${String(r.pct).replace(".",",")}% (${r.dias} clases registradas)` : "", dec ? `Décimas acumuladas: +${fmt1(dec)}` : ""].filter(Boolean).join(" · ") || "Sin asistencia ni décimas registradas para este estudiante."; };
+    $("#inAsig").onchange = e=>{ const a = e.target.value; LS.set("inAsig", a);
+      const f = chipsSel("inF"), m = chipsSel("inM"); // se conservan las frases comunes ya marcadas
+      $("#inFz").innerHTML = chipsHTML("inF", frasesInf(a, "f"), f); $("#inMz").innerHTML = chipsHTML("inM", frasesInf(a, "m"), m); activar(); datos(); };
     const s_ = $("#rdAl"); if(s_) s_.addEventListener(s_.tagName === "SELECT" ? "change" : "input", datos);
   },
-  pdf:()=>({titulo:"Informe al hogar · Educación Física y Salud", sub:`Estudiante: ${v_("rdAl") || "—"} · ${nombreCurso(K.curso)} · ${v_("inPer")} ${hoyISO().slice(0,4)}`, nombre:"Informe " + (v_("rdAl") || nombreCurso(K.curso))}),
+  pdf:()=>({titulo:"Informe al hogar · " + (asigInf() === JEFE_INF ? "Profesor/a jefe" : asigInf()), sub:`Estudiante: ${v_("rdAl") || "—"} · ${nombreCurso(K.curso)} · ${v_("inPer")} ${hoyISO().slice(0,4)}`, nombre:"Informe " + (v_("rdAl") || nombreCurso(K.curso))}),
   prompt:()=>{ const a = v_("rdAl"); if(!a){ toast("Elige el estudiante"); return null; }
-    const r = pctAsistencia(a), dec = ((K.kit.decimas[K.curso]||{})[a]||[]).reduce((s,x)=>s+x.v,0);
-    return `Redacta un informe breve para la familia (informe al hogar) del estudiante ${a} del ${nombreCurso(K.curso)}, asignatura Educación Física y Salud, Colegio Juan Pablo Segundo (Chile), período ${v_("inPer")}.
+    const asig = asigInf(), jefe = asig === JEFE_INF, ef = asig === "Educación Física y Salud";
+    const r = ef ? pctAsistencia(a) : null, dec = ef ? ((K.kit.decimas[K.curso]||{})[a]||[]).reduce((s,x)=>s+x.v,0) : 0;
+    return `Redacta un informe breve para la familia (informe al hogar) del estudiante ${a} del ${nombreCurso(K.curso)}, ${jefe ? "de parte del profesor jefe (informe general del curso, no de una asignatura)" : "asignatura " + asig}, Colegio Juan Pablo Segundo (Chile), período ${v_("inPer")}.
 Desempeño general: ${v_("inDes")}.
 Fortalezas observadas: ${chipsSel("inF").join("; ") || "(no indicadas)"}.
 Aspectos a mejorar: ${chipsSel("inM").join("; ") || "(ninguno indicado)"}.
 ${v_("inNota") ? "Promedio: " + v_("inNota") + "." : ""} ${r ? `Asistencia a las clases de EF: ${r.pct}%.` : ""} ${dec ? `Décimas por participación: +${fmt1(dec)}.` : ""} ${v_("inOtro") ? "Además: " + v_("inOtro") + "." : ""}
-Reglas: dirigido a la familia, tono cercano y respetuoso, en tercera persona, comienza destacando lo positivo, menciona lo que debe mejorar con una o dos sugerencias concretas para apoyar desde la casa (actividad física, hábitos), sin diagnósticos ni comparaciones con compañeros, no inventes datos. Entre 70 y 120 palabras, un solo párrafo, español de Chile. Entrega solo el texto.`; }});
+Reglas: dirigido a la familia, tono cercano y respetuoso, en tercera persona, comienza destacando lo positivo, menciona lo que debe mejorar con una o dos sugerencias concretas para apoyar desde la casa (propias de ${jefe ? "los hábitos de estudio, la asistencia y la convivencia" : asig}), sin diagnósticos ni comparaciones con compañeros, no inventes datos. Entre 70 y 120 palabras, un solo párrafo, español de Chile. Entrega solo el texto.`; }});
 
 /* ---------- Foto a documento: transcribe fotos (apuntes, guías, tareas, actas) ---------- */
 const PROMPT_TRANSCRIBIR = (modo, pag, total)=> `Transcribe el texto de esta foto${total > 1 ? ` (página ${pag} de ${total})` : ""}. Puede ser un documento impreso, una guía, una tarea, una prueba o apuntes escritos a mano, en español de Chile.
