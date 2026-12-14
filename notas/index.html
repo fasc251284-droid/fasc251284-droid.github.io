@@ -302,6 +302,44 @@ input.nombre{min-width:0; width:150px; font-size:14.5px; padding:7px 4px; text-o
 .heroe-fila{margin-top:8px}
 .heroe-ico{width:42px; height:42px; font-size:22px; border-radius:13px}
 .volver{padding:6px 12px; min-height:32px; font-size:13px}
+
+/* Indicadores del curso */
+button.metrica{font:inherit; color:inherit; cursor:pointer}
+.indicadores h2{font-size:18px; margin:0 0 10px}
+.ind-tit{font-size:13px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--soft); margin:16px 0 8px}
+.ind-grande{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.ind-grande > div{display:flex; align-items:center; gap:10px; background:var(--surface-2); border-radius:16px; padding:10px}
+.ind-grande span{font-size:13px; color:var(--soft); line-height:1.25}
+.aro{width:56px; height:56px; flex:0 0 auto; transform:rotate(-90deg)}
+.aro circle{fill:none; stroke-width:7}
+.aro .aro-f{stroke:#e3eaf0}
+.aro .aro-v{stroke:#1f7fb0; stroke-linecap:round}
+.aro text{transform:rotate(90deg); transform-origin:28px 28px; font-size:13px; font-weight:800; fill:var(--ink); font-family:var(--mono)}
+.tramo{display:grid; grid-template-columns:78px 1fr 26px 38px; align-items:center; gap:8px; font-size:14px; margin:6px 0}
+.tramo span{color:var(--soft); font-weight:600}
+.tramo b{text-align:right; font-family:var(--mono)}
+.tramo small{color:var(--soft); text-align:right}
+.tramo-barra{height:10px; border-radius:6px; background:#edf1f5; overflow:hidden}
+.tramo-barra i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,#175f85,#1f7fb0)}
+.tramo:last-child .tramo-barra i{background:linear-gradient(90deg,#e0980f,#f6c453)}
+.ind-asig{display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line)}
+.ind-asig:first-child{border-top:0}
+.ind-ico{width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-size:18px; background:linear-gradient(135deg,var(--c),var(--c2)); flex:0 0 auto}
+.ind-info{flex:1; min-width:0}
+.ind-info b{display:block; font-size:14.5px}
+.ind-info small{display:block; color:var(--soft); font-size:12.5px; margin-bottom:5px}
+.ind-pct{font-family:var(--mono); font-weight:800; font-size:17px; color:var(--c); min-width:46px; text-align:right}
+.alumno-bajo{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid var(--line)}
+.indicadores h2 + .alumno-bajo{border-top:0}
+.ab-n{width:28px; height:28px; border-radius:50%; background:var(--oro-claro); color:#8a5a00; font-weight:800; font-size:13px; display:grid; place-items:center; flex:0 0 auto}
+.alumno-bajo b{font-size:15px}
+.chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px}
+.chip-asig{display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:3px 9px 3px 6px; font-size:12.5px; font-weight:700; color:var(--ink);
+  background:#f3f6f9; background:color-mix(in srgb, var(--c) 12%, #fff)}
+.chip-asig i{width:9px; height:9px; border-radius:50%; background:var(--c)}
+.chip-asig b{font-family:var(--mono)}
+details.parciales{margin-top:10px; border-top:1px solid var(--line); padding-top:8px}
+details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px 0; cursor:pointer}
 </style>
 </head>
 <body>
@@ -316,7 +354,7 @@ input.nombre{min-width:0; width:150px; font-size:14.5px; padding:7px 4px; text-o
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.5.6";
+const VERSION_APP = "2.6.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1653,6 +1691,55 @@ function vistaAsignatura() {
   </div></div>`;
 }
 
+/* Indicadores del curso: porcentajes, tramos y quiénes tienen finales o notas bajo 4,0 y en qué asignatura. */
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+function htmlIndicadores(asigs, vigentes) {
+  if (!vigentes.length) return "";
+  const conGeneral = vigentes.filter((e) => typeof e.general === "number");
+  const aprob = conGeneral.filter((e) => e.general >= 4).length;
+  const todoSobre = vigentes.filter((e) => e.proms.every((p, k) => !(asigs[k].promedia && bajo(p)))).length;
+  const tramos = [["6,0 – 7,0", (g) => g >= 6], ["5,0 – 5,9", (g) => g >= 5 && g < 6], ["4,0 – 4,9", (g) => g >= 4 && g < 5], ["Bajo 4,0", (g) => g < 4]]
+    .map(([t, f]) => [t, conGeneral.filter((e) => f(e.general)).length]);
+  const maxT = Math.max(1, ...tramos.map((t) => t[1]));
+  /* Por asignatura: promedio, % con final 4,0 o más y cuántos quedan bajo 4,0. */
+  const porAsig = asigs.map((a, k) => {
+    const finales = vigentes.map((e) => e.proms[k]).filter((p) => p !== null && p !== undefined);
+    const bajos = finales.filter(bajo).length;
+    const parciales = vig(a).reduce((s, f) => s + f.notas.filter(bajo).length, 0);
+    return { a, n: finales.length, ok: finales.length - bajos, bajos, parciales, prom: promAsig(a) };
+  }).filter((x) => x.n);
+  /* Estudiantes con final bajo 4,0 (asignaturas que promedian) y con notas parciales bajo 4,0. */
+  const finalesBajos = vigentes.map((e) => ({ e, l: asigs.map((a, k) => ({ a, p: e.proms[k] })).filter((x) => x.a.promedia && bajo(x.p)) })).filter((x) => x.l.length);
+  const parcialesBajos = vigentes.map((e) => ({ e, l: asigs.map((a, k) => ({ a, notas: e.filas[k] ? e.filas[k].notas.filter(bajo) : [] })).filter((x) => x.notas.length) }))
+    .filter((x) => x.l.length);
+  const chip = (a, txt) => `<span class="chip-asig" style="${varsAsig(a)}"><i></i>${esc(a.sigla)} <b>${txt}</b></span>`;
+  return `
+  <div class="tarjeta indicadores">
+    <h2>📈 Indicadores del curso</h2>
+    <div class="ind-grande">
+      <div>${aro(aprob / Math.max(1, conGeneral.length), pct(aprob, conGeneral.length) + "%")}<span>con promedio final 4,0 o más</span></div>
+      <div>${aro(todoSobre / vigentes.length, pct(todoSobre, vigentes.length) + "%")}<span>con todas las asignaturas sobre 4,0</span></div>
+    </div>
+    <h3 class="ind-tit">Promedio final por tramo</h3>
+    ${tramos.map(([t, c]) => `<div class="tramo"><span>${t}</span><div class="tramo-barra"><i style="width:${Math.round((c / maxT) * 100)}%"></i></div><b>${c}</b><small>${pct(c, conGeneral.length)}%</small></div>`).join("")}
+    <h3 class="ind-tit">Por asignatura</h3>
+    <div class="ind-asigs">${porAsig.map((x) => `<div class="ind-asig" style="${varsAsig(x.a)}">
+      <span class="ind-ico">${estiloAsig(x.a).ico}</span>
+      <div class="ind-info"><b>${esc(x.a.nombre)}</b><small>Promedio ${num1(x.prom)} · ${x.bajos ? `${x.bajos} con final bajo 4,0` : "nadie con final bajo 4,0"}${x.parciales ? ` · ${x.parciales} ${x.parciales === 1 ? "nota parcial" : "notas parciales"} bajo 4,0` : ""}</small>
+        <div class="asig-barra"><i style="width:${pct(x.ok, x.n)}%"></i></div></div>
+      <span class="ind-pct">${pct(x.ok, x.n)}%</span></div>`).join("")}</div>
+    <p class="sub" style="font-size:13px;margin-top:6px">El % es la parte del curso con final 4,0 o más en esa asignatura.</p>
+  </div>
+  <div class="tarjeta indicadores" id="bajos">
+    <h2>⚠️ Estudiantes con final bajo 4,0</h2>
+    ${finalesBajos.length ? finalesBajos.map(({ e, l }) => `<div class="alumno-bajo"><span class="ab-n">${e.n}</span><div><b>${esc(e.nombre)}</b><div class="chips">${l.map((x) => chip(x.a, num1(x.p))).join("")}</div></div></div>`).join("")
+      : `<p class="sub">Nadie tiene final bajo 4,0 en las asignaturas que promedian. 🎉</p>`}
+    ${parcialesBajos.length ? `<details class="parciales"><summary>Con alguna nota parcial bajo 4,0 (${parcialesBajos.length} ${parcialesBajos.length === 1 ? "estudiante" : "estudiantes"})</summary>
+      ${parcialesBajos.map(({ e, l }) => `<div class="alumno-bajo"><span class="ab-n">${e.n}</span><div><b>${esc(e.nombre)}</b><div class="chips">${l.map((x) => chip(x.a, x.notas.map(num1).join(" · "))).join("")}</div></div></div>`).join("")}
+    </details>` : ""}
+  </div>`;
+}
+
 function vistaResumen() {
   const { asigs, estudiantes } = resumenCurso();
   if (!asigs.length) return `<div class="tarjeta vacio"><div class="ico">📊</div><h2>Todavía no hay notas</h2>
@@ -1680,9 +1767,10 @@ function vistaResumen() {
     <div class="metricas">
       <div class="metrica"><b>${num1(promCurso)}</b><span>PROMEDIO FINAL CURSO</span></div>
       <div class="metrica"><b>${vigentes.length}</b><span>ESTUDIANTES</span></div>
-      <div class="metrica"><b>${conRojo}</b><span>CON BAJO 4,0</span></div>
+      <button class="metrica" data-a="ir-bajos"><b>${conRojo}</b><span>CON BAJO 4,0</span></button>
     </div>
   </div>
+  ${htmlIndicadores(asigs, vigentes)}
   ${cruces.length ? `<div class="aviso" style="margin:0 0 12px"><b>Revisa ${cruces.length === 1 ? "este caso" : "estos " + cruces.length + " casos"}:</b> el número de lista no calza entre asignaturas, así que esas notas pueden estar cruzadas con otro estudiante.<ul style="margin:6px 0 0 18px;padding:0">${cruces.slice(0, 12).map((c) => `<li>${c}</li>`).join("")}</ul>${cruces.length > 12 ? `<p style="margin:6px 0 0">…y ${cruces.length - 12} más.</p>` : ""}</div>` : `<p class="aviso" style="margin:0 0 12px;background:#eaf6ee;border-color:#a9d8b8;color:#1d5e33">✓ Cada estudiante tiene el mismo número de lista en todas las asignaturas: no hay notas cruzadas.</p>`}
   ${estudiantes.some((e) => !e.nombre && !e.vacio) ? `<p class="aviso" style="margin:0 0 12px"><b>Hay filas sin nombre</b> (por ejemplo "N° ${estudiantes.find((e) => !e.nombre && !e.vacio).n}"): alguna foto no traía el nombre y la numeración no calza con las otras asignaturas, así que la app no sabe quién es. Tócala y elige el estudiante para juntarla con sus otras notas.</p>` : ""}
   <div class="envoltura resumen">
@@ -2313,6 +2401,7 @@ document.addEventListener("click", async (evt) => {
   if (a === "promedia" || a === "conceptual") return;
   if (a === "cerrar") { cerrarModal(); return; }
   if (a === "ir") { S.vista = btn.dataset.v; S.asigId = null; pintar(); window.scrollTo(0, 0); return; }
+  if (a === "ir-bajos") { const el = document.getElementById("bajos"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" }); return; }
   if (a === "abrir-asig") { S.vista = "asignatura"; S.asigId = btn.dataset.id; pintar(); window.scrollTo(0, 0); return; }
   if (a === "entrar") {
     const correo = $("#correo").value.trim(), clave = $("#clave").value;
