@@ -801,6 +801,31 @@ input.inp[type=range]{background:none}
 /* Ventanas y avisos */
 .ventana{box-shadow:0 -10px 40px rgba(16,43,66,.25)}
 .toast{border-radius:14px; box-shadow:0 10px 30px rgba(16,43,66,.3); background:var(--marino)}
+
+/* Opciones para marcar (frases): cuadrícula ordenada de 2 columnas con casilla */
+.chips.sel{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin:8px 0 4px}
+.chips.sel button{display:flex; align-items:center; text-align:left; position:relative; border-radius:13px; padding:9px 10px 9px 36px; min-height:52px; font-size:14px; font-weight:600; line-height:1.25; white-space:normal; color:var(--ink); background:#fff; border:1.5px solid var(--line); box-shadow:none}
+.chips.sel button::before{content:""; position:absolute; left:11px; top:50%; width:17px; height:17px; margin-top:-8.5px; border-radius:5px; border:1.5px solid #b9c9d5; background:#fff}
+.chips.sel button.on{background:#eef5fb; border-color:var(--marino-2); color:var(--marino)}
+.chips.sel button.on::before{border-color:var(--marino-2); background:var(--marino-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+#inF button.on{background:#ecf7f1; border-color:#2f9e6a; color:#14532d} #inF button.on::before{background-color:#2f9e6a; border-color:#2f9e6a}
+#inM button.on{background:#fff6e6; border-color:#d9940a; color:#6b4a00} #inM button.on::before{background-color:#d9940a; border-color:#d9940a}
+.chips.sel button:active{transform:scale(.98)}
+
+/* Listas de estudiantes: 2 columnas ordenadas por número de lista */
+.alumnos{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; margin:8px 0; counter-reset:al}
+.alumnos button{display:block; text-align:left; border-radius:12px; padding:0 10px; min-height:44px; line-height:42px; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:#fff; border:1.5px solid var(--line); color:var(--ink)}
+.alumnos button::before{counter-increment:al; content:counter(al); display:inline-block; min-width:22px; font-size:12px; font-weight:700; color:var(--soft)}
+.alumnos button.aus{background:var(--mal-claro); color:var(--mal); border-color:#f1c4bf; text-decoration:line-through}
+.alumnos button.aus::before{color:var(--mal)}
+.alumnos button.on{background:#eef5fb; border-color:var(--marino-2); color:var(--marino)}
+.alumnos.au button.si{background:var(--ok-claro); color:var(--ok); border-color:#9fd8bd} .alumnos.au button.no{background:var(--mal-claro); color:var(--mal); border-color:#f1c4bf}
+.alumnos button:active{transform:scale(.98)}
+/* Grupos de opciones cortas: botones del mismo ancho */
+.chips.grilla3, .chips.grilla4, .chips.par{display:grid; gap:6px}
+.chips.grilla3{grid-template-columns:repeat(3, minmax(0,1fr))} .chips.grilla4{grid-template-columns:repeat(2, minmax(0,1fr))} .chips.par{grid-template-columns:repeat(2, minmax(0,1fr))}
+.chips.grilla3 button, .chips.grilla4 button, .chips.par button{justify-content:center; border-radius:12px; min-height:44px; font-weight:700}
+.chips button.on{background:linear-gradient(135deg, var(--marino-2), var(--marino)); color:#fff; border-color:transparent}
 /* ===== Computador (pantallas anchas) ===== */
 @media (min-width:1000px){
   :root{--lado:232px}
@@ -1118,7 +1143,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.23.4";
+const VERSION_APP = "2.24.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3119,7 +3144,7 @@ HERR.papel = (c)=>{
 /* Cálculos mentales */
 HERR.calculos = (c)=>{
   const s = LS.get("calculos", {ops:["+","-"], hasta:20, cant:30});
-  c.innerHTML = `<div class="card"><label class="campo"><span>Operaciones</span></label><div class="chips" id="cOps">${["+","-","×","÷"].map(o=>`<button data-o="${o}" style="${s.ops.includes(o)?"background:var(--azul);color:#fff;border-color:var(--azul)":""}">${o==="+"?"Suma":o==="-"?"Resta":o==="×"?"Multiplicación":"División"}</button>`).join("")}</div>
+  c.innerHTML = `<div class="card"><label class="campo"><span>Operaciones</span></label><div class="chips grilla4" id="cOps">${["+","-","×","÷"].map(o=>`<button data-o="${o}" class="${s.ops.includes(o)?"on":""}">${o==="+"?"Suma":o==="-"?"Resta":o==="×"?"Multiplicación":"División"}</button>`).join("")}</div>
     <div class="fila2"><label class="campo"><span>Números hasta</span><select class="inp" id="cHasta"><option>10</option><option>20</option><option>50</option><option>100</option><option>1000</option></select></label>
     <label class="campo"><span>Cantidad</span><select class="inp" id="cCant"><option>20</option><option>30</option><option>40</option><option>60</option></select></label></div>
     <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="cPauta" checked> Agregar hoja con respuestas</label></label></div>
@@ -3313,7 +3338,7 @@ function abrirRuleta(nombres, sacar){
 /* Temporizador, cronómetro e intervalos (versión completa del reloj del quiz) */
 HERR.reloj = (c)=>{
   const s = LS.get("reloj", {min:5, seg:0, tr:40, de:20, ro:8});
-  c.innerHTML = `<div class="card"><h2>⏳ Temporizador</h2><div class="chips" id="tmPre">${[1,2,3,5,10,15].map(m=>`<button data-m="${m}">${m} min</button>`).join("")}</div>
+  c.innerHTML = `<div class="card"><h2>⏳ Temporizador</h2><div class="chips grilla3" id="tmPre">${[1,2,3,5,10,15].map(m=>`<button data-m="${m}">${m} min</button>`).join("")}</div>
       <div class="fila2"><label class="campo"><span>Minutos</span><input class="inp" id="tmMin" inputmode="numeric" value="${s.min}"></label><label class="campo"><span>Segundos</span><input class="inp" id="tmSeg" inputmode="numeric" value="${s.seg}"></label></div>
       <button class="btn pri full" id="tmIr">▶️ Iniciar temporizador</button></div>
     <div class="card"><h2>⏱️ Cronómetro</h2><p class="nota" style="margin-top:0">Con vueltas: ideal para test de carrera o circuitos.</p><button class="btn pri full" id="crIr">▶️ Abrir cronómetro</button></div>
@@ -3530,7 +3555,7 @@ HERR.diplomas = (c)=>{
       <label class="campo"><span>Motivo</span><textarea class="inp" id="diM">${esc(s.mot)}</textarea></label>
       <div class="fila2"><label class="campo"><span>Segunda firma (opcional)</span><input class="inp" id="diF2" value="${esc(s.firma2)}" placeholder="Nombre"></label><label class="campo"><span>Cargo</span><input class="inp" id="diC2" value="${esc(s.cargo2)}"></label></div>
       <label class="campo"><span>Fecha</span><input class="inp" id="diFe" value="Los Lagos, ${new Date().toLocaleDateString("es-CL",{day:"numeric", month:"long", year:"numeric"})}"></label></div>
-      <div class="card"><h2>¿Para quiénes?</h2>${nom.length ? `<div class="chips"><button id="diTodos">Todo el curso</button><button id="diNinguno">Ninguno</button></div><div class="alumnos" id="diAl">${nom.map(n=>`<button data-n="${esc(n)}" style="${elegidos.has(n)?"background:var(--azul);color:#fff;border-color:var(--azul)":""}">${esc(n)}</button>`).join("")}</div>` : `<p class="nota" style="margin-top:0">Entra con tu cuenta para elegir de la lista, o escribe los nombres:</p>`}
+      <div class="card"><h2>¿Para quiénes?</h2>${nom.length ? `<div class="chips par"><button id="diTodos">Todo el curso</button><button id="diNinguno">Ninguno</button></div><div class="alumnos" id="diAl">${nom.map(n=>`<button data-n="${esc(n)}" class="${elegidos.has(n)?"on":""}">${esc(n)}</button>`).join("")}</div>` : `<p class="nota" style="margin-top:0">Entra con tu cuenta para elegir de la lista, o escribe los nombres:</p>`}
       <label class="campo"><span>${nom.length ? "Otros nombres (uno por línea)" : "Nombres (uno por línea)"}</span><textarea class="inp" id="diOtros" style="min-height:70px"></textarea></label></div>
       <button class="btn pri full" id="diPdf">🏅 Descargar diplomas (PDF)</button>`;
     activarCursos(()=>{ elegidos.clear(); pintar(); });
