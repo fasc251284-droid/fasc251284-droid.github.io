@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.4.2";
+const VERSION_APP = "2.4.3";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -514,6 +514,14 @@ function aplicarNombresConocidos() {
 const retiradosDe = (cursoId) => (Array.isArray(corrDe(cursoId).retirados) ? corrDe(cursoId).retirados : []);
 const esRetirado = (nombre, n, cursoId) => retiradosDe(cursoId || S.cursoId).some((r) => nombre ? mismaPersona(nombre, r.nombre) : n === r.n);
 const retFila = (f) => esRetirado(f.nombre, f.n);
+/* Un número que falta en la lista (en el libro es una fila tachada, sin estudiante)
+   se muestra igual, en blanco, para que la numeración no confunda. */
+const huecos = (ns) => { const t = new Set(ns); const max = Math.max(0, ...ns); return Array.from({ length: max }, (_, i) => i + 1).filter((n) => !t.has(n)); };
+function filasConHuecos(a) {
+  const l = a.filas.map((f, i) => ({ f, i }));
+  huecos(a.filas.map((f) => f.n)).forEach((n) => l.push({ f: { n, nombre: "", notas: a.columnas.map(() => null), s1: null, s2: null, vacio: true }, i: -1 }));
+  return l.sort((x, y) => x.f.n - y.f.n || x.i - y.i);
+}
 /* Filas que cuentan para los promedios del curso (sin retirados). */
 const vig = (a) => a.filas.filter((f) => !retFila(f));
 const rotuloRetiro = (nombre, n) => { const r = retiradosDe(S.cursoId).find((x) => (nombre ? mismaPersona(nombre, x.nombre) : n === x.n)); return r ? r.etiqueta || "retirado" : ""; };
@@ -1292,6 +1300,8 @@ function resumenCurso() {
     const general = promedio(proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number"));
     return { n: e.n, nombre: e.nombre, proms, general, filas: asigs.map((a) => e.filas.get(a.id) || null), retirado: rotuloRetiro(e.nombre, e.n) };
   }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
+  huecos(estudiantes.map((e) => e.n)).forEach((n) => estudiantes.push({ n, nombre: "", proms: asigs.map(() => null), general: null, filas: asigs.map(() => null), retirado: "", vacio: true }));
+  estudiantes.sort((x, y) => x.n - y.n);
   return { asigs, estudiantes };
 }
 /* Si la foto trae dos veces a la misma persona (pasa con los acercamientos que se
@@ -1455,7 +1465,8 @@ function vistaAsignatura() {
     <table style="min-width:${32 + 200 + (a.columnas.length + (sem ? 2 : 0)) * 58 + 66}px">
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         ${a.columnas.map((c) => `<th>${esc(c)}</th>`).join("")}${sem ? `<th class="sem">1° SEM</th><th class="sem">2° SEM</th>` : ""}<th>${sem ? "FINAL" : "PROM."}</th></tr></thead>
-      <tbody>${a.filas.map((f, i) => {
+      <tbody>${filasConHuecos(a).map(({ f, i }) => {
+        if (f.vacio) return `<tr class="vacio"><td class="col-n mono">${f.n}</td><td class="izq fija"></td>${f.notas.map(() => "<td></td>").join("")}${sem ? "<td></td><td></td>" : ""}<td></td></tr>`;
         const pr = finalDe(f, a), ret = rotuloRetiro(f.nombre, f.n);
         return `<tr${ret ? ' class="retirado"' : ""}><td class="col-n mono">${f.n}</td>
           <td class="izq fija"><input class="nombre" data-c="nombre" data-r="${i}" value="${esc(nombreFila(f))}" placeholder="Nombre" autocomplete="off" spellcheck="false">${ret ? `<span class="tag-ret">${esc(ret)}</span>` : ""}</td>
@@ -1488,7 +1499,7 @@ function vistaResumen() {
   if (!asigs.length) return `<div class="tarjeta vacio"><div class="ico">📊</div><h2>Todavía no hay notas</h2>
     <p class="sub" style="margin:6px 0 14px">Cuando leas la página de alguna asignatura, aquí aparece el final de cada estudiante en cada asignatura y su promedio final con todas las asignaturas.</p>
     <button class="btn pri" data-a="ir" data-v="asignaturas">Ir a las asignaturas</button></div>`;
-  const vigentes = estudiantes.filter((e) => !e.retirado);
+  const vigentes = estudiantes.filter((e) => !e.retirado && !e.vacio);
   const generales = vigentes.map((e) => e.general).filter((x) => x !== null);
   const promCurso = promedio(generales);
   const conRojo = vigentes.filter((e) => e.proms.some((p, k) => bajo(p) && asigs[k].promedia)).length;
@@ -1513,13 +1524,13 @@ function vistaResumen() {
     </div>
   </div>
   ${cruces.length ? `<div class="aviso" style="margin:0 0 12px"><b>Revisa ${cruces.length === 1 ? "este caso" : "estos " + cruces.length + " casos"}:</b> el número de lista no calza entre asignaturas, así que esas notas pueden estar cruzadas con otro estudiante.<ul style="margin:6px 0 0 18px;padding:0">${cruces.slice(0, 12).map((c) => `<li>${c}</li>`).join("")}</ul>${cruces.length > 12 ? `<p style="margin:6px 0 0">…y ${cruces.length - 12} más.</p>` : ""}</div>` : `<p class="aviso" style="margin:0 0 12px;background:#eaf6ee;border-color:#a9d8b8;color:#1d5e33">✓ Cada estudiante tiene el mismo número de lista en todas las asignaturas: no hay notas cruzadas.</p>`}
-  ${estudiantes.some((e) => !e.nombre) ? `<p class="aviso" style="margin:0 0 12px"><b>Hay filas sin nombre</b> (por ejemplo "N° ${estudiantes.find((e) => !e.nombre).n}"): alguna foto no traía el nombre y la numeración no calza con las otras asignaturas, así que la app no sabe quién es. Tócala y elige el estudiante para juntarla con sus otras notas.</p>` : ""}
+  ${estudiantes.some((e) => !e.nombre && !e.vacio) ? `<p class="aviso" style="margin:0 0 12px"><b>Hay filas sin nombre</b> (por ejemplo "N° ${estudiantes.find((e) => !e.nombre && !e.vacio).n}"): alguna foto no traía el nombre y la numeración no calza con las otras asignaturas, así que la app no sabe quién es. Tócala y elige el estudiante para juntarla con sus otras notas.</p>` : ""}
   <div class="envoltura resumen">
     <table>
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         <th class="col-rot general-th">PROM. FINAL</th>
         ${asigs.map((a) => `<th class="col-rot" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
-      <tbody>${estudiantes.map((e) => `<tr${e.retirado ? ' class="retirado"' : ""}><td class="col-n mono">${e.n}</td>
+      <tbody>${estudiantes.map((e) => e.vacio ? `<tr class="vacio"><td class="col-n mono">${e.n}</td><td class="izq fija nombre-r"></td><td class="general"></td>${e.proms.map(() => `<td class="nota"></td>`).join("")}</tr>` : `<tr${e.retirado ? ' class="retirado"' : ""}><td class="col-n mono">${e.n}</td>
         <td class="izq fija nombre-r">${e.nombre ? esc(e.nombre) + (e.retirado ? `<br><span class="tag-ret" style="margin-left:0">${esc(e.retirado)}</span>` : "") : `<button class="sin-nombre" data-a="asignar-nombre" data-n="${e.n}">N° ${e.n} ✏️</button>`}</td>
         <td class="general ${bajo(e.general) ? "roja" : ""}">${num1(e.general)}</td>
         ${e.proms.map((p) => `<td class="nota ${bajo(p) ? "roja" : ""}">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
@@ -1716,7 +1727,7 @@ async function descargarExcel() {
   const filas = [[`Promedios · ${curso.nombre} · Colegio Juan Pablo Segundo`], [],
     ["N°", "Estudiante", ...asigs.map((a) => a.nombre + (a.promedia ? "" : " (no promedia)")), "Promedio final"],
     ...estudiantes.map((e) => [e.n, e.retirado ? `${e.nombre} (${e.retirado})` : e.nombre, ...e.proms.map((p) => p ?? ""), e.general ?? ""]), [],
-    ["", "Promedio curso", ...asigs.map((a) => promAsig(a) ?? ""), promedio(estudiantes.filter((e) => !e.retirado).map((e) => e.general)) ?? ""]];
+    ["", "Promedio curso", ...asigs.map((a) => promAsig(a) ?? ""), promedio(estudiantes.filter((e) => !e.retirado && !e.vacio).map((e) => e.general)) ?? ""]];
   const h = XLSX.utils.aoa_to_sheet(filas);
   h["!cols"] = [{ wch: 5 }, { wch: 32 }, ...asigs.map(() => ({ wch: 14 })), { wch: 16 }];
   formatear(h, 2);
@@ -1725,7 +1736,7 @@ async function descargarExcel() {
   asigs.forEach((a) => {
     const sem = conSemestres(a);
     const fs = [[`${a.nombre} · ${curso.nombre}`], [], ["N°", "Estudiante", ...a.columnas, ...(sem ? ["1° semestre", "2° semestre"] : []), sem ? "Final" : "Promedio"],
-      ...a.filas.map((f) => [f.n, conRetiro(nombreFila(f), f.n), ...f.notas.map((n) => n ?? ""), ...(sem ? [f.s1 ?? "", s2Ver(f, a) ?? ""] : []), finalDe(f, a) ?? ""]), [],
+      ...filasConHuecos(a).map(({ f }) => f.vacio ? [f.n] : [f.n, conRetiro(nombreFila(f), f.n), ...f.notas.map((n) => n ?? ""), ...(sem ? [f.s1 ?? "", s2Ver(f, a) ?? ""] : []), finalDe(f, a) ?? ""]), [],
       ["", "Promedio", ...a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k])) ?? ""),
         ...(sem ? [prom(a, vig(a).map((f) => f.s1)) ?? "", prom(a, vig(a).map(s2Num)) ?? ""] : []), promAsig(a) ?? ""]];
     const hs = XLSX.utils.aoa_to_sheet(fs);
@@ -1785,9 +1796,9 @@ function contenidoDocumento(tipo) {
       linea5: "Promedios por asignatura.",
       titulo: `Promedios de ${curso.nombre}`,
       cabecera: ["N°", "Estudiante", "Prom. final", ...asigs.map((a) => a.sigla + (a.promedia ? "" : "*"))],
-      filas: estudiantes.map((e) => [e.n, e.nombre ? (e.retirado ? `${e.nombre} (${e.retirado})` : e.nombre) : "N° " + e.n, e.general, ...e.proms]),
+      filas: estudiantes.map((e) => [e.n, e.vacio ? "" : e.nombre ? (e.retirado ? `${e.nombre} (${e.retirado})` : e.nombre) : "N° " + e.n, e.general, ...e.proms]),
       tachadas: estudiantes.map((e) => !!e.retirado),
-      pie: ["", "Promedio del curso", promedio(estudiantes.filter((e) => !e.retirado).map((e) => e.general)), ...asigs.map((a) => promAsig(a))],
+      pie: ["", "Promedio del curso", promedio(estudiantes.filter((e) => !e.retirado && !e.vacio).map((e) => e.general)), ...asigs.map((a) => promAsig(a))],
       destacada: 2,
       nota: asigs.map((a) => `${a.sigla}: ${a.nombre}`).join(" · ") + (fuera.length ? ` · * No entra${fuera.length > 1 ? "n" : ""} en el promedio final (Decreto 67).` : "")
     };
@@ -1802,8 +1813,8 @@ function contenidoAsignatura(a) {
     linea5: a.nombre + ".",
     titulo: `Notas de ${a.nombre} · ${curso.nombre}`,
     cabecera: ["N°", "Estudiante", ...a.columnas, ...(conSemestres(a) ? ["1° Sem.", "2° Sem."] : []), conSemestres(a) ? "Final" : "Promedio"],
-    filas: a.filas.map((f) => [f.n, nombreFila(f) ? conRetiro(nombreFila(f), f.n) : "N° " + f.n, ...f.notas, ...(conSemestres(a) ? [f.s1, s2Ver(f, a)] : []), finalDe(f, a)]),
-    tachadas: a.filas.map(retFila),
+    filas: filasConHuecos(a).map(({ f }) => f.vacio ? [f.n, "", ...f.notas, ...(conSemestres(a) ? [null, null] : []), null] : [f.n, nombreFila(f) ? conRetiro(nombreFila(f), f.n) : "N° " + f.n, ...f.notas, ...(conSemestres(a) ? [f.s1, s2Ver(f, a)] : []), finalDe(f, a)]),
+    tachadas: filasConHuecos(a).map(({ f }) => !f.vacio && retFila(f)),
     pie: ["", "Promedio", ...a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k]))),
       ...(conSemestres(a) ? [prom(a, vig(a).map((f) => f.s1)), prom(a, vig(a).map(s2Num))] : []), promAsig(a)],
     destacada: 2 + a.columnas.length + (conSemestres(a) ? 2 : 0),
