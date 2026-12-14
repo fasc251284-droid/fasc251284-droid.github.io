@@ -272,6 +272,14 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
    (no se puede apagar). La cabecera baja su contenido bajo ese velo: arriba solo queda azul liso. */
 html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 40px)}
 @media (orientation:landscape){ html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 8px)} }
+
+/* Nada se mueve solo: sin rebote al tirar la pantalla ni al deslizar la tabla de lado. */
+html, body{overscroll-behavior:none}
+.envoltura{overscroll-behavior:none}
+/* Columna de nombres más angosta: caben más notas a la vista. */
+input.nombre{min-width:0; width:150px; font-size:14.5px; padding:7px 4px; text-overflow:ellipsis}
+.resumen td.nombre-r{max-width:156px; font-size:14.5px; padding-left:6px}
+.col-n{width:26px; padding-left:2px; padding-right:2px}
 </style>
 </head>
 <body>
@@ -286,7 +294,7 @@ html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 40px)}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.5.4";
+const VERSION_APP = "2.5.5";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1589,7 +1597,7 @@ function vistaAsignatura() {
   return cab + `
   ${sem ? `<p class="sub" style="margin:0 4px 10px">El <b>final</b> es el promedio del 1° y el 2° semestre. Si falta el del 2° semestre, se calcula con las notas (aparece en gris).</p>` : ""}
   <div class="envoltura">
-    <table style="min-width:${32 + 200 + (a.columnas.length + (sem ? 2 : 0)) * 58 + 66}px">
+    <table style="width:auto; min-width:100%">
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         ${a.columnas.map((c) => `<th>${esc(c)}</th>`).join("")}${sem ? `<th class="sem">1° SEM</th><th class="sem">2° SEM</th>` : ""}<th>${sem ? "FINAL" : "PROM."}</th></tr></thead>
       <tbody>${filasConHuecos(a).map(({ f, i }) => {
@@ -2011,7 +2019,9 @@ async function crearPDF(tipo) {
   const fijo = 62 + 32 + (c.intro ? c.intro.length * 14 + 12 : 0) + (c.nota ? 24 : 0) + 16 + (c.cierre ? 44 : 0);
   const altoTabla = () => (c.filas.length + 3) * (chica * 1.22 + 2 * pad + 0.5);
   while (fijo + altoTabla() > altoHoja && chica > 6) { chica -= 0.5; pad = Math.max(1, pad - 0.4); }
-  const anchos = c.cabecera.map((_, k) => (k === 0 ? 18 : k === 1 ? "*" : k === c.destacada ? 40 : 30));
+  /* Nombre con ancho justo; las columnas de notas se reparten el resto. */
+  const anchos = c.intro ? c.cabecera.map((_, k) => (k === 0 ? 18 : k === 1 ? "*" : k === c.destacada ? 40 : 30))
+    : c.cabecera.map((_, k) => (k === 0 ? 18 : k === 1 ? 135 : k === c.destacada ? 40 : "*"));
   /* Una celda vacía en pdfmake descuadra la fila: se rellena con un espacio duro. */
   const celda = (v, k, extra) => Object.assign({ text: textoCelda(v, k) || "\u00a0", fontSize: chica, alignment: k === 1 ? "left" : "center",
     color: enRojo(v, k) ? "#c0392b" : "#111", bold: k === c.destacada, fillColor: k === c.destacada ? "#e4f0f8" : undefined }, extra || {});
@@ -2090,9 +2100,12 @@ async function crearWord(tipo) {
     borders: { top: NO, left: NO, right: NO, bottom: NO, insideHorizontal: NO, insideVertical: NO }, rows: [new D.TableRow({ children: celdasCab })] });
 
   // Tabla de notas
-  const wN = 520, wDest = 1250, wNota = Math.min(820, Math.floor((ANCHO - wN - wDest - 2800) / Math.max(1, nCols - 3)));
-  const anchos = c.cabecera.map((_, k) => (k === 0 ? wN : k === c.destacada ? wDest : k === 1 ? 0 : wNota));
-  anchos[1] = ANCHO - anchos.reduce((s, x) => s + x, 0);
+  /* Nombre con ancho justo; las columnas de notas se reparten el resto. */
+  const wN = 520, wDest = 1250, wNom = 2700, wNota = c.intro ? Math.min(820, Math.floor((ANCHO - wN - wDest - 2800) / Math.max(1, nCols - 3)))
+    : Math.floor((ANCHO - wN - wDest - wNom) / Math.max(1, nCols - 3));
+  const anchos = c.cabecera.map((_, k) => (k === 0 ? wN : k === c.destacada ? wDest : k === 1 ? (c.intro ? 0 : wNom) : wNota));
+  if (c.intro) anchos[1] = ANCHO - anchos.reduce((s, x) => s + x, 0);
+  else anchos[anchos.length - 1] += ANCHO - anchos.reduce((s, x) => s + x, 0);
   const celda = (v, k, o = {}) => new D.TableCell({ borders: bordes, width: { size: anchos[k], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
     shading: o.fondo ? { fill: o.fondo, type: D.ShadingType.CLEAR, color: "auto" } : (k === c.destacada ? { fill: "E4F0F8", type: D.ShadingType.CLEAR, color: "auto" } : undefined),
     margins: { top: margen, bottom: margen, left: 70, right: 70 },
@@ -2159,7 +2172,8 @@ function hojaPreviaHTML(c) {
     <div class="h-cab"><img src="icon-192.png" alt=""><div class="h-lineas">${lineasEncabezado(c.linea5).map(esc).join("<br>")}</div><div class="h-fecha">${fechaHoy()}</div></div>
     <div class="h-titulo">${esc(c.titulo)}</div>
     ${c.intro ? `<div class="h-intro">${c.intro.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>` : ""}
-    <table class="h-tabla" style="font-size:${((c.cabecera.length > 14 ? 7.5 : c.cabecera.length > 10 ? 8.5 : 9.5) * 1.333).toFixed(1)}px">
+    <table class="h-tabla" style="${c.intro ? "" : "table-layout:fixed;"}font-size:${((c.cabecera.length > 14 ? 7.5 : c.cabecera.length > 10 ? 8.5 : 9.5) * 1.333).toFixed(1)}px">
+      ${c.intro ? "" : `<colgroup>${c.cabecera.map((_, k) => `<col${k === 0 ? ' style="width:24px"' : k === 1 ? ' style="width:180px"' : k === c.destacada ? ' style="width:53px"' : ""}>`).join("")}</colgroup>`}
       <thead><tr>${c.cabecera.map((t, k) => `<th class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}">${esc(t)}</th>`).join("")}</tr></thead>
       <tbody>${c.filas.map((f, i) => `<tr>${f.map((v, k) => td(v, k, false, c.tachadas && c.tachadas[i])).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr>${c.pie.map((v, k) => td(v, k, true)).join("")}</tr></tfoot>
