@@ -267,9 +267,15 @@ body{background-image:none}
 .barra button.on{background:linear-gradient(135deg,#0c3550,#1f7fb0); color:#fff; box-shadow:0 6px 14px -6px #0c3550}
 main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 .toast{bottom:calc(env(safe-area-inset-bottom) + 84px)}
+
+/* iOS 26 dibuja su propio velo borroso sobre los ~40 pt de arriba de la app instalada
+   (no se puede apagar). La cabecera baja su contenido bajo ese velo: arriba solo queda azul liso. */
+html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 40px)}
+@media (orientation:landscape){ html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 8px)} }
 </style>
 </head>
 <body>
+<script>if (window.navigator.standalone === true) document.documentElement.classList.add("ios-app");</script>
 <div id="app"></div>
 <div id="capa"></div>
 <!-- Selector de fotos fijo en la página: en el iPhone, uno creado al vuelo a veces no avisa cuando se elige la foto. -->
@@ -280,7 +286,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.5.3";
+const VERSION_APP = "2.5.4";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
