@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.3.2";
+const VERSION_APP = "2.4.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -469,7 +469,31 @@ function corregirNumeros(a, cursoId) {
   return cambio;
 }
 let corregidoAlAbrir = false;
+/* Asignaturas completas ya revisadas fila por fila contra el libro (llegan del
+   servidor con sesión). Se cargan una sola vez: si la asignatura existe, sus
+   notas se reemplazan por las revisadas (se puede deshacer); si no, se agrega. */
+function aplicarCargas() {
+  const lista = corrDe(S.cursoId).cargas;
+  if (!Array.isArray(lista) || !S.datos) return false;
+  if (!Array.isArray(S.datos.arreglos)) S.datos.arreglos = [];
+  const nuevas = lista.filter((c) => c && c.id && c.nombre && !S.datos.arreglos.includes(c.id));
+  if (!nuevas.length) return false;
+  anotarDeshacer(`Se cargaron ${nuevas.length} ${nuevas.length === 1 ? "asignatura revisada" : "asignaturas revisadas"} con el libro`);
+  nuevas.forEach((c) => {
+    const clave = paraBuscar(c.asig || c.nombre);
+    const i = S.datos.asignaturas.findIndex((x) => paraBuscar(x.nombre).includes(clave));
+    const vieja = i >= 0 ? S.datos.asignaturas[i] : null;
+    const a = normalizarAsig({ id: vieja ? vieja.id : undefined, nombre: vieja ? vieja.nombre : c.nombre, sigla: vieja ? vieja.sigla : undefined,
+      promedia: vieja ? vieja.promedia : true, conceptual: false, columnas: c.columnas, filas: c.filas });
+    if (vieja) S.datos.asignaturas[i] = Object.assign(vieja, { columnas: a.columnas, filas: a.filas, conceptual: false });
+    else S.datos.asignaturas.push(a);
+    S.datos.arreglos.push(c.id);
+  });
+  setTimeout(() => { if (deshacer) toast(deshacer.texto, true); }, 600);
+  return true;
+}
 function aplicarNombresConocidos() {
+  if (aplicarCargas()) corregidoAlAbrir = true;
   if (aplicarNotasConocidas()) corregidoAlAbrir = true;
   if (S.datos && restaurarArchivo()) corregidoAlAbrir = true;
   if (S.datos && completarRetirados()) corregidoAlAbrir = true;
