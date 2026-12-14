@@ -839,6 +839,16 @@ input.inp[type=range]{background:none}
 .chips.grilla3{grid-template-columns:repeat(3, minmax(0,1fr))} .chips.grilla4{grid-template-columns:repeat(2, minmax(0,1fr))} .chips.par{grid-template-columns:repeat(2, minmax(0,1fr))}
 .chips.grilla3 button, .chips.grilla4 button, .chips.par button{justify-content:center; border-radius:12px; min-height:44px; font-weight:700}
 .chips button.on{background:linear-gradient(135deg, var(--marino-2), var(--marino)); color:#fff; border-color:transparent}
+
+/* Plantillas con color identificatorio */
+.pl{position:relative; overflow:hidden; border-color:color-mix(in srgb, var(--c) 28%, var(--line))}
+.pl::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--c)}
+.pl .mos{background:var(--ct); color:var(--c)}
+.pl.on{border-color:var(--c); background:var(--ct); box-shadow:inset 0 0 0 1px var(--c)}
+.pl.on .mos{background:var(--c); color:#fff}
+.pl.on b{color:var(--c)}
+.lista .item{border-left:5px solid var(--c, transparent)}
+.tipo-pl{font-style:normal; font-weight:700; font-size:11.5px; color:var(--c); background:var(--ct); border-radius:6px; padding:1px 6px; margin-right:4px; white-space:nowrap}
 /* ===== Computador (pantallas anchas) ===== */
 @media (min-width:1000px){
   :root{--lado:232px}
@@ -1156,7 +1166,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.27.0";
+const VERSION_APP = "2.27.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2625,7 +2635,7 @@ function pintarLista(){
   $("#lista").innerHTML = fichas.map(f=>{
     const pl = PLANTILLAS.find(p=>p.id===f.cfg.plantilla) || PLANTILLAS[0];
     const pts = f.data.niveles.map(n=> (NIVELES.find(x=>x.id===n.nivel)||{}).pt).join(" ");
-    return `<div class="item" data-id="${f.id}"><span class="mos" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}; --ct:${(COL_PL[pl.id]||COL_PL.ficha).t}">${ico(ICO_PL[pl.id]||"file-text")}</span><div class="t" data-abrir><b>${esc(f.data.titulo)}</b><small>${esc(f.cfg.curso)} · ${esc(fechaTxt(f.actualizada))} · ${pts}</small></div>
+    return `<div class="item" data-id="${f.id}" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}"><span class="mos" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}; --ct:${(COL_PL[pl.id]||COL_PL.ficha).t}">${ico(ICO_PL[pl.id]||"file-text")}</span><div class="t" data-abrir><b>${esc(f.data.titulo)}</b><small><em class="tipo-pl" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}; --ct:${(COL_PL[pl.id]||COL_PL.ficha).t}">${esc(pl.nom)}</em> ${esc(f.cfg.curso)} · ${esc(fechaTxt(f.actualizada))} · ${pts}</small></div>
       <button class="btn-ico" data-dup aria-label="Duplicar">⧉</button><button class="btn-ico" data-borrar aria-label="Borrar" style="color:var(--mal)">🗑</button></div>`;
   }).join("");
 }
@@ -5567,7 +5577,9 @@ HERR.juegos = async (c)=>{
   pintar();
 };
 
-const COL_PL = {guia:{c:"#0f6b78",t:"#dcf0f2"}, ficha:{c:"#1f7fb0",t:"#e0eff8"}, lectura:{c:"#7457c0",t:"#ece6f8"}, evaluacion:{c:"#e0583a",t:"#fce7e1"}, ticket:{c:"#c98a06",t:"#fbefd6"}, sopa:{c:"#0f9d9a",t:"#ddf3f2"}, registro:{c:"#1e8a5f",t:"#def2e8"}, repaso:{c:"#3d5a80",t:"#e3e9f2"}, tarea:{c:"#d1495b",t:"#fae3e6"}};
+/* Color propio de cada plantilla: se usa en Crear, en Mis fichas y en la pestaña de la ficha */
+const COL_PL = {guia:{c:"#0f766e",t:"#d9f2ee"}, ficha:{c:"#2563eb",t:"#e3ecfd"}, lectura:{c:"#7c3aed",t:"#efe7fd"}, evaluacion:{c:"#dc2626",t:"#fde6e6"}, ticket:{c:"#b7791f",t:"#fbf0d9"},
+  sopa:{c:"#db2777",t:"#fce7f1"}, registro:{c:"#15803d",t:"#ddf3e4"}, repaso:{c:"#ea580c",t:"#fdeadc"}, tarea:{c:"#a16207",t:"#f8eccf"}};
 const COL_NV = {refuerzo:{c:"#1e8a5f",t:"#e1f3ea"}, esperado:{c:"#1f7fb0",t:"#e0eff8"}, ampliacion:{c:"#7457c0",t:"#ece6f8"}};
 const ICO_PL = {guia:"compass", ficha:"file-text", lectura:"book-open", evaluacion:"clipboard-check", ticket:"ticket", sopa:"grid-3x3", registro:"chart-column", repaso:"repeat", tarea:"house"};
 const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
