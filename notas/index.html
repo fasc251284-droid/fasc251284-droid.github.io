@@ -361,6 +361,9 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .h-explica b{color:#0f3a52; font-size:12.5px}
 .h-explica ul{margin:4px 0 0; padding-left:16px}
 .h-sec{font-size:15px; font-weight:700; color:#0f3a52; margin:16px 0 6px}
+.acc-desc{margin:-4px 0 8px; color:var(--soft); font-size:13.5px; line-height:1.35}
+.acc-rejilla .acc-ancho{grid-column:1 / -1}
+.acciones .ind-tit:first-of-type{margin-top:10px}
 </style>
 </head>
 <body>
@@ -375,7 +378,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.8.1";
+const VERSION_APP = "2.8.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1833,30 +1836,34 @@ function vistaResumen() {
     </table>
   </div>
   <div class="leyenda">${asigs.map((a) => `<span style="${varsAsig(a)}"><i></i><b>${esc(a.sigla)}${a.promedia ? "" : "*"}</b><em>${esc(a.nombre)}</em></span>`).join("")}${sinPromediar.length ? `<span class="nota-ley">* no promedia en el promedio final</span>` : ""}</div>
-  <p class="sub" style="margin:0 4px 2px;font-weight:700">📊 Informe de resultados del curso</p>
-  <p class="sub" style="margin:0 4px 6px;font-size:14px">Indicadores del curso, resultados por asignatura, estudiantes con notas bajo 4,0 y una página con el detalle de cada asignatura.</p>
-  <div class="descargas" style="grid-template-columns:1fr 1fr; margin-bottom:14px">
-    <button class="btn" data-a="doc" data-f="pdf" data-t="informeCurso">📄 PDF</button>
-    <button class="btn" data-a="doc" data-f="word" data-t="informeCurso">📝 Word</button>
-  </div>
-  <p class="sub" style="margin:0 4px 6px;font-weight:700">Todas las asignaturas en una tabla</p>
-  <div class="descargas">
-    <button class="btn" data-a="doc" data-f="pdf" data-t="resumen">📄 PDF</button>
-    <button class="btn" data-a="doc" data-f="word" data-t="resumen">📝 Word</button>
-    <button class="btn" data-a="excel">📊 Excel</button>
-  </div>
-  <p class="sub" style="margin:14px 4px 6px;font-weight:700">Todas las asignaturas, cada una en su hoja con sus notas (un solo archivo)</p>
-  <div class="descargas" style="grid-template-columns:1fr 1fr">
-    <button class="btn" data-a="doc" data-f="pdf" data-t="porAsignatura">📄 PDF</button>
-    <button class="btn" data-a="doc" data-f="word" data-t="porAsignatura">📝 Word</button>
-  </div>
-  <p class="sub" style="margin:8px 4px 0;font-size:14px">El Excel también trae una hoja por asignatura, además del resumen.</p>
-  <p class="sub" style="margin:14px 4px 2px;font-weight:700">Certificado de notas de cada estudiante (uno por hoja)</p>
-  <p class="sub" style="margin:0 4px 6px">${S.datos.jefe ? `${esc(S.datos.jefeTitulo)}: <b>${esc(S.datos.jefe)}</b>` : "Falta el profesor(a) jefe"}
-    <button class="enlace" style="padding:4px 6px" data-a="editar-jefe">${S.datos.jefe ? "Cambiar" : "Agregar"}</button></p>
-  <div class="descargas" style="grid-template-columns:1fr 1fr">
-    <button class="btn" data-a="doc" data-f="pdf" data-t="certificados">📄 PDF</button>
-    <button class="btn" data-a="doc" data-f="word" data-t="certificados">📝 Word</button>
+  <div class="tarjeta acciones">
+    <h2 style="font-size:18px;margin:0 0 4px">⬇️ Descargas</h2>
+    <h3 class="ind-tit">📊 Informe de resultados del curso</h3>
+    <p class="acc-desc">Indicadores con gráficos, resultados por asignatura, estudiantes bajo 4,0 y el detalle de cada asignatura.</p>
+    <div class="acc-rejilla">
+      <button class="btn" data-a="doc" data-f="pdf" data-t="informeCurso">📄 PDF</button>
+      <button class="btn" data-a="doc" data-f="word" data-t="informeCurso">📝 Word</button>
+    </div>
+    <h3 class="ind-tit">📋 Promedios de todas las asignaturas</h3>
+    <p class="acc-desc">Una sola tabla con el final de cada estudiante en cada asignatura y su promedio final.</p>
+    <div class="acc-rejilla">
+      <button class="btn" data-a="doc" data-f="pdf" data-t="resumen">📄 PDF</button>
+      <button class="btn" data-a="doc" data-f="word" data-t="resumen">📝 Word</button>
+      <button class="btn acc-ancho" data-a="excel">📗 Excel (con una hoja por asignatura)</button>
+    </div>
+    <h3 class="ind-tit">📚 Notas de cada asignatura</h3>
+    <p class="acc-desc">Un solo archivo: cada asignatura en su hoja, con todas sus notas.</p>
+    <div class="acc-rejilla">
+      <button class="btn" data-a="doc" data-f="pdf" data-t="porAsignatura">📄 PDF</button>
+      <button class="btn" data-a="doc" data-f="word" data-t="porAsignatura">📝 Word</button>
+    </div>
+    <h3 class="ind-tit">🎓 Certificados de notas</h3>
+    <p class="acc-desc">Uno por estudiante, cada uno en su hoja. ${S.datos.jefe ? `${esc(S.datos.jefeTitulo)}: <b>${esc(S.datos.jefe)}</b>` : "Falta el profesor(a) jefe."}
+      <button class="enlace" style="padding:0 4px;min-height:0" data-a="editar-jefe">${S.datos.jefe ? "Cambiar" : "Agregar"}</button></p>
+    <div class="acc-rejilla">
+      <button class="btn" data-a="doc" data-f="pdf" data-t="certificados">📄 PDF</button>
+      <button class="btn" data-a="doc" data-f="word" data-t="certificados">📝 Word</button>
+    </div>
   </div>`;
 }
 
