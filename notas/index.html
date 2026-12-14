@@ -187,6 +187,80 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
 .previa-caja{cursor:zoom-in}
 .previa-pie{padding:12px 16px calc(env(safe-area-inset-bottom) + 12px); border-top:1px solid var(--line); background:var(--surface)}
 .version{color:var(--soft); font-size:12px; text-align:center; margin-top:18px}
+
+/* ===== Diseño 2.5: colores por asignatura ===== */
+body{background:radial-gradient(900px 380px at -10% -5%, #d7e9f7 0, transparent 60%), radial-gradient(700px 360px at 110% 0%, #fdf0d2 0, transparent 60%), #edf2f7; background-attachment:fixed}
+.cab{background:linear-gradient(120deg,#0c3550 0%,#175f85 55%,#1f7fb0 100%); border-bottom:0; box-shadow:0 6px 20px rgba(12,53,80,.25)}
+.cab::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg,#e0980f,#f6c453,#e0980f)}
+.cab img{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.tarjeta{border-radius:20px; box-shadow:0 1px 2px rgba(16,43,56,.05),0 8px 24px rgba(16,43,56,.06)}
+.envoltura{border-radius:20px; box-shadow:0 1px 2px rgba(16,43,56,.05),0 8px 24px rgba(16,43,56,.06)}
+.btn{border-radius:14px; box-shadow:0 1px 2px rgba(16,43,56,.06)}
+.btn.pri{background:linear-gradient(135deg,#175f85,#1f7fb0); border:0}
+
+.portada{position:relative; overflow:hidden; border-radius:24px; padding:18px 18px 16px; margin-bottom:14px; color:#fff;
+  background:radial-gradient(260px 160px at 100% 0%, rgba(246,196,83,.35), transparent 70%), linear-gradient(135deg,#0c3550,#175f85 70%,#1f7fb0)}
+.portada h1{font-size:28px; margin:2px 0 4px; letter-spacing:-.3px}
+.portada p, .portada .sub{color:rgba(255,255,255,.85); margin:0; font-size:15px}
+.portada .sub b{color:#fff}
+.portada-eti{display:inline-block; font-size:12px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#f6c453}
+.portada-tiras{display:flex; gap:5px; margin-top:14px}
+.portada-tiras i{flex:1; height:6px; border-radius:6px; background:rgba(255,255,255,.18)}
+.portada-tiras i.on{background:linear-gradient(90deg,var(--c),var(--c2))}
+.portada .metrica{background:rgba(255,255,255,.12)!important; border-color:rgba(255,255,255,.2)!important}
+.portada .metrica b{color:#fff!important}
+.portada .metrica span{color:rgba(255,255,255,.8)}
+
+.rejilla{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:340px){ .rejilla{grid-template-columns:1fr} }
+@media (min-width:700px){ .rejilla{grid-template-columns:repeat(3,1fr)} }
+.asig{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin:0; min-height:150px; padding:14px 14px 16px;
+  border:0; border-radius:20px; background:#fff; overflow:hidden; box-shadow:0 1px 2px rgba(16,43,56,.05),0 8px 22px rgba(16,43,56,.07); transition:transform .15s}
+.asig:active{transform:scale(.97)}
+.asig::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--c),var(--c2))}
+.asig::after{content:""; position:absolute; right:-30px; top:-30px; width:110px; height:110px; border-radius:50%; background:var(--c2); opacity:.12}
+.asig-ico{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-size:22px; background:linear-gradient(135deg,var(--c),var(--c2));
+  box-shadow:0 6px 14px -4px var(--c); margin-bottom:6px}
+.asig-prom{position:absolute; top:14px; right:14px; z-index:1; font-family:var(--mono); font-size:24px; font-weight:800; color:var(--c)}
+.asig-nom{font-size:15px; line-height:1.2; color:var(--ink)}
+.asig small{color:var(--soft); font-size:12.5px; line-height:1.3}
+.asig small i{font-style:normal; font-weight:700}
+.asig-barra{margin-top:auto; width:100%; height:6px; border-radius:6px; background:#edf1f5; overflow:hidden}
+.asig-barra i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg,var(--c),var(--c2))}
+.asig.sin .asig-ico{filter:saturate(.55); opacity:.8}
+.asig.sin .asig-prom{color:#b6c2cc}
+
+.heroe{position:relative; overflow:hidden; border-radius:24px; padding:12px 16px 34px; color:#fff; background:linear-gradient(135deg,var(--c),var(--c2))}
+.heroe::after{content:""; position:absolute; right:-40px; bottom:-60px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.14)}
+.heroe h1{font-size:24px; margin:0; line-height:1.15}
+.heroe .portada-eti{color:rgba(255,255,255,.85)}
+.volver{border:0; background:rgba(255,255,255,.2); color:#fff; border-radius:999px; padding:8px 14px; font-weight:700; font-size:14px; min-height:36px}
+.heroe-fila{display:flex; align-items:center; gap:12px; margin-top:12px; position:relative; z-index:1}
+.heroe-ico{width:52px; height:52px; border-radius:16px; background:rgba(255,255,255,.22); display:grid; place-items:center; font-size:28px; flex:0 0 auto}
+.tarjeta-sube{position:relative; margin-top:-22px}
+.asig-vista .metrica:nth-child(1){background:linear-gradient(135deg,var(--c),var(--c2)); border:0}
+.asig-vista .metrica:nth-child(1) b, .asig-vista .metrica:nth-child(1) span{color:#fff}
+.asig-vista th{background:#eef3f7; background:color-mix(in srgb, var(--c) 12%, #fff); color:var(--c)}
+.asig-vista th.fija{background:#eef3f7; background:color-mix(in srgb, var(--c) 12%, #fff)}
+.asig-vista input.celda:focus, .asig-vista input.nombre:focus{border-color:var(--c); box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent)}
+.asig-vista .interruptor input{accent-color:var(--c)}
+
+.resumen th.c-asig{background:linear-gradient(180deg,var(--c),var(--c2)); color:#fff; border-left:1px solid rgba(255,255,255,.5)}
+.resumen th.general-th{background:linear-gradient(180deg,#0c3550,#175f85)}
+.leyenda{display:flex; flex-wrap:wrap; gap:6px; margin:0 2px 14px}
+.leyenda span{display:inline-flex; align-items:center; gap:5px; background:#fff; border-radius:999px; padding:5px 10px 5px 6px; font-size:13px; color:var(--soft); box-shadow:0 1px 2px rgba(16,43,56,.06)}
+.leyenda span i{width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--c),var(--c2))}
+.leyenda span b{color:var(--ink)}
+.leyenda .nota-ley{padding-left:10px}
+
+.barra{left:12px; right:12px; bottom:calc(env(safe-area-inset-bottom) + 10px); border:0; border-radius:24px; padding:6px;
+  background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 10px 30px rgba(12,53,80,.22); max-width:520px; margin:0 auto}
+.barra button{flex-direction:row; justify-content:center; gap:8px; font-size:15px; border-radius:18px; min-height:50px}
+.barra button span{font-size:20px}
+.barra button.on{background:linear-gradient(135deg,#0c3550,#1f7fb0); color:#fff; box-shadow:0 6px 14px -6px #0c3550}
+main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
+.toast{bottom:calc(env(safe-area-inset-bottom) + 84px)}
 </style>
 </head>
 <body>
@@ -200,7 +274,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.4.5";
+const VERSION_APP = "2.5.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1369,24 +1443,62 @@ function pintarIngreso() {
   </div>`;
 }
 
+/* Color e ícono propio de cada asignatura (solo en la app; los PDF y Word siguen sobrios). */
+const COLORES_ASIG = [
+  [/lengua|lectura|comunica/, "#d9468f", "#f472b6", "📖"],
+  [/matem/, "#2563eb", "#60a5fa", "📐"],
+  [/cienc/, "#0f9d58", "#4ade80", "🔬"],
+  [/histori|sociales|geograf/, "#c2620a", "#fbbf24", "🌎"],
+  [/ingl/, "#7c3aed", "#a78bfa", "🗣️"],
+  [/fisica|deporte/, "#ea580c", "#fb923c", "⚽"],
+  [/arte/, "#db2777", "#fb7185", "🎨"],
+  [/music/, "#4f46e5", "#818cf8", "🎵"],
+  [/tecnolog/, "#0891b2", "#22d3ee", "💡"],
+  [/religi/, "#b7791f", "#f6c453", "✨"],
+  [/orienta/, "#0d9488", "#2dd4bf", "🧭"],
+];
+const PALETA_EXTRA = [["#475569", "#94a3b8"], ["#9333ea", "#c084fc"], ["#0369a1", "#38bdf8"], ["#65a30d", "#a3e635"]];
+function estiloAsig(a) {
+  const nom = paraBuscar(a && a.nombre);
+  const m = COLORES_ASIG.find(([re]) => re.test(nom));
+  if (m) return { c: m[1], c2: m[2], ico: m[3] };
+  let h = 0; for (const ch of nom) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const [c, c2] = PALETA_EXTRA[h % PALETA_EXTRA.length];
+  return { c, c2, ico: "📘" };
+}
+const varsAsig = (a) => { const e = estiloAsig(a); return `--c:${e.c};--c2:${e.c2}`; };
+/* Aro de avance: qué parte del curso tiene promedio sobre 4,0. */
+function aro(pct, texto) {
+  const r = 22, l = 2 * Math.PI * r, v = Math.max(0, Math.min(1, pct || 0));
+  return `<svg class="aro" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="${r}" class="aro-f"/><circle cx="28" cy="28" r="${r}" class="aro-v" stroke-dasharray="${(v * l).toFixed(1)} ${l.toFixed(1)}"/>
+    <text x="28" y="33" text-anchor="middle">${texto}</text></svg>`;
+}
+
 function vistaAsignaturas() {
   const asigs = S.datos.asignaturas;
   const conNotas = asigs.filter((a) => a.filas.length).length;
   return `
-  <div class="tarjeta">
-    <h1>Asignaturas de ${esc(cursoActual().nombre)}</h1>
-    <p class="sub">Toca una asignatura y sácale una foto a su página de notas en el libro. ${conNotas ? `Tienes notas en ${conNotas} de ${asigs.length}.` : ""}</p>
+  <div class="portada">
+    <span class="portada-eti">Libro de clases</span>
+    <h1>${esc(cursoActual().nombre)}</h1>
+    <p>${conNotas ? `${conNotas} de ${asigs.length} asignaturas con notas` : "Toca una asignatura y sácale una foto a su página de notas en el libro."}</p>
+    ${asigs.length ? `<div class="portada-tiras">${asigs.map((a) => `<i style="${varsAsig(a)}" class="${a.filas.length ? "on" : ""}"></i>`).join("")}</div>` : ""}
   </div>
+  <div class="rejilla">
   ${asigs.map((a) => {
-    const p = promAsig(a);
+    const p = promAsig(a), e = estiloAsig(a);
     const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
-    return `<button class="asig" data-a="abrir-asig" data-id="${a.id}">
-      <div class="nom"><b>${esc(a.nombre)}${a.promedia ? "" : `<span class="etq">no promedia</span>`}</b>
-      <small>${a.filas.length ? `${a.columnas.length} ${a.columnas.length === 1 ? "nota" : "notas"} · ${nNotas} registradas` : "Sin notas todavía"}</small></div>
-      <div class="prom azul">${p === null ? "📷" : num1(p)}</div>
-      <div class="flecha">›</div>
+    const pf = vig(a).map((f) => promFinal(f, a)).filter((x) => x !== null);
+    const pct = pf.length ? pf.filter((x) => !bajo(x)).length / pf.length : 0;
+    return `<button class="asig${a.filas.length ? "" : " sin"}" style="${varsAsig(a)}" data-a="abrir-asig" data-id="${a.id}">
+      <span class="asig-ico">${e.ico}</span>
+      <span class="asig-prom">${p === null ? "—" : num1(p)}</span>
+      <b class="asig-nom">${esc(a.nombre)}</b>
+      <small>${a.filas.length ? `${a.columnas.length} ${a.columnas.length === 1 ? "nota" : "notas"} · ${nNotas} registradas` : "📷 Sin notas todavía"}${a.promedia ? "" : ` · <i>no promedia</i>`}</small>
+      <span class="asig-barra"><i style="width:${Math.round(pct * 100)}%"></i></span>
     </button>`;
   }).join("")}
+  </div>
   <button class="btn ancho" style="margin-top:6px" data-a="nueva-asig">➕ Agregar asignatura</button>
   <p class="version">Versión ${VERSION_APP}</p>`;
 }
@@ -1430,9 +1542,12 @@ function vistaAsignatura() {
   const sobre4 = proms.length ? Math.round((proms.filter((x) => !bajo(x)).length / proms.length) * 100) + "%" : "—";
   const nNotas = a.filas.reduce((s, f) => s + f.notas.filter((x) => x !== null).length, 0);
   const cab = `
-  <button class="enlace" data-a="ir" data-v="asignaturas" style="margin:-6px 0 4px">‹ Asignaturas</button>
-  <div class="tarjeta">
-    <h1>${esc(a.nombre)}</h1>
+  <div class="asig-vista" style="${varsAsig(a)}">
+  <div class="heroe">
+    <button class="volver" data-a="ir" data-v="asignaturas">‹ Asignaturas</button>
+    <div class="heroe-fila"><span class="heroe-ico">${estiloAsig(a).ico}</span><div><span class="portada-eti">${esc(cursoActual().nombre)}</span><h1>${esc(a.nombre)}</h1></div></div>
+  </div>
+  <div class="tarjeta tarjeta-sube">
     <label class="interruptor"><input type="checkbox" data-a="conceptual" ${a.conceptual ? "checked" : ""}> Notas en conceptos (MB, B, S, I)</label>
     ${a.conceptual ? `<p class="sub" style="margin:-4px 0 4px;font-size:14px">Equivalencias: <b>MB</b> 6,0–7,0 · <b>B</b> 5,0–5,9 · <b>S</b> 4,0–4,9 · <b>I</b> 1,0–3,9.
       Para promediar, las notas con número se usan tal cual y cada concepto vale el centro de su tramo (MB 6,5 · B 5,5 · S 4,5 · I 2,5); el resultado se pasa a concepto con la tabla. No entra en el promedio final del estudiante.</p>` : ""}
@@ -1451,7 +1566,7 @@ function vistaAsignatura() {
       <button class="btn pri" data-a="leer-abrir">📷 Leer foto del libro</button></div>`}
   </div>`;
   if (!a.filas.length) return cab + `<div class="fila"><button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
-    <button class="btn peligro" data-a="borrar-asig">🗑️ Quitar asignatura</button></div>`;
+    <button class="btn peligro" data-a="borrar-asig">🗑️ Quitar asignatura</button></div></div>`;
   const promCol = a.columnas.map((_, k) => prom(a, vig(a).map((f) => f.notas[k])));
   const sem = conSemestres(a);
   const celdaSem = (f, i, c) => {
@@ -1493,7 +1608,7 @@ function vistaAsignatura() {
   <div class="descargas" style="margin-top:10px; grid-template-columns:1fr 1fr">
     <button class="btn" data-a="doc" data-f="pdf" data-t="asignatura">📄 PDF</button>
     <button class="btn" data-a="doc" data-f="word" data-t="asignatura">📝 Word</button>
-  </div>`;
+  </div></div>`;
 }
 
 function vistaResumen() {
@@ -1516,8 +1631,9 @@ function vistaResumen() {
       .map(([n, ls]) => `N° ${n} en ${esc(ls.join(", "))}`).join("; "));
   });
   return `
-  <div class="tarjeta">
-    <h1>Promedios de ${esc(cursoActual().nombre)}</h1>
+  <div class="tarjeta portada portada-res">
+    <span class="portada-eti">Promedios</span>
+    <h1>${esc(cursoActual().nombre)}</h1>
     <p class="sub">El <b>promedio final</b> de cada estudiante es el promedio de sus finales en todas las asignaturas.${sinPromediar.length ? ` ${esc(sinPromediar.join(" y "))} no ${sinPromediar.length === 1 ? "entra" : "entran"}: por el Decreto 67, ${sinPromediar.length === 1 ? "esa asignatura no incide" : "esas asignaturas no inciden"} en el promedio final.` : ""}</p>
     <div class="metricas">
       <div class="metrica"><b>${num1(promCurso)}</b><span>PROMEDIO FINAL CURSO</span></div>
@@ -1531,7 +1647,7 @@ function vistaResumen() {
     <table>
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         <th class="col-rot general-th">PROM. FINAL</th>
-        ${asigs.map((a) => `<th class="col-rot" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
+        ${asigs.map((a) => `<th class="col-rot c-asig" style="${varsAsig(a)}" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
       <tbody>${estudiantes.map((e) => e.vacio ? `<tr class="vacio"><td class="col-n mono">${e.n}</td><td class="izq fija nombre-r"></td><td class="general"></td>${e.proms.map(() => `<td class="nota"></td>`).join("")}</tr>` : `<tr${e.retirado ? ' class="retirado"' : ""}><td class="col-n mono">${e.n}</td>
         <td class="izq fija nombre-r">${e.nombre ? esc(e.nombre) + (e.retirado ? `<br><span class="tag-ret" style="margin-left:0">${esc(e.retirado)}</span>` : "") : `<button class="sin-nombre" data-a="asignar-nombre" data-n="${e.n}">N° ${e.n} ✏️</button>`}</td>
         <td class="general">${num1(e.general)}</td>
@@ -1541,7 +1657,7 @@ function vistaResumen() {
         ${asigs.map((a) => `<td class="mono">${num1(promAsig(a))}</td>`).join("")}</tr></tfoot>
     </table>
   </div>
-  <p class="sub" style="margin:0 4px 12px">${asigs.map((a) => `<b>${esc(a.sigla)}</b> ${esc(a.nombre)}`).join(" · ")}${sinPromediar.length ? " · * no promedia" : ""}</p>
+  <div class="leyenda">${asigs.map((a) => `<span style="${varsAsig(a)}"><i></i><b>${esc(a.sigla)}</b> ${esc(a.nombre)}</span>`).join("")}${sinPromediar.length ? `<span class="nota-ley">* no promedia</span>` : ""}</div>
   <p class="sub" style="margin:0 4px 6px;font-weight:700">Todas las asignaturas en una tabla</p>
   <div class="descargas">
     <button class="btn" data-a="doc" data-f="pdf" data-t="resumen">📄 PDF</button>
