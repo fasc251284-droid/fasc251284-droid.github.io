@@ -356,6 +356,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .acc-rejilla .btn{width:100%; min-height:50px; padding:10px 4px; font-size:14px; white-space:nowrap; gap:5px; letter-spacing:-.1px; justify-content:center; text-align:center}
 .acc-rejilla .acc-pri{grid-column:1 / -1; color:#fff; border:0; background:linear-gradient(135deg,#175f85,#1f7fb0)}
 .asig-vista .acc-rejilla .acc-pri{background:linear-gradient(135deg,var(--c),var(--c2)); box-shadow:0 6px 14px -6px var(--c)}
+.h-sec{font-size:15px; font-weight:700; color:#0f3a52; margin:16px 0 6px}
 </style>
 </head>
 <body>
@@ -370,7 +371,11 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
+<<<<<<< Updated upstream
 const VERSION_APP = "2.6.3";
+=======
+const VERSION_APP = "2.7.0";
+>>>>>>> Stashed changes
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1704,10 +1709,15 @@ function vistaAsignatura() {
       <button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
       <button class="btn peligro" data-a="vaciar-asig">🗑️ Borrar notas</button>
     </div>
-    <h3 class="ind-tit">Descargar</h3>
+    <h3 class="ind-tit">Descargar notas</h3>
     <div class="acc-rejilla">
       <button class="btn" data-a="doc" data-f="pdf" data-t="asignatura">📄 PDF</button>
       <button class="btn" data-a="doc" data-f="word" data-t="asignatura">📝 Word</button>
+    </div>
+    <h3 class="ind-tit">Informe de resultados</h3>
+    <div class="acc-rejilla">
+      <button class="btn" data-a="doc" data-f="pdf" data-t="informeAsig">📊 Informe PDF</button>
+      <button class="btn" data-a="doc" data-f="word" data-t="informeAsig">📊 Informe Word</button>
     </div>
   </div></div>`;
 }
@@ -1822,7 +1832,17 @@ function vistaResumen() {
         ${asigs.map((a) => `<td class="mono">${num1(promAsig(a))}</td>`).join("")}</tr></tfoot>
     </table>
   </div>
+<<<<<<< Updated upstream
   <div class="leyenda">${asigs.map((a) => `<span style="${varsAsig(a)}"><i></i><b>${esc(a.sigla)}${a.promedia ? "" : "*"}</b><em>${esc(a.nombre)}</em></span>`).join("")}${sinPromediar.length ? `<span class="nota-ley">* no promedia en el promedio final</span>` : ""}</div>
+=======
+  <div class="leyenda">${asigs.map((a) => `<span style="${varsAsig(a)}"><i></i><b>${esc(a.sigla)}</b> ${esc(a.nombre)}</span>`).join("")}${sinPromediar.length ? `<span class="nota-ley">* no promedia</span>` : ""}</div>
+  <p class="sub" style="margin:0 4px 2px;font-weight:700">📊 Informe de resultados del curso</p>
+  <p class="sub" style="margin:0 4px 6px;font-size:14px">Indicadores del curso, resultados por asignatura, estudiantes con notas bajo 4,0 y una página con el detalle de cada asignatura.</p>
+  <div class="descargas" style="grid-template-columns:1fr 1fr; margin-bottom:14px">
+    <button class="btn" data-a="doc" data-f="pdf" data-t="informeCurso">📄 PDF</button>
+    <button class="btn" data-a="doc" data-f="word" data-t="informeCurso">📝 Word</button>
+  </div>
+>>>>>>> Stashed changes
   <p class="sub" style="margin:0 4px 6px;font-weight:700">Todas las asignaturas en una tabla</p>
   <div class="descargas">
     <button class="btn" data-a="doc" data-f="pdf" data-t="resumen">📄 PDF</button>
@@ -2134,8 +2154,95 @@ function contenidoCertificado(e, asigs) {
 }
 /* Un documento puede tener varias hojas: "porAsignatura" deja cada asignatura en la suya
    y "certificados" deja a cada estudiante en la suya. */
+/* ---------- Informes de resultados ----------
+   Una página "informe" no trae una tabla de notas sino varias secciones cortas,
+   cada una con su título y su tabla. Todo va como texto ya formateado. */
+const porc = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
+const fechaCol = (a, k) => { const c = a.columnas[k] || ""; return /^N\d+$/.test(c) ? "Nota " + (k + 1) : c; };
+function datosAsig(a) {
+  const filas = vig(a).map((f) => ({ f, fin: promFinal(f, a) })).filter((x) => x.fin !== null && x.fin !== undefined);
+  const conc = a.conceptual;
+  const tramos = [[conc ? "MB (6,0 – 7,0)" : "6,0 – 7,0", (g) => g >= 6], [conc ? "B (5,0 – 5,9)" : "5,0 – 5,9", (g) => g >= 5 && g < 6],
+    [conc ? "S (4,0 – 4,9)" : "4,0 – 4,9", (g) => g >= 4 && g < 5], [conc ? "I (bajo 4,0)" : "Bajo 4,0", (g) => g < 4]]
+    .map(([t, fn]) => [t, filas.filter((x) => { const g = valorTramo(x.fin); return g !== null && fn(g); }).length]);
+  const ok = filas.filter((x) => !bajo(x.fin)).length;
+  const finBajo = filas.filter((x) => bajo(x.fin));
+  const parc = vig(a).map((f) => ({ f, l: f.notas.map((v, k) => ({ v, k })).filter((x) => bajo(x.v)) })).filter((x) => x.l.length);
+  const porEval = a.columnas.map((_, k) => {
+    const v = vig(a).map((f) => f.notas[k]).filter((x) => x !== null && x !== undefined);
+    return { k, n: v.length, prom: prom(a, v), bajos: v.filter(bajo).length };
+  }).filter((x) => x.n);
+  return { filas, conc, tramos, ok, finBajo, parc, porEval, prom: promAsig(a) };
+}
+const nomInf = (f) => nombreFila(f) || "N° " + f.n;
+function seccionesAsig(a, d, conTitulo) {
+  const bajoTxt = d.conc ? "I" : "bajo 4,0";
+  const pre = conTitulo ? a.nombre + ": " : "";
+  return [
+    { titulo: pre + "Finales por tramo", cabecera: ["Tramo", "Estudiantes", "%"], anchos: ["*", 90, 70],
+      filas: d.tramos.map(([t, c]) => [t, String(c), porc(c, d.filas.length)]) },
+    ...(d.porEval.length ? [{ titulo: pre + "Resultado de cada evaluación", cabecera: ["Evaluación", "Promedio", "Notas", `Notas ${bajoTxt}`], anchos: ["*", 80, 70, 90],
+      filas: d.porEval.map((x) => [fechaCol(a, x.k), num1(x.prom), String(x.n), String(x.bajos)]) }] : []),
+    { titulo: pre + `Estudiantes con final ${bajoTxt}`, cabecera: ["N°", "Estudiante", "Final"], anchos: [28, "*", 70],
+      filas: d.finBajo.length ? d.finBajo.map(({ f, fin }) => [String(f.n), nomInf(f), num1(fin)]) : [["—", `Ningún estudiante tiene final ${bajoTxt}.`, ""]] },
+    { titulo: pre + `Estudiantes con alguna nota parcial ${bajoTxt}`, cabecera: ["N°", "Estudiante", `Notas ${bajoTxt} (evaluación: nota)`], anchos: [28, 150, "*"],
+      filas: d.parc.length ? d.parc.map(({ f, l }) => [String(f.n), nomInf(f), l.map((x) => `${fechaCol(a, x.k)}: ${num1(x.v)}`).join(" · ")]) : [["—", `Ningún estudiante tiene notas parciales ${bajoTxt}.`, ""]] },
+  ];
+}
+function introJefe() { return S.datos.jefe ? [[S.datos.jefeTitulo, S.datos.jefe]] : []; }
+function informeAsignatura(a) {
+  const curso = cursoActual(), d = datosAsig(a);
+  const bajoTxt = d.conc ? "I" : "bajo 4,0";
+  return { informe: true, cabecera: [],
+    archivo: `Informe-${a.nombre.replace(/[^\p{L}\p{N} ]/gu, "").trim().replace(/\s+/g, "-")}-${curso.nivel}basico`,
+    linea5: a.nombre + ".", titulo: `Informe de resultados · ${a.nombre} · ${curso.nombre}`,
+    intro: [["Curso", curso.nombre], ["Asignatura", a.nombre], ...introJefe(),
+      ["Estudiantes con final", String(d.filas.length)], ["Promedio del curso", num1(d.prom)],
+      [`Con final ${d.conc ? "S o más" : "4,0 o más"}`, `${d.ok} de ${d.filas.length} (${porc(d.ok, d.filas.length)})`],
+      [`Con final ${bajoTxt}`, `${d.finBajo.length} (${porc(d.finBajo.length, d.filas.length)})`],
+      [`Con alguna nota parcial ${bajoTxt}`, `${d.parc.length} (${porc(d.parc.length, d.filas.length)})`]],
+    secciones: seccionesAsig(a, d, false),
+    nota: "No incluye a los estudiantes retirados." };
+}
+function informeCurso() {
+  const curso = cursoActual();
+  const { asigs, estudiantes } = resumenCurso();
+  const vigentes = estudiantes.filter((e) => !e.retirado && !e.vacio);
+  const conG = vigentes.filter((e) => typeof e.general === "number");
+  const aprob = conG.filter((e) => e.general >= 4).length;
+  const todoSobre = vigentes.filter((e) => e.proms.every((p, k) => !(asigs[k].promedia && bajo(p)))).length;
+  const tramos = [["6,0 – 7,0", (g) => g >= 6], ["5,0 – 5,9", (g) => g >= 5 && g < 6], ["4,0 – 4,9", (g) => g >= 4 && g < 5], ["Bajo 4,0", (g) => g < 4]]
+    .map(([t, fn]) => [t, conG.filter((e) => fn(e.general)).length]);
+  const finalesBajos = vigentes.map((e) => ({ e, l: asigs.map((a, k) => ({ a, p: e.proms[k] })).filter((x) => x.a.promedia && bajo(x.p)) })).filter((x) => x.l.length);
+  const parciales = vigentes.map((e) => ({ e, l: asigs.map((a, k) => ({ a, f: e.filas[k] })).filter((x) => x.f)
+    .map((x) => ({ a: x.a, l: x.f.notas.map((v, k) => ({ v, k })).filter((y) => bajo(y.v)) })).filter((x) => x.l.length) })).filter((x) => x.l.length);
+  const porAsig = asigs.map((a) => ({ a, d: datosAsig(a) })).filter((x) => x.d.filas.length);
+  const general = { informe: true, cabecera: [], archivo: `Informe-de-resultados-${curso.nivel}basico`,
+    linea5: "Informe de resultados.", titulo: `Informe de resultados · ${curso.nombre}`,
+    intro: [["Curso", curso.nombre], ...introJefe(), ["Estudiantes", String(vigentes.length)], ["Promedio final del curso", num1(promedio(conG.map((e) => e.general)))],
+      ["Con promedio final 4,0 o más", `${aprob} de ${conG.length} (${porc(aprob, conG.length)})`],
+      ["Con todas las asignaturas sobre 4,0", `${todoSobre} de ${vigentes.length} (${porc(todoSobre, vigentes.length)})`],
+      ["Con algún final bajo 4,0", `${finalesBajos.length} (${porc(finalesBajos.length, vigentes.length)})`]],
+    secciones: [
+      { titulo: "Promedio final por tramo", cabecera: ["Tramo", "Estudiantes", "%"], anchos: ["*", 90, 70], filas: tramos.map(([t, c]) => [t, String(c), porc(c, conG.length)]) },
+      { titulo: "Resultados por asignatura", cabecera: ["Asignatura", "Promedio", "Final 4,0 o más", "Final bajo 4,0", "Notas parciales bajo 4,0"], anchos: ["*", 55, 70, 65, 80],
+        filas: porAsig.map(({ a, d }) => [a.nombre + (a.promedia ? "" : " *"), num1(d.prom), porc(d.ok, d.filas.length), String(d.finBajo.length),
+          String(d.parc.reduce((s, x) => s + x.l.length, 0))]) },
+      { titulo: "Estudiantes con final bajo 4,0", cabecera: ["N°", "Estudiante", "Asignatura y final"], anchos: [28, 150, "*"],
+        filas: finalesBajos.length ? finalesBajos.map(({ e, l }) => [String(e.n), e.nombre, l.map((x) => `${x.a.nombre}: ${num1(x.p)}`).join(" · ")])
+          : [["—", "Ningún estudiante tiene final bajo 4,0.", ""]] },
+      { titulo: "Estudiantes con alguna nota parcial bajo 4,0", cabecera: ["N°", "Estudiante", "Asignatura, evaluación y nota"], anchos: [28, 150, "*"],
+        filas: parciales.length ? parciales.map(({ e, l }) => [String(e.n), e.nombre, l.map((x) => `${x.a.sigla} ${x.l.map((y) => `${fechaCol(x.a, y.k)}: ${num1(y.v)}`).join(", ")}`).join(" · ")])
+          : [["—", "Ningún estudiante tiene notas parciales bajo 4,0.", ""]] },
+    ],
+    nota: (asigs.some((a) => !a.promedia) ? "* No incide en el promedio final (Decreto 67). " : "") + "No incluye a los estudiantes retirados. Las páginas siguientes traen el detalle de cada asignatura." };
+  return [general, ...porAsig.map(({ a }) => informeAsignatura(a))];
+}
+
 function paginasDocumento(tipo) {
   const curso = cursoActual();
+  if (tipo === "informeAsig") { const c = informeAsignatura(asigActual()); return { archivo: c.archivo, titulo: c.titulo, paginas: [c] }; }
+  if (tipo === "informeCurso") { const l = informeCurso(); return { archivo: l[0].archivo, titulo: l[0].titulo, paginas: l }; }
   if (tipo === "certificados") {
     const { asigs, estudiantes } = resumenCurso();
     return { archivo: `Certificados-de-notas-${curso.nivel}basico`, titulo: `Certificados de notas · ${curso.nombre}`,
@@ -2155,7 +2262,27 @@ async function crearPDF(tipo) {
   const apaisado = d.paginas.some((c) => c.cabecera.length > 11);
   const AZUL = "#0f3a52";
   let escudo = null; try { escudo = await escudoPNG(); } catch {}
+  const cabeceraPDF = (c) => {
+    const cols = [];
+    if (escudo) cols.push({ image: escudo, width: 42, height: 42 });
+    cols.push({ width: "*", margin: [escudo ? 4 : 0, 1, 0, 0], stack: lineasEncabezado(c.linea5).map((l) => ({ text: l, fontSize: 8, lineHeight: 1.08 })) });
+    cols.push({ text: fechaHoy(), fontSize: 8, color: "#555", width: 70, alignment: "right" });
+    return { columns: cols, columnGap: 6, margin: [0, 0, 0, 10] };
+  };
+  const bloqueInforme = (c) => [
+    cabeceraPDF(c),
+    { text: c.titulo, fontSize: 15, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 10] },
+    { margin: [0, 0, 0, 4], stack: c.intro.map(([k, v]) => ({ text: [{ text: k + ": ", bold: true }, v], fontSize: 10, lineHeight: 1.2 })) },
+    ...c.secciones.flatMap((sec) => [
+      { text: sec.titulo, fontSize: 11.5, bold: true, color: AZUL, margin: [0, 10, 0, 4] },
+      { table: { headerRows: 1, widths: sec.anchos, body: [
+          sec.cabecera.map((t, k) => ({ text: t, fontSize: 9, bold: true, color: AZUL, fillColor: "#dbeaf4", alignment: sec.anchos[k] === "*" || k === 1 ? "left" : "center" })),
+          ...sec.filas.map((f) => f.map((v, k) => ({ text: String(v ?? "") || "\u00a0", fontSize: 9, alignment: sec.anchos[k] === "*" || k === 1 ? "left" : "center" })))], dontBreakRows: true },
+        layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0", paddingLeft: () => 4, paddingRight: () => 4, paddingTop: () => 2, paddingBottom: () => 2 } }]),
+    c.nota ? { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 10, 0, 0] } : { text: "" }
+  ];
   const bloque = (c) => {
+  if (c.informe) return bloqueInforme(c);
   const nCols = c.cabecera.length;
   /* Que cada hoja quepa en una página: si la tabla es larga, se achica un poco la
      letra y el relleno de las celdas (sin bajar de 6 pt) en vez de dejar las
@@ -2214,6 +2341,7 @@ async function crearWord(tipo) {
   const AZUL = "0F3A52";
   let escudo = null; try { escudo = await (await fetch("icon-512.png")).arrayBuffer(); } catch {}
   const bloque = (c, hojaNueva) => {
+  if (c.informe) return bloqueInformeW(c, hojaNueva);
   const nCols = c.cabecera.length;
   /* Igual que en el PDF: si la tabla no cabe en la página, letra y márgenes algo menores. */
   let tam = nCols > 14 ? 15 : nCols > 10 ? 17 : 19, margen = 40;
@@ -2273,6 +2401,49 @@ async function crearWord(tipo) {
   if (c.cierre) hijos.push(P(T(c.cierre, { size: 21 }), { alignment: D.AlignmentType.RIGHT, spacing: { before: 560 } }));
   return hijos;
   };
+  function bloqueInformeW(c, hojaNueva) {
+    const T = (text, o = {}) => new D.TextRun(Object.assign({ text: String(text), font: "Arial", size: 19 }, o));
+    const P = (runs, o = {}) => new D.Paragraph(Object.assign({ children: Array.isArray(runs) ? runs : [runs], spacing: { after: 0 } }, o));
+    const NO = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" };
+    const sinBorde = { top: NO, bottom: NO, left: NO, right: NO };
+    const linea = { style: D.BorderStyle.SINGLE, size: 4, color: "9FB3C0" };
+    const bordes = { top: linea, bottom: linea, left: linea, right: linea };
+    const celdasCab = [], anchosCab = [];
+    if (escudo) {
+      anchosCab.push(1000);
+      celdasCab.push(new D.TableCell({ borders: sinBorde, width: { size: 1000, type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
+        children: [new D.Paragraph({ children: [new D.ImageRun({ data: escudo, transformation: { width: 54, height: 54 } })] })] }));
+    }
+    const anchoTxt = ANCHO - 1400 - (escudo ? 1000 : 0);
+    anchosCab.push(anchoTxt, 1400);
+    celdasCab.push(new D.TableCell({ borders: sinBorde, width: { size: anchoTxt, type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
+      children: lineasEncabezado(c.linea5).map((l) => P(T(l, { font: "Calibri", size: 16, color: "111111" }), { spacing: { after: 0, line: 228 } })) }));
+    celdasCab.push(new D.TableCell({ borders: sinBorde, width: { size: 1400, type: D.WidthType.DXA },
+      children: [P(T(fechaHoy(), { size: 16, color: "555555" }), { alignment: D.AlignmentType.RIGHT })] }));
+    const encabezado = new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: anchosCab, layout: D.TableLayoutType.FIXED,
+      borders: { top: NO, left: NO, right: NO, bottom: NO, insideHorizontal: NO, insideVertical: NO }, rows: [new D.TableRow({ children: celdasCab })] });
+    const tablaSec = (sec) => {
+      /* Anchos en puntos como en el PDF ("*" reparte lo que sobra). */
+      const fijos = sec.anchos.map((w) => (w === "*" ? 0 : w * 20));
+      const libres = sec.anchos.filter((w) => w === "*").length;
+      const resto = Math.max(1200, ANCHO - fijos.reduce((s, x) => s + x, 0));
+      const anchos = sec.anchos.map((w, k) => (w === "*" ? Math.floor(resto / libres) : fijos[k]));
+      anchos[anchos.length - 1] += ANCHO - anchos.reduce((s, x) => s + x, 0);
+      const izq = (k) => sec.anchos[k] === "*" || k === 1;
+      const celda = (txt, k, o = {}) => new D.TableCell({ borders: bordes, width: { size: anchos[k], type: D.WidthType.DXA }, verticalAlign: D.VerticalAlign.CENTER,
+        shading: o.fondo ? { fill: o.fondo, type: D.ShadingType.CLEAR, color: "auto" } : undefined, margins: { top: 40, bottom: 40, left: 80, right: 80 },
+        children: [P(T(txt, { bold: !!o.negrita, color: o.color || "111111" }), { alignment: izq(k) ? D.AlignmentType.LEFT : D.AlignmentType.CENTER })] });
+      return new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: anchos, layout: D.TableLayoutType.FIXED, rows: [
+        new D.TableRow({ tableHeader: true, children: sec.cabecera.map((t, k) => celda(t, k, { negrita: true, color: AZUL, fondo: "DBEAF4" })) }),
+        ...sec.filas.map((f) => new D.TableRow({ cantSplit: true, children: f.map((v, k) => celda(String(v ?? ""), k)) }))] });
+    };
+    const hijos = [...(hojaNueva ? [P(T(""), { pageBreakBefore: true })] : []), encabezado, P(T(""), { spacing: { after: 80 } }),
+      P(T(c.titulo, { bold: true, size: 30, color: AZUL }), { alignment: D.AlignmentType.CENTER, spacing: { after: 160 } }),
+      ...c.intro.map(([k, v]) => P([T(k + ": ", { bold: true, size: 21 }), T(v, { size: 21 })], { spacing: { after: 40 } }))];
+    c.secciones.forEach((sec) => { hijos.push(P(T(sec.titulo, { bold: true, size: 23, color: AZUL }), { spacing: { before: 240, after: 100 }, keepNext: true })); hijos.push(tablaSec(sec)); });
+    if (c.nota) hijos.push(P(T(c.nota, { size: 15, color: "444444" }), { spacing: { before: 160 } }));
+    return hijos;
+  }
   const hijos = d.paginas.flatMap((c, i) => bloque(c, i > 0));
 
   const documento = new D.Document({
@@ -2312,6 +2483,16 @@ function hojasPreviaHTML(d) {
   return `<div class="hojas" id="hoja">${d.paginas.map(hojaPreviaHTML).join("")}</div>`;
 }
 function hojaPreviaHTML(c) {
+  if (c.informe) return `<div class="hoja">
+    <div class="h-cab"><img src="icon-192.png" alt=""><div class="h-lineas">${lineasEncabezado(c.linea5).map(esc).join("<br>")}</div><div class="h-fecha">${fechaHoy()}</div></div>
+    <div class="h-titulo">${esc(c.titulo)}</div>
+    <div class="h-intro">${c.intro.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>
+    ${c.secciones.map((sec) => `<div class="h-sec">${esc(sec.titulo)}</div>
+      <table class="h-tabla" style="table-layout:fixed;font-size:12.7px"><colgroup>${sec.anchos.map((w) => `<col${w === "*" ? "" : ` style="width:${Math.round(w * 1.333)}px"`}>`).join("")}</colgroup>
+      <thead><tr>${sec.cabecera.map((t, k) => `<th class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(t)}</th>`).join("")}</tr></thead>
+      <tbody>${sec.filas.map((f) => `<tr>${f.map((v, k) => `<td class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(String(v ?? ""))}</td>`).join("")}</tr>`).join("")}</tbody></table>`).join("")}
+    ${c.nota ? `<p class="h-nota">${esc(c.nota)}</p>` : ""}
+  </div>`;
   const apaisado = c.cabecera.length > 11;
   const td = (v, k, pie, tachar) => `<td class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}${enRojo(v, k) ? " rojo" : ""}${tachar && k >= 2 ? " tachado" : ""}">${esc(textoCelda(v, k))}</td>`;
   return `<div class="hoja${apaisado ? " apaisada" : ""}">
