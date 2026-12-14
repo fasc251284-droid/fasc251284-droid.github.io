@@ -371,11 +371,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-<<<<<<< Updated upstream
-const VERSION_APP = "2.6.3";
-=======
-const VERSION_APP = "2.7.0";
->>>>>>> Stashed changes
+const VERSION_APP = "2.7.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1832,17 +1828,13 @@ function vistaResumen() {
         ${asigs.map((a) => `<td class="mono">${num1(promAsig(a))}</td>`).join("")}</tr></tfoot>
     </table>
   </div>
-<<<<<<< Updated upstream
   <div class="leyenda">${asigs.map((a) => `<span style="${varsAsig(a)}"><i></i><b>${esc(a.sigla)}${a.promedia ? "" : "*"}</b><em>${esc(a.nombre)}</em></span>`).join("")}${sinPromediar.length ? `<span class="nota-ley">* no promedia en el promedio final</span>` : ""}</div>
-=======
-  <div class="leyenda">${asigs.map((a) => `<span style="${varsAsig(a)}"><i></i><b>${esc(a.sigla)}</b> ${esc(a.nombre)}</span>`).join("")}${sinPromediar.length ? `<span class="nota-ley">* no promedia</span>` : ""}</div>
   <p class="sub" style="margin:0 4px 2px;font-weight:700">📊 Informe de resultados del curso</p>
   <p class="sub" style="margin:0 4px 6px;font-size:14px">Indicadores del curso, resultados por asignatura, estudiantes con notas bajo 4,0 y una página con el detalle de cada asignatura.</p>
   <div class="descargas" style="grid-template-columns:1fr 1fr; margin-bottom:14px">
     <button class="btn" data-a="doc" data-f="pdf" data-t="informeCurso">📄 PDF</button>
     <button class="btn" data-a="doc" data-f="word" data-t="informeCurso">📝 Word</button>
   </div>
->>>>>>> Stashed changes
   <p class="sub" style="margin:0 4px 6px;font-weight:700">Todas las asignaturas en una tabla</p>
   <div class="descargas">
     <button class="btn" data-a="doc" data-f="pdf" data-t="resumen">📄 PDF</button>

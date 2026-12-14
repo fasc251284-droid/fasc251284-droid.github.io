@@ -1,10 +1,6 @@
 /* Caché propia de Notas JP2. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-<<<<<<< Updated upstream
-const CACHE = "notas-jp2-2.6.3";
-=======
-const CACHE = "notas-jp2-2.7.0";
->>>>>>> Stashed changes
+const CACHE = "notas-jp2-2.7.1";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
