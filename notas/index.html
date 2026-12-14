@@ -347,6 +347,12 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .asig-vista .tramo:last-child .tramo-barra i{background:linear-gradient(90deg,#e0980f,#f6c453)}
 .ind-num{font-family:var(--mono); font-size:30px; font-weight:800; min-width:56px; text-align:center; color:#8a5a00}
 .indicadores .ind-tit + .alumno-bajo{border-top:0}
+
+/* Botones de cada asignatura ordenados en cuadrícula */
+.acc-rejilla{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.acc-rejilla .btn{width:100%; min-height:50px; padding:10px 4px; font-size:14px; white-space:nowrap; gap:5px; letter-spacing:-.1px; justify-content:center; text-align:center}
+.acc-rejilla .acc-pri{grid-column:1 / -1; color:#fff; border:0; background:linear-gradient(135deg,#175f85,#1f7fb0)}
+.asig-vista .acc-rejilla .acc-pri{background:linear-gradient(135deg,var(--c),var(--c2)); box-shadow:0 6px 14px -6px var(--c)}
 </style>
 </head>
 <body>
@@ -361,7 +367,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.6.1";
+const VERSION_APP = "2.6.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1686,16 +1692,20 @@ function vistaAsignatura() {
     </table>
   </div>
   <div class="tarjeta indicadores" id="ind-asig">${htmlIndicadoresAsig(a)}</div>
-  <div class="fila">
-    <button class="btn" data-a="leer-abrir">📷 Agregar otra foto</button>
-    <button class="btn" data-a="columna">➕ Agregar una nota</button>
-    <button class="btn" data-a="agregar-estudiante">👤 Agregar estudiante</button>
-    <button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
-    <button class="btn peligro" data-a="vaciar-asig">🗑️ Borrar notas</button>
-  </div>
-  <div class="descargas" style="margin-top:10px; grid-template-columns:1fr 1fr">
-    <button class="btn" data-a="doc" data-f="pdf" data-t="asignatura">📄 PDF</button>
-    <button class="btn" data-a="doc" data-f="word" data-t="asignatura">📝 Word</button>
+  <div class="tarjeta acciones">
+    <h3 class="ind-tit" style="margin-top:0">Editar</h3>
+    <div class="acc-rejilla">
+      <button class="btn acc-pri" data-a="leer-abrir">📷 Agregar otra foto</button>
+      <button class="btn" data-a="columna">➕ Agregar nota</button>
+      <button class="btn" data-a="agregar-estudiante">👤 Agregar estudiante</button>
+      <button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
+      <button class="btn peligro" data-a="vaciar-asig">🗑️ Borrar notas</button>
+    </div>
+    <h3 class="ind-tit">Descargar</h3>
+    <div class="acc-rejilla">
+      <button class="btn" data-a="doc" data-f="pdf" data-t="asignatura">📄 PDF</button>
+      <button class="btn" data-a="doc" data-f="word" data-t="asignatura">📝 Word</button>
+    </div>
   </div></div>`;
 }
 
