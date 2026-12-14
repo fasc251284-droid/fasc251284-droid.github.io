@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.4.3";
+const VERSION_APP = "2.4.4";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1383,7 +1383,7 @@ function vistaAsignaturas() {
     return `<button class="asig" data-a="abrir-asig" data-id="${a.id}">
       <div class="nom"><b>${esc(a.nombre)}${a.promedia ? "" : `<span class="etq">no promedia</span>`}</b>
       <small>${a.filas.length ? `${a.columnas.length} ${a.columnas.length === 1 ? "nota" : "notas"} · ${nNotas} registradas` : "Sin notas todavía"}</small></div>
-      <div class="prom ${bajo(p) ? "roja" : "azul"}">${p === null ? "📷" : num1(p)}</div>
+      <div class="prom azul">${p === null ? "📷" : num1(p)}</div>
       <div class="flecha">›</div>
     </button>`;
   }).join("")}
@@ -1473,7 +1473,7 @@ function vistaAsignatura() {
           ${f.notas.map((n, k) => `<td><input class="celda${dudas.has(f.n + ":" + k) ? " duda" : ""}" data-c="nota" data-r="${i}" data-k="${k}"
             value="${enCelda(n)}" ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${esc(a.columnas[k])} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`).join("")}
           ${sem ? celdaSem(f, i, "s1") + celdaSem(f, i, "s2") : ""}
-          <td class="prom-celda ${bajo(pr) ? "roja" : "azul"}" id="p-${i}">${num1(pr)}</td></tr>`;
+          <td class="prom-celda azul" id="p-${i}">${num1(pr)}</td></tr>`;
       }).join("")}</tbody>
       <tfoot><tr><td></td><td class="izq fija">Promedio de la nota</td>
         ${promCol.map((x, k) => `<td class="mono" id="c-${k}">${num1(x)}</td>`).join("")}
@@ -1520,7 +1520,7 @@ function vistaResumen() {
     <div class="metricas">
       <div class="metrica"><b>${num1(promCurso)}</b><span>PROMEDIO FINAL CURSO</span></div>
       <div class="metrica"><b>${vigentes.length}</b><span>ESTUDIANTES</span></div>
-      <div class="metrica"><b>${conRojo}</b><span>CON ROJOS</span></div>
+      <div class="metrica"><b>${conRojo}</b><span>CON BAJO 4,0</span></div>
     </div>
   </div>
   ${cruces.length ? `<div class="aviso" style="margin:0 0 12px"><b>Revisa ${cruces.length === 1 ? "este caso" : "estos " + cruces.length + " casos"}:</b> el número de lista no calza entre asignaturas, así que esas notas pueden estar cruzadas con otro estudiante.<ul style="margin:6px 0 0 18px;padding:0">${cruces.slice(0, 12).map((c) => `<li>${c}</li>`).join("")}</ul>${cruces.length > 12 ? `<p style="margin:6px 0 0">…y ${cruces.length - 12} más.</p>` : ""}</div>` : `<p class="aviso" style="margin:0 0 12px;background:#eaf6ee;border-color:#a9d8b8;color:#1d5e33">✓ Cada estudiante tiene el mismo número de lista en todas las asignaturas: no hay notas cruzadas.</p>`}
@@ -1532,8 +1532,8 @@ function vistaResumen() {
         ${asigs.map((a) => `<th class="col-rot" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
       <tbody>${estudiantes.map((e) => e.vacio ? `<tr class="vacio"><td class="col-n mono">${e.n}</td><td class="izq fija nombre-r"></td><td class="general"></td>${e.proms.map(() => `<td class="nota"></td>`).join("")}</tr>` : `<tr${e.retirado ? ' class="retirado"' : ""}><td class="col-n mono">${e.n}</td>
         <td class="izq fija nombre-r">${e.nombre ? esc(e.nombre) + (e.retirado ? `<br><span class="tag-ret" style="margin-left:0">${esc(e.retirado)}</span>` : "") : `<button class="sin-nombre" data-a="asignar-nombre" data-n="${e.n}">N° ${e.n} ✏️</button>`}</td>
-        <td class="general ${bajo(e.general) ? "roja" : ""}">${num1(e.general)}</td>
-        ${e.proms.map((p) => `<td class="nota ${bajo(p) ? "roja" : ""}">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
+        <td class="general">${num1(e.general)}</td>
+        ${e.proms.map((p) => `<td class="nota">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr><td></td><td class="izq fija">Promedio curso</td>
         <td class="mono general">${num1(promCurso)}</td>
         ${asigs.map((a) => `<td class="mono">${num1(promAsig(a))}</td>`).join("")}</tr></tfoot>
@@ -1572,7 +1572,7 @@ function refrescarCalculos(i) {
   const ps1 = $("#c-s1"), ps2 = $("#c-s2");
   if (ps1) ps1.textContent = num1(prom(a, vig(a).map((x) => x.s1)));
   if (ps2) ps2.textContent = num1(prom(a, vig(a).map(s2Num)));
-  if (el) { el.textContent = num1(pr); el.className = "prom-celda " + (bajo(pr) ? "roja" : "azul"); }
+  if (el) { el.textContent = num1(pr); el.className = "prom-celda azul"; }
   a.columnas.forEach((_, k) => { const c = $("#c-" + k); if (c) c.textContent = num1(prom(a, vig(a).map((x) => x.notas[k]))); });
   const p = promAsig(a);
   const proms = vig(a).map((f) => promFinal(f, a)).filter((x) => x !== null);
@@ -1823,7 +1823,7 @@ function contenidoAsignatura(a) {
 }
 const esNotaCol = (k) => k >= 2;
 const textoCelda = (v, k) => (esNotaCol(k) ? (v === null || v === undefined || v === "" ? "" : num1(v)) : String(v ?? ""));
-/* En los PDF y Word todas las notas van en negro (en la pantalla de la app siguen en rojo para ubicarlas rápido). */
+/* Ninguna nota va en rojo: ni en la pantalla ni en los PDF y Word. */
 const enRojo = () => false;
 
 /* Certificado de notas de un estudiante: sus finales (y semestres) en cada asignatura
