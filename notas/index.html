@@ -189,11 +189,12 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
 .version{color:var(--soft); font-size:12px; text-align:center; margin-top:18px}
 
 /* ===== Diseño 2.5: colores por asignatura ===== */
-/* Arriba, la franja de la hora del iPhone toma el color sólido de la cabecera
-   (iOS usa el color de fondo, no el degradado; si no lo encuentra, pone blanco). */
-html{background-color:#0c3550}
-body{background:radial-gradient(900px 380px at -10% 0%, #d7e9f7 0, transparent 60%), radial-gradient(700px 360px at 110% 0%, #fdf0d2 0, transparent 60%), #edf2f7; min-height:100vh}
-body::before{content:""; position:fixed; z-index:40; top:0; left:0; right:0; height:env(safe-area-inset-top); background-color:#0c3550; pointer-events:none}
+/* Arriba, la franja de la hora del iPhone: iOS 26 la pinta con el color de fondo
+   del body (no con el de la cabecera). Por eso el body es azul oscuro y el fondo
+   claro de la app va en #app. */
+html, body{background-color:#0c3550}
+body{background-image:none}
+#app{min-height:100vh; min-height:100dvh; background:radial-gradient(900px 380px at -10% 0%, #d7e9f7 0, transparent 60%), radial-gradient(700px 360px at 110% 0%, #fdf0d2 0, transparent 60%), #edf2f7}
 .cab{background-color:#0c3550; background-image:linear-gradient(120deg,#0c3550 0%,#175f85 55%,#1f7fb0 100%); border-bottom:0; box-shadow:0 6px 20px rgba(12,53,80,.25)}
 .cab::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg,#e0980f,#f6c453,#e0980f)}
 .cab img{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
@@ -278,7 +279,7 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.5.1";
+const VERSION_APP = "2.5.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
