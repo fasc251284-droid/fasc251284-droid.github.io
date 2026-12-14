@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.4.0";
+const VERSION_APP = "2.4.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1204,11 +1204,34 @@ const promAsig = (a) => prom(a, vig(a).map((f) => promFinal(f, a)));
    ("Ana Rojas" y "Rojas Pérez Ana"): basta que todas las palabras del
    nombre más corto estén en el otro. */
 const palabrasNombre = (s) => paraBuscar(s).replace(/[^a-zñ ]/g, " ").split(/\s+/).filter((t) => t.length > 1);
+/* Dos palabras de un nombre son la misma aunque una tenga una letra de más o de
+   menos ("Golberg" y "Goldberg") o venga en diminutivo ("Alvarito" y "Álvaro"). */
+function distancia(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return 2;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const diminutivo = (t) => t.length >= 6 && /it[oa]$/.test(t) ? t.slice(0, -3) + t.slice(-1) : t;
+function mismaPalabra(p, q) {
+  if (p === q) return true;
+  const a = diminutivo(p), b = diminutivo(q);
+  if (a === b) return true;
+  return Math.min(a.length, b.length) >= 5 && distancia(a, b) <= 1;
+}
 function mismaPersona(x, y) {
   const a = palabrasNombre(x), b = palabrasNombre(y);
   if (!a.length || !b.length) return false;
+  if (a.join(" ") === b.join(" ")) return true;
   const [c, l] = a.length <= b.length ? [a, b] : [b, a];
-  return c.length >= 2 ? c.every((t) => l.includes(t)) : a.join(" ") === b.join(" ");
+  if (c.length < 2) return false;
+  /* Cada palabra del nombre más corto tiene su pareja, sin usar dos veces la misma. */
+  const libres = l.slice();
+  return c.every((t) => { const k = libres.findIndex((u) => mismaPalabra(t, u)); if (k < 0) return false; libres.splice(k, 1); return true; });
 }
 /* Entre varios candidatos, el que calza exacto; si no, el único parecido. */
 function elegirPersona(nombre, candidatos, n) {
@@ -1237,6 +1260,13 @@ function resumenCurso() {
     const antes = e.filas.get(a.id);
     if (!antes || cuantasNotas(f) > cuantasNotas(antes)) e.filas.set(a.id, f);
   }));
+  /* Las asignaturas revisadas fila por fila contra el libro mandan en el N° y el nombre. */
+  const claves = (corrDe(S.cursoId).cargas || []).map((c) => paraBuscar(c && (c.asig || c.nombre) || "")).filter(Boolean);
+  const delLibro = asigs.filter((a) => claves.some((k) => paraBuscar(a.nombre).includes(k)));
+  est.forEach((e) => {
+    const f = delLibro.map((a) => e.filas.get(a.id)).find((x) => x && x.nombre);
+    if (f) { e.n = f.n; e.nombre = f.nombre; }
+  });
   const estudiantes = est.sort((x, y) => x.n - y.n).map((e) => {
     const ret = rotuloRetiro(e.nombre, e.n);
     const proms = asigs.map((a) => { const f = e.filas.get(a.id); return f && !ret ? promFinal(f, a) : null; });
