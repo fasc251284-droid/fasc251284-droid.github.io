@@ -1169,7 +1169,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.28.1";
+const VERSION_APP = "2.28.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5483,8 +5483,8 @@ const objEvBase = (r)=>{ const q = r.tarea || (r.oaTxt ? r.oaTxt.replace(/\.$/, 
   return q || a ? `Evaluar el desempeño de los estudiantes de ${r.curso} en ${q ? q.replace(/^./, c=> c.toLowerCase()) : ""}${a}, según los ${tipoIns(r).desc ? "criterios" : "indicadores"} de este instrumento.` : ""; };
 function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justificado y a todo el ancho
   const filas = [];
-  if(r.objEv) filas.push([{text:"Objetivo de evaluación", bold:true, color:"#0f3a52"}, {text:sinEmoji(r.objEv), alignment:"justify"}]);
   if(r.oa) filas.push([{text:r.oa, bold:true, color:"#0f3a52"}, {text:sinEmoji(r.oaTxt), alignment:"justify"}]);
+  if(r.objEv) filas.push([{text:"Objetivo de evaluación", bold:true, color:"#0f3a52"}, {text:sinEmoji(r.objEv), alignment:"justify"}]);
   if((r.acts||[]).length) filas.push([{text:"Actitudes", bold:true, color:"#5b3fa0"}, {text:r.acts.map(a=> sinEmoji(a.t)).join(" "), alignment:"justify"}]);
   if(!filas.length) return "";
   return {table:{widths:[92,"*"], body:filas}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(row,node,col)=> col === 0 ? "#f1f6fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:9, margin:[0,0,0,10]};
@@ -5528,7 +5528,7 @@ HERR.rubrica = (c)=>{
     c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar este instrumento?")){ borrarDelKit("rubricas", b.dataset.b); if(r && r.id === b.dataset.b) r = null; pintar(); } });
     $("#ruIr").onclick = async ()=>{
       const actsSel = acts.filter(o=> B.act.has(o.c));
-      if(!oa && !B.tarea.trim() && !actsSel.length){ toast("Elige un OA, una actitud o describe la tarea"); return; }
+      if(!oa){ toast("Elige el OA que evalúa el instrumento"); $("#ruO").focus(); return; }
       const elegidos = Array.from(B.ind), base = {id:"ru" + uid(), t:Date.now(), tipo:B.tipo, asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", oaTxt: oa ? oa.t : "", acts: actsSel.map(o=>({c:o.c, t:o.t})), tarea:B.tarea.trim(), tit: (B.tarea.trim() || (oa ? oa.c : T.nom)).replace(/^./, x=>x.toUpperCase())};
       if(!ajustes.clave){
         const fuente = elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []);
@@ -5573,6 +5573,8 @@ ${OBJ_EV_REGLA}`, null, {temp:0.4});
     const T = tipoIns(r), tot = maxIns(r);
     $("#ruEd").innerHTML = `<div class="card"><h2>${T.nom}</h2>
       <label class="campo"><span>Título</span><input class="inp" id="reT" value="${esc(r.tit)}"></label>
+      <label class="campo"><span>OA</span><select class="inp" id="reOA"><option value="">— Elegir OA —</option></select></label>
+      <p class="nota" id="reOAt" style="margin:-4px 0 8px">${esc(r.oaTxt || "")}</p>
       <label class="campo"><span>Objetivo de evaluación</span><textarea class="inp" id="reObj" rows="3" placeholder="Ej: Evaluar la ejecución del salto…">${esc(r.objEv || "")}</textarea></label>
       <div class="obj-pie" style="margin:-4px 0 10px"><small>Sale impreso bajo el título del instrumento.</small><button class="btn sec" id="reObjIA" type="button">✨ Proponer</button></div>
       <p class="nota" style="margin:-4px 0 8px">${esc(r.curso)} · ${esc(r.asig)}${r.oa ? " · " + esc(r.oa) : ""} · Puntaje máximo ${tot} · Escala: ${T.niv.map((x,k)=>`${x} (${T.pts[k]})`).join(", ")}</p>
@@ -5585,6 +5587,12 @@ ${OBJ_EV_REGLA}`, null, {temp:0.4});
     const guardar = ()=>{ r.t = Date.now(); guardarKit(); };
     requestAnimationFrame(()=> $$("#ruEd .ins-it textarea, #reObj").forEach(t=>{ t.style.height = "auto"; t.style.height = t.scrollHeight + 3 + "px"; }));
     $("#reT").oninput = e=>{ r.tit = e.target.value; guardar(); };
+    (async ()=>{ let nv = null; try{ const d = await curriculo(r.asig); nv = d && d.niveles[nivelDeCurso(r.curso)]; }catch(e){}
+      const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], sel = $("#reOA"); if(!sel) return;
+      if(r.oa && !oas.some(o=> o.c === r.oa)) oas.unshift({c:r.oa, t:r.oaTxt});
+      sel.innerHTML = `<option value="">— Elegir OA —</option>` + oas.map(o=>`<option value="${esc(o.c)}" ${o.c===r.oa?"selected":""}>${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("");
+      sel.onchange = ()=>{ const o = oas.find(x=> x.c === sel.value); r.oa = o ? o.c : ""; r.oaTxt = o ? o.t : ""; $("#reOAt").textContent = r.oaTxt; guardar(); };
+    })();
     $("#reObj").oninput = e=>{ r.objEv = e.target.value; guardar(); e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + 3 + "px"; };
     $("#reObjIA").onclick = async ()=>{
       if(!ajustes.clave){ r.objEv = objEvBase(r) || r.objEv; guardar(); editor(); toast("Objetivo armado desde el OA. Puedes editarlo.", 3500); return; }
@@ -5607,7 +5615,8 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
     $("#rePdf").onclick = async ()=>{
       const NAVY = "#0f3a52", colN = ["#e5f4ec","#eef6e2","#fdf3dc","#fbe9e7"], cab = await cabPDF(r.asig, r.curso);
       const titulo = {text:sinEmoji(r.tit), fontSize:16, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,4]};
-      if(!r.objEv){ r.objEv = objEvBase(r); guardar(); }
+      if(!r.oa){ toast("Falta el OA: elígelo en el instrumento antes de imprimir", 4000); $("#reOA").focus(); return; }
+      if(!r.objEv){ r.objEv = objEvBase(r); guardar(); $("#reObj").value = r.objEv; }
       const oaL = cabIns(r);
       const lineas = {hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(row,node,col)=> row === 0 ? "#e4eef5" : null, paddingTop:()=>5, paddingBottom:()=>5};
       if(T.desc){
@@ -5632,6 +5641,8 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
       }
     };
     $("#reLista").onclick = async ()=>{
+      if(!r.oa){ toast("Falta el OA: elígelo en el instrumento antes de imprimir", 4000); $("#reOA").focus(); return; }
+      if(!r.objEv){ r.objEv = objEvBase(r); guardar(); $("#reObj").value = r.objEv; }
       const cid = "c" + (nivelDeCurso(r.curso) || ""), noms = nomina(cid);
       const fil = (noms.length ? noms : Array(30).fill("")).map((n,i)=>[{text:String(i+1), color:"#555"}, n].concat(r.crit.map(()=>" ")).concat([" "," "]));
       const enc = [{text:"N°", bold:true}, {text:"Estudiante", bold:true}].concat(r.crit.map((cr,i)=>({text: T.desc ? `${i+1}. ${sinEmoji(cr.n)}` : String(i+1), bold:true, fontSize:7.5, alignment: T.desc ? "left" : "center"}))).concat([{text:`Total (${tot})`, bold:true}, {text:"Nota", bold:true}]);
@@ -5639,7 +5650,8 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
       await hacerPDF({pageOrientation:"landscape", pageMargins:[30,26,30,26], content:[
         {columns:[esc_ ? {image:esc_, width:28} : {text:"", width:0}, {text:lineasEnc({cfg:{asig:r.asig}}).filter(l=>l !== ".").join("  ·  "), fontSize:7.5, margin:[6,9,0,0]}, {text:r.curso, width:"auto", bold:true, fontSize:10, color:"#0f3a52", margin:[0,8,0,0]}]},
         {text:`${T.nom} · ${sinEmoji(r.tit)}`, fontSize:13, bold:true, color:"#0f3a52", alignment:"center", margin:[0,4,0,6]},
-        r.objEv ? {text:[{text:"Objetivo de evaluación: ", bold:true, color:"#0f3a52"}, sinEmoji(r.objEv)], fontSize:8.5, alignment:"justify", margin:[0,0,0,6]} : "",
+        {text:[{text:`${r.oa}: `, bold:true, color:"#0f3a52"}, sinEmoji(r.oaTxt)], fontSize:8.5, alignment:"justify", margin:[0,0,0,2]},
+        {text:[{text:"Objetivo de evaluación: ", bold:true, color:"#0f3a52"}, sinEmoji(r.objEv)], fontSize:8.5, alignment:"justify", margin:[0,0,0,6]},
         {table:{headerRows:1, widths:[18,140].concat(r.crit.map(()=>"*")).concat([44,34]), heights:(i)=> i ? 12 : 0, body:[enc].concat(fil)},
           layout:{hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(row)=> row === 0 ? "#e4eef5" : null, paddingTop:(i)=> i ? 1 : 3, paddingBottom:(i)=> i ? 0.5 : 3}, fontSize:8.5, lineHeight:1},
         {text:`Escala: ${T.niv.map((x,k)=>`${T.pts[k]} = ${x}`).join(" · ")}`, fontSize:8, color:"#555", margin:[0,4,0,0]},
