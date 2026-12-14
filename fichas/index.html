@@ -461,7 +461,7 @@ body.editando .editando-bar{display:flex}
 .ins-tipos button{border-left:5px solid var(--c)} .ins-tipos b{color:var(--c)}
 .ins-tipos button.on{border-color:var(--c); background:var(--ct); box-shadow:inset 0 0 0 1px var(--c)}
 .ins-fila{border-left:4px solid var(--c); padding-left:10px; border-radius:2px}
-.ins-ed{border-top:5px solid var(--c)} .ins-ed > h2{color:var(--c)}
+.pla-usos button{min-height:52px} .ins-ed{border-top:5px solid var(--c)} .ins-ed > h2{color:var(--c)}
 .ins-it{padding:8px} .ins-it .ru-cab{margin:0; align-items:flex-start} .ins-it textarea{flex:1; min-width:0; min-height:44px; height:auto; line-height:1.35; font-weight:600; padding:8px 10px; resize:none}
 .ru-cab{display:flex; align-items:center; gap:8px; margin-bottom:6px} .ru-cab > span{width:28px; height:28px; border-radius:8px; background:var(--azul); color:#fff; font-weight:800; display:grid; place-items:center; flex:0 0 auto}
 .ru-cab .inp{flex:1; min-width:0; font-weight:700; min-height:42px; padding:6px 10px}
@@ -1172,7 +1172,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.28.3";
+const VERSION_APP = "2.29.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3495,26 +3495,69 @@ HERR.decimas = (c)=>{
 };
 
 /* Planillas rápidas */
+const USOS_PLA = [
+  {id:"clases", n:"Registro de clases", d:"Fechas del mes", tit:"Registro de clases", cols:"", n0:0, ex:["Observaciones"], fechas:true},
+  {id:"asist", n:"Asistencia", d:"Una columna por clase", tit:"Asistencia", cols:"", n0:0, ex:["Total"], fechas:true},
+  {id:"notas", n:"Notas", d:"N1 a N6 y promedio", tit:"Registro de notas", cols:"N1, N2, N3, N4, N5, N6", n0:0, ex:["Promedio"]},
+  {id:"entregas", n:"Entrega de trabajos", d:"Quién entregó y cuándo", tit:"Entrega de trabajos", cols:"", n0:6, ex:["Observaciones"]},
+  {id:"cotejo", n:"Cotejo rápido", d:"Marcar ✓ por indicador", tit:"Lista de cotejo", cols:"", n0:6, ex:["Total", "Observaciones"]},
+  {id:"materiales", n:"Materiales", d:"Buzo, útiles, agua…", tit:"Control de materiales", cols:"Buzo, Zapatillas, Útiles de aseo, Botella de agua", n0:2, ex:["Observaciones"]},
+  {id:"firmas", n:"Firmas de apoderados", d:"Comunicaciones y autorizaciones", tit:"Firma de apoderados", cols:"Recibida", n0:0, ex:["Nombre del apoderado", "Firma"]},
+  {id:"conducta", n:"Conducta", d:"Positivas y negativas", tit:"Registro de conducta", cols:"Positivas, Negativas", n0:0, ex:["Observaciones"]},
+  {id:"medidas", n:"Mediciones", d:"Peso, talla y tests", tit:"Mediciones", cols:"Peso (kg), Talla (cm), IMC", n0:3, ex:["Observaciones"]},
+  {id:"lectura", n:"Control de lectura", d:"Un libro por columna", tit:"Control de lectura", cols:"", n0:6, ex:["Promedio"]},
+  {id:"grupos", n:"Grupos y roles", d:"Grupo, rol y turno", tit:"Grupos y responsabilidades", cols:"Grupo, Rol, Turno", n0:0, ex:["Observaciones"]},
+  {id:"libre", n:"En blanco", d:"Tú eliges las columnas", tit:"Planilla", cols:"", n0:8, ex:[]}];
+const EXTRAS_PLA = {"Total":38, "Promedio":44, "Observaciones":120, "Nombre del apoderado":120, "Firma":80};
 HERR.planillas = (c)=>{
-  const s = LS.get("planilla", {tit:"Registro de clases", cols:"", n:8, horiz:true});
+  const s = Object.assign({uso:"clases", tit:"Registro de clases", cols:"", n:8, horiz:true, asig:"", ex:[], alto:"normal", extraF:0, mes:"", dias:[]}, LS.get("planilla", {}));
+  const hoy = new Date(), meses = [];
+  for(let k = 0; k < 12; k++){ const d = new Date(hoy.getFullYear(), hoy.getMonth() + k, 1); meses.push({v:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`, t:d.toLocaleDateString("es-CL", {month:"long", year:"numeric"}).replace(/^./, x=>x.toUpperCase())}); }
+  if(!meses.some(m=> m.v === s.mes)) s.mes = meses[0].v;
+  const guardar = ()=> LS.set("planilla", s);
   const pintar = ()=>{
     if(!necesitaNominas(c, pintar)) return;
-    c.innerHTML = cursosHTML() + `<div class="card"><label class="campo"><span>Título</span><input class="inp" id="plaT" value="${esc(s.tit)}"></label>
-      <label class="campo"><span>Columnas con nombre (opcional, separadas por coma)</span><input class="inp" id="plaC" value="${esc(s.cols)}" placeholder="Ej: 04-12, 06-12, 11-12, Nota"></label>
-      <div class="fila2"><label class="campo"><span>Columnas vacías</span><select class="inp" id="plaN">${[0,4,6,8,10,12,15,20].map(n=>`<option ${n===s.n?"selected":""}>${n}</option>`).join("")}</select></label>
+    const U = USOS_PLA.find(u=> u.id === s.uso) || USOS_PLA[USOS_PLA.length - 1];
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>¿Para qué la vas a usar?</h2><div class="ins-tipos pla-usos">${USOS_PLA.map(u=>`<button type="button" data-uso="${u.id}" class="${u.id===s.uso?"on":""}" style="--c:#1f5f8b; --ct:#e6f0f7"><b>${u.n}</b><small>${u.d}</small></button>`).join("")}</div></div>
+      <div class="card"><label class="campo"><span>Título</span><input class="inp" id="plaT" value="${esc(s.tit)}"></label>
+      <label class="campo"><span>Asignatura (para el encabezado)</span><select class="inp" id="plaA"><option value="">— Sin asignatura —</option>${ASIGNATURAS.map(a=>`<option ${a===s.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+      <label class="campo"><span>Columnas con nombre (separadas por coma)</span><textarea class="inp" id="plaC" rows="2" placeholder="Ej: 04-12, 06-12, 11-12, Nota">${esc(s.cols)}</textarea></label>
+      <details class="ins-act" ${U.fechas ? "open" : ""}><summary>📅 Poner las fechas de un mes</summary>
+        <label class="campo" style="margin-top:8px"><span>Mes</span><select class="inp" id="plaM">${meses.map(m=>`<option value="${m.v}" ${m.v===s.mes?"selected":""}>${m.t}</option>`).join("")}</select></label>
+        <div class="campo"><span>Días que tienes clases con este curso</span><div class="chips grilla3" id="plaD" style="margin:0; grid-template-columns:repeat(5, minmax(0,1fr))">${["Lu","Ma","Mi","Ju","Vi"].map((d,k)=>`<button type="button" data-d="${k+1}" class="${s.dias.includes(k+1)?"on":""}">${d}</button>`).join("")}</div></div>
+        <button type="button" class="btn sec full" id="plaF" style="margin-top:8px">Poner fechas en las columnas</button>
+        <p class="nota" style="margin:6px 0 0">Después puedes borrar a mano los feriados o días sin clase.</p></details>
+      <div class="campo"><span>Columnas al final</span><div class="chips par" id="plaE">${Object.keys(EXTRAS_PLA).map(x=>`<button type="button" data-ex="${esc(x)}" class="${s.ex.includes(x)?"on":""}">${esc(x)}</button>`).join("")}</div></div>
+      <div class="fila2"><label class="campo"><span>Columnas vacías</span><select class="inp" id="plaN">${[0,2,3,4,6,8,10,12,15,20].map(n=>`<option ${n===s.n?"selected":""}>${n}</option>`).join("")}</select></label>
       <label class="campo"><span>Hoja</span><select class="inp" id="plaH"><option value="1">Horizontal</option><option value="0">Vertical</option></select></label></div>
-      <p class="nota" style="margin:0">${nomina().length} alumnos del ${esc(nombreCurso(K.curso))}.</p></div>
+      <div class="fila2"><label class="campo"><span>Alto de las filas</span><select class="inp" id="plaAl"><option value="compacto">Compacto</option><option value="normal">Normal</option><option value="amplio">Amplio (para escribir)</option></select></label>
+      <label class="campo"><span>Filas en blanco al final</span><select class="inp" id="plaX">${[0,2,4,6].map(n=>`<option ${n===s.extraF?"selected":""}>${n}</option>`).join("")}</select></label></div>
+      <p class="nota" style="margin:0">${nomina().length} alumnos del ${esc(nombreCurso(K.curso))}. Las filas en blanco sirven para alumnos nuevos.</p></div>
       <button class="btn pri full" id="plaPdf">👁️ Ver e imprimir</button>`;
-    $("#plaH").value = s.horiz ? "1" : "0";
+    $("#plaH").value = s.horiz ? "1" : "0"; $("#plaAl").value = s.alto;
     activarCursos(pintar);
+    const leer = ()=>{ s.tit = $("#plaT").value; s.cols = $("#plaC").value; s.n = +$("#plaN").value; s.horiz = $("#plaH").value === "1"; s.asig = $("#plaA").value; s.alto = $("#plaAl").value; s.extraF = +$("#plaX").value; s.mes = $("#plaM").value; guardar(); };
+    c.querySelectorAll("input, select, textarea").forEach(x=> x.addEventListener("change", leer));
+    c.querySelectorAll("[data-uso]").forEach(b=> b.onclick = ()=>{ const u = USOS_PLA.find(x=> x.id === b.dataset.uso); leer();
+      Object.assign(s, {uso:u.id, tit:u.tit, cols:u.cols, n:u.n0, ex:u.ex.slice()}); if(u.id === "firmas" || u.id === "medidas") s.horiz = false; else if(u.fechas || u.id === "notas") s.horiz = true; guardar(); pintar(); });
+    $("#plaD").onclick = e=>{ const b = e.target.closest("[data-d]"); if(!b) return; const d = +b.dataset.d; s.dias = s.dias.includes(d) ? s.dias.filter(x=> x !== d) : s.dias.concat(d).sort(); b.classList.toggle("on"); guardar(); };
+    $("#plaF").onclick = ()=>{ leer(); if(!s.dias.length){ toast("Marca los días que tienes clases con este curso"); return; }
+      const [y, m] = s.mes.split("-").map(Number), f = [];
+      for(let d = 1; d <= 31; d++){ const x = new Date(y, m - 1, d); if(x.getMonth() !== m - 1) break; if(s.dias.includes(x.getDay())) f.push(`${String(d).padStart(2,"0")}-${String(m).padStart(2,"0")}`); }
+      const otras = s.cols.split(",").map(x=>x.trim()).filter(x=> x && !/^\d{2}-\d{2}$/.test(x));
+      s.cols = f.concat(otras).join(", "); s.n = 0; guardar(); pintar(); toast(`${f.length} fechas puestas ✓`); };
+    $("#plaE").onclick = e=>{ const b = e.target.closest("[data-ex]"); if(!b) return; const x = b.dataset.ex; s.ex = s.ex.includes(x) ? s.ex.filter(y=> y !== x) : s.ex.concat(x); b.classList.toggle("on"); guardar(); };
     $("#plaPdf").onclick = async ()=>{
-      s.tit = $("#plaT").value; s.cols = $("#plaC").value; s.n = +$("#plaN").value; s.horiz = $("#plaH").value === "1"; LS.set("planilla", s);
+      leer();
       const al = nomina(); if(!al.length){ toast("Este curso no tiene alumnos"); return; }
-      const nombradas = s.cols.split(",").map(x=>x.trim()).filter(Boolean), cols = nombradas.concat(Array(s.n).fill(""));
-      const body = [[{text:"N°", bold:true}, {text:"Estudiante", bold:true}].concat(cols.map(x=>({text:x, bold:true, fontSize:8, alignment:"center"})))]
-        .concat(al.map((n,i)=>[String(i+1), {text:n, fontSize:9}].concat(cols.map(()=>""))));
-      await hacerPDF({pageOrientation: s.horiz ? "landscape" : "portrait", pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9, lineHeight:1.05}, content:[await cabPDF("", nombreCurso(K.curso)), {text:`${sinEmoji(s.tit)} · ${nombreCurso(K.curso)}`, fontSize:15, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,8]},
-        {table:{headerRows:1, widths:[18, s.horiz ? 170 : 140].concat(cols.map(()=>"*")), body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(r)=> r===0 ? "#e4f0f8" : (r%2===0 ? "#f7fafc" : null), paddingTop:()=>1.5, paddingBottom:()=>1.5}, fontSize:8.5}]}, `${s.tit} ${nombreCurso(K.curso)}`);
+      const nombradas = s.cols.split(",").map(x=>x.trim()).filter(Boolean), cols = nombradas.concat(Array(s.n).fill("")), ex = Object.keys(EXTRAS_PLA).filter(x=> s.ex.includes(x));
+      if(!cols.length && !ex.length){ toast("Agrega al menos una columna"); return; }
+      const pad = {compacto:1.5, normal:3, amplio:7}[s.alto] || 3;
+      const filas = al.concat(Array(s.extraF).fill(""));
+      const body = [[{text:"N°", bold:true}, {text:"Estudiante", bold:true}].concat(cols.map(x=>({text:x, bold:true, fontSize:8, alignment:"center"}))).concat(ex.map(x=>({text:x, bold:true, fontSize:8, alignment:"center"})))]
+        .concat(filas.map((n,i)=>[n ? String(i+1) : "", {text:n, fontSize:9}].concat(cols.map(()=>"")).concat(ex.map(()=>""))));
+      await hacerPDF({pageOrientation: s.horiz ? "landscape" : "portrait", pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9, lineHeight:1.05}, content:[await cabPDF(s.asig, nombreCurso(K.curso)), {text:`${sinEmoji(s.tit)} · ${nombreCurso(K.curso)}`, fontSize:15, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,8]},
+        {table:{headerRows:1, widths:[18, s.horiz ? 170 : 140].concat(cols.map(()=>"*")).concat(ex.map(x=> EXTRAS_PLA[x])), body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(r)=> r===0 ? "#e4f0f8" : (r%2===0 ? "#f7fafc" : null), paddingTop:(r)=> r ? pad : 3, paddingBottom:(r)=> r ? pad : 3}, fontSize:8.5}]}, `${s.tit} ${nombreCurso(K.curso)}`);
     };
   };
   pintar();
