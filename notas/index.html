@@ -253,11 +253,14 @@ body{background-image:none}
 
 .resumen th.c-asig{background:linear-gradient(180deg,var(--c),var(--c2)); color:#fff; border-left:1px solid rgba(255,255,255,.5)}
 .resumen th.general-th{background:linear-gradient(180deg,#0c3550,#175f85)}
-.leyenda{display:flex; flex-wrap:wrap; gap:6px; margin:0 2px 14px}
-.leyenda span{display:inline-flex; align-items:center; gap:5px; background:#fff; border-radius:999px; padding:5px 10px 5px 6px; font-size:13px; color:var(--soft); box-shadow:0 1px 2px rgba(16,43,56,.06)}
-.leyenda span i{width:12px; height:12px; border-radius:50%; background:linear-gradient(135deg,var(--c),var(--c2))}
-.leyenda span b{color:var(--ink)}
-.leyenda .nota-ley{padding-left:10px}
+/* Leyenda de asignaturas: cuadrícula ordenada, en el mismo orden que la tabla */
+.leyenda{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; margin:0 2px 14px}
+.leyenda span{display:flex; align-items:center; gap:7px; min-width:0; background:#fff; border-radius:12px; padding:7px 10px 7px 8px; min-height:40px; font-size:13px; line-height:1.2; color:var(--soft); box-shadow:0 1px 2px rgba(16,43,56,.06); border-left:4px solid var(--c)}
+.leyenda span i{display:none}
+.leyenda span b{flex:0 0 34px; color:var(--ink); font-size:12.5px}
+.leyenda span em{font-style:normal; min-width:0}
+.leyenda .nota-ley{grid-column:1/-1; border-left:0; min-height:0; background:none; box-shadow:none; padding:2px 4px; font-size:12px}
+@media (min-width:700px){ .leyenda{grid-template-columns:repeat(4, minmax(0,1fr))} }
 
 .barra{left:12px; right:12px; bottom:calc(env(safe-area-inset-bottom) + 10px); border:0; border-radius:24px; padding:6px;
   background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4);
@@ -367,7 +370,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.6.2";
+const VERSION_APP = "2.6.3";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1819,7 +1822,7 @@ function vistaResumen() {
         ${asigs.map((a) => `<td class="mono">${num1(promAsig(a))}</td>`).join("")}</tr></tfoot>
     </table>
   </div>
-  <div class="leyenda">${asigs.map((a) => `<span style="${varsAsig(a)}"><i></i><b>${esc(a.sigla)}</b> ${esc(a.nombre)}</span>`).join("")}${sinPromediar.length ? `<span class="nota-ley">* no promedia</span>` : ""}</div>
+  <div class="leyenda">${asigs.map((a) => `<span style="${varsAsig(a)}"><i></i><b>${esc(a.sigla)}${a.promedia ? "" : "*"}</b><em>${esc(a.nombre)}</em></span>`).join("")}${sinPromediar.length ? `<span class="nota-ley">* no promedia en el promedio final</span>` : ""}</div>
   <p class="sub" style="margin:0 4px 6px;font-weight:700">Todas las asignaturas en una tabla</p>
   <div class="descargas">
     <button class="btn" data-a="doc" data-f="pdf" data-t="resumen">📄 PDF</button>
