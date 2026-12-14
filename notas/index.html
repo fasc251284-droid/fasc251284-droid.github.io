@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Notas JP2">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/notas/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/notas/icon-192.png">
 <style>
 :root{
   --azul:#1f7fb0; --azul-oscuro:#175f85; --azul-claro:#e4f0f8; --oro:#e0980f; --oro-claro:#fdf3df;
@@ -270,7 +270,8 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
 
 /* iOS 26 dibuja su propio velo borroso sobre los ~40 pt de arriba de la app instalada
    (no se puede apagar). La cabecera baja su contenido bajo ese velo: arriba solo queda azul liso. */
-html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 40px)}
+/* Solo cuando la página corre bajo la hora (instalación antigua): si la hora tiene su propia franja, no se agrega nada. */
+html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 8px + min(32px, env(safe-area-inset-top) * 100))}
 @media (orientation:landscape){ html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 8px)} }
 
 /* Nada se mueve solo: sin rebote al tirar la pantalla ni al deslizar la tabla de lado. */
@@ -280,6 +281,27 @@ html, body{overscroll-behavior:none}
 input.nombre{min-width:0; width:150px; font-size:14.5px; padding:7px 4px; text-overflow:ellipsis}
 .resumen td.nombre-r{max-width:156px; font-size:14.5px; padding-left:6px}
 .col-n{width:26px; padding-left:2px; padding-right:2px}
+
+/* Cabecera y portadas más compactas */
+.cab{padding-bottom:8px; gap:8px}
+.cab img{width:36px; height:36px}
+.cab select{font-size:17px; padding:7px 32px 7px 14px}
+.cab .estado{font-size:11px; max-width:92px}
+.cab .estado b{font-size:12px}
+.btn-ajustes{width:38px; height:38px; font-size:18px}
+.portada{padding:12px 16px 12px; border-radius:20px; margin-bottom:12px}
+.portada h1{font-size:22px; margin:0 0 2px}
+.portada p, .portada .sub{font-size:14px}
+.portada-eti{font-size:11px}
+.portada-tiras{margin-top:10px}
+.portada .metricas{margin-top:10px}
+.portada .metrica{padding:7px 4px}
+.portada .metrica b{font-size:20px}
+.heroe{padding:10px 14px 30px; border-radius:20px}
+.heroe h1{font-size:21px}
+.heroe-fila{margin-top:8px}
+.heroe-ico{width:42px; height:42px; font-size:22px; border-radius:13px}
+.volver{padding:6px 12px; min-height:32px; font-size:13px}
 </style>
 </head>
 <body>
@@ -294,7 +316,7 @@ input.nombre{min-width:0; width:150px; font-size:14.5px; padding:7px 4px; text-o
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.5.5";
+const VERSION_APP = "2.5.6";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
