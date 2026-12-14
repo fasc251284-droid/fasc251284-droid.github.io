@@ -200,7 +200,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.4.1";
+const VERSION_APP = "2.4.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1265,8 +1265,27 @@ function resumenCurso() {
   const delLibro = asigs.filter((a) => claves.some((k) => paraBuscar(a.nombre).includes(k)));
   est.forEach((e) => {
     const f = delLibro.map((a) => e.filas.get(a.id)).find((x) => x && x.nombre);
-    if (f) { e.n = f.n; e.nombre = f.nombre; }
+    if (f) { e.n = f.n; e.nombre = f.nombre; e.libro = true; }
   });
+  /* Alguien que no viene en el libro con ese nombre (lo escribió distinto la
+     nómina u otra foto: "Luindi" y "Louinedy") se junta con quien sí viene, si
+     comparten un apellido o nombre exacto y nunca están los dos en una misma
+     asignatura. Dos hermanos del curso sí están juntos en todas: no se juntan. */
+  if (delLibro.length) {
+    const libro = est.filter((e) => e.libro);
+    est.filter((e) => !e.libro && e.filas.size).forEach((e) => {
+      const pal = palabrasNombre(e.nombre).filter((t) => t.length >= 4);
+      const cand = libro.filter((x) => [...e.filas.keys()].every((id) => !x.filas.has(id)) &&
+        palabrasNombre(x.nombre).some((t) => pal.includes(t)));
+      if (cand.length !== 1) return;
+      e.filas.forEach((f, id) => cand[0].filas.set(id, f));
+      e.filas.clear();
+    });
+  }
+  /* El curso son los estudiantes del libro: un nombre de la nómina que no tiene
+     ni una fila en ninguna asignatura no se agrega como otro estudiante. */
+  const conFilas = est.some((e) => e.filas.size);
+  for (let i = est.length - 1; i >= 0; i--) if (conFilas && !est[i].filas.size) est.splice(i, 1);
   const estudiantes = est.sort((x, y) => x.n - y.n).map((e) => {
     const ret = rotuloRetiro(e.nombre, e.n);
     const proms = asigs.map((a) => { const f = e.filas.get(a.id); return f && !ret ? promFinal(f, a) : null; });
