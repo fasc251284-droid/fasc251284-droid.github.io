@@ -458,7 +458,10 @@ body.editando .editando-bar{display:flex}
 .ins-tipos{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:4px}
 .ins-tipos button{text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:13px; padding:9px 10px; min-height:58px; color:var(--ink)}
 .ins-tipos b{display:block; font-size:14px} .ins-tipos small{display:block; font-size:11.5px; color:var(--soft); line-height:1.25; margin-top:2px}
-.ins-tipos button.on{border-color:var(--marino-2); background:#eef5fb; box-shadow:inset 0 0 0 1px var(--marino-2)} .ins-tipos button.on b{color:var(--marino)}
+.ins-tipos button{border-left:5px solid var(--c)} .ins-tipos b{color:var(--c)}
+.ins-tipos button.on{border-color:var(--c); background:var(--ct); box-shadow:inset 0 0 0 1px var(--c)}
+.ins-fila{border-left:4px solid var(--c); padding-left:10px; border-radius:2px}
+.ins-ed{border-top:5px solid var(--c)} .ins-ed > h2{color:var(--c)}
 .ins-it{padding:8px} .ins-it .ru-cab{margin:0; align-items:flex-start} .ins-it textarea{flex:1; min-width:0; min-height:44px; height:auto; line-height:1.35; font-weight:600; padding:8px 10px; resize:none}
 .ru-cab{display:flex; align-items:center; gap:8px; margin-bottom:6px} .ru-cab > span{width:28px; height:28px; border-radius:8px; background:var(--azul); color:#fff; font-weight:800; display:grid; place-items:center; flex:0 0 auto}
 .ru-cab .inp{flex:1; min-width:0; font-weight:700; min-height:42px; padding:6px 10px}
@@ -1169,7 +1172,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.28.2";
+const VERSION_APP = "2.28.3";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5470,12 +5473,12 @@ Responde SOLO con JSON con esta forma:
 /* ---------- Instrumentos de evaluación desde el OA: rúbricas, listas de cotejo, escalas, auto y coevaluación ---------- */
 const NIV_RUB = ["Logrado","Casi logrado","En desarrollo","No logrado"];
 const TIPOS_INS = {
-  rubrica:{nom:"Rúbrica analítica", des:"Criterios con descriptores por nivel", niv:NIV_RUB, pts:[4,3,2,1], desc:true, cant:[3,4,5,6], def:4},
-  holistica:{nom:"Rúbrica holística", des:"Un descriptor global por nivel", niv:NIV_RUB, pts:[4,3,2,1], desc:true, cant:[1], def:1},
-  cotejo:{nom:"Lista de cotejo", des:"Sí / No por indicador", niv:["Sí","No"], pts:[1,0], desc:false, cant:[5,6,8,10,12], def:8},
-  escala:{nom:"Escala de apreciación", des:"Siempre · Generalmente · A veces · Nunca", niv:["Siempre","Generalmente","A veces","Nunca"], pts:[4,3,2,1], desc:false, cant:[5,6,8,10,12], def:6},
-  auto:{nom:"Autoevaluación", des:"El estudiante se evalúa a sí mismo", niv:["Lo logré","Casi","Aún no"], pts:[3,2,1], desc:false, cant:[4,5,6,8], def:5, persona:"primera persona singular (Yo…), por ejemplo «Respeto los turnos de mis compañeros»"},
-  coev:{nom:"Coevaluación", des:"Evalúa a un compañero o al grupo", niv:["Siempre","A veces","Nunca"], pts:[3,2,1], desc:false, cant:[4,5,6,8], def:5, persona:"tercera persona sobre un compañero, empezando con «Mi compañero/a…», por ejemplo «Mi compañero/a escucha las ideas del grupo»"}
+  rubrica:{nom:"Rúbrica analítica", des:"Criterios con descriptores por nivel", niv:NIV_RUB, pts:[4,3,2,1], desc:true, cant:[3,4,5,6], def:4, c:"#1d4ed8", t:"#e2eafd"},
+  holistica:{nom:"Rúbrica holística", des:"Un descriptor global por nivel", niv:NIV_RUB, pts:[4,3,2,1], desc:true, cant:[1], def:1, c:"#7c3aed", t:"#efe7fd"},
+  cotejo:{nom:"Lista de cotejo", des:"Sí / No por indicador", niv:["Sí","No"], pts:[1,0], desc:false, cant:[5,6,8,10,12], def:8, c:"#15803d", t:"#ddf3e4"},
+  escala:{nom:"Escala de apreciación", des:"Siempre · Generalmente · A veces · Nunca", niv:["Siempre","Generalmente","A veces","Nunca"], pts:[4,3,2,1], desc:false, cant:[5,6,8,10,12], def:6, c:"#b45309", t:"#fbeedb"},
+  auto:{nom:"Autoevaluación", des:"El estudiante se evalúa a sí mismo", niv:["Lo logré","Casi","Aún no"], pts:[3,2,1], desc:false, cant:[4,5,6,8], def:5, persona:"primera persona singular (Yo…), por ejemplo «Respeto los turnos de mis compañeros»", c:"#db2777", t:"#fce7f1"},
+  coev:{nom:"Coevaluación", des:"Evalúa a un compañero o al grupo", niv:["Siempre","A veces","Nunca"], pts:[3,2,1], desc:false, cant:[4,5,6,8], def:5, persona:"tercera persona sobre un compañero, empezando con «Mi compañero/a…», por ejemplo «Mi compañero/a escucha las ideas del grupo»", c:"#0f766e", t:"#d9f2ee"}
 };
 const tipoIns = (r)=> TIPOS_INS[r.tipo || "rubrica"];
 const OBJ_EV_REGLA = `El "objetivo_evaluacion" es una sola oración que empieza con un verbo en infinitivo (Evaluar, Verificar, Determinar…), dice qué desempeño se evalúa, en qué situación o tarea y con qué propósito; debe salir del OA y de los indicadores entregados, sin inventar contenidos que no estén ahí.`;
@@ -5505,7 +5508,7 @@ HERR.rubrica = (c)=>{
     const mias = lista().slice().sort((a,b)=>b.t-a.t);
     const acts = nv ? nv.oas.filter(o=> o.k === "actitud") : [];
     c.innerHTML = `<div class="card"><h2>Nuevo instrumento</h2>
-      <div class="campo"><span>Tipo de instrumento</span><div class="ins-tipos">${Object.entries(TIPOS_INS).map(([k,t])=>`<button type="button" data-tipo="${k}" class="${k===B.tipo?"on":""}"><b>${t.nom}</b><small>${t.des}</small></button>`).join("")}</div></div>
+      <div class="campo"><span>Tipo de instrumento</span><div class="ins-tipos">${Object.entries(TIPOS_INS).map(([k,t])=>`<button type="button" data-tipo="${k}" class="${k===B.tipo?"on":""}" style="--c:${t.c}; --ct:${t.t}"><b>${t.nom}</b><small>${t.des}</small></button>`).join("")}</div></div>
       <div class="fila2"><label class="campo"><span>Asignatura</span><select class="inp" id="ruA">${Object.keys(CURR_ARCH).map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       <label class="campo"><span>Curso</span><select class="inp" id="ruC">${CURSOS.slice(0,8).map(x=>`<option ${x===B.curso?"selected":""}>${x}</option>`).join("")}</select></label></div>
       <label class="campo"><span>OA</span><select class="inp" id="ruO"><option value="">— Elegir OA —</option>${(nv ? nv.oas : []).filter(o=>o.k !== "actitud").map(o=>`<option value="${esc(o.c)}" ${o.c===B.oa?"selected":""}>${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("")}</select></label>
@@ -5513,9 +5516,9 @@ HERR.rubrica = (c)=>{
       ${acts.length ? `<details class="ins-act" ${B.act.size ? "open" : ""}><summary>Actitudes del programa${B.act.size ? ` (${B.act.size} elegida${B.act.size===1?"":"s"})` : ""}</summary><p class="nota" style="margin:4px 0 6px">Las actitudes elegidas se evalúan con indicadores actitudinales observables, además de los de contenido.</p><div class="oa-inds">${acts.map((o,k)=>`<label class="oa-ind act ${B.act.has(o.c)?"on":""}"><input type="checkbox" data-ac="${k}" ${B.act.has(o.c)?"checked":""}><span><b>${esc(o.c.replace("OAA ","Actitud "))}</b> ${esc(o.t)}</span></label>`).join("")}</div></details>` : ""}
       <label class="campo"><span>¿Qué van a hacer o entregar?</span><input class="inp" id="ruT" value="${esc(B.tarea)}" placeholder="Ej: presentación de una coreografía grupal"></label>
       ${T.cant.length > 1 ? `<label class="campo"><span>${T.desc ? "Cantidad de criterios" : "Cantidad de ítems"}</span><select class="inp" id="ruN">${T.cant.map(x=>`<option ${x===B.n?"selected":""}>${x}</option>`).join("")}</select></label>` : ""}
-      <button class="btn pri full" id="ruIr">✨ Crear ${T.nom.toLowerCase()}</button></div>
+      <button class="btn pri full" id="ruIr" style="background:${T.c}">✨ Crear ${T.nom.toLowerCase()}</button></div>
       <div id="ruEd"></div>
-      ${mias.length ? `<div class="card"><h2>Mis instrumentos</h2>${mias.map(x=>`<div class="cal-fila"><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit)}</b><br><small>${tipoIns(x).nom} · ${esc(x.curso)} · ${esc(x.oa || x.asig)} · ${x.crit.length} ${tipoIns(x).desc ? "criterios" : "ítems"}</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">${ico("trash-2")}</button></div>`).join("")}</div>` : ""}`;
+      ${mias.length ? `<div class="card"><h2>Mis instrumentos</h2>${mias.map(x=>`<div class="cal-fila ins-fila" style="--c:${tipoIns(x).c}; --ct:${tipoIns(x).t}"><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit)}</b><br><small><em class="tipo-pl">${tipoIns(x).nom}</em> ${esc(x.curso)} · ${esc(x.oa || x.asig)} · ${x.crit.length} ${tipoIns(x).desc ? "criterios" : "ítems"}</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">${ico("trash-2")}</button></div>`).join("")}</div>` : ""}`;
     c.querySelectorAll("[data-tipo]").forEach(b=> b.onclick = ()=>{ B.tipo = b.dataset.tipo; B.n = TIPOS_INS[B.tipo].def; guardarB(); pintar(); });
     $("#ruA").onchange = e=>{ B.asig = e.target.value; B.oa = ""; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
     $("#ruC").onchange = e=>{ B.curso = e.target.value; B.oa = ""; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
@@ -5571,7 +5574,7 @@ ${OBJ_EV_REGLA}`, null, {temp:0.4});
   const editor = ()=>{
     if(!r) return;
     const T = tipoIns(r), tot = maxIns(r);
-    $("#ruEd").innerHTML = `<div class="card"><h2>${T.nom}</h2>
+    $("#ruEd").innerHTML = `<div class="card ins-ed" style="--c:${T.c}; --ct:${T.t}"><h2>${T.nom}</h2>
       <label class="campo"><span>Título</span><input class="inp" id="reT" value="${esc(r.tit)}"></label>
       <label class="campo"><span>OA</span><select class="inp" id="reOA"><option value="">— Elegir OA —</option></select></label>
       <p class="nota" id="reOAt" style="margin:-4px 0 8px">${esc(r.oaTxt || "")}</p>
@@ -5614,17 +5617,17 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
     if($("#reMasA")) $("#reMasA").onclick = ()=>{ r.crit.push({n: T.desc ? "Nueva actitud" : "Nueva conducta actitudinal observable", a:true, d: T.desc ? ["","","",""] : []}); guardar(); editor(); };
     $("#rePdf").onclick = async ()=>{
       const NAVY = "#0f3a52", colN = ["#e5f4ec","#eef6e2","#fdf3dc","#fbe9e7"], cab = await cabPDF(r.asig, r.curso);
-      const titulo = {text:sinEmoji(r.tit), fontSize:16, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,4]};
+      const titulo = {stack:[{text:T.nom, fontSize:9.5, bold:true, color:T.c, alignment:"center"}, {text:sinEmoji(r.tit), fontSize:16, bold:true, color:T.c, alignment:"center"}], margin:[0,0,0,8]};
       if(!r.oa){ toast("Falta el OA: elígelo en el instrumento antes de imprimir", 4000); $("#reOA").focus(); return; }
       if(!r.objEv){ r.objEv = objEvBase(r); guardar(); $("#reObj").value = r.objEv; }
       const oaL = cabIns(r);
-      const lineas = {hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(row,node,col)=> row === 0 ? "#e4eef5" : null, paddingTop:()=>5, paddingBottom:()=>5};
+      const lineas = {hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(row,node,col)=> row === 0 ? T.t : null, paddingTop:()=>5, paddingBottom:()=>5};
       if(T.desc){
         const filaAct = ()=> [{text:"Actitudes", bold:true, colSpan:5, fillColor:"#f3eefb", color:"#5b3fa0"}, "", "", "", ""];
         const body = [[{text:"Criterio", bold:true}].concat(T.niv.map((x,k)=>({text:`${x} (${T.pts[k]})`, bold:true, alignment:"center", fillColor:colN[k]})))]
           .concat(r.crit.flatMap((cr,i)=> (cr.a && !(r.crit[i-1]||{}).a ? [filaAct()] : []).concat([[{text:sinEmoji(cr.n), bold:true}].concat(cr.d.map(d=>({text:sinEmoji(d), fontSize:9, alignment:"justify"})))])));
         await hacerPDF({pageOrientation:"landscape", pageMargins:[30,28,30,28], content:[cab, titulo, oaL,
-          {table:{headerRows:1, widths:[r.tipo === "holistica" ? 90 : 120,"*","*","*","*"], body}, layout:Object.assign({}, lineas, {fillColor:(row,node,col)=> row === 0 && col === 0 ? "#e4eef5" : null}), fontSize:9.5},
+          {table:{headerRows:1, widths:[r.tipo === "holistica" ? 90 : 120,"*","*","*","*"], body}, layout:Object.assign({}, lineas, {fillColor:(row,node,col)=> row === 0 && col === 0 ? T.t : null}), fontSize:9.5},
           {columns:[{text:`Puntaje máximo: ${tot} puntos`, bold:true, fontSize:10}, {text:"Puntaje obtenido: ______   Nota: ______", fontSize:10, alignment:"right"}], margin:[0,10,0,0]},
           {text:"Nombre del estudiante: ________________________________________", fontSize:10, margin:[0,8,0,0]}]}, T.nom + " " + r.tit);
       } else {
@@ -5637,7 +5640,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
           {text: r.tipo === "auto" ? "Marca con una X lo que mejor te describe. Sé honesto: esto te ayuda a mejorar." : r.tipo === "coev" ? "Marca con una X lo que observaste en tu compañero/a. Sé respetuoso y justo." : "Marca con una X el nivel observado en cada indicador.", fontSize:9.5, italics:true, color:"#444", alignment:"justify", margin:[0,0,0,6]},
           {table:{headerRows:1, widths:[18,"*"].concat(T.niv.map(()=> T.niv.length > 3 ? 66 : 60)), body}, layout:lineas, fontSize:10},
           {columns:[{text:`Puntaje máximo: ${tot} (${T.niv.map((x,k)=>`${x} = ${T.pts[k]}`).join(", ")})`, fontSize:9, color:"#555"}, {text:"Puntaje: ______   Nota: ______", fontSize:10, alignment:"right", bold:true}], margin:[0,10,0,0]},
-          r.tipo === "auto" ? {alignment:"justify", text:"Lo que más me costó y cómo lo puedo mejorar: _____________________________________________________________________________", fontSize:10, margin:[0,14,0,0], lineHeight:1.8} : ""]}, T.nom + " " + r.tit);
+          r.tipo === "auto" ? {text:"Lo que más me costó y cómo lo puedo mejorar: _____________________________________________________________________________", fontSize:10, margin:[0,14,0,0], lineHeight:1.8} : ""]}, T.nom + " " + r.tit);
       }
     };
     $("#reLista").onclick = async ()=>{
@@ -5649,11 +5652,11 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
       let esc_ = null; if(ajustes.escudo){ try{ esc_ = await escudoDataURL(); }catch(e){} }
       await hacerPDF({pageOrientation:"landscape", pageMargins:[30,26,30,26], content:[
         {columns:[esc_ ? {image:esc_, width:28} : {text:"", width:0}, {text:lineasEnc({cfg:{asig:r.asig}}).filter(l=>l !== ".").join("  ·  "), fontSize:7.5, margin:[6,9,0,0]}, {text:r.curso, width:"auto", bold:true, fontSize:10, color:"#0f3a52", margin:[0,8,0,0]}]},
-        {text:`${T.nom} · ${sinEmoji(r.tit)}`, fontSize:13, bold:true, color:"#0f3a52", alignment:"center", margin:[0,4,0,6]},
+        {text:`${T.nom} · ${sinEmoji(r.tit)}`, fontSize:13, bold:true, color:T.c, alignment:"center", margin:[0,4,0,6]},
         {text:[{text:`${r.oa}: `, bold:true, color:"#0f3a52"}, sinEmoji(r.oaTxt)], fontSize:8.5, alignment:"justify", margin:[0,0,0,2]},
         {text:[{text:"Objetivo de evaluación: ", bold:true, color:"#0f3a52"}, sinEmoji(r.objEv)], fontSize:8.5, alignment:"justify", margin:[0,0,0,6]},
         {table:{headerRows:1, widths:[18,140].concat(r.crit.map(()=>"*")).concat([44,34]), heights:(i)=> i ? 12 : 0, body:[enc].concat(fil)},
-          layout:{hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(row)=> row === 0 ? "#e4eef5" : null, paddingTop:(i)=> i ? 1 : 3, paddingBottom:(i)=> i ? 0.5 : 3}, fontSize:8.5, lineHeight:1},
+          layout:{hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(row)=> row === 0 ? T.t : null, paddingTop:(i)=> i ? 1 : 3, paddingBottom:(i)=> i ? 0.5 : 3}, fontSize:8.5, lineHeight:1},
         {text:`Escala: ${T.niv.map((x,k)=>`${T.pts[k]} = ${x}`).join(" · ")}`, fontSize:8, color:"#555", margin:[0,4,0,0]},
         T.desc ? "" : {text:"Ítems: " + r.crit.map((cr,i)=>`${i+1}. ${sinEmoji(cr.n)}`).join("   "), fontSize:8, alignment:"justify", margin:[0,6,0,0]}]}, `${T.nom} con nómina ${r.tit}`);
     };
