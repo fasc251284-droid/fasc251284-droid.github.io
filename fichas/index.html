@@ -1169,7 +1169,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.27.2";
+const VERSION_APP = "2.28.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2990,7 +2990,7 @@ async function bajarKit(){
     Object.entries(K.kit.asistencia || {}).forEach(([cid, dias])=>{ asis[cid] = asis[cid] || {}; Object.entries(dias||{}).forEach(([f, r])=>{ if(!asis[cid][f] || (r.t||0) > (asis[cid][f].t||0)) asis[cid][f] = r; }); });
     K.kit.asistencia = asis;
     // pruebas, calendario y entrevistas: se juntan; gana la versión más reciente de cada una
-    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
+    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
       K.kit[k] = Object.values(m).filter(x=>!borradas.has(x.id)); });
     LS.set("fichas", fichas);
   }
@@ -3002,7 +3002,7 @@ async function subirKit(){
   if(!K.sb || !K.user) return false;
   const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[],
     asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[], transcripciones:K.kit.transcripciones||[],
-    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[], bancoPreg:K.kit.bancoPreg||[]};
+    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[], bancoPreg:K.kit.bancoPreg||[], actividades:K.kit.actividades||[]};
   const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
   if(error){ console.warn("kit:", error.message); return false; }
   return true;
@@ -3103,8 +3103,9 @@ function beep(tipo){ const s = q.sonido; q.sonido = true; sonar(0); sonar(tipo);
    Catálogo
    ===================================================================== */
 const MOMENTOS = [
-  {n:"01", et:"Preparar", ico:"📋", tit:"Prepara tus clases", des:"Juegos, estaciones y material listo para imprimir.", h:[
-    ["juegos","🎪","Banco de juegos de EF"],["estaciones","🏃","Tarjetas de estaciones"],["calculos","🧮","Cálculos mentales"],["papel","📐","Papel técnico"],["tickets","✂️","Tarjetas para recortar"]]},
+  {n:"01", et:"Preparar", ico:"📋", tit:"Prepara tus clases", des:"Actividades, estaciones y material para cualquier asignatura.", h:[
+    ["actividades","💡","Ideas de actividades"],
+    ["juegos","🎪","Banco de juegos de EF"],["estaciones","🏃","Estaciones y circuitos"],["calculos","🧮","Cálculos mentales"],["papel","📐","Papel técnico"],["tickets","✂️","Tarjetas para recortar"]]},
   {n:"02", et:"En clases", ico:"👥", tit:"Dirige la clase", des:"Pasa lista, organiza grupos y maneja los tiempos.", h:[
     ["asistencia","✅","Asistencia"],["reloj","⏱️","Temporizador e intervalos"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["plano","🪑","Plano de sala"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
   {n:"03", et:"Evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige, crea rúbricas y pruebas, y calcula notas.", h:[
@@ -4068,21 +4069,25 @@ HERR.estaciones = (c)=>{
     {ej:"Lanzar al blanco", det:"Lanza la pelota al aro desde la línea.", dib:"lanzar"}]});
   const guardar = ()=> LS.set("estaciones", s);
   const pintar = ()=>{
-    c.innerHTML = `<div class="card"><label class="campo"><span>Nombre del circuito</span><input class="inp" id="esT" value="${esc(s.tit)}"></label>
+    const ef = !s.asig || s.asig === "Educación Física y Salud";
+    c.innerHTML = `<div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="esA">${ASIGNATURAS.map(a=>`<option ${a===(s.asig || "Educación Física y Salud")?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+      ${ef ? "" : `<p class="nota" style="margin:-4px 0 8px">Estaciones de aprendizaje: el curso rota en grupos por cada estación.</p>`}
+      <label class="campo"><span>${ef ? "Nombre del circuito" : "Nombre de las estaciones"}</span><input class="inp" id="esT" value="${esc(s.tit)}"></label>
       <label class="campo"><span>Tiempo o repeticiones por estación</span><input class="inp" id="esTi" value="${esc(s.tiempo)}"></label>
       <div class="seg" id="esTam"><button data-t="2" class="${s.tam===2?"on":""}">2 por hoja</button><button data-t="1" class="${s.tam===1?"on":""}">1 por hoja (grande)</button></div></div>
-      ${s.lista.map((e,i)=>`<div class="card est" data-i="${i}"><div class="est-cab"><span class="est-n">${i+1}</span><span class="est-pic">${svgPicto(e.dib, 46, "#0f3a52")}</span><button class="btn-ico" data-b aria-label="Quitar">✕</button></div>
-        <label class="campo"><span>Ejercicio</span><input class="inp" data-k="ej" value="${esc(e.ej)}"></label>
-        <label class="campo"><span>Indicaciones</span><input class="inp" data-k="det" value="${esc(e.det)}"></label>
-        <label class="campo"><span>Dibujo</span><select class="inp" data-k="dib">${Object.entries(NOM_PICTO).map(([k,v])=>`<option value="${k}" ${k===e.dib?"selected":""}>${v}</option>`).join("")}</select></label></div>`).join("")}
+      ${s.lista.map((e,i)=>`<div class="card est" data-i="${i}"><div class="est-cab"><span class="est-n">${i+1}</span>${ef ? `<span class="est-pic">${svgPicto(e.dib, 46, "#0f3a52")}</span>` : `<span style="flex:1"></span>`}<button class="btn-ico" data-b aria-label="Quitar">✕</button></div>
+        <label class="campo"><span>${ef ? "Ejercicio" : "Actividad"}</span><input class="inp" data-k="ej" value="${esc(e.ej)}"></label>
+        <label class="campo"><span>Indicaciones</span>${ef ? `<input class="inp" data-k="det" value="${esc(e.det)}">` : `<textarea class="inp" data-k="det" rows="3">${esc(e.det)}</textarea>`}</label>
+        ${ef ? `<label class="campo"><span>Dibujo</span><select class="inp" data-k="dib">${Object.entries(NOM_PICTO).map(([k,v])=>`<option value="${k}" ${k===e.dib?"selected":""}>${v}</option>`).join("")}</select></label>` : ""}</div>`).join("")}
       <div class="fila2"><button class="btn sec" id="esMas">＋ Estación</button><button class="btn sec" id="esIA">✨ Sugerir con IA</button></div>
       <button class="btn pri full" id="esPdf" style="margin-top:10px">🖨️ Ver e imprimir tarjetas</button>`;
+    $("#esA").onchange = e=>{ s.asig = e.target.value; if(s.asig !== "Educación Física y Salud") s.lista.forEach(x=> x.dib = ""); guardar(); pintar(); };
     $("#esT").oninput = e=>{ s.tit = e.target.value; guardar(); }; $("#esTi").oninput = e=>{ s.tiempo = e.target.value; guardar(); };
     $("#esTam").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; s.tam = +b.dataset.t; guardar(); pintar(); };
     c.querySelectorAll(".est").forEach(card=>{ const i = +card.dataset.i;
       card.querySelectorAll("[data-k]").forEach(inp=> inp.addEventListener(inp.tagName === "SELECT" ? "change" : "input", ()=>{
         s.lista[i][inp.dataset.k] = inp.value;
-        if(inp.dataset.k === "ej" && !s.lista[i]._dibElegido){ const p = adivinarPicto(inp.value); if(p){ s.lista[i].dib = p; card.querySelector("[data-k=dib]").value = p; card.querySelector(".est-pic").innerHTML = svgPicto(p, 46, "#0f3a52"); } }
+        if(ef && inp.dataset.k === "ej" && !s.lista[i]._dibElegido){ const p = adivinarPicto(inp.value); if(p){ s.lista[i].dib = p; card.querySelector("[data-k=dib]").value = p; card.querySelector(".est-pic").innerHTML = svgPicto(p, 46, "#0f3a52"); } }
         if(inp.dataset.k === "dib"){ s.lista[i]._dibElegido = true; card.querySelector(".est-pic").innerHTML = svgPicto(inp.value, 46, "#0f3a52"); }
         guardar(); }));
       card.querySelector("[data-b]").onclick = ()=>{ s.lista.splice(i,1); guardar(); pintar(); };
@@ -4090,14 +4095,15 @@ HERR.estaciones = (c)=>{
     $("#esMas").onclick = ()=>{ s.lista.push({ej:"", det:"", dib:""}); guardar(); pintar(); setTimeout(()=>{ const l = c.querySelectorAll(".est"); l[l.length-1].querySelector("input").focus(); }, 50); };
     $("#esIA").onclick = async ()=>{
       if(!ajustes.clave){ toast("Para sugerir con IA agrega tu clave de Gemini en Ajustes", 4000); return; }
-      const tema = prompt("¿Qué quieres trabajar en el circuito? (ej: habilidades de locomoción, 3° básico)", s.tit); if(!tema) return;
+      const tema = prompt(ef ? "¿Qué quieres trabajar en el circuito? (ej: habilidades de locomoción, 3° básico)" : "¿Qué quieres trabajar en las estaciones? (ej: comprensión lectora, 4° básico)", s.tit); if(!tema) return;
       const n = Math.max(3, Math.min(12, +prompt("¿Cuántas estaciones?", String(s.lista.length || 6)) || 6));
       cargando(true, "Pensando las estaciones…", "");
       try{
-        const t = await llamarGemini(`Eres profesor de Educación Física y Salud en Chile (1° a 8° básico). Diseña un circuito de ${n} estaciones para: ${tema}. Materiales simples de colegio (conos, aros, balones, cuerdas, colchonetas, bancas). Indicaciones claras para niños, máximo 18 palabras por estación, en español de Chile.
-Responde solo JSON: {"titulo":"...","estaciones":[{"ejercicio":"nombre corto","indicaciones":"...","dibujo":"uno de: saltar, correr, lanzar, equilibrio, sentadilla, abdominales, estirar, flexiones, cuerda, pelota"}]}`);
+        const t = await llamarGemini(ef ? `Eres profesor de Educación Física y Salud en Chile (1° a 8° básico). Diseña un circuito de ${n} estaciones para: ${tema}. Materiales simples de colegio (conos, aros, balones, cuerdas, colchonetas, bancas). Indicaciones claras para niños, máximo 18 palabras por estación, en español de Chile.
+Responde solo JSON: {"titulo":"...","estaciones":[{"ejercicio":"nombre corto","indicaciones":"...","dibujo":"uno de: saltar, correr, lanzar, equilibrio, sentadilla, abdominales, estirar, flexiones, cuerda, pelota"}]}` : `Eres profesor de ${s.asig} en Chile (1° a 8° básico). Diseña ${n} estaciones de aprendizaje para trabajar en rotación por grupos: ${tema}. Cada estación es una actividad distinta que un grupo de 4 a 6 estudiantes hace solo, en ${s.tiempo || "8 a 10 minutos"}, con materiales simples de sala. Indicaciones claras para leer en la tarjeta (2 a 4 oraciones), dirigidas a los estudiantes.
+Responde solo JSON: {"titulo":"...","estaciones":[{"ejercicio":"nombre corto de la actividad","indicaciones":"...","dibujo":""}]}`);
         const j = extraerJSON(t);
-        s.lista = (j.estaciones||[]).slice(0, n).map(e=>({ej:String(e.ejercicio||""), det:String(e.indicaciones||""), dib: PICTO[e.dibujo] ? e.dibujo : adivinarPicto(e.ejercicio)}));
+        s.lista = (j.estaciones||[]).slice(0, n).map(e=>({ej:String(e.ejercicio||""), det:String(e.indicaciones||""), dib: !ef ? "" : PICTO[e.dibujo] ? e.dibujo : adivinarPicto(e.ejercicio)}));
         if(j.titulo) s.tit = String(j.titulo); guardar(); pintar(); toast("Estaciones listas ✓");
       }catch(e){ toast(e.message, 4500); } finally{ cargando(false); }
     };
@@ -4116,6 +4122,90 @@ Responde solo JSON: {"titulo":"...","estaciones":[{"ejercicio":"nombre corto","i
       await hacerPDF({pageMargins:[36,34,36,30], content}, "Estaciones " + s.tit);
     };
   };
+  pintar();
+};
+
+/* ---------- Ideas de actividades para cualquier asignatura (con IA) ---------- */
+const MOMENTOS_ACT = {inicio:"Inicio / activación", juego:"Juego de aula", cooperativo:"Trabajo cooperativo", practica:"Práctica guiada", cierre:"Cierre / metacognición", salida:"Fuera de la sala"};
+const COL_ACT = {inicio:"#2563eb", juego:"#db2777", cooperativo:"#15803d", practica:"#7c3aed", cierre:"#ea580c", salida:"#0f766e"};
+HERR.actividades = (c)=>{
+  const B = Object.assign({asig:"Lenguaje y Comunicación", curso:"4° básico", oa:"", mom:"juego", n:5, extra:""}, LS.get("actB", {}));
+  const abiertos = new Set(), sel = new Set();
+  const lista = ()=> kitLista("actividades");
+  const pintar = async ()=>{
+    let nv = null; try{ const d = await curriculo(B.asig); nv = d && d.niveles[nivelDeCurso(B.curso)]; }catch(e){}
+    const oas = nv ? nv.oas.filter(o=> o.k === "conocimiento") : [];
+    const mias = lista().filter(x=> x.asig === B.asig && x.curso === B.curso).sort((a,b)=> b.t - a.t);
+    c.innerHTML = `<div class="card"><h2>Nuevas ideas</h2>
+      <div class="fila2"><label class="campo"><span>Asignatura</span><select class="inp" id="acA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+      <label class="campo"><span>Curso</span><select class="inp" id="acC">${CURSOS.slice(0,8).map(x=>`<option ${x===B.curso?"selected":""}>${x}</option>`).join("")}</select></label></div>
+      <label class="campo"><span>OA (opcional)</span><select class="inp" id="acO"><option value="">— Cualquiera del curso —</option>${oas.map(o=>`<option value="${esc(o.c)}" ${o.c===B.oa?"selected":""}>${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("")}</select></label>
+      <div class="campo"><span>¿Para qué momento de la clase?</span><div class="chips grilla3" id="acM">${Object.entries(MOMENTOS_ACT).map(([k,v])=>`<button data-m="${k}" class="${k===B.mom?"on":""}">${v}</button>`).join("")}</div></div>
+      <div class="fila2"><label class="campo"><span>Cantidad</span><select class="inp" id="acN">${[3,5,8].map(x=>`<option ${x===B.n?"selected":""}>${x}</option>`).join("")}</select></label>
+      <label class="campo"><span>Algo específico</span><input class="inp" id="acX" value="${esc(B.extra)}" placeholder="Ej: sin materiales, para 35"></label></div>
+      <button class="btn pri full" id="acIr">✨ Crear ideas</button>
+      ${B.asig === "Educación Física y Salud" ? `<p class="nota" style="margin:8px 0 0">Para EF también tienes el <a href="#" id="acJuegos">Banco de juegos de EF</a> con 46 juegos listos.</p>` : ""}</div>
+      <div class="card"><h2>Mis actividades · ${esc(B.curso)}</h2>${mias.length ? `<div id="acLista">${mias.map(x=>{ const ab = abiertos.has(x.id);
+        return `<div class="j-it ${ab?"ab":""}" data-j="${x.id}" style="--c:${COL_ACT[x.mom] || "#1f7fb0"}"><div class="j-cab"><label class="j-sel" title="Agregar al plan"><input type="checkbox" data-s="${x.id}" ${sel.has(x.id)?"checked":""}></label><div class="j-tit"><small style="color:${COL_ACT[x.mom] || "#1f7fb0"}">${esc(MOMENTOS_ACT[x.mom] || "")}</small><b>${esc(x.n)}</b><small>${x.min} min${x.oa ? " · " + esc(x.oa) : ""}</small></div><button class="btn-ico" data-del="${x.id}" aria-label="Borrar">${ico("trash-2")}</button></div>
+          ${ab ? `<div class="j-det"><p class="j-obj">${esc(x.obj)}</p><div class="j-meta"><span>${ico("package")} ${esc(x.mat || "Sin materiales")}</span></div>
+            <h4>Organización</h4><p>${esc(x.org)}</p><h4>Paso a paso</h4><ol class="g-ul">${x.pasos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
+            <div class="j-var"><div><b>Más fácil</b>${esc(x.fac)}</div><div><b>Más difícil</b>${esc(x.dif)}</div></div>
+            ${x.eval ? `<div class="g-clave"><b>Cómo saber si aprendieron</b>${esc(x.eval)}</div>` : ""}
+            <div class="fila2"><button class="btn sec" data-est="${x.id}">＋ Estación</button><button class="btn sec" data-pdf="${x.id}">🖨️ Tarjeta</button></div></div>` : ""}</div>`; }).join("")}</div>`
+        : `<p class="nota" style="margin:0">Aún no tienes actividades para ${esc(B.asig)} en ${esc(B.curso)}. Elige el momento de la clase y toca «Crear ideas».</p>`}</div>
+      <div class="bc-barra ${sel.size ? "on" : ""}"><span>${sel.size} en el plan</span><button class="btn pri" id="acPlan">🖨️ Plan de clase</button></div>`;
+    const g = ()=> LS.set("actB", {asig:B.asig, curso:B.curso, oa:B.oa, mom:B.mom, n:B.n, extra:B.extra});
+    $("#acA").onchange = e=>{ B.asig = e.target.value; B.oa = ""; g(); pintar(); };
+    $("#acC").onchange = e=>{ B.curso = e.target.value; B.oa = ""; g(); pintar(); };
+    $("#acO").onchange = e=>{ B.oa = e.target.value; g(); };
+    $("#acN").onchange = e=>{ B.n = +e.target.value; g(); };
+    $("#acX").oninput = e=>{ B.extra = e.target.value; g(); };
+    $("#acM").onclick = e=>{ const b = e.target.closest("[data-m]"); if(!b) return; B.mom = b.dataset.m; g(); $$("#acM button").forEach(x=> x.classList.toggle("on", x === b)); };
+    const lj = $("#acJuegos"); if(lj) lj.onclick = (e)=>{ e.preventDefault(); abrirHerramienta("juegos"); };
+    $("#acIr").onclick = ()=> crear(oas.find(o=> o.c === B.oa));
+    const L = $("#acLista");
+    if(L){ L.onclick = e=>{
+        const del = e.target.closest("[data-del]"); if(del){ if(confirm("¿Borrar esta actividad?")){ borrarDelKit("actividades", del.dataset.del); sel.delete(del.dataset.del); pintar(); } return; }
+        if(e.target.closest(".j-sel")) return;
+        const est = e.target.closest("[data-est]"); if(est){ const x = lista().find(y=> y.id === est.dataset.est), s = LS.get("estaciones", {tit:"Estaciones", tiempo:"8 minutos", tam:2, lista:[]});
+          if(s.asig && s.asig !== x.asig && s.lista.length && !confirm(`Tus estaciones son de ${s.asig}. ¿Agregar igual?`)) return;
+          s.asig = x.asig; s.lista.push({ej:x.n, det:x.pasos.join(" "), dib:""}); LS.set("estaciones", s); toast(`“${x.n}” agregada a Estaciones y circuitos ✓`, 3000); return; }
+        const pdf = e.target.closest("[data-pdf]"); if(pdf){ planAct([lista().find(y=> y.id === pdf.dataset.pdf)], true); return; }
+        if(e.target.closest(".j-det")) return;
+        const it = e.target.closest(".j-it"); if(!it) return; abiertos.has(it.dataset.j) ? abiertos.delete(it.dataset.j) : abiertos.add(it.dataset.j); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); };
+      L.onchange = e=>{ const id = e.target.dataset.s; if(!id) return; e.target.checked ? sel.add(id) : sel.delete(id); const b = $(".bc-barra"); b.classList.toggle("on", sel.size > 0); b.querySelector("span").textContent = `${sel.size} en el plan`; }; }
+    $("#acPlan").onclick = ()=> planAct(lista().filter(x=> sel.has(x.id)), false);
+  };
+  const crear = async (oa)=>{
+    if(!ajustes.clave){ toast("Activa «Crear automáticamente (gratis)» en Ajustes", 4000); return; }
+    cargando(true, "Pensando actividades…", MOMENTOS_ACT[B.mom]);
+    try{
+      const prev = lista().filter(x=> x.asig === B.asig && x.curso === B.curso).map(x=> x.n).slice(0, 30);
+      const t = await llamarGemini(`Eres profesor de ${B.asig} en Chile, con mucha experiencia en ${B.curso}. Propón ${B.n} actividades distintas y concretas para el momento "${MOMENTOS_ACT[B.mom]}" de una clase de ${B.asig} en ${B.curso}.
+${oa ? `Deben trabajar este Objetivo de Aprendizaje (texto oficial): ${oa.c}: ${oa.t}` : "Deben trabajar objetivos del programa de ese curso."}
+${B.extra ? "Condición del profesor: " + B.extra : ""}
+Requisitos: realistas para una sala chilena de 30 a 40 estudiantes y materiales simples; que todos participen al mismo tiempo; nada de eliminación de estudiantes; instrucciones que un profesor pueda leer en un minuto.
+${prev.length ? "No repitas estas actividades que ya tiene: " + prev.join("; ") + "." : ""}
+Responde solo JSON: {"actividades":[{"nombre":"...","minutos":10,"objetivo":"qué aprenden, en una oración","materiales":"... o 'Sin materiales'","organizacion":"cómo se organiza el curso","pasos":["paso 1","paso 2","paso 3"],"mas_facil":"...","mas_dificil":"...","evaluar":"cómo saber si aprendieron, en una oración"}]}`, null, {temp:0.8});
+      const j = extraerJSON(t), arr = (j.actividades || []).filter(a=> a && a.nombre);
+      if(!arr.length) throw new Error("La respuesta no traía actividades. Intenta de nuevo.");
+      const nuevas = arr.map(a=>({id:"ac" + uid(), t:Date.now(), asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", mom:B.mom, n:String(a.nombre), min: Math.max(3, Math.min(90, parseInt(a.minutos,10) || 10)), obj:String(a.objetivo||""), mat:String(a.materiales||""), org:String(a.organizacion||""),
+        pasos:(Array.isArray(a.pasos) ? a.pasos : [a.pasos]).map(String).filter(Boolean), fac:String(a.mas_facil||""), dif:String(a.mas_dificil||""), eval:String(a.evaluar||"")}));
+      lista().push(...nuevas); guardarKit(); nuevas.forEach(x=> abiertos.add(x.id)); cargando(false); toast(`${nuevas.length} actividades nuevas ✓`); pintar();
+    }catch(e){ cargando(false); toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudieron crear"), 4500); }
+  };
+  async function planAct(xs, una){
+    if(!xs.length) return;
+    const NAVY = "#0f3a52", content = [await cabPDF(xs[0].asig, xs[0].curso),
+      {text: una ? sinEmoji(xs[0].n) : "Plan de clase", fontSize:17, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,2]},
+      {text: una ? MOMENTOS_ACT[xs[0].mom] : `${xs.length} actividades · ${xs.reduce((s,x)=>s+x.min,0)} minutos en total`, alignment:"center", fontSize:10, color:"#666", margin:[0,0,0,10]}];
+    const orden = Object.keys(MOMENTOS_ACT); xs = xs.slice().sort((a,b)=> orden.indexOf(a.mom) - orden.indexOf(b.mom));
+    xs.forEach((x,i)=>{ const fila = (k, v)=> [{text:k, bold:true, color:NAVY}, typeof v === "string" ? sinEmoji(v) : v];
+      content.push({stack:[una ? "" : {text:`${i+1}. ${sinEmoji(x.n)}  ·  ${MOMENTOS_ACT[x.mom]}  ·  ${x.min} min`, fontSize:12.5, bold:true, color:COL_ACT[x.mom] || NAVY, margin:[0,6,0,4]},
+        {table:{widths:[95,"*"], body:[fila("Objetivo", x.obj), x.oa ? fila("OA", x.oa) : null, fila("Materiales", x.mat || "Sin materiales"), fila("Organización", x.org), fila("Paso a paso", {ol:x.pasos.map(sinEmoji)}), fila("Más fácil", x.fac), fila("Más difícil", x.dif), x.eval ? fila("Cómo saber si aprendieron", x.eval) : null].filter(Boolean)},
+          layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#ccc", vLineColor:()=>"#ccc", fillColor:(r,n,ci)=> ci === 0 ? "#f1f6fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:10}], unbreakable:true, margin:[0,0,0,8]}); });
+    await hacerPDF({content}, una ? xs[0].n : "Plan de clase");
+  }
   pintar();
 };
 
@@ -5560,7 +5650,7 @@ HERR.juegos = async (c)=>{
             <div class="j-var"><div><b>Más fácil</b>${esc(j.fac)}</div><div><b>Más difícil</b>${esc(j.dif)}</div></div>
             <div class="g-clave"><b>Para incluir a todos</b>${esc(j.inc)}</div><div class="g-ojo"><b>Seguridad</b>${esc(j.seg)}</div>
             <h4>Puntos clave</h4><ul class="g-ul">${j.cla.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-            <div class="fila2"><button class="btn sec" data-est="${j.id}">＋ A estaciones</button><button class="btn sec" data-pdf="${j.id}">🖨️ Tarjeta</button></div></div>` : ""}</div>`; }).join("") || `<p class="nota">Ningún juego coincide con los filtros.</p>`}</div>
+            <div class="fila2"><button class="btn sec" data-est="${j.id}">＋ Estación</button><button class="btn sec" data-pdf="${j.id}">🖨️ Tarjeta</button></div></div>` : ""}</div>`; }).join("") || `<p class="nota">Ningún juego coincide con los filtros.</p>`}</div>
       <div class="bc-barra ${sesion.size ? "on" : ""}"><span>${sesion.size} en la sesión · ${J.filter(j=>sesion.has(j.id)).reduce((s,j)=>s+j.min,0)} min</span><button class="btn pri" id="jSesion">🖨️ Plan de sesión</button></div>`;
     $("#jC").onchange = e=>{ F.curso = e.target.value; pintar(); }; $("#jE").onchange = e=>{ F.esp = e.target.value; pintar(); };
     $("#jSin").onchange = e=>{ F.sinMat = e.target.checked; pintar(); }; $("#jFav").onchange = e=>{ F.fav = e.target.checked; pintar(); };
@@ -5603,11 +5693,11 @@ const ICO_PL = {guia:"compass", ficha:"file-text", lectura:"book-open", evaluaci
 const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
-  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", rubrica:"grid-3x3", banco:"layout-grid"};
+  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"messages-square"}, {c:"#0f6b78", ct:"#dcf0f2", i:"notebook-pen"}];
 /* palabras para el buscador de herramientas */
 const CLAVES_H = {asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
-  plano:"sala puestos ubicacion", marcador:"puntos equipos competencia", ruido:"volumen silencio microfono", juegos:"actividades educacion fisica clase", estaciones:"circuito tarjetas",
+  plano:"sala puestos ubicacion", marcador:"puntos equipos competencia", ruido:"volumen silencio microfono", juegos:"actividades educacion fisica clase juegos", actividades:"ideas actividad inicio cierre juego de aula dinamica cooperativo lenguaje matematica ciencias historia ingles artes musica tecnologia", estaciones:"circuito tarjetas",
   corrector:"prueba hoja respuestas foto camara nota notas corregir", rubrica:"rubrica rúbrica lista de cotejo escala de apreciación autoevaluación coevaluación instrumento criterios niveles pauta", banco:"preguntas prueba armar", planillas:"lista cotejo nomina curso notas registro", decimas:"participacion puntos extra notas",
   escala:"notas tabla exigencia", promedios:"notas promedio calcular", exportar:"notas excel libro digital", calendario:"fechas pruebas evaluaciones",
   comunicacion:"apoderados mensaje familia", entrevistas:"apoderados acta reunion", informe:"familia apoderados comentario", autorizaciones:"salida permiso colilla apoderados",
