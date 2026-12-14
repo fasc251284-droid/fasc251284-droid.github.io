@@ -1169,7 +1169,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.28.0";
+const VERSION_APP = "2.28.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5478,6 +5478,17 @@ const TIPOS_INS = {
   coev:{nom:"Coevaluación", des:"Evalúa a un compañero o al grupo", niv:["Siempre","A veces","Nunca"], pts:[3,2,1], desc:false, cant:[4,5,6,8], def:5, persona:"tercera persona sobre un compañero, empezando con «Mi compañero/a…», por ejemplo «Mi compañero/a escucha las ideas del grupo»"}
 };
 const tipoIns = (r)=> TIPOS_INS[r.tipo || "rubrica"];
+const OBJ_EV_REGLA = `El "objetivo_evaluacion" es una sola oración que empieza con un verbo en infinitivo (Evaluar, Verificar, Determinar…), dice qué desempeño se evalúa, en qué situación o tarea y con qué propósito; debe salir del OA y de los indicadores entregados, sin inventar contenidos que no estén ahí.`;
+const objEvBase = (r)=>{ const q = r.tarea || (r.oaTxt ? r.oaTxt.replace(/\.$/, "") : ""); const a = (r.acts||[]).length ? (q ? ", junto con " : "") + "las actitudes de " + r.acts.map(x=> x.t.replace(/\.$/, "").replace(/^./, c=> c.toLowerCase())).slice(0,2).join(" y ") : "";
+  return q || a ? `Evaluar el desempeño de los estudiantes de ${r.curso} en ${q ? q.replace(/^./, c=> c.toLowerCase()) : ""}${a}, según los ${tipoIns(r).desc ? "criterios" : "indicadores"} de este instrumento.` : ""; };
+function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justificado y a todo el ancho
+  const filas = [];
+  if(r.objEv) filas.push([{text:"Objetivo de evaluación", bold:true, color:"#0f3a52"}, {text:sinEmoji(r.objEv), alignment:"justify"}]);
+  if(r.oa) filas.push([{text:r.oa, bold:true, color:"#0f3a52"}, {text:sinEmoji(r.oaTxt), alignment:"justify"}]);
+  if((r.acts||[]).length) filas.push([{text:"Actitudes", bold:true, color:"#5b3fa0"}, {text:r.acts.map(a=> sinEmoji(a.t)).join(" "), alignment:"justify"}]);
+  if(!filas.length) return "";
+  return {table:{widths:[92,"*"], body:filas}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(row,node,col)=> col === 0 ? "#f1f6fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:9, margin:[0,0,0,10]};
+}
 const maxIns = (r)=>{ const T = tipoIns(r); return r.crit.length * T.pts[0]; };
 HERR.rubrica = (c)=>{
   let r = null; // instrumento en edición
@@ -5522,10 +5533,10 @@ HERR.rubrica = (c)=>{
       if(!ajustes.clave){
         const fuente = elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []);
         if(B.tipo !== "holistica" && actsSel.length && !fuente.length){
-          r = Object.assign(base, {crit: actsSel.map(o=>({n:o.t, a:true, d: T.desc ? ["Lo demuestra siempre, sin que se lo recuerden.","Lo demuestra la mayoría de las veces.","Lo demuestra solo a veces o con recordatorios.","Aún no lo demuestra."] : []}))});
+          r = Object.assign(base, {objEv: objEvBase(base), crit: actsSel.map(o=>({n:o.t, a:true, d: T.desc ? ["Lo demuestra siempre, sin que se lo recuerden.","Lo demuestra la mayoría de las veces.","Lo demuestra solo a veces o con recordatorios.","Aún no lo demuestra."] : []}))});
           lista().push(r); guardarKit(); editor(); toast("Instrumento armado con las actitudes elegidas. Puedes editarlo.", 4500); return; }
         if(!fuente.length || B.tipo === "holistica"){ toast(B.tipo === "holistica" ? "La rúbrica holística necesita «Crear automáticamente» activado en Ajustes" : "Sin «Crear automáticamente»: elige indicadores para armar el instrumento", 4500); return; }
-        r = Object.assign(base, {crit: fuente.slice(0, 12).map(x=>({n: T.desc && x.length > 60 ? x.slice(0,58) + "…" : x, d: T.desc ? [`Lo hace de forma completa y autónoma: ${x.charAt(0).toLowerCase() + x.slice(1)}`, `Lo hace con errores menores o apoyo ocasional.`, `Lo hace parcialmente y necesita apoyo constante.`, `Aún no lo logra, incluso con apoyo.`] : []}))
+        r = Object.assign(base, {objEv: objEvBase(base), crit: fuente.slice(0, 12).map(x=>({n: T.desc && x.length > 60 ? x.slice(0,58) + "…" : x, d: T.desc ? [`Lo hace de forma completa y autónoma: ${x.charAt(0).toLowerCase() + x.slice(1)}`, `Lo hace con errores menores o apoyo ocasional.`, `Lo hace parcialmente y necesita apoyo constante.`, `Aún no lo logra, incluso con apoyo.`] : []}))
           .concat(actsSel.map(o=>({n:o.t, a:true, d: T.desc ? ["Lo demuestra siempre, sin que se lo recuerden.","Lo demuestra la mayoría de las veces.","Lo demuestra solo a veces o con recordatorios.","Aún no lo demuestra."] : []})))});
         toast("Instrumento armado con tus indicadores. Puedes editarlo.", 4500);
       } else {
@@ -5535,18 +5546,19 @@ ${elegidos.length ? "Indicadores de evaluación que debe evaluar:\n- " + elegido
 ${actsSel.length ? `Actitudes del programa que también debe evaluar (OA actitudinales oficiales):\n- ${actsSel.map(o=>o.t).join("\n- ")}
 Por cada actitud agrega ${B.tipo === "holistica" ? "su presencia en los descriptores globales" : "1 o 2 " + (T.desc ? "criterios" : "ítems") + " actitudinales observables (por ejemplo «Persiste en la tarea aunque le cueste»), marcados con \"actitud\": true, además de los " + B.n + " de contenido"}.` : ""}`;
         const pide = B.tipo === "rubrica" ? `una rúbrica analítica con ${B.n} criterios observables y 4 niveles: Logrado (4 puntos), Casi logrado (3), En desarrollo (2), No logrado (1). Cada descriptor en una oración concreta y observable, sin usar solo adverbios como "bien" o "mal".
-Responde solo JSON: {"titulo":"...","criterios":[{"nombre":"...","niveles":["logrado","casi logrado","en desarrollo","no logrado"],"actitud":false}]}`
+Responde solo JSON: {"titulo":"...","objetivo_evaluacion":"...","criterios":[{"nombre":"...","niveles":["logrado","casi logrado","en desarrollo","no logrado"],"actitud":false}]}`
           : B.tipo === "holistica" ? `una rúbrica holística: un solo criterio "Desempeño global" con 4 niveles (Logrado 4, Casi logrado 3, En desarrollo 2, No logrado 1). Cada nivel describe en 2 o 3 oraciones observables el desempeño completo.
-Responde solo JSON: {"titulo":"...","criterios":[{"nombre":"Desempeño global","niveles":["logrado","casi logrado","en desarrollo","no logrado"]}]}`
+Responde solo JSON: {"titulo":"...","objetivo_evaluacion":"...","criterios":[{"nombre":"Desempeño global","niveles":["logrado","casi logrado","en desarrollo","no logrado"]}]}`
           : `${B.tipo === "cotejo" ? "una lista de cotejo (se marca Sí o No)" : B.tipo === "escala" ? "una escala de apreciación (se marca Siempre, Generalmente, A veces o Nunca)" : B.tipo === "auto" ? "una pauta de autoevaluación para el estudiante (marca Lo logré, Casi o Aún no)" : "una pauta de coevaluación (marca Siempre, A veces o Nunca)"} con ${B.n} ítems.
 Cada ítem es una sola conducta observable${T.persona ? ", redactada en " + T.persona : ", redactada en presente y tercera persona singular, por ejemplo «Mantiene el equilibrio al saltar en un pie»"}. Sin dos conductas en un mismo ítem, sin negaciones y sin palabras vagas como "bien" o "adecuadamente".
-Responde solo JSON: {"titulo":"...","criterios":[{"nombre":"ítem","actitud":false}]}`;
+Responde solo JSON: {"titulo":"...","objetivo_evaluacion":"...","criterios":[{"nombre":"ítem","actitud":false}]}`;
         try{
           const t = await llamarGemini(`Eres profesor de ${B.asig} en Chile. Crea ${pide}
 Curso: ${B.curso}${B.tarea ? ". Para evaluar: " + B.tarea : ""}. Lenguaje que entienda un estudiante de ${B.curso}.
-${contexto}`, null, {temp:0.4});
+${contexto}
+${OBJ_EV_REGLA}`, null, {temp:0.4});
           const j = extraerJSON(t);
-          r = Object.assign(base, {tit: String(j.titulo || base.tit), crit:(j.criterios||[]).map(x=>Object.assign({n:String(x.nombre||"").trim(), d: T.desc ? (x.niveles||[]).slice(0,4).map(String).concat(["","","",""]).slice(0,4) : []}, x.actitud === true || x.actitud === "true" ? {a:true} : {})).filter(x=>x.n)});
+          r = Object.assign(base, {tit: String(j.titulo || base.tit), objEv: String(j.objetivo_evaluacion || "").trim() || objEvBase(base), crit:(j.criterios||[]).map(x=>Object.assign({n:String(x.nombre||"").trim(), d: T.desc ? (x.niveles||[]).slice(0,4).map(String).concat(["","","",""]).slice(0,4) : []}, x.actitud === true || x.actitud === "true" ? {a:true} : {})).filter(x=>x.n)});
           r.crit.sort((a,b)=> (a.a ? 1 : 0) - (b.a ? 1 : 0));
           if(!r.crit.length) throw new Error("La respuesta no traía ítems. Intenta de nuevo.");
           if(B.tipo === "holistica") r.crit = [Object.assign(r.crit[0], {n:"Desempeño global"})];
@@ -5561,6 +5573,8 @@ ${contexto}`, null, {temp:0.4});
     const T = tipoIns(r), tot = maxIns(r);
     $("#ruEd").innerHTML = `<div class="card"><h2>${T.nom}</h2>
       <label class="campo"><span>Título</span><input class="inp" id="reT" value="${esc(r.tit)}"></label>
+      <label class="campo"><span>Objetivo de evaluación</span><textarea class="inp" id="reObj" rows="3" placeholder="Ej: Evaluar la ejecución del salto…">${esc(r.objEv || "")}</textarea></label>
+      <div class="obj-pie" style="margin:-4px 0 10px"><small>Sale impreso bajo el título del instrumento.</small><button class="btn sec" id="reObjIA" type="button">✨ Proponer</button></div>
       <p class="nota" style="margin:-4px 0 8px">${esc(r.curso)} · ${esc(r.asig)}${r.oa ? " · " + esc(r.oa) : ""} · Puntaje máximo ${tot} · Escala: ${T.niv.map((x,k)=>`${x} (${T.pts[k]})`).join(", ")}</p>
       ${T.desc ? r.crit.map((cr,i)=>`<div class="ru-crit ${cr.a ? "es-act" : ""}" data-i="${i}">${cr.a ? `<em class="tag-act">Actitud</em>` : ""}<div class="ru-cab"><span>${i+1}</span><input class="inp" data-n value="${esc(cr.n)}">${r.tipo === "holistica" ? "" : `<button class="btn-ico" data-q aria-label="Quitar criterio">✕</button>`}</div>
         ${T.niv.map((nv,k)=>`<label class="ru-niv n${k}"><small>${nv} · ${T.pts[k]} pts</small><textarea class="inp" data-d="${k}" rows="${r.tipo === "holistica" ? 4 : 2}">${esc(cr.d[k]||"")}</textarea></label>`).join("")}</div>`).join("")
@@ -5569,8 +5583,21 @@ ${contexto}`, null, {temp:0.4});
       <div class="fila2" style="margin-top:10px"><button class="btn pri" id="rePdf">🖨️ ${r.tipo === "auto" || r.tipo === "coev" ? "Para los estudiantes" : "Instrumento"}</button><button class="btn pri" id="reLista">🖨️ Con la nómina</button></div>
       <p class="nota" style="margin-bottom:0">«Con la nómina» trae a tus estudiantes con una columna por ${T.desc ? "criterio" : "ítem"} para registrar.</p></div>`;
     const guardar = ()=>{ r.t = Date.now(); guardarKit(); };
-    requestAnimationFrame(()=> $$("#ruEd .ins-it textarea").forEach(t=>{ t.style.height = "auto"; t.style.height = t.scrollHeight + 3 + "px"; }));
+    requestAnimationFrame(()=> $$("#ruEd .ins-it textarea, #reObj").forEach(t=>{ t.style.height = "auto"; t.style.height = t.scrollHeight + 3 + "px"; }));
     $("#reT").oninput = e=>{ r.tit = e.target.value; guardar(); };
+    $("#reObj").oninput = e=>{ r.objEv = e.target.value; guardar(); e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + 3 + "px"; };
+    $("#reObjIA").onclick = async ()=>{
+      if(!ajustes.clave){ r.objEv = objEvBase(r) || r.objEv; guardar(); editor(); toast("Objetivo armado desde el OA. Puedes editarlo.", 3500); return; }
+      cargando(true, "Proponiendo objetivo de evaluación…", "");
+      try{ const t = await llamarGemini(`Eres profesor de ${r.asig} en Chile. Redacta el objetivo de evaluación de este instrumento (${tipoIns(r).nom}) para ${r.curso}.
+${r.oa ? `OA (texto oficial): ${r.oa}: ${r.oaTxt}` : ""}${r.tarea ? "\nTarea evaluada: " + r.tarea : ""}
+${tipoIns(r).desc ? "Criterios" : "Indicadores"}: ${r.crit.map(x=>x.n).join("; ")}
+${OBJ_EV_REGLA}
+Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
+        const o = String(extraerJSON(t).objetivo_evaluacion || "").trim(); if(!o) throw new Error("No llegó el objetivo. Intenta de nuevo.");
+        r.objEv = o; guardar(); editor();
+      }catch(e){ toast(esErrorRed(e) ? SIN_RED : e.message, 4500); } finally{ cargando(false); }
+    };
     $$("#ruEd .ru-crit").forEach(div=>{ const cr = r.crit[+div.dataset.i];
       div.querySelector("[data-n]").oninput = e=>{ cr.n = e.target.value; guardar(); if(e.target.tagName === "TEXTAREA"){ e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + 3 + "px"; } };
       div.querySelectorAll("[data-d]").forEach(t=> t.oninput = ()=>{ cr.d[+t.dataset.d] = t.value; guardar(); });
@@ -5580,12 +5607,13 @@ ${contexto}`, null, {temp:0.4});
     $("#rePdf").onclick = async ()=>{
       const NAVY = "#0f3a52", colN = ["#e5f4ec","#eef6e2","#fdf3dc","#fbe9e7"], cab = await cabPDF(r.asig, r.curso);
       const titulo = {text:sinEmoji(r.tit), fontSize:16, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,4]};
-      const oaL = {stack:[r.oa ? {text:`${r.oa}: ${sinEmoji(r.oaTxt)}`, fontSize:9, color:"#555", alignment:"center"} : "", (r.acts||[]).length ? {text:"Actitudes: " + r.acts.map(a=> sinEmoji(a.t)).join(" / "), fontSize:8.5, color:"#5b3fa0", alignment:"center", margin:[0,2,0,0]} : ""], margin:[30,0,30,8]};
+      if(!r.objEv){ r.objEv = objEvBase(r); guardar(); }
+      const oaL = cabIns(r);
       const lineas = {hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(row,node,col)=> row === 0 ? "#e4eef5" : null, paddingTop:()=>5, paddingBottom:()=>5};
       if(T.desc){
         const filaAct = ()=> [{text:"Actitudes", bold:true, colSpan:5, fillColor:"#f3eefb", color:"#5b3fa0"}, "", "", "", ""];
         const body = [[{text:"Criterio", bold:true}].concat(T.niv.map((x,k)=>({text:`${x} (${T.pts[k]})`, bold:true, alignment:"center", fillColor:colN[k]})))]
-          .concat(r.crit.flatMap((cr,i)=> (cr.a && !(r.crit[i-1]||{}).a ? [filaAct()] : []).concat([[{text:sinEmoji(cr.n), bold:true}].concat(cr.d.map(d=>({text:sinEmoji(d), fontSize:9})))])));
+          .concat(r.crit.flatMap((cr,i)=> (cr.a && !(r.crit[i-1]||{}).a ? [filaAct()] : []).concat([[{text:sinEmoji(cr.n), bold:true}].concat(cr.d.map(d=>({text:sinEmoji(d), fontSize:9, alignment:"justify"})))])));
         await hacerPDF({pageOrientation:"landscape", pageMargins:[30,28,30,28], content:[cab, titulo, oaL,
           {table:{headerRows:1, widths:[r.tipo === "holistica" ? 90 : 120,"*","*","*","*"], body}, layout:Object.assign({}, lineas, {fillColor:(row,node,col)=> row === 0 && col === 0 ? "#e4eef5" : null}), fontSize:9.5},
           {columns:[{text:`Puntaje máximo: ${tot} puntos`, bold:true, fontSize:10}, {text:"Puntaje obtenido: ______   Nota: ______", fontSize:10, alignment:"right"}], margin:[0,10,0,0]},
@@ -5595,12 +5623,12 @@ ${contexto}`, null, {temp:0.4});
           : r.tipo === "coev" ? "Mi nombre: ______________________________   Evalúo a: ______________________________"
           : "Nombre del estudiante: ____________________________________   Fecha: __________";
         const body = [[{text:"N°", bold:true}, {text: r.tipo === "auto" ? "Yo…" : "Indicador", bold:true}].concat(T.niv.map((x,k)=>({text:x, bold:true, alignment:"center", fillColor:colN[Math.min(3, k * (T.niv.length === 2 ? 3 : 1))]})))]
-          .concat(r.crit.flatMap((cr,i)=> (cr.a && !(r.crit[i-1]||{}).a ? [[{text:"Indicadores actitudinales", bold:true, colSpan:2 + T.niv.length, fillColor:"#f3eefb", color:"#5b3fa0"}].concat(Array(1 + T.niv.length).fill(""))] : []).concat([[{text:String(i+1), color:"#555"}, sinEmoji(cr.n)].concat(T.niv.map(()=>({text:"", margin:[0,6,0,6]})))])));
+          .concat(r.crit.flatMap((cr,i)=> (cr.a && !(r.crit[i-1]||{}).a ? [[{text:"Indicadores actitudinales", bold:true, colSpan:2 + T.niv.length, fillColor:"#f3eefb", color:"#5b3fa0"}].concat(Array(1 + T.niv.length).fill(""))] : []).concat([[{text:String(i+1), color:"#555"}, {text:sinEmoji(cr.n), alignment:"justify"}].concat(T.niv.map(()=>({text:"", margin:[0,6,0,6]})))])));
         await hacerPDF({pageMargins:[36,30,36,30], content:[cab, titulo, oaL, {text:ident, fontSize:10, margin:[0,4,0,10]},
-          {text: r.tipo === "auto" ? "Marca con una X lo que mejor te describe. Sé honesto: esto te ayuda a mejorar." : r.tipo === "coev" ? "Marca con una X lo que observaste en tu compañero/a. Sé respetuoso y justo." : "Marca con una X el nivel observado en cada indicador.", fontSize:9.5, italics:true, color:"#444", margin:[0,0,0,6]},
+          {text: r.tipo === "auto" ? "Marca con una X lo que mejor te describe. Sé honesto: esto te ayuda a mejorar." : r.tipo === "coev" ? "Marca con una X lo que observaste en tu compañero/a. Sé respetuoso y justo." : "Marca con una X el nivel observado en cada indicador.", fontSize:9.5, italics:true, color:"#444", alignment:"justify", margin:[0,0,0,6]},
           {table:{headerRows:1, widths:[18,"*"].concat(T.niv.map(()=> T.niv.length > 3 ? 66 : 60)), body}, layout:lineas, fontSize:10},
           {columns:[{text:`Puntaje máximo: ${tot} (${T.niv.map((x,k)=>`${x} = ${T.pts[k]}`).join(", ")})`, fontSize:9, color:"#555"}, {text:"Puntaje: ______   Nota: ______", fontSize:10, alignment:"right", bold:true}], margin:[0,10,0,0]},
-          r.tipo === "auto" ? {text:"Lo que más me costó y cómo lo puedo mejorar: _____________________________________________________________________________", fontSize:10, margin:[0,14,0,0], lineHeight:1.8} : ""]}, T.nom + " " + r.tit);
+          r.tipo === "auto" ? {alignment:"justify", text:"Lo que más me costó y cómo lo puedo mejorar: _____________________________________________________________________________", fontSize:10, margin:[0,14,0,0], lineHeight:1.8} : ""]}, T.nom + " " + r.tit);
       }
     };
     $("#reLista").onclick = async ()=>{
@@ -5611,10 +5639,11 @@ ${contexto}`, null, {temp:0.4});
       await hacerPDF({pageOrientation:"landscape", pageMargins:[30,26,30,26], content:[
         {columns:[esc_ ? {image:esc_, width:28} : {text:"", width:0}, {text:lineasEnc({cfg:{asig:r.asig}}).filter(l=>l !== ".").join("  ·  "), fontSize:7.5, margin:[6,9,0,0]}, {text:r.curso, width:"auto", bold:true, fontSize:10, color:"#0f3a52", margin:[0,8,0,0]}]},
         {text:`${T.nom} · ${sinEmoji(r.tit)}`, fontSize:13, bold:true, color:"#0f3a52", alignment:"center", margin:[0,4,0,6]},
+        r.objEv ? {text:[{text:"Objetivo de evaluación: ", bold:true, color:"#0f3a52"}, sinEmoji(r.objEv)], fontSize:8.5, alignment:"justify", margin:[0,0,0,6]} : "",
         {table:{headerRows:1, widths:[18,140].concat(r.crit.map(()=>"*")).concat([44,34]), heights:(i)=> i ? 12 : 0, body:[enc].concat(fil)},
           layout:{hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(row)=> row === 0 ? "#e4eef5" : null, paddingTop:(i)=> i ? 1 : 3, paddingBottom:(i)=> i ? 0.5 : 3}, fontSize:8.5, lineHeight:1},
         {text:`Escala: ${T.niv.map((x,k)=>`${T.pts[k]} = ${x}`).join(" · ")}`, fontSize:8, color:"#555", margin:[0,4,0,0]},
-        T.desc ? "" : {text:"Ítems: " + r.crit.map((cr,i)=>`${i+1}. ${sinEmoji(cr.n)}`).join("   "), fontSize:8, margin:[0,6,0,0]}]}, `${T.nom} con nómina ${r.tit}`);
+        T.desc ? "" : {text:"Ítems: " + r.crit.map((cr,i)=>`${i+1}. ${sinEmoji(cr.n)}`).join("   "), fontSize:8, alignment:"justify", margin:[0,6,0,0]}]}, `${T.nom} con nómina ${r.tit}`);
     };
   };
   pintar();
