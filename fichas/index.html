@@ -1250,7 +1250,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.33.0";
+const VERSION_APP = "2.33.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5207,9 +5207,7 @@ function pintarCobertura(c){
   const pintar = async ()=>{
     const nivel = nivelDeCurso(B.curso);
     let nv = null; try{ const d = await curriculo(B.asig); nv = d && d.niveles[nivel]; }catch(e){}
-    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], ev = evidenciasCob(B.asig, nivel), evI = evidenciasInd(B.asig, nivel);
-    const indsOA = {}; oas.forEach(o=> indsOA[o.c] = indsDeOA(B.asig, nivel, o).map(t=>({t, e:evI[nrmInd(t)] || []})));
-    const totI = oas.reduce((s,o)=> s + indsOA[o.c].length, 0), cubI = oas.reduce((s,o)=> s + indsOA[o.c].filter(x=> x.e.length).length, 0);
+    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], ev = evidenciasCob(B.asig, nivel);
     const est = (o)=>{ const e = ev[numOA(o.c)] || []; return e.some(x=> x.ev) ? "eval" : e.length ? "trab" : "pend"; };
     const cuenta = {pend:0, trab:0, eval:0}; oas.forEach(o=> cuenta[est(o)]++);
     const hechos = cuenta.trab + cuenta.eval, pct = oas.length ? Math.round(hechos * 100 / oas.length) : 0;
@@ -5217,21 +5215,17 @@ function pintarCobertura(c){
     const vis = oas.filter(o=> !B.fil || est(o) === B.fil), ejes = Array.from(new Set(vis.map(o=> o.e || "")));
     const fila = (o)=>{ const e = ev[numOA(o.c)] || [], E = EST_COB[est(o)], ab = abiertos.has(o.c), tipos = {}; e.forEach(x=> tipos[x.k] = (tipos[x.k]||0) + 1);
       const lg = e.filter(x=> x.logro != null).map(x=> x.logro), lgP = lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) : null, man = e.find(x=> x.manual);
-      const IL = indsOA[o.c], iC = IL.filter(x=> x.e.length).length, pendI = IL.filter(x=> !x.e.length).map(x=> x.t);
-      return `<div class="cob-oa ${ab?"ab":""}" data-oa="${esc(o.c)}" style="--c:${E.c}"><div class="cob-cab"><span class="cob-est">${E.n}</span><b>${esc(o.c)}</b>${IL.length ? `<span class="cob-ic" title="Indicadores cubiertos"><i style="width:${Math.round(iC*100/IL.length)}%"></i></span><small class="cob-in">${iC}/${IL.length}</small>` : ""}${lgP != null ? `<span class="cob-lg ${lgP < 60 ? "bajo" : ""}">Logro ${lgP}%</span>` : ""}</div>
+      return `<div class="cob-oa ${ab?"ab":""}" data-oa="${esc(o.c)}" style="--c:${E.c}"><div class="cob-cab"><span class="cob-est">${E.n}</span><b>${esc(o.c)}</b>${lgP != null ? `<span class="cob-lg ${lgP < 60 ? "bajo" : ""}">Logro ${lgP}%</span>` : ""}</div>
         <p class="cob-t">${esc(o.t)}</p>
         ${Object.keys(tipos).length ? `<div class="cob-ev">${Object.entries(tipos).filter(([k])=> k !== "marca").map(([k,n])=>`<span>${ico(ICO_EV[k])}${nomEv(k, n)}</span>`).join("")}</div>` : ""}
-        ${ab ? `<div class="cob-det">${IL.length ? `<div class="cob-ih">Indicadores · ${iC} de ${IL.length} cubiertos</div><ul class="cob-inds">${IL.map((x,k)=>{ const st_ = estInd(x.e), lg = x.e.filter(y=> y.logro != null).map(y=> y.logro), lgI = lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) : null, tipos = Array.from(new Set(x.e.filter(y=> y.k !== "marca").map(y=> NOM_EV[y.k][0]))), man = x.e.find(y=> y.manual);
-            return `<li class="i-${st_}"><button type="button" data-im="${k}" aria-label="Cambiar estado del indicador" title="${EST_COB[st_].n}"></button><span>${esc(x.t)}${tipos.length || lgI != null || man ? `<small>${[tipos.join(", "), lgI != null ? `logro ${lgI}%` : "", man ? (man.manual === "eval" ? "marcado evaluado" : "marcado trabajado") : ""].filter(Boolean).join(" · ")}</small>` : ""}</span></li>`; }).join("")}</ul>
-          <p class="nota" style="margin:0 0 10px">Toca el círculo para marcar a mano: trabajado, evaluado o pendiente.</p>${pendI.length && pendI.length < IL.length + 1 ? `<button class="btn sec full" data-pend="1" style="margin-bottom:10px">✨ Crear guía con los ${pendI.length} indicador${pendI.length === 1 ? "" : "es"} pendiente${pendI.length === 1 ? "" : "s"}</button>` : ""}` : `<p class="nota" style="margin:0 0 8px">Este OA no trae indicadores en el programa. Puedes agregar los tuyos al elegirlo en Crear.</p>`}
-          <div class="cob-ih">Lo que hiciste</div>${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : ""}</li>`).join("")}</ul>` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
+        ${ab ? `<div class="cob-det">${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : ""}</li>`).join("")}</ul>` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
           <div class="cob-acc"><button data-ac="ficha">${ico("file-text")} Guía o ficha</button><button data-ac="prueba">${ico("clipboard-check")} Prueba</button><button data-ac="instrumento">${ico("grid-3x3")} Instrumento</button><button data-ac="actividad">${ico("lightbulb")} Actividades</button></div>
           <div class="cob-man">${man ? `<button data-man="">Quitar mi marca</button>` : `<button data-man="trab">✓ Lo trabajé</button><button data-man="eval">✓ Lo evalué</button>`}</div></div>` : ""}</div>`; };
     c.innerHTML = segCurriculo("cob") + `<div class="cursos" id="cbC">${CURSOS.slice(0,8).map(x=>`<button data-cc="${x}" class="${x===B.curso?"on":""}">${x.split(" ")[0]}</button>`).join("")}</div><div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="cbA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       ${oas.length ? `<div class="cob-res"><div class="anillo" style="--v:${pct}"><b>${pct}%</b><small>cubierto</small></div><div class="cob-num">
         <div style="--c:${EST_COB.eval.c}"><b>${cuenta.eval}</b>evaluados</div><div style="--c:${EST_COB.trab.c}"><b>${cuenta.trab}</b>solo trabajados</div><div style="--c:${EST_COB.pend.c}"><b>${cuenta.pend}</b>pendientes</div>
         ${logroP != null ? `<div style="--c:${logroP < 60 ? "#c2410c" : "#1e8a5f"}"><b>${logroP}%</b>logro promedio</div>` : ""}</div></div>
-        ${totI ? `<div class="cob-ibar"><div><b>Indicadores</b><span>${cubI} de ${totI} cubiertos · ${Math.round(cubI*100/totI)}%</span></div><i><i style="width:${Math.round(cubI*100/totI)}%"></i></i></div>` : ""}` : ""}</div>
+` : ""}</div>
       ${oas.length ? `<div class="chips cob-fil">${[["","Todos " + oas.length],["pend","Pendientes " + cuenta.pend],["trab","Trabajados " + cuenta.trab],["eval","Evaluados " + cuenta.eval]].map(([k,t])=>`<button data-fil="${k}" class="${B.fil===k?"on":""}">${t}</button>`).join("")}</div>
         ${ejes.map(e=>`<div class="card cob-eje">${e ? `<h2>${esc(e)}</h2>` : ""}${vis.filter(o=> (o.e||"") === e).map(fila).join("")}</div>`).join("") || `<p class="nota" style="text-align:center">No hay OA en este filtro.</p>`}
         <button class="btn pri full" id="cbPdf">🖨️ Informe de cobertura</button>
@@ -5246,24 +5240,20 @@ function pintarCobertura(c){
       const cod = box.dataset.oa, o = oas.find(x=> x.c === cod);
       const fi = e.target.closest("[data-fi]"); if(fi){ const f = fichas.find(x=> x.id === fi.dataset.fi); if(f) abrirFicha(f); return; }
       const ac = e.target.closest("[data-ac]"); if(ac){ irConOA(ac.dataset.ac, B.asig, B.curso, o); return; }
-      if(e.target.closest("[data-pend]")){ irConOA("ficha", B.asig, B.curso, o, indsOA[cod].filter(x=> !x.e.length).map(x=> x.t)); return; }
-      const im = e.target.closest("[data-im]"); if(im){ const x = indsOA[cod][+im.dataset.im], L = kitLista("cobertura"), id = `cbi-${B.asig}-${nivel}-${hash(x.t)}`, i = L.findIndex(y=> y.id === id), act = i >= 0 ? L[i].est : "";
-        const sig = act === "" ? (x.e.length ? "eval" : "trab") : act === "trab" ? "eval" : ""; if(i >= 0) L.splice(i, 1);
-        if(sig) L.push({id, t:Date.now(), asig:B.asig, nivel, c:cod, ind:x.t, est:sig}); guardarKit(); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); return; }
       const mn = e.target.closest("[data-man]"); if(mn){ const L = kitLista("cobertura"), id = `cb-${B.asig}-${nivel}-${cod}`, i = L.findIndex(x=> x.id === id);
         if(i >= 0) L.splice(i, 1); if(mn.dataset.man) L.push({id, t:Date.now(), asig:B.asig, nivel, c:cod, est:mn.dataset.man}); guardarKit(); toast(mn.dataset.man ? "Marcado ✓" : "Marca quitada"); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); return; }
       if(e.target.closest(".cob-det")) return;
       abiertos.has(cod) ? abiertos.delete(cod) : abiertos.add(cod); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); });
     const bp = $("#cbPdf"); if(bp) bp.onclick = async ()=>{
-      const NAVY = "#0f3a52", body = [[{text:"OA", bold:true}, {text:"Objetivo de aprendizaje", bold:true}, {text:"Estado", bold:true}, {text:"Evidencias", bold:true}, {text:"Indic.", bold:true}, {text:"Logro", bold:true}]];
+      const NAVY = "#0f3a52", body = [[{text:"OA", bold:true}, {text:"Objetivo de aprendizaje", bold:true}, {text:"Estado", bold:true}, {text:"Evidencias", bold:true}, {text:"Logro", bold:true}]];
       oas.forEach(o=>{ const e = ev[numOA(o.c)] || [], E = EST_COB[est(o)], tipos = {}; e.filter(x=> x.k !== "marca").forEach(x=> tipos[x.k] = (tipos[x.k]||0) + 1);
         const lg = e.filter(x=> x.logro != null).map(x=> x.logro);
-        body.push([{text:o.c, bold:true}, {text:sinEmoji(o.t), alignment:"justify", fontSize:8.5}, {text:E.n, color:E.c, bold:true}, {text: Object.entries(tipos).map(([k,n])=> nomEv(k, n)).join(", ") || (e.length ? "Marcado a mano" : "—"), fontSize:8.5}, {text: indsOA[o.c].length ? `${indsOA[o.c].filter(x=> x.e.length).length} de ${indsOA[o.c].length}` : "—", fontSize:8.5}, lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) + "%" : "—"]); });
+        body.push([{text:o.c, bold:true}, {text:sinEmoji(o.t), alignment:"justify", fontSize:8.5}, {text:E.n, color:E.c, bold:true}, {text: Object.entries(tipos).map(([k,n])=> nomEv(k, n)).join(", ") || (e.length ? "Marcado a mano" : "—"), fontSize:8.5}, lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) + "%" : "—"]); });
       await hacerPDF({pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9.5}, content:[await cabPDF(B.asig, B.curso),
         {text:"Informe de cobertura curricular", fontSize:15, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,2]},
         {text:`${B.curso} · ${new Date().toLocaleDateString("es-CL")}`, alignment:"center", color:"#666", fontSize:10, margin:[0,0,0,8]},
-        {text:`${pct}% de los OA cubiertos: ${cuenta.eval} evaluados, ${cuenta.trab} solo trabajados y ${cuenta.pend} pendientes${totI ? `. Indicadores cubiertos: ${cubI} de ${totI} (${Math.round(cubI*100/totI)}%)` : ""}${logroP != null ? `. Logro promedio en pruebas corregidas: ${logroP}%` : ""}.`, alignment:"justify", margin:[0,0,0,8]},
-        {table:{headerRows:1, widths:[34, "*", 56, 100, 34, 32], body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4}}]}, `Cobertura ${B.asig} ${B.curso}`);
+        {text:`${pct}% de los OA cubiertos: ${cuenta.eval} evaluados, ${cuenta.trab} solo trabajados y ${cuenta.pend} pendientes${logroP != null ? `. Logro promedio en pruebas corregidas: ${logroP}%` : ""}.`, alignment:"justify", margin:[0,0,0,8]},
+        {table:{headerRows:1, widths:[34, "*", 58, 110, 34], body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4}}]}, `Cobertura ${B.asig} ${B.curso}`);
     };
   };
   pintar();
