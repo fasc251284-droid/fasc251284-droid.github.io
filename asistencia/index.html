@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asistencia · Colegio Juan Pablo II</title>
+<meta name="theme-color" content="#0c3550">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Asistencia JP2">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/asistencia/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/asistencia/icon-192.png">
+<style>
+:root{
+  --azul:#1f7fb0; --azul-oscuro:#175f85; --azul-claro:#e4f0f8; --oro:#e0980f; --oro-claro:#fdf3df;
+  --fondo:#eef3f6; --surface:#fff; --surface-2:#f4f8fa; --ink:#102b38; --soft:#536a7a; --line:#d5e0e7;
+  --rojo:#c0392b; --rojo-claro:#fcecea; --verde:#1e8a4c; --verde-claro:#e6f5ec; --duda:#ffe58a;
+  --r:16px; --r-s:10px;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:16px; color:var(--ink); background:var(--fondo);
+  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent}
+button{font:inherit; cursor:pointer}
+input,select,textarea{font:inherit; font-size:16px}
+a{color:var(--azul)}
+
+/* Cabecera */
+.cab{position:sticky; top:0; z-index:20; background:linear-gradient(135deg,var(--azul-oscuro),var(--azul)); color:#fff;
+  padding:calc(env(safe-area-inset-top) + 8px) 14px 10px; border-bottom:3px solid var(--oro); display:flex; align-items:center; gap:10px}
+.cab img{width:40px; height:40px; border-radius:50%; background:#fff; flex:0 0 auto}
+.cab select{flex:1; min-width:0; appearance:none; -webkit-appearance:none; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14);
+  color:#fff; border-radius:999px; padding:9px 34px 9px 16px; font-weight:700; font-size:18px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center}
+.cab select option{color:#000}
+.cab .estado{font-size:12px; opacity:.9; text-align:right; line-height:1.2; max-width:100px}
+.cab .estado b{display:block; font-size:13px}
+.btn-ajustes{border:0; background:rgba(255,255,255,.14); color:#fff; width:44px; height:44px; border-radius:50%; font-size:20px; flex:0 0 auto}
+
+main{padding:14px 14px calc(env(safe-area-inset-bottom) + 96px); max-width:1000px; margin:0 auto}
+.tarjeta{background:var(--surface); border-radius:var(--r); padding:16px; box-shadow:0 1px 3px rgba(16,43,56,.08); margin-bottom:14px}
+h1{font-size:22px; margin:0 0 4px}
+h2{font-size:19px; margin:0 0 4px}
+.sub{color:var(--soft); font-size:15px; margin:0; line-height:1.4}
+.titulo-sec{font-size:15px; font-weight:800; color:var(--soft); letter-spacing:.4px; text-transform:uppercase; margin:18px 4px 8px}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:46px; padding:10px 16px; border-radius:12px;
+  border:1px solid var(--line); background:var(--surface); color:var(--azul-oscuro); font-weight:600; font-size:16px; text-decoration:none}
+.btn.pri{background:var(--azul); border-color:var(--azul); color:#fff}
+.btn.pri:active{background:var(--azul-oscuro)}
+.btn.peligro{color:var(--rojo); border-color:#efc4bf}
+.btn.ancho{width:100%}
+.btn.grande{min-height:56px; font-size:18px; border-radius:14px}
+.btn:disabled{opacity:.5}
+.fila{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.acciones{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:12px 0}
+.enlace{border:0; background:none; color:var(--azul); text-decoration:underline; padding:8px 0; font-size:15px}
+.volver{border:0; background:none; color:var(--azul-oscuro); font-weight:700; font-size:17px; padding:6px 0 10px; min-height:44px}
+
+/* Portada con métricas */
+.portada{background:linear-gradient(135deg,#0f3a52,var(--azul)); color:#fff; border-radius:20px; padding:18px 16px 16px; margin-bottom:12px; box-shadow:0 4px 14px rgba(15,58,82,.25)}
+.portada .eti{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; background:rgba(255,255,255,.16); padding:4px 10px; border-radius:999px}
+.portada h1{font-size:26px; margin:8px 0 2px}
+.portada .sub{color:rgba(255,255,255,.85)}
+.metricas{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px}
+.metrica{border-radius:12px; padding:10px 4px; text-align:center; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18)}
+.metrica b{display:block; font-size:22px; font-variant-numeric:tabular-nums}
+.metrica span{font-size:11px; font-weight:700; letter-spacing:.3px; opacity:.9}
+.metrica.alerta b{color:#ffd27a}
+
+/* Lista de meses */
+.mes{display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:1px solid var(--line); background:var(--surface);
+  border-radius:14px; padding:12px 14px; margin-bottom:8px; min-height:64px; color:var(--ink)}
+.mes .nom{flex:1; min-width:0}
+.mes .nom b{display:block; font-size:17px}
+.mes .nom small{color:var(--soft); font-size:14px}
+.mes .pct{font-family:var(--mono); font-size:19px; font-weight:800; min-width:72px; text-align:right; color:var(--azul-oscuro)}
+.mes.vacio-mes .pct{color:#a9b8c2; font-weight:600}
+.mes .flecha{color:var(--soft); font-size:20px}
+.barrita{height:6px; border-radius:3px; background:var(--surface-2); margin-top:6px; overflow:hidden}
+.barrita i{display:block; height:100%; background:var(--verde); border-radius:3px}
+.barrita i.bajo{background:var(--rojo)}
+.mes .marca-dudas{display:inline-block; margin-left:6px; font-size:12px; font-weight:800; padding:1px 7px; border-radius:999px; background:var(--duda); color:#6b4f00}
+
+/* Tablas */
+.envoltura{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--surface); border-radius:var(--r); box-shadow:0 1px 3px rgba(16,43,56,.08); margin-bottom:12px; max-width:100%}
+table{border-collapse:separate; border-spacing:0; font-size:15px}
+th{background:var(--azul-claro); color:var(--azul-oscuro); font-size:12px; font-weight:800; letter-spacing:.3px; padding:8px 4px; text-align:center; white-space:nowrap}
+td{border-top:1px solid var(--line); text-align:center; background:var(--surface)}
+.izq{text-align:left}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+.col-n{position:sticky; left:0; width:34px; min-width:34px; z-index:2; background:var(--surface); color:var(--soft); font-size:13px}
+.col-nom{position:sticky; left:34px; z-index:2; background:var(--surface); box-shadow:2px 0 0 var(--line); width:128px; min-width:128px; max-width:128px;
+  text-align:left; padding:0 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; font-size:14px}
+th.col-n, th.col-nom{background:var(--azul-claro); z-index:3}
+td.col-nom{cursor:pointer}
+.sin-nom{color:#9aabb6; font-weight:500; font-style:italic}
+td.tot{font-family:var(--mono); font-size:13px; padding:0 6px; white-space:nowrap; color:var(--soft)}
+td.tot b{color:var(--ink); font-size:15px}
+td.pc{font-family:var(--mono); font-weight:800; font-size:14px; padding:0 6px; border-right:2px solid var(--line); white-space:nowrap; color:var(--verde)}
+td.pc.bajo, .bajo{color:var(--rojo)!important}
+th.pc-th{border-right:2px solid var(--line)}
+th.dia{min-width:38px; line-height:1.1; padding:6px 0; cursor:pointer}
+th.dia small{display:block; font-weight:600; opacity:.65; font-size:11px}
+th.dia.finde{background:#ffe9a8; color:#7a5500}
+td.c{padding:0; border-left:1px solid var(--line)}
+.m{display:block; width:38px; height:42px; border:0; background:transparent; font-size:20px; font-weight:900; padding:0; line-height:42px; font-family:var(--mono)}
+.m.si{color:var(--azul-oscuro)}
+.m.no{color:var(--rojo); background:var(--rojo-claro)}
+.m.du{background:var(--duda); color:#6b4f00}
+.m.va{color:#c2ced6; font-weight:400}
+tfoot td{background:var(--surface-2); font-weight:700; border-top:2px solid var(--line); font-size:13px; padding:8px 2px}
+tfoot td.col-n, tfoot td.col-nom{background:var(--surface-2)}
+.anual td{padding:9px 6px; white-space:nowrap}
+.anual td.pm{font-family:var(--mono); font-size:14px; color:var(--soft)}
+.anual td.pa{font-family:var(--mono); font-weight:800; font-size:15px; background:var(--azul-claro); color:var(--verde)}
+.anual th.pa-th{background:var(--azul); color:#fff}
+
+.leyenda{display:flex; flex-wrap:wrap; gap:6px 12px; font-size:14px; color:var(--soft); margin:6px 2px 10px}
+.leyenda span{display:inline-flex; align-items:center; gap:4px}
+.leyenda i{display:inline-block; min-width:24px; height:24px; line-height:24px; text-align:center; border-radius:6px; font-style:normal; font-weight:900; font-family:var(--mono)}
+.aviso{padding:10px 12px; border-radius:var(--r-s); background:#fff7da; border:1px solid #f0d27a; color:#6b4f00; font-size:15px; margin:10px 0 0; line-height:1.4}
+.aviso.error{background:var(--rojo-claro); border-color:#efc4bf; color:#8a2318}
+.aviso.ok{background:var(--verde-claro); border-color:#bde2c8; color:#14532d}
+.vacio{text-align:center; padding:26px 16px}
+.vacio .ico{font-size:40px}
+.nota-pie{font-size:13px; color:var(--soft); margin:4px 4px 12px; line-height:1.4}
+
+/* Barra inferior */
+.barra{position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--surface); border-top:1px solid var(--line);
+  display:flex; padding:6px 8px calc(env(safe-area-inset-bottom) + 6px)}
+.barra button{flex:1; border:0; background:none; color:var(--soft); padding:8px 4px; font-size:13px; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:52px}
+.barra button span{font-size:22px}
+.barra button.on{color:var(--azul)}
+
+/* Modal */
+.velo{position:fixed; inset:0; background:rgba(16,43,56,.45); z-index:50; display:flex; align-items:flex-end; justify-content:center}
+.modal{background:var(--surface); width:100%; max-width:560px; max-height:92vh; overflow:auto; border-radius:22px 22px 0 0;
+  padding:20px 18px calc(env(safe-area-inset-bottom) + 18px)}
+@media (min-width:700px){ .velo{align-items:center} .modal{border-radius:22px} }
+.modal h3{margin:0 0 4px; font-size:20px}
+.campo{width:100%; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); margin-top:8px}
+.campo:focus{border-color:var(--azul); outline:none; box-shadow:0 0 0 3px var(--azul-claro)}
+textarea.campo{min-height:200px; resize:vertical; line-height:1.5}
+label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); margin-top:12px}
+.bloque{padding:12px; border:1px solid var(--line); border-radius:14px; margin-top:10px}
+.fotos{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.foto{position:relative; width:110px; height:84px; border-radius:var(--r-s); overflow:hidden; border:1px solid var(--line); background:var(--surface-2)}
+.foto img{width:100%; height:100%; object-fit:cover; display:block}
+.foto button{position:absolute; top:4px; right:4px; width:30px; height:30px; border-radius:50%; border:0; background:rgba(16,43,56,.75); color:#fff; font-size:18px; padding:0}
+.cargando{height:6px; margin-top:16px; border-radius:3px; background:linear-gradient(90deg,var(--azul-claro) 0%,var(--azul) 50%,var(--azul-claro) 100%);
+  background-size:200% 100%; animation:barra 1.2s linear infinite}
+@keyframes barra{from{background-position:200% 0}to{background-position:0 0}}
+.tabla-det{width:100%; font-size:15px; margin-top:10px}
+.tabla-det td,.tabla-det th{padding:8px 6px}
+.tabla-det td:first-child,.tabla-det th:first-child{text-align:left}
+.faltas{font-size:13px; color:var(--soft); text-align:left!important; white-space:normal!important}
+.descargas{display:grid; gap:8px; margin-top:12px}
+
+/* Ingreso */
+.ingreso{max-width:420px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 40px) 20px 30px; text-align:center}
+.ingreso img{width:96px; height:96px; border-radius:50%}
+.ingreso .tarjeta{text-align:left; margin-top:18px}
+.version{color:var(--soft); font-size:12px; text-align:center; margin-top:18px}
+
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:60; background:#102b38; color:#fff;
+  padding:12px 16px; border-radius:12px; font-size:15px; max-width:92vw; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:12px; align-items:center}
+.toast button{border:1px solid rgba(255,255,255,.4); background:none; color:#fff; border-radius:8px; padding:6px 10px; font-weight:700; min-height:36px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="capa"></div>
+<!-- Selector de fotos fijo en la página: en el iPhone, uno creado al vuelo a veces no avisa cuando se elige la foto. -->
+<input type="file" id="selector-fotos" accept="image/*" multiple style="position:fixed;left:-1000px;top:0;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true">
+<script>
+/* =========================================================
+   Asistencia · Colegio Juan Pablo II
+   Desde la foto de la hoja de asistencia del libro de clases
+   (punto = asiste, x = ausente): días asistidos y porcentaje
+   de cada estudiante por mes y en el año.
+   ========================================================= */
+const VERSION_APP = "1.0.0";
+const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
+/* Misma tabla y cuenta que Evaluaciones EF y Notas JP2, en filas propias ("asist-2026-c4"). */
+const TABLA = "evaluaciones_ef";
+const PRE = "asistjp2:";
+const MIN_PCT = 85;          // asistencia mínima para la promoción (Decreto 67)
+const MAX_FOTOS = 3;
+const MESES = ["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+const MESES_CORTOS = ["", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+const MESES_ESCOLARES = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const DIAS_SEM = ["D", "L", "M", "M", "J", "V", "S"];
+const DIAS_SEM_LARGO = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const CURSOS = Array.from({ length: 8 }, (_, i) => ({ id: "c" + (i + 1), nombre: `${i + 1}° Básico`, nivel: i + 1 }));
+
+/* ---------- Utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const anioEscolar = () => { const d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); };
+const diasDelMes = (anio, mes) => new Date(anio, mes, 0).getDate();
+const diaSemana = (anio, mes, d) => new Date(anio, mes - 1, d).getDay();
+const esFinde = (anio, mes, d) => { const w = diaSemana(anio, mes, d); return w === 0 || w === 6; };
+const fechaHoy = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`; };
+
+/* Marcas guardadas: "." asiste, "x" ausente, "-" sin registro, "?" por revisar (no se distinguía en la foto). */
+function limpiarMarcas(s, largo) {
+  const t = String(s || "").toLowerCase().replace(/[·•●]/g, ".").replace(/[×✕✗✘+]/g, "x").replace(/[^.x?-]/g, "-");
+  return (t + "-".repeat(largo)).slice(0, largo);
+}
+function cuenta(m) {
+  let a = 0, f = 0, p = 0;
+  for (const c of m) { if (c === ".") a++; else if (c === "x") f++; else if (c === "?") p++; }
+  return { a, f, p };
+}
+const pctDe = (a, t) => (t ? (a * 100) / t : null);
+const fmtPct = (v) => (v === null || v === undefined ? "—" : (Math.round(v * 10) / 10).toFixed(1).replace(".", ",") + "%");
+const esBajo = (v) => v !== null && v !== undefined && Math.round(v * 10) / 10 < MIN_PCT;
+
+/* ---------- Datos ---------- */
+function normalizarMes(m) {
+  const dias = (Array.isArray(m && m.dias) ? m.dias : []).map((x) => Math.round(+x)).filter((x) => x >= 1 && x <= 31);
+  const vistos = new Set();
+  const filas = (Array.isArray(m && m.filas) ? m.filas : [])
+    .map((f) => ({ n: Math.round(+(f && f.n)) || 0, m: limpiarMarcas(f && f.m, dias.length) }))
+    .filter((f) => f.n > 0 && !vistos.has(f.n) && vistos.add(f.n))
+    .sort((a, b) => a.n - b.n);
+  return { dias, filas };
+}
+function normalizarDatos(d) {
+  d = d && typeof d === "object" ? d : {};
+  const meses = {};
+  if (d.meses && typeof d.meses === "object") {
+    for (const [k, m] of Object.entries(d.meses)) {
+      const mes = Math.round(+k);
+      if (mes >= 1 && mes <= 12 && m) meses[mes] = normalizarMes(m);
+    }
+  }
+  return { nomina: Array.isArray(d.nomina) ? d.nomina.map((x) => String(x || "").slice(0, 80)) : [], meses };
+}
+
+/* ---------- Estado ---------- */
+const S = {
+  cursoId: lsGet(PRE + "curso", "c1"),
+  anio: lsGet(PRE + "anio", anioEscolar()),
+  datos: null,
+  vista: "meses",          // meses | mes | anual
+  mes: null,
+  sesion: null, verificando: true, sinCuenta: lsGet(PRE + "sinCuenta", false),
+  nominaEval: [],          // nómina del curso tomada de Evaluaciones EF (solo lectura)
+  sync: "ok",
+  error: ""
+};
+const LECTURA = { fotos: [], mes: null, leyendo: false, preparando: false, resultado: null, error: "" };
+let deshacer = null;
+
+const cursoActual = () => CURSOS.find((c) => c.id === S.cursoId) || CURSOS[0];
+const claveDatos = () => `${PRE}datos:${S.anio}:${S.cursoId}`;
+const clavePend = () => `${PRE}pend:${S.anio}:${S.cursoId}`;
+const claveVisto = () => `${PRE}visto:${S.anio}:${S.cursoId}`;
+const idFila = () => `asist-${S.anio}-${S.cursoId}`;
+const nombreDe = (n) => (S.datos.nomina[n - 1] || S.nominaEval[n - 1] || "").trim();
+const mesDe = (mes) => S.datos.meses[mes] || null;
+const conDatos = (M) => !!(M && M.dias.length && M.filas.length);
+
+/* Meses que se muestran: los del año escolar y cualquier otro que tenga registro. */
+const mesesVisibles = () => [...new Set([...MESES_ESCOLARES, ...Object.keys(S.datos.meses).map(Number).filter((m) => conDatos(mesDe(m)))])].sort((a, b) => a - b);
+const mesesConDatos = () => mesesVisibles().filter((m) => conDatos(mesDe(m)));
+
+/* Todos los números de lista que aparecen en algún mes o en la nómina. */
+function numerosLista() {
+  const ns = new Set();
+  Object.values(S.datos.meses).forEach((M) => M.filas.forEach((f) => ns.add(f.n)));
+  S.datos.nomina.forEach((x, i) => { if (x && x.trim()) ns.add(i + 1); });
+  return [...ns].sort((a, b) => a - b);
+}
+function resumenMes(M) {
+  let a = 0, f = 0, p = 0;
+  M.filas.forEach((x) => { const c = cuenta(x.m); a += c.a; f += c.f; p += c.p; });
+  return { a, f, p, pct: pctDe(a, a + f) };
+}
+/* Asistencia de un estudiante: cada mes y el total del año. */
+function anualDe(n) {
+  const porMes = {};
+  let a = 0, f = 0, p = 0;
+  mesesConDatos().forEach((mes) => {
+    const M = mesDe(mes), fila = M.filas.find((x) => x.n === n);
+    if (!fila) return;
+    const c = cuenta(fila.m);
+    if (!c.a && !c.f && !c.p) return;
+    const faltas = M.dias.filter((_, k) => fila.m[k] === "x");
+    porMes[mes] = { ...c, pct: pctDe(c.a, c.a + c.f), faltas };
+    a += c.a; f += c.f; p += c.p;
+  });
+  return { porMes, a, f, p, pct: pctDe(a, a + f) };
+}
+function resumenAnual() {
+  const ests = numerosLista().map((n) => ({ n, nombre: nombreDe(n), ...anualDe(n) }));
+  let a = 0, f = 0, p = 0, dias = 0;
+  mesesConDatos().forEach((m) => { const r = resumenMes(mesDe(m)); a += r.a; f += r.f; p += r.p; dias += mesDe(m).dias.length; });
+  return { ests, a, f, p, dias, pct: pctDe(a, a + f), bajo: ests.filter((e) => esBajo(e.pct)) };
+}
+
+/* ---------- Servidor ---------- */
+let sb = null;
+async function iniciarServidor() {
+  try {
+    const m = await Promise.race([import("https://esm.sh/@supabase/supabase-js@2"),
+      new Promise((_, r) => setTimeout(() => r(new Error("tardó demasiado")), 8000))]);
+    /* Misma llave de sesión que Evaluaciones EF y Notas JP2. */
+    sb = m.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "sb-evalef-auth" } });
+    sb.auth.onAuthStateChange((evento) => { if (evento === "PASSWORD_RECOVERY") setTimeout(pedirClaveNueva, 800); });
+  } catch { sb = null; }
+}
+async function usuario() {
+  if (!sb) return null;
+  try { const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; } catch { return null; }
+}
+function nominaLocalEvaluaciones() {
+  const d = lsGet("evalef:" + S.cursoId, null);
+  return d && Array.isArray(d.roster) ? d.roster.map((x) => String(x || "").trim()) : [];
+}
+async function cargarCurso() {
+  const llave = claveDatos(), pendKey = clavePend(), vistoKey = claveVisto(), fila = idFila(), cursoId = S.cursoId;
+  const local = lsGet(llave, null);
+  S.datos = normalizarDatos(local);
+  S.nominaEval = lsGet(PRE + "nomina:" + cursoId, null) || nominaLocalEvaluaciones();
+  if (S.vista === "mes" && !S.mes) S.vista = "meses";
+  pintar();
+  const u = await usuario();
+  if (!u) return;
+  try {
+    const { data, error } = await sb.from(TABLA).select("contenido, actualizado").eq("user_id", u.id).eq("curso_id", fila).maybeSingle();
+    if (error) throw error;
+    if (llave !== claveDatos()) return;
+    const visto = lsGet(vistoKey, ""), pendiente = lsGet(pendKey, false);
+    if (data && data.contenido && (!pendiente || !local)) {
+      S.datos = normalizarDatos(data.contenido);
+      lsSet(llave, S.datos); lsSet(vistoKey, data.actualizado); lsSet(pendKey, false);
+      S.sync = "ok";
+    } else if (data && pendiente && data.actualizado > visto) avisarConflicto(data);
+    else if (pendiente) subir();
+    else S.sync = "ok";
+  } catch { S.sync = "pendiente"; }
+  /* Nombres del curso desde la nómina de Evaluaciones EF, si existe. */
+  try {
+    const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", cursoId).maybeSingle();
+    const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
+    if (r && r.some(Boolean) && cursoId === S.cursoId) { S.nominaEval = r; lsSet(PRE + "nomina:" + cursoId, r); }
+  } catch {}
+  if (llave === claveDatos()) { pintar.mantenerScroll = true; pintar(); }
+}
+let relojSubida = null;
+function guardar() {
+  lsSet(claveDatos(), S.datos);
+  if (S.sinCuenta || !sb || !S.sesion) { S.sync = "local"; pintarEstado(); return; }
+  lsSet(clavePend(), true);
+  S.sync = "guardando"; pintarEstado();
+  clearTimeout(relojSubida);
+  relojSubida = setTimeout(() => subir(), 1200);
+}
+async function subir(forzar) {
+  const llave = claveDatos(), pendKey = clavePend(), vistoKey = claveVisto(), fila = idFila();
+  const u = await usuario();
+  if (!u) { S.sync = "pendiente"; pintarEstado(); return; }
+  try {
+    if (!forzar) {
+      const { data } = await sb.from(TABLA).select("actualizado").eq("user_id", u.id).eq("curso_id", fila).maybeSingle();
+      const visto = lsGet(vistoKey, "");
+      if (data && data.actualizado && data.actualizado > visto) { avisarConflicto(data); return; }
+    }
+    const sello = new Date().toISOString();
+    const { error } = await sb.from(TABLA).upsert({ user_id: u.id, curso_id: fila, contenido: lsGet(llave, S.datos), actualizado: sello }, { onConflict: "user_id,curso_id" });
+    if (error) throw error;
+    lsSet(vistoKey, sello); lsSet(pendKey, false);
+    if (llave === claveDatos()) { S.sync = "ok"; pintarEstado(); }
+  } catch { S.sync = "pendiente"; pintarEstado(); }
+}
+function avisarConflicto(data) {
+  S.sync = "pendiente"; pintarEstado();
+  avisarConflicto.datos = data;
+  modal(`<h3>Hay cambios en otro equipo</h3>
+    <p class="sub" style="margin:6px 0 14px">La asistencia de ${esc(cursoActual().nombre)} se modificó en otro equipo después de la última vez que este la vio. ¿Cuál quieres conservar?</p>
+    <div class="fila"><button class="btn pri" data-a="conflicto-servidor">La del otro equipo</button>
+    <button class="btn" data-a="conflicto-local">La de este equipo</button></div>`);
+}
+window.addEventListener("online", () => { if (S.datos && lsGet(clavePend(), false)) subir(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.datos && lsGet(clavePend(), false)) subir(); });
+
+/* ---------- Gemini ---------- */
+/* Usa la misma clave gratuita que ya está puesta en Notas JP2, Evaluaciones EF o Fichas JP2. */
+function claveGemini() {
+  for (const k of [PRE + "gemini", "notasjp2:gemini"]) { const v = String(lsGet(k, "") || "").trim(); if (v) return v; }
+  const deEval = String(localStorage.getItem("evalef:gemini") || "").replace(/^"|"$/g, "").trim();
+  if (deEval) return deEval;
+  try { return String(JSON.parse(localStorage.getItem("fichasjp2_ajustes") || "{}").clave || "").trim(); } catch { return ""; }
+}
+/* Google retira modelos seguido: se le pregunta qué modelos Flash hay y se usa el más nuevo. */
+const RESPALDO_GEMINI = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash"];
+async function modelosGemini(clave) {
+  const guardarEn = PRE + "modelos";
+  try { const g = JSON.parse(localStorage.getItem(guardarEn) || "null"); if (g && Date.now() - g.t < 86400000 && g.lista && g.lista.length) return g.lista.concat(RESPALDO_GEMINI.filter((m) => !g.lista.includes(m))); } catch {}
+  let lista = [];
+  try {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": clave } });
+    if (r.ok) {
+      const j = await r.json();
+      const ver = (n) => { const m = n.match(/^gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+      lista = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+        .map((m) => String(m.name || "").replace(/^models\//, ""))
+        .filter((n) => /^gemini-[\d.]+-(pro|flash)/.test(n) && !/(lite|image|tts|audio|live|embed|thinking|exp|8b|computer|robotics|customtools)/.test(n))
+        .sort((a, b) => (/-flash/.test(b) - /-flash/.test(a)) || ver(b) - ver(a) || (/preview/.test(a) - /preview/.test(b)) || a.length - b.length)
+        .slice(0, 5);
+      if (lista.length) localStorage.setItem(guardarEn, JSON.stringify({ t: Date.now(), lista }));
+    }
+  } catch {}
+  return lista.concat(RESPALDO_GEMINI.filter((m) => !lista.includes(m)));
+}
+const modelosSugeridos = (msg) => [...String(msg).matchAll(/models\/(gemini-[\w.-]+?)(?=[\s,;)]|\.\s|\.?$)/g)].map((m) => m[1]);
+const modeloNoSirve = (status, msg) => status === 404 || status === 429 || status >= 500 ||
+  /not found|not supported|no longer available|deprecated|retired|overloaded|quota/i.test(msg);
+
+/* Luz pareja en la foto (sombras, reflejos) y tinta más oscura, para que cada punto y cada x se vean nítidos. */
+function realzarFoto(canvas) {
+  try {
+    const W = canvas.width, H = canvas.height;
+    const k = 1 / 12, w = Math.max(8, Math.round(W * k)), h = Math.max(8, Math.round(H * k));
+    const chico = document.createElement("canvas"); chico.width = w; chico.height = h;
+    const cc = chico.getContext("2d"); cc.drawImage(canvas, 0, 0, w, h);
+    const max = document.createElement("canvas"); max.width = w; max.height = h;
+    const cm = max.getContext("2d"); cm.drawImage(chico, 0, 0);
+    cm.globalCompositeOperation = "lighten";
+    for (const [dx, dy] of [[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -2], [2, 2], [-2, 2], [2, -2]]) cm.drawImage(chico, dx, dy);
+    cm.globalCompositeOperation = "source-over";
+    const fondo = document.createElement("canvas"); fondo.width = W; fondo.height = H;
+    const cf = fondo.getContext("2d"); cf.imageSmoothingEnabled = true; cf.imageSmoothingQuality = "high";
+    cf.filter = "blur(2px)"; cf.drawImage(max, 0, 0, W, H); cf.filter = "none";
+    chico.width = chico.height = max.width = max.height = 0;
+    const ctx = canvas.getContext("2d");
+    const paso = Math.max(64, Math.floor(4e6 / W));
+    const curva = new Uint8ClampedArray(256);
+    for (let v = 0; v < 256; v++) curva[v] = Math.round(255 * Math.pow(v / 255, 2.3));
+    for (let y0 = 0; y0 < H; y0 += paso) {
+      const hh = Math.min(paso, H - y0);
+      const img = ctx.getImageData(0, y0, W, hh), f = cf.getImageData(0, y0, W, hh).data, d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const L = 0.3 * f[i] + 0.59 * f[i + 1] + 0.11 * f[i + 2];
+        const t = L <= 100 ? 0 : L >= 160 ? 1 : (L - 100) / 60;
+        if (!t) continue;
+        for (let c = 0; c < 3; c++) {
+          const v = curva[Math.min(255, Math.round((d[i + c] * 255) / Math.max(40, f[i + c])))];
+          d[i + c] = t === 1 ? v : Math.round(d[i + c] + (v - d[i + c]) * t);
+        }
+      }
+      ctx.putImageData(img, 0, y0);
+    }
+    fondo.width = fondo.height = 0;
+  } catch { /* si algo falla, la foto queda como estaba */ }
+  return canvas;
+}
+/* Foto completa y dos acercamientos que se traslapan un poco (izquierda/derecha si la
+   foto es apaisada, arriba/abajo si es vertical): así cada marca se ve más grande. */
+function fotoParaLeer(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const k0 = Math.min(1, 3200 / Math.max(img.naturalWidth, img.naturalHeight));
+        const base = document.createElement("canvas");
+        base.width = Math.round(img.naturalWidth * k0); base.height = Math.round(img.naturalHeight * k0);
+        base.getContext("2d").drawImage(img, 0, 0, base.width, base.height);
+        URL.revokeObjectURL(url); img.src = "";
+        realzarFoto(base);
+        const W = base.width, H = base.height;
+        const recorte = (x0, x1, y0, y1, max, q) => {
+          const sx = Math.round(W * x0), sw = Math.round(W * (x1 - x0)), sy = Math.round(H * y0), sh = Math.round(H * (y1 - y0));
+          const k = Math.min(1, max / Math.max(sw, sh));
+          const c = document.createElement("canvas");
+          c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+          c.getContext("2d").drawImage(base, sx, sy, sw, sh, 0, 0, c.width, c.height);
+          const d = c.toDataURL("image/jpeg", q);
+          c.width = c.height = 0;
+          if (d.length < 1000) throw new Error("vacía");
+          return d;
+        };
+        const apaisada = W >= H;
+        const completa = recorte(0, 1, 0, 1, 2400, 0.88);
+        const trozos = (apaisada ? [recorte(0, 0.56, 0, 1, 2400, 0.9), recorte(0.44, 1, 0, 1, 2400, 0.9)]
+          : [recorte(0, 1, 0, 0.56, 2400, 0.9), recorte(0, 1, 0.44, 1, 2400, 0.9)]).map((d) => d.split(",")[1]);
+        const vista = recorte(0, 1, 0, 1, 360, 0.7);
+        base.width = base.height = 0;
+        res({ data: completa.split(",")[1], trozos, vista, apaisada });
+      } catch { rej(new Error("El teléfono no alcanzó a preparar la foto. Ciérrala y elígela de nuevo.")); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No se pudo abrir la foto.")); };
+    img.src = url;
+  });
+}
+function instruccion(mes, nFotos) {
+  const nomina = numerosNomina().map((n) => `${n}. ${nombreDe(n)}`);
+  const varias = nFotos > 1;
+  return `Transcribe la hoja de ASISTENCIA de un libro de clases chileno (${cursoActual().nombre}, mes de ${MESES[mes]} de ${S.anio}) que aparece en ${varias ? "las fotos adjuntas (son partes del mismo mes y del mismo curso: combínalas en una sola tabla; un mismo estudiante se reconoce por su número de lista)" : "la foto adjunta"}.
+
+En esta hoja cada fila es un estudiante (número de lista y, a veces, su nombre) y cada columna es un día del mes, con el número del día en el encabezado. En cada casilla, un PUNTO significa que el estudiante asistió y una X (o cruz) que estuvo ausente.
+
+Reglas:
+- "mes": el número del mes escrito en la hoja (3 = marzo … 12 = diciembre). Si no está escrito, null.
+- "dias": el número de día de cada columna que tenga al menos una marca, en orden de izquierda a derecha, tal como está escrito en el encabezado. No incluyas columnas totalmente vacías ni columnas de totales, resúmenes, porcentajes u observaciones.
+- "filas": TODAS las filas de estudiantes, en el orden de la hoja.
+  · "n": número de lista de la fila. Si no se ve, usa su posición (1, 2, 3…).
+  · "nombre": el nombre como aparece en la hoja; si la hoja no trae nombres, "".${nomina.length ? " Si reconoces al estudiante en la nómina de abajo, escríbelo exactamente como está en la nómina." : ""}
+  · "marcas": un texto con exactamente UN carácter por cada día de "dias", en el mismo orden:
+      "." = punto (asistió)
+      "x" = x o cruz (ausente)
+      "-" = casilla vacía, tachada, con raya o sin registro (por ejemplo, un estudiante que aún no llegaba al curso o que ya se retiró)
+      "?" = hay una marca pero no se distingue con seguridad si es punto o x
+- NO adivines. Si dudas aunque sea un poco entre punto y x, escribe "?": el profesor la revisará con el libro. Es mejor marcar de más que equivocarse.
+- Sigue cada fila con la vista a lo largo de su línea, desde el número de lista hasta el último día, sin pasarte a la fila de arriba o de abajo. Cuenta las casillas para que cada marca quede en la columna de su día.
+- Una fila tachada o sin marcas se escribe con todas sus marcas "-".
+- Vienen acercamientos de la misma hoja (${"mitad izquierda y mitad derecha, o mitad de arriba y mitad de abajo"}): úsalos para ver cada marca en grande, pero no repitas filas ni columnas. En los acercamientos, cada fila está a la misma altura que en la foto completa.
+
+Responde SOLO con este JSON, sin texto antes ni después:
+{"mes":${mes},"dias":[2,3,4],"filas":[{"n":1,"nombre":"","marcas":".x."}]}${nomina.length ? `
+
+Nómina del curso:
+${nomina.join("\n")}` : ""}`;
+}
+const numerosNomina = () => { const out = []; const max = Math.max(S.datos.nomina.length, S.nominaEval.length); for (let n = 1; n <= max; n++) if (nombreDe(n)) out.push(n); return out; };
+function imagenesLectura(fotos) {
+  const out = [];
+  fotos.forEach((f, i) => {
+    const t = fotos.length > 1 ? `Foto ${i + 1}` : "Foto";
+    out.push({ etiqueta: `${t} completa:`, data: f.data });
+    if (fotos.length <= 2) {
+      const [a, b] = f.apaisada ? ["mitad izquierda", "mitad derecha"] : ["mitad de arriba", "mitad de abajo"];
+      out.push({ etiqueta: `${t}, acercamiento de la ${a}:`, data: f.trozos[0] });
+      out.push({ etiqueta: `${t}, acercamiento de la ${b}:`, data: f.trozos[1] });
+    }
+  });
+  return out;
+}
+const sinResolucion = new Set();
+const sinPensar = new Set();
+function partesLectura(texto, fotos, modelo) {
+  const alta = /^gemini-([3-9]|\d{2})/.test(modelo) && !sinResolucion.has(modelo);
+  const img = (data) => Object.assign({ inline_data: { mime_type: "image/jpeg", data } }, alta ? { media_resolution: { level: "MEDIA_RESOLUTION_HIGH" } } : {});
+  return [{ text: texto }, ...imagenesLectura(fotos).flatMap((x) => [{ text: x.etiqueta }, img(x.data)])];
+}
+async function leerConGemini(texto, fotos) {
+  const clave = claveGemini();
+  const cuerpoPara = (m) => JSON.stringify({ contents: [{ role: "user", parts: partesLectura(texto, fotos, m) }],
+    generationConfig: Object.assign({ responseMimeType: "application/json" },
+      /^gemini-([3-9]|\d{2})/.test(m) && !sinPensar.has(m) ? { thinkingConfig: { thinkingLevel: "low" } } : {}) });
+  let ultimo = "", ultimoEstado = 0;
+  const todos = await modelosGemini(clave);
+  let sinCupo = {}; try { sinCupo = JSON.parse(localStorage.getItem(PRE + "sincupo") || "{}"); } catch {}
+  const ahora = Date.now();
+  const cola = todos.filter((m) => !(sinCupo[m] && ahora - sinCupo[m] < 6 * 3600000));
+  if (!cola.length) cola.push(...todos);
+  const probados = new Set();
+  while (cola.length && probados.size < 7) {
+    const m = cola.shift();
+    if (probados.has(m)) continue;
+    probados.add(m);
+    const ctl = new AbortController(); const reloj = setTimeout(() => ctl.abort(), 180000);
+    let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,
+        { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": clave }, body: cuerpoPara(m), signal: ctl.signal });
+    } catch (e) {
+      clearTimeout(reloj);
+      throw new Error(e && e.name === "AbortError" ? "La lectura tardó demasiado. Prueba con una foto más cercana." : "Sin conexión a internet.");
+    }
+    clearTimeout(reloj);
+    if (r.ok) {
+      const j = await r.json();
+      const p = ((((j.candidates || [])[0] || {}).content || {}).parts || []).filter((x) => !x.thought).map((x) => x.text || "").join("");
+      if (!p) throw new Error("No se obtuvo respuesta. Intenta de nuevo.");
+      return p;
+    }
+    let msg = ""; try { msg = ((await r.json()).error || {}).message || ""; } catch {}
+    if ((r.status === 400 && /api key/i.test(msg)) || r.status === 401) throw new Error("La clave de Gemini no funcionó. Revisa que esté completa o crea una nueva, y cámbiala en Ajustes.");
+    if (r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
+    if (r.status === 400 && /thinking/i.test(msg) && !sinPensar.has(m)) { sinPensar.add(m); probados.delete(m); cola.unshift(m); continue; }
+    if (r.status === 400 && /media_resolution|mediaResolution|Unknown name/i.test(msg) && !sinResolucion.has(m)) { sinResolucion.add(m); probados.delete(m); cola.unshift(m); continue; }
+    ultimo = msg || "Error " + r.status; ultimoEstado = r.status;
+    if (modeloNoSirve(r.status, msg)) {
+      if (r.status === 429) { sinCupo[m] = Date.now(); try { localStorage.setItem(PRE + "sincupo", JSON.stringify(sinCupo)); } catch {} }
+      else localStorage.removeItem(PRE + "modelos");
+      cola.unshift(...modelosSugeridos(msg).filter((x) => !probados.has(x)));
+      continue;
+    }
+    throw new Error(ultimo);
+  }
+  if (ultimoEstado === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
+  throw new Error("No se pudo leer la foto: Google no tiene un modelo disponible para esta clave en este momento. Intenta de nuevo más tarde. (" + ultimo + ")");
+}
+function jsonDeRespuesta(txt) {
+  let t = String(txt || "").replace(/```(?:json)?/gi, "").trim();
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("No encontré la tabla en la respuesta. Copia la respuesta completa.");
+  t = t.slice(a, b + 1).replace(/[“”]/g, '"');
+  try { return JSON.parse(t); }
+  catch { try { return JSON.parse(t.replace(/,\s*([}\]])/g, "$1")); } catch { throw new Error("La respuesta no se pudo leer como tabla. Intenta de nuevo."); } }
+}
+/* Respuesta → mes: días repetidos (dos fotos del mismo mes) se juntan, las columnas
+   sin ninguna marca se quitan y los días quedan en orden. */
+function lecturaDesdeJSON(j, mesElegido) {
+  const diasCrudos = (Array.isArray(j.dias) ? j.dias : []).map((x) => Math.round(+x));
+  const filasCrudas = (Array.isArray(j.filas) ? j.filas : []).filter((f) => f && typeof f === "object");
+  if (!diasCrudos.length || !filasCrudas.length) throw new Error("No se encontraron marcas de asistencia en la foto. Prueba con una foto más derecha y con más luz.");
+  const mesHoja = Math.round(+j.mes);
+  const mes = mesHoja >= 1 && mesHoja <= 12 ? mesHoja : mesElegido;
+  const tope = diasDelMes(S.anio, mes);
+  const porN = new Map();
+  const nombres = {};
+  filasCrudas.forEach((f, i) => {
+    const n = Math.round(+f.n) || i + 1;
+    const marcas = Array.isArray(f.marcas) ? f.marcas.join("") : f.marcas;
+    const m = limpiarMarcas(marcas, diasCrudos.length);
+    if (f.nombre && String(f.nombre).trim()) nombres[n] = String(f.nombre).trim().slice(0, 80);
+    if (!porN.has(n)) porN.set(n, m.split(""));
+    else { const prev = porN.get(n); m.split("").forEach((c, k) => { if (c !== "-") prev[k] = c; }); }
+  });
+  const dias = [...new Set(diasCrudos.filter((d) => d >= 1 && d <= tope))].sort((a, b) => a - b);
+  const filas = [...porN.entries()].sort((a, b) => a[0] - b[0]).map(([n, arr]) => ({
+    n, m: dias.map((d) => { let c = "-"; diasCrudos.forEach((dd, k) => { if (dd === d && arr[k] && arr[k] !== "-") c = arr[k]; }); return c; }).join("") }));
+  /* Fuera las columnas en que nadie tiene marca. */
+  const usados = dias.map((_, k) => filas.some((f) => f.m[k] !== "-"));
+  const M = { dias: dias.filter((_, k) => usados[k]), filas: filas.map((f) => ({ n: f.n, m: [...f.m].filter((_, k) => usados[k]).join("") })) };
+  if (!M.dias.length) throw new Error("No se encontraron marcas de asistencia en la foto. Prueba con una foto más derecha y con más luz.");
+  const fuera = diasCrudos.filter((d) => !(d >= 1 && d <= tope));
+  return { mes, mesHoja: mesHoja >= 1 && mesHoja <= 12 ? mesHoja : null, M, nombres, fuera };
+}
+/* Junta un mes ya guardado con una lectura nueva: los días nuevos se agregan y en
+   los días repetidos manda la lectura nueva (salvo casillas que vienen vacías). */
+function combinar(viejo, nuevo) {
+  const dias = [...new Set([...viejo.dias, ...nuevo.dias])].sort((a, b) => a - b);
+  const ns = [...new Set([...viejo.filas.map((f) => f.n), ...nuevo.filas.map((f) => f.n)])].sort((a, b) => a - b);
+  const marca = (M, n, d) => { const f = M.filas.find((x) => x.n === n), k = M.dias.indexOf(d); return f && k >= 0 ? f.m[k] : null; };
+  return { dias, filas: ns.map((n) => ({ n, m: dias.map((d) => { const b = marca(nuevo, n, d); if (b && b !== "-") return b; return marca(viejo, n, d) || b || "-"; }).join("") })) };
+}
+
+/* ---------- Pintar ---------- */
+function pintarEstado() {
+  const e = $("#estado");
+  if (!e) return;
+  const t = { ok: ["Guardado", "en todos tus equipos"], guardando: ["Guardando…", ""], pendiente: ["Sin subir", "se sube con señal"], local: ["Solo aquí", "sin cuenta"] }[S.sync] || ["", ""];
+  e.innerHTML = `<b>${t[0]}</b>${t[1]}`;
+}
+function pintar() {
+  if (S.verificando) { $("#app").innerHTML = `<div class="ingreso"><img src="icon-192.png" alt=""><p class="sub">Cargando…</p></div>`; return; }
+  if (!S.sesion && !S.sinCuenta) { pintarIngreso(); return; }
+  const y = window.scrollY;
+  const env = document.querySelector(".envoltura"), x = env ? env.scrollLeft : 0;
+  const cuerpo = S.vista === "mes" && S.mes ? vistaMes() : S.vista === "anual" ? vistaAnual() : vistaMeses();
+  $("#app").innerHTML = `
+  <header class="cab">
+    <img src="icon-192.png" alt="Colegio Juan Pablo II">
+    <select id="sel-curso" aria-label="Curso">${CURSOS.map((c) => `<option value="${c.id}"${c.id === S.cursoId ? " selected" : ""}>${c.nombre}</option>`).join("")}</select>
+    <div class="estado" id="estado"></div>
+    <button class="btn-ajustes" data-a="ajustes" aria-label="Ajustes">⚙︎</button>
+  </header>
+  <main>${cuerpo}</main>
+  <nav class="barra">
+    <button class="${S.vista !== "anual" ? "on" : ""}" data-a="ir" data-v="meses"><span>🗓️</span>Meses</button>
+    <button data-a="leer-abrir"><span>📷</span>Leer foto</button>
+    <button class="${S.vista === "anual" ? "on" : ""}" data-a="ir" data-v="anual"><span>📊</span>Año</button>
+  </nav>`;
+  pintarEstado();
+  if (pintar.mantenerScroll) { window.scrollTo(0, y); const e2 = document.querySelector(".envoltura"); if (e2) e2.scrollLeft = x; }
+  pintar.mantenerScroll = false;
+}
+function pintarIngreso() {
+  $("#app").innerHTML = `
+  <div class="ingreso">
+    <img src="icon-512.png" alt="Colegio Juan Pablo II">
+    <h1 style="margin-top:12px">Asistencia</h1>
+    <p class="sub">Días asistidos y porcentajes de cada estudiante, desde la foto del libro de clases.</p>
+    <div class="tarjeta">
+      <p class="sub" style="margin-bottom:6px">Entra con la misma cuenta de Evaluaciones EF.</p>
+      <label class="lbl" for="correo">Correo</label>
+      <input class="campo" id="correo" type="email" autocomplete="username" autocapitalize="off" value="${esc(lsGet(PRE + "correo", "") || lsGet("notasjp2:correo", ""))}">
+      <label class="lbl" for="clave">Contraseña</label>
+      <input class="campo" id="clave" type="password" autocomplete="current-password">
+      ${S.error ? `<div class="aviso error">${esc(S.error)}</div>` : ""}
+      <button class="btn pri ancho" style="margin-top:14px" data-a="entrar">Entrar</button>
+      <button class="enlace" style="display:block;margin:8px auto 0" data-a="olvide">Olvidé mi contraseña</button>
+      <button class="enlace" style="display:block;margin:0 auto" data-a="sin-cuenta">Usar solo en este equipo</button>
+    </div>
+    <p class="version">Versión ${VERSION_APP}</p>
+  </div>`;
+}
+function metricas(pct, dias, bajo) {
+  return `<div class="metricas">
+      <div class="metrica"><b>${fmtPct(pct)}</b><span>ASISTENCIA</span></div>
+      <div class="metrica"><b>${dias}</b><span>DÍAS CON CLASES</span></div>
+      <div class="metrica${bajo ? " alerta" : ""}"><b>${bajo}</b><span>BAJO ${MIN_PCT}%</span></div>
+    </div>`;
+}
+function vistaMeses() {
+  const R = resumenAnual();
+  const lista = mesesVisibles().map((mes) => {
+    const M = mesDe(mes);
+    if (!conDatos(M)) return `<button class="mes vacio-mes" data-a="abrir-mes" data-m="${mes}">
+      <div class="nom"><b>${MESES[mes]}</b><small>Sin registro · toca para leer la foto</small></div><div class="pct">—</div><span class="flecha">›</span></button>`;
+    const r = resumenMes(M);
+    return `<button class="mes" data-a="abrir-mes" data-m="${mes}">
+      <div class="nom"><b>${MESES[mes]}${r.p ? `<span class="marca-dudas">${r.p} por revisar</span>` : ""}</b>
+        <small>${M.dias.length} ${M.dias.length === 1 ? "día" : "días"} con clases · ${M.filas.length} estudiantes</small>
+        <div class="barrita"><i class="${esBajo(r.pct) ? "bajo" : ""}" style="width:${Math.max(0, Math.min(100, r.pct || 0)).toFixed(1)}%"></i></div></div>
+      <div class="pct${esBajo(r.pct) ? " bajo" : ""}">${fmtPct(r.pct)}</div><span class="flecha">›</span></button>`;
+  }).join("");
+  return `
+  <div class="portada">
+    <span class="eti">Asistencia ${S.anio}</span>
+    <h1>${cursoActual().nombre}</h1>
+    <p class="sub">${R.dias ? `Promedio del curso en ${mesesConDatos().length} ${mesesConDatos().length === 1 ? "mes" : "meses"}` : "Lee la foto de la hoja de asistencia de cada mes"}</p>
+    ${metricas(R.pct, R.dias, R.bajo.length)}
+  </div>
+  <button class="btn pri ancho grande" data-a="leer-abrir">📷 Leer foto del libro</button>
+  <h2 class="titulo-sec">Meses</h2>
+  ${lista}
+  <p class="version">Versión ${VERSION_APP}</p>`;
+}
+const simbolo = (c) => (c === "." ? "•" : c === "x" ? "x" : c === "?" ? "?" : "–");
+const claseMarca = (c) => (c === "." ? "si" : c === "x" ? "no" : c === "?" ? "du" : "va");
+function vistaMes() {
+  const mes = S.mes, M = mesDe(mes);
+  const cab = `<button class="volver" data-a="ir" data-v="meses">‹ Meses</button>`;
+  if (!conDatos(M)) {
+    return `${cab}
+    <div class="tarjeta vacio">
+      <div class="ico">🗓️</div>
+      <h2>${MESES[mes]} ${S.anio}</h2>
+      <p class="sub" style="margin:6px 0 16px">Todavía no hay asistencia de este mes.</p>
+      <button class="btn pri ancho grande" data-a="leer-abrir">📷 Leer foto de ${MESES[mes].toLowerCase()}</button>
+      <button class="btn ancho" style="margin-top:8px" data-a="mes-a-mano">✍️ Escribir a mano</button>
+    </div>`;
+  }
+  const r = resumenMes(M);
+  const dias = M.dias;
+  return `${cab}
+  <div class="portada">
+    <span class="eti">${cursoActual().nombre}</span>
+    <h1>${MESES[mes]} ${S.anio}</h1>
+    ${metricas(r.pct, dias.length, M.filas.filter((f) => { const c = cuenta(f.m); return esBajo(pctDe(c.a, c.a + c.f)); }).length)}
+  </div>
+  ${r.p ? `<div class="aviso" id="aviso-dudas"><b>${r.p} ${r.p === 1 ? "casilla" : "casillas"} por revisar</b> (en amarillo): en la foto no se distinguía si era punto o x. Míralas en el libro y tócalas para dejarlas bien. No se cuentan hasta que las revises.</div>` : ""}
+  <div class="leyenda">
+    <span><i class="m si" style="width:24px;height:24px;line-height:24px;font-size:16px">•</i>asiste</span>
+    <span><i class="m no" style="width:24px;height:24px;line-height:24px;font-size:16px">x</i>ausente</span>
+    <span><i class="m va" style="width:24px;height:24px;line-height:24px;font-size:16px;border:1px solid var(--line)">–</i>sin registro</span>
+    <span><i class="m du" style="width:24px;height:24px;line-height:24px;font-size:16px">?</i>revisar</span>
+  </div>
+  <p class="nota-pie" style="margin-top:0">Toca una casilla para cambiarla: • → x → – . Toca el día para cambiarlo o quitarlo, y el nombre para corregirlo.</p>
+  <div class="envoltura">
+    <table class="grilla">
+      <thead><tr>
+        <th class="col-n">N°</th><th class="col-nom">Estudiante</th><th>Asistió</th><th class="pc-th">%</th>
+        ${dias.map((d, k) => `<th class="dia${esFinde(S.anio, mes, d) ? " finde" : ""}" data-a="dia" data-k="${k}">${d}<small>${DIAS_SEM[diaSemana(S.anio, mes, d)]}</small></th>`).join("")}
+      </tr></thead>
+      <tbody>${M.filas.map((f, i) => filaMesHTML(f, i)).join("")}</tbody>
+      <tfoot><tr>
+        <td class="col-n"></td><td class="col-nom">Curso</td><td class="tot" id="pie-tot">${r.a}/${r.a + r.f}</td><td class="pc${esBajo(r.pct) ? " bajo" : ""}" id="pie-pct">${fmtPct(r.pct)}</td>
+        ${dias.map((_, k) => `<td class="mono" id="pie-${k}">${presentesDia(M, k)}</td>`).join("")}
+      </tr></tfoot>
+    </table>
+  </div>
+  <p class="nota-pie">“Asistió”: días asistidos / días con registro. Abajo, cuántos asistieron cada día. En rojo, bajo ${MIN_PCT}%.</p>
+  <div class="acciones">
+    <button class="btn" data-a="leer-abrir">📷 Leer otra foto</button>
+    <button class="btn" data-a="descargas">⬇️ Descargar</button>
+    <button class="btn" data-a="agregar-dia">➕ Agregar día</button>
+    <button class="btn" data-a="agregar-est">👤 Agregar estudiante</button>
+  </div>
+  <button class="btn peligro ancho" data-a="borrar-mes">Borrar la asistencia de ${MESES[mes].toLowerCase()}</button>`;
+}
+const presentesDia = (M, k) => M.filas.filter((f) => f.m[k] === ".").length;
+function filaMesHTML(f, i) {
+  const c = cuenta(f.m), p = pctDe(c.a, c.a + c.f), nom = nombreDe(f.n);
+  return `<tr>
+    <td class="col-n">${f.n}</td>
+    <td class="col-nom" data-a="nombre" data-n="${f.n}">${nom ? esc(nom) : `<span class="sin-nom">Sin nombre</span>`}</td>
+    <td class="tot" id="t-${i}"><b>${c.a}</b>/${c.a + c.f}</td>
+    <td class="pc${esBajo(p) ? " bajo" : ""}" id="p-${i}">${fmtPct(p)}</td>
+    ${[...f.m].map((ch, k) => `<td class="c"><button class="m ${claseMarca(ch)}" data-a="marca" data-i="${i}" data-k="${k}" aria-label="Día ${S.datos.meses[S.mes].dias[k]}">${simbolo(ch)}</button></td>`).join("")}
+  </tr>`;
+}
+/* Al tocar una casilla solo se actualiza su fila, el pie y las métricas (sin redibujar la tabla). */
+function refrescarTrasMarca(i, k) {
+  const M = mesDe(S.mes), f = M.filas[i], c = cuenta(f.m), p = pctDe(c.a, c.a + c.f);
+  $("#t-" + i).innerHTML = `<b>${c.a}</b>/${c.a + c.f}`;
+  const pc = $("#p-" + i); pc.textContent = fmtPct(p); pc.classList.toggle("bajo", esBajo(p));
+  const r = resumenMes(M);
+  $("#pie-tot").textContent = `${r.a}/${r.a + r.f}`;
+  const pp = $("#pie-pct"); pp.textContent = fmtPct(r.pct); pp.classList.toggle("bajo", esBajo(r.pct));
+  $("#pie-" + k).textContent = presentesDia(M, k);
+  const ms = document.querySelectorAll(".portada .metrica b");
+  if (ms.length === 3) {
+    ms[0].textContent = fmtPct(r.pct);
+    const bajos = M.filas.filter((x) => { const cc = cuenta(x.m); return esBajo(pctDe(cc.a, cc.a + cc.f)); }).length;
+    ms[2].textContent = bajos; ms[2].parentElement.classList.toggle("alerta", bajos > 0);
+  }
+  const av = $("#aviso-dudas");
+  if (av && !r.p) av.remove();
+  else if (av) av.querySelector("b").textContent = `${r.p} ${r.p === 1 ? "casilla" : "casillas"} por revisar`;
+}
+function vistaAnual() {
+  const R = resumenAnual();
+  const meses = mesesConDatos();
+  if (!meses.length) return `<div class="tarjeta vacio"><div class="ico">📊</div><h2>Resumen del año</h2>
+    <p class="sub" style="margin:6px 0 16px">Cuando leas la asistencia de algún mes, aquí aparecen los días asistidos y el porcentaje anual de cada estudiante.</p>
+    <button class="btn pri ancho grande" data-a="leer-abrir">📷 Leer foto del libro</button></div>`;
+  return `
+  <div class="portada">
+    <span class="eti">Resumen ${S.anio}</span>
+    <h1>${cursoActual().nombre}</h1>
+    <p class="sub">${meses.map((m) => MESES[m]).join(", ")}</p>
+    ${metricas(R.pct, R.dias, R.bajo.length)}
+  </div>
+  ${R.p ? `<div class="aviso">Hay <b>${R.p}</b> ${R.p === 1 ? "casilla" : "casillas"} por revisar en ${meses.filter((m) => resumenMes(mesDe(m)).p).map((m) => MESES[m].toLowerCase()).join(", ")}: todavía no se cuentan.</div>` : ""}
+  <p class="nota-pie" style="margin-top:12px">Toca un nombre para ver sus días asistidos y las fechas en que faltó.</p>
+  <div class="envoltura">
+    <table class="anual">
+      <thead><tr><th class="col-n">N°</th><th class="col-nom">Estudiante</th><th class="pa-th">% año</th><th>Asistió</th>${meses.map((m) => `<th>${MESES_CORTOS[m]}</th>`).join("")}</tr></thead>
+      <tbody>${R.ests.map((e) => `<tr>
+        <td class="col-n">${e.n}</td>
+        <td class="col-nom" data-a="estudiante" data-n="${e.n}">${e.nombre ? esc(e.nombre) : `<span class="sin-nom">Sin nombre</span>`}</td>
+        <td class="pa${esBajo(e.pct) ? " bajo" : ""}">${fmtPct(e.pct)}</td>
+        <td class="mono">${e.a}/${e.a + e.f}</td>
+        ${meses.map((m) => { const x = e.porMes[m]; return `<td class="pm${x && esBajo(x.pct) ? " bajo" : ""}">${x ? fmtPct(x.pct) : ""}</td>`; }).join("")}
+      </tr>`).join("")}</tbody>
+      <tfoot><tr><td class="col-n"></td><td class="col-nom">Curso</td><td class="mono${esBajo(R.pct) ? " bajo" : ""}">${fmtPct(R.pct)}</td><td class="mono">${R.a}/${R.a + R.f}</td>
+        ${meses.map((m) => { const r = resumenMes(mesDe(m)); return `<td class="mono${esBajo(r.pct) ? " bajo" : ""}">${fmtPct(r.pct)}</td>`; }).join("")}</tr></tfoot>
+    </table>
+  </div>
+  <p class="nota-pie">% del año = días asistidos / días con registro, sumando todos los meses. En rojo, bajo ${MIN_PCT}% (asistencia mínima para la promoción, Decreto 67).</p>
+  <div class="acciones">
+    <button class="btn" data-a="descargas">⬇️ Descargar</button>
+    <button class="btn" data-a="nomina">✏️ Nombres</button>
+  </div>`;
+}
+function detalleEstudiante(n) {
+  const e = anualDe(n), nom = nombreDe(n);
+  const meses = mesesConDatos().filter((m) => e.porMes[m]);
+  modal(`<h3>N° ${n} · ${nom ? esc(nom) : "Sin nombre"}</h3>
+    <p class="sub" style="margin:4px 0 0">Asistió <b>${e.a}</b> de <b>${e.a + e.f}</b> días · faltó <b>${e.f}</b> · <b class="${esBajo(e.pct) ? "bajo" : ""}">${fmtPct(e.pct)}</b> en el año${e.p ? ` · ${e.p} por revisar` : ""}</p>
+    ${meses.length ? `<table class="tabla-det">
+      <thead><tr><th>Mes</th><th>Asistió</th><th>Faltó</th><th>%</th></tr></thead>
+      <tbody>${meses.map((m) => { const x = e.porMes[m]; return `<tr><td><b>${MESES[m]}</b></td><td class="mono">${x.a}/${x.a + x.f}</td><td class="mono">${x.f}</td><td class="mono${esBajo(x.pct) ? " bajo" : ""}"><b>${fmtPct(x.pct)}</b></td></tr>
+        ${x.faltas.length ? `<tr><td colspan="4" class="faltas">Faltó: ${x.faltas.map((d) => `${DIAS_SEM_LARGO[diaSemana(S.anio, m, d)].slice(0, 3)} ${d}`).join(", ")}</td></tr>` : ""}`; }).join("")}</tbody>
+    </table>` : `<p class="sub" style="margin-top:10px">Sin registro todavía.</p>`}
+    <div class="fila" style="margin-top:14px"><button class="btn" data-a="nombre" data-n="${n}">✏️ Nombre</button><button class="btn pri" data-a="cerrar">Listo</button></div>`);
+}
+
+/* ---------- Modales y avisos ---------- */
+function modal(html) {
+  document.querySelectorAll(".toast").forEach((x) => x.remove());
+  $("#capa").innerHTML = `<div class="velo" data-a="cerrar-velo"><div class="modal" role="dialog" aria-modal="true">${html}</div></div>`;
+}
+function cerrarModal() { $("#capa").innerHTML = ""; }
+function toast(texto, conDeshacer) {
+  document.querySelectorAll(".toast").forEach((x) => x.remove());
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.innerHTML = `<span>${esc(texto)}</span>${conDeshacer ? `<button data-a="deshacer">Deshacer</button>` : ""}`;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), conDeshacer ? 5000 : 2800);
+}
+function anotarDeshacer(texto) { deshacer = { llave: claveDatos(), datos: JSON.parse(JSON.stringify(S.datos)), texto }; }
+function pedirClaveNueva() {
+  modal(`<h3>Contraseña nueva</h3>
+    <p class="sub" style="margin:4px 0 6px">Escríbela dos veces. Te servirá en esta app y en Evaluaciones EF.</p>
+    <input class="campo" id="clave-nueva" type="password" autocomplete="new-password" placeholder="Contraseña nueva">
+    <input class="campo" id="clave-nueva-2" type="password" autocomplete="new-password" placeholder="Repítela">
+    <p class="sub" id="aviso-clave" style="color:var(--rojo);margin-top:6px"></p>
+    <button class="btn pri ancho" style="margin-top:8px" data-a="guardar-clave-nueva">Guardar contraseña</button>`);
+}
+
+/* ---------- Lector de fotos ---------- */
+function mesSugerido() {
+  if (S.vista === "mes" && S.mes) return S.mes;
+  const hoy = new Date(), mesHoy = hoy.getFullYear() === S.anio ? hoy.getMonth() + 1 : 12;
+  const libre = MESES_ESCOLARES.find((m) => m <= mesHoy && !conDatos(mesDe(m)));
+  return libre || Math.max(3, Math.min(12, mesHoy));
+}
+function abrirLector() {
+  if (!LECTURA.mes) LECTURA.mes = mesSugerido();
+  const clave = claveGemini();
+  const fotos = LECTURA.fotos;
+  if (LECTURA.leyendo) {
+    modal(`<h3>Leyendo la hoja de ${MESES[LECTURA.mes].toLowerCase()}…</h3>
+      <p class="sub" style="margin:6px 0 0">Se revisa casilla por casilla. Suele tardar entre 20 segundos y un minuto. No cierres la app mientras tanto.</p>
+      <div class="cargando"></div>`);
+    return;
+  }
+  modal(`<h3>Leer foto del libro</h3>
+    <p class="sub" style="margin:4px 0 0">Foto de la hoja de asistencia del mes: derecha, con buena luz y que se vean los números de lista y todos los días.</p>
+    <label class="lbl" for="lec-mes">Mes de la hoja</label>
+    <select class="campo" id="lec-mes">${[2, ...MESES_ESCOLARES].map((m) => `<option value="${m}"${m === LECTURA.mes ? " selected" : ""}>${MESES[m]} ${S.anio}${conDatos(mesDe(m)) ? " · ya tiene registro" : ""}</option>`).join("")}</select>
+    <div class="fotos">${fotos.map((f, k) => `<div class="foto"><img src="${f.vista}" alt="Foto ${k + 1}"><button data-a="quitar-foto" data-k="${k}" aria-label="Quitar foto">×</button></div>`).join("")}</div>
+    ${LECTURA.preparando ? `<p class="sub" style="margin-top:8px">Preparando la foto…</p><div class="cargando"></div>` : ""}
+    <div class="fila" style="margin-top:10px">
+      ${fotos.length < MAX_FOTOS ? `<label for="selector-fotos" class="btn${fotos.length ? "" : " pri"}" style="flex:1">📷 ${fotos.length ? "Otra foto del mismo mes" : "Sacar o elegir foto"}</label>` : ""}
+    </div>
+    ${fotos.length > 0 ? `<p class="sub" style="margin-top:6px;font-size:14px">Si el mes ocupa dos páginas (por ejemplo, días 1 al 15 y 16 al 31), agrega las dos fotos.</p>` : ""}
+    ${LECTURA.error ? `<div class="aviso error">${esc(LECTURA.error)}</div>` : ""}
+    ${fotos.length ? (clave
+      ? `<button class="btn pri ancho grande" style="margin-top:14px" data-a="leer">🔎 Leer ${fotos.length > 1 ? "las fotos" : "la foto"}</button>`
+      : `<div class="bloque"><b>Falta la clave de Gemini</b>
+          <p class="sub" style="margin:4px 0 8px">Con una clave gratuita de Google Gemini la app lee la foto sola. Se crea en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> y se pega una sola vez.</p>
+          <button class="btn pri ancho" data-a="clave" data-volver="lector">🔑 Poner la clave</button></div>`) : ""}
+    ${fotos.length ? `<details style="margin-top:12px"><summary class="sub" style="cursor:pointer">Otra forma: con Claude, ChatGPT o Gemini</summary>
+      <p class="sub" style="margin:8px 0">1. Copia la instrucción y pégala en el chat junto con la foto. 2. Copia la respuesta completa y pégala aquí.</p>
+      <div class="fila"><button class="btn" data-a="copiar-instruccion">📋 Copiar instrucción</button><button class="btn" data-a="pegar-respuesta">📥 Pegar respuesta</button></div></details>` : ""}
+    <button class="btn ancho" style="margin-top:12px" data-a="cerrar">Cerrar</button>`);
+}
+async function fotosElegidas(input) {
+  const archivos = [...(input.files || [])].slice(0, MAX_FOTOS - LECTURA.fotos.length);
+  input.value = "";
+  if (!archivos.length) return;
+  LECTURA.error = ""; LECTURA.preparando = true; abrirLector();
+  for (const f of archivos) {
+    try { LECTURA.fotos.push(await fotoParaLeer(f)); }
+    catch (e) { LECTURA.error = e.message; }
+  }
+  LECTURA.preparando = false; abrirLector();
+}
+async function leer() {
+  const mes = LECTURA.mes;
+  LECTURA.leyendo = true; LECTURA.error = ""; abrirLector();
+  try {
+    const t = await leerConGemini(instruccion(mes, LECTURA.fotos.length), LECTURA.fotos);
+    LECTURA.leyendo = false;
+    mostrarLectura(lecturaDesdeJSON(jsonDeRespuesta(t), mes), mes);
+  } catch (e) {
+    LECTURA.leyendo = false; LECTURA.error = e.message; abrirLector();
+  }
+}
+function mostrarLectura(l, mesElegido) {
+  LECTURA.resultado = l;
+  const M = l.M, r = resumenMes(M);
+  const findes = M.dias.filter((d) => esFinde(S.anio, l.mes, d));
+  const yaHay = conDatos(mesDe(l.mes));
+  const nombres = Object.keys(l.nombres).length;
+  modal(`<h3>Lectura lista</h3>
+    <p class="sub" style="margin:6px 0 0"><b>${M.filas.length}</b> estudiantes · <b>${M.dias.length}</b> días con clases (del ${M.dias[0]} al ${M.dias[M.dias.length - 1]}) · asistencia del curso <b>${fmtPct(r.pct)}</b></p>
+    ${l.mesHoja && l.mesHoja !== mesElegido ? `<div class="aviso">La hoja dice <b>${MESES[l.mesHoja]}</b> y habías elegido ${MESES[mesElegido]}. Se guarda en ${MESES[l.mesHoja]}; cámbialo abajo si no corresponde.</div>` : ""}
+    ${r.p ? `<div class="aviso"><b>${r.p} ${r.p === 1 ? "casilla" : "casillas"}</b> no se distinguían bien: quedan en amarillo para que las revises con el libro. No se cuentan hasta que las revises.</div>` : `<div class="aviso ok">Todas las marcas se leyeron sin dudas. Igual conviene mirar la tabla contra el libro.</div>`}
+    ${findes.length ? `<div class="aviso">Ojo: ${findes.map((d) => `el ${d} es ${DIAS_SEM_LARGO[diaSemana(S.anio, l.mes, d)]}`).join(", ")}. Revisa ese número de día en la tabla (tócalo para corregirlo).</div>` : ""}
+    ${l.fuera.length ? `<div class="aviso">Se dejaron fuera días que no existen en ${MESES[l.mes].toLowerCase()} (${l.fuera.join(", ")}).</div>` : ""}
+    <label class="lbl" for="lec-mes-final">Guardar en</label>
+    <select class="campo" id="lec-mes-final">${[2, ...MESES_ESCOLARES].map((m) => `<option value="${m}"${m === l.mes ? " selected" : ""}>${MESES[m]} ${S.anio}${conDatos(mesDe(m)) ? " · ya tiene registro" : ""}</option>`).join("")}</select>
+    ${nombres && !numerosNomina().length ? `<p class="sub" style="margin-top:8px;font-size:14px">Se tomarán los ${nombres} nombres que trae la hoja.</p>` : ""}
+    <div id="botones-lectura">${botonesLectura(yaHay, l.mes)}</div>
+    <button class="btn ancho" style="margin-top:8px" data-a="leer-abrir">Volver a las fotos</button>`);
+}
+function botonesLectura(yaHay, mes) {
+  return yaHay
+    ? `<div class="aviso" style="margin-top:12px">${MESES[mes]} ya tiene asistencia guardada.</div>
+       <button class="btn pri ancho" style="margin-top:10px" data-a="aplicar" data-modo="juntar">➕ Agregar a lo que ya tiene</button>
+       <button class="btn ancho" style="margin-top:8px" data-a="aplicar" data-modo="reemplazar">Reemplazar ${MESES[mes].toLowerCase()} completo</button>`
+    : `<button class="btn pri ancho grande" style="margin-top:14px" data-a="aplicar" data-modo="reemplazar">✅ Guardar ${MESES[mes].toLowerCase()}</button>`;
+}
+function aplicarLectura(modo) {
+  const l = LECTURA.resultado;
+  if (!l) return;
+  const sel = $("#lec-mes-final");
+  const mes = sel ? +sel.value : l.mes;
+  anotarDeshacer(`Se guardó ${MESES[mes].toLowerCase()}`);
+  const viejo = mesDe(mes);
+  S.datos.meses[mes] = modo === "juntar" && conDatos(viejo) ? combinar(viejo, l.M) : JSON.parse(JSON.stringify(l.M));
+  /* Nombres que trae la hoja: solo donde no hay nombre de la nómina. */
+  Object.entries(l.nombres).forEach(([n, nom]) => { if (!nombreDe(+n)) S.datos.nomina[+n - 1] = nom; });
+  for (let i = 0; i < S.datos.nomina.length; i++) if (S.datos.nomina[i] === undefined) S.datos.nomina[i] = "";
+  guardar();
+  LECTURA.fotos = []; LECTURA.resultado = null; LECTURA.error = ""; LECTURA.mes = null;
+  cerrarModal();
+  S.vista = "mes"; S.mes = mes; pintar(); window.scrollTo(0, 0);
+  toast(`${MESES[mes]} guardado`, true);
+}
+
+/* ---------- Descargas: PDF y Excel ----------
+   Encabezado de los documentos del colegio: escudo a la izquierda y cinco líneas. */
+const LIB = {
+  pdfmake: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js",
+  pdffonts: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js",
+  xlsx: "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
+};
+function cargarScript(src) {
+  return new Promise((res, rej) => {
+    if ([...document.scripts].some((s) => s.src === src && s.dataset.listo)) return res();
+    const s = document.createElement("script");
+    s.src = src; s.onload = () => { s.dataset.listo = "1"; res(); }; s.onerror = () => rej(new Error("No se pudo cargar la herramienta de descarga. Revisa tu conexión."));
+    document.head.appendChild(s);
+  });
+}
+const lineasEncabezado = () => ["Colegio Juan Pablo Segundo.", "Balmaceda Sur 335. Los Lagos", "Fono: (63) 2 461213 – Región De Los Ríos",
+  "Profesor: Felipe Sanhueza Cárdenas.", "Registro de asistencia."];
+async function escudoPNG() {
+  if (escudoPNG.v) return escudoPNG.v;
+  const img = new Image(); img.src = "icon-512.png";
+  await new Promise((r, j) => { img.onload = r; img.onerror = j; });
+  const c = document.createElement("canvas"); c.width = c.height = 220;
+  c.getContext("2d").drawImage(img, 0, 0, 220, 220);
+  return (escudoPNG.v = c.toDataURL("image/png"));
+}
+const simboloDoc = (c) => (c === "." ? "•" : c === "x" ? "x" : c === "?" ? "?" : "");
+/* Hoja de un mes: cada día, días asistidos, faltas y porcentaje. */
+function contenidoMes(mes) {
+  const M = mesDe(mes), r = resumenMes(M);
+  return {
+    titulo: `Asistencia de ${MESES[mes].toLowerCase()} ${S.anio} · ${cursoActual().nombre}`,
+    archivo: `Asistencia-${MESES[mes]}-${cursoActual().nivel}basico-${S.anio}`,
+    cabecera: ["N°", "Estudiante", ...M.dias.map(String), "Asist.", "Faltas", "%"],
+    filas: M.filas.map((f) => { const c = cuenta(f.m); return [f.n, nombreDe(f.n) || "N° " + f.n, ...[...f.m].map(simboloDoc), c.a, c.f, fmtPct(pctDe(c.a, c.a + c.f))]; }),
+    rojas: M.filas.map((f) => { const c = cuenta(f.m); return esBajo(pctDe(c.a, c.a + c.f)); }),
+    pie: ["", "Asistieron", ...M.dias.map((_, k) => presentesDia(M, k)), r.a, r.f, fmtPct(r.pct)],
+    nota: `• asiste · x ausente · ? marca por revisar (no se cuenta) · casilla vacía: sin registro. % = días asistidos / días con registro. ${M.dias.length} días con clases. En rojo, bajo ${MIN_PCT}%.`,
+    tipoCols: "dias"
+  };
+}
+/* Resumen del año: % de cada mes y total. */
+function contenidoAnual() {
+  const R = resumenAnual(), meses = mesesConDatos();
+  return {
+    titulo: `Asistencia anual ${S.anio} · ${cursoActual().nombre}`,
+    archivo: `Asistencia-anual-${cursoActual().nivel}basico-${S.anio}`,
+    cabecera: ["N°", "Estudiante", ...meses.map((m) => MESES_CORTOS[m]), "Asist.", "Días", "% año"],
+    filas: R.ests.map((e) => [e.n, e.nombre || "N° " + e.n, ...meses.map((m) => (e.porMes[m] ? fmtPct(e.porMes[m].pct) : "")), e.a, e.a + e.f, fmtPct(e.pct)]),
+    rojas: R.ests.map((e) => esBajo(e.pct)),
+    pie: ["", "Curso", ...meses.map((m) => fmtPct(resumenMes(mesDe(m)).pct)), R.a, R.a + R.f, fmtPct(R.pct)],
+    nota: `Meses: ${meses.map((m) => `${MESES[m]} (${mesDe(m).dias.length} días)`).join(", ")}. % = días asistidos / días con registro. En rojo, bajo ${MIN_PCT}% (asistencia mínima para la promoción, Decreto 67).${R.p ? ` Hay ${R.p} casillas por revisar que no se cuentan.` : ""}`,
+    tipoCols: "meses"
+  };
+}
+async function crearPDF(c) {
+  await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts);
+  const AZUL = "#0f3a52";
+  let escudo = null; try { escudo = await escudoPNG(); } catch {}
+  const nCols = c.cabecera.length;
+  const apaisado = nCols > 9;
+  const nDatos = nCols - 5;
+  let chica = nCols > 26 ? 6.5 : nCols > 18 ? 7.5 : 9, pad = 2.5;
+  const altoHoja = (apaisado ? 612 : 792) - 34 - 50;
+  const fijo = 62 + 32 + 40;
+  while (fijo + (c.filas.length + 2) * (chica * 1.22 + 2 * pad + 0.5) > altoHoja && chica > 6) { chica -= 0.5; pad = Math.max(1, pad - 0.4); }
+  const wNom = c.tipoCols === "dias" ? (nCols > 26 ? 92 : 110) : 140;
+  /* Mes: el nombre con ancho fijo y los días se reparten el resto. Año: cada mes con ancho fijo y el nombre ocupa el resto. */
+  const anchos = c.cabecera.map((_, k) => (k === 0 ? 16 : k >= nCols - 3 ? (k === nCols - 1 ? 34 : 26)
+    : c.tipoCols === "dias" ? (k === 1 ? wNom : "*") : (k === 1 ? "*" : 40)));
+  const celda = (v, k, extra) => Object.assign({ text: String(v ?? "") || " ", fontSize: chica, alignment: k === 1 ? "left" : "center", color: "#111",
+    bold: k === nCols - 1, fillColor: k === nCols - 1 ? "#e4f0f8" : undefined }, extra || {});
+  const cuerpo = [
+    c.cabecera.map((t, k) => ({ text: t, fontSize: chica - 0.5, bold: true, color: AZUL, fillColor: "#dbeaf4", alignment: k === 1 ? "left" : "center" })),
+    ...c.filas.map((f, i) => f.map((v, k) => celda(v, k, k === nCols - 1 && c.rojas[i] ? { color: "#c0392b" }
+      : c.tipoCols === "dias" && k >= 2 && k < 2 + nDatos && v === "x" ? { color: "#c0392b", bold: true }
+      : c.tipoCols === "dias" && k >= 2 && k < 2 + nDatos && v === "?" ? { fillColor: "#ffe58a", bold: true } : undefined))),
+    c.pie.map((v, k) => celda(v, k, { bold: true, fillColor: k === nCols - 1 ? "#cfe3f0" : "#f1f5f8" }))
+  ];
+  const cols = [];
+  if (escudo) cols.push({ image: escudo, width: 42, height: 42 });
+  cols.push({ width: "*", margin: [escudo ? 4 : 0, 1, 0, 0], stack: lineasEncabezado().map((l) => ({ text: l, fontSize: 8, lineHeight: 1.08 })) });
+  cols.push({ text: fechaHoy(), fontSize: 8, color: "#555", width: 70, alignment: "right" });
+  const doc = {
+    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [34, 30, 34, 44],
+    defaultStyle: { fontSize: 9 },
+    footer: (p, total) => (total > 1 ? { text: `${c.titulo} · página ${p} de ${total}`, fontSize: 7, color: "#777", alignment: "center", margin: [0, 16, 0, 0] } : null),
+    content: [
+      { columns: cols, columnGap: 6, margin: [0, 0, 0, 8] },
+      { text: c.titulo, fontSize: 14, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 8] },
+      { table: { headerRows: 1, widths: anchos, body: cuerpo, dontBreakRows: true },
+        layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0",
+          paddingLeft: () => 2, paddingRight: () => 2, paddingTop: () => pad, paddingBottom: () => pad } },
+      { text: c.nota, fontSize: 7.5, color: "#444", margin: [0, 8, 0, 0] }
+    ],
+    info: { title: c.titulo, author: "Colegio Juan Pablo Segundo", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
+  };
+  const blob = await new Promise((res) => window.pdfMake.createPdf(doc).getBlob(res));
+  return { blob: new Blob([blob], { type: "application/pdf" }), nombre: c.archivo + ".pdf" };
+}
+async function crearExcel() {
+  await cargarScript(LIB.xlsx);
+  const XLSX = window.XLSX;
+  const libro = XLSX.utils.book_new();
+  const meses = mesesConDatos();
+  const R = resumenAnual();
+  const frac = (v) => (v === null ? "" : Math.round(v * 10) / 1000);
+  const formatoPct = (hoja, cols) => Object.keys(hoja).forEach((ref) => {
+    if (ref[0] === "!") return;
+    const cc = XLSX.utils.decode_cell(ref);
+    if (cols(cc.c) && cc.r >= 3 && typeof hoja[ref].v === "number") hoja[ref].z = "0.0%";
+  });
+  const curso = cursoActual().nombre;
+  const anual = [[`Asistencia anual ${S.anio} · ${curso} · Colegio Juan Pablo Segundo`], [],
+    ["N°", "Estudiante", ...meses.map((m) => MESES[m]), "Días asistidos", "Días con registro", "Faltas", "% año"],
+    ...R.ests.map((e) => [e.n, e.nombre, ...meses.map((m) => (e.porMes[m] ? frac(e.porMes[m].pct) : "")), e.a, e.a + e.f, e.f, frac(e.pct)]),
+    [], ["", "Curso", ...meses.map((m) => frac(resumenMes(mesDe(m)).pct)), R.a, R.a + R.f, R.f, frac(R.pct)]];
+  const h = XLSX.utils.aoa_to_sheet(anual);
+  h["!cols"] = [{ wch: 5 }, { wch: 32 }, ...meses.map(() => ({ wch: 11 })), { wch: 14 }, { wch: 16 }, { wch: 8 }, { wch: 9 }];
+  formatoPct(h, (c) => (c >= 2 && c < 2 + meses.length) || c === 5 + meses.length);
+  XLSX.utils.book_append_sheet(libro, h, "Año");
+  meses.forEach((m) => {
+    const M = mesDe(m), r = resumenMes(M);
+    const fs = [[`Asistencia de ${MESES[m].toLowerCase()} ${S.anio} · ${curso}`], [],
+      ["N°", "Estudiante", ...M.dias, "Asistió", "Faltó", "%"],
+      ...M.filas.map((f) => { const c = cuenta(f.m); return [f.n, nombreDe(f.n), ...[...f.m].map(simboloDoc), c.a, c.f, frac(pctDe(c.a, c.a + c.f))]; }),
+      [], ["", "Asistieron", ...M.dias.map((_, k) => presentesDia(M, k)), r.a, r.f, frac(r.pct)]];
+    const hs = XLSX.utils.aoa_to_sheet(fs);
+    hs["!cols"] = [{ wch: 5 }, { wch: 32 }, ...M.dias.map(() => ({ wch: 4 })), { wch: 8 }, { wch: 7 }, { wch: 8 }];
+    formatoPct(hs, (c) => c === 4 + M.dias.length);
+    XLSX.utils.book_append_sheet(libro, hs, MESES[m]);
+  });
+  const blob = new Blob([XLSX.write(libro, { bookType: "xlsx", type: "array" })], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  return { blob, nombre: `Asistencia-${cursoActual().nivel}basico-${S.anio}.xlsx` };
+}
+let archivoListo = null;
+/* En el iPhone se comparte desde un toque nuevo: el permiso para compartir vence en segundos. */
+function entregarArchivo(blob, nombre, que) {
+  const archivo = new File([blob], nombre, { type: blob.type });
+  if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+    archivoListo = archivo;
+    modal(`<h3>${esc(que)} listo</h3><p class="sub" style="margin:6px 0 0">${esc(nombre)}</p>
+      <p class="sub" style="margin:8px 0 0">Toca el botón y elige “Guardar en Archivos” o la app donde lo quieras enviar.</p>
+      <div class="fila" style="margin-top:14px"><button class="btn pri" data-a="compartir">Guardar o enviar</button><button class="btn" data-a="cerrar">Ahora no</button></div>`);
+    return;
+  }
+  cerrarModal();
+  const url = URL.createObjectURL(blob);
+  const enl = document.createElement("a"); enl.href = url; enl.download = nombre; document.body.appendChild(enl); enl.click(); enl.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  toast("Descargado: " + nombre);
+}
+function abrirDescargas() {
+  const enMes = S.vista === "mes" && conDatos(mesDe(S.mes));
+  const hay = mesesConDatos().length;
+  if (!hay) { toast("Todavía no hay asistencia para descargar."); return; }
+  modal(`<h3>Descargar</h3>
+    <p class="sub" style="margin:4px 0 0">${cursoActual().nombre} · ${S.anio}</p>
+    <div class="descargas">
+      ${enMes ? `<button class="btn pri ancho" data-a="bajar" data-t="pdf-mes">📄 PDF de ${MESES[S.mes].toLowerCase()} (día por día)</button>` : ""}
+      <button class="btn${enMes ? "" : " pri"} ancho" data-a="bajar" data-t="pdf-anual">📄 PDF del año (porcentajes por mes)</button>
+      <button class="btn ancho" data-a="bajar" data-t="excel">📊 Excel con el año y cada mes</button>
+    </div>
+    <button class="btn ancho" style="margin-top:12px" data-a="cerrar">Cerrar</button>`);
+}
+
+/* ---------- Toques ---------- */
+document.addEventListener("click", async (evt) => {
+  const btn = evt.target.closest("[data-a]");
+  if (!btn) return;
+  const a = btn.dataset.a;
+  if (a === "cerrar-velo") { if (evt.target === btn && !LECTURA.leyendo) cerrarModal(); return; }
+  if (a === "cerrar") { cerrarModal(); return; }
+  if (a === "ir" || a === "abrir-mes") document.querySelectorAll(".toast").forEach((x) => x.remove());
+  if (a === "ir") { S.vista = btn.dataset.v; if (S.vista !== "mes") S.mes = null; pintar(); window.scrollTo(0, 0); return; }
+  if (a === "abrir-mes") { S.vista = "mes"; S.mes = +btn.dataset.m; pintar(); window.scrollTo(0, 0); return; }
+  if (a === "marca") {
+    const i = +btn.dataset.i, k = +btn.dataset.k, f = mesDe(S.mes).filas[i];
+    const sig = { ".": "x", "x": "-", "-": ".", "?": "." }[f.m[k]] || ".";
+    f.m = f.m.slice(0, k) + sig + f.m.slice(k + 1);
+    btn.className = "m " + claseMarca(sig); btn.textContent = simbolo(sig);
+    refrescarTrasMarca(i, k); guardar(); return;
+  }
+  if (a === "dia") {
+    const k = +btn.dataset.k, M = mesDe(S.mes), d = M.dias[k];
+    modal(`<h3>Día ${d} de ${MESES[S.mes].toLowerCase()}</h3>
+      <p class="sub" style="margin:4px 0 0">${DIAS_SEM_LARGO[diaSemana(S.anio, S.mes, d)]} · asistieron ${presentesDia(M, k)} de ${M.filas.length}</p>
+      <label class="lbl" for="in-dia">Número del día</label>
+      <input class="campo" id="in-dia" type="number" inputmode="numeric" min="1" max="${diasDelMes(S.anio, S.mes)}" value="${d}">
+      <p class="sub" id="aviso-dia" style="color:var(--rojo);margin-top:6px"></p>
+      <div class="fila" style="margin-top:8px"><button class="btn pri" data-a="guardar-dia" data-k="${k}">Guardar</button><button class="btn" data-a="cerrar">Cancelar</button></div>
+      <button class="btn peligro ancho" style="margin-top:14px" data-a="quitar-dia" data-k="${k}">Quitar el día ${d}</button>`);
+    return;
+  }
+  if (a === "guardar-dia") {
+    const k = +btn.dataset.k, M = mesDe(S.mes), nuevo = Math.round(+$("#in-dia").value);
+    if (!(nuevo >= 1 && nuevo <= diasDelMes(S.anio, S.mes))) { $("#aviso-dia").textContent = `Escribe un día entre 1 y ${diasDelMes(S.anio, S.mes)}.`; return; }
+    if (nuevo !== M.dias[k] && M.dias.includes(nuevo)) { $("#aviso-dia").textContent = `El día ${nuevo} ya está en la tabla.`; return; }
+    M.dias[k] = nuevo;
+    ordenarDias(M); guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar(); return;
+  }
+  if (a === "quitar-dia") {
+    const k = +btn.dataset.k, M = mesDe(S.mes);
+    anotarDeshacer(`Se quitó el día ${M.dias[k]}`);
+    M.dias.splice(k, 1); M.filas.forEach((f) => { f.m = f.m.slice(0, k) + f.m.slice(k + 1); });
+    guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar(); toast(deshacer.texto, true); return;
+  }
+  if (a === "agregar-dia") {
+    modal(`<h3>Agregar un día a ${MESES[S.mes].toLowerCase()}</h3>
+      <label class="lbl" for="in-dia">Número del día</label>
+      <input class="campo" id="in-dia" type="number" inputmode="numeric" min="1" max="${diasDelMes(S.anio, S.mes)}" placeholder="Ej: 15">
+      <p class="sub" style="margin-top:6px">Queda sin registro para todos; después tocas las casillas.</p>
+      <p class="sub" id="aviso-dia" style="color:var(--rojo);margin-top:6px"></p>
+      <div class="fila" style="margin-top:8px"><button class="btn pri" data-a="guardar-dia-nuevo">Agregar</button><button class="btn" data-a="cerrar">Cancelar</button></div>`);
+    setTimeout(() => { const i = $("#in-dia"); if (i) i.focus(); }, 60);
+    return;
+  }
+  if (a === "guardar-dia-nuevo") {
+    const M = mesDe(S.mes), d = Math.round(+$("#in-dia").value);
+    if (!(d >= 1 && d <= diasDelMes(S.anio, S.mes))) { $("#aviso-dia").textContent = `Escribe un día entre 1 y ${diasDelMes(S.anio, S.mes)}.`; return; }
+    if (M.dias.includes(d)) { $("#aviso-dia").textContent = `El día ${d} ya está en la tabla.`; return; }
+    M.dias.push(d); M.filas.forEach((f) => { f.m += "-"; });
+    ordenarDias(M); guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar(); return;
+  }
+  if (a === "agregar-est") {
+    const M = mesDe(S.mes), n = Math.max(0, ...M.filas.map((f) => f.n)) + 1;
+    modal(`<h3>Agregar estudiante</h3>
+      <label class="lbl" for="in-n">Número de lista</label>
+      <input class="campo" id="in-n" type="number" inputmode="numeric" min="1" value="${n}">
+      <label class="lbl" for="in-nom">Nombre</label>
+      <input class="campo" id="in-nom" type="text" autocapitalize="words">
+      <p class="sub" id="aviso-est" style="color:var(--rojo);margin-top:6px"></p>
+      <div class="fila" style="margin-top:8px"><button class="btn pri" data-a="guardar-est">Agregar</button><button class="btn" data-a="cerrar">Cancelar</button></div>`);
+    return;
+  }
+  if (a === "guardar-est") {
+    const M = mesDe(S.mes), n = Math.round(+$("#in-n").value), nom = $("#in-nom").value.trim();
+    if (!(n >= 1 && n <= 99)) { $("#aviso-est").textContent = "Escribe un número de lista válido."; return; }
+    if (M.filas.some((f) => f.n === n)) { $("#aviso-est").textContent = `El N° ${n} ya está en ${MESES[S.mes].toLowerCase()}.`; return; }
+    M.filas.push({ n, m: "-".repeat(M.dias.length) }); M.filas.sort((x, y) => x.n - y.n);
+    if (nom) ponerNombre(n, nom);
+    guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar(); return;
+  }
+  if (a === "nombre") {
+    const n = +btn.dataset.n;
+    modal(`<h3>Nombre del N° ${n}</h3>
+      <input class="campo" id="in-nom" type="text" autocapitalize="words" value="${esc(nombreDe(n))}">
+      <p class="sub" style="margin-top:6px">Se usa en todos los meses.</p>
+      <div class="fila" style="margin-top:10px"><button class="btn pri" data-a="guardar-nombre" data-n="${n}">Guardar</button><button class="btn" data-a="cerrar">Cancelar</button></div>`);
+    setTimeout(() => { const i = $("#in-nom"); if (i) i.focus(); }, 60);
+    return;
+  }
+  if (a === "guardar-nombre") { ponerNombre(+btn.dataset.n, $("#in-nom").value.trim()); guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar(); return; }
+  if (a === "nomina") {
+    const max = Math.max(numerosLista().slice(-1)[0] || 0, S.datos.nomina.length, S.nominaEval.length);
+    const txt = Array.from({ length: max }, (_, i) => nombreDe(i + 1)).join("\n");
+    modal(`<h3>Nombres del curso</h3>
+      <p class="sub" style="margin:4px 0 0">Uno por línea, en el orden de la lista (la línea 1 es el N° 1). Deja la línea vacía si ese número no tiene estudiante.</p>
+      <textarea class="campo" id="in-nomina" autocapitalize="words" spellcheck="false">${esc(txt)}</textarea>
+      <div class="fila" style="margin-top:10px"><button class="btn pri" data-a="guardar-nomina">Guardar</button><button class="btn" data-a="cerrar">Cancelar</button></div>`);
+    return;
+  }
+  if (a === "guardar-nomina") {
+    const lineas = $("#in-nomina").value.split("\n").map((x) => x.replace(/^\s*\d+\s*[.)-]\s*/, "").trim());
+    while (lineas.length && !lineas[lineas.length - 1]) lineas.pop();
+    anotarDeshacer("Se cambiaron los nombres");
+    S.datos.nomina = lineas;
+    guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar(); toast("Nombres guardados", true); return;
+  }
+  if (a === "estudiante") { detalleEstudiante(+btn.dataset.n); return; }
+  if (a === "borrar-mes") {
+    modal(`<h3>¿Borrar ${MESES[S.mes].toLowerCase()}?</h3><p class="sub" style="margin:6px 0 0">Se quita toda la asistencia de ${MESES[S.mes].toLowerCase()} de ${cursoActual().nombre}. Los otros meses no cambian.</p>
+      <div class="fila" style="margin-top:14px"><button class="btn peligro" data-a="borrar-mes-si">Sí, borrar</button><button class="btn" data-a="cerrar">Cancelar</button></div>`);
+    return;
+  }
+  if (a === "borrar-mes-si") {
+    anotarDeshacer(`Se borró ${MESES[S.mes].toLowerCase()}`);
+    delete S.datos.meses[S.mes];
+    guardar(); cerrarModal(); pintar(); toast(deshacer.texto, true); return;
+  }
+  if (a === "mes-a-mano") {
+    const ns = numerosNomina();
+    const filas = (ns.length ? Array.from({ length: Math.max(...ns) }, (_, i) => i + 1) : Array.from({ length: 30 }, (_, i) => i + 1)).map((n) => ({ n, m: "" }));
+    S.datos.meses[S.mes] = { dias: [], filas };
+    modal(`<h3>Escribir ${MESES[S.mes].toLowerCase()} a mano</h3>
+      <p class="sub" style="margin:4px 0 0">Se armó la lista con ${filas.length} estudiantes. Ahora agrega los días con clases.</p>
+      <label class="lbl" for="in-dias">Días con clases</label>
+      <input class="campo" id="in-dias" type="text" inputmode="numeric" placeholder="Ej: 2, 3, 4, 5, 6, 9, 10">
+      <button class="btn enlace" data-a="habiles">Poner todos los días de lunes a viernes</button>
+      <p class="sub" id="aviso-dia" style="color:var(--rojo);margin-top:6px"></p>
+      <div class="fila" style="margin-top:8px"><button class="btn pri" data-a="guardar-dias-mano">Listo</button><button class="btn" data-a="cancelar-mano">Cancelar</button></div>`);
+    return;
+  }
+  if (a === "habiles") {
+    const tope = diasDelMes(S.anio, S.mes);
+    $("#in-dias").value = Array.from({ length: tope }, (_, i) => i + 1).filter((d) => !esFinde(S.anio, S.mes, d)).join(", ");
+    return;
+  }
+  if (a === "guardar-dias-mano") {
+    const tope = diasDelMes(S.anio, S.mes);
+    const dias = [...new Set($("#in-dias").value.split(/[^\d]+/).map(Number).filter((d) => d >= 1 && d <= tope))].sort((x, y) => x - y);
+    if (!dias.length) { $("#aviso-dia").textContent = "Escribe al menos un día."; return; }
+    const M = mesDe(S.mes); M.dias = dias; M.filas.forEach((f) => { f.m = "-".repeat(dias.length); });
+    guardar(); cerrarModal(); pintar(); return;
+  }
+  if (a === "cancelar-mano") { const M = mesDe(S.mes); if (M && !M.dias.length) delete S.datos.meses[S.mes]; cerrarModal(); pintar(); return; }
+  if (a === "deshacer") {
+    document.querySelectorAll(".toast").forEach((x) => x.remove());
+    if (!deshacer || deshacer.llave !== claveDatos()) return;
+    S.datos = normalizarDatos(deshacer.datos); deshacer = null;
+    if (S.vista === "mes" && !mesDe(S.mes)) { /* queda la vista vacía del mes */ }
+    guardar(); pintar.mantenerScroll = true; pintar(); return;
+  }
+  if (a === "leer-abrir") { LECTURA.error = ""; if (!LECTURA.leyendo) LECTURA.mes = LECTURA.fotos.length && LECTURA.mes ? LECTURA.mes : mesSugerido(); abrirLector(); return; }
+  if (a === "quitar-foto") { LECTURA.fotos.splice(+btn.dataset.k, 1); abrirLector(); return; }
+  if (a === "leer") { await leer(); return; }
+  if (a === "aplicar") { aplicarLectura(btn.dataset.modo); return; }
+  if (a === "copiar-instruccion") {
+    try { await navigator.clipboard.writeText(instruccion(LECTURA.mes, LECTURA.fotos.length || 1)); toast("Instrucción copiada"); }
+    catch { toast("No se pudo copiar"); }
+    return;
+  }
+  if (a === "pegar-respuesta") {
+    modal(`<h3>Pegar respuesta</h3><p class="sub" style="margin:4px 0 0">Pega aquí la respuesta completa del chat (${MESES[LECTURA.mes]}).</p>
+      <textarea class="campo" id="in-resp" spellcheck="false" placeholder='{"mes":…,"dias":[…],"filas":[…]}'></textarea>
+      <div class="fila" style="margin-top:10px"><button class="btn pri" data-a="usar-respuesta">Usar</button><button class="btn" data-a="leer-abrir">Volver</button></div>`);
+    return;
+  }
+  if (a === "usar-respuesta") {
+    try { mostrarLectura(lecturaDesdeJSON(jsonDeRespuesta($("#in-resp").value), LECTURA.mes), LECTURA.mes); }
+    catch (e) { LECTURA.error = e.message; abrirLector(); }
+    return;
+  }
+  if (a === "clave") {
+    modal(`<h3>Clave de Gemini</h3>
+      <p class="sub" style="margin:4px 0 10px">Entra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, crea una clave gratuita, cópiala y pégala aquí. Es la misma que usas en Notas JP2.</p>
+      <input id="in-clave" class="campo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AQ.… o AIza…" value="${esc(claveGemini())}">
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="guardar-clave" data-volver="${btn.dataset.volver || ""}">Guardar</button>
+      <button class="btn" data-a="${btn.dataset.volver === "lector" ? "leer-abrir" : "cerrar"}">Volver</button></div>`);
+    return;
+  }
+  if (a === "guardar-clave") {
+    lsSet(PRE + "gemini", ($("#in-clave").value || "").trim());
+    localStorage.removeItem(PRE + "modelos");
+    if (btn.dataset.volver === "lector") abrirLector(); else { cerrarModal(); toast("Clave guardada"); }
+    return;
+  }
+  if (a === "descargas") { abrirDescargas(); return; }
+  if (a === "bajar") {
+    const t = btn.dataset.t;
+    btn.disabled = true; btn.textContent = "Preparando…";
+    try {
+      const r = t === "excel" ? await crearExcel() : await crearPDF(t === "pdf-mes" ? contenidoMes(S.mes) : contenidoAnual());
+      entregarArchivo(r.blob, r.nombre, t === "excel" ? "Excel" : "PDF");
+    } catch (e) { cerrarModal(); toast(e.message || "No se pudo armar el archivo."); }
+    return;
+  }
+  if (a === "compartir") {
+    if (!archivoListo) return;
+    try { await navigator.share({ files: [archivoListo] }); cerrarModal(); }
+    catch (e) { if (!(e && e.name === "AbortError")) toast("No se pudo compartir el archivo."); }
+    return;
+  }
+  if (a === "conflicto-servidor") {
+    const d = avisarConflicto.datos; cerrarModal();
+    if (d) { S.datos = normalizarDatos(d.contenido); lsSet(claveDatos(), S.datos); lsSet(claveVisto(), d.actualizado); lsSet(clavePend(), false); S.sync = "ok"; pintar(); }
+    return;
+  }
+  if (a === "conflicto-local") { cerrarModal(); S.sync = "guardando"; pintarEstado(); await subir(true); return; }
+  if (a === "entrar") {
+    const correo = $("#correo").value.trim(), clave = $("#clave").value;
+    lsSet(PRE + "correo", correo);
+    if (!sb) { S.error = "No hay conexión con el servidor. Revisa la señal o usa la app solo en este equipo."; pintar(); return; }
+    btn.disabled = true; btn.textContent = "Entrando…";
+    const { data, error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
+    if (error) { S.error = /invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message; pintar(); return; }
+    S.sesion = data.session; S.error = ""; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false);
+    await cargarCurso(); return;
+  }
+  if (a === "olvide") {
+    const correo = ($("#correo").value || "").trim();
+    lsSet(PRE + "correo", correo);
+    if (!sb) { S.error = "Necesitas conexión para recuperar la contraseña."; pintar(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { S.error = "Escribe tu correo arriba y vuelve a tocar “Olvidé mi contraseña”."; pintar(); return; }
+    btn.disabled = true; btn.textContent = "Enviando…";
+    const { error } = await sb.auth.resetPasswordForEmail(correo, { redirectTo: location.href.split("#")[0].split("?")[0] });
+    if (error) { S.error = "No se pudo enviar el correo: " + error.message; pintar(); return; }
+    S.error = ""; pintar();
+    modal(`<h3>Revisa tu correo</h3>
+      <p class="sub" style="margin:6px 0 0">Te enviamos un enlace a <b>${esc(correo)}</b> para crear una contraseña nueva. Si no aparece en unos minutos, mira en correo no deseado.</p>
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Entendido</button></div>`);
+    return;
+  }
+  if (a === "guardar-clave-nueva") {
+    const c1 = $("#clave-nueva").value, c2 = $("#clave-nueva-2").value, aviso = $("#aviso-clave");
+    if (c1.length < 6) { aviso.textContent = "Debe tener al menos 6 caracteres."; return; }
+    if (c1 !== c2) { aviso.textContent = "Las dos contraseñas no son iguales."; return; }
+    btn.disabled = true; btn.textContent = "Guardando…";
+    const { error } = await sb.auth.updateUser({ password: c1 });
+    if (error) { btn.disabled = false; btn.textContent = "Guardar contraseña"; aviso.textContent = "No se pudo guardar: " + error.message; return; }
+    modal(`<h3>Contraseña lista</h3><p class="sub" style="margin:6px 0 0">Ya puedes entrar con tu contraseña nueva.</p>
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Entendido</button></div>`);
+    if (!S.sesion) { const { data } = await sb.auth.getSession(); if (data.session) { S.sesion = data.session; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); await cargarCurso(); } }
+    return;
+  }
+  if (a === "sin-cuenta") { S.sinCuenta = true; lsSet(PRE + "sinCuenta", true); S.sync = "local"; await cargarCurso(); return; }
+  if (a === "ajustes") {
+    const anios = [S.anio - 1, S.anio, S.anio + 1].filter((x, i, l) => l.indexOf(x) === i);
+    modal(`<h3>Ajustes</h3>
+      <p class="sub" style="margin:4px 0 10px">${S.sesion ? `Sesión: ${esc(S.sesion.user.email)}` : "Usando la app solo en este equipo."}</p>
+      <label class="lbl" for="sel-anio">Año escolar</label>
+      <select class="campo" id="sel-anio">${anios.map((x) => `<option value="${x}"${x === S.anio ? " selected" : ""}>${x}</option>`).join("")}</select>
+      <button class="btn ancho" style="margin-top:12px" data-a="nomina">✏️ Nombres del curso</button>
+      <button class="btn ancho" style="margin-top:8px" data-a="clave">🔑 ${claveGemini() ? "Cambiar" : "Poner"} la clave de Gemini</button>
+      ${S.sesion ? `<button class="btn ancho" style="margin-top:8px" data-a="salir">Cerrar sesión</button>` : `<button class="btn ancho" style="margin-top:8px" data-a="ir-ingreso">Entrar con mi cuenta</button>`}
+      <button class="btn pri ancho" style="margin-top:8px" data-a="cerrar">Listo</button>
+      <p class="version">Versión ${VERSION_APP}</p>`);
+    return;
+  }
+  if (a === "salir") { try { await sb.auth.signOut(); } catch {} S.sesion = null; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); cerrarModal(); pintar(); return; }
+  if (a === "ir-ingreso") { S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); cerrarModal(); pintar(); return; }
+});
+function ponerNombre(n, nom) {
+  while (S.datos.nomina.length < n) S.datos.nomina.push("");
+  S.datos.nomina[n - 1] = nom;
+}
+function ordenarDias(M) {
+  const orden = M.dias.map((d, k) => [d, k]).sort((x, y) => x[0] - y[0]);
+  M.dias = orden.map((x) => x[0]);
+  M.filas.forEach((f) => { f.m = orden.map((x) => f.m[x[1]] || "-").join(""); });
+}
+document.addEventListener("change", async (evt) => {
+  const el = evt.target;
+  if (el.id === "selector-fotos") { await fotosElegidas(el); return; }
+  if (el.id === "sel-curso") { S.cursoId = el.value; lsSet(PRE + "curso", S.cursoId); if (S.vista === "mes") { S.vista = "meses"; S.mes = null; } await cargarCurso(); return; }
+  if (el.id === "lec-mes") { LECTURA.mes = +el.value; return; }
+  if (el.id === "lec-mes-final") { const b = $("#botones-lectura"); if (b) b.innerHTML = botonesLectura(conDatos(mesDe(+el.value)), +el.value); return; }
+  if (el.id === "sel-anio") { S.anio = +el.value; lsSet(PRE + "anio", S.anio); cerrarModal(); S.vista = "meses"; S.mes = null; await cargarCurso(); toast(`Año ${S.anio}`); return; }
+});
+document.addEventListener("keydown", (evt) => {
+  if (evt.key === "Enter" && evt.target.id === "clave") { const b = document.querySelector('[data-a="entrar"]'); if (b) b.click(); }
+});
+
+/* ---------- Inicio ---------- */
+(async () => {
+  pintar();
+  await iniciarServidor();
+  const u = await usuario();
+  if (u) { const { data } = await sb.auth.getSession(); S.sesion = data.session; S.sinCuenta = false; }
+  else if (S.sinCuenta) S.sync = "local";
+  S.verificando = false;
+  if (S.sesion || S.sinCuenta) await cargarCurso(); else pintar();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>
