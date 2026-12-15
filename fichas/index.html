@@ -367,6 +367,23 @@ body.editando .editando-bar{display:flex}
 .g-esencial{background:#fff; border-radius:14px; padding:12px 14px; margin:10px 0 4px; box-shadow:0 0 0 1px #e3edf3; text-align:left}
 .g-esencial > b{display:flex; align-items:center; gap:6px; font-size:14px; color:var(--c)} .g-esencial .ic{width:17px; height:17px}
 .g-esencial ul{margin:6px 0 0; padding-left:18px; font-size:14.5px; line-height:1.45} .g-esencial li{margin-bottom:4px}
+.g-usa{display:grid; gap:8px; margin-top:6px}
+.g-usa button{display:grid; grid-template-columns:40px 1fr 16px; gap:10px; align-items:center; text-align:left; border:1.5px solid var(--line); border-radius:14px; background:#fff; padding:9px 12px; min-height:58px; color:var(--ink)}
+.g-usa .g-usa-ic{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--ct); color:var(--c)} .g-usa .g-usa-ic .ic{width:20px; height:20px}
+.g-usa b{display:block; font-size:15px} .g-usa small{display:block; color:var(--soft); font-size:12.5px; line-height:1.3} .g-usa .fl{color:var(--soft)}
+.g-reto-ops{display:grid; gap:6px; margin:8px 0 10px}
+.g-reto-ops button{text-align:left; border:1.5px solid var(--line); border-radius:12px; background:#fff; padding:9px 12px; font-size:14px; line-height:1.35; color:var(--ink)}
+.g-reto-ops button.on{border-color:var(--c, var(--marino)); background:var(--ct, #eef5fb); font-weight:700}
+.g-reto-card{border-radius:16px; padding:14px; background:var(--ct, #eef5fb); border-left:5px solid var(--c, var(--marino))}
+.g-reto-card small{display:block; font-size:12.5px; font-weight:700; color:var(--c, var(--marino)); margin-bottom:3px} .g-reto-card b{display:block; font-size:16px; line-height:1.35}
+.g-reto-res{display:inline-block; margin-top:8px; padding:3px 10px; border-radius:999px; background:var(--c); color:#fff; font-weight:800; font-size:12.5px}
+.g-reto-r{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.g-reto-r button{border:1.5px solid var(--c); color:var(--c); background:#fff; border-radius:12px; min-height:46px; font-weight:800; font-size:13.5px}
+.g-retos{background:#fff; border-radius:18px; padding:14px; margin-bottom:14px; box-shadow:0 0 0 1px #e3edf3}
+.g-retos h3{margin:0 0 8px; font-size:15px; color:var(--marino)} .g-retos-stat{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; text-align:center}
+.g-retos-stat div{background:var(--surface-2); border-radius:12px; padding:8px 4px} .g-retos-stat b{display:block; font-size:22px; color:var(--marino)} .g-retos-stat span{font-size:12px; color:var(--soft)}
+.g-retos button{display:flex; justify-content:space-between; gap:8px; width:100%; text-align:left; border:0; border-top:1px solid var(--line); background:none; padding:9px 0; color:var(--ink); font-size:14px}
+.g-retos button small{color:var(--c); font-weight:800; white-space:nowrap}
 .g-pasos{list-style:none; padding:0; margin:6px 0 14px} .g-pasos li{display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--line)} .g-pasos li:last-child{border-bottom:0}
 .g-pn{flex:0 0 28px; height:28px; border-radius:50%; background:var(--c, var(--azul)); color:#fff; font-weight:800; display:grid; place-items:center; font-size:14px}
 .g-pasos b{display:block; font-size:15.5px} .g-pasos p{margin:2px 0 0; font-size:14.5px; color:#33444f; line-height:1.45}
@@ -1202,7 +1219,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.30.0";
+const VERSION_APP = "2.31.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5109,6 +5126,45 @@ const CAT_G = {
   cerebro:{n:"Cerebro y aprendizaje", c:"#b07800", ct:"#fbeed2"}, familia:{n:"Familias y conversaciones", c:"#1e8a5f", ct:"#ddf1e7"},
   tec:{n:"Tecnología e IA", c:"#0f3a52", ct:"#dbe6ee"}, ef:{n:"Educación Física", c:"#cf4a2c", ct:"#fbe3dd"}, bienestar:{n:"Bienestar docente", c:"#b83a72", ct:"#fbe2ee"}};
 const G = {indice:null, cache:{}, cat:"", q:"", abierta:null};
+/* Herramientas de la app para llevar cada guía a la sala: [id, para qué] */
+const HERR_GUIA = {
+  jefatura:[["comunicacion","Primera comunicación al hogar"],["plano","Arma el plano de sala"],["asistencia","Pasa la lista desde el primer día"],["entrevistas","Registra entrevistas con apoderados"]],
+  apoderados:[["comunicacion","Redacta comunicaciones claras"],["entrevistas","Entrevistas con registro"],["informe","Informe al hogar por estudiante"],["calendario","Calendario de evaluaciones para las familias"]],
+  dificiles:[["entrevistas","Prepara y registra la entrevista"],["anotacion","Anotaciones con lenguaje objetivo"],["comunicacion","Citación o comunicación formal"]],
+  retro:[["fichas","Guía de aprendizaje con tickets de salida"],["rubrica","Instrumentos con criterios claros"],["corrector","Corrige y ve el logro por habilidad"],["banco","Preguntas para revisar en clase"]],
+  inicio:[["actividades","Ideas de inicio o activación"],["reloj","Temporizador en la pizarra"],["ruleta","Ruleta para elegir quién responde"],["ruido","Semáforo de ruido"]],
+  formativa:[["corrector","Corrector con cámara"],["fichas","Tickets de salida"],["banco","Banco de preguntas"],["rubrica","Lista de cotejo o escala"]],
+  normas:[["ruido","Semáforo de ruido"],["plano","Plano de sala"],["marcador","Puntos por equipo"],["anotacion","Anotaciones objetivas"]],
+  dua:[["fichas","Fichas con tres niveles"],["actividades","Actividades para todos"],["grupos","Grupos al azar o equilibrados"],["rubrica","Autoevaluación y coevaluación"]],
+  memoria:[["banco","Preguntas para practicar recuperación"],["fichas","Fichas de repaso"],["actividades","Ideas de inicio para recordar"],["calculos","Cálculos mentales"]],
+  neuromitos:[["actividades","Actividades basadas en evidencia"],["fichas","Material con práctica de recuperación"]],
+  sueno:[["comunicacion","Comunicación a las familias"],["informe","Informe al hogar"],["actividades","Actividad para conversar con el curso"]],
+  motivacion:[["marcador","Marcador por equipos"],["diplomas","Diplomas de reconocimiento"],["actividades","Juegos de aula"],["grupos","Roles en grupos"]],
+  ia:[["fichas","Crea fichas con IA"],["actividades","Ideas de actividades con IA"],["banco","Preguntas con IA desde el OA"],["rubrica","Instrumentos con IA"]],
+  digital:[["actividades","Actividades de ciudadanía digital"],["comunicacion","Comunicación a las familias"],["fichas","Ficha de trabajo"]],
+  efinclusiva:[["juegos","Banco de juegos de EF"],["estaciones","Estaciones y circuitos"],["grupos","Grupos equilibrados"],["rubrica","Instrumentos con adecuaciones"]],
+  riesgo:[["accidente","Declaración de accidente escolar"],["salud","Ficha de salud del curso"],["autorizaciones","Autorizaciones de salida"],["implementos","Préstamo de implementos"]],
+  evaluaref:[["rubrica","Rúbricas y listas de cotejo"],["planillas","Planillas con la nómina"],["escala","Escala de notas"],["decimas","Décimas acumuladas"]],
+  bienestar:[["calendario","Ordena las evaluaciones"],["transcribir","Foto a documento"],["planillas","Planillas listas"],["promedios","Calculadora de promedios"]]};
+const RES_RETO = {si:["Funcionó","#1e8a5f"], mas:["Más o menos","#b07800"], no:["No funcionó","#c2410c"]};
+function retoHTML(g, p){
+  const r = p.reto, ops = (g.esencial || []).map(x=> String(x).replace(/\*\*/g, ""));
+  if(!r) return `<section class="g-sec g-reto" id="gReto"><h2><span>${ico("flag")}</span>Pruébalo esta semana</h2>
+    <p>Elige una sola cosa de esta guía para probar con un curso. Después anotas cómo te fue.</p>
+    <div class="g-reto-ops">${ops.map((x,i)=>`<button type="button" data-rop="${i}">${esc(x)}</button>`).join("")}</div>
+    <label class="campo"><span>O escribe la tuya</span><input class="inp" id="grTxt" placeholder="Ej: Ticket de salida en 6° básico el jueves"></label>
+    <div class="fila2"><label class="campo"><span>Curso</span><select class="inp" id="grCur">${CURSOS.slice(0, 8).map(x=>`<option ${x===nombreCurso(K.curso)?"selected":""}>${x}</option>`).join("")}</select></label>
+    <label class="campo"><span>Hasta</span><input class="inp" type="date" id="grF" value="${sumarDias(hoyISO(), 7)}"></label></div>
+    <button class="btn pri full" id="grIr">Me comprometo a probarlo</button></section>`;
+  const R = r.res && RES_RETO[r.res], vence = !r.res && r.hasta && r.hasta < hoyISO();
+  return `<section class="g-sec g-reto" id="gReto"><h2><span>${ico("flag")}</span>Pruébalo esta semana</h2>
+    <div class="g-reto-card ${r.res ? "hecho" : ""}"><small>${r.res ? "Lo probaste" : vence ? "Se pasó la fecha" : "Tu reto"} · ${esc(r.curso)}${r.hasta ? " · hasta el " + fISO(r.hasta).slice(0,5) : ""}</small><b>${esc(r.txt)}</b>
+      ${R ? `<span class="g-reto-res" style="--c:${R[1]}">${R[0]}</span>` : ""}</div>
+    ${r.res ? `<label class="campo" style="margin-top:10px"><span>¿Qué aprendiste? ¿Qué cambiarías?</span><textarea class="inp" id="grRef" placeholder="Ej: funcionó mejor al inicio que al final de la clase.">${esc(r.ref || "")}</textarea></label>
+      <button class="btn sec full" id="grNuevo">＋ Probar otra cosa</button>`
+    : `<p class="nota" style="margin:10px 0 6px">¿Ya lo probaste? ¿Cómo te fue?</p><div class="g-reto-r">${Object.entries(RES_RETO).map(([k,[t,c]])=>`<button type="button" data-res="${k}" style="--c:${c}">${t}</button>`).join("")}</div>
+      <button class="btn sec full" id="grNuevo" style="margin-top:8px">Cambiar el reto</button>`}</section>`;
+}
 async function guiasIndice(){ if(!G.indice){ const r = await fetch("guias/indice.json"); if(!r.ok) throw new Error("No se pudieron cargar las guías"); G.indice = await r.json(); } return G.indice; }
 async function cargarGuia(id){ if(!G.cache[id]){ const r = await fetch("guias/" + id + ".json"); if(!r.ok) throw new Error("No se pudo abrir la guía"); G.cache[id] = await r.json(); } return G.cache[id]; }
 const progVacio = (id)=>({id:"g-" + id, t:0, visto:0, leidas:[], resp:{}, checks:{}, mitos:{}, fav:false, notas:"", plan:""});
@@ -5119,7 +5175,7 @@ const marcar = (t)=> esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
 function pintarGuias(){
   const c = $("#guiasBody"); if(!c) return;
   if(G.abierta) return abrirGuia(G.abierta, true);
-  c.innerHTML = `<div class="g-hero"><h1>Guías para profes</h1><p>Guías prácticas con ejercicios, listas y herramientas para la sala. Tu avance se guarda solo.</p></div><div id="gLista"><p class="nota">Cargando…</p></div>`;
+  c.innerHTML = `<div class="g-hero"><h1>Guías para profes</h1><p>Lee lo esencial, pruébalo con un curso y anota cómo te fue. Cada guía te lleva a las herramientas de la app que sirven para aplicarla.</p></div><div id="gLista"><p class="nota">Cargando…</p></div>`;
   guiasIndice().then(()=> pintarListaGuias()).catch(e=>{ $("#gLista").innerHTML = `<p class="nota">${esc(e.message)}</p>`; });
 }
 function pintarListaGuias(){
@@ -5133,7 +5189,10 @@ function pintarListaGuias(){
   else if(G.cat) lista = lista.filter(g=> g.cat === G.cat);
   const seguir = idx.filter(g=> pct(g) > 0 && pct(g) < 100).sort((a,b)=> prog(b.id).visto - prog(a.id).visto)[0];
   const chips = [["","Todas"],["fav","★ Favoritas"],["prog","En progreso"]].concat(Object.entries(CAT_G).map(([k,v])=>[k, v.n]));
-  $("#gLista").innerHTML = `${seguir && !G.q && !G.cat ? `<button class="g-seguir" data-g="${seguir.id}" style="--c:${CAT_G[seguir.cat].c};--ct:${CAT_G[seguir.cat].ct}"><span class="g-ico">${ico(seguir.ico)}</span><span><small>Continúa leyendo</small><b>${esc(seguir.tit)}</b><i class="g-barra"><i style="width:${pct(seguir)}%"></i></i></span>${ico("chevron-right","flecha")}</button>` : ""}
+  const conReto = idx.map(g=>({g, r:prog(g.id).reto})).filter(x=> x.r), activos = conReto.filter(x=> !x.r.res).sort((a,b)=> (a.r.hasta||"").localeCompare(b.r.hasta||""));
+  const retosHTML = (!G.q && !G.cat && (conReto.length || idx.some(g=> pct(g) === 100))) ? `<div class="g-retos"><h3>Tu avance</h3><div class="g-retos-stat"><div><b>${idx.filter(g=> pct(g) === 100).length}</b><span>guías terminadas</span></div><div><b>${activos.length}</b><span>por probar</span></div><div><b>${conReto.filter(x=> x.r.res === "si").length}</b><span>funcionaron</span></div></div>
+    ${activos.slice(0, 3).map(({g, r})=>`<button data-g="${g.id}" data-ret="1" style="--c:${CAT_G[g.cat].c}"><span>${esc(r.txt)}</span><small>${r.hasta && r.hasta < hoyISO() ? "Pendiente" : r.hasta ? "Hasta " + fISO(r.hasta).slice(0,5) : "Por probar"}</small></button>`).join("")}</div>` : "";
+  $("#gLista").innerHTML = retosHTML + `${seguir && !G.q && !G.cat ? `<button class="g-seguir" data-g="${seguir.id}" style="--c:${CAT_G[seguir.cat].c};--ct:${CAT_G[seguir.cat].ct}"><span class="g-ico">${ico(seguir.ico)}</span><span><small>Continúa leyendo</small><b>${esc(seguir.tit)}</b><i class="g-barra"><i style="width:${pct(seguir)}%"></i></i></span>${ico("chevron-right","flecha")}</button>` : ""}
     <div class="g-buscar"><input class="inp" type="search" id="gQ" placeholder="Buscar una guía…" value="${esc(G.q)}"></div>
     <div class="g-chips">${chips.map(([k,n])=>`<button class="${G.cat===k?"on":""}" data-cat="${k}">${esc(n)}</button>`).join("")}</div>
     ${lista.length ? `<div class="g-grid">${lista.map(g=>{ const p = prog(g.id), v = pct(g), C = CAT_G[g.cat];
@@ -5142,7 +5201,7 @@ function pintarListaGuias(){
       : `<p class="nota" style="text-align:center; margin-top:20px">${G.cat === "fav" ? "Aún no marcas guías como favoritas." : G.cat === "prog" ? "No tienes guías a medio leer." : "Ninguna guía coincide con la búsqueda."}</p>`}`;
   $("#gQ").oninput = e=>{ G.q = e.target.value; const pos = e.target.selectionStart; pintarListaGuias(); const i = $("#gQ"); i.focus(); try{ i.setSelectionRange(pos, pos); }catch(err){} };
   $$("#gLista [data-cat]").forEach(b=> b.onclick = ()=>{ G.cat = b.dataset.cat; pintarListaGuias(); });
-  $$("#gLista [data-g]").forEach(b=> b.onclick = ()=> abrirGuia(b.dataset.g));
+  $$("#gLista [data-g]").forEach(b=> b.onclick = ()=> abrirGuia(b.dataset.g).then(()=>{ if(b.dataset.ret && $("#gReto")) $("#gReto").scrollIntoView({behavior:"smooth"}); }));
 }
 
 function bloqueGuia(b, p){
@@ -5190,6 +5249,8 @@ async function abrirGuia(id, mantener){
       <div class="g-prog"><i class="g-barra"><i style="width:${Math.round(leidas.size*100/n)}%"></i></i><span>${leidas.size} de ${n} leídas</span></div>
       <div class="g-acc"><button class="btn sec" id="gFav">${p.fav ? "★ Favorita" : "☆ Favorita"}</button><button class="btn sec" id="gPdf">🖨️ PDF</button></div>
       <button class="btn oro full" id="gAdaptarIr" style="margin-top:8px">✨ Adaptar a mi curso</button></div>
+    ${(HERR_GUIA[id]||[]).filter(([h])=> NOMBRES_H[h]).length ? `<section class="g-sec" style="--c:${C.c};--ct:${C.ct}"><h2><span>${ico("briefcase")}</span>Aplícala con la app</h2><div class="g-usa">${HERR_GUIA[id].filter(([h])=> NOMBRES_H[h]).map(([h, para])=>`<button type="button" data-herr="${h}"><span class="g-usa-ic">${ico(ICO_H[h] || "briefcase")}</span><span><b>${esc(NOMBRES_H[h])}</b><small>${esc(para)}</small></span><span class="fl">›</span></button>`).join("")}</div></section>` : ""}
+    <div style="--c:${C.c};--ct:${C.ct}">${retoHTML(g, p)}</div>
     <div class="g-indice">${g.sec.map((s,i)=>`<button data-ir="${i}" class="${leidas.has(i)?"ok":""}"><span>${leidas.has(i) ? "✓" : i+1}</span>${esc(s.t)}</button>`).join("")}${(g.anx||[]).length ? `<button data-ir="anx" class="anx"><span>${ico("printer")}</span>Anexos para imprimir (${g.anx.length})</button>` : ""}</div>
     ${g.sec.map((s,i)=>`<section class="g-sec" id="gs${i}" data-s="${i}"><h2><span>${i+1}</span>${esc(s.t)}</h2>${s.b.map(b=>bloqueGuia(b, p)).join("")}
       <button class="g-leida ${leidas.has(i)?"on":""}" data-leida="${i}">${leidas.has(i) ? "✓ Sección leída" : "Marcar como leída"}</button></section>`).join("")}
@@ -5211,6 +5272,16 @@ async function abrirGuia(id, mantener){
   $("#gVolver").onclick = ()=>{ G.abierta = null; pintarGuias(); window.scrollTo({top:0}); };
   $("#gFav").onclick = ()=>{ p.fav = !p.fav; guardar(); $("#gFav").textContent = p.fav ? "★ Favorita" : "☆ Favorita"; toast(p.fav ? "Agregada a favoritas" : "Quitada de favoritas"); };
   $("#gAdaptarIr").onclick = ()=> $("#gAdaptar").scrollIntoView({behavior:"smooth"});
+  $$("[data-herr]").forEach(b=> b.onclick = ()=> abrirHerramienta(b.dataset.herr));
+  const repintar = ()=>{ const y = window.scrollY; abrirGuia(id, true).then(()=> window.scrollTo({top:y})); };
+  let rOp = null;
+  $$("[data-rop]").forEach(b=> b.onclick = ()=>{ rOp = b.classList.contains("on") ? null : b.textContent; $$("[data-rop]").forEach(x=> x.classList.toggle("on", x === b && rOp != null)); if(rOp) $("#grTxt").value = ""; });
+  if($("#grTxt")) $("#grTxt").oninput = ()=>{ rOp = null; $$("[data-rop]").forEach(x=> x.classList.remove("on")); };
+  if($("#grIr")) $("#grIr").onclick = ()=>{ const txt = (rOp || $("#grTxt").value).trim(); if(!txt){ toast("Elige qué vas a probar o escríbelo"); return; }
+    p.reto = {txt, curso:$("#grCur").value, hasta:$("#grF").value, desde:hoyISO()}; guardar(); toast("Reto guardado ✓ Lo verás al inicio de Guías", 3200); repintar(); };
+  $$("[data-res]").forEach(b=> b.onclick = ()=>{ p.reto.res = b.dataset.res; p.reto.cuando = hoyISO(); guardar(); repintar(); });
+  if($("#grNuevo")) $("#grNuevo").onclick = ()=>{ if(p.reto && p.reto.res){ p.retos = (p.retos || []).concat(p.reto).slice(-10); } p.reto = null; guardar(); repintar(); };
+  let tR; if($("#grRef")) $("#grRef").oninput = e=>{ p.reto.ref = e.target.value; clearTimeout(tR); tR = setTimeout(guardar, 600); };
   $$(".g-indice [data-ir]").forEach(b=> b.onclick = ()=> (b.dataset.ir === "anx" ? $("#gAnexos") : $("#gs" + b.dataset.ir)).scrollIntoView({behavior:"smooth"}));
   $$("[data-leida]").forEach(b=> b.onclick = ()=>{ const i = +b.dataset.leida, s = new Set(p.leidas); s.has(i) ? s.delete(i) : s.add(i); p.leidas = Array.from(s).sort((a,b)=>a-b); guardar();
     if(s.has(i) && s.size === n) toast("¡Terminaste la guía! ✓", 3000); const y = window.scrollY; abrirGuia(id, true).then(()=> window.scrollTo({top:y})); });
