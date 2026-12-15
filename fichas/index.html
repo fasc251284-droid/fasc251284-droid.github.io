@@ -382,6 +382,18 @@ body.editando .editando-bar{display:flex}
 .cob-t{margin:6px 0 0; font-size:13.5px; line-height:1.4; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 .cob-oa.ab .cob-t{display:block}
 .cob-ev{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px} .cob-ev span{display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:var(--marino); background:#eef5fb; border-radius:999px; padding:3px 8px} .cob-ev .ic{width:13px; height:13px}
+.cob-ic{width:46px; height:6px; border-radius:6px; background:#e3e9ee; overflow:hidden; margin-left:auto} .cob-ic i{display:block; height:100%; background:var(--c)}
+.cob-in{font-size:12px; font-weight:800; color:var(--soft)} .cob-cab .cob-lg{margin-left:6px}
+.cob-ih{font-size:12.5px; font-weight:800; color:var(--marino); margin:0 0 6px}
+.cob-inds{list-style:none; margin:0 0 6px; padding:0; display:grid; gap:6px}
+.cob-inds li{display:grid; grid-template-columns:28px 1fr; gap:8px; align-items:start; font-size:13.5px; line-height:1.35}
+.cob-inds li small{display:block; color:var(--soft); font-size:12px; margin-top:1px}
+.cob-inds button{width:24px; height:24px; border-radius:50%; border:2px solid #b7c4cd; background:#fff; margin-top:1px; padding:0}
+.cob-inds .i-trab button{border-color:#1f7fb0; background:conic-gradient(#1f7fb0 50%, #fff 0)}
+.cob-inds .i-eval button{border-color:#1e8a5f; background:#1e8a5f; box-shadow:inset 0 0 0 4px #fff}
+.cob-inds .i-pend span{color:var(--soft)}
+.cob-ibar{margin-top:12px} .cob-ibar > div{display:flex; justify-content:space-between; gap:8px; font-size:13px; margin-bottom:5px} .cob-ibar span{color:var(--soft)}
+.cob-ibar > i{display:block; height:8px; border-radius:8px; background:#e3e9ee; overflow:hidden} .cob-ibar > i > i{display:block; height:100%; background:#1f7fb0}
 .cob-det{margin-top:10px; border-top:1px solid var(--line); padding-top:10px; cursor:default}
 .cob-lista{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:6px} .cob-lista li{display:grid; grid-template-columns:18px 1fr auto; gap:8px; align-items:center; font-size:13.5px} .cob-lista li[data-fi]{cursor:pointer; color:var(--azul); font-weight:600} .cob-lista .ic{width:16px; height:16px; color:var(--soft)} .cob-lista small{color:var(--soft)}
 .cob-acc{display:grid; grid-template-columns:1fr 1fr; gap:6px} .cob-acc button{display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-weight:700; font-size:13.5px; color:var(--marino)} .cob-acc .ic{width:16px; height:16px}
@@ -1238,7 +1250,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.32.0";
+const VERSION_APP = "2.33.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5151,6 +5163,24 @@ function activarSegCurriculo(){ $$("[data-cv]").forEach(b=> b.onclick = ()=>{ LS
 const numOA = (t)=>{ const m = String(t||"").match(/OA\s*0*(\d+)/i); return m ? +m[1] : null; };
 const numsOA = (t)=> Array.from(String(t||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> +m[1]);
 const EST_COB = {pend:{n:"Pendiente", c:"#9aa9b4"}, trab:{n:"Trabajado", c:"#1f7fb0"}, eval:{n:"Evaluado", c:"#1e8a5f"}};
+const nrmInd = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 55);
+function evidenciasInd(asig, nivel){ // clave nrmInd(texto) -> [{k, ev, logro}]
+  const ev = {}; const add = (t, x)=>{ const k = nrmInd(t); if(!k) return; (ev[k] = ev[k] || []).push(x); };
+  const mismo = (a, cur)=> a === asig && nivelDeCurso(cur) === nivel;
+  fichas.forEach(f=>{ const cf = f.cfg || {}; if(!mismo(cf.asig, cf.curso)) return; const prueba = cf.plantilla === "evaluacion", x = {k: prueba ? "prueba" : "ficha", ev:prueba}, vistos = new Set();
+    (cf.oas||[]).forEach(o=>{ if(o.elegidos) (o.i||[]).forEach(t=> vistos.add(t)); });
+    ((f.data && f.data.niveles) || []).forEach(nv=> (nv.secciones||[]).forEach(se=> (se.items||[]).forEach(it=>{ if(it && it.ind) vistos.add(it.ind); })));
+    vistos.forEach(t=> add(t, x)); });
+  (K.kit.rubricas||[]).forEach(r=>{ if(!mismo(r.asig, r.curso)) return; (r.inds||[]).forEach(t=> add(t, {k:"instrumento", ev:true})); });
+  (K.kit.corrector||[]).forEach(pr=>{ if(pr.asig !== asig || nivelDeCurso(nombreCurso(pr.curso)) !== nivel) return;
+    const filas = Object.values(pr.res||{}).filter(r=> r && r.r), inds = pr.inds || [];
+    Array.from(new Set(inds.filter(Boolean))).forEach(t=>{ const qs = inds.map((x,i)=> x === t ? i : -1).filter(i=> i >= 0), tot = filas.length * qs.length;
+      add(t, {k:"corregida", ev:filas.length > 0, logro: tot ? Math.round(filas.reduce((s,r)=> s + qs.filter(i=> r.r[i] === pr.pauta[i]).length, 0) * 100 / tot) : null}); }); });
+  (K.kit.cobertura||[]).forEach(m=>{ if(m.asig !== asig || m.nivel !== nivel || !m.ind) return; add(m.ind, {k:"marca", ev:m.est === "eval", manual:m.est}); });
+  return ev;
+}
+const indsDeOA = (asig, nivel, o)=> (o.i||[]).concat((K.kit.indPropios||[]).filter(x=> x.key === `${CURR_ARCH[asig]}|${nivel}|${o.c}`).map(x=> x.txt));
+const estInd = (e)=> !e || !e.length ? "pend" : e.some(x=> x.ev) ? "eval" : "trab";
 function evidenciasCob(asig, nivel){
   const ev = {}; const add = (n, x)=>{ if(n == null) return; (ev[n] = ev[n] || []).push(x); };
   const mismo = (a, cur)=> a === asig && nivelDeCurso(cur) === nivel;
@@ -5177,7 +5207,9 @@ function pintarCobertura(c){
   const pintar = async ()=>{
     const nivel = nivelDeCurso(B.curso);
     let nv = null; try{ const d = await curriculo(B.asig); nv = d && d.niveles[nivel]; }catch(e){}
-    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], ev = evidenciasCob(B.asig, nivel);
+    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], ev = evidenciasCob(B.asig, nivel), evI = evidenciasInd(B.asig, nivel);
+    const indsOA = {}; oas.forEach(o=> indsOA[o.c] = indsDeOA(B.asig, nivel, o).map(t=>({t, e:evI[nrmInd(t)] || []})));
+    const totI = oas.reduce((s,o)=> s + indsOA[o.c].length, 0), cubI = oas.reduce((s,o)=> s + indsOA[o.c].filter(x=> x.e.length).length, 0);
     const est = (o)=>{ const e = ev[numOA(o.c)] || []; return e.some(x=> x.ev) ? "eval" : e.length ? "trab" : "pend"; };
     const cuenta = {pend:0, trab:0, eval:0}; oas.forEach(o=> cuenta[est(o)]++);
     const hechos = cuenta.trab + cuenta.eval, pct = oas.length ? Math.round(hechos * 100 / oas.length) : 0;
@@ -5185,16 +5217,21 @@ function pintarCobertura(c){
     const vis = oas.filter(o=> !B.fil || est(o) === B.fil), ejes = Array.from(new Set(vis.map(o=> o.e || "")));
     const fila = (o)=>{ const e = ev[numOA(o.c)] || [], E = EST_COB[est(o)], ab = abiertos.has(o.c), tipos = {}; e.forEach(x=> tipos[x.k] = (tipos[x.k]||0) + 1);
       const lg = e.filter(x=> x.logro != null).map(x=> x.logro), lgP = lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) : null, man = e.find(x=> x.manual);
-      return `<div class="cob-oa ${ab?"ab":""}" data-oa="${esc(o.c)}" style="--c:${E.c}"><div class="cob-cab"><span class="cob-est">${E.n}</span><b>${esc(o.c)}</b>${lgP != null ? `<span class="cob-lg ${lgP < 60 ? "bajo" : ""}">Logro ${lgP}%</span>` : ""}</div>
+      const IL = indsOA[o.c], iC = IL.filter(x=> x.e.length).length, pendI = IL.filter(x=> !x.e.length).map(x=> x.t);
+      return `<div class="cob-oa ${ab?"ab":""}" data-oa="${esc(o.c)}" style="--c:${E.c}"><div class="cob-cab"><span class="cob-est">${E.n}</span><b>${esc(o.c)}</b>${IL.length ? `<span class="cob-ic" title="Indicadores cubiertos"><i style="width:${Math.round(iC*100/IL.length)}%"></i></span><small class="cob-in">${iC}/${IL.length}</small>` : ""}${lgP != null ? `<span class="cob-lg ${lgP < 60 ? "bajo" : ""}">Logro ${lgP}%</span>` : ""}</div>
         <p class="cob-t">${esc(o.t)}</p>
         ${Object.keys(tipos).length ? `<div class="cob-ev">${Object.entries(tipos).filter(([k])=> k !== "marca").map(([k,n])=>`<span>${ico(ICO_EV[k])}${nomEv(k, n)}</span>`).join("")}</div>` : ""}
-        ${ab ? `<div class="cob-det">${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : ""}</li>`).join("")}</ul>` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
+        ${ab ? `<div class="cob-det">${IL.length ? `<div class="cob-ih">Indicadores · ${iC} de ${IL.length} cubiertos</div><ul class="cob-inds">${IL.map((x,k)=>{ const st_ = estInd(x.e), lg = x.e.filter(y=> y.logro != null).map(y=> y.logro), lgI = lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) : null, tipos = Array.from(new Set(x.e.filter(y=> y.k !== "marca").map(y=> NOM_EV[y.k][0]))), man = x.e.find(y=> y.manual);
+            return `<li class="i-${st_}"><button type="button" data-im="${k}" aria-label="Cambiar estado del indicador" title="${EST_COB[st_].n}"></button><span>${esc(x.t)}${tipos.length || lgI != null || man ? `<small>${[tipos.join(", "), lgI != null ? `logro ${lgI}%` : "", man ? (man.manual === "eval" ? "marcado evaluado" : "marcado trabajado") : ""].filter(Boolean).join(" · ")}</small>` : ""}</span></li>`; }).join("")}</ul>
+          <p class="nota" style="margin:0 0 10px">Toca el círculo para marcar a mano: trabajado, evaluado o pendiente.</p>${pendI.length && pendI.length < IL.length + 1 ? `<button class="btn sec full" data-pend="1" style="margin-bottom:10px">✨ Crear guía con los ${pendI.length} indicador${pendI.length === 1 ? "" : "es"} pendiente${pendI.length === 1 ? "" : "s"}</button>` : ""}` : `<p class="nota" style="margin:0 0 8px">Este OA no trae indicadores en el programa. Puedes agregar los tuyos al elegirlo en Crear.</p>`}
+          <div class="cob-ih">Lo que hiciste</div>${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : ""}</li>`).join("")}</ul>` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
           <div class="cob-acc"><button data-ac="ficha">${ico("file-text")} Guía o ficha</button><button data-ac="prueba">${ico("clipboard-check")} Prueba</button><button data-ac="instrumento">${ico("grid-3x3")} Instrumento</button><button data-ac="actividad">${ico("lightbulb")} Actividades</button></div>
           <div class="cob-man">${man ? `<button data-man="">Quitar mi marca</button>` : `<button data-man="trab">✓ Lo trabajé</button><button data-man="eval">✓ Lo evalué</button>`}</div></div>` : ""}</div>`; };
     c.innerHTML = segCurriculo("cob") + `<div class="cursos" id="cbC">${CURSOS.slice(0,8).map(x=>`<button data-cc="${x}" class="${x===B.curso?"on":""}">${x.split(" ")[0]}</button>`).join("")}</div><div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="cbA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       ${oas.length ? `<div class="cob-res"><div class="anillo" style="--v:${pct}"><b>${pct}%</b><small>cubierto</small></div><div class="cob-num">
         <div style="--c:${EST_COB.eval.c}"><b>${cuenta.eval}</b>evaluados</div><div style="--c:${EST_COB.trab.c}"><b>${cuenta.trab}</b>solo trabajados</div><div style="--c:${EST_COB.pend.c}"><b>${cuenta.pend}</b>pendientes</div>
-        ${logroP != null ? `<div style="--c:${logroP < 60 ? "#c2410c" : "#1e8a5f"}"><b>${logroP}%</b>logro promedio</div>` : ""}</div></div>` : ""}</div>
+        ${logroP != null ? `<div style="--c:${logroP < 60 ? "#c2410c" : "#1e8a5f"}"><b>${logroP}%</b>logro promedio</div>` : ""}</div></div>
+        ${totI ? `<div class="cob-ibar"><div><b>Indicadores</b><span>${cubI} de ${totI} cubiertos · ${Math.round(cubI*100/totI)}%</span></div><i><i style="width:${Math.round(cubI*100/totI)}%"></i></i></div>` : ""}` : ""}</div>
       ${oas.length ? `<div class="chips cob-fil">${[["","Todos " + oas.length],["pend","Pendientes " + cuenta.pend],["trab","Trabajados " + cuenta.trab],["eval","Evaluados " + cuenta.eval]].map(([k,t])=>`<button data-fil="${k}" class="${B.fil===k?"on":""}">${t}</button>`).join("")}</div>
         ${ejes.map(e=>`<div class="card cob-eje">${e ? `<h2>${esc(e)}</h2>` : ""}${vis.filter(o=> (o.e||"") === e).map(fila).join("")}</div>`).join("") || `<p class="nota" style="text-align:center">No hay OA en este filtro.</p>`}
         <button class="btn pri full" id="cbPdf">🖨️ Informe de cobertura</button>
@@ -5209,31 +5246,35 @@ function pintarCobertura(c){
       const cod = box.dataset.oa, o = oas.find(x=> x.c === cod);
       const fi = e.target.closest("[data-fi]"); if(fi){ const f = fichas.find(x=> x.id === fi.dataset.fi); if(f) abrirFicha(f); return; }
       const ac = e.target.closest("[data-ac]"); if(ac){ irConOA(ac.dataset.ac, B.asig, B.curso, o); return; }
+      if(e.target.closest("[data-pend]")){ irConOA("ficha", B.asig, B.curso, o, indsOA[cod].filter(x=> !x.e.length).map(x=> x.t)); return; }
+      const im = e.target.closest("[data-im]"); if(im){ const x = indsOA[cod][+im.dataset.im], L = kitLista("cobertura"), id = `cbi-${B.asig}-${nivel}-${hash(x.t)}`, i = L.findIndex(y=> y.id === id), act = i >= 0 ? L[i].est : "";
+        const sig = act === "" ? (x.e.length ? "eval" : "trab") : act === "trab" ? "eval" : ""; if(i >= 0) L.splice(i, 1);
+        if(sig) L.push({id, t:Date.now(), asig:B.asig, nivel, c:cod, ind:x.t, est:sig}); guardarKit(); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); return; }
       const mn = e.target.closest("[data-man]"); if(mn){ const L = kitLista("cobertura"), id = `cb-${B.asig}-${nivel}-${cod}`, i = L.findIndex(x=> x.id === id);
         if(i >= 0) L.splice(i, 1); if(mn.dataset.man) L.push({id, t:Date.now(), asig:B.asig, nivel, c:cod, est:mn.dataset.man}); guardarKit(); toast(mn.dataset.man ? "Marcado ✓" : "Marca quitada"); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); return; }
       if(e.target.closest(".cob-det")) return;
       abiertos.has(cod) ? abiertos.delete(cod) : abiertos.add(cod); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); });
     const bp = $("#cbPdf"); if(bp) bp.onclick = async ()=>{
-      const NAVY = "#0f3a52", body = [[{text:"OA", bold:true}, {text:"Objetivo de aprendizaje", bold:true}, {text:"Estado", bold:true}, {text:"Evidencias", bold:true}, {text:"Logro", bold:true}]];
+      const NAVY = "#0f3a52", body = [[{text:"OA", bold:true}, {text:"Objetivo de aprendizaje", bold:true}, {text:"Estado", bold:true}, {text:"Evidencias", bold:true}, {text:"Indic.", bold:true}, {text:"Logro", bold:true}]];
       oas.forEach(o=>{ const e = ev[numOA(o.c)] || [], E = EST_COB[est(o)], tipos = {}; e.filter(x=> x.k !== "marca").forEach(x=> tipos[x.k] = (tipos[x.k]||0) + 1);
         const lg = e.filter(x=> x.logro != null).map(x=> x.logro);
-        body.push([{text:o.c, bold:true}, {text:sinEmoji(o.t), alignment:"justify", fontSize:8.5}, {text:E.n, color:E.c, bold:true}, {text: Object.entries(tipos).map(([k,n])=> nomEv(k, n)).join(", ") || (e.length ? "Marcado a mano" : "—"), fontSize:8.5}, lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) + "%" : "—"]); });
+        body.push([{text:o.c, bold:true}, {text:sinEmoji(o.t), alignment:"justify", fontSize:8.5}, {text:E.n, color:E.c, bold:true}, {text: Object.entries(tipos).map(([k,n])=> nomEv(k, n)).join(", ") || (e.length ? "Marcado a mano" : "—"), fontSize:8.5}, {text: indsOA[o.c].length ? `${indsOA[o.c].filter(x=> x.e.length).length} de ${indsOA[o.c].length}` : "—", fontSize:8.5}, lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) + "%" : "—"]); });
       await hacerPDF({pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9.5}, content:[await cabPDF(B.asig, B.curso),
         {text:"Informe de cobertura curricular", fontSize:15, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,2]},
         {text:`${B.curso} · ${new Date().toLocaleDateString("es-CL")}`, alignment:"center", color:"#666", fontSize:10, margin:[0,0,0,8]},
-        {text:`${pct}% de los OA cubiertos: ${cuenta.eval} evaluados, ${cuenta.trab} solo trabajados y ${cuenta.pend} pendientes${logroP != null ? `. Logro promedio en pruebas corregidas: ${logroP}%` : ""}.`, alignment:"justify", margin:[0,0,0,8]},
-        {table:{headerRows:1, widths:[34, "*", 58, 110, 34], body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4}}]}, `Cobertura ${B.asig} ${B.curso}`);
+        {text:`${pct}% de los OA cubiertos: ${cuenta.eval} evaluados, ${cuenta.trab} solo trabajados y ${cuenta.pend} pendientes${totI ? `. Indicadores cubiertos: ${cubI} de ${totI} (${Math.round(cubI*100/totI)}%)` : ""}${logroP != null ? `. Logro promedio en pruebas corregidas: ${logroP}%` : ""}.`, alignment:"justify", margin:[0,0,0,8]},
+        {table:{headerRows:1, widths:[34, "*", 56, 100, 34, 32], body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4}}]}, `Cobertura ${B.asig} ${B.curso}`);
     };
   };
   pintar();
 }
-function irConOA(dest, asig, curso, o){
+function irConOA(dest, asig, curso, o, soloInds){
   if(dest === "actividad"){ LS.set("actB", Object.assign(LS.get("actB", {}), {asig, curso, oa:o.c})); abrirHerramienta("actividades"); return; }
   if(dest === "instrumento"){ LS.set("insB", Object.assign(LS.get("insB", {}), {asig, curso, oa:o.c})); abrirHerramienta("rubrica"); return; }
   ir("crear"); window.scrollTo({top:0});
   $("#selAsig").value = asig; $("#selAsig").dispatchEvent(new Event("change", {bubbles:true}));
   $("#selCurso").value = curso; $("#selCurso").dispatchEvent(new Event("change", {bubbles:true}));
-  setTimeout(()=>{ st.oas = [{c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:false, i:(o.i||[]).slice(0,10)}];
+  setTimeout(()=>{ st.oas = [{c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:!!(soloInds && soloInds.length), i: soloInds && soloInds.length ? soloInds : (o.i||[]).slice(0,10)}];
     st.plantilla = dest === "prueba" ? "evaluacion" : "guia"; pintarPlantillas(); try{ pintarTipos(); }catch(e){} pintarOAZona();
     toast(`${o.c} listo en Crear. Revisa y toca Crear.`, 3500); }, 250);
 }
@@ -5795,7 +5836,7 @@ HERR.rubrica = (c)=>{
     $("#ruIr").onclick = async ()=>{
       const actsSel = acts.filter(o=> B.act.has(o.c));
       if(!oa){ toast("Elige el OA que evalúa el instrumento"); $("#ruO").focus(); return; }
-      const elegidos = Array.from(B.ind), base = {id:"ru" + uid(), t:Date.now(), tipo:B.tipo, asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", oaTxt: oa ? oa.t : "", acts: actsSel.map(o=>({c:o.c, t:o.t})), tarea:B.tarea.trim(), tit: (B.tarea.trim() || (oa ? oa.c : T.nom)).replace(/^./, x=>x.toUpperCase())};
+      const elegidos = Array.from(B.ind), base = {id:"ru" + uid(), t:Date.now(), tipo:B.tipo, asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", inds:elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []), oaTxt: oa ? oa.t : "", acts: actsSel.map(o=>({c:o.c, t:o.t})), tarea:B.tarea.trim(), tit: (B.tarea.trim() || (oa ? oa.c : T.nom)).replace(/^./, x=>x.toUpperCase())};
       if(!ajustes.clave){
         const fuente = elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []);
         if(B.tipo !== "holistica" && actsSel.length && !fuente.length){
