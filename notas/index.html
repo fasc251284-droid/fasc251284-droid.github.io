@@ -396,6 +396,27 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
 .punto-mod{display:inline-block; width:9px; height:9px; border-radius:50%; background:#7c3aed; vertical-align:middle}
 .aviso-mod{background:#f3effe; border-color:#d9ccfb; color:#3b2a6b; border-left:4px solid #7c3aed}
 .asig-mod{font-size:12px; font-weight:800; color:#5b21b6; background:#f3effe; border-radius:999px; padding:2px 8px; margin-top:2px}
+
+/* Calidad de la foto y comparación con la foto */
+.cal-foto{display:flex; gap:10px; align-items:center; background:#fff7e0; border:1px solid #f1d58a; border-radius:12px; padding:8px; margin-top:6px; font-size:14px}
+.cal-foto img{width:64px; height:64px; object-fit:cover; border-radius:8px; flex:0 0 auto}
+.rev-boton{margin-top:10px; display:flex; flex-direction:column; gap:4px}
+.rev-boton small{color:var(--soft); font-size:12.5px}
+.modal-rev{max-width:760px}
+.rev-cab{display:flex; align-items:center; justify-content:space-between; gap:8px; position:sticky; top:-16px; background:var(--surface); padding:4px 0; z-index:2}
+.rev-cab h3{margin:0; font-size:17px}
+.rev-fila{border-top:1px solid var(--line); padding:10px 0}
+.rev-fila.rev-marcada{background:#fffaf0; margin:0 -10px; padding:10px; border-radius:12px}
+.rev-tira{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:6px 0; border-radius:8px; border:1px solid var(--line); background:#fff; overscroll-behavior-x:contain}
+.rev-tira canvas{display:block; height:80px; width:auto; max-width:none}
+.rev-sin{display:block; padding:8px; font-size:13px; color:var(--soft)}
+.rev-sin[hidden], .rev-tira canvas[hidden]{display:none}
+.rev-notas{display:flex; flex-wrap:wrap; gap:6px}
+.rev-casilla{display:flex; flex-direction:column; align-items:center; gap:2px; font-size:11px; color:var(--soft); position:relative}
+.rev-casilla input.celda{width:54px}
+.rev-casilla.mod::after{content:""; position:absolute; top:14px; right:2px; width:8px; height:8px; border-radius:50%; background:#7c3aed; box-shadow:0 0 0 2px #fff}
+.rev-completa{overflow:auto; max-height:70vh; border-radius:10px; border:1px solid var(--line)}
+.rev-completa img{display:block; width:200%; max-width:none}
 </style>
 </head>
 <body>
@@ -410,7 +431,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.9.4";
+const VERSION_APP = "2.10.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1097,7 +1118,7 @@ function marcarFilas(base) {
     const hor = analizarFilas(g.G, g.w, g.h);
     const ver = analizarFilas(trasponer(g.G, g.w, g.h), g.h, g.w);
     const ph = hor ? hor.puntaje : 0, pv = ver ? ver.puntaje : 0;
-    if (Math.max(ph, pv) < 8) return { canvas: base, franjas: 0 };
+    if (Math.max(ph, pv) < 8) return { canvas: base, franjas: 0, bandas: [] };
     /* En el libro abierto las filas van a lo largo del lado largo de la foto:
        si en esa dirección también se ven filas parejas, se prefiere esa. */
     const largoVertical = g.h > g.w;
@@ -1121,9 +1142,19 @@ function marcarFilas(base) {
       if (x1 - xb > 0.3 * g2.w) medir(xb + 2, x1);
     };
     medir(0, g2.w);
-    if (!tramos.length) return { canvas: c, franjas: 0 };
+    if (!tramos.length) return { canvas: c, franjas: 0, bandas: [] };
     const cx = c.getContext("2d"), s = 1 / g2.k;
     let franjas = 0;
+    /* Dónde queda cada franja (por hoja del libro): sirve para mostrar después el
+       recorte de cada fila al lado de sus notas, y compararlas sin buscar en el libro. */
+    /* Se guarda la línea de cada franja tramo a tramo (no solo un rectángulo), para
+       recortarla derecha aunque la foto esté inclinada o la hoja curva. */
+    const bandas = tramos.map(({ a, x0, zi, zf, xa, xb }) => {
+      const zs = []; for (let z = zi; z <= zf; z++) zs.push(z);
+      const xs = [xa * s, ...zs.map((z) => (x0 + (z + 0.5) * a.zw) * s), xb * s];
+      const yz = (i) => [a.Y[i][zi], ...zs.map((z) => a.Y[i][z]), a.Y[i][zf]].map((y) => Math.round(y * s));
+      return { xs: xs.map(Math.round), filas: a.Y.slice(0, -1).map((_, i) => [yz(i), yz(i + 1)]) };
+    });
     tramos.forEach(({ a, x0, zi, zf, xa, xb }) => {
       const zonas = []; for (let z = zi; z <= zf; z++) zonas.push(z);
       const X = (z) => (x0 + (z + 0.5) * a.zw) * s;
@@ -1148,10 +1179,30 @@ function marcarFilas(base) {
       }
       franjas = Math.max(franjas, a.Y.length - 1);
     });
-    return { canvas: c, franjas };
-  } catch { return { canvas: base, franjas: 0 }; }
+    return { canvas: c, franjas, bandas };
+  } catch { return { canvas: base, franjas: 0, bandas: [] }; }
 }
 
+/* Calidad de la foto, medida en el teléfono: nitidez (cuánto cambian los bordes
+   de letras y líneas), luz y tamaño. Valores calibrados con fotos reales del libro:
+   una foto nítida da 4.000 o más; con un leve movimiento baja de 800. */
+function calidadFoto(base, anchoOriginal, altoOriginal) {
+  const g = grisDe(base, 1600), { G, w, h } = g;
+  let suma = 0, suma2 = 0, n = 0, luz = 0;
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const i = y * w + x, v = 4 * G[i] - G[i - 1] - G[i + 1] - G[i - w] - G[i + w];
+    suma += v; suma2 += v * v; n++;
+  }
+  for (let i = 0; i < G.length; i++) luz += G[i];
+  const nitidez = n ? suma2 / n - (suma / n) ** 2 : 0;
+  luz /= G.length || 1;
+  const problemas = [];
+  if (nitidez < 800) problemas.push("se ve borrosa (la cámara se movió o no enfocó)");
+  if (luz < 110) problemas.push("está oscura");
+  else if (luz > 238) problemas.push("tiene demasiada luz o reflejo");
+  if (Math.max(anchoOriginal, altoOriginal) < 1200) problemas.push("tiene poca resolución (manda la foto original, no una captura o una foto reenviada)");
+  return { nitidez: Math.round(nitidez), luz: Math.round(luz), problemas };
+}
 function fotoParaLeer(file) {
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file);
@@ -1162,6 +1213,7 @@ function fotoParaLeer(file) {
         const base = document.createElement("canvas");
         base.width = Math.round(img.naturalWidth * k0); base.height = Math.round(img.naturalHeight * k0);
         base.getContext("2d").drawImage(img, 0, 0, base.width, base.height);
+        const calidad = calidadFoto(base, img.naturalWidth, img.naturalHeight);
         URL.revokeObjectURL(url); img.src = "";
         /* Notas más nítidas; luego se endereza la foto y se marca cada fila siguiendo su línea. */
         realzarFoto(base);
@@ -1183,8 +1235,12 @@ function fotoParaLeer(file) {
         const completa = recorte(0, 1, 2400, 0.88);
         const trozos = [recorte(0, 0.56, 2400, 0.9), recorte(0.44, 1, 2400, 0.9)].map((d) => d.split(",")[1]);
         const vista = recorte(0, 1, 360, 0.7);
+        /* Ubicación de las franjas en la foto completa (la que se guarda para revisar). */
+        const kc = Math.min(1, 2400 / Math.max(W, H));
+        const rev = { w: Math.round(W * kc), h: Math.round(H * kc),
+          bandas: (marca.bandas || []).map((b) => ({ xs: b.xs.map((x) => Math.round(x * kc)), filas: b.filas.map(([a0, a1]) => [a0.map((y) => Math.round(y * kc)), a1.map((y) => Math.round(y * kc))]) })) };
         lienzo.width = lienzo.height = 0;
-        res({ mime: "image/jpeg", data: completa.split(",")[1], vista, trozos, franjas: marca.franjas });
+        res({ mime: "image/jpeg", data: completa.split(",")[1], vista, trozos, franjas: marca.franjas, rev, calidad });
       } catch { rej(new Error("El teléfono no alcanzó a preparar la foto. Ciérrala y elígela de nuevo.")); }
     };
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No se pudo abrir la foto.")); };
@@ -1214,7 +1270,9 @@ Reglas:
 - No inventes notas. Si una nota no se lee con seguridad, escribe tu mejor lectura y agrégala a "dudosas" como [n, número de columna contando desde 0]. Si dudas aunque sea un poco entre dos dígitos (por ejemplo, entre 6,2 y 6,7, o entre 5,5 y 6,5), agrégala: es mejor marcar de más que equivocarse.
 
 Responde SOLO con este JSON, sin texto antes ni después:
-{"columnas":["N1","N2"],"filas":[{"n":1,"nombre":"","notas":[6.5,null],"s1":5.8,"s2":null}],"dudosas":[[1,0]]}${nomina.length ? `
+{"columnas":["N1","N2"],"filas":[{"n":1,"nombre":"","notas":[6.5,null],"s1":5.8,"s2":null${LECTURA.fotos.some((f) => f.franjas) ? ',"foto":1,"franja":3' : ""}}],"dudosas":[[1,0]]}${LECTURA.fotos.some((f) => f.franjas) ? `
+
+En cada fila agrega "foto" (número de la foto donde está, 1 si es una sola) y "franja" (el número rojo de la franja de color de ese estudiante). Así el profesor puede comparar cada fila con su recorte de la foto.` : ""}${nomina.length ? `
 
 Nómina del curso:
 ${nomina.join("\n")}` : ""}`;
@@ -1313,7 +1371,120 @@ function lecturaDesdeJSON(j) {
   if (!l.filas.length || (!l.columnas.length && !conSemestres(l))) throw new Error("No se encontraron notas en la foto. Prueba con una foto más derecha y con más luz.");
   l.dudas = (Array.isArray(j.dudosas) ? j.dudosas : []).filter((d) => Array.isArray(d) && d.length >= 2)
     .map((d) => `${Math.round(+d[0])}:${Math.round(+d[1])}`).filter((d) => /^\d+:\d+$/.test(d));
+  l.ubic = (Array.isArray(j.filas) ? j.filas : []).filter((f) => f && Number.isFinite(+f.franja) && +f.franja > 0)
+    .map((f) => ({ n: Math.round(+f.n) || 0, nombre: String(f.nombre || ""), foto: Math.max(1, Math.round(+f.foto) || 1), franja: Math.round(+f.franja) }));
   return l;
+}
+
+/* ---------- Fotos guardadas en este teléfono ----------
+   La última foto leída de cada asignatura queda solo en este equipo (no se sube
+   a ninguna parte) para comparar cada fila con su recorte. */
+const BD_FOTOS = "notasjp2-fotos";
+function bdFotos() {
+  return new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open(BD_FOTOS, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("f");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    } catch (e) { rej(e); }
+  });
+}
+async function fotoGuardar(clave, valor) { try { const db = await bdFotos(); await new Promise((res) => { const t = db.transaction("f", "readwrite"); t.objectStore("f").put(valor, clave); t.oncomplete = res; t.onerror = res; }); } catch {} }
+async function fotoLeer(clave) { try { const db = await bdFotos(); return await new Promise((res) => { const r = db.transaction("f").objectStore("f").get(clave); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); } catch { return null; } }
+async function fotoBorrar(clave) { try { const db = await bdFotos(); await new Promise((res) => { const t = db.transaction("f", "readwrite"); t.objectStore("f").delete(clave); t.oncomplete = res; t.onerror = res; }); } catch {} }
+const claveRev = (cursoId, asigId) => `rev:${cursoId}:${asigId}`;
+const fotosParaRevisar = (fotos) => fotos.map((f) => ({ data: f.data, rev: f.rev || null }));
+
+/* ---------- Comparar cada fila con su recorte de la foto ---------- */
+const REV = { reg: null, imgs: [], clave: "" };
+async function pintarBotonRev() {
+  const a = asigActual(), el = $("#rev-foto");
+  if (!a || !el) return;
+  const clave = claveRev(S.cursoId, a.id);
+  const reg = await fotoLeer(clave);
+  if (REV.clave !== clave || !reg || !REV.reg || REV.reg.fecha !== reg.fecha) REV.imgs = [];
+  REV.clave = clave; REV.reg = reg;
+  const el2 = $("#rev-foto"); if (!el2 || !reg || !reg.fotos || !reg.fotos.length) return;
+  const f = new Date(reg.fecha);
+  el2.innerHTML = `<div class="rev-boton"><button class="btn pri" data-a="rev-abrir">🔍 Comparar con la foto</button>
+    <small>Cada fila al lado de su recorte de la foto del libro (leída el ${f.getDate()}/${f.getMonth() + 1}). La foto queda solo en este teléfono.</small></div>`;
+}
+function cargarImagenes(reg) {
+  if (REV.imgs.length === reg.fotos.length) return Promise.resolve(REV.imgs);
+  return Promise.all(reg.fotos.map((f) => new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "data:image/jpeg;base64," + f.data; })))
+    .then((l) => (REV.imgs = l));
+}
+/* Ubicación de una fila de la tabla en la foto: por el nombre leído, o por el N°. */
+function ubicDe(reg, f) {
+  const l = reg.ubic || [], nom = nombreFila(f);
+  return (nom && l.find((u) => u.nombre && mismaPersona(u.nombre, nom))) || l.find((u) => u.n === f.n) || null;
+}
+/* Recorte de la franja: cada hoja del libro por separado, una al lado de la otra,
+   con un poco de margen arriba y abajo para ver la línea completa. */
+function dibujarFranja(cv, reg, u) {
+  const foto = reg.fotos[u.foto - 1], im = REV.imgs[u.foto - 1];
+  if (!foto || !im || !foto.rev || !foto.rev.bandas || !foto.rev.bandas.length) return false;
+  const kx = im.naturalWidth / foto.rev.w, ky = im.naturalHeight / foto.rev.h;
+  const hojas = foto.rev.bandas.map((b) => (b.xs && b.filas[u.franja - 1] ? { xs: b.xs, arr: b.filas[u.franja - 1][0], aba: b.filas[u.franja - 1][1] } : null)).filter(Boolean);
+  if (!hojas.length) return false;
+  /* Cada tramo de la franja se recorta con su propia altura y se pega al lado del
+     anterior: la fila queda derecha aunque en la foto vaya torcida. */
+  const ALTO = 150, piezas = [];
+  hojas.forEach((h, n) => {
+    for (let t = 0; t + 1 < h.xs.length; t++) {
+      const sx = h.xs[t], sw = h.xs[t + 1] - h.xs[t];
+      if (sw <= 0) continue;
+      const y0 = Math.min(h.arr[t], h.arr[t + 1]), y1 = Math.max(h.aba[t], h.aba[t + 1]), m = (y1 - y0) * 0.45;
+      const sy = Math.max(0, y0 - m), sh = Math.min(foto.rev.h - sy, y1 - y0 + 2 * m);
+      if (sh <= 0) continue;
+      piezas.push({ sx: sx * kx, sy: sy * ky, sw: sw * kx, sh: sh * ky, w: Math.max(1, Math.round(sw * (ALTO / sh))), sep: n > 0 && t === 0 });
+    }
+  });
+  if (!piezas.length) return false;
+  cv.width = piezas.reduce((x, p) => x + p.w + (p.sep ? 10 : 0), 0); cv.height = ALTO;
+  const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+  let x = 0;
+  piezas.forEach((p) => { if (p.sep) x += 10; g.drawImage(im, p.sx, p.sy, p.sw, p.sh, x, 0, p.w + 0.5, ALTO); x += p.w; });
+  return true;
+}
+async function abrirRevision(soloAmarillas) {
+  const a = asigActual(), reg = REV.reg;
+  if (!a || !reg) return;
+  modal(`<h3>Cargando la foto…</h3><div class="cargando"></div>`, "modal-rev");
+  await cargarImagenes(reg);
+  const dudas = new Set(a.dudas);
+  const marcada = (f) => noCalza(a, f) || f.notas.some((_, k) => dudas.has(f.n + ":" + k));
+  const filas = a.filas.map((f, i) => ({ f, i })).filter(({ f }) => !retFila(f) && (!soloAmarillas || marcada(f)));
+  const sem = conSemestres(a);
+  const casilla = (f, i, k, rot) => `<label class="rev-casilla${esMod(f, k) ? " mod" : ""}"><span>${esc(rot)}</span>
+    <input class="celda${typeof k === "number" && dudas.has(f.n + ":" + k) ? " duda" : ""}${noCalza(a, f) && (k === "s2" || (typeof k === "number" && f.notas[k] !== null)) ? " revisar" : ""}"
+      data-c="${typeof k === "number" ? "nota" : k}" data-r="${i}"${typeof k === "number" ? ` data-k="${k}"` : ""} value="${enCelda(typeof k === "number" ? f.notas[k] : f[k])}"
+      ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off"></label>`;
+  modal(`<div class="rev-cab"><h3>🔍 ${esc(a.nombre)}: compara con la foto</h3>
+      <button class="btn" data-a="rev-cerrar">Listo</button></div>
+    <p class="sub" style="margin:2px 0 8px;font-size:14px">Desliza cada recorte hacia el lado para ver todas sus notas. Si alguna no coincide, corrígela aquí mismo: queda con el punto morado.</p>
+    <div class="fila" style="margin-bottom:6px">
+      <button class="btn${soloAmarillas ? "" : " pri"}" data-a="rev-solo" data-v="0">Todas las filas</button>
+      <button class="btn${soloAmarillas ? " pri" : ""}" data-a="rev-solo" data-v="1">Solo las amarillas</button>
+    </div>
+    ${filas.length ? filas.map(({ f, i }) => `<div class="rev-fila${marcada(f) ? " rev-marcada" : ""}" data-i="${i}">
+      <b>N° ${f.n} ${esc(nombreFila(f))}</b>
+      <div class="rev-tira"><canvas data-rev="${i}"></canvas><span class="rev-sin" hidden>No se encontró su franja en la foto.
+        ${reg.fotos.map((_, k) => `<button class="enlace" data-a="rev-completa" data-k="${k}">Ver foto${reg.fotos.length > 1 ? " " + (k + 1) : ""} completa</button>`).join("")}</span></div>
+      <div class="rev-notas">${f.notas.map((_, k) => casilla(f, i, k, fechaCol(a, k))).join("")}${sem ? casilla(f, i, "s1", "1° Sem.") + casilla(f, i, "s2", "2° Sem.") : ""}</div>
+    </div>`).join("") : `<p class="sub">No quedan filas en amarillo. 🎉</p>`}
+    <div class="fila" style="margin-top:10px">${reg.fotos.map((_, k) => `<button class="btn" data-a="rev-completa" data-k="${k}">🖼️ Ver foto${reg.fotos.length > 1 ? " " + (k + 1) : ""} completa</button>`).join("")}</div>
+    <button class="enlace" style="margin-top:8px" data-a="rev-borrar">Borrar la foto guardada en este teléfono</button>`, "modal-rev");
+  document.querySelectorAll("canvas[data-rev]").forEach((cv) => {
+    const f = a.filas[+cv.dataset.rev], u = ubicDe(reg, f);
+    if (!u || !dibujarFranja(cv, reg, u)) { cv.hidden = true; cv.nextElementSibling.hidden = false; }
+  });
+}
+function verFotoCompleta(k) {
+  const reg = REV.reg; if (!reg || !reg.fotos[k]) return;
+  modal(`<div class="rev-cab"><h3>Foto ${reg.fotos.length > 1 ? k + 1 : ""} del libro</h3><button class="btn" data-a="rev-abrir">‹ Volver</button></div>
+    <p class="sub" style="margin:2px 0 8px;font-size:14px">Desliza para moverte; separa dos dedos para acercar.</p>
+    <div class="rev-completa"><img src="data:image/jpeg;base64,${reg.fotos[k].data}" alt="Foto del libro"></div>`, "modal-rev");
 }
 
 /* ---------- Lectura en el servidor ----------
@@ -1396,6 +1567,8 @@ async function entregarLectura(p, respuesta) {
   if (S.cursoId !== p.cursoId) { S.cursoId = p.cursoId; lsSet(PRE + "curso", S.cursoId); await cargarCurso(); }
   if (!S.datos.asignaturas.some((a) => a.id === p.asigId)) { cerrarModal(); toast(`Se leyó la foto, pero ${p.asig} ya no está en el curso.`); return; }
   S.vista = "asignatura"; S.asigId = p.asigId; cerrarModal(); pintar(); window.scrollTo(0, 0);
+  LECTURA.revFotos = await fotoLeer("trab:" + p.trabajo);
+  fotoBorrar("trab:" + p.trabajo);
   mostrarLectura(l);
   if (!$("#capa").innerHTML) toast(`Listas las notas de ${p.asig}. Revisa las que quedaron en amarillo.`);
 }
@@ -1557,7 +1730,7 @@ function pintar() {
     <div class="estado" id="estado"></div>
     <button class="btn-ajustes" data-a="ajustes" aria-label="Ajustes">⚙︎</button>
   </header>
-  <main>${S.vista === "asignatura" && asigActual() ? vistaAsignatura() : S.vista === "resumen" ? vistaResumen() : vistaAsignaturas()}</main>
+  <main>${S.vista === "asignatura" && asigActual() ? vistaAsignatura() : S.vista === "resumen" ? vistaResumen() : vistaAsignaturas()}</main>${S.vista === "asignatura" ? (setTimeout(pintarBotonRev, 0), "") : ""}
   <nav class="barra">
     <button class="${S.vista !== "resumen" ? "on" : ""}" data-a="ir" data-v="asignaturas"><span>📚</span>Asignaturas</button>
     <button class="${S.vista === "resumen" ? "on" : ""}" data-a="ir" data-v="resumen"><span>📊</span>Promedios</button>
@@ -1739,7 +1912,8 @@ function vistaAsignatura() {
     ${dudas.size ? `<p class="aviso" id="aviso-duda"><b>${dudas.size} ${dudas.size === 1 ? "nota" : "notas"} en amarillo:</b> no se leyeron con seguridad.
       Compáralas con el libro; al corregirlas o tocarlas se quita el color.</p>` : ""}
     <div id="aviso-corridos">${htmlCorridos(a)}</div>
-    <div id="aviso-mod">${htmlCambios(a)}</div>` : `
+    <div id="aviso-mod">${htmlCambios(a)}</div>
+    <div id="rev-foto"></div>` : `
     <div class="vacio"><div class="ico">📷</div>
       <p class="sub" style="margin:6px 0 14px">Sácale una foto a la página de ${esc(a.nombre)} en el libro y la app arma la tabla con los promedios.</p>
       <button class="btn pri" data-a="leer-abrir">📷 Leer foto del libro</button></div>`}
@@ -2109,6 +2283,10 @@ function aplicarLectura(modo) {
   }
   planRealinear(a).forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; });
   completarRetirados();
+  if (LECTURA.revFotos && LECTURA.revFotos.length) {
+    fotoGuardar(claveRev(S.cursoId, a.id), { fecha: Date.now(), fotos: LECTURA.revFotos, ubic: leida.ubic || [] }).then(() => pintarBotonRev());
+  }
+  LECTURA.revFotos = null;
   LECTURA.resultado = null; LECTURA.fotos = [];
   cerrarModal(); guardar(); pintar(); window.scrollTo(0, 0);
   if (deshacer) toast(deshacer.texto, true);
@@ -2839,7 +3017,9 @@ async function iniciarLectura() {
   try {
     if (S.sesion) {
       modal(`<h3>Enviando la foto…</h3><p class="sub" style="margin:6px 0 0">Espera unos segundos con la app abierta.</p><div class="cargando"></div>`);
-      if (await enviarAlServidor(asig)) {
+      const trabajo = await enviarAlServidor(asig);
+      if (trabajo) {
+        await fotoGuardar("trab:" + trabajo, fotosParaRevisar(LECTURA.fotos));
         LECTURA.fotos = [];
         const desde = Date.now();
         modal(`<div id="espera-servidor"><h3>Leyendo ${esc(asig.nombre)}… <span id="seg-lectura" class="mono" style="font-size:15px;color:var(--soft)"></span></h3>
@@ -2851,7 +3031,9 @@ async function iniciarLectura() {
       }
     }
     modal(`<h3>Leyendo el libro…</h3><p class="sub" style="margin:6px 0 0">Se están pasando las notas a la tabla. Mantén la app abierta hasta que termine.</p><div class="cargando"></div>`);
-    mostrarLectura(lecturaDesdeJSON(jsonDeRespuesta(await leerConGemini(instruccion(asig, LECTURA.fotos.length), LECTURA.fotos))));
+    const leida = lecturaDesdeJSON(jsonDeRespuesta(await leerConGemini(instruccion(asig, LECTURA.fotos.length), LECTURA.fotos)));
+    LECTURA.revFotos = fotosParaRevisar(LECTURA.fotos);
+    mostrarLectura(leida);
   }
   catch (e) { abrirLector(e.message); }
   finally { LECTURA.leyendo = false; }
@@ -2865,7 +3047,21 @@ async function fotosElegidas(inp) {
   modal(`<h3>Preparando la foto…</h3><p class="sub" style="margin:6px 0 0">Un momento.</p><div class="cargando"></div>`);
   try { for (const f of archivos) LECTURA.fotos.push(await fotoParaLeer(f)); }
   catch (e) { abrirLector(e.message); return; }
+  if (LECTURA.fotos.some((f) => f.calidad && f.calidad.problemas.length)) { avisoCalidad(); return; }
   await iniciarLectura();
+}
+/* Antes de gastar una lectura de Gemini: si alguna foto salió borrosa, oscura o
+   chica, se avisa y se ofrece sacarla de nuevo. */
+function avisoCalidad() {
+  const malas = LECTURA.fotos.map((f, k) => ({ f, k })).filter(({ f }) => f.calidad && f.calidad.problemas.length);
+  modal(`<h3>📷 Revisa la foto antes de leerla</h3>
+    <p class="sub" style="margin:4px 0 10px">Una foto así suele traer notas mal leídas. Conviene sacarla de nuevo: de frente, con buena luz, sin sombra y con el teléfono quieto.</p>
+    ${malas.map(({ f, k }) => `<div class="cal-foto"><img src="${f.vista}" alt=""><div>
+      <b>${LECTURA.fotos.length > 1 ? `Foto ${k + 1}` : "La foto"}</b> ${f.calidad.problemas.join("; ")}.</div></div>`).join("")}
+    <div class="fila" style="margin-top:12px">
+      <button class="btn pri" data-a="foto-otra">📷 Sacar otra</button>
+      <button class="btn" data-a="foto-igual">Leer igual</button>
+    </div>`);
 }
 
 /* ---------- Eventos ---------- */
@@ -2967,6 +3163,7 @@ document.addEventListener("click", async (evt) => {
   if (a === "vaciar-si") {
     anotarDeshacer("Se borraron las notas");
     const as = asigActual(); as.columnas = []; as.filas = []; as.dudas = [];
+    fotoBorrar(claveRev(S.cursoId, as.id));
     cerrarModal(); guardar(); pintar(); toast(deshacer.texto, true); return;
   }
   if (a === "deshacer") {
@@ -3000,6 +3197,16 @@ document.addEventListener("click", async (evt) => {
     guardar(); pintar.mantenerScroll = true; pintar(); return;
   }
   if (a === "leer-abrir") { abrirLector(); return; }
+  if (a === "foto-otra") {
+    LECTURA.fotos = LECTURA.fotos.filter((f) => !(f.calidad && f.calidad.problemas.length));
+    abrirLector(); const sel = $("#selector-fotos"); if (sel) sel.click(); return;
+  }
+  if (a === "foto-igual") { iniciarLectura(); return; }
+  if (a === "rev-abrir") { abrirRevision(); return; }
+  if (a === "rev-solo") { abrirRevision(btn.dataset.v === "1"); return; }
+  if (a === "rev-cerrar") { cerrarModal(); pintar(); return; }
+  if (a === "rev-completa") { verFotoCompleta(+btn.dataset.k); return; }
+  if (a === "rev-borrar") { fotoBorrar(claveRev(S.cursoId, S.asigId)); cerrarModal(); pintar(); toast("Se borró la foto guardada en este teléfono"); return; }
   if (a === "quitar-foto") { LECTURA.fotos.splice(+btn.dataset.k, 1); abrirLector(); return; }
   if (a === "leer") { await iniciarLectura(); return; }
   if (a === "copiar") {
