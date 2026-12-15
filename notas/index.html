@@ -382,6 +382,10 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .podio-prom small{display:block; font-size:11px; font-weight:600; color:#7a5200; margin-top:2px}
 .h-tabla td.lugar-d{background:#fbeec9; font-weight:700}
 .h-tabla td.lugar-n{font-weight:700}
+
+input.celda.revisar{background:#fff3c4; border-color:var(--oro); border-style:dashed}
+.aviso-revisar{border-left:4px solid var(--oro)}
+.asig-revisar{font-size:12px; font-weight:800; color:#7a5200; background:#fff3c4; border-radius:999px; padding:2px 8px; margin-top:2px}
 </style>
 </head>
 <body>
@@ -396,7 +400,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.9.0";
+const VERSION_APP = "2.9.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -542,7 +546,9 @@ function normalizarAsig(a) {
       /* Promedios de 1° y 2° semestre cuando la página del libro los trae. */
       s1: valor(f.s1), s2: valor(f.s2),
       /* El profesor revisó en el libro que esta fila está bien aunque no calce. */
-      ...(f.ok === true ? { ok: true } : {})
+      ...(f.ok === true ? { ok: true } : {}),
+      /* El profesor comparó la fila con el libro y confirmó sus notas aunque no den el 2° semestre. */
+      ...(f.revisado === true ? { revisado: true } : {})
     })),
     dudas: (Array.isArray(a.dudas) ? a.dudas : []).map(String).filter((d) => /^\d+:\d+$/.test(d))
   };
@@ -1192,7 +1198,7 @@ Reglas:
   · En el libro las notas bajo 4,0 se escriben con lápiz rojo y las demás con azul o negro. Usa el color para comprobar: una nota roja no puede ser 4,0 o más, y una azul no puede ser menor que 4,0.
   · Los dígitos escritos a mano que más se confunden son 1 y 7, 4 y 9, 5 y 6, 3 y 8, 2 y 7. Compara con cómo escribe esa misma persona esos números en otras casillas de la página.
   · Si vienen imágenes de acercamiento, muestran las mismas filas en grande: úsalas para leer cada número, pero no repitas filas.
-- No inventes notas. Si una nota no se lee con seguridad, escribe tu mejor lectura y agrégala a "dudosas" como [n, número de columna contando desde 0].
+- No inventes notas. Si una nota no se lee con seguridad, escribe tu mejor lectura y agrégala a "dudosas" como [n, número de columna contando desde 0]. Si dudas aunque sea un poco entre dos dígitos (por ejemplo, entre 6,2 y 6,7, o entre 5,5 y 6,5), agrégala: es mejor marcar de más que equivocarse.
 
 Responde SOLO con este JSON, sin texto antes ni después:
 {"columnas":["N1","N2"],"filas":[{"n":1,"nombre":"","notas":[6.5,null],"s1":5.8,"s2":null}],"dudosas":[[1,0]]}${nomina.length ? `
@@ -1621,6 +1627,7 @@ function vistaAsignaturas() {
       <span class="asig-prom">${p === null ? "—" : num1(p)}</span>
       <b class="asig-nom">${esc(a.nombre)}</b>
       <small>${a.filas.length ? `${a.columnas.length} ${a.columnas.length === 1 ? "nota" : "notas"} · ${nNotas} registradas` : "📷 Sin notas todavía"}${a.promedia ? "" : ` · <i>no promedia</i>`}</small>
+      ${(() => { const r = a.filas.filter((f) => noCalza(a, f)).length + new Set(a.dudas).size; return r ? `<span class="asig-revisar">⚠️ ${r} por revisar</span>` : ""; })()}
       <span class="asig-barra"><i style="width:${Math.round(pct * 100)}%"></i></span>
     </button>`;
   }).join("")}
@@ -1651,13 +1658,23 @@ function planRealinear(a) {
   });
   return plan;
 }
+/* Comprobación con el libro: el promedio del 2° semestre escrito en el libro tiene
+   que salir de las notas leídas. Se compara el promedio SIN redondear: basta que una
+   nota esté mal leída (un 6,7 leído como 6,2) para que no calce. Esas filas quedan
+   en amarillo hasta que se corrijan o el profesor confirme que están bien. */
+const promCrudo = (notas) => { const v = notas.filter((x) => typeof x === "number"); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+function noCalza(a, f) {
+  if (a.conceptual || retFila(f) || f.revisado || typeof f.s2 !== "number") return false;
+  const v = f.notas.filter((x) => typeof x === "number");
+  return v.length >= 2 && Math.abs(promCrudo(v) - f.s2) > 0.0501;
+}
 /* Aviso de filas que no calzan: se rehace al corregir una casilla y desaparece cuando ya no queda ninguna. */
 function htmlCorridos(a) {
-  const corridos = semestreCorrido(a);
+  const corridos = a.filas.filter((f) => noCalza(a, f));
   if (!corridos.length) return "";
   const arreglables = planRealinear(a).length;
-  return `<p class="aviso"><b>Compara con el libro ${corridos.length === 1 ? "esta fila" : "estas filas"}:</b> el promedio de sus notas no da el 2° semestre que se leyó, así que una nota o ese promedio quedó mal leído. Corrige la casilla y el aviso se quita solo.
-      ${corridos.map((f) => `<br>• <b>${esc(nombreFila(f) || "N° " + f.n)}</b>: sus notas dan ${num1(promedio(f.notas))} y el 2° semestre dice ${num1(f.s2)}. <button class="enlace" style="padding:2px 4px;min-height:0" data-a="semestre-ok" data-n="${f.n}">Está bien así</button>`).join("")}
+  return `<p class="aviso aviso-revisar"><b>Revisa en el libro ${corridos.length === 1 ? "esta fila" : "estas " + corridos.length + " filas"} (en amarillo):</b> el promedio de sus notas no da el 2° semestre escrito en el libro, así que alguna nota o ese promedio pudo quedar mal leído. Corrige la casilla y el amarillo se quita solo.
+      ${corridos.map((f) => `<br>• <b>N° ${f.n} ${esc(nombreFila(f))}</b>: sus notas dan ${num1(promedio(f.notas))} y el 2° semestre dice ${num1(f.s2)}. <button class="enlace" style="padding:2px 4px;min-height:0" data-a="semestre-ok" data-n="${f.n}">Ya lo revisé, está bien</button>`).join("")}
       ${arreglables ? `<br><button class="btn pri" style="margin-top:8px" data-a="realinear">🔧 Poner cada promedio en su fila (${arreglables})</button>` : ""}</p>`;
 }
 function vistaAsignatura() {
@@ -1697,7 +1714,7 @@ function vistaAsignatura() {
   const sem = conSemestres(a);
   const celdaSem = (f, i, c) => {
     const v = f[c], calc = c === "s2" && v === null ? s2Ver(f, a) : null;
-    return `<td class="sem"><input class="celda" data-c="${c}" data-r="${i}" value="${enCelda(v)}" placeholder="${calc === null ? "" : enCelda(calc)}"
+    return `<td class="sem"><input class="celda${c === "s2" && noCalza(a, f) ? " revisar" : ""}" data-c="${c}" data-r="${i}" value="${enCelda(v)}" placeholder="${calc === null ? "" : enCelda(calc)}"
       ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${c === "s1" ? "1° semestre" : "2° semestre"} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`;
   };
   return cab + `
@@ -1710,10 +1727,10 @@ function vistaAsignatura() {
         /* Fila en blanco del mismo alto que las demás: casillas invisibles del mismo tamaño. */
         const hueco = '<input class="celda" tabindex="-1" disabled aria-hidden="true" style="visibility:hidden">';
         if (f.vacio) return `<tr class="vacio"><td class="col-n mono">${f.n}</td><td class="izq fija"><input class="nombre" tabindex="-1" disabled aria-hidden="true" style="visibility:hidden"></td>${f.notas.map(() => `<td>${hueco}</td>`).join("")}${sem ? `<td class="sem">${hueco}</td><td class="sem">${hueco}</td>` : ""}<td class="prom-celda azul"></td></tr>`;
-        const pr = finalDe(f, a), ret = rotuloRetiro(f.nombre, f.n);
+        const pr = finalDe(f, a), ret = rotuloRetiro(f.nombre, f.n), revisar = noCalza(a, f);
         return `<tr${ret ? ' class="retirado"' : ""}><td class="col-n mono">${f.n}</td>
           <td class="izq fija"><input class="nombre" data-c="nombre" data-r="${i}" value="${esc(nombreFila(f))}" placeholder="Nombre" autocomplete="off" spellcheck="false">${ret ? `<span class="tag-ret">${esc(ret)}</span>` : ""}</td>
-          ${f.notas.map((n, k) => `<td><input class="celda${dudas.has(f.n + ":" + k) ? " duda" : ""}" data-c="nota" data-r="${i}" data-k="${k}"
+          ${f.notas.map((n, k) => `<td><input class="celda${dudas.has(f.n + ":" + k) ? " duda" : ""}${revisar && n !== null ? " revisar" : ""}" data-c="nota" data-r="${i}" data-k="${k}"
             value="${enCelda(n)}" ${a.conceptual ? 'autocapitalize="characters"' : 'inputmode="decimal"'} autocomplete="off" aria-label="${esc(a.columnas[k])} de ${esc(nombreFila(f) || "N° " + f.n)}"></td>`).join("")}
           ${sem ? celdaSem(f, i, "s1") + celdaSem(f, i, "s2") : ""}
           <td class="prom-celda azul" id="p-${i}">${num1(pr)}</td></tr>`;
@@ -1917,6 +1934,9 @@ function vistaResumen() {
 function refrescarCalculos(i) {
   const a = asigActual(); if (!a) return;
   const f = a.filas[i];
+  const rev = noCalza(a, f);
+  document.querySelectorAll(`[data-r="${i}"][data-c="nota"]`).forEach((x) => x.classList.toggle("revisar", rev && x.value.trim() !== ""));
+  const cs2 = document.querySelector(`[data-r="${i}"][data-c="s2"]`); if (cs2) cs2.classList.toggle("revisar", rev);
   const pr = finalDe(f, a);
   const el = $("#p-" + i);
   const s2 = document.querySelector(`[data-c="s2"][data-r="${i}"]`);
@@ -2931,7 +2951,7 @@ document.addEventListener("click", async (evt) => {
   if (a === "aplicar") { aplicarLectura(btn.dataset.modo); return; }
   if (a === "semestre-ok") {
     const as = asigActual(), f = as && as.filas.find((x) => x.n === +btn.dataset.n);
-    if (f) { f.ok = true; guardar(); const av = $("#aviso-corridos"); if (av) av.innerHTML = htmlCorridos(as); }
+    if (f) { f.ok = true; f.revisado = true; guardar(); const av = $("#aviso-corridos"); if (av) av.innerHTML = htmlCorridos(as); refrescarCalculos(as.filas.indexOf(f)); }
     return;
   }
   if (a === "realinear") {
