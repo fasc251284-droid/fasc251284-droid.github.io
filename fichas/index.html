@@ -367,6 +367,25 @@ body.editando .editando-bar{display:flex}
 .g-esencial{background:#fff; border-radius:14px; padding:12px 14px; margin:10px 0 4px; box-shadow:0 0 0 1px #e3edf3; text-align:left}
 .g-esencial > b{display:flex; align-items:center; gap:6px; font-size:14px; color:var(--c)} .g-esencial .ic{width:17px; height:17px}
 .g-esencial ul{margin:6px 0 0; padding-left:18px; font-size:14.5px; line-height:1.45} .g-esencial li{margin-bottom:4px}
+.cur-seg{margin-bottom:12px} .cur-seg button{font-weight:800}
+.cob-res{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center; margin-top:4px}
+.cob-res .anillo{width:104px; height:104px; border-radius:50%; display:grid; place-items:center; align-content:center; background:conic-gradient(#1e8a5f calc(var(--v) * 1%), #e8eef2 0); position:relative}
+.cob-res .anillo::after{content:""; position:absolute; inset:9px; border-radius:50%; background:#fff}
+.cob-res .anillo b, .cob-res .anillo small{position:relative; z-index:1; text-align:center} .cob-res .anillo b{font-size:26px; font-weight:900; color:var(--marino); line-height:1} .cob-res .anillo small{font-size:11.5px; color:var(--soft)}
+.cob-num{display:grid; grid-template-columns:1fr 1fr; gap:6px} .cob-num div{border-left:4px solid var(--c); background:var(--surface-2); border-radius:8px; padding:5px 8px; font-size:12px; color:var(--soft); line-height:1.2} .cob-num b{display:block; font-size:18px; color:var(--ink)}
+.cob-fil{display:grid !important; grid-template-columns:1fr 1fr; gap:6px; margin:0 0 12px}
+.cob-eje h2{font-size:15px}
+.cob-oa{border:1.5px solid var(--line); border-left:5px solid var(--c); border-radius:12px; padding:10px 12px; margin-top:8px; background:#fff; cursor:pointer}
+.cob-cab{display:flex; align-items:center; gap:8px} .cob-cab b{font-size:15px; color:var(--marino)}
+.cob-est{font-size:11.5px; font-weight:800; color:#fff; background:var(--c); border-radius:999px; padding:2px 8px}
+.cob-lg{margin-left:auto; font-size:12px; font-weight:800; color:#1e8a5f} .cob-lg.bajo{color:#c2410c}
+.cob-t{margin:6px 0 0; font-size:13.5px; line-height:1.4; color:var(--ink); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.cob-oa.ab .cob-t{display:block}
+.cob-ev{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px} .cob-ev span{display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:var(--marino); background:#eef5fb; border-radius:999px; padding:3px 8px} .cob-ev .ic{width:13px; height:13px}
+.cob-det{margin-top:10px; border-top:1px solid var(--line); padding-top:10px; cursor:default}
+.cob-lista{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:6px} .cob-lista li{display:grid; grid-template-columns:18px 1fr auto; gap:8px; align-items:center; font-size:13.5px} .cob-lista li[data-fi]{cursor:pointer; color:var(--azul); font-weight:600} .cob-lista .ic{width:16px; height:16px; color:var(--soft)} .cob-lista small{color:var(--soft)}
+.cob-acc{display:grid; grid-template-columns:1fr 1fr; gap:6px} .cob-acc button{display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-weight:700; font-size:13.5px; color:var(--marino)} .cob-acc .ic{width:16px; height:16px}
+.cob-man{display:flex; gap:6px; margin-top:8px} .cob-man button{flex:1; min-height:40px; border-radius:12px; border:0; background:var(--surface-2); font-weight:700; font-size:13px; color:var(--soft)}
 .g-usa{display:grid; gap:8px; margin-top:6px}
 .g-usa button{display:grid; grid-template-columns:40px 1fr 16px; gap:10px; align-items:center; text-align:left; border:1.5px solid var(--line); border-radius:14px; background:#fff; padding:9px 12px; min-height:58px; color:var(--ink)}
 .g-usa .g-usa-ic{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--ct); color:var(--c)} .g-usa .g-usa-ic .ic{width:20px; height:20px}
@@ -1094,7 +1113,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
   <button data-v="crear" class="on" style="--c:#1f7fb0; --ct:#dcecf6"><span class="pastilla"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span>Crear</button>
   <button data-v="mis" style="--c:#c98a06; --ct:#fbeed2"><span class="pastilla"><svg class="ic" aria-hidden="true"><use href="#i-folder-open"/></svg></span>Mis fichas</button>
   <button data-v="herr" style="--c:#1e8a5f; --ct:#ddf1e7"><span class="pastilla"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg></span>Herramientas</button>
-  <button data-v="guias" style="--c:#c0436f; --ct:#fbe2ec"><span class="pastilla"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg></span>Guías</button>
+  <button data-v="guias" style="--c:#c0436f; --ct:#fbe2ec"><span class="pastilla"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>Currículo</button>
   <button data-v="ajustes" style="--c:#7457c0; --ct:#e9e3f7"><span class="pastilla"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></span>Ajustes</button>
 </nav>
 
@@ -1219,7 +1238,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.31.0";
+const VERSION_APP = "2.32.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2763,7 +2782,7 @@ function ir(v){
   $("#btnVolver").style.display = conVolver ? "grid" : "none";
   $("#topEscudo").style.display = conVolver ? "none" : "block";
   if(v === "tool") cerrarProy && $("#proy").classList.contains("on") && cerrarProy();
-  if(v !== "ficha" && v !== "tool"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", herr:"Herramientas", guias:"Guías", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {guias:"Para crecer como profe", crear:"Guías listas para la clase", mis:fichas.length + " guardadas", herr:"Todo lo que necesitas para tu clase", ajustes:"Clave, cuenta y encabezado"}[v]; }
+  if(v !== "ficha" && v !== "tool"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", herr:"Herramientas", guias:"Currículo", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {guias:"Cobertura de tus OA", crear:"Guías listas para la clase", mis:fichas.length + " guardadas", herr:"Todo lo que necesitas para tu clase", ajustes:"Clave, cuenta y encabezado"}[v]; }
   vistaActual = v;
   if(v === "herr") pintarMomentos();
   if(v === "tool") pintarHerramienta();
@@ -3040,7 +3059,7 @@ async function bajarKit(){
     Object.entries(K.kit.asistencia || {}).forEach(([cid, dias])=>{ asis[cid] = asis[cid] || {}; Object.entries(dias||{}).forEach(([f, r])=>{ if(!asis[cid][f] || (r.t||0) > (asis[cid][f].t||0)) asis[cid][f] = r; }); });
     K.kit.asistencia = asis;
     // pruebas, calendario y entrevistas: se juntan; gana la versión más reciente de cada una
-    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
+    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades","cobertura"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
       K.kit[k] = Object.values(m).filter(x=>!borradas.has(x.id)); });
     LS.set("fichas", fichas);
   }
@@ -3052,7 +3071,7 @@ async function subirKit(){
   if(!K.sb || !K.user) return false;
   const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[],
     asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[], transcripciones:K.kit.transcripciones||[],
-    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[], bancoPreg:K.kit.bancoPreg||[], actividades:K.kit.actividades||[]};
+    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[], bancoPreg:K.kit.bancoPreg||[], actividades:K.kit.actividades||[], cobertura:K.kit.cobertura||[]};
   const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
   if(error){ console.warn("kit:", error.message); return false; }
   return true;
@@ -5126,6 +5145,98 @@ const CAT_G = {
   cerebro:{n:"Cerebro y aprendizaje", c:"#b07800", ct:"#fbeed2"}, familia:{n:"Familias y conversaciones", c:"#1e8a5f", ct:"#ddf1e7"},
   tec:{n:"Tecnología e IA", c:"#0f3a52", ct:"#dbe6ee"}, ef:{n:"Educación Física", c:"#cf4a2c", ct:"#fbe3dd"}, bienestar:{n:"Bienestar docente", c:"#b83a72", ct:"#fbe2ee"}};
 const G = {indice:null, cache:{}, cat:"", q:"", abierta:null};
+/* ---------- Cobertura curricular: qué OA del año ya trabajaste y evaluaste ---------- */
+const segCurriculo = (v)=> `<div class="seg cur-seg"><button data-cv="cob" class="${v==="cob"?"on":""}">🎯 Cobertura</button><button data-cv="guias" class="${v==="guias"?"on":""}">📚 Guías para profes</button></div>`;
+function activarSegCurriculo(){ $$("[data-cv]").forEach(b=> b.onclick = ()=>{ LS.set("curVista", b.dataset.cv); G.abierta = null; pintarGuias(); window.scrollTo({top:0}); }); }
+const numOA = (t)=>{ const m = String(t||"").match(/OA\s*0*(\d+)/i); return m ? +m[1] : null; };
+const numsOA = (t)=> Array.from(String(t||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> +m[1]);
+const EST_COB = {pend:{n:"Pendiente", c:"#9aa9b4"}, trab:{n:"Trabajado", c:"#1f7fb0"}, eval:{n:"Evaluado", c:"#1e8a5f"}};
+function evidenciasCob(asig, nivel){
+  const ev = {}; const add = (n, x)=>{ if(n == null) return; (ev[n] = ev[n] || []).push(x); };
+  const mismo = (a, cur)=> a === asig && nivelDeCurso(cur) === nivel;
+  fichas.forEach(f=>{ const cf = f.cfg || {}; if(!mismo(cf.asig, cf.curso)) return;
+    const ns = (cf.oas||[]).length ? cf.oas.map(o=> numOA(o.c)) : numsOA(f.data && f.data.oa);
+    const prueba = cf.plantilla === "evaluacion"; new Set(ns).forEach(n=> add(n, {k: prueba ? "prueba" : "ficha", t:(f.data && f.data.titulo) || "Ficha", f:f.actualizada || f.creada, ev:prueba, id:f.id})); });
+  (K.kit.bancoPreg||[]).forEach(q=>{ if(!mismo(q.asig, q.curso)) return; (q.oas||[]).forEach(c=> add(numOA(c), {k:"pregunta", t:"Pregunta del banco", f:q.t})); });
+  (K.kit.rubricas||[]).forEach(r=>{ if(!mismo(r.asig, r.curso)) return; add(numOA(r.oa), {k:"instrumento", t:r.tit + " · " + tipoIns(r).nom, f:r.t, ev:true}); });
+  (K.kit.actividades||[]).forEach(a=>{ if(!mismo(a.asig, a.curso)) return; add(numOA(a.oa), {k:"actividad", t:a.n, f:a.t}); });
+  (K.kit.corrector||[]).forEach(pr=>{ if(pr.asig !== asig || nivelDeCurso(nombreCurso(pr.curso)) !== nivel) return;
+    const filas = Object.values(pr.res||{}).filter(r=> r && r.r); let logro = null;
+    if(filas.length){ const tot = filas.length * pr.n, ok = filas.reduce((s,r)=> s + pr.pauta.filter((p,i)=> r.r[i] === p).length, 0); logro = Math.round(ok * 100 / tot); }
+    new Set(numsOA(pr.oa)).forEach(n=> add(n, {k:"corregida", t:pr.nom + (filas.length ? ` · ${filas.length} hojas` : ""), f:pr.t, ev:filas.length > 0, logro})); });
+  if(asig === "Educación Física y Salud") (K.kit.bitacora||[]).forEach(b=>{ if(nivelDeCurso(nombreCurso(b.curso)) !== nivel) return; new Set(numsOA(b.oa)).forEach(n=> add(n, {k:"clase", t:"Clase del " + fISO(b.fecha).slice(0,5) + (b.obj ? " · " + b.obj : ""), f:new Date(b.fecha + "T12:00").getTime()})); });
+  (K.kit.cobertura||[]).forEach(m=>{ if(m.asig !== asig || m.nivel !== nivel) return; add(numOA(m.c), {k:"marca", t: m.est === "eval" ? "Marcado como evaluado" : "Marcado como trabajado", f:m.t, ev:m.est === "eval", manual:m.est}); });
+  return ev;
+}
+const ICO_EV = {ficha:"file-text", prueba:"clipboard-check", pregunta:"layout-grid", instrumento:"grid-3x3", actividad:"lightbulb", corregida:"scan-line", clase:"notebook-pen", marca:"check"};
+const NOM_EV = {ficha:["ficha o guía","fichas y guías"], prueba:["prueba","pruebas"], pregunta:["pregunta","preguntas"], instrumento:["instrumento","instrumentos"], actividad:["actividad","actividades"], corregida:["corregida","corregidas"], clase:["clase","clases"], marca:["marca","marcas"]};
+const nomEv = (k, n)=> `${n} ${NOM_EV[k][n === 1 ? 0 : 1]}`;
+function pintarCobertura(c){
+  const B = Object.assign({asig:"Educación Física y Salud", curso:nombreCurso(K.curso), fil:""}, LS.get("cobB", {}));
+  const abiertos = new Set();
+  const pintar = async ()=>{
+    const nivel = nivelDeCurso(B.curso);
+    let nv = null; try{ const d = await curriculo(B.asig); nv = d && d.niveles[nivel]; }catch(e){}
+    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], ev = evidenciasCob(B.asig, nivel);
+    const est = (o)=>{ const e = ev[numOA(o.c)] || []; return e.some(x=> x.ev) ? "eval" : e.length ? "trab" : "pend"; };
+    const cuenta = {pend:0, trab:0, eval:0}; oas.forEach(o=> cuenta[est(o)]++);
+    const hechos = cuenta.trab + cuenta.eval, pct = oas.length ? Math.round(hechos * 100 / oas.length) : 0;
+    const logros = oas.flatMap(o=> (ev[numOA(o.c)]||[]).filter(x=> x.logro != null).map(x=> x.logro)), logroP = logros.length ? Math.round(logros.reduce((a,b)=>a+b,0) / logros.length) : null;
+    const vis = oas.filter(o=> !B.fil || est(o) === B.fil), ejes = Array.from(new Set(vis.map(o=> o.e || "")));
+    const fila = (o)=>{ const e = ev[numOA(o.c)] || [], E = EST_COB[est(o)], ab = abiertos.has(o.c), tipos = {}; e.forEach(x=> tipos[x.k] = (tipos[x.k]||0) + 1);
+      const lg = e.filter(x=> x.logro != null).map(x=> x.logro), lgP = lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) : null, man = e.find(x=> x.manual);
+      return `<div class="cob-oa ${ab?"ab":""}" data-oa="${esc(o.c)}" style="--c:${E.c}"><div class="cob-cab"><span class="cob-est">${E.n}</span><b>${esc(o.c)}</b>${lgP != null ? `<span class="cob-lg ${lgP < 60 ? "bajo" : ""}">Logro ${lgP}%</span>` : ""}</div>
+        <p class="cob-t">${esc(o.t)}</p>
+        ${Object.keys(tipos).length ? `<div class="cob-ev">${Object.entries(tipos).filter(([k])=> k !== "marca").map(([k,n])=>`<span>${ico(ICO_EV[k])}${nomEv(k, n)}</span>`).join("")}</div>` : ""}
+        ${ab ? `<div class="cob-det">${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : ""}</li>`).join("")}</ul>` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
+          <div class="cob-acc"><button data-ac="ficha">${ico("file-text")} Guía o ficha</button><button data-ac="prueba">${ico("clipboard-check")} Prueba</button><button data-ac="instrumento">${ico("grid-3x3")} Instrumento</button><button data-ac="actividad">${ico("lightbulb")} Actividades</button></div>
+          <div class="cob-man">${man ? `<button data-man="">Quitar mi marca</button>` : `<button data-man="trab">✓ Lo trabajé</button><button data-man="eval">✓ Lo evalué</button>`}</div></div>` : ""}</div>`; };
+    c.innerHTML = segCurriculo("cob") + `<div class="cursos" id="cbC">${CURSOS.slice(0,8).map(x=>`<button data-cc="${x}" class="${x===B.curso?"on":""}">${x.split(" ")[0]}</button>`).join("")}</div><div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="cbA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+      ${oas.length ? `<div class="cob-res"><div class="anillo" style="--v:${pct}"><b>${pct}%</b><small>cubierto</small></div><div class="cob-num">
+        <div style="--c:${EST_COB.eval.c}"><b>${cuenta.eval}</b>evaluados</div><div style="--c:${EST_COB.trab.c}"><b>${cuenta.trab}</b>solo trabajados</div><div style="--c:${EST_COB.pend.c}"><b>${cuenta.pend}</b>pendientes</div>
+        ${logroP != null ? `<div style="--c:${logroP < 60 ? "#c2410c" : "#1e8a5f"}"><b>${logroP}%</b>logro promedio</div>` : ""}</div></div>` : ""}</div>
+      ${oas.length ? `<div class="chips cob-fil">${[["","Todos " + oas.length],["pend","Pendientes " + cuenta.pend],["trab","Trabajados " + cuenta.trab],["eval","Evaluados " + cuenta.eval]].map(([k,t])=>`<button data-fil="${k}" class="${B.fil===k?"on":""}">${t}</button>`).join("")}</div>
+        ${ejes.map(e=>`<div class="card cob-eje">${e ? `<h2>${esc(e)}</h2>` : ""}${vis.filter(o=> (o.e||"") === e).map(fila).join("")}</div>`).join("") || `<p class="nota" style="text-align:center">No hay OA en este filtro.</p>`}
+        <button class="btn pri full" id="cbPdf">🖨️ Informe de cobertura</button>
+        <p class="nota" style="text-align:center">Se cuenta lo que creaste en la app para ese OA: fichas, pruebas, preguntas, instrumentos, actividades, pruebas corregidas${B.asig === "Educación Física y Salud" ? " y clases de la bitácora" : ""}. Lo que hiciste fuera de la app lo marcas a mano.</p>`
+        : `<div class="card"><p class="nota" style="margin:0">No hay OA cargados para ${esc(B.asig)} en ${esc(B.curso)}.</p></div>`}`;
+    activarSegCurriculo();
+    const g = ()=> LS.set("cobB", B);
+    $("#cbA").onchange = e=>{ B.asig = e.target.value; g(); pintar(); };
+    $$("[data-cc]").forEach(b=> b.onclick = ()=>{ B.curso = b.dataset.cc; g(); pintar(); });
+    $$("[data-fil]").forEach(b=> b.onclick = ()=>{ B.fil = b.dataset.fil; g(); pintar(); });
+    $$(".cob-oa").forEach(box=> box.onclick = e=>{
+      const cod = box.dataset.oa, o = oas.find(x=> x.c === cod);
+      const fi = e.target.closest("[data-fi]"); if(fi){ const f = fichas.find(x=> x.id === fi.dataset.fi); if(f) abrirFicha(f); return; }
+      const ac = e.target.closest("[data-ac]"); if(ac){ irConOA(ac.dataset.ac, B.asig, B.curso, o); return; }
+      const mn = e.target.closest("[data-man]"); if(mn){ const L = kitLista("cobertura"), id = `cb-${B.asig}-${nivel}-${cod}`, i = L.findIndex(x=> x.id === id);
+        if(i >= 0) L.splice(i, 1); if(mn.dataset.man) L.push({id, t:Date.now(), asig:B.asig, nivel, c:cod, est:mn.dataset.man}); guardarKit(); toast(mn.dataset.man ? "Marcado ✓" : "Marca quitada"); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); return; }
+      if(e.target.closest(".cob-det")) return;
+      abiertos.has(cod) ? abiertos.delete(cod) : abiertos.add(cod); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); });
+    const bp = $("#cbPdf"); if(bp) bp.onclick = async ()=>{
+      const NAVY = "#0f3a52", body = [[{text:"OA", bold:true}, {text:"Objetivo de aprendizaje", bold:true}, {text:"Estado", bold:true}, {text:"Evidencias", bold:true}, {text:"Logro", bold:true}]];
+      oas.forEach(o=>{ const e = ev[numOA(o.c)] || [], E = EST_COB[est(o)], tipos = {}; e.filter(x=> x.k !== "marca").forEach(x=> tipos[x.k] = (tipos[x.k]||0) + 1);
+        const lg = e.filter(x=> x.logro != null).map(x=> x.logro);
+        body.push([{text:o.c, bold:true}, {text:sinEmoji(o.t), alignment:"justify", fontSize:8.5}, {text:E.n, color:E.c, bold:true}, {text: Object.entries(tipos).map(([k,n])=> nomEv(k, n)).join(", ") || (e.length ? "Marcado a mano" : "—"), fontSize:8.5}, lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) + "%" : "—"]); });
+      await hacerPDF({pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9.5}, content:[await cabPDF(B.asig, B.curso),
+        {text:"Informe de cobertura curricular", fontSize:15, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,2]},
+        {text:`${B.curso} · ${new Date().toLocaleDateString("es-CL")}`, alignment:"center", color:"#666", fontSize:10, margin:[0,0,0,8]},
+        {text:`${pct}% de los OA cubiertos: ${cuenta.eval} evaluados, ${cuenta.trab} solo trabajados y ${cuenta.pend} pendientes${logroP != null ? `. Logro promedio en pruebas corregidas: ${logroP}%` : ""}.`, alignment:"justify", margin:[0,0,0,8]},
+        {table:{headerRows:1, widths:[34, "*", 58, 110, 34], body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4}}]}, `Cobertura ${B.asig} ${B.curso}`);
+    };
+  };
+  pintar();
+}
+function irConOA(dest, asig, curso, o){
+  if(dest === "actividad"){ LS.set("actB", Object.assign(LS.get("actB", {}), {asig, curso, oa:o.c})); abrirHerramienta("actividades"); return; }
+  if(dest === "instrumento"){ LS.set("insB", Object.assign(LS.get("insB", {}), {asig, curso, oa:o.c})); abrirHerramienta("rubrica"); return; }
+  ir("crear"); window.scrollTo({top:0});
+  $("#selAsig").value = asig; $("#selAsig").dispatchEvent(new Event("change", {bubbles:true}));
+  $("#selCurso").value = curso; $("#selCurso").dispatchEvent(new Event("change", {bubbles:true}));
+  setTimeout(()=>{ st.oas = [{c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:false, i:(o.i||[]).slice(0,10)}];
+    st.plantilla = dest === "prueba" ? "evaluacion" : "guia"; pintarPlantillas(); try{ pintarTipos(); }catch(e){} pintarOAZona();
+    toast(`${o.c} listo en Crear. Revisa y toca Crear.`, 3500); }, 250);
+}
 /* Herramientas de la app para llevar cada guía a la sala: [id, para qué] */
 const HERR_GUIA = {
   jefatura:[["comunicacion","Primera comunicación al hogar"],["plano","Arma el plano de sala"],["asistencia","Pasa la lista desde el primer día"],["entrevistas","Registra entrevistas con apoderados"]],
@@ -5175,7 +5286,9 @@ const marcar = (t)=> esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
 function pintarGuias(){
   const c = $("#guiasBody"); if(!c) return;
   if(G.abierta) return abrirGuia(G.abierta, true);
-  c.innerHTML = `<div class="g-hero"><h1>Guías para profes</h1><p>Lee lo esencial, pruébalo con un curso y anota cómo te fue. Cada guía te lleva a las herramientas de la app que sirven para aplicarla.</p></div><div id="gLista"><p class="nota">Cargando…</p></div>`;
+  if(LS.get("curVista", "cob") === "cob") return pintarCobertura(c);
+  c.innerHTML = segCurriculo("guias") + `<div class="g-hero"><h1>Guías para profes</h1><p>Lee lo esencial, pruébalo con un curso y anota cómo te fue. Cada guía te lleva a las herramientas de la app que sirven para aplicarla.</p></div><div id="gLista"><p class="nota">Cargando…</p></div>`;
+  activarSegCurriculo();
   guiasIndice().then(()=> pintarListaGuias()).catch(e=>{ $("#gLista").innerHTML = `<p class="nota">${esc(e.message)}</p>`; });
 }
 function pintarListaGuias(){
