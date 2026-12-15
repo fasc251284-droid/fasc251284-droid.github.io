@@ -394,6 +394,11 @@ body.editando .editando-bar{display:flex}
 .cob-inds .i-pend span{color:var(--soft)}
 .cob-ibar{margin-top:12px} .cob-ibar > div{display:flex; justify-content:space-between; gap:8px; font-size:13px; margin-bottom:5px} .cob-ibar span{color:var(--soft)}
 .cob-ibar > i{display:block; height:8px; border-radius:8px; background:#e3e9ee; overflow:hidden} .cob-ibar > i > i{display:block; height:100%; background:#1f7fb0}
+.cob-ih{font-size:12.5px; font-weight:800; color:var(--marino); margin:0 0 6px}
+.cob-il{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:8px}
+.cob-il li{display:grid; grid-template-columns:1fr auto; gap:2px 10px; font-size:13.5px; line-height:1.35}
+.cob-il b{color:#1e8a5f} .cob-il li.bajo b{color:#c2410c}
+.cob-il li > i{grid-column:1 / -1; display:block; height:5px; border-radius:5px; background:#e3e9ee; overflow:hidden} .cob-il li > i > i{display:block; height:100%; background:#1e8a5f} .cob-il li.bajo > i > i{background:#c2410c}
 .cob-det{margin-top:10px; border-top:1px solid var(--line); padding-top:10px; cursor:default}
 .cob-lista{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:6px} .cob-lista li{display:grid; grid-template-columns:18px 1fr auto; gap:8px; align-items:center; font-size:13.5px} .cob-lista li[data-fi]{cursor:pointer; color:var(--azul); font-weight:600} .cob-lista .ic{width:16px; height:16px; color:var(--soft)} .cob-lista small{color:var(--soft)}
 .cob-acc{display:grid; grid-template-columns:1fr 1fr; gap:6px} .cob-acc button{display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-weight:700; font-size:13.5px; color:var(--marino)} .cob-acc .ic{width:16px; height:16px}
@@ -1250,7 +1255,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.33.1";
+const VERSION_APP = "2.33.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5163,7 +5168,7 @@ function activarSegCurriculo(){ $$("[data-cv]").forEach(b=> b.onclick = ()=>{ LS
 const numOA = (t)=>{ const m = String(t||"").match(/OA\s*0*(\d+)/i); return m ? +m[1] : null; };
 const numsOA = (t)=> Array.from(String(t||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> +m[1]);
 const EST_COB = {pend:{n:"Pendiente", c:"#9aa9b4"}, trab:{n:"Trabajado", c:"#1f7fb0"}, eval:{n:"Evaluado", c:"#1e8a5f"}};
-const nrmInd = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 55);
+const nrmInd = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 function evidenciasInd(asig, nivel){ // clave nrmInd(texto) -> [{k, ev, logro}]
   const ev = {}; const add = (t, x)=>{ const k = nrmInd(t); if(!k) return; (ev[k] = ev[k] || []).push(x); };
   const mismo = (a, cur)=> a === asig && nivelDeCurso(cur) === nivel;
@@ -5207,7 +5212,8 @@ function pintarCobertura(c){
   const pintar = async ()=>{
     const nivel = nivelDeCurso(B.curso);
     let nv = null; try{ const d = await curriculo(B.asig); nv = d && d.niveles[nivel]; }catch(e){}
-    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], ev = evidenciasCob(B.asig, nivel);
+    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], ev = evidenciasCob(B.asig, nivel), evI = evidenciasInd(B.asig, nivel);
+    const indLog = (o)=> indsDeOA(B.asig, nivel, o).map(t=>{ const lg = (evI[nrmInd(t)] || []).filter(x=> x.k === "corregida" && x.logro != null).map(x=> x.logro); return {t, n:lg.length, pct: lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) : null}; }).filter(x=> x.n);
     const est = (o)=>{ const e = ev[numOA(o.c)] || []; return e.some(x=> x.ev) ? "eval" : e.length ? "trab" : "pend"; };
     const cuenta = {pend:0, trab:0, eval:0}; oas.forEach(o=> cuenta[est(o)]++);
     const hechos = cuenta.trab + cuenta.eval, pct = oas.length ? Math.round(hechos * 100 / oas.length) : 0;
@@ -5218,7 +5224,10 @@ function pintarCobertura(c){
       return `<div class="cob-oa ${ab?"ab":""}" data-oa="${esc(o.c)}" style="--c:${E.c}"><div class="cob-cab"><span class="cob-est">${E.n}</span><b>${esc(o.c)}</b>${lgP != null ? `<span class="cob-lg ${lgP < 60 ? "bajo" : ""}">Logro ${lgP}%</span>` : ""}</div>
         <p class="cob-t">${esc(o.t)}</p>
         ${Object.keys(tipos).length ? `<div class="cob-ev">${Object.entries(tipos).filter(([k])=> k !== "marca").map(([k,n])=>`<span>${ico(ICO_EV[k])}${nomEv(k, n)}</span>`).join("")}</div>` : ""}
-        ${ab ? `<div class="cob-det">${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : ""}</li>`).join("")}</ul>` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
+        ${ab ? `<div class="cob-det">${(()=>{ const IL = indLog(o).sort((a,b)=> a.pct - b.pct); if(!IL.length) return "";
+          const bajos = IL.filter(x=> x.pct < 60);
+          return `<div class="cob-ih">Logro por indicador (pruebas corregidas)</div><ul class="cob-il">${IL.map(x=>`<li class="${x.pct < 60 ? "bajo" : ""}"><span>${esc(x.t)}</span><b>${x.pct}%</b><i><i style="width:${x.pct}%"></i></i></li>`).join("")}</ul>
+            ${bajos.length ? `<button class="btn sec full" data-ref="1" style="margin:0 0 10px">✨ Guía de refuerzo con ${bajos.length === 1 ? "el indicador" : `los ${bajos.length} indicadores`} bajo 60%</button>` : ""}<div class="cob-ih">Lo que hiciste</div>`; })()}${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : ""}</li>`).join("")}</ul>` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
           <div class="cob-acc"><button data-ac="ficha">${ico("file-text")} Guía o ficha</button><button data-ac="prueba">${ico("clipboard-check")} Prueba</button><button data-ac="instrumento">${ico("grid-3x3")} Instrumento</button><button data-ac="actividad">${ico("lightbulb")} Actividades</button></div>
           <div class="cob-man">${man ? `<button data-man="">Quitar mi marca</button>` : `<button data-man="trab">✓ Lo trabajé</button><button data-man="eval">✓ Lo evalué</button>`}</div></div>` : ""}</div>`; };
     c.innerHTML = segCurriculo("cob") + `<div class="cursos" id="cbC">${CURSOS.slice(0,8).map(x=>`<button data-cc="${x}" class="${x===B.curso?"on":""}">${x.split(" ")[0]}</button>`).join("")}</div><div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="cbA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
@@ -5240,6 +5249,7 @@ function pintarCobertura(c){
       const cod = box.dataset.oa, o = oas.find(x=> x.c === cod);
       const fi = e.target.closest("[data-fi]"); if(fi){ const f = fichas.find(x=> x.id === fi.dataset.fi); if(f) abrirFicha(f); return; }
       const ac = e.target.closest("[data-ac]"); if(ac){ irConOA(ac.dataset.ac, B.asig, B.curso, o); return; }
+      if(e.target.closest("[data-ref]")){ irConOA("ficha", B.asig, B.curso, o, indLog(o).filter(x=> x.pct < 60).map(x=> x.t)); return; }
       const mn = e.target.closest("[data-man]"); if(mn){ const L = kitLista("cobertura"), id = `cb-${B.asig}-${nivel}-${cod}`, i = L.findIndex(x=> x.id === id);
         if(i >= 0) L.splice(i, 1); if(mn.dataset.man) L.push({id, t:Date.now(), asig:B.asig, nivel, c:cod, est:mn.dataset.man}); guardarKit(); toast(mn.dataset.man ? "Marcado ✓" : "Marca quitada"); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); return; }
       if(e.target.closest(".cob-det")) return;
