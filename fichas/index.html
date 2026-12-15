@@ -399,6 +399,17 @@ body.editando .editando-bar{display:flex}
 .cob-il li{display:grid; grid-template-columns:1fr auto; gap:2px 10px; font-size:13.5px; line-height:1.35}
 .cob-il b{color:#1e8a5f} .cob-il li.bajo b{color:#c2410c}
 .cob-il li > i{grid-column:1 / -1; display:block; height:5px; border-radius:5px; background:#e3e9ee; overflow:hidden} .cob-il li > i > i{display:block; height:100%; background:#1e8a5f} .cob-il li.bajo > i > i{background:#c2410c}
+.oa-multi{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; margin-top:4px}
+.oa-multi button{min-height:42px; border-radius:11px; border:1.5px solid var(--line); background:#fff; font-weight:800; font-size:13.5px; color:var(--marino); padding:0 2px}
+.oa-multi button.on{background:var(--marino); border-color:var(--marino); color:#fff}
+.oa-multi-t{list-style:none; margin:8px 0 6px; padding:0; display:grid; gap:6px} .oa-multi-t li{font-size:13px; line-height:1.4; color:#33454f; background:var(--surface-2); border-radius:10px; padding:7px 10px; text-align:justify} .oa-multi-t b{color:var(--marino)}
+.cob-ck{width:22px; height:22px; border-radius:7px; border:2px solid #b7c4cd; background:#fff; flex:0 0 auto}
+.cob-oa.sel{background:#eef5fb; border-color:var(--marino)} .cob-oa.sel .cob-ck{background:var(--marino); border-color:var(--marino); box-shadow:inset 0 0 0 3px #fff}
+.cob-oa.modo-v .cob-ev{display:none}
+.cob-barra{position:fixed; left:12px; right:12px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:30; background:#0f3a52; color:#fff; border-radius:18px; padding:10px; box-shadow:0 10px 30px rgba(15,58,82,.35); transform:translateY(160%); transition:transform .2s}
+.cob-barra.on{transform:none} .cob-barra b{display:block; font-size:13.5px; margin:0 4px 8px}
+.cob-barra > div{display:grid; grid-template-columns:repeat(4,1fr); gap:6px} .cob-barra button{display:flex; flex-direction:column; align-items:center; gap:3px; min-height:52px; justify-content:center; border:0; border-radius:12px; background:rgba(255,255,255,.14); color:#fff; font-weight:700; font-size:12px} .cob-barra .ic{width:18px; height:18px}
+@media (min-width:900px){ .cob-barra{left:auto; right:24px; width:520px; bottom:24px} }
 .cob-det{margin-top:10px; border-top:1px solid var(--line); padding-top:10px; cursor:default}
 .cob-lista{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:6px} .cob-lista li{display:grid; grid-template-columns:18px 1fr auto; gap:8px; align-items:center; font-size:13.5px} .cob-lista li[data-fi]{cursor:pointer; color:var(--azul); font-weight:600} .cob-lista .ic{width:16px; height:16px; color:var(--soft)} .cob-lista small{color:var(--soft)}
 .cob-acc{display:grid; grid-template-columns:1fr 1fr; gap:6px} .cob-acc button{display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-weight:700; font-size:13.5px; color:var(--marino)} .cob-acc .ic{width:16px; height:16px}
@@ -1255,7 +1266,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.33.2";
+const VERSION_APP = "2.34.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4269,12 +4280,13 @@ HERR.actividades = (c)=>{
   const lista = ()=> kitLista("actividades");
   const pintar = async ()=>{
     let nv = null; try{ const d = await curriculo(B.asig); nv = d && d.niveles[nivelDeCurso(B.curso)]; }catch(e){}
-    const oas = nv ? nv.oas.filter(o=> o.k === "conocimiento") : [];
+    const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [];
+    if(!Array.isArray(B.oas)) B.oas = B.oa ? [B.oa] : [];
     const mias = lista().filter(x=> x.asig === B.asig && x.curso === B.curso).sort((a,b)=> b.t - a.t);
     c.innerHTML = `<div class="card"><h2>Nuevas ideas</h2>
       <div class="fila2"><label class="campo"><span>Asignatura</span><select class="inp" id="acA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       <label class="campo"><span>Curso</span><select class="inp" id="acC">${CURSOS.slice(0,8).map(x=>`<option ${x===B.curso?"selected":""}>${x}</option>`).join("")}</select></label></div>
-      <label class="campo"><span>OA (opcional)</span><select class="inp" id="acO"><option value="">— Cualquiera del curso —</option>${oas.map(o=>`<option value="${esc(o.c)}" ${o.c===B.oa?"selected":""}>${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("")}</select></label>
+      <div class="campo"><span>OA (opcional, puedes elegir varios)</span>${oaChipsHTML(oas, B.oas, "acO")}</div>
       <div class="campo"><span>¿Para qué momento de la clase?</span><div class="chips grilla3" id="acM">${Object.entries(MOMENTOS_ACT).map(([k,v])=>`<button data-m="${k}" class="${k===B.mom?"on":""}">${v}</button>`).join("")}</div></div>
       <div class="fila2"><label class="campo"><span>Cantidad</span><select class="inp" id="acN">${[3,5,8].map(x=>`<option ${x===B.n?"selected":""}>${x}</option>`).join("")}</select></label>
       <label class="campo"><span>Algo específico</span><input class="inp" id="acX" value="${esc(B.extra)}" placeholder="Ej: sin materiales, para 35"></label></div>
@@ -4289,15 +4301,15 @@ HERR.actividades = (c)=>{
             <div class="fila2"><button class="btn sec" data-est="${x.id}">＋ Estación</button><button class="btn sec" data-pdf="${x.id}">🖨️ Tarjeta</button></div></div>` : ""}</div>`; }).join("")}</div>`
         : `<p class="nota" style="margin:0">Aún no tienes actividades para ${esc(B.asig)} en ${esc(B.curso)}. Elige el momento de la clase y toca «Crear ideas».</p>`}</div>
       <div class="bc-barra ${sel.size ? "on" : ""}"><span>${sel.size} en el plan</span><button class="btn pri" id="acPlan">🖨️ Plan de clase</button></div>`;
-    const g = ()=> LS.set("actB", {asig:B.asig, curso:B.curso, oa:B.oa, mom:B.mom, n:B.n, extra:B.extra});
-    $("#acA").onchange = e=>{ B.asig = e.target.value; B.oa = ""; g(); pintar(); };
-    $("#acC").onchange = e=>{ B.curso = e.target.value; B.oa = ""; g(); pintar(); };
-    $("#acO").onchange = e=>{ B.oa = e.target.value; g(); };
+    const g = ()=> LS.set("actB", {asig:B.asig, curso:B.curso, oas:B.oas, mom:B.mom, n:B.n, extra:B.extra});
+    $("#acA").onchange = e=>{ B.asig = e.target.value; B.oas = []; g(); pintar(); };
+    $("#acC").onchange = e=>{ B.curso = e.target.value; B.oas = []; g(); pintar(); };
+    $("#acO").onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; B.oas = togOA(B.oas, b.dataset.moa, oas); g(); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); };
     $("#acN").onchange = e=>{ B.n = +e.target.value; g(); };
     $("#acX").oninput = e=>{ B.extra = e.target.value; g(); };
     $("#acM").onclick = e=>{ const b = e.target.closest("[data-m]"); if(!b) return; B.mom = b.dataset.m; g(); $$("#acM button").forEach(x=> x.classList.toggle("on", x === b)); };
     const lj = $("#acJuegos"); if(lj) lj.onclick = (e)=>{ e.preventDefault(); abrirHerramienta("juegos"); };
-    $("#acIr").onclick = ()=> crear(oas.find(o=> o.c === B.oa));
+    $("#acIr").onclick = ()=> crear(oas.filter(o=> B.oas.includes(o.c)));
     const L = $("#acLista");
     if(L){ L.onclick = e=>{
         const del = e.target.closest("[data-del]"); if(del){ if(confirm("¿Borrar esta actividad?")){ borrarDelKit("actividades", del.dataset.del); sel.delete(del.dataset.del); pintar(); } return; }
@@ -4317,14 +4329,14 @@ HERR.actividades = (c)=>{
     try{
       const prev = lista().filter(x=> x.asig === B.asig && x.curso === B.curso).map(x=> x.n).slice(0, 30);
       const t = await llamarGemini(`Eres profesor de ${B.asig} en Chile, con mucha experiencia en ${B.curso}. Propón ${B.n} actividades distintas y concretas para el momento "${MOMENTOS_ACT[B.mom]}" de una clase de ${B.asig} en ${B.curso}.
-${oa ? `Deben trabajar este Objetivo de Aprendizaje (texto oficial): ${oa.c}: ${oa.t}` : "Deben trabajar objetivos del programa de ese curso."}
+${oa.length ? `Deben trabajar ${oa.length > 1 ? "estos Objetivos de Aprendizaje, integrándolos" : "este Objetivo de Aprendizaje"} (texto oficial):\n- ${oa.map(o=> o.c + ": " + o.t).join("\n- ")}` : "Deben trabajar objetivos del programa de ese curso."}
 ${B.extra ? "Condición del profesor: " + B.extra : ""}
 Requisitos: realistas para una sala chilena de 30 a 40 estudiantes y materiales simples; que todos participen al mismo tiempo; nada de eliminación de estudiantes; instrucciones que un profesor pueda leer en un minuto.
 ${prev.length ? "No repitas estas actividades que ya tiene: " + prev.join("; ") + "." : ""}
 Responde solo JSON: {"actividades":[{"nombre":"...","minutos":10,"objetivo":"qué aprenden, en una oración","materiales":"... o 'Sin materiales'","organizacion":"cómo se organiza el curso","pasos":["paso 1","paso 2","paso 3"],"mas_facil":"...","mas_dificil":"...","evaluar":"cómo saber si aprendieron, en una oración"}]}`, null, {temp:0.8});
       const j = extraerJSON(t), arr = (j.actividades || []).filter(a=> a && a.nombre);
       if(!arr.length) throw new Error("La respuesta no traía actividades. Intenta de nuevo.");
-      const nuevas = arr.map(a=>({id:"ac" + uid(), t:Date.now(), asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", mom:B.mom, n:String(a.nombre), min: Math.max(3, Math.min(90, parseInt(a.minutos,10) || 10)), obj:String(a.objetivo||""), mat:String(a.materiales||""), org:String(a.organizacion||""),
+      const nuevas = arr.map(a=>({id:"ac" + uid(), t:Date.now(), asig:B.asig, curso:B.curso, oa: oa.map(o=> o.c).join(", "), mom:B.mom, n:String(a.nombre), min: Math.max(3, Math.min(90, parseInt(a.minutos,10) || 10)), obj:String(a.objetivo||""), mat:String(a.materiales||""), org:String(a.organizacion||""),
         pasos:(Array.isArray(a.pasos) ? a.pasos : [a.pasos]).map(String).filter(Boolean), fac:String(a.mas_facil||""), dif:String(a.mas_dificil||""), eval:String(a.evaluar||"")}));
       lista().push(...nuevas); guardarKit(); nuevas.forEach(x=> abiertos.add(x.id)); cargando(false); toast(`${nuevas.length} actividades nuevas ✓`); pintar();
     }catch(e){ cargando(false); toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudieron crear"), 4500); }
@@ -5168,6 +5180,10 @@ function activarSegCurriculo(){ $$("[data-cv]").forEach(b=> b.onclick = ()=>{ LS
 const numOA = (t)=>{ const m = String(t||"").match(/OA\s*0*(\d+)/i); return m ? +m[1] : null; };
 const numsOA = (t)=> Array.from(String(t||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> +m[1]);
 const EST_COB = {pend:{n:"Pendiente", c:"#9aa9b4"}, trab:{n:"Trabajado", c:"#1f7fb0"}, eval:{n:"Evaluado", c:"#1e8a5f"}};
+/* Selector de varios OA (los OA suelen ser transversales) */
+const oaChipsHTML = (lista, elegidos, id)=> `<div class="oa-multi" id="${id}">${lista.map(o=>`<button type="button" data-moa="${esc(o.c)}" class="${elegidos.includes(o.c)?"on":""}" title="${esc(o.t)}">${esc(o.c.replace(/^OA\s*/,"OA "))}</button>`).join("")}</div>
+  ${elegidos.length ? `<ul class="oa-multi-t">${lista.filter(o=> elegidos.includes(o.c)).map(o=>`<li><b>${esc(o.c)}</b> ${esc(o.t)}</li>`).join("")}</ul>` : ""}`;
+const togOA = (arr, c, lista)=>{ const s = new Set(arr); s.has(c) ? s.delete(c) : s.add(c); return lista.map(o=> o.c).filter(x=> s.has(x)); };
 const nrmInd = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 function evidenciasInd(asig, nivel){ // clave nrmInd(texto) -> [{k, ev, logro}]
   const ev = {}; const add = (t, x)=>{ const k = nrmInd(t); if(!k) return; (ev[k] = ev[k] || []).push(x); };
@@ -5193,8 +5209,8 @@ function evidenciasCob(asig, nivel){
     const ns = (cf.oas||[]).length ? cf.oas.map(o=> numOA(o.c)) : numsOA(f.data && f.data.oa);
     const prueba = cf.plantilla === "evaluacion"; new Set(ns).forEach(n=> add(n, {k: prueba ? "prueba" : "ficha", t:(f.data && f.data.titulo) || "Ficha", f:f.actualizada || f.creada, ev:prueba, id:f.id})); });
   (K.kit.bancoPreg||[]).forEach(q=>{ if(!mismo(q.asig, q.curso)) return; (q.oas||[]).forEach(c=> add(numOA(c), {k:"pregunta", t:"Pregunta del banco", f:q.t})); });
-  (K.kit.rubricas||[]).forEach(r=>{ if(!mismo(r.asig, r.curso)) return; add(numOA(r.oa), {k:"instrumento", t:r.tit + " · " + tipoIns(r).nom, f:r.t, ev:true}); });
-  (K.kit.actividades||[]).forEach(a=>{ if(!mismo(a.asig, a.curso)) return; add(numOA(a.oa), {k:"actividad", t:a.n, f:a.t}); });
+  (K.kit.rubricas||[]).forEach(r=>{ if(!mismo(r.asig, r.curso)) return; numsOA(r.oa).forEach(nu=> add(nu, {k:"instrumento", t:r.tit + " · " + tipoIns(r).nom, f:r.t, ev:true})); });
+  (K.kit.actividades||[]).forEach(a=>{ if(!mismo(a.asig, a.curso)) return; numsOA(a.oa).forEach(nu=> add(nu, {k:"actividad", t:a.n, f:a.t})); });
   (K.kit.corrector||[]).forEach(pr=>{ if(pr.asig !== asig || nivelDeCurso(nombreCurso(pr.curso)) !== nivel) return;
     const filas = Object.values(pr.res||{}).filter(r=> r && r.r); let logro = null;
     if(filas.length){ const tot = filas.length * pr.n, ok = filas.reduce((s,r)=> s + pr.pauta.filter((p,i)=> r.r[i] === p).length, 0); logro = Math.round(ok * 100 / tot); }
@@ -5208,7 +5224,7 @@ const NOM_EV = {ficha:["ficha o guía","fichas y guías"], prueba:["prueba","pru
 const nomEv = (k, n)=> `${n} ${NOM_EV[k][n === 1 ? 0 : 1]}`;
 function pintarCobertura(c){
   const B = Object.assign({asig:"Educación Física y Salud", curso:nombreCurso(K.curso), fil:""}, LS.get("cobB", {}));
-  const abiertos = new Set();
+  const abiertos = new Set(), varios = new Set(); let modoV = false;
   const pintar = async ()=>{
     const nivel = nivelDeCurso(B.curso);
     let nv = null; try{ const d = await curriculo(B.asig); nv = d && d.niveles[nivel]; }catch(e){}
@@ -5221,10 +5237,10 @@ function pintarCobertura(c){
     const vis = oas.filter(o=> !B.fil || est(o) === B.fil), ejes = Array.from(new Set(vis.map(o=> o.e || "")));
     const fila = (o)=>{ const e = ev[numOA(o.c)] || [], E = EST_COB[est(o)], ab = abiertos.has(o.c), tipos = {}; e.forEach(x=> tipos[x.k] = (tipos[x.k]||0) + 1);
       const lg = e.filter(x=> x.logro != null).map(x=> x.logro), lgP = lg.length ? Math.round(lg.reduce((a,b)=>a+b,0)/lg.length) : null, man = e.find(x=> x.manual);
-      return `<div class="cob-oa ${ab?"ab":""}" data-oa="${esc(o.c)}" style="--c:${E.c}"><div class="cob-cab"><span class="cob-est">${E.n}</span><b>${esc(o.c)}</b>${lgP != null ? `<span class="cob-lg ${lgP < 60 ? "bajo" : ""}">Logro ${lgP}%</span>` : ""}</div>
+      return `<div class="cob-oa ${ab && !modoV ?"ab":""} ${modoV ? "modo-v" : ""} ${varios.has(o.c) ? "sel" : ""}" data-oa="${esc(o.c)}" style="--c:${E.c}"><div class="cob-cab">${modoV ? `<span class="cob-ck"></span>` : ""}<span class="cob-est">${E.n}</span><b>${esc(o.c)}</b>${lgP != null ? `<span class="cob-lg ${lgP < 60 ? "bajo" : ""}">Logro ${lgP}%</span>` : ""}</div>
         <p class="cob-t">${esc(o.t)}</p>
         ${Object.keys(tipos).length ? `<div class="cob-ev">${Object.entries(tipos).filter(([k])=> k !== "marca").map(([k,n])=>`<span>${ico(ICO_EV[k])}${nomEv(k, n)}</span>`).join("")}</div>` : ""}
-        ${ab ? `<div class="cob-det">${(()=>{ const IL = indLog(o).sort((a,b)=> a.pct - b.pct); if(!IL.length) return "";
+        ${ab && !modoV ? `<div class="cob-det">${(()=>{ const IL = indLog(o).sort((a,b)=> a.pct - b.pct); if(!IL.length) return "";
           const bajos = IL.filter(x=> x.pct < 60);
           return `<div class="cob-ih">Logro por indicador (pruebas corregidas)</div><ul class="cob-il">${IL.map(x=>`<li class="${x.pct < 60 ? "bajo" : ""}"><span>${esc(x.t)}</span><b>${x.pct}%</b><i><i style="width:${x.pct}%"></i></i></li>`).join("")}</ul>
             ${bajos.length ? `<button class="btn sec full" data-ref="1" style="margin:0 0 10px">✨ Guía de refuerzo con ${bajos.length === 1 ? "el indicador" : `los ${bajos.length} indicadores`} bajo 60%</button>` : ""}<div class="cob-ih">Lo que hiciste</div>`; })()}${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : ""}</li>`).join("")}</ul>` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
@@ -5236,8 +5252,10 @@ function pintarCobertura(c){
         ${logroP != null ? `<div style="--c:${logroP < 60 ? "#c2410c" : "#1e8a5f"}"><b>${logroP}%</b>logro promedio</div>` : ""}</div></div>
 ` : ""}</div>
       ${oas.length ? `<div class="chips cob-fil">${[["","Todos " + oas.length],["pend","Pendientes " + cuenta.pend],["trab","Trabajados " + cuenta.trab],["eval","Evaluados " + cuenta.eval]].map(([k,t])=>`<button data-fil="${k}" class="${B.fil===k?"on":""}">${t}</button>`).join("")}</div>
+        <button class="btn ${modoV ? "pri" : "sec"} full" id="cbVarios" style="margin-bottom:12px">${modoV ? "✓ Listo, salir de elegir varios" : "☑︎ Elegir varios OA para un mismo material"}</button>
         ${ejes.map(e=>`<div class="card cob-eje">${e ? `<h2>${esc(e)}</h2>` : ""}${vis.filter(o=> (o.e||"") === e).map(fila).join("")}</div>`).join("") || `<p class="nota" style="text-align:center">No hay OA en este filtro.</p>`}
         <button class="btn pri full" id="cbPdf">🖨️ Informe de cobertura</button>
+        ${modoV ? `<div class="cob-barra ${varios.size ? "on" : ""}"><b>${varios.size} OA elegido${varios.size===1?"":"s"}${varios.size ? ": " + oas.filter(o=> varios.has(o.c)).map(o=> o.c.replace("OA ","")).join(", ") : ""}</b><div><button data-vac="ficha">${ico("file-text")} Guía</button><button data-vac="prueba">${ico("clipboard-check")} Prueba</button><button data-vac="instrumento">${ico("grid-3x3")} Instrumento</button><button data-vac="actividad">${ico("lightbulb")} Actividad</button></div></div>` : ""}
         <p class="nota" style="text-align:center">Se cuenta lo que creaste en la app para ese OA: fichas, pruebas, preguntas, instrumentos, actividades, pruebas corregidas${B.asig === "Educación Física y Salud" ? " y clases de la bitácora" : ""}. Lo que hiciste fuera de la app lo marcas a mano.</p>`
         : `<div class="card"><p class="nota" style="margin:0">No hay OA cargados para ${esc(B.asig)} en ${esc(B.curso)}.</p></div>`}`;
     activarSegCurriculo();
@@ -5245,8 +5263,11 @@ function pintarCobertura(c){
     $("#cbA").onchange = e=>{ B.asig = e.target.value; g(); pintar(); };
     $$("[data-cc]").forEach(b=> b.onclick = ()=>{ B.curso = b.dataset.cc; g(); pintar(); });
     $$("[data-fil]").forEach(b=> b.onclick = ()=>{ B.fil = b.dataset.fil; g(); pintar(); });
+    $("#cbVarios").onclick = ()=>{ modoV = !modoV; if(!modoV) varios.clear(); else toast("Toca los OA que quieres juntar", 2500); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); };
+    $$("[data-vac]").forEach(b=> b.onclick = ()=>{ const L = oas.filter(o=> varios.has(o.c)); if(!L.length){ toast("Elige al menos un OA"); return; } const d = b.dataset.vac; modoV = false; varios.clear(); irConOA(d, B.asig, B.curso, L); });
     $$(".cob-oa").forEach(box=> box.onclick = e=>{
       const cod = box.dataset.oa, o = oas.find(x=> x.c === cod);
+      if(modoV){ varios.has(cod) ? varios.delete(cod) : varios.add(cod); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); return; }
       const fi = e.target.closest("[data-fi]"); if(fi){ const f = fichas.find(x=> x.id === fi.dataset.fi); if(f) abrirFicha(f); return; }
       const ac = e.target.closest("[data-ac]"); if(ac){ irConOA(ac.dataset.ac, B.asig, B.curso, o); return; }
       if(e.target.closest("[data-ref]")){ irConOA("ficha", B.asig, B.curso, o, indLog(o).filter(x=> x.pct < 60).map(x=> x.t)); return; }
@@ -5269,14 +5290,15 @@ function pintarCobertura(c){
   pintar();
 }
 function irConOA(dest, asig, curso, o, soloInds){
-  if(dest === "actividad"){ LS.set("actB", Object.assign(LS.get("actB", {}), {asig, curso, oa:o.c})); abrirHerramienta("actividades"); return; }
-  if(dest === "instrumento"){ LS.set("insB", Object.assign(LS.get("insB", {}), {asig, curso, oa:o.c})); abrirHerramienta("rubrica"); return; }
+  const L = Array.isArray(o) ? o : [o];
+  if(dest === "actividad"){ LS.set("actB", Object.assign(LS.get("actB", {}), {asig, curso, oas:L.map(x=>x.c)})); abrirHerramienta("actividades"); return; }
+  if(dest === "instrumento"){ LS.set("insB", Object.assign(LS.get("insB", {}), {asig, curso, oas:L.map(x=>x.c)})); abrirHerramienta("rubrica"); return; }
   ir("crear"); window.scrollTo({top:0});
   $("#selAsig").value = asig; $("#selAsig").dispatchEvent(new Event("change", {bubbles:true}));
   $("#selCurso").value = curso; $("#selCurso").dispatchEvent(new Event("change", {bubbles:true}));
-  setTimeout(()=>{ st.oas = [{c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:!!(soloInds && soloInds.length), i: soloInds && soloInds.length ? soloInds : (o.i||[]).slice(0,10)}];
+  setTimeout(()=>{ st.oas = L.map(o=>({c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:!!(soloInds && soloInds.length), i: soloInds && soloInds.length ? soloInds.filter(t=> (o.i||[]).includes(t)) : (o.i||[]).slice(0,10)}));
     st.plantilla = dest === "prueba" ? "evaluacion" : "guia"; pintarPlantillas(); try{ pintarTipos(); }catch(e){} pintarOAZona();
-    toast(`${o.c} listo en Crear. Revisa y toca Crear.`, 3500); }, 250);
+    toast(`${L.map(x=>x.c).join(", ")} listo${L.length > 1 ? "s" : ""} en Crear. Revisa y toca Crear.`, 3500); }, 250);
 }
 /* Herramientas de la app para llevar cada guía a la sala: [id, para qué] */
 const HERR_GUIA = {
@@ -5786,11 +5808,12 @@ const TIPOS_INS = {
 };
 const tipoIns = (r)=> TIPOS_INS[r.tipo || "rubrica"];
 const OBJ_EV_REGLA = `El "objetivo_evaluacion" es una sola oración que empieza con un verbo en infinitivo (Evaluar, Verificar, Determinar…), dice qué desempeño se evalúa, en qué situación o tarea y con qué propósito; debe salir del OA y de los indicadores entregados, sin inventar contenidos que no estén ahí.`;
-const objEvBase = (r)=>{ const q = r.tarea || (r.oaTxt ? r.oaTxt.replace(/\.$/, "") : ""); const a = (r.acts||[]).length ? (q ? ", junto con " : "") + "las actitudes de " + r.acts.map(x=> x.t.replace(/\.$/, "").replace(/^./, c=> c.toLowerCase())).slice(0,2).join(" y ") : "";
-  return q || a ? `Evaluar el desempeño de los estudiantes de ${r.curso} en ${q ? q.replace(/^./, c=> c.toLowerCase()) : ""}${a}, según los ${tipoIns(r).desc ? "criterios" : "indicadores"} de este instrumento.` : ""; };
+const objEvBase = (r)=>{ const multi = (r.oas||[]).length > 1, q = r.tarea || (multi ? "los objetivos " + r.oas.map(o=> o.c).join(", ").replace(/, ([^,]*)$/, " y $1") : r.oaTxt ? r.oaTxt.replace(/\.$/, "") : ""); const a = (r.acts||[]).length ? (q ? ", junto con " : "") + "las actitudes de " + r.acts.map(x=> x.t.replace(/\.$/, "").replace(/^./, c=> c.toLowerCase())).slice(0,2).join(" y ") : "";
+  return q || a ? `Evaluar el desempeño de los estudiantes de ${r.curso} en ${q ? (multi && !r.tarea ? q : q.replace(/^./, c=> c.toLowerCase())) : ""}${a}, según los ${tipoIns(r).desc ? "criterios" : "indicadores"} de este instrumento.` : ""; };
 function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justificado y a todo el ancho
   const filas = [];
-  if(r.oa) filas.push([{text:r.oa, bold:true, color:"#0f3a52"}, {text:sinEmoji(r.oaTxt), alignment:"justify"}]);
+  if((r.oas||[]).length > 1) r.oas.forEach(o=> filas.push([{text:o.c, bold:true, color:"#0f3a52"}, {text:sinEmoji(o.t), alignment:"justify"}]));
+  else if(r.oa) filas.push([{text:r.oa, bold:true, color:"#0f3a52"}, {text:sinEmoji(r.oaTxt), alignment:"justify"}]);
   if(r.objEv) filas.push([{text:"Objetivo de evaluación", bold:true, color:"#0f3a52"}, {text:sinEmoji(r.objEv), alignment:"justify"}]);
   if((r.acts||[]).length) filas.push([{text:"Actitudes", bold:true, color:"#5b3fa0"}, {text:r.acts.map(a=> sinEmoji(a.t)).join(" "), alignment:"justify"}]);
   if(!filas.length) return "";
@@ -5799,15 +5822,17 @@ function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justific
 const maxIns = (r)=>{ const T = tipoIns(r); return r.crit.length * T.pts[0]; };
 HERR.rubrica = (c)=>{
   let r = null; // instrumento en edición
-  const B = Object.assign({asig:"Educación Física y Salud", curso:"6° básico", oa:"", tarea:"", tipo:"rubrica", n:4}, LS.get("insB", {}), {ind:new Set(), act:new Set()});
-  const guardarB = ()=> LS.set("insB", {asig:B.asig, curso:B.curso, tipo:B.tipo, n:B.n});
+  const B = Object.assign({asig:"Educación Física y Salud", curso:"6° básico", oa:"", oas:[], tarea:"", tipo:"rubrica", n:4}, LS.get("insB", {}), {ind:new Set(), act:new Set()});
+  if(!(B.oas||[]).length && B.oa) B.oas = [B.oa];
+  const guardarB = ()=> LS.set("insB", {asig:B.asig, curso:B.curso, tipo:B.tipo, n:B.n, oas:B.oas});
   const lista = ()=> kitLista("rubricas");
   const pintar = async ()=>{
     const T = TIPOS_INS[B.tipo]; if(!T.cant.includes(B.n)) B.n = T.def;
     const n = nivelDeCurso(B.curso); let nv = null;
     try{ const d = await curriculo(B.asig); nv = d && d.niveles[n]; }catch(e){}
-    const oa = nv && nv.oas.find(o=>o.c === B.oa);
-    const props = oa ? (K.kit.indPropios||[]).filter(x=> x.key === `${CURR_ARCH[B.asig]}|${n}|${oa.c}`).map(x=>x.txt) : [];
+    const oasCur = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], oasSel = oasCur.filter(o=> B.oas.includes(o.c));
+    const oa = oasSel.length ? {c:oasSel.map(o=>o.c).join(", "), t:oasSel.length === 1 ? oasSel[0].t : oasSel.map(o=> o.c + ": " + o.t).join(" "), i:oasSel.flatMap(o=> o.i)} : null;
+    const props = oasSel.flatMap(o=> (K.kit.indPropios||[]).filter(x=> x.key === `${CURR_ARCH[B.asig]}|${n}|${o.c}`).map(x=>x.txt));
     const inds = oa ? oa.i.concat(props) : [];
     const mias = lista().slice().sort((a,b)=>b.t-a.t);
     const acts = nv ? nv.oas.filter(o=> o.k === "actitud") : [];
@@ -5815,8 +5840,8 @@ HERR.rubrica = (c)=>{
       <div class="campo"><span>Tipo de instrumento</span><div class="ins-tipos">${Object.entries(TIPOS_INS).map(([k,t])=>`<button type="button" data-tipo="${k}" class="${k===B.tipo?"on":""}" style="--c:${t.c}; --ct:${t.t}"><b>${t.nom}</b><small>${t.des}</small></button>`).join("")}</div></div>
       <div class="fila2"><label class="campo"><span>Asignatura</span><select class="inp" id="ruA">${Object.keys(CURR_ARCH).map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       <label class="campo"><span>Curso</span><select class="inp" id="ruC">${CURSOS.slice(0,8).map(x=>`<option ${x===B.curso?"selected":""}>${x}</option>`).join("")}</select></label></div>
-      <label class="campo"><span>OA</span><select class="inp" id="ruO"><option value="">— Elegir OA —</option>${(nv ? nv.oas : []).filter(o=>o.k !== "actitud").map(o=>`<option value="${esc(o.c)}" ${o.c===B.oa?"selected":""}>${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("")}</select></label>
-      ${oa ? `<p class="nota" style="margin:-4px 0 8px">${esc(oa.t)}</p>${inds.length ? `<div class="campo"><span>Indicadores a evaluar (se transforman en ${T.desc ? "criterios" : "ítems del instrumento"})</span><div class="oa-inds">${inds.map((x,k)=>`<label class="oa-ind ${B.ind.has(x)?"on":""} ${k >= oa.i.length ? "propio" : ""}"><input type="checkbox" data-ri="${k}" ${B.ind.has(x)?"checked":""}><span>${esc(x)}${k >= oa.i.length ? `<em>Propio</em>` : ""}</span></label>`).join("")}</div></div>` : `<p class="nota">Este OA no trae indicadores en el programa cargado; se crearán desde el OA.</p>`}` : ""}
+      <div class="campo"><span>OA que evalúa (puedes elegir varios)</span>${oaChipsHTML(oasCur, B.oas, "ruO")}</div>
+      ${oa ? `${inds.length ? `<div class="campo"><span>Indicadores a evaluar (se transforman en ${T.desc ? "criterios" : "ítems del instrumento"})</span><div class="oa-inds">${inds.map((x,k)=>`<label class="oa-ind ${B.ind.has(x)?"on":""} ${k >= oa.i.length ? "propio" : ""}"><input type="checkbox" data-ri="${k}" ${B.ind.has(x)?"checked":""}><span>${esc(x)}${k >= oa.i.length ? `<em>Propio</em>` : ""}</span></label>`).join("")}</div></div>` : `<p class="nota">Este OA no trae indicadores en el programa cargado; se crearán desde el OA.</p>`}` : ""}
       ${acts.length ? `<details class="ins-act" ${B.act.size ? "open" : ""}><summary>Actitudes del programa${B.act.size ? ` (${B.act.size} elegida${B.act.size===1?"":"s"})` : ""}</summary><p class="nota" style="margin:4px 0 6px">Las actitudes elegidas se evalúan con indicadores actitudinales observables, además de los de contenido.</p><div class="oa-inds">${acts.map((o,k)=>`<label class="oa-ind act ${B.act.has(o.c)?"on":""}"><input type="checkbox" data-ac="${k}" ${B.act.has(o.c)?"checked":""}><span><b>${esc(o.c.replace("OAA ","Actitud "))}</b> ${esc(o.t)}</span></label>`).join("")}</div></details>` : ""}
       <label class="campo"><span>¿Qué van a hacer o entregar?</span><input class="inp" id="ruT" value="${esc(B.tarea)}" placeholder="Ej: presentación de una coreografía grupal"></label>
       ${T.cant.length > 1 ? `<label class="campo"><span>${T.desc ? "Cantidad de criterios" : "Cantidad de ítems"}</span><select class="inp" id="ruN">${T.cant.map(x=>`<option ${x===B.n?"selected":""}>${x}</option>`).join("")}</select></label>` : ""}
@@ -5824,19 +5849,19 @@ HERR.rubrica = (c)=>{
       <div id="ruEd"></div>
       ${mias.length ? `<div class="card"><h2>Mis instrumentos</h2>${mias.map(x=>`<div class="cal-fila ins-fila" style="--c:${tipoIns(x).c}; --ct:${tipoIns(x).t}"><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit)}</b><br><small><em class="tipo-pl">${tipoIns(x).nom}</em> ${esc(x.curso)} · ${esc(x.oa || x.asig)} · ${x.crit.length} ${tipoIns(x).desc ? "criterios" : "ítems"}</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">${ico("trash-2")}</button></div>`).join("")}</div>` : ""}`;
     c.querySelectorAll("[data-tipo]").forEach(b=> b.onclick = ()=>{ B.tipo = b.dataset.tipo; B.n = TIPOS_INS[B.tipo].def; guardarB(); pintar(); });
-    $("#ruA").onchange = e=>{ B.asig = e.target.value; B.oa = ""; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
-    $("#ruC").onchange = e=>{ B.curso = e.target.value; B.oa = ""; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
+    $("#ruA").onchange = e=>{ B.asig = e.target.value; B.oas = []; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
+    $("#ruC").onchange = e=>{ B.curso = e.target.value; B.oas = []; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
     c.querySelectorAll("[data-ac]").forEach(cb=> cb.onchange = ()=>{ const o = acts[+cb.dataset.ac]; cb.checked ? B.act.add(o.c) : B.act.delete(o.c); cb.closest("label").classList.toggle("on", cb.checked);
       const sm = c.querySelector(".ins-act summary"); if(sm) sm.textContent = "Actitudes del programa" + (B.act.size ? ` (${B.act.size} elegida${B.act.size===1?"":"s"})` : ""); });
-    $("#ruO").onchange = e=>{ B.oa = e.target.value; B.ind.clear(); pintar(); };
+    $("#ruO").onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; B.oas = togOA(B.oas, b.dataset.moa, oasCur); B.ind.clear(); guardarB(); pintar(); };
     $("#ruT").oninput = e=> B.tarea = e.target.value; if($("#ruN")) $("#ruN").onchange = e=>{ B.n = +e.target.value; guardarB(); };
     c.querySelectorAll("[data-ri]").forEach(cb=> cb.onchange = ()=>{ const x = inds[+cb.dataset.ri]; cb.checked ? B.ind.add(x) : B.ind.delete(x); cb.closest("label").classList.toggle("on", cb.checked); });
     c.querySelectorAll("[data-ab]").forEach(x=> x.onclick = ()=>{ r = lista().find(y=>y.id === x.dataset.ab); editor(); $("#ruEd").scrollIntoView({behavior:"smooth"}); });
     c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar este instrumento?")){ borrarDelKit("rubricas", b.dataset.b); if(r && r.id === b.dataset.b) r = null; pintar(); } });
     $("#ruIr").onclick = async ()=>{
       const actsSel = acts.filter(o=> B.act.has(o.c));
-      if(!oa){ toast("Elige el OA que evalúa el instrumento"); $("#ruO").focus(); return; }
-      const elegidos = Array.from(B.ind), base = {id:"ru" + uid(), t:Date.now(), tipo:B.tipo, asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", inds:elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []), oaTxt: oa ? oa.t : "", acts: actsSel.map(o=>({c:o.c, t:o.t})), tarea:B.tarea.trim(), tit: (B.tarea.trim() || (oa ? oa.c : T.nom)).replace(/^./, x=>x.toUpperCase())};
+      if(!oa){ toast("Elige al menos un OA que evalúa el instrumento"); $("#ruO").scrollIntoView({behavior:"smooth", block:"center"}); return; }
+      const elegidos = Array.from(B.ind), base = {id:"ru" + uid(), t:Date.now(), tipo:B.tipo, asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", oas: oasSel.map(o=>({c:o.c, t:o.t})), inds:elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []), oaTxt: oa ? oa.t : "", acts: actsSel.map(o=>({c:o.c, t:o.t})), tarea:B.tarea.trim(), tit: (B.tarea.trim() || (oa ? oa.c : T.nom)).replace(/^./, x=>x.toUpperCase())};
       if(!ajustes.clave){
         const fuente = elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []);
         if(B.tipo !== "holistica" && actsSel.length && !fuente.length){
@@ -5848,7 +5873,7 @@ HERR.rubrica = (c)=>{
         toast("Instrumento armado con tus indicadores. Puedes editarlo.", 4500);
       } else {
         cargando(true, `Creando ${T.nom.toLowerCase()}…`, "");
-        const contexto = `${oa ? `Objetivo de Aprendizaje (texto oficial): ${oa.c}: ${oa.t}` : ""}
+        const contexto = `${oasSel.length ? `Objetivo${oasSel.length > 1 ? "s" : ""} de Aprendizaje (texto oficial):\n- ${oasSel.map(o=> o.c + ": " + o.t).join("\n- ")}` : ""}
 ${elegidos.length ? "Indicadores de evaluación que debe evaluar:\n- " + elegidos.join("\n- ") : ""}
 ${actsSel.length ? `Actitudes del programa que también debe evaluar (OA actitudinales oficiales):\n- ${actsSel.map(o=>o.t).join("\n- ")}
 Por cada actitud agrega ${B.tipo === "holistica" ? "su presencia en los descriptores globales" : "1 o 2 " + (T.desc ? "criterios" : "ítems") + " actitudinales observables (por ejemplo «Persiste en la tarea aunque le cueste»), marcados con \"actitud\": true, además de los " + B.n + " de contenido"}.` : ""}`;
@@ -5880,8 +5905,7 @@ ${OBJ_EV_REGLA}`, null, {temp:0.4});
     const T = tipoIns(r), tot = maxIns(r);
     $("#ruEd").innerHTML = `<div class="card ins-ed" style="--c:${T.c}; --ct:${T.t}"><h2>${T.nom}</h2>
       <label class="campo"><span>Título</span><input class="inp" id="reT" value="${esc(r.tit)}"></label>
-      <label class="campo"><span>OA</span><select class="inp" id="reOA"><option value="">— Elegir OA —</option></select></label>
-      <p class="nota" id="reOAt" style="margin:-4px 0 8px">${esc(r.oaTxt || "")}</p>
+      <div class="campo"><span>OA (puedes elegir varios)</span><div id="reOA"></div></div>
       <label class="campo"><span>Objetivo de evaluación</span><textarea class="inp" id="reObj" rows="3" placeholder="Ej: Evaluar la ejecución del salto…">${esc(r.objEv || "")}</textarea></label>
       <div class="obj-pie" style="margin:-4px 0 10px"><small>Sale impreso bajo el título del instrumento.</small><button class="btn sec" id="reObjIA" type="button">✨ Proponer</button></div>
       <p class="nota" style="margin:-4px 0 8px">${esc(r.curso)} · ${esc(r.asig)}${r.oa ? " · " + esc(r.oa) : ""} · Puntaje máximo ${tot} · Escala: ${T.niv.map((x,k)=>`${x} (${T.pts[k]})`).join(", ")}</p>
@@ -5895,17 +5919,19 @@ ${OBJ_EV_REGLA}`, null, {temp:0.4});
     requestAnimationFrame(()=> $$("#ruEd .ins-it textarea, #reObj").forEach(t=>{ t.style.height = "auto"; t.style.height = t.scrollHeight + 3 + "px"; }));
     $("#reT").oninput = e=>{ r.tit = e.target.value; guardar(); };
     (async ()=>{ let nv = null; try{ const d = await curriculo(r.asig); nv = d && d.niveles[nivelDeCurso(r.curso)]; }catch(e){}
-      const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], sel = $("#reOA"); if(!sel) return;
-      if(r.oa && !oas.some(o=> o.c === r.oa)) oas.unshift({c:r.oa, t:r.oaTxt});
-      sel.innerHTML = `<option value="">— Elegir OA —</option>` + oas.map(o=>`<option value="${esc(o.c)}" ${o.c===r.oa?"selected":""}>${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("");
-      sel.onchange = ()=>{ const o = oas.find(x=> x.c === sel.value); r.oa = o ? o.c : ""; r.oaTxt = o ? o.t : ""; $("#reOAt").textContent = r.oaTxt; guardar(); };
+      const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], cont = $("#reOA"); if(!cont) return;
+      if(!(r.oas||[]).length && r.oa) r.oas = numsOA(r.oa).map(nu=> oas.find(o=> numOA(o.c) === nu) || {c:"OA " + nu, t:r.oaTxt}).filter(Boolean);
+      const pintaOA = ()=>{ cont.innerHTML = oaChipsHTML(oas, (r.oas||[]).map(o=>o.c), "reOAc");
+        $("#reOAc").onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; const cods = togOA((r.oas||[]).map(o=>o.c), b.dataset.moa, oas);
+          r.oas = oas.filter(o=> cods.includes(o.c)).map(o=>({c:o.c, t:o.t})); r.oa = r.oas.map(o=>o.c).join(", "); r.oaTxt = r.oas.length === 1 ? r.oas[0].t : r.oas.map(o=> o.c + ": " + o.t).join(" "); guardar(); pintaOA(); }; };
+      pintaOA();
     })();
     $("#reObj").oninput = e=>{ r.objEv = e.target.value; guardar(); e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + 3 + "px"; };
     $("#reObjIA").onclick = async ()=>{
       if(!ajustes.clave){ r.objEv = objEvBase(r) || r.objEv; guardar(); editor(); toast("Objetivo armado desde el OA. Puedes editarlo.", 3500); return; }
       cargando(true, "Proponiendo objetivo de evaluación…", "");
       try{ const t = await llamarGemini(`Eres profesor de ${r.asig} en Chile. Redacta el objetivo de evaluación de este instrumento (${tipoIns(r).nom}) para ${r.curso}.
-${r.oa ? `OA (texto oficial): ${r.oa}: ${r.oaTxt}` : ""}${r.tarea ? "\nTarea evaluada: " + r.tarea : ""}
+${(r.oas||[]).length ? `OA (texto oficial):\n- ${r.oas.map(o=> o.c + ": " + o.t).join("\n- ")}` : r.oa ? `OA (texto oficial): ${r.oa}: ${r.oaTxt}` : ""}${r.tarea ? "\nTarea evaluada: " + r.tarea : ""}
 ${tipoIns(r).desc ? "Criterios" : "Indicadores"}: ${r.crit.map(x=>x.n).join("; ")}
 ${OBJ_EV_REGLA}
 Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
@@ -5922,7 +5948,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
     $("#rePdf").onclick = async ()=>{
       const NAVY = "#0f3a52", colN = ["#e5f4ec","#eef6e2","#fdf3dc","#fbe9e7"], cab = await cabPDF(r.asig, r.curso);
       const titulo = {stack:[{text:T.nom, fontSize:9.5, bold:true, color:T.c, alignment:"center"}, {text:sinEmoji(r.tit), fontSize:16, bold:true, color:T.c, alignment:"center"}], margin:[0,0,0,8]};
-      if(!r.oa){ toast("Falta el OA: elígelo en el instrumento antes de imprimir", 4000); $("#reOA").focus(); return; }
+      if(!r.oa){ toast("Falta el OA: elígelo en el instrumento antes de imprimir", 4000); $("#reOA").scrollIntoView({behavior:"smooth", block:"center"}); return; }
       if(!r.objEv){ r.objEv = objEvBase(r); guardar(); $("#reObj").value = r.objEv; }
       const oaL = cabIns(r);
       const lineas = {hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(row,node,col)=> row === 0 ? T.t : null, paddingTop:()=>5, paddingBottom:()=>5};
@@ -5948,7 +5974,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
       }
     };
     $("#reLista").onclick = async ()=>{
-      if(!r.oa){ toast("Falta el OA: elígelo en el instrumento antes de imprimir", 4000); $("#reOA").focus(); return; }
+      if(!r.oa){ toast("Falta el OA: elígelo en el instrumento antes de imprimir", 4000); $("#reOA").scrollIntoView({behavior:"smooth", block:"center"}); return; }
       if(!r.objEv){ r.objEv = objEvBase(r); guardar(); $("#reObj").value = r.objEv; }
       const cid = "c" + (nivelDeCurso(r.curso) || ""), noms = nomina(cid);
       const fil = (noms.length ? noms : Array(30).fill("")).map((n,i)=>[{text:String(i+1), color:"#555"}, n].concat(r.crit.map(()=>" ")).concat([" "," "]));
@@ -5957,7 +5983,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
       await hacerPDF({pageOrientation:"landscape", pageMargins:[30,26,30,26], content:[
         {columns:[esc_ ? {image:esc_, width:28} : {text:"", width:0}, {text:lineasEnc({cfg:{asig:r.asig}}).filter(l=>l !== ".").join("  ·  "), fontSize:7.5, margin:[6,9,0,0]}, {text:r.curso, width:"auto", bold:true, fontSize:10, color:"#0f3a52", margin:[0,8,0,0]}]},
         {text:`${T.nom} · ${sinEmoji(r.tit)}`, fontSize:13, bold:true, color:T.c, alignment:"center", margin:[0,4,0,6]},
-        {text:[{text:`${r.oa}: `, bold:true, color:"#0f3a52"}, sinEmoji(r.oaTxt)], fontSize:8.5, alignment:"justify", margin:[0,0,0,2]},
+        ...((r.oas||[]).length > 1 ? r.oas : [{c:r.oa, t:r.oaTxt}]).map(o=>({text:[{text:`${o.c}: `, bold:true, color:"#0f3a52"}, sinEmoji(o.t)], fontSize:8.5, alignment:"justify", margin:[0,0,0,2]})),
         {text:[{text:"Objetivo de evaluación: ", bold:true, color:"#0f3a52"}, sinEmoji(r.objEv)], fontSize:8.5, alignment:"justify", margin:[0,0,0,6]},
         {table:{headerRows:1, widths:[18,140].concat(r.crit.map(()=>"*")).concat([44,34]), heights:(i)=> i ? 12 : 0, body:[enc].concat(fil)},
           layout:{hLineWidth:()=>0.6, vLineWidth:()=>0.6, hLineColor:()=>"#888", vLineColor:()=>"#888", fillColor:(row)=> row === 0 ? T.t : null, paddingTop:(i)=> i ? 1 : 3, paddingBottom:(i)=> i ? 0.5 : 3}, fontSize:8.5, lineHeight:1},
