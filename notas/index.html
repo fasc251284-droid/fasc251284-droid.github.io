@@ -364,6 +364,24 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .acc-desc{margin:-4px 0 8px; color:var(--soft); font-size:13.5px; line-height:1.35}
 .acc-rejilla .acc-ancho{grid-column:1 / -1}
 .acciones .ind-tit:first-of-type{margin-top:10px}
+
+/* Primeros lugares */
+.resumen tr.lugar td{font-weight:800}
+.resumen tr.lugar td.nombre-r, .resumen tr.lugar td.general{background:#fbeec9}
+.resumen tr.lugar-1 td.general, .resumen tr.lugar-1 td.nombre-r{background:#f6d77a}
+.resumen tr.lugar-2 td.general, .resumen tr.lugar-2 td.nombre-r{background:#f9e3a6}
+.resumen .med{margin-right:3px}
+.podio h2{font-size:18px; margin:0 0 8px}
+.podio-fila{display:grid; grid-template-columns:30px 62px 1fr auto; align-items:center; gap:6px; padding:9px 10px; border-radius:14px; margin-top:6px; background:#f7f3e6}
+.podio-fila.lugar-1{background:linear-gradient(135deg,#fbeec9,#f6d77a)}
+.podio-med{font-size:24px}
+.podio-lug{font-weight:800; font-size:13.5px; color:#7a5200}
+.podio-nombres b{font-size:15px}
+.podio-nombres small{color:var(--soft); font-size:12px; margin-left:2px}
+.podio-prom{font-family:var(--mono); font-weight:800; font-size:22px; text-align:right; line-height:1}
+.podio-prom small{display:block; font-size:11px; font-weight:600; color:#7a5200; margin-top:2px}
+.h-tabla td.lugar-d{background:#fbeec9; font-weight:700}
+.h-tabla td.lugar-n{font-weight:700}
 </style>
 </head>
 <body>
@@ -378,7 +396,7 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.8.2";
+const VERSION_APP = "2.9.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1475,11 +1493,15 @@ function resumenCurso() {
   const estudiantes = est.sort((x, y) => x.n - y.n).map((e) => {
     const ret = rotuloRetiro(e.nombre, e.n);
     const proms = asigs.map((a) => { const f = e.filas.get(a.id); return f && !ret ? promFinal(f, a) : null; });
-    const general = promedio(proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number"));
-    return { n: e.n, nombre: e.nombre, proms, general, filas: asigs.map((a) => e.filas.get(a.id) || null), retirado: rotuloRetiro(e.nombre, e.n) };
+    const cuentan = proms.filter((p, k) => asigs[k].promedia && !asigs[k].conceptual && typeof p === "number");
+    const general = promedio(cuentan);
+    /* Sin redondear: sirve para ordenar los primeros lugares. */
+    const exacto = cuentan.length ? cuentan.reduce((x, y) => x + y, 0) / cuentan.length : null;
+    return { n: e.n, nombre: e.nombre, proms, general, exacto, filas: asigs.map((a) => e.filas.get(a.id) || null), retirado: rotuloRetiro(e.nombre, e.n) };
   }).filter((e) => e.proms.some((p) => p !== null) || e.nombre);
   huecos(estudiantes.map((e) => e.n)).forEach((n) => estudiantes.push({ n, nombre: "", proms: asigs.map(() => null), general: null, filas: asigs.map(() => null), retirado: "", vacio: true }));
   estudiantes.sort((x, y) => x.n - y.n);
+  marcarLugares(estudiantes);
   return { asigs, estudiantes };
 }
 /* Si la foto trae dos veces a la misma persona (pasa con los acercamientos que se
@@ -1788,6 +1810,29 @@ function htmlIndicadores(asigs, vigentes) {
   </div>`;
 }
 
+/* 1°, 2° y 3° lugar del curso según el promedio final con dos decimales.
+   Los empates comparten lugar; los retirados no compiten. */
+const r2 = (v) => Math.round(v * 100 + 1e-7) / 100; /* desde 0,005 se sube */
+const dosDec = (v) => (typeof v === "number" ? r2(v).toFixed(2).replace(".", ",") : "");
+function marcarLugares(estudiantes) {
+  const l = estudiantes.filter((e) => !e.retirado && !e.vacio && typeof e.exacto === "number");
+  const valores = [...new Set(l.map((e) => r2(e.exacto)))].sort((x, y) => y - x).slice(0, 3);
+  l.forEach((e) => { const i = valores.indexOf(r2(e.exacto)); if (i >= 0) e.lugar = i + 1; });
+}
+const MEDALLA = { 1: "🥇", 2: "🥈", 3: "🥉" };
+function htmlPodio(estudiantes) {
+  const l = estudiantes.filter((e) => e.lugar).sort((x, y) => x.lugar - y.lugar || x.n - y.n);
+  if (!l.length) return "";
+  return `<div class="tarjeta podio">
+    <h2>🏆 Mejores promedios del curso</h2>
+    ${[1, 2, 3].filter((k) => l.some((e) => e.lugar === k)).map((k) => `<div class="podio-fila lugar-${k}">
+      <span class="podio-med">${MEDALLA[k]}</span><span class="podio-lug">${k}° lugar</span>
+      <div class="podio-nombres">${l.filter((e) => e.lugar === k).map((e) => `<div><b>${esc(e.nombre)}</b> <small>N° ${e.n}</small></div>`).join("")}</div>
+      <span class="podio-prom">${num1(l.find((e) => e.lugar === k).general)}<small>${dosDec(l.find((e) => e.lugar === k).exacto)}</small></span></div>`).join("")}
+    <p class="sub" style="font-size:12.5px;margin:8px 0 0">Según el promedio final con dos decimales (el número chico). Si hay empate, comparten el lugar.</p>
+  </div>`;
+}
+
 function vistaResumen() {
   const { asigs, estudiantes } = resumenCurso();
   if (!asigs.length) return `<div class="tarjeta vacio"><div class="ico">📊</div><h2>Todavía no hay notas</h2>
@@ -1818,6 +1863,7 @@ function vistaResumen() {
       <button class="metrica" data-a="ir-bajos"><b>${conRojo}</b><span>CON BAJO 4,0</span></button>
     </div>
   </div>
+  ${htmlPodio(estudiantes)}
   ${htmlIndicadores(asigs, vigentes)}
   ${cruces.length ? `<div class="aviso" style="margin:0 0 12px"><b>Revisa ${cruces.length === 1 ? "este caso" : "estos " + cruces.length + " casos"}:</b> el número de lista no calza entre asignaturas, así que esas notas pueden estar cruzadas con otro estudiante.<ul style="margin:6px 0 0 18px;padding:0">${cruces.slice(0, 12).map((c) => `<li>${c}</li>`).join("")}</ul>${cruces.length > 12 ? `<p style="margin:6px 0 0">…y ${cruces.length - 12} más.</p>` : ""}</div>` : `<p class="aviso" style="margin:0 0 12px;background:#eaf6ee;border-color:#a9d8b8;color:#1d5e33">✓ Cada estudiante tiene el mismo número de lista en todas las asignaturas: no hay notas cruzadas.</p>`}
   ${estudiantes.some((e) => !e.nombre && !e.vacio) ? `<p class="aviso" style="margin:0 0 12px"><b>Hay filas sin nombre</b> (por ejemplo "N° ${estudiantes.find((e) => !e.nombre && !e.vacio).n}"): alguna foto no traía el nombre y la numeración no calza con las otras asignaturas, así que la app no sabe quién es. Tócala y elige el estudiante para juntarla con sus otras notas.</p>` : ""}
@@ -1826,7 +1872,7 @@ function vistaResumen() {
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
         <th class="col-rot general-th">PROM. FINAL</th>
         ${asigs.map((a) => `<th class="col-rot c-asig" style="${varsAsig(a)}" title="${esc(a.nombre)}">${esc(a.sigla)}${a.promedia ? "" : " *"}</th>`).join("")}</tr></thead>
-      <tbody>${estudiantes.map((e) => e.vacio ? `<tr class="vacio"><td class="col-n mono">${e.n}</td><td class="izq fija nombre-r"></td><td class="general"></td>${e.proms.map(() => `<td class="nota"></td>`).join("")}</tr>` : `<tr${e.retirado ? ' class="retirado"' : ""}><td class="col-n mono">${e.n}</td>
+      <tbody>${estudiantes.map((e) => e.vacio ? `<tr class="vacio"><td class="col-n mono">${e.n}</td><td class="izq fija nombre-r"></td><td class="general"></td>${e.proms.map(() => `<td class="nota"></td>`).join("")}</tr>` : `<tr${e.retirado ? ' class="retirado"' : e.lugar ? ` class="lugar lugar-${e.lugar}"` : ""}><td class="col-n mono">${e.n}</td>
         <td class="izq fija nombre-r">${e.nombre ? esc(e.nombre) + (e.retirado ? `<br><span class="tag-ret" style="margin-left:0">${esc(e.retirado)}</span>` : "") : `<button class="sin-nombre" data-a="asignar-nombre" data-n="${e.n}">N° ${e.n} ✏️</button>`}</td>
         <td class="general">${num1(e.general)}</td>
         ${e.proms.map((p) => `<td class="nota">${num1(p)}</td>`).join("")}</tr>`).join("")}</tbody>
@@ -2103,11 +2149,13 @@ function contenidoDocumento(tipo) {
       linea5: "Promedios por asignatura.",
       titulo: `Promedios de ${curso.nombre}`,
       cabecera: ["N°", "Estudiante", "Prom. final", ...asigs.map((a) => a.sigla + (a.promedia ? "" : "*"))],
-      filas: estudiantes.map((e) => [e.n, e.vacio ? "" : e.nombre ? (e.retirado ? `${e.nombre} (${e.retirado})` : e.nombre) : "N° " + e.n, e.general, ...e.proms]),
+      filas: estudiantes.map((e) => [e.n, e.vacio ? "" : e.nombre ? (e.retirado ? `${e.nombre} (${e.retirado})` : e.lugar ? `${e.nombre} (${e.lugar}° lugar)` : e.nombre) : "N° " + e.n, e.general, ...e.proms]),
       tachadas: estudiantes.map((e) => !!e.retirado),
+      lugares: estudiantes.map((e) => e.lugar || 0),
       pie: ["", "Promedio del curso", promedio(estudiantes.filter((e) => !e.retirado && !e.vacio).map((e) => e.general)), ...asigs.map((a) => promAsig(a))],
       destacada: 2,
-      nota: asigs.map((a) => `${a.sigla}: ${a.nombre}`).join(" · ") + (fuera.length ? ` · * No entra${fuera.length > 1 ? "n" : ""} en el promedio final (Decreto 67).` : "")
+      nota: asigs.map((a) => `${a.sigla}: ${a.nombre}`).join(" · ") + (fuera.length ? ` · * No entra${fuera.length > 1 ? "n" : ""} en el promedio final (Decreto 67).` : "") +
+        (estudiantes.some((e) => e.lugar) ? " · En negrita, el 1°, 2° y 3° lugar según el promedio final con dos decimales (los empates comparten lugar)." : "")
     };
   }
   return contenidoAsignatura(asigActual());
@@ -2241,7 +2289,8 @@ const nomInf = (f) => nombreFila(f) || "N° " + f.n;
 function explicacion(conc, curso) {
   return [
     "Nota final de una asignatura: promedio del 1° y del 2° semestre. Si el libro no trae el promedio del 2° semestre, se calcula con las notas registradas; si la asignatura no tiene semestres, es el promedio de sus notas.",
-    ...(curso ? ["Promedio final del estudiante: promedio de sus notas finales en las asignaturas que inciden en la promoción. Religión y Orientación no inciden (Decreto 67)."] : []),
+    ...(curso ? ["Promedio final del estudiante: promedio de sus notas finales en las asignaturas que inciden en la promoción. Religión y Orientación no inciden (Decreto 67).",
+      "Mejores promedios: 1°, 2° y 3° lugar según el promedio final calculado con dos decimales; si hay empate, los estudiantes comparten el lugar."] : []),
     "Nota parcial: cada nota registrada en la hoja del libro de la asignatura.",
     ...(conc ? ["Asignatura en conceptos: MB (6,0 a 7,0), B (5,0 a 5,9), S (4,0 a 4,9) e I (bajo 4,0). Para promediar, cada concepto vale el centro de su tramo."] : []),
     "Los porcentajes se calculan sobre los estudiantes que tienen nota final. No se consideran los estudiantes retirados.",
@@ -2313,6 +2362,9 @@ function informeCurso() {
     secciones: [
       { titulo: "Promedio final por tramo", grafico: graficoTramos(tramos, nG),
         pie: `Cantidad de estudiantes según su promedio final (entre paréntesis, el % de los ${nG} estudiantes).` },
+      ...(vigentes.some((e) => e.lugar) ? [{ titulo: "Mejores promedios del curso", cabecera: ["Lugar", "Estudiante", "Promedio final", "Con dos decimales"], anchos: [50, "*", 80, 90],
+        filas: vigentes.filter((e) => e.lugar).sort((x, y) => x.lugar - y.lugar || x.n - y.n).map((e) => [`${e.lugar}°`, `${e.nombre} (N° ${e.n})`, num1(e.general), dosDec(e.exacto)]),
+        pie: "" }] : []),
       { titulo: "Resultados por asignatura",
         grafico: conProm.length ? grafico({ etiquetas: conProm.map((x) => x.a.nombre), valores: conProm.map((x) => x.d.prom), max: 7, horizontal: true, formato: notaFmt, ref: 4 }) : null,
         pie: "Promedio del curso en cada asignatura. La línea punteada marca el 4,0.",
@@ -2396,7 +2448,8 @@ async function crearPDF(tipo) {
     color: enRojo(v, k) ? "#c0392b" : "#111", bold: k === c.destacada, fillColor: k === c.destacada ? "#e4f0f8" : undefined }, extra || {});
   const cuerpo = [
     c.cabecera.map((t, k) => ({ text: t, fontSize: chica - 0.5, bold: true, color: AZUL, fillColor: "#dbeaf4", alignment: k === 1 ? "left" : "center" })),
-    ...c.filas.map((f, i) => f.map((v, k) => celda(v, k, c.tachadas && c.tachadas[i] && k >= 2 ? { decoration: "lineThrough", color: "#777" } : undefined))),
+    ...c.filas.map((f, i) => f.map((v, k) => celda(v, k, c.tachadas && c.tachadas[i] && k >= 2 ? { decoration: "lineThrough", color: "#777" }
+      : c.lugares && c.lugares[i] && (k === 1 || k === c.destacada) ? { bold: true, fillColor: "#fbeec9" } : c.lugares && c.lugares[i] ? { bold: true } : undefined))),
     c.pie.map((v, k) => celda(v, k, { bold: true, fillColor: k === c.destacada ? "#cfe3f0" : "#f1f5f8" }))
   ];
   const cols = [];
@@ -2483,7 +2536,8 @@ async function crearWord(tipo) {
       { alignment: k === 1 ? D.AlignmentType.LEFT : D.AlignmentType.CENTER })] });
   const filas = [
     new D.TableRow({ tableHeader: true, children: c.cabecera.map((t, k) => celda(null, k, { texto: t, negrita: true, color: AZUL, fondo: "DBEAF4" })) }),
-    ...c.filas.map((f, i) => new D.TableRow({ cantSplit: true, children: f.map((v, k) => celda(v, k, { tachar: !!(c.tachadas && c.tachadas[i] && k >= 2) })) })),
+    ...c.filas.map((f, i) => new D.TableRow({ cantSplit: true, children: f.map((v, k) => celda(v, k, { tachar: !!(c.tachadas && c.tachadas[i] && k >= 2),
+      negrita: !!(c.lugares && c.lugares[i]), fondo: c.lugares && c.lugares[i] && (k === 1 || k === c.destacada) ? "FBEEC9" : undefined })) })),
     new D.TableRow({ children: c.pie.map((v, k) => celda(v, k, { negrita: true, fondo: k === c.destacada ? "CFE3F0" : "F1F5F8" })) })
   ];
   const tabla = new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: anchos, layout: D.TableLayoutType.FIXED, rows: filas });
@@ -2612,7 +2666,7 @@ function hojaPreviaHTML(c) {
     ${c.nota ? `<p class="h-nota">${esc(c.nota)}</p>` : ""}
   </div>`;
   const apaisado = c.cabecera.length > 11;
-  const td = (v, k, pie, tachar) => `<td class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}${enRojo(v, k) ? " rojo" : ""}${tachar && k >= 2 ? " tachado" : ""}">${esc(textoCelda(v, k))}</td>`;
+  const td = (v, k, pie, tachar, lugar) => `<td class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}${enRojo(v, k) ? " rojo" : ""}${tachar && k >= 2 ? " tachado" : ""}${lugar ? (k === 1 || k === c.destacada ? " lugar-d" : " lugar-n") : ""}">${esc(textoCelda(v, k))}</td>`;
   return `<div class="hoja${apaisado ? " apaisada" : ""}">
     <div class="h-cab"><img src="icon-192.png" alt=""><div class="h-lineas">${lineasEncabezado(c.linea5).map(esc).join("<br>")}</div><div class="h-fecha">${fechaHoy()}</div></div>
     <div class="h-titulo">${esc(c.titulo)}</div>
@@ -2620,7 +2674,7 @@ function hojaPreviaHTML(c) {
     <table class="h-tabla" style="${c.intro ? "" : "table-layout:fixed;"}font-size:${((c.cabecera.length > 14 ? 7.5 : c.cabecera.length > 10 ? 8.5 : 9.5) * 1.333).toFixed(1)}px">
       ${c.intro ? "" : `<colgroup>${c.cabecera.map((_, k) => `<col${k === 0 ? ' style="width:24px"' : k === 1 ? ' style="width:180px"' : k === c.destacada ? ' style="width:53px"' : ""}>`).join("")}</colgroup>`}
       <thead><tr>${c.cabecera.map((t, k) => `<th class="${k === 1 ? "izq" : ""}${k === c.destacada ? " dest" : ""}">${esc(t)}</th>`).join("")}</tr></thead>
-      <tbody>${c.filas.map((f, i) => `<tr>${f.map((v, k) => td(v, k, false, c.tachadas && c.tachadas[i])).join("")}</tr>`).join("")}</tbody>
+      <tbody>${c.filas.map((f, i) => `<tr>${f.map((v, k) => td(v, k, false, c.tachadas && c.tachadas[i], c.lugares && c.lugares[i])).join("")}</tr>`).join("")}</tbody>
       <tfoot><tr>${c.pie.map((v, k) => td(v, k, true)).join("")}</tr></tfoot>
     </table>
     ${c.nota ? `<p class="h-nota">${esc(c.nota)}</p>` : ""}
