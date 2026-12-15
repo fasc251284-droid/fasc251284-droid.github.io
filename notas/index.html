@@ -165,7 +165,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
 .previa-marco{flex:1; overflow:auto; background:#7d8b94; padding:12px; -webkit-overflow-scrolling:touch}
 .previa-caja{margin:0 auto; position:relative; overflow:hidden}
 .hojas{position:absolute; top:0; left:0; transform-origin:0 0; display:flex; flex-direction:column; gap:24px}
-.hoja{position:relative; box-shadow:0 2px 12px rgba(0,0,0,.35); width:816px; min-height:1056px; background:#fff; color:#111; padding:46px 48px;
+.hoja{position:relative; box-shadow:0 2px 12px rgba(0,0,0,.35); width:816px; min-height:1056px; background:#fff; color:#111; padding:45px 53px 75px;
   font-family:Roboto,"Helvetica Neue",Arial,sans-serif; box-sizing:border-box}
 .hoja.apaisada{width:1056px; min-height:816px}
 .h-cab{display:flex; gap:8px; align-items:flex-start; margin-bottom:12px}
@@ -357,10 +357,13 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .acc-rejilla .acc-pri{grid-column:1 / -1; color:#fff; border:0; background:linear-gradient(135deg,#175f85,#1f7fb0)}
 .asig-vista .acc-rejilla .acc-pri{background:linear-gradient(135deg,var(--c),var(--c2)); box-shadow:0 6px 14px -6px var(--c)}
 .h-graf{display:block; margin:2px auto 6px}
+.h-par{display:grid; grid-template-columns:1fr 1fr; gap:18px}
 .h-explica{background:#f1f5f8; border:1px solid #c9d6df; padding:8px 10px; margin:10px 0 4px; font-size:11.5px; line-height:1.35; text-align:justify}
 .h-explica b{color:#0f3a52; font-size:12.5px}
 .h-explica ul{margin:4px 0 0; padding-left:16px}
-.h-sec{font-size:15px; font-weight:700; color:#0f3a52; margin:16px 0 6px}
+.h-sec{font-size:15px; font-weight:700; color:#0f3a52; margin:13px 0 5px}
+.h-intro-inf{font-size:13.3px; line-height:1.25; margin:0 0 6px}
+.h-tabla-inf td, .h-tabla-inf th{padding:2px 5px; line-height:1.2}
 .acc-desc{margin:-4px 0 8px; color:var(--soft); font-size:13.5px; line-height:1.35}
 .acc-rejilla .acc-ancho{grid-column:1 / -1}
 .acciones .ind-tit:first-of-type{margin-top:10px}
@@ -407,7 +410,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.9.3";
+const VERSION_APP = "2.9.4";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -2355,11 +2358,11 @@ function explicacion(conc, curso) {
     "Todos los promedios están redondeados a la décima (desde 0,05 se sube)."
   ];
 }
-function graficoTramos(tramos, total) {
+function graficoTramos(tramos, total, ancho) {
   /* Eje con divisiones parejas (de 1, 2, 5, 10… estudiantes). */
   const mayor = Math.max(4, ...tramos.map((t) => t[1]));
   const paso = [1, 2, 5, 10, 20, 50].find((p) => mayor / p <= 5) || 100;
-  return grafico({ etiquetas: tramos.map((t) => t[0]), valores: tramos.map((t) => t[1]), max: Math.ceil(mayor / paso) * paso, paso,
+  return grafico({ ancho: ancho || 520, alto: ancho ? 160 : 150, etiquetas: tramos.map((t) => t[0]), valores: tramos.map((t) => t[1]), max: Math.ceil(mayor / paso) * paso, paso,
     formato: (v) => String(Math.round(v)), etiquetaValor: (v) => (total ? `${v} (${Math.round((v / total) * 100)}%)` : String(v)) });
 }
 /* Secciones de una asignatura. En el informe del curso no se repite la lista de
@@ -2367,12 +2370,15 @@ function graficoTramos(tramos, total) {
 function seccionesAsig(a, d, enCurso) {
   const bajoTxt = d.conc ? "I" : "bajo 4,0";
   const evalNum = d.porEval.filter((x) => typeof x.prom === "number");
+  /* Los dos gráficos van lado a lado para que cada asignatura quepa en una hoja. */
+  const gTramos = { titulo: "Notas finales por tramo", grafico: graficoTramos(d.tramos.map(([t, c]) => [t.replace(/ \(.*\)$/, ""), c]), d.filas.length, 360),
+    pie: `Estudiantes en cada tramo (entre paréntesis, el % de los ${d.filas.length} con nota final).` };
+  const gEval = evalNum.length ? { titulo: "Promedio de cada evaluación",
+    grafico: grafico({ etiquetas: evalNum.map((x) => fechaCol(a, x.k)), valores: evalNum.map((x) => x.prom), max: 7, formato: notaFmt, ref: 4, ancho: 360, alto: 160 }),
+    pie: "Promedio del curso en cada evaluación. La línea punteada marca el 4,0." } : null;
   return [
-    { titulo: "Notas finales por tramo", grafico: graficoTramos(d.tramos.map(([t, c]) => [t.replace(/ \(.*\)$/, ""), c]), d.filas.length),
-      pie: `Cantidad de estudiantes en cada tramo de nota final (entre paréntesis, el % de los ${d.filas.length} estudiantes con nota final).` },
-    ...(d.porEval.length ? [{ titulo: "Resultado de cada evaluación",
-      grafico: evalNum.length ? grafico({ etiquetas: evalNum.map((x) => fechaCol(a, x.k)), valores: evalNum.map((x) => x.prom), max: 7, formato: notaFmt, ref: 4 }) : null,
-      pie: evalNum.length ? "Promedio del curso en cada evaluación, según su fecha en el libro. La línea punteada marca el 4,0." : "",
+    gEval ? { par: [gTramos, gEval] } : gTramos,
+    ...(d.porEval.length ? [{ titulo: "Detalle de cada evaluación",
       cabecera: ["Evaluación (fecha)", "Estudiantes con nota", `Notas ${bajoTxt}`], anchos: ["*", 120, 110],
       filas: d.porEval.map((x) => [fechaCol(a, x.k), String(x.n), String(x.bajos)]) }] : []),
     ...(enCurso ? [] : [{ titulo: `Estudiantes con nota final ${bajoTxt}`, cabecera: ["N°", "Estudiante", "Nota final"], anchos: [28, "*", 70],
@@ -2426,7 +2432,11 @@ function informeCurso() {
       ...(vigentes.some((e) => e.lugar) ? [{ titulo: "Mejores promedios del curso", cabecera: ["Lugar", "Estudiante", "Promedio final", "Con dos decimales"], anchos: [50, "*", 80, 90],
         filas: vigentes.filter((e) => e.lugar).sort((x, y) => x.lugar - y.lugar || x.n - y.n).map((e) => [`${e.lugar}°`, `${e.nombre} (N° ${e.n})`, num1(e.general), dosDec(e.exacto)]),
         pie: "" }] : []),
-      { titulo: "Resultados por asignatura",
+    ] };
+  /* Segunda hoja del curso: así cada hoja de la vista previa es una hoja impresa. */
+  const general2 = { informe: true, cabecera: [], linea5: "Informe de resultados.", titulo: `Resultados por asignatura · ${curso.nombre}`, intro: [],
+    secciones: [
+      { titulo: "Promedio del curso en cada asignatura",
         grafico: conProm.length ? grafico({ etiquetas: conProm.map((x) => x.a.nombre), valores: conProm.map((x) => x.d.prom), max: 7, horizontal: true, formato: notaFmt, ref: 4 }) : null,
         pie: "Promedio del curso en cada asignatura. La línea punteada marca el 4,0.",
         cabecera: ["Asignatura", "% con nota final 4,0 o más", "Estudiantes con nota final bajo 4,0", "Notas parciales bajo 4,0"], anchos: ["*", 85, 95, 80],
@@ -2437,7 +2447,7 @@ function informeCurso() {
           : [["—", "Ningún estudiante tiene nota final bajo 4,0.", "", ""]] },
     ],
     nota: (asigs.some((a) => !a.promedia) ? "* No incide en el promedio final (Decreto 67). " : "") + "Desde la página siguiente, el detalle de cada asignatura: sus tramos, cada evaluación y quiénes tienen notas parciales bajo 4,0." };
-  return [general, ...porAsig.map(({ a }) => informeAsignatura(a, true))];
+  return [general, general2, ...porAsig.map(({ a }) => informeAsignatura(a, true))];
 }
 
 function paginasDocumento(tipo) {
@@ -2479,7 +2489,11 @@ async function crearPDF(tipo) {
       { ul: c.explica.map((t) => ({ text: t, fontSize: 8.5, lineHeight: 1.15, alignment: "justify" })), markerColor: "#5b6b78" }] }]] },
       layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#c9d6df", vLineColor: () => "#c9d6df" } }] : []),
     /* Cada sección (título, gráfico y tabla) va junta en la misma hoja si cabe. */
-    ...c.secciones.map((sec) => ({ unbreakable: !sec.filas || sec.filas.length <= 22, stack: [
+    ...c.secciones.map((sec) => sec.par ? { columns: sec.par.map((g) => ({ width: "*", stack: [
+        { text: g.titulo, fontSize: 11, bold: true, color: AZUL, margin: [0, 10, 0, 4] },
+        { image: g.grafico.url, width: 250, alignment: "center" },
+        { text: g.pie, fontSize: 7, color: "#555", alignment: "center", margin: [0, 2, 0, 4] }] })), columnGap: 14, unbreakable: true }
+      : ({ unbreakable: !sec.filas || sec.filas.length <= 22, stack: [
       { text: sec.titulo, fontSize: 11.5, bold: true, color: AZUL, margin: [0, 10, 0, 4] },
       ...(sec.grafico ? [{ image: sec.grafico.url, width: Math.min(420, sec.grafico.ancho * 0.8), alignment: "center", margin: [0, 2, 0, sec.pie ? 2 : 6] }] : []),
       ...(sec.grafico && sec.pie ? [{ text: sec.pie, fontSize: 7.5, color: "#555", alignment: "center", margin: [0, 0, 0, 6] }] : []),
@@ -2531,10 +2545,10 @@ async function crearPDF(tipo) {
     ];
   };
   const doc = {
-    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [36, 28, 36, 32],
+    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [40, 34, 40, 56],
     defaultStyle: { fontSize: 10 },
     /* Cada certificado es un documento en sí: sin "página x de y". */
-    footer: tipo === "certificados" ? undefined : (p, total) => ({ text: `${d.titulo} · página ${p} de ${total}`, fontSize: 7, color: "#777", alignment: "center", margin: [0, 10, 0, 0] }),
+    footer: tipo === "certificados" ? undefined : (p, total) => ({ text: `${d.titulo} · página ${p} de ${total}`, fontSize: 7, color: "#777", alignment: "center", margin: [0, 24, 0, 0] }),
     /* Cada asignatura parte en una hoja nueva. */
     content: d.paginas.flatMap((c, i) => { const b = bloque(c); if (i > 0) b[0].pageBreak = "before"; return b; }),
     info: { title: d.titulo, author: "Colegio Juan Pablo Segundo", creator: "Colegio Juan Pablo Segundo", producer: "Colegio Juan Pablo Segundo" }
@@ -2663,11 +2677,21 @@ async function crearWord(tipo) {
           children: [P(T("Cómo leer este informe", { bold: true, size: 19, color: AZUL }), { spacing: { after: 60 } }),
             ...c.explica.map((t) => P(T("• " + t, { size: 17 }), { alignment: D.AlignmentType.JUSTIFIED, spacing: { after: 40 }, indent: { left: 180, hanging: 180 } }))] })] })] }));
     }
+    const bytesDe = (url) => { const bin = atob(url.split(",")[1]), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; };
     c.secciones.forEach((sec) => {
+      if (sec.par) {
+        const medio = Math.floor(ANCHO / 2);
+        hijos.push(new D.Table({ width: { size: ANCHO, type: D.WidthType.DXA }, columnWidths: [medio, ANCHO - medio], layout: D.TableLayoutType.FIXED,
+          borders: { top: NO, left: NO, right: NO, bottom: NO, insideHorizontal: NO, insideVertical: NO },
+          rows: [new D.TableRow({ cantSplit: true, children: sec.par.map((g, i) => new D.TableCell({ borders: sinBorde, width: { size: i ? ANCHO - medio : medio, type: D.WidthType.DXA },
+            children: [P(T(g.titulo, { bold: true, size: 22, color: AZUL }), { spacing: { before: 200, after: 80 } }),
+              new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.ImageRun({ type: "png", data: bytesDe(g.grafico.url), transformation: { width: 330, height: Math.round(g.grafico.alto * 330 / g.grafico.ancho) } })] }),
+              P(T(g.pie, { size: 14, color: "555555" }), { alignment: D.AlignmentType.CENTER, spacing: { after: 60 } })] })) })] }));
+        return;
+      }
       hijos.push(P(T(sec.titulo, { bold: true, size: 23, color: AZUL }), { spacing: { before: 240, after: 100 }, keepNext: true }));
       if (sec.grafico) {
-        const bin = atob(sec.grafico.url.split(",")[1]), bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const bytes = bytesDe(sec.grafico.url);
         const w = Math.min(500, sec.grafico.ancho * 0.96), h = Math.round(sec.grafico.alto * (w / sec.grafico.ancho));
         hijos.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, keepNext: true, spacing: { after: sec.pie ? 20 : 100 },
           children: [new D.ImageRun({ type: "png", data: bytes, transformation: { width: w, height: h } })] }));
@@ -2683,7 +2707,7 @@ async function crearWord(tipo) {
   const documento = new D.Document({
     creator: "Colegio Juan Pablo Segundo", title: d.titulo, description: "",
     sections: [{ properties: { page: { size: { width: 12240, height: 15840, orientation: apaisado ? D.PageOrientation.LANDSCAPE : D.PageOrientation.PORTRAIT },
-      margin: { top: 720, bottom: 720, left: 720, right: 720 } } }, children: hijos }]
+      margin: { top: 720, bottom: 1080, left: 720, right: 720 } } }, children: hijos }]
   });
   const blob = await D.Packer.toBlob(documento);
   return { blob: new Blob([blob], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), nombre: d.archivo + ".docx" };
@@ -2720,11 +2744,11 @@ function hojaPreviaHTML(c) {
   if (c.informe) return `<div class="hoja">
     <div class="h-cab"><img src="icon-192.png" alt=""><div class="h-lineas">${lineasEncabezado(c.linea5).map(esc).join("<br>")}</div><div class="h-fecha">${fechaHoy()}</div></div>
     <div class="h-titulo">${esc(c.titulo)}</div>
-    <div class="h-intro">${c.intro.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>
+    ${c.intro.length ? `<div class="h-intro h-intro-inf">${c.intro.map(([k, v]) => `<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join("")}</div>` : ""}
     ${c.explica ? `<div class="h-explica"><b>Cómo leer este informe</b><ul>${c.explica.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
-    ${c.secciones.map((sec) => `<div class="h-sec">${esc(sec.titulo)}</div>
+    ${c.secciones.map((sec) => sec.par ? `<div class="h-par">${sec.par.map((g) => `<div><div class="h-sec">${esc(g.titulo)}</div><img class="h-graf" src="${g.grafico.url}" alt="" style="width:333px"><p class="h-nota" style="text-align:center;margin:0 0 6px">${esc(g.pie)}</p></div>`).join("")}</div>` : `<div class="h-sec">${esc(sec.titulo)}</div>
       ${sec.grafico ? `<img class="h-graf" src="${sec.grafico.url}" alt="" style="width:${Math.round(Math.min(420, sec.grafico.ancho * 0.8) * 1.333)}px">${sec.pie ? `<p class="h-nota" style="text-align:center;margin:0 0 6px">${esc(sec.pie)}</p>` : ""}` : ""}
-      ${sec.cabecera ? `<table class="h-tabla" style="table-layout:fixed;font-size:12.7px"><colgroup>${sec.anchos.map((w) => `<col${w === "*" ? "" : ` style="width:${Math.round(w * 1.333)}px"`}>`).join("")}</colgroup>
+      ${sec.cabecera ? `<table class="h-tabla h-tabla-inf" style="table-layout:fixed;font-size:12px"><colgroup>${sec.anchos.map((w) => `<col${w === "*" ? "" : ` style="width:${Math.round(w * 1.333)}px"`}>`).join("")}</colgroup>
       <thead><tr>${sec.cabecera.map((t, k) => `<th class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(t)}</th>`).join("")}</tr></thead>
       <tbody>${sec.filas.map((f) => `<tr>${f.map((v, k) => `<td class="${sec.anchos[k] === "*" || k === 1 ? "izq" : ""}">${esc(String(v ?? ""))}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}`).join("")}
     ${c.nota ? `<p class="h-nota">${esc(c.nota)}</p>` : ""}
