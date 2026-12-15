@@ -461,7 +461,8 @@ body.editando .editando-bar{display:flex}
 .ins-tipos button{border-left:5px solid var(--c)} .ins-tipos b{color:var(--c)}
 .ins-tipos button.on{border-color:var(--c); background:var(--ct); box-shadow:inset 0 0 0 1px var(--c)}
 .ins-fila{border-left:4px solid var(--c); padding-left:10px; border-radius:2px}
-.pla-usos button{min-height:52px} .ins-ed{border-top:5px solid var(--c)} .ins-ed > h2{color:var(--c)}
+.pla-usos button{min-height:52px} .ins-ed{border-top:5px solid var(--c)}
+ .ins-ed > h2{color:var(--c)}
 .ins-it{padding:8px} .ins-it .ru-cab{margin:0; align-items:flex-start} .ins-it textarea{flex:1; min-width:0; min-height:44px; height:auto; line-height:1.35; font-weight:600; padding:8px 10px; resize:none}
 .ru-cab{display:flex; align-items:center; gap:8px; margin-bottom:6px} .ru-cab > span{width:28px; height:28px; border-radius:8px; background:var(--azul); color:#fff; font-weight:800; display:grid; place-items:center; flex:0 0 auto}
 .ru-cab .inp{flex:1; min-width:0; font-weight:700; min-height:42px; padding:6px 10px}
@@ -881,6 +882,35 @@ input.inp[type=range]{background:none}
   .ventana{border-radius:20px; margin:auto}
 }
 @media (min-width:1400px){ #momentos{grid-template-columns:repeat(3, minmax(0,1fr))} }
+.alumnos button{white-space:normal; line-height:1.2; display:flex; align-items:center; padding:6px 10px; overflow:visible; text-overflow:clip}
+.alumnos button::before{flex:0 0 auto}
+.asiento{font-size:10.5px; padding:4px 2px} .asiento span{letter-spacing:-.2px}
+/* pasos numerados */
+.pasos{list-style:none; margin:4px 0 6px; padding:0; display:grid; gap:8px; counter-reset:pa}
+.pasos li{display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:start; font-size:14.5px; line-height:1.4; color:var(--ink)}
+.pasos li::before{counter-increment:pa; content:counter(pa); width:28px; height:28px; border-radius:50%; background:var(--marino); color:#fff; font-weight:800; font-size:13px; display:grid; place-items:center}
+.pasos li small{display:block; color:var(--soft); font-size:13px}
+/* promedios */
+.prom-res{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center}
+.prom-res .anillo{width:108px; height:108px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--c, #9fb1bc) calc(var(--v,0) * 1%), #e8eef2 0); position:relative}
+.prom-res .anillo::after{content:""; position:absolute; inset:9px; border-radius:50%; background:#fff}
+.prom-res .anillo b{position:relative; z-index:1; font-size:34px; font-weight:900; letter-spacing:-1px; color:var(--c, var(--soft))}
+.prom-res .estado{display:inline-block; padding:4px 10px; border-radius:999px; font-weight:800; font-size:13px; background:#eef2f5; color:var(--soft); margin-bottom:6px}
+.prom-res .estado.ok{background:var(--ok-claro); color:var(--ok)} .prom-res .estado.r{background:var(--mal-claro); color:var(--mal)}
+.prom-fila .n-et{align-self:center; font-weight:800; color:var(--soft); font-size:13px}
+/* semáforo */
+.semaforo{display:flex; gap:12px; justify-content:center; align-items:center; background:#17222b; border-radius:999px; padding:10px 16px; width:max-content; margin:4px auto 12px}
+.semaforo i{width:34px; height:34px; border-radius:50%; display:block; box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.sem-ley{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; font-size:12.5px; color:var(--soft); margin-bottom:10px}
+.sem-ley b{display:block; color:var(--ink); font-size:13.5px}
+.sub-h{font-size:15px; font-weight:800; color:var(--marino); margin:14px 0 4px}
+/* botones deshabilitados sin el dorado lavado */
+.btn[disabled]{background:#e3e9ee !important; color:#8a9ba7 !important; border-color:transparent !important; opacity:1 !important}
+/* nombres que no caben: dos líneas en vez de cortarlos */
+/* lista desplegable con la misma flecha que los select */
+input.inp[list]{padding-right:38px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b7383' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center}
+input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
+.t-exp th{white-space:normal; line-height:1.15; vertical-align:bottom}
 </style>
 </head>
 <body>
@@ -1172,7 +1202,7 @@ input.inp[type=range]{background:none}
 
 <script>
 "use strict";
-const VERSION_APP = "2.29.0";
+const VERSION_APP = "2.30.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3162,7 +3192,7 @@ function notaEscala(p, total, exig, min, max=7, aprob=4){
 }
 HERR.escala = (c)=>{
   const st_ = LS.get("escala", {total:30, exig:60, min:2, paso:1});
-  c.innerHTML = `<div class="card"><div class="fila2">
+  c.innerHTML = `<div class="card"><h2>Tu escala</h2><div class="fila2">
     <label class="campo"><span>Puntaje total</span><input class="inp" id="eTot" inputmode="decimal" value="${st_.total}"></label>
     <label class="campo"><span>Exigencia (%)</span><input class="inp" id="eEx" inputmode="numeric" value="${st_.exig}"></label></div>
     <div class="fila2"><label class="campo"><span>Nota mínima</span><select class="inp" id="eMin"><option value="1">1,0</option><option value="2">2,0</option></select></label>
@@ -3193,7 +3223,7 @@ HERR.escala = (c)=>{
 
 /* Papel técnico */
 HERR.papel = (c)=>{
-  c.innerHTML = `<div class="card"><label class="campo"><span>Tipo de papel</span><select class="inp" id="pTipo">
+  c.innerHTML = `<div class="card"><h2>Papel para imprimir</h2><label class="campo"><span>Tipo de papel</span><select class="inp" id="pTipo">
       <option value="cuad5">Cuadriculado 5 mm</option><option value="cuad7">Cuadriculado 7 mm</option><option value="cuad10">Cuadriculado 1 cm</option>
       <option value="puntos">Puntos (5 mm)</option><option value="mili">Milimetrado</option><option value="lineas">Líneas (8 mm)</option><option value="caligrafia">Caligrafía (doble línea)</option><option value="cartesiano">Plano cartesiano</option></select></label>
     <div class="fila2"><label class="campo"><span>Hojas</span><select class="inp" id="pHojas"><option>1</option><option>2</option><option>5</option><option>10</option></select></label>
@@ -3227,7 +3257,7 @@ HERR.papel = (c)=>{
 /* Cálculos mentales */
 HERR.calculos = (c)=>{
   const s = LS.get("calculos", {ops:["+","-"], hasta:20, cant:30});
-  c.innerHTML = `<div class="card"><label class="campo"><span>Operaciones</span></label><div class="chips grilla4" id="cOps">${["+","-","×","÷"].map(o=>`<button data-o="${o}" class="${s.ops.includes(o)?"on":""}">${o==="+"?"Suma":o==="-"?"Resta":o==="×"?"Multiplicación":"División"}</button>`).join("")}</div>
+  c.innerHTML = `<div class="card"><h2>Hoja de cálculo mental</h2><label class="campo"><span>Operaciones</span></label><div class="chips grilla4" id="cOps">${["+","-","×","÷"].map(o=>`<button data-o="${o}" class="${s.ops.includes(o)?"on":""}">${o==="+"?"Suma":o==="-"?"Resta":o==="×"?"Multiplicación":"División"}</button>`).join("")}</div>
     <div class="fila2"><label class="campo"><span>Números hasta</span><select class="inp" id="cHasta"><option>10</option><option>20</option><option>50</option><option>100</option><option>1000</option></select></label>
     <label class="campo"><span>Cantidad</span><select class="inp" id="cCant"><option>20</option><option>30</option><option>40</option><option>60</option></select></label></div>
     <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="cPauta" checked> Agregar hoja con respuestas</label></label></div>
@@ -3258,7 +3288,7 @@ HERR.calculos = (c)=>{
 /* Duplicador de tickets */
 HERR.tickets = (c)=>{
   const s = LS.get("ticket", {tit:"Vale", txt:"Vale por 5 minutos de juego libre.\n\nFirma del profesor: ____________", por:4});
-  c.innerHTML = `<div class="card"><label class="campo"><span>Título</span><input class="inp" id="tTit" value="${esc(s.tit)}"></label>
+  c.innerHTML = `<div class="card"><h2>Tu tarjeta</h2><label class="campo"><span>Título</span><input class="inp" id="tTit" value="${esc(s.tit)}"></label>
     <label class="campo"><span>Contenido</span><textarea class="inp" id="tTxt" style="min-height:150px">${esc(s.txt)}</textarea></label>
     <label class="campo"><span>Copias por hoja</span><div class="seg" id="tPor">${[2,4,6,8].map(n=>`<button data-n="${n}" class="${n===s.por?"on":""}">${n}</button>`).join("")}</div></label>
     <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="tNom" checked> Línea para nombre y curso</label></label></div>
@@ -3567,15 +3597,19 @@ HERR.planillas = (c)=>{
 HERR.promedios = (c)=>{
   let filas = LS.get("promedios", [{n:"",p:""},{n:"",p:""},{n:"",p:""}]);
   const pintar = ()=>{
-    c.innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Escribe las notas. La ponderación es opcional (en %); si la dejas vacía, todas valen lo mismo.</p>
-      <div class="prom-fila" style="margin-bottom:4px"><span class="nota">Nota</span><span class="nota">Ponderación %</span><span></span></div>
-      <div id="prFilas">${filas.map((f,i)=>`<div class="prom-fila"><input class="inp" data-i="${i}" data-k="n" inputmode="decimal" placeholder="Ej: 5,8" value="${esc(f.n)}"><input class="inp" data-i="${i}" data-k="p" inputmode="decimal" placeholder="—" value="${esc(f.p)}"><button class="btn-ico" data-x="${i}">✕</button></div>`).join("")}</div>
+    c.innerHTML = `<div class="card prom-res" id="prCaja"><div class="anillo" id="prAn"><b id="prRes">—</b></div><div><span class="estado" id="prEst">Sin notas</span><p class="nota" id="prDet" style="margin:0"></p></div></div>
+      <div class="card"><h2>Notas</h2><p class="nota" style="margin-top:0">La ponderación es opcional. Si la dejas vacía, todas valen lo mismo.</p>
+      <div class="prom-fila" style="margin-bottom:4px; grid-template-columns:32px 1fr 1fr 44px"><span></span><span class="nota">Nota</span><span class="nota">Ponderación %</span><span></span></div>
+      <div id="prFilas">${filas.map((f,i)=>`<div class="prom-fila" style="grid-template-columns:32px 1fr 1fr 44px"><span class="n-et">N${i+1}</span><input class="inp" data-i="${i}" data-k="n" inputmode="decimal" placeholder="Ej: 5,8" value="${esc(f.n)}"><input class="inp" data-i="${i}" data-k="p" inputmode="decimal" placeholder="—" value="${esc(f.p)}"><button class="btn-ico" data-x="${i}">✕</button></div>`).join("")}</div>
       <button class="btn sec full" id="prMas">+ Agregar nota</button></div>
-    <div class="card"><div class="big-res" id="prRes">—</div><p class="nota" id="prDet" style="text-align:center"></p></div>
     <button class="btn sec full" id="prLimpiar">Limpiar</button>`;
+    const pintaRes = (r, txt)=>{ const an = $("#prAn"), est = $("#prEst");
+      if(r == null){ $("#prRes").textContent = "—"; an.style.setProperty("--v", 0); an.style.removeProperty("--c"); est.className = "estado"; est.textContent = "Sin notas"; $("#prDet").textContent = txt; return; }
+      const col = r < 4 ? "var(--mal)" : "var(--ok)"; $("#prRes").textContent = fmt1(r); an.style.setProperty("--v", Math.max(0, (r - 1) / 6 * 100)); an.style.setProperty("--c", col);
+      est.className = "estado " + (r < 4 ? "r" : "ok"); est.textContent = r < 4 ? "Bajo 4,0" : "Aprobado"; $("#prDet").innerHTML = txt; };
     const calc = ()=>{
       const v = filas.map(f=>({n:leerNum(f.n), p:leerNum(f.p)})).filter(f=>f.n != null && f.n >= 1 && f.n <= 7);
-      if(!v.length){ $("#prRes").textContent = "—"; $("#prRes").className = "big-res"; $("#prDet").textContent = "Notas entre 1,0 y 7,0"; return; }
+      if(!v.length){ pintaRes(null, "Escribe notas entre 1,0 y 7,0."); return; }
       const conP = v.some(f=>f.p != null);
       let prom, det;
       if(conP){
@@ -3585,7 +3619,7 @@ HERR.promedios = (c)=>{
           det += nec <= 1 ? " · Ya asegura el 4,0" : nec > 7 ? ` · No alcanza el 4,0 con el ${String(Math.round(falta*10)/10).replace(".",",")}% restante` : ` · Necesita <b>${fmt1(Math.ceil(nec*10)/10)}</b> en el ${String(Math.round(falta*10)/10).replace(".",",")}% restante para el 4,0`; }
       } else { prom = v.reduce((s,f)=>s+f.n,0) / v.length; det = `${v.length} nota${v.length===1?"":"s"} · promedio simple`; }
       const r = Math.round(prom*10 + 1e-9)/10;
-      $("#prRes").textContent = fmt1(r); $("#prRes").className = "big-res " + (r < 4 ? "r" : "ok"); $("#prDet").innerHTML = det + ` · sin aproximar ${String(Math.round(prom*1000)/1000).replace(".",",")}`;
+      pintaRes(r, det + ` · sin aproximar ${String(Math.round(prom*1000)/1000).replace(".",",")}`);
     };
     $("#prFilas").addEventListener("input", e=>{ const i = e.target.dataset.i; if(i == null) return; filas[+i][e.target.dataset.k] = e.target.value; LS.set("promedios", filas); calc(); });
     $("#prFilas").addEventListener("click", e=>{ const b = e.target.closest("[data-x]"); if(!b) return; filas.splice(+b.dataset.x, 1); if(!filas.length) filas.push({n:"",p:""}); LS.set("promedios", filas); pintar(); });
@@ -3603,7 +3637,7 @@ HERR.promedios = (c)=>{
 function panelRedaccion(c, cfg){
   const pintar = ()=>{
     const nom = nomina();
-    c.innerHTML = (cfg.conCurso ? cursosHTML() : "") + `<div class="card">${cfg.campos(nom)}${cfg.foto ? `<button class="btn sec full" id="rdFoto" style="margin-top:4px">📷 Llenar desde una foto</button>` : ""}</div>
+    c.innerHTML = (cfg.conCurso ? cursosHTML() : "") + `<div class="card">${cfg.tit ? `<h2>${cfg.tit}</h2>` : ""}${cfg.campos(nom)}${cfg.foto ? `<button class="btn sec full" id="rdFoto" style="margin-top:4px">📷 Llenar desde una foto</button>` : ""}</div>
       <button class="btn pri full" id="rdIr">✨ Redactar</button>
       <div class="card" id="rdOut" style="display:none; margin-top:12px"><h2>Texto</h2><textarea class="inp" id="rdTxt" style="min-height:220px"></textarea>
       <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button><button class="btn sec" id="rdOtra">↻ Otra versión</button></div>${cfg.pdf ? `<button class="btn oro full" id="rdPdf" style="margin-top:8px">🖨️ Ver e imprimir</button>` : ""}${cfg.doc ? `<div class="fila2" style="margin-top:8px"><button class="btn oro" id="rdWord">📄 Word</button><button class="btn oro" id="rdDocPdf">🖨️ PDF</button></div>` : ""}</div>`;
@@ -3641,7 +3675,7 @@ const selAlumno = (nom)=> nom.length ? `<label class="campo"><span>Estudiante</s
   : `<label class="campo"><span>Estudiante</span><input class="inp" id="rdAl" placeholder="Nombre del estudiante"></label>`;
 const v_ = (id)=> ($("#"+id)?.value || "").trim();
 
-HERR.comunicacion = (c)=> panelRedaccion(c, {archivo:"Instrucción comunicación", conCurso:true, foto:"rdMot",
+HERR.comunicacion = (c)=> panelRedaccion(c, {tit:"Nueva comunicación", archivo:"Instrucción comunicación", conCurso:true, foto:"rdMot",
   pdf:()=>({titulo:"Comunicación", sub:`${v_("rdPara")} · ${nombreCurso(K.curso)} · ${hoyTxt()}`, nombre:"Comunicación " + nombreCurso(K.curso)}),
   campos:()=>`<label class="campo"><span>Para</span><select class="inp" id="rdPara"><option>Apoderados del curso</option><option>Apoderado de un estudiante</option><option>Dirección / UTP</option><option>Colegas</option></select></label>
     <label class="campo"><span>¿Qué quieres comunicar?</span><textarea class="inp" id="rdMot" placeholder="Ej: El jueves 11 hay salida al gimnasio municipal, traer buzo, agua y colación saludable. Salimos 9:00 y volvemos 12:30."></textarea></label>
@@ -3651,7 +3685,7 @@ HERR.comunicacion = (c)=> panelRedaccion(c, {archivo:"Instrucción comunicación
 Contenido a comunicar: ${m}
 Tono: ${v_("rdTono")}. Español de Chile, claro, respetuoso y sin errores. Incluye saludo, el mensaje ordenado (con fecha, hora, lugar o materiales si corresponde), una despedida y la firma "Felipe Sanhueza Cárdenas, Profesor de Educación Física y Salud". Máximo 180 palabras. No inventes datos que no estén en el contenido.`; }});
 
-HERR.anotacion = (c)=> panelRedaccion(c, {archivo:"Instrucción anotación", conCurso:true, foto:"rdHecho",
+HERR.anotacion = (c)=> panelRedaccion(c, {tit:"Nueva anotación", archivo:"Instrucción anotación", conCurso:true, foto:"rdHecho",
   campos:(nom)=> selAlumno(nom) + `<label class="campo"><span>Tipo</span><select class="inp" id="rdTipo"><option>Positiva</option><option>Negativa</option><option>Observación</option></select></label>
     <label class="campo"><span>¿Qué pasó?</span><textarea class="inp" id="rdHecho" placeholder="Ej: ayudó a un compañero que se lesionó y avisó de inmediato al profesor."></textarea></label>
     <label class="campo"><span>Fecha</span><input class="inp" id="rdFecha" value="${hoyTxt()}"></label>`,
@@ -3660,7 +3694,7 @@ HERR.anotacion = (c)=> panelRedaccion(c, {archivo:"Instrucción anotación", con
 Hecho observado por el profesor: ${h}
 Reglas: redacción objetiva y en tercera persona, describe solo conductas observables (qué hizo, cuándo y dónde), sin juicios de valor, sin adjetivos descalificadores ni diagnósticos, lenguaje formal y respetuoso. ${v_("rdTipo") === "Negativa" ? "Si corresponde, menciona la acción tomada por el profesor (conversación, aviso al apoderado) solo si aparece en el hecho." : ""} Entre 25 y 70 palabras, en un solo párrafo.`; }});
 
-HERR.leccionario = (c)=> panelRedaccion(c, {archivo:"Instrucción leccionario", conCurso:true, foto:"rdAct",
+HERR.leccionario = (c)=> panelRedaccion(c, {tit:"Nuevo leccionario", archivo:"Instrucción leccionario", conCurso:true, foto:"rdAct",
   campos:()=>`<label class="campo"><span>Fecha</span><input class="inp" id="rdFecha" value="${hoyTxt()}"></label>
     <label class="campo"><span>Objetivo u OA de la clase</span><input class="inp" id="rdOA" placeholder="Ej: OA 1 · Habilidades motrices de locomoción"></label>
     <label class="campo"><span>Lo que hicieron</span><textarea class="inp" id="rdAct" placeholder="Ej: calentamiento con juego de la pinta, circuito de saltos y desplazamientos, vuelta a la calma con estiramientos e hidratación."></textarea></label>
@@ -3677,7 +3711,7 @@ HERR.diplomas = (c)=>{
   const elegidos = new Set();
   const pintar = ()=>{
     const nom = nomina();
-    c.innerHTML = cursosHTML() + `<div class="card"><label class="campo"><span>Título</span><input class="inp" id="diT" value="${esc(s.tit)}"></label>
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Nuevo diploma</h2><label class="campo"><span>Título</span><input class="inp" id="diT" value="${esc(s.tit)}"></label>
       <label class="campo"><span>Motivo</span><textarea class="inp" id="diM">${esc(s.mot)}</textarea></label>
       <div class="fila2"><label class="campo"><span>Segunda firma (opcional)</span><input class="inp" id="diF2" value="${esc(s.firma2)}" placeholder="Nombre"></label><label class="campo"><span>Cargo</span><input class="inp" id="diC2" value="${esc(s.cargo2)}"></label></div>
       <label class="campo"><span>Fecha</span><input class="inp" id="diFe" value="Los Lagos, ${new Date().toLocaleDateString("es-CL",{day:"numeric", month:"long", year:"numeric"})}"></label></div>
@@ -4042,10 +4076,12 @@ function alarmaRuido(ctx, tipo, seg){
 }
 HERR.ruido = (c)=>{
   const s = Object.assign({umbral:60, sonido:true, tipo:"sirena", dur:4, repetir:true}, LS.get("ruido", {}));
-  c.innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Usa el micrófono del teléfono, tablet o computador conectado al proyector. Verde: bien. Amarillo: bajen la voz. Rojo: demasiado ruido.</p>
+  c.innerHTML = `<div class="card"><h2>Semáforo</h2><div class="semaforo"><i style="background:#22a06b"></i><i style="background:#f2b51d"></i><i style="background:#e5484d"></i></div>
+    <div class="sem-ley"><span><b>Verde</b>Trabajo tranquilo</span><span><b>Amarillo</b>Bajen la voz</span><span><b>Rojo</b>Demasiado ruido</span></div>
+    <p class="nota" style="margin-top:0">Mide con el micrófono del teléfono, tablet o computador conectado al proyector.</p>
     <label class="campo"><span>Sensibilidad: el rojo empieza en <b id="ruV">${s.umbral}</b></span><input type="range" id="ruU" min="30" max="90" value="${s.umbral}" style="width:100%"></label>
     <p class="nota" style="margin:0">Más a la izquierda, más exigente. En gimnasio o cancha conviene 70–80.</p>
-    <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="ruS" ${s.sonido?"checked":""}> Sonar al pasar a rojo</label></label>
+    <div class="sub-h">Alarma</div><label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="ruS" ${s.sonido?"checked":""}> Sonar al pasar a rojo</label></label>
     <div id="ruOpc" style="${s.sonido ? "" : "display:none"}">
       <div class="fila2"><label class="campo"><span>Sonido</span><select class="inp" id="ruTipo">${Object.entries(SONIDOS_RU).map(([k,l])=>`<option value="${k}" ${k===s.tipo?"selected":""}>${l}</option>`).join("")}</select></label>
         <label class="campo"><span>Duración</span><select class="inp" id="ruDur">${[2,3,4,6,8].map(n=>`<option value="${n}" ${n===s.dur?"selected":""}>${n} segundos</option>`).join("")}</select></label></div>
@@ -4277,7 +4313,7 @@ HERR.corrector = (c)=>{
     const pr = abierta && lista().find(x=>x.id === abierta);
     if(pr) return pintarPrueba(pr);
     const mias = lista().filter(x=>x.curso === K.curso).sort((a,b)=>b.t-a.t);
-    c.innerHTML = cursosHTML() + `<div class="card"><p class="nota" style="margin-top:0">1. Crea la prueba con su pauta. 2. Imprime las hojas de respuesta. 3. Fotografía cada hoja: la app lee las marcas, tú revisas y queda la nota.</p>
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Cómo funciona</h2><ol class="pasos"><li><span>Crea la prueba y marca su pauta.</span></li><li><span>Imprime las hojas de respuesta.</span></li><li><span>Fotografía cada hoja.<small>La app lee las marcas, tú revisas y queda la nota.</small></span></li></ol>
       ${mias.length ? mias.map(x=>`<button class="herr" data-p="${x.id}"><span class="mos" style="--c:#c98a06;--ct:#fbeed2">${ico("scan-line")}</span><span>${esc(x.nom)}<br><small style="background:none;padding:0;color:var(--soft)">${x.n} preguntas · ${Object.keys(x.res||{}).length} corregidas</small></span>${ico("chevron-right","flecha")}</button>`).join("") : `<p class="nota">Aún no hay pruebas en ${esc(nombreCurso(K.curso))}.</p>`}</div>
       <div class="card"><h2>Nueva prueba</h2><label class="campo"><span>Nombre</span><input class="inp" id="coN" placeholder="Ej: Prueba de vida saludable"></label>
       <div class="fila2"><label class="campo"><span>Preguntas</span><input class="inp" id="coQ" type="number" min="3" max="45" value="15"></label>
@@ -4529,7 +4565,7 @@ const frasesInf = (asig, k)=> FRASES_INF.comun[k].concat((FRASES_INF[asig]||{})[
 const chipsHTML = (id, arr, on=[])=> `<div class="chips sel" id="${id}">${arr.map(t=>`<button type="button" class="${on.includes(t)?"on":""}">${esc(t)}</button>`).join("")}</div>`;
 const chipsSel = (id)=> $$("#" + id + " button.on").map(b=>b.textContent);
 const asigInf = ()=> v_("inAsig") || LS.get("inAsig", "Educación Física y Salud");
-HERR.informe = (c)=> panelRedaccion(c, {archivo:"Instrucción informe al hogar", conCurso:true,
+HERR.informe = (c)=> panelRedaccion(c, {tit:"Nuevo informe", archivo:"Instrucción informe al hogar", conCurso:true,
   campos:(nom)=>{ const a = LS.get("inAsig", "Educación Física y Salud");
     return `<label class="campo"><span>Asignatura</span><select class="inp" id="inAsig">${Object.keys(CURR_ARCH).concat(JEFE_INF).map(x=>`<option ${x===a?"selected":""}>${esc(x)}</option>`).join("")}</select></label>` +
     selAlumno(nom) + `<label class="campo"><span>Desempeño general</span><select class="inp" id="inDes"><option>Destacado</option><option selected>Adecuado</option><option>En desarrollo</option><option>Requiere apoyo</option></select></label>
@@ -4683,7 +4719,7 @@ HERR.transcribir = (c)=>{
   let fotos = [], doc = null; // doc: transcripción abierta
   const pintar = ()=>{
     const guardadas = lista().slice().sort((a,b)=>b.t-a.t);
-    c.innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Saca una foto de un documento, apuntes a mano, una guía, una tarea o un acta. Si tiene varias páginas, agrega una foto por página en orden.</p>
+    c.innerHTML = `<div class="card"><h2>Foto a texto</h2><ol class="pasos"><li><span>Saca una foto del documento.<small>Apuntes a mano, una guía, una tarea o un acta.</small></span></li><li><span>Si tiene varias páginas, agrega una foto por página, en orden.</span></li><li><span>Elige cómo transcribirlo y toca «Transcribir».</span></li></ol>
       <div class="fila2"><button class="btn pri" id="tfCam">📷 Sacar foto</button><button class="btn sec" id="tfGal">🖼️ Galería</button></div>
       <input type="file" id="tfInCam" accept="image/*" capture="environment" style="display:none"><input type="file" id="tfInGal" accept="image/*" multiple style="display:none">
       ${fotos.length ? `<div class="tf-fotos">${fotos.map((f,i)=>`<div class="tf-f"><img src="${f.url}" alt="Página ${i+1}"><span>${i+1}</span><button data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}
@@ -5027,7 +5063,7 @@ HERR.bitacora = (c)=>{
 };
 
 /* ---------- Libreto de actos y efemérides ---------- */
-HERR.acto = (c)=> panelRedaccion(c, {archivo:"Instrucción libreto de acto", conCurso:true,
+HERR.acto = (c)=> panelRedaccion(c, {tit:"Nuevo libreto", archivo:"Instrucción libreto de acto", conCurso:true,
   doc:()=>({titulo:"Libreto · " + (v_("acTema") || v_("acTipo")), asig:""}),
   campos:()=>`<label class="campo"><span>Tipo de acto</span><select class="inp" id="acTipo"><option>Acto cívico semanal</option><option>Efeméride</option><option>Día de la Actividad Física</option><option>Aniversario del colegio</option><option>Fiestas Patrias</option><option>Día del Profesor</option><option>Día del Alumno</option><option>Licenciatura</option><option>Otro</option></select></label>
     <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acFe" value="${hoyISO()}"></label><label class="campo"><span>Duración</span><select class="inp" id="acDur"><option>15 minutos</option><option selected>20 minutos</option><option>30 minutos</option><option>45 minutos</option></select></label></div>
@@ -5051,7 +5087,7 @@ HERR.exportar = (c)=>{
     const cols = fuentes.filter(f=>sel.has(f.id)), fmt = (v, f)=> v == null ? "" : f.id === "asis" ? String(v).replace(".",",") : fmt1(v);
     c.innerHTML = cursosHTML() + `<div class="card"><h2>¿Qué columnas?</h2><div class="opcs">${fuentes.map(f=>`<label><input type="checkbox" data-f="${f.id}" ${sel.has(f.id)?"checked":""}> ${esc(f.nota ? "Nota: " + f.nom : f.nom)}</label>`).join("")}</div>
       ${pruebas.length ? `<label class="campo" style="margin-top:10px"><span>Sumar las décimas a la nota de</span><select class="inp" id="exSum"><option value="">No sumar</option>${pruebas.map(p=>`<option value="${p.id}" ${sumar===p.id?"selected":""}>${esc(p.nom)}</option>`).join("")}</select></label>` : `<p class="nota">Las notas salen de las pruebas del Corrector con cámara.</p>`}</div>
-      <div class="card" style="overflow-x:auto"><table class="t-res t-exp"><tr><th>N°</th><th>Estudiante</th>${cols.map(f=>`<th>${esc(f.nom.length > 14 ? f.nom.slice(0,13) + "…" : f.nom)}</th>`).join("")}</tr>${al.map((n,i)=>`<tr><td>${i+1}</td><td>${esc(n)}</td>${cols.map(f=>`<td>${fmt(f.val(n), f)}</td>`).join("")}</tr>`).join("")}</table></div>
+      <div class="card" style="overflow-x:auto"><table class="t-res t-exp"><tr><th>N°</th><th>Estudiante</th>${cols.map(f=>`<th>${esc(f.nom.length > 24 ? f.nom.slice(0,23) + "…" : f.nom)}</th>`).join("")}</tr>${al.map((n,i)=>`<tr><td>${i+1}</td><td>${esc(n)}</td>${cols.map(f=>`<td>${fmt(f.val(n), f)}</td>`).join("")}</tr>`).join("")}</table></div>
       <div class="fila2"><button class="btn pri" id="exCop">📋 Copiar tabla</button><button class="btn sec" id="exCsv">⬇️ Excel</button></div>
       <p class="nota">“Copiar tabla” se pega directo en Excel, Google Sheets o la planilla del libro digital.</p>`;
     activarCursos(pintar);
