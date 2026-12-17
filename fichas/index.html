@@ -421,6 +421,10 @@ body.editando .editando-bar{display:flex}
 .rs-al > div{display:grid; grid-template-columns:1fr auto 48px; gap:8px; align-items:center; padding:7px 0; border-top:1px solid var(--line); font-size:14px} .rs-al > div small{color:var(--soft); font-size:12px} .rs-al > div b{text-align:right}
 .rs-cur{padding:8px 0; border-top:1px solid var(--line)} .rs-cur > div:first-child{display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px} .rs-cur small{color:var(--soft)}
 .rs-dots{display:flex; flex-wrap:wrap; gap:5px} .rs-dots i{width:14px; height:14px; border-radius:4px; border:1.5px solid #cfd8de; background:#fff}
+#mlCursos button{display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05} .ml-n{font-size:10.5px; font-weight:700; opacity:.7}
+.bienv{position:fixed; inset:0; z-index:200; background:rgba(10,32,46,.55); display:grid; place-items:center; padding:18px; backdrop-filter:blur(3px)}
+.bienv-c{background:#fff; border-radius:24px; padding:22px 18px 18px; width:100%; max-width:420px; box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.bienv-c img{width:54px; height:54px; display:block; margin:0 auto 8px} .bienv-c h2{text-align:center; margin:0 0 6px; color:var(--marino)} .bienv-c > p{font-size:14.5px; color:#33454f; text-align:center; margin:0 0 12px}
 .cob-ck{width:22px; height:22px; border-radius:7px; border:2px solid #b7c4cd; background:#fff; flex:0 0 auto}
 .cob-oa.sel{background:#eef5fb; border-color:var(--marino)} .cob-oa.sel .cob-ck{background:var(--marino); border-color:var(--marino); box-shadow:inset 0 0 0 3px #fff}
 .cob-oa.modo-v .cob-ev{display:none}
@@ -1103,7 +1107,12 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
   <section class="vista" id="v-tool"><div id="toolBody"></div></section>
 
   <section class="vista" id="v-ajustes">
-    <div class="card"><h2>Cuenta de Evaluaciones EF</h2><div id="cuentaK"></div></div>
+    <div class="card"><h2>Mi perfil</h2>
+      <label class="campo"><span>Nombre y apellido</span><input class="inp" id="pfNom" autocomplete="name"></label>
+      <label class="campo"><span>Asignatura principal</span><select class="inp" id="pfAsig"></select></label>
+      <p class="nota" style="margin:0">Se usa en el encabezado, en las firmas y en lo que redacta la IA.</p></div>
+    <div class="card"><h2>Mis cursos y listas</h2><div id="misListas"></div></div>
+    <div class="card"><h2>Cuenta de Evaluaciones EF <small style="font-weight:600; color:var(--soft)">(opcional)</small></h2><div id="cuentaK"></div></div>
     <div class="card">
       <h2>Crear automáticamente (gratis)</h2>
       <p class="nota" style="margin-top:0">Con una clave gratuita de Google Gemini la app crea las fichas sola. Sin clave también funciona: te da una instrucción para pegar en Claude o ChatGPT y tú pegas la respuesta.</p>
@@ -1126,7 +1135,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
       <label class="campo"><span>Línea 2</span><input class="inp enc" data-k="enc2"></label>
       <label class="campo"><span>Línea 3</span><input class="inp enc" data-k="enc3"></label>
       <label class="campo"><span>Línea 4</span><input class="inp enc" data-k="enc4"></label>
-      <p class="nota" style="margin-top:0">La última línea es la asignatura de cada ficha (ej: Educación Física y Salud.).</p>
+      <p class="nota" style="margin-top:0">La línea 4 es tu nombre. La última línea es la asignatura de cada ficha.</p>
       <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="chkEscudo"> Mostrar escudo del colegio</label></label>
     </div>
     <div class="card">
@@ -1284,7 +1293,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.35.0";
+const VERSION_APP = "2.36.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1341,8 +1350,13 @@ const st = {
   origen:"cero", foto:null, plantilla:"ficha", niveles:["esperado"], tipos:[],
   ficha:null, tab:null, ultimoPrompt:"", accionManual:null
 };
-const ENC_BASE = {enc1:"Colegio Juan Pablo Segundo.", enc2:"Balmaceda Sur 335. Los Lagos", enc3:"Fono: (63) 2 461213 – Región De Los Ríos", enc4:"Profesor: Felipe Sanhueza Cárdenas."};
+const ENC_BASE = {enc1:"Colegio Juan Pablo Segundo.", enc2:"Balmaceda Sur 335. Los Lagos", enc3:"Fono: (63) 2 461213 – Región De Los Ríos", enc4:""};
 let ajustes = Object.assign({clave:"", modelo:"", escudo:true, papel:"carta"}, ENC_BASE, LS.get("ajustes", {}));
+/* Perfil del profesor. Los equipos que ya usaban la app (Felipe) se completan solos; un equipo nuevo pide nombre y asignatura al abrir. */
+if(!ajustes.perfilOk && (LS.get("ajustes", null) || (LS.get("fichas", [])||[]).length || LS.get("correoK", "") || Object.keys(LS.get("rosters", {})||{}).length)){
+  ajustes.enc4 = ajustes.enc4 || "Profesor: Felipe Sanhueza Cárdenas."; ajustes.asig = ajustes.asig || "Educación Física y Salud"; ajustes.perfilOk = true; LS.set("ajustes", ajustes); }
+const ASIG_PROF = ()=> ajustes.asig || "Educación Física y Salud";
+const cargoProf = ()=> ASIG_PROF() === "Profesor/a jefe" ? "Profesor/a jefe" : "Profesor/a de " + ASIG_PROF();
 /* Papel: carta (21,6 × 27,9 cm) u oficio chileno (21,6 × 33 cm). Mismo ancho, cambia solo el alto. */
 const OFICIO_PT = {width:612, height:935};
 function papelPDF(){ return ajustes.papel === "oficio" ? OFICIO_PT : "LETTER"; }
@@ -1514,7 +1528,7 @@ function armarCrear(){
   $("#selAsig").innerHTML = ASIGNATURAS.map(a=>`<option>${esc(a)}</option>`).join("");
   $("#selCurso").innerHTML = CURSOS.map(a=>`<option>${esc(a)}</option>`).join("");
   const ult = LS.get("ultimo", {});
-  if(ult.asig) $("#selAsig").value = ult.asig;
+  $("#selAsig").value = ult.asig || (ASIGNATURAS.includes(ASIG_PROF()) ? ASIG_PROF() : ASIGNATURAS[0]);
   if(ult.curso) $("#selCurso").value = ult.curso;
   st.oas = [];
   ["#selAsig","#selCurso"].forEach(id=> $(id).addEventListener("change", ()=>{ st.oas = []; pintarOAZona(); }));
@@ -2578,7 +2592,7 @@ async function crearPDF(partes){
   });
   const def = {
     pageSize:papelPDF(), pageMargins:[40, 34, 40, 40],
-    info:{title:d.titulo, author:"Felipe Sanhueza Cárdenas", creator:"Colegio Juan Pablo Segundo", producer:"Colegio Juan Pablo Segundo"},
+    info:{title:d.titulo, author:nombreProf(), creator:"Colegio Juan Pablo Segundo", producer:"Colegio Juan Pablo Segundo"},
     defaultStyle:{font:"Roboto", fontSize:11, lineHeight:1.15},
     content:contenido
   };
@@ -2766,6 +2780,7 @@ $("#lista").addEventListener("click", e=>{
 
 /* ---------- Ajustes ---------- */
 function pintarAjustes(){
+  try{ pintarPerfil(); pintarMisListas(); }catch(e){ console.error(e); }
   $("#inpClave").value = ajustes.clave; $$(".enc").forEach(i=> i.value = ajustes[i.dataset.k] || ""); $("#chkEscudo").checked = ajustes.escudo; $("#verApp").textContent = VERSION_APP; pintarPapel();
   if(typeof pintarCuenta === "function") pintarCuenta();
   $("#estadoClave").textContent = ajustes.clave ? "✓ Clave guardada. Las fichas se crean automáticamente." : "Sin clave: se usa el modo copiar y pegar.";
@@ -2774,6 +2789,26 @@ $$(".enc").forEach(i=> i.addEventListener("input", e=>{ ajustes[i.dataset.k] = e
 $("#chkEscudo").onchange = e=>{ ajustes.escudo = e.target.checked; LS.set("ajustes", ajustes); };
 document.addEventListener("click", e=>{ const b = e.target.closest("#segPapel button, #dPapel button"); if(!b) return;
   ajustes.papel = b.dataset.p; LS.set("ajustes", ajustes); pintarPapel(); toast(b.dataset.p === "oficio" ? "Papel oficio" : "Papel carta"); });
+/* Perfil en Ajustes */
+const OPC_ASIG = ()=> ASIGNATURAS.concat(["Profesor/a jefe"]);
+function pintarPerfil(){ const n = $("#pfNom"), a = $("#pfAsig"); if(!n) return;
+  n.value = nombreProf(); a.innerHTML = OPC_ASIG().map(x=>`<option ${x===ASIG_PROF()?"selected":""}>${esc(x)}</option>`).join("");
+  n.onchange = ()=>{ const v = n.value.trim(); ajustes.enc4 = v ? `Profesor${/a$/i.test(v.split(" ")[0]) ? "a" : ""}: ${v}.` : ""; LS.set("ajustes", ajustes); const e4 = document.querySelector('.enc[data-k="enc4"]'); if(e4) e4.value = ajustes.enc4; toast("Guardado ✓"); };
+  a.onchange = ()=>{ ajustes.asig = a.value; LS.set("ajustes", ajustes); toast("Guardado ✓"); }; }
+function bienvenida(){
+  if(ajustes.perfilOk) return;
+  const d = document.createElement("div"); d.className = "bienv"; d.innerHTML = `<div class="bienv-c"><img src="escudo.png" alt="" onerror="this.remove()"><h2>Bienvenido/a a Fichas JP2</h2><p>Crea fichas, pruebas e instrumentos con el currículum, y usa herramientas para tus cursos. Primero, dos datos para tus documentos:</p>
+    <label class="campo"><span>Tu nombre y apellido</span><input class="inp" id="bvNom" autocomplete="name" placeholder="Ej: María González"></label>
+    <label class="campo"><span>Tu asignatura principal</span><select class="inp" id="bvAsig">${OPC_ASIG().map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>
+    <button class="btn pri full" id="bvOk">Empezar</button><p class="nota" style="margin:10px 0 0">Todo queda guardado en este teléfono. Lo puedes cambiar después en Ajustes.</p></div>`;
+  document.body.appendChild(d);
+  $("#bvOk").onclick = ()=>{ const v = $("#bvNom").value.trim(); if(!v){ toast("Escribe tu nombre"); $("#bvNom").focus(); return; }
+    ajustes.enc4 = `Profesor${/a$/i.test(v.split(" ")[0]) ? "a" : ""}: ${v}.`; ajustes.asig = $("#bvAsig").value; ajustes.perfilOk = true; LS.set("ajustes", ajustes);
+    if(ASIGNATURAS.includes(ajustes.asig) && $("#selAsig")){ $("#selAsig").value = ajustes.asig; $("#selAsig").dispatchEvent(new Event("change", {bubbles:true})); }
+    d.remove(); toast(`¡Listo, ${v.split(" ")[0]}! Para crear con IA, activa tu clave gratis en Ajustes.`, 4500); };
+}
+setTimeout(bienvenida, 400);
+
 /* Respaldo: un archivo con todo lo de la app (sin la clave de Gemini) */
 $("#btnRespaldo").onclick = ()=>{
   const aj = Object.assign({}, ajustes); delete aj.clave; delete aj.modelo;
@@ -2796,6 +2831,7 @@ $("#inpRestaurar").onchange = async e=>{
     if(r.kit){
       const dec = K.kit.decimas || {}; Object.entries(r.kit.decimas||{}).forEach(([c, porAl])=>{ dec[c] = dec[c] || {}; Object.entries(porAl||{}).forEach(([al, l])=>{ if(!dec[c][al] || (l||[]).length > dec[c][al].length) dec[c][al] = l; }); });
       K.kit.decimas = dec; K.kit.planos = Object.assign({}, r.kit.planos||{}, K.kit.planos||{});
+      K.kit.rostersLocal = Object.assign({}, r.kit.rostersLocal||{}, K.kit.rostersLocal||{});
     }
     LS.set("kit", K.kit);
   }
@@ -3095,6 +3131,7 @@ async function bajarKit(){
     Object.entries(K.kit.decimas || {}).forEach(([cid, porAl])=>{ dec[cid] = dec[cid] || {}; Object.entries(porAl||{}).forEach(([al, l])=>{ if(!dec[cid][al] || (l||[]).length > dec[cid][al].length) dec[cid][al] = l; }); });
     K.kit.decimas = dec;
     K.kit.planos = Object.assign({}, n.planos || {}, K.kit.planos || {});
+    K.kit.rostersLocal = Object.assign({}, n.rostersLocal || {}, K.kit.rostersLocal || {});
     // fichas: se juntan las del teléfono y las de la nube; gana la más reciente
     const mapa = {}; (n.fichas||[]).concat(fichas).forEach(f=>{ if(f && f.id && (!mapa[f.id] || (f.actualizada||0) > (mapa[f.id].actualizada||0))) mapa[f.id] = f; });
     const borradas = new Set([...(n.borradas || []), ...(K.kit.borradas || [])]);
@@ -3132,7 +3169,7 @@ guardarFicha = function(){ _guardarFichaOriginal(); if(K.user) subirKitPronto();
 /* ---------- Bloques de interfaz comunes ---------- */
 function loginHTML(){
   return `<div class="login-k"><b>Entra con tu cuenta de Evaluaciones EF</b><p class="nota" style="margin:4px 0 10px">Así esta herramienta usa las listas de tus cursos. Es la misma cuenta y contraseña.</p>
-    <label class="campo"><span>Correo</span><input class="inp" id="kCorreo" type="email" autocomplete="username" value="${esc(LS.get("correoK","sanhueza88@hotmail.com"))}"></label>
+    <label class="campo"><span>Correo</span><input class="inp" id="kCorreo" type="email" autocomplete="username" value="${esc(LS.get("correoK",""))}"></label>
     <label class="campo"><span>Contraseña</span><input class="inp" id="kClave" type="password" autocomplete="current-password"></label>
     <button class="btn pri full" id="kEntrar">Entrar</button><p class="nota" id="kErr" style="color:var(--mal)"></p></div>`;
 }
@@ -3150,24 +3187,62 @@ function activarCursos(alCambiar){
   const c = $("#kCursos"); if(!c) return;
   c.onclick = e=>{ const b = e.target.closest("button"); if(!b) return; K.curso = b.dataset.c; LS.set("cursoK", K.curso); $$("#kCursos button").forEach(x=>x.classList.toggle("on", x===b)); alCambiar(); };
 }
-const nomina = (id=K.curso)=> K.rosters[id] || [];
+const rostersLocales = ()=> (K.kit.rostersLocal = K.kit.rostersLocal || {});
+const nomina = (id=K.curso)=> (K.rosters[id] && K.rosters[id].length ? K.rosters[id] : rostersLocales()[id]) || [];
+const hayNominas = ()=> Object.keys(K.rosters).length > 0 || Object.values(rostersLocales()).some(l=> (l||[]).length);
 /* Para herramientas que necesitan alumnos: pide sesión si aún no hay nóminas */
 function necesitaNominas(cont, pintar){
-  if(Object.keys(K.rosters).length > 0 || K.user) return true;
-  cont.innerHTML = loginHTML();
+  if(hayNominas() || K.user) return true;
+  cont.innerHTML = `<div class="card"><h2>Carga la lista de tu curso</h2><p class="nota" style="margin-top:0">Esta herramienta usa los nombres de tus estudiantes. Quedan guardados solo en este teléfono.</p>${cursosHTML()}<div id="edLista"></div></div>
+    <details class="card"><summary style="font-weight:800; color:var(--marino); cursor:pointer">¿Tienes cuenta de Evaluaciones EF?</summary><div style="margin-top:10px">${loginHTML()}</div></details>`;
+  activarCursos(()=> editorLista($("#edLista"), K.curso, ()=> pintar()));
+  editorLista($("#edLista"), K.curso, ()=> pintar());
   activarLogin(pintar);
   // si ya había sesión guardada, se carga sola y se vuelve a pintar
   conectar().then(()=>{ if(K.user && herrActual && $("#v-tool").classList.contains("on")) pintar(); }).catch(()=>{});
   return false;
 }
-function sinAlumnosHTML(){ return `<div class="aviso">El ${esc(nombreCurso(K.curso))} no tiene alumnos en Evaluaciones EF. Agrégalos allá (pestaña Curso) y vuelve. <a href="${URL_EVALEF}" target="_blank" rel="noopener">Abrir Evaluaciones EF ↗</a></div>`; }
+function sinAlumnosHTML(){ return `<div class="aviso">El ${esc(nombreCurso(K.curso))} aún no tiene lista de estudiantes. <a href="#" onclick="event.preventDefault(); abrirListas('${K.curso}')">Cargar la lista</a></div>`; }
+
+/* ---------- Listas de curso propias (para quien no usa Evaluaciones EF) ---------- */
+function editorLista(cont, cid, alGuardar){
+  const q = (x)=> cont.querySelector(x);
+  const desdeCuenta = (K.rosters[cid]||[]).length > 0, L = (rostersLocales()[cid] || []);
+  if(desdeCuenta){ cont.innerHTML = `<p class="nota">La lista del ${esc(nombreCurso(cid))} viene de tu cuenta de Evaluaciones EF (${K.rosters[cid].length} estudiantes).</p>`; return; }
+  cont.innerHTML = `<label class="campo"><span>Estudiantes del ${esc(nombreCurso(cid))} · uno por línea, en el orden del libro</span><textarea class="inp" id="elTxt" rows="9" placeholder="Pega aquí la lista. Ej:&#10;Ana Rojas Pérez&#10;Benjamín Soto Díaz">${esc(L.join("\n"))}</textarea></label>
+    <p class="nota" id="elCta" style="margin:-4px 0 8px">${L.length} estudiantes</p>
+    <div class="fila2"><button class="btn sec" id="elFoto" type="button">📷 Desde una foto</button><button class="btn pri" id="elOk" type="button">Guardar lista</button></div>
+    <input type="file" id="elInp" accept="image/*" style="display:none">`;
+  const limpiar = (t)=> t.split(/\n+/).map(x=> x.replace(/^\s*\d+[\.\)\-\s]+/, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  q("#elTxt").oninput = e=> q("#elCta").textContent = `${limpiar(e.target.value).length} estudiantes`;
+  q("#elOk").onclick = ()=>{ const v = limpiar(q("#elTxt").value); rostersLocales()[cid] = v; guardarKit(); toast(`Lista del ${nombreCurso(cid)} guardada: ${v.length} estudiantes ✓`, 3000); if(alGuardar) alGuardar(); };
+  q("#elFoto").onclick = ()=>{ if(!ajustes.clave){ toast("Para leer fotos activa «Crear automáticamente (gratis)» en Ajustes", 4000); return; } q("#elInp").click(); };
+  q("#elInp").onchange = async e=>{ const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+    cargando(true, "Leyendo la lista…", "Revisa los nombres antes de guardar");
+    try{ const foto = await reducirImagen(f, 1600);
+      const t = await llamarGemini(`Esta foto muestra una lista de estudiantes (nómina o libro de clases de un colegio chileno). Transcribe SOLO los nombres de los estudiantes, en el mismo orden en que aparecen, uno por elemento, tal como están escritos. No agregues, no repitas, no corrijas ni inventes nombres. Si un nombre no se lee, escríbelo con [?] donde no se distingue.
+Responde solo JSON: {"estudiantes":["..."]}`, foto, {temp:0});
+      const arr = (extraerJSON(t).estudiantes || []).map(String).map(x=> x.trim()).filter(Boolean);
+      if(!arr.length) throw new Error("No se encontraron nombres en la foto.");
+      q("#elTxt").value = arr.join("\n"); q("#elCta").textContent = `${arr.length} estudiantes · revisa y toca «Guardar lista»`; toast("Lista leída. Revisa los nombres marcados con [?]", 4000);
+    }catch(err){ toast(esErrorRed(err) ? SIN_RED : (err.message || "No se pudo leer la foto"), 4500); } finally{ cargando(false); } };
+}
+function abrirListas(cid){ if(cid) K.curso = cid; ir("ajustes"); setTimeout(()=>{ const c = $("#misListas"); if(c){ c.scrollIntoView({behavior:"smooth"}); pintarMisListas(); } }, 200); }
+function pintarMisListas(){
+  const c = $("#misListas"); if(!c) return;
+  const n = (cid)=> nomina(cid).length;
+  c.innerHTML = `<p class="nota" style="margin-top:0">Las herramientas con nómina (asistencia, grupos, planillas, corrector, resultados…) usan estas listas. Quedan en este teléfono y en tu respaldo.</p>
+    <div class="cursos" id="mlCursos">${CURSOS_K.map(([id,l])=>`<button data-c="${id}" class="${id===K.curso?"on":""}">${l}<small class="ml-n">${n(id) || "—"}</small></button>`).join("")}</div><div id="mlEd"></div>`;
+  $("#mlCursos").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; K.curso = b.dataset.c; LS.set("cursoK", K.curso); pintarMisListas(); };
+  editorLista($("#mlEd"), K.curso, ()=> pintarMisListas());
+}
 
 /* ---------- Archivos: PDF con el encabezado oficial ---------- */
 async function cargarPdfmake(){ await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts); }
 /* La letra del PDF no trae emojis: se quitan para que no salgan cuadritos */
 const sinEmoji = (t)=> String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, "");
 async function cabPDF(asig, derecha){
-  if(!asig) asig = "Educación Física y Salud";
+  if(!asig) asig = ASIG_PROF();
   let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
   const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, ajustes.enc4, asig ? asig.replace(/\.$/,"") + "." : ""].filter(x=>String(x||"").trim());
   const cols = [];
@@ -3183,7 +3258,7 @@ async function hacerPDF(def, nombre){
     // las hojas verticales usan el papel elegido en Ajustes; las horizontales (planos, diplomas) quedan en carta
     if(!def.pageSize) def.pageSize = def.pageOrientation === "landscape" ? "LETTER" : papelPDF();
     def = Object.assign({pageMargins:[40,34,40,40], defaultStyle:{font:"Roboto", fontSize:11, lineHeight:1.15},
-      info:{title:nombre, author:"Felipe Sanhueza Cárdenas", creator:"Colegio Juan Pablo Segundo", producer:"Colegio Juan Pablo Segundo"}}, def);
+      info:{title:nombre, author:nombreProf(), creator:"Colegio Juan Pablo Segundo", producer:"Colegio Juan Pablo Segundo"}}, def);
     const blob = await new Promise((res, rej)=>{ try{ pdfMake.createPdf(def).getBlob(b=>res(new Blob([b], {type:"application/pdf"}))); }catch(e){ rej(e); } });
     entregarArchivo(blob, nombre.replace(/[\\/:*?"<>|]+/g,"") + ".pdf");
   }catch(e){ toast(e.message || "No se pudo crear el PDF", 4000); }
@@ -3599,7 +3674,7 @@ HERR.decimas = (c)=>{
     $("#dCero").onclick = ()=>{ if(confirm(`¿Borrar todas las décimas del ${nombreCurso(K.curso)}?`)){ K.kit.decimas[K.curso] = {}; guardarKit(); pintar(); } };
     $("#decPdf").onclick = async ()=>{
       const body = [[{text:"N°", bold:true},{text:"Estudiante", bold:true},{text:"Décimas", bold:true},{text:"Detalle", bold:true}]].concat(al.map((n,i)=>[String(i+1), n, {text: tot(n) ? "+" + fmt1(tot(n)) : "", bold:true, color:"#1e6b49"}, {text:(d[n]||[]).map(x=>`+${fmt1(x.v)}${x.m?" "+sinEmoji(x.m):""} (${x.f})`).join("; "), fontSize:8}]));
-      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), {text:`Registro de décimas · ${nombreCurso(K.curso)}`, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,10]},
+      await hacerPDF({content:[await cabPDF(ASIG_PROF(), nombreCurso(K.curso)), {text:`Registro de décimas · ${nombreCurso(K.curso)}`, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,10]},
         {table:{headerRows:1, widths:[22,"*",50,"*"], body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r===0 ? "#e4f0f8" : null}, fontSize:10}]}, `Décimas ${nombreCurso(K.curso)}`);
     };
   };
@@ -3745,9 +3820,9 @@ function panelRedaccion(c, cfg){
       $("#rdDocPdf").onclick = ()=>{ const d = cfg.doc(); documentoPDF(d.titulo, d.asig, $("#rdTxt").value); }; }
     if(cfg.pdf) $("#rdPdf").onclick = async ()=>{
       const d = cfg.pdf(), firma = String(ajustes.enc4||"").replace(/^Profesor:\s*/i,"").replace(/\.$/,"");
-      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), tituloPDF(d.titulo), d.sub ? {text:d.sub, fontSize:10.5, color:"#444", alignment:"center", margin:[0,-4,0,14]} : "",
+      await hacerPDF({content:[await cabPDF(ASIG_PROF(), nombreCurso(K.curso)), tituloPDF(d.titulo), d.sub ? {text:d.sub, fontSize:10.5, color:"#444", alignment:"center", margin:[0,-4,0,14]} : "",
         {text:sinEmoji($("#rdTxt").value), fontSize:11.5, lineHeight:1.4, alignment:"justify"},
-        {stack:[{canvas:[{type:"line", x1:0, y1:0, x2:190, y2:0, lineWidth:0.8}]}, {text:firma, fontSize:10, margin:[0,4,0,0]}, {text:"Profesor de Educación Física y Salud", fontSize:9, color:"#555"}], width:200, margin:[300,60,0,0]}]}, d.nombre || d.titulo);
+        {stack:[{canvas:[{type:"line", x1:0, y1:0, x2:190, y2:0, lineWidth:0.8}]}, {text:firma, fontSize:10, margin:[0,4,0,0]}, {text:cargoProf(), fontSize:9, color:"#555"}], width:200, margin:[300,60,0,0]}]}, d.nombre || d.titulo);
     };
   };
   if(cfg.conCurso && !Object.keys(K.rosters).length){ conectar().catch(()=>{}); }
@@ -3763,9 +3838,9 @@ HERR.comunicacion = (c)=> panelRedaccion(c, {tit:"Nueva comunicación", archivo:
     <label class="campo"><span>¿Qué quieres comunicar?</span><textarea class="inp" id="rdMot" placeholder="Ej: El jueves 11 hay salida al gimnasio municipal, traer buzo, agua y colación saludable. Salimos 9:00 y volvemos 12:30."></textarea></label>
     <label class="campo"><span>Tono</span><select class="inp" id="rdTono"><option>Formal y cordial</option><option>Cercano</option><option>Breve y directo</option></select></label>`,
   prompt:()=>{ const m = v_("rdMot"); if(!m){ toast("Escribe qué quieres comunicar"); return null; }
-    return `Eres Felipe Sanhueza Cárdenas, profesor de Educación Física y Salud del Colegio Juan Pablo Segundo (Los Lagos, Chile). Redacta una comunicación escrita para: ${v_("rdPara")} del ${nombreCurso(K.curso)}.
+    return `Eres ${nombreProf() || "un profesor"}, ${cargoProf().toLowerCase()} del Colegio Juan Pablo Segundo (Los Lagos, Chile). Redacta una comunicación escrita para: ${v_("rdPara")} del ${nombreCurso(K.curso)}.
 Contenido a comunicar: ${m}
-Tono: ${v_("rdTono")}. Español de Chile, claro, respetuoso y sin errores. Incluye saludo, el mensaje ordenado (con fecha, hora, lugar o materiales si corresponde), una despedida y la firma "Felipe Sanhueza Cárdenas, Profesor de Educación Física y Salud". Máximo 180 palabras. No inventes datos que no estén en el contenido.`; }});
+Tono: ${v_("rdTono")}. Español de Chile, claro, respetuoso y sin errores. Incluye saludo, el mensaje ordenado (con fecha, hora, lugar o materiales si corresponde), una despedida y la firma "${[nombreProf(), cargoProf()].filter(Boolean).join(", ")}". Máximo 180 palabras. No inventes datos que no estén en el contenido.`; }});
 
 HERR.anotacion = (c)=> panelRedaccion(c, {tit:"Nueva anotación", archivo:"Instrucción anotación", conCurso:true, foto:"rdHecho",
   campos:(nom)=> selAlumno(nom) + `<label class="campo"><span>Tipo</span><select class="inp" id="rdTipo"><option>Positiva</option><option>Negativa</option><option>Observación</option></select></label>
@@ -3782,14 +3857,14 @@ HERR.leccionario = (c)=> panelRedaccion(c, {tit:"Nuevo leccionario", archivo:"In
     <label class="campo"><span>Lo que hicieron</span><textarea class="inp" id="rdAct" placeholder="Ej: calentamiento con juego de la pinta, circuito de saltos y desplazamientos, vuelta a la calma con estiramientos e hidratación."></textarea></label>
     <label class="campo"><span>Formato</span><select class="inp" id="rdForm"><option>Inicio, desarrollo y cierre</option><option>Un párrafo breve</option></select></label>`,
   prompt:()=>{ const a = v_("rdAct"); if(!a){ toast("Escribe lo que hicieron en la clase"); return null; }
-    return `Redacta el registro de leccionario (contenido de la clase para el libro de clases, Chile) de Educación Física y Salud, ${nombreCurso(K.curso)}, fecha ${v_("rdFecha")}.
+    return `Redacta el registro de leccionario (contenido de la clase para el libro de clases, Chile) de ${ASIG_PROF()}, ${nombreCurso(K.curso)}, fecha ${v_("rdFecha")}.
 Objetivo / OA: ${v_("rdOA") || "(deducir del desarrollo)"}
 Lo realizado: ${a}
 Formato: ${v_("rdForm") === "Un párrafo breve" ? "un párrafo de 40 a 70 palabras" : "tres líneas que comiencen con 'Inicio:', 'Desarrollo:' y 'Cierre:' (máximo 90 palabras en total)"}. Redacción en tercera persona o impersonal ("Se realiza…", "Los estudiantes…"), formal, sin inventar actividades que no estén en lo realizado.`; }});
 
 /* Generador de diplomas */
 HERR.diplomas = (c)=>{
-  const s = LS.get("diploma", {tit:"Diploma de reconocimiento", mot:"Por su destacada participación y espíritu deportivo en las clases de Educación Física y Salud.", firma2:"", cargo2:"Director(a)"});
+  const s = LS.get("diploma", {tit:"Diploma de reconocimiento", mot: ASIG_PROF() === "Educación Física y Salud" ? "Por su destacada participación y espíritu deportivo en las clases de Educación Física y Salud." : "Por su destacada participación, esfuerzo y compromiso en clases.", firma2:"", cargo2:"Director(a)"});
   const elegidos = new Set();
   const pintar = ()=>{
     const nom = nomina();
@@ -3811,7 +3886,7 @@ HERR.diplomas = (c)=>{
       let escudo = null, marca = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); marca = await escudoTenue(); }catch(e){} }
       const F = await fuentesDiploma(), TIT = F ? "Cinzel" : "Roboto", SER = F ? "Garamond" : "Roboto";
       const NAVY = "#123b52", ORO = "#b08d3c", GRIS = "#56646d";
-      const W = 792, H = 612, prof = String(ajustes.enc4||"Felipe Sanhueza Cárdenas").replace(/^Profesor:\s*/i,"").replace(/\.$/,"");
+      const W = 792, H = 612, prof = nombreProf();
       const tit = sinEmoji(s.tit).trim().toUpperCase(), tamTit = tit.length <= 22 ? 34 : tit.length <= 30 ? 28 : 23;
       const firma = (n, cargo)=>({width:"*", stack:[{canvas:[{type:"line", x1:25, y1:0, x2:205, y2:0, lineWidth:0.7, lineColor:"#6b7a83"}]},
         {text:n, font:SER, bold:true, fontSize:12.5, color:"#1d2a33", alignment:"center", margin:[0,5,0,0]}, {text:cargo, font:SER, fontSize:10.5, color:GRIS, alignment:"center"}], margin:[0,0,0,0]});
@@ -3837,7 +3912,7 @@ HERR.diplomas = (c)=>{
           {text:nom, font:SER, italics:true, fontSize:tamN, color:NAVY, alignment:"center"},
           {canvas:[{type:"line", x1:(W-100-340)/2, y1:2, x2:(W-100+340)/2, y2:2, lineWidth:0.6, lineColor:ORO}], margin:[0,0,0,12]},
           {text:sinEmoji(s.mot), font:SER, fontSize:15.5, lineHeight:1.25, color:"#1d2a33", alignment:"center", margin:[70,0,70,0]},
-          {columns: s.firma2 ? [firma(prof, "Profesor de Educación Física y Salud"), firma(s.firma2, s.cargo2)] : [{width:"*", text:""}, firma(prof, "Profesor de Educación Física y Salud"), {width:"*", text:""}],
+          {columns: s.firma2 ? [firma(prof, cargoProf()), firma(s.firma2, s.cargo2)] : [{width:"*", text:""}, firma(prof, cargoProf()), {width:"*", text:""}],
             absolutePosition:{x:50, y:H-142}},
           {text:$("#diFe").value, font:SER, italics:true, fontSize:11.5, color:GRIS, alignment:"center", absolutePosition:{x:0, y:H-72}}
         ], pageBreak: i ? "before" : undefined}; });
@@ -4101,7 +4176,7 @@ HERR.asistencia = (c)=>{
       const {filas, dias} = resumen(); if(!dias){ toast("No hay días registrados"); return; }
       const fechas = Object.keys(asisCurso()).filter(f=> !mes || f.startsWith(mes)).sort();
       const body = [["N°","Estudiante","Ausencias","% asistencia"].map(t=>({text:t, bold:true}))].concat(filas.map(({n,r},i)=>[String(i+1), n, r?String(r.aus):"—", {text:r?String(r.pct).replace(".",",")+"%":"—", bold:true, color: r && r.pct < 85 ? "#b3261e" : "#1e6b49"}]));
-      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), tituloPDF(`Asistencia · ${nombreCurso(K.curso)} · ${mes ? MESES[+mes.slice(5)-1] + " " + mes.slice(0,4) : "año " + hoyISO().slice(0,4)}`),
+      await hacerPDF({content:[await cabPDF(ASIG_PROF(), nombreCurso(K.curso)), tituloPDF(`Asistencia · ${nombreCurso(K.curso)} · ${mes ? MESES[+mes.slice(5)-1] + " " + mes.slice(0,4) : "año " + hoyISO().slice(0,4)}`),
         {text:`Días registrados (${dias}): ${fechas.map(fISO).join(", ")}`, fontSize:8.5, color:"#555", margin:[0,0,0,8]}, tablaPDF(body, [22,"*",60,80])]}, `Asistencia ${nombreCurso(K.curso)}`);
     };
   };
@@ -4233,7 +4308,7 @@ HERR.estaciones = (c)=>{
     {ej:"Lanzar al blanco", det:"Lanza la pelota al aro desde la línea.", dib:"lanzar"}]});
   const guardar = ()=> LS.set("estaciones", s);
   const pintar = ()=>{
-    const ef = !s.asig || s.asig === "Educación Física y Salud";
+    if(!s.asig) s.asig = ASIG_PROF(); const ef = s.asig === "Educación Física y Salud";
     c.innerHTML = `<div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="esA">${ASIGNATURAS.map(a=>`<option ${a===(s.asig || "Educación Física y Salud")?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       ${ef ? "" : `<p class="nota" style="margin:-4px 0 8px">Estaciones de aprendizaje: el curso rota en grupos por cada estación.</p>`}
       <label class="campo"><span>${ef ? "Nombre del circuito" : "Nombre de las estaciones"}</span><input class="inp" id="esT" value="${esc(s.tit)}"></label>
@@ -4293,7 +4368,7 @@ Responde solo JSON: {"titulo":"...","estaciones":[{"ejercicio":"nombre corto de 
 const MOMENTOS_ACT = {inicio:"Inicio / activación", juego:"Juego de aula", cooperativo:"Trabajo cooperativo", practica:"Práctica guiada", cierre:"Cierre / metacognición", salida:"Fuera de la sala"};
 const COL_ACT = {inicio:"#2563eb", juego:"#db2777", cooperativo:"#15803d", practica:"#7c3aed", cierre:"#ea580c", salida:"#0f766e"};
 HERR.actividades = (c)=>{
-  const B = Object.assign({asig:"Lenguaje y Comunicación", curso:"4° básico", oa:"", mom:"juego", n:5, extra:""}, LS.get("actB", {}));
+  const B = Object.assign({asig:ASIG_PROF(), curso:"4° básico", oa:"", mom:"juego", n:5, extra:""}, LS.get("actB", {}));
   const abiertos = new Set(), sel = new Set();
   const lista = ()=> kitLista("actividades");
   const pintar = async ()=>{
@@ -4597,7 +4672,7 @@ Responde solo JSON: {"apoderado":"nombre y parentesco si aparece, si no \"\"","c
     const leer = ()=>({id:(edit && edit.id) || "", fecha:$("#enF").value || hoyISO(), motivo:$("#enM").value, al:$("#enAl").value.trim(), apod:$("#enAp").value.trim(), notas:$("#enN").value.trim(), acuerdos:$("#enAc").value.trim(), acta:$("#enActa").value.trim()});
     $("#enIA").onclick = async ()=>{
       const d = leer(); if(!d.notas){ toast("Escribe primero lo conversado"); return; }
-      const p = `Redacta el acta de una entrevista entre el profesor de Educación Física y Salud Felipe Sanhueza Cárdenas (Colegio Juan Pablo Segundo, Los Lagos, Chile) y el apoderado/a ${d.apod || "(apoderado)"} del estudiante ${d.al || "(estudiante)"} del ${nombreCurso(K.curso)}, el ${fISO(d.fecha)}. Motivo: ${d.motivo}.
+      const p = `Redacta el acta de una entrevista entre ${(cargoProf() + " " + nombreProf()).trim().replace(/^Profesor\/a/, "el/la profesor/a")} (Colegio Juan Pablo Segundo, Los Lagos, Chile) y el apoderado/a ${d.apod || "(apoderado)"} del estudiante ${d.al || "(estudiante)"} del ${nombreCurso(K.curso)}, el ${fISO(d.fecha)}. Motivo: ${d.motivo}.
 Apuntes del profesor: ${d.notas}
 Acuerdos: ${d.acuerdos || "(no se registraron)"}
 Formato: un párrafo "Desarrollo:" (objetivo, en tercera persona, sin juicios ni diagnósticos, 50 a 110 palabras) y luego "Acuerdos:" como lista con guiones. No inventes nada que no esté en los apuntes. Español de Chile formal. Entrega solo el texto.`;
@@ -4616,7 +4691,7 @@ Formato: un párrafo "Desarrollo:" (objetivo, en tercera persona, sin juicios ni
       const x = lista().find(y=>y.id === b.dataset.pdf); if(!x) return;
       const dato = (k, v)=> [{text:k, bold:true}, v || "—"];
       const firma = (t)=>({stack:[{canvas:[{type:"line", x1:0, y1:0, x2:180, y2:0, lineWidth:0.8}]}, {text:t, fontSize:10, margin:[0,4,0,0]}], width:"*", alignment:"center"});
-      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(x.curso)), tituloPDF("Registro de entrevista con apoderado/a"),
+      await hacerPDF({content:[await cabPDF(ASIG_PROF(), nombreCurso(x.curso)), tituloPDF("Registro de entrevista con apoderado/a"),
         {table:{widths:[110,"*"], body:[dato("Fecha", `${diaSem(x.fecha)} ${fISO(x.fecha)}`), dato("Estudiante", `${x.al} · ${nombreCurso(x.curso)}`), dato("Apoderado/a", x.apod), dato("Motivo", x.motivo), dato("Profesor", String(ajustes.enc4||"").replace(/^Profesor:\s*/i,"").replace(/\.$/,""))]},
           layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r,n,ci)=> ci===0 ? "#eef5fa" : null, paddingTop:()=>5, paddingBottom:()=>5}, fontSize:10.5, margin:[0,0,0,14]},
         {text: sinEmoji(x.acta || `Desarrollo: ${x.notas}\n\nAcuerdos: ${x.acuerdos}`), fontSize:11, lineHeight:1.35},
@@ -4647,9 +4722,9 @@ const FRASES_INF = {
 const frasesInf = (asig, k)=> FRASES_INF.comun[k].concat((FRASES_INF[asig]||{})[k] || []);
 const chipsHTML = (id, arr, on=[])=> `<div class="chips sel" id="${id}">${arr.map(t=>`<button type="button" class="${on.includes(t)?"on":""}">${esc(t)}</button>`).join("")}</div>`;
 const chipsSel = (id)=> $$("#" + id + " button.on").map(b=>b.textContent);
-const asigInf = ()=> v_("inAsig") || LS.get("inAsig", "Educación Física y Salud");
+const asigInf = ()=> v_("inAsig") || LS.get("inAsig", ASIG_PROF());
 HERR.informe = (c)=> panelRedaccion(c, {tit:"Nuevo informe", archivo:"Instrucción informe al hogar", conCurso:true,
-  campos:(nom)=>{ const a = LS.get("inAsig", "Educación Física y Salud");
+  campos:(nom)=>{ const a = LS.get("inAsig", ASIG_PROF());
     return `<label class="campo"><span>Asignatura</span><select class="inp" id="inAsig">${Object.keys(CURR_ARCH).concat(JEFE_INF).map(x=>`<option ${x===a?"selected":""}>${esc(x)}</option>`).join("")}</select></label>` +
     selAlumno(nom) + `<label class="campo"><span>Desempeño general</span><select class="inp" id="inDes"><option>Destacado</option><option selected>Adecuado</option><option>En desarrollo</option><option>Requiere apoyo</option></select></label>
     <div class="campo"><span>Fortalezas</span><div id="inFz">${chipsHTML("inF", frasesInf(a, "f"))}</div></div>
@@ -4828,7 +4903,7 @@ HERR.transcribir = (c)=>{
       try{
         const txt = await transcribirFotos(fotos.map(f=>f.file), $("#tfModo").value, (i,n)=> n > 1 && cargando(true, `Transcribiendo página ${i} de ${n}…`, ""));
         const primera = bloquesDeTexto(txt).find(b=> b.t === "h" || b.t === "p");
-        doc = {id:"tr" + uid(), t:Date.now(), tit: primera && primera.txt.length < 80 ? primera.txt.replace(/\*\*/g,"") : "", asig:"Educación Física y Salud", txt};
+        doc = {id:"tr" + uid(), t:Date.now(), tit: primera && primera.txt.length < 80 ? primera.txt.replace(/\*\*/g,"") : "", asig:ASIG_PROF(), txt};
         lista().push(doc); guardarKit(); fotos = []; pintar(); $("#tfDoc").scrollIntoView({behavior:"smooth"}); toast("Listo. Revisa el texto antes de descargar.", 3500);
       }catch(e){ toast(e.message, 4500); } finally{ cargando(false); }
     };
@@ -4851,7 +4926,7 @@ HERR.transcribir = (c)=>{
    médicas, implementos, bitácora con fotos, libreto de actos y exportar notas
    ===================================================================== */
 const kitLista = (k)=> (K.kit[k] = K.kit[k] || []);
-const nombreProf = ()=> String(ajustes.enc4||"Felipe Sanhueza Cárdenas").replace(/^Profesor:\s*/i,"").replace(/\.$/,"");
+const nombreProf = ()=> String(ajustes.enc4||"").replace(/^Profesor(a)?:\s*/i,"").replace(/\.$/,"");
 const selAl = (id, nom, val="")=> nom.length ? `<select class="inp" id="${id}"><option value="">— Elegir —</option>${nom.map(n=>`<option ${n===val?"selected":""}>${esc(n)}</option>`).join("")}</select>` : `<input class="inp" id="${id}" value="${esc(val)}" placeholder="Nombre del estudiante">`;
 const fechaLarga = (iso)=>{ const d = new Date(iso + "T12:00"); return `${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; };
 const sumarDias = (iso, n)=>{ const d = new Date(iso + "T12:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); };
@@ -4965,13 +5040,13 @@ Estudiante: ${d.al || "el estudiante"} (${nombreCurso(K.curso)}). Fecha y hora: 
       guardarKit(); edit = null; toast("Accidente registrado ✓"); pintar(); };
     c.querySelectorAll("[data-ed]").forEach(x=> x.onclick = ()=>{ edit = Object.assign({}, kitLista("accidentes").find(y=>y.id === x.dataset.ed)); pintar(); window.scrollTo({top:0, behavior:"smooth"}); });
     c.querySelectorAll("[data-wa]").forEach(b=> b.onclick = async ()=>{ const x = kitLista("accidentes").find(y=>y.id === b.dataset.wa);
-      const t = `Estimado/a apoderado/a:\nLe informo que hoy ${fISO(x.fecha)}, a las ${x.hora}, ${x.al} tuvo un accidente en ${x.lugar.toLowerCase()} durante ${x.act || "la jornada"}. ${x.les ? "Presenta " + x.les.charAt(0).toLowerCase() + x.les.slice(1) + "." : ""} ${x.at ? "Se le brindó la siguiente atención: " + x.at + "." : ""}\nEl colegio cuenta con el Seguro Escolar; si lo lleva a un centro de salud público, solicite en el colegio la Declaración Individual de Accidente Escolar.\nSaludos cordiales,\n${nombreProf()}\nProfesor de Educación Física y Salud`;
+      const t = `Estimado/a apoderado/a:\nLe informo que hoy ${fISO(x.fecha)}, a las ${x.hora}, ${x.al} tuvo un accidente en ${x.lugar.toLowerCase()} durante ${x.act || "la jornada"}. ${x.les ? "Presenta " + x.les.charAt(0).toLowerCase() + x.les.slice(1) + "." : ""} ${x.at ? "Se le brindó la siguiente atención: " + x.at + "." : ""}\nEl colegio cuenta con el Seguro Escolar; si lo lleva a un centro de salud público, solicite en el colegio la Declaración Individual de Accidente Escolar.\nSaludos cordiales,\n${nombreProf()}\n${cargoProf()}`;
       if(navigator.share){ try{ await navigator.share({text:t}); return; }catch(e){ if(e.name === "AbortError") return; } }
       toast(await copiar(t) ? "Aviso copiado: pégalo en WhatsApp" : "No se pudo copiar"); });
     c.querySelectorAll("[data-pdf]").forEach(b=> b.onclick = async ()=>{ const x = kitLista("accidentes").find(y=>y.id === b.dataset.pdf);
       const fila = (k, v)=> [{text:k, bold:true}, v || " "], tabla = (rows)=>({table:{widths:[150,"*"], body:rows}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#aaa", vLineColor:()=>"#aaa", fillColor:(r,n,ci)=> ci===0 ? "#eef5fa" : null, paddingTop:()=>5, paddingBottom:()=>5}, fontSize:10.5, margin:[0,0,0,10]});
       const sec = (t)=>({text:t, bold:true, color:"#0f3a52", fontSize:11.5, margin:[0,4,0,5]});
-      await hacerPDF({content:[await cabPDF("Educación Física y Salud", nombreCurso(x.curso)), tituloPDF("Registro de accidente escolar"),
+      await hacerPDF({content:[await cabPDF(ASIG_PROF(), nombreCurso(x.curso)), tituloPDF("Registro de accidente escolar"),
         sec("A. Establecimiento"), tabla([fila("Nombre", "Colegio Juan Pablo Segundo"), fila("RBD", "31021"), fila("Dirección", "Balmaceda Sur 335, Los Lagos, Región de Los Ríos")]),
         sec("B. Estudiante"), tabla([fila("Nombre", x.al), fila("Curso", nombreCurso(x.curso)), fila("RUT", ""), fila("Fecha de nacimiento", ""), fila("Domicilio", "")]),
         sec("C. Accidente"), tabla([fila("Fecha y hora", `${diaSem(x.fecha)} ${fISO(x.fecha)}, ${x.hora} h`), fila("Tipo", /trayecto/i.test(x.lugar) ? "De trayecto" : "En el establecimiento"), fila("Lugar", x.lugar), fila("Actividad", x.act), fila("Circunstancias", sinEmoji(x.desc)), fila("Lesión o zona afectada", x.les), fila("Atención entregada", x.at), fila("Derivación", x.der), fila("Aviso al apoderado", x.av), fila("Testigos", x.tes)]),
@@ -5023,13 +5098,13 @@ HERR.autorizaciones = (c)=>{
       if(navigator.share){ try{ await navigator.share({text:t}); return; }catch(e){ if(e.name === "AbortError") return; } }
       toast(await copiar(t) ? "Mensaje copiado" : "No se pudo copiar"); };
     const pdf = async (nombres)=>{
-      const cab = await cabPDF("Educación Física y Salud", nombreCurso(a.curso));
+      const cab = await cabPDF(ASIG_PROF(), nombreCurso(a.curso));
       const hoja = (n, i)=>({stack:[JSON.parse(JSON.stringify(cab)), tituloPDF("Autorización · " + sinEmoji(a.act)),
         {text:"Estimado/a apoderado/a:", margin:[0,0,0,6]},
         {text:`Junto con saludar, informo que el ${nombreCurso(a.curso)} participará en la actividad "${sinEmoji(a.act)}", el ${fechaLarga(a.fecha)} de ${a.fecha.slice(0,4)}${a.lugar ? ", en " + sinEmoji(a.lugar) : ""}. La salida será a las ${a.sal} h y el regreso aproximado a las ${a.reg} h${a.tras ? ". Traslado: " + sinEmoji(a.tras) : ""}.`, lineHeight:1.3, alignment:"justify"},
         a.mat ? {text:[{text:"Deben traer: ", bold:true}, sinEmoji(a.mat)], margin:[0,8,0,0]} : "",
         {text:`Para participar es necesario devolver la colilla firmada a más tardar el ${fISO(a.limite)}.`, margin:[0,8,0,0]},
-        {text:"Saludos cordiales,", margin:[0,12,0,0]}, {text:nombreProf(), bold:true}, {text:"Profesor de Educación Física y Salud", fontSize:9.5, color:"#555"},
+        {text:"Saludos cordiales,", margin:[0,12,0,0]}, {text:nombreProf(), bold:true}, {text:cargoProf(), fontSize:9.5, color:"#555"},
         {canvas:[{type:"line", x1:0, y1:0, x2:532, y2:0, lineWidth:0.8, dash:{length:5, space:4}}], margin:[0,26,0,2]},
         {text:"Recortar y devolver al profesor", fontSize:8.5, color:"#777", alignment:"center", margin:[0,0,0,14]},
         {text:`AUTORIZACIÓN · ${sinEmoji(a.act).toUpperCase()} · ${fISO(a.fecha)}`, bold:true, fontSize:11, color:"#0f3a52", margin:[0,0,0,10]},
@@ -5132,7 +5207,7 @@ HERR.bitacora = (c)=>{
       kitLista("bitacora").push({id, t:Date.now(), curso:K.curso, fecha:v_("biF") || hoyISO(), oa:v_("biOA"), obj, nota:v_("biN"), fotos}); guardarKit(); nuevas = []; mes = (v_("biF") || hoyISO()).slice(0,7); bo = {fecha:hoyISO(), oa:"", obj:"", nota:""}; toast("Clase guardada ✓"); pintar(); };
     c.querySelectorAll(".bi-cab [data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar este registro y sus fotos?")){ const x = kitLista("bitacora").find(y=>y.id === b.dataset.b); (x.fotos||[]).forEach(fotoBorrar); borrarDelKit("bitacora", x.id); pintar(); } });
     if($("#biPdf")) $("#biPdf").onclick = async ()=>{
-      const content = [await cabPDF("Educación Física y Salud", nombreCurso(K.curso)), tituloPDF(`Bitácora de clases · ${nombreCurso(K.curso)} · ${MESES[+mes.slice(5)-1]} ${mes.slice(0,4)}`)];
+      const content = [await cabPDF(ASIG_PROF(), nombreCurso(K.curso)), tituloPDF(`Bitácora de clases · ${nombreCurso(K.curso)} · ${MESES[+mes.slice(5)-1]} ${mes.slice(0,4)}`)];
       for(const x of lista.slice().reverse()){
         const imgs = []; for(const id of (x.fotos||[])){ const u = await fotoLeer(id); if(u) imgs.push(u); }
         content.push({stack:[{text:[{text:`${diaSem(x.fecha)} ${fISO(x.fecha)}`, bold:true, color:"#0f3a52"}, x.oa ? `  ·  ${sinEmoji(x.oa)}` : ""], fontSize:11.5},
@@ -5233,7 +5308,7 @@ function evidenciasCob(asig, nivel){
     const filas = Object.values(pr.res||{}).filter(r=> r && r.r); let logro = null;
     if(filas.length){ const tot = filas.length * pr.n, ok = filas.reduce((s,r)=> s + pr.pauta.filter((p,i)=> r.r[i] === p).length, 0); logro = Math.round(ok * 100 / tot); }
     new Set(numsOA(pr.oa)).forEach(n=> add(n, {k:"corregida", t:pr.nom + (filas.length ? ` · ${filas.length} hojas` : ""), f:pr.t, ev:filas.length > 0, logro})); });
-  if(asig === "Educación Física y Salud") (K.kit.bitacora||[]).forEach(b=>{ if(nivelDeCurso(nombreCurso(b.curso)) !== nivel) return; new Set(numsOA(b.oa)).forEach(n=> add(n, {k:"clase", t:"Clase del " + fISO(b.fecha).slice(0,5) + (b.obj ? " · " + b.obj : ""), f:new Date(b.fecha + "T12:00").getTime()})); });
+  if(asig === ASIG_PROF()) (K.kit.bitacora||[]).forEach(b=>{ if(nivelDeCurso(nombreCurso(b.curso)) !== nivel) return; new Set(numsOA(b.oa)).forEach(n=> add(n, {k:"clase", t:"Clase del " + fISO(b.fecha).slice(0,5) + (b.obj ? " · " + b.obj : ""), f:new Date(b.fecha + "T12:00").getTime()})); });
   (K.kit.cobertura||[]).forEach(m=>{ if(m.asig !== asig || m.nivel !== nivel) return; add(numOA(m.c), {k:"marca", t: m.est === "eval" ? "Marcado como evaluado" : "Marcado como trabajado", f:m.t, ev:m.est === "eval", manual:m.est}); });
   return ev;
 }
@@ -5241,7 +5316,7 @@ const ICO_EV = {ficha:"file-text", prueba:"clipboard-check", pregunta:"layout-gr
 const NOM_EV = {ficha:["ficha o guía","fichas y guías"], prueba:["prueba","pruebas"], pregunta:["pregunta","preguntas"], instrumento:["instrumento","instrumentos"], actividad:["actividad","actividades"], corregida:["corregida","corregidas"], clase:["clase","clases"], marca:["marca","marcas"]};
 const nomEv = (k, n)=> `${n} ${NOM_EV[k][n === 1 ? 0 : 1]}`;
 function pintarCobertura(c){
-  const B = Object.assign({asig:"Educación Física y Salud", curso:nombreCurso(K.curso), fil:""}, LS.get("cobB", {}));
+  const B = Object.assign({asig:ASIG_PROF(), curso:nombreCurso(K.curso), fil:""}, LS.get("cobB", {}));
   const abiertos = new Set(), varios = new Set(); let modoV = false;
   const pintar = async ()=>{
     const nivel = nivelDeCurso(B.curso);
@@ -5589,7 +5664,7 @@ async function abrirGuia(id, mantener){
     const resumen = g.sec.map(s=> `## ${s.t}\n` + s.b.map(b=> b.k === "p" || b.k === "clave" || b.k === "ojo" ? b.x : b.k === "lista" ? b.x.map(x=>"- " + x).join("\n") : b.k === "tabla" ? b.filas.map(f=>"- " + f.join(": ")).join("\n") : b.k === "frases" ? b.x.map(f=>`- En vez de ${f[0]}, prueba con ${f[1]}`).join("\n") : b.k === "pasos" ? b.x.map((f,i)=>`${i+1}. ${f[0]}: ${f[1]}`).join("\n") : b.k === "caso" ? `Caso: ${b.t}. ${b.x}` : b.k === "dato" || b.k === "ef" ? b.x : "").filter(Boolean).join("\n")).join("\n\n");
     cargando(true, "Armando tu plan…", "");
     try{
-      const t = await llamarGemini(`Eres un asesor pedagógico con experiencia en colegios de Chile. Un profesor de Educación Física y Salud (también puede tener jefatura) leyó la guía "${g.tit}" y quiere aplicarla.
+      const t = await llamarGemini(`Eres un asesor pedagógico con experiencia en colegios de Chile. Un profesor de ${ASIG_PROF()} (también puede tener jefatura) leyó la guía "${g.tit}" y quiere aplicarla.
 Curso: ${v_("gaCurso")}. Su situación: ${sit}
 Contenido de la guía:
 ${resumen.slice(0, 9000)}
@@ -5767,7 +5842,7 @@ function respuestaBanco(x){
 }
 const TIPOS_IA_BANCO = {seleccion:"Selección múltiple", vf:"Verdadero o falso", completar:"Completar", abierta:"Desarrollo"};
 HERR.banco = (c)=>{
-  const B = Object.assign({asig:"Educación Física y Salud", curso:"6° básico", oa:"", n:10, tipos:["seleccion","vf","completar","abierta"]}, LS.get("bancoB", {}));
+  const B = Object.assign({asig:ASIG_PROF(), curso:"6° básico", oa:"", n:10, tipos:["seleccion","vf","completar","abierta"]}, LS.get("bancoB", {}));
   const F = {asig:"", curso:"", oa:"", tipo:"", q:""}, sel = new Map();
   let pest = "crear", recien = new Set();
   const guardarB = ()=> LS.set("bancoB", {asig:B.asig, curso:B.curso, oa:B.oa, n:B.n, tipos:B.tipos});
@@ -5925,7 +6000,7 @@ function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justific
 const maxIns = (r)=>{ const T = tipoIns(r); return r.crit.length * T.pts[0]; };
 HERR.rubrica = (c)=>{
   let r = null; // instrumento en edición
-  const B = Object.assign({asig:"Educación Física y Salud", curso:"6° básico", oa:"", oas:[], tarea:"", tipo:"rubrica", n:4}, LS.get("insB", {}), {ind:new Set(), act:new Set()});
+  const B = Object.assign({asig:ASIG_PROF(), curso:"6° básico", oa:"", oas:[], tarea:"", tipo:"rubrica", n:4}, LS.get("insB", {}), {ind:new Set(), act:new Set()});
   if(!(B.oas||[]).length && B.oa) B.oas = [B.oa];
   const guardarB = ()=> LS.set("insB", {asig:B.asig, curso:B.curso, tipo:B.tipo, n:B.n, oas:B.oas});
   const lista = ()=> kitLista("rubricas");
