@@ -403,6 +403,24 @@ body.editando .editando-bar{display:flex}
 .oa-multi button{min-height:42px; border-radius:11px; border:1.5px solid var(--line); background:#fff; font-weight:800; font-size:13.5px; color:var(--marino); padding:0 2px}
 .oa-multi button.on{background:var(--marino); border-color:var(--marino); color:#fff}
 .oa-multi-t{list-style:none; margin:8px 0 6px; padding:0; display:grid; gap:6px} .oa-multi-t li{font-size:13px; line-height:1.4; color:#33454f; background:var(--surface-2); border-radius:10px; padding:7px 10px; text-align:justify} .oa-multi-t b{color:var(--marino)}
+.cur-seg button{font-size:13.5px; padding:0 4px}
+.rs-hero .rs-big small{display:block; font-size:13px; font-weight:700; color:var(--soft)} .rs-big b{display:block; font-size:52px; font-weight:900; letter-spacing:-2px; line-height:1.05}
+.rs-barra{display:block; height:10px; border-radius:10px; background:#e3e9ee; overflow:hidden; margin:6px 0 12px} .rs-barra > i{display:block; height:100%; border-radius:10px}
+.rs-kpis{display:grid; grid-template-columns:1fr 1fr; gap:8px} .rs-kpis > div{background:var(--surface-2); border-radius:14px; padding:10px 12px; font-size:13px; color:var(--soft); font-weight:700} .rs-kpis b{display:block; font-size:26px; color:var(--marino)} .rs-kpis small{display:block; font-weight:500; font-size:12px}
+.rs-tabla{overflow-x:auto} .rs-tabla table{width:100%; border-collapse:separate; border-spacing:4px} .rs-tabla th{font-size:12px; color:var(--soft); font-weight:800; text-align:center} .rs-tabla td:first-child{font-weight:800; color:var(--marino); font-size:14px; white-space:nowrap}
+.rs-tabla td button{width:100%; min-width:58px; min-height:40px; border-radius:10px; border:0; background:color-mix(in srgb, var(--c) 14%, #fff); color:var(--c); font-weight:900; font-size:15px} .rs-tabla td button.on{background:var(--c); color:#fff} .rs-tabla td.vac{text-align:center; color:#c3ccd3}
+.rs-ley{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center} .rs-ley span{display:inline-flex; align-items:center; gap:5px} .rs-ley span::before{content:""; width:10px; height:10px; border-radius:3px; background:var(--c)}
+.rs-evo{display:flex; align-items:flex-end; gap:8px; height:150px; padding-top:18px} .rs-evo > div{flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:4px} .rs-evo span{width:100%; max-width:42px; border-radius:8px 8px 3px 3px; position:relative} .rs-evo em{position:absolute; top:-17px; left:50%; transform:translateX(-50%); font-style:normal; font-size:11.5px; font-weight:800; color:var(--ink)} .rs-evo small{font-size:12px; color:var(--soft)}
+.rs-hab{margin-bottom:10px} .rs-hab > div{display:flex; justify-content:space-between; font-size:14px} .rs-hab span{font-weight:900} .rs-hab > i{display:block; height:8px; border-radius:8px; background:#e3e9ee; overflow:hidden; margin:4px 0 2px} .rs-hab > i > i{display:block; height:100%} .rs-hab small{color:var(--soft); font-size:12px}
+.rs-oa{border-left:5px solid var(--c); background:#fff; border:1.5px solid var(--line); border-left-width:5px; border-left-color:var(--c); border-radius:12px; padding:10px 12px; margin-top:8px}
+.rs-oa-c{display:flex; align-items:baseline; gap:8px} .rs-oa-c b{font-size:15px; color:var(--marino)} .rs-oa-c small{color:var(--soft); font-size:12.5px} .rs-oa-c span{margin-left:auto; font-weight:900; color:var(--c); font-size:16px}
+.rs-oa p{margin:4px 0 8px; font-size:13px; line-height:1.4; color:#33454f; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.rs-refb{border:0; background:#fff4e0; color:#8a5a00; font-weight:800; font-size:13px; border-radius:999px; padding:7px 12px; min-height:36px}
+.rs-qh .pasos li::before{background:var(--oro, #c99a2e)}
+.rs-al summary{font-size:14.5px; font-weight:800; color:var(--marino); padding:10px 0 6px; cursor:pointer} .rs-al summary small{background:#fdeee8; color:#c2410c; border-radius:999px; padding:1px 8px; font-size:12px}
+.rs-al > div{display:grid; grid-template-columns:1fr auto 48px; gap:8px; align-items:center; padding:7px 0; border-top:1px solid var(--line); font-size:14px} .rs-al > div small{color:var(--soft); font-size:12px} .rs-al > div b{text-align:right}
+.rs-cur{padding:8px 0; border-top:1px solid var(--line)} .rs-cur > div:first-child{display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px} .rs-cur small{color:var(--soft)}
+.rs-dots{display:flex; flex-wrap:wrap; gap:5px} .rs-dots i{width:14px; height:14px; border-radius:4px; border:1.5px solid #cfd8de; background:#fff}
 .cob-ck{width:22px; height:22px; border-radius:7px; border:2px solid #b7c4cd; background:#fff; flex:0 0 auto}
 .cob-oa.sel{background:#eef5fb; border-color:var(--marino)} .cob-oa.sel .cob-ck{background:var(--marino); border-color:var(--marino); box-shadow:inset 0 0 0 3px #fff}
 .cob-oa.modo-v .cob-ev{display:none}
@@ -1266,7 +1284,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.34.0";
+const VERSION_APP = "2.35.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2810,7 +2828,7 @@ function ir(v){
   $("#btnVolver").style.display = conVolver ? "grid" : "none";
   $("#topEscudo").style.display = conVolver ? "none" : "block";
   if(v === "tool") cerrarProy && $("#proy").classList.contains("on") && cerrarProy();
-  if(v !== "ficha" && v !== "tool"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", herr:"Herramientas", guias:"Currículo", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {guias:"Cobertura de tus OA", crear:"Guías listas para la clase", mis:fichas.length + " guardadas", herr:"Todo lo que necesitas para tu clase", ajustes:"Clave, cuenta y encabezado"}[v]; }
+  if(v !== "ficha" && v !== "tool"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", herr:"Herramientas", guias:"Currículo", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {guias:"Cobertura y resultados", crear:"Guías listas para la clase", mis:fichas.length + " guardadas", herr:"Todo lo que necesitas para tu clase", ajustes:"Clave, cuenta y encabezado"}[v]; }
   vistaActual = v;
   if(v === "herr") pintarMomentos();
   if(v === "tool") pintarHerramienta();
@@ -5175,7 +5193,7 @@ const CAT_G = {
   tec:{n:"Tecnología e IA", c:"#0f3a52", ct:"#dbe6ee"}, ef:{n:"Educación Física", c:"#cf4a2c", ct:"#fbe3dd"}, bienestar:{n:"Bienestar docente", c:"#b83a72", ct:"#fbe2ee"}};
 const G = {indice:null, cache:{}, cat:"", q:"", abierta:null};
 /* ---------- Cobertura curricular: qué OA del año ya trabajaste y evaluaste ---------- */
-const segCurriculo = (v)=> `<div class="seg cur-seg"><button data-cv="cob" class="${v==="cob"?"on":""}">🎯 Cobertura</button><button data-cv="guias" class="${v==="guias"?"on":""}">📚 Guías para profes</button></div>`;
+const segCurriculo = (v)=> `<div class="seg cur-seg"><button data-cv="cob" class="${v==="cob"?"on":""}">🎯 Cobertura</button><button data-cv="res" class="${v==="res"?"on":""}">📊 Resultados</button><button data-cv="guias" class="${v==="guias"?"on":""}">📚 Guías</button></div>`;
 function activarSegCurriculo(){ $$("[data-cv]").forEach(b=> b.onclick = ()=>{ LS.set("curVista", b.dataset.cv); G.abierta = null; pintarGuias(); window.scrollTo({top:0}); }); }
 const numOA = (t)=>{ const m = String(t||"").match(/OA\s*0*(\d+)/i); return m ? +m[1] : null; };
 const numsOA = (t)=> Array.from(String(t||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> +m[1]);
@@ -5289,6 +5307,90 @@ function pintarCobertura(c){
   };
   pintar();
 }
+/* ---------- Panel de resultados: logro de las pruebas corregidas con la cámara ---------- */
+const colLogro = (v)=> v == null ? "#9aa9b4" : v >= 75 ? "#1e8a5f" : v >= 60 ? "#c98400" : "#d23f31";
+const MESES_C = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const prom_ = (a)=> a.length ? Math.round(a.reduce((x,y)=> x + y, 0) / a.length) : null;
+function datosResultados(F){
+  const filas = [];
+  (K.kit.corrector||[]).forEach(pr=>{ if(!pr.asig || !pr.res) return; const curso = nombreCurso(pr.curso);
+    Object.entries(pr.res).forEach(([al, r])=>{ if(!r || !r.r) return; const f = new Date(r.t || pr.t || Date.now()), m = f.getMonth();
+      if(F.per === "1" && m > 6) return; if(F.per === "2" && m < 7) return; if(F.asig && pr.asig !== F.asig) return;
+      const ok = pr.pauta.map((p,i)=> r.r[i] === p);
+      filas.push({pr, curso, asig:pr.asig, al, f, m, logro: Math.round(ok.filter(Boolean).length * 100 / pr.n), ok, oas:numsOA(pr.oa)}); }); });
+  return filas;
+}
+function pintarResultados(c){
+  const F = Object.assign({per:"", asig:"", foco:""}, LS.get("resB", {}));
+  const pintar = async ()=>{
+    const todas = datosResultados(F), filas = F.foco ? todas.filter(x=> x.curso + "|" + x.asig === F.foco) : todas;
+    const cab = segCurriculo("res") + `<div class="card"><div class="fila2"><label class="campo"><span>Periodo</span><select class="inp" id="rsP"><option value="">Todo el año</option><option value="1" ${F.per==="1"?"selected":""}>1° semestre</option><option value="2" ${F.per==="2"?"selected":""}>2° semestre</option></select></label>
+      <label class="campo"><span>Asignatura</span><select class="inp" id="rsA"><option value="">Todas</option>${ASIGNATURAS.map(a=>`<option ${a===F.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label></div></div>`;
+    if(!todas.length){ c.innerHTML = cab + `<div class="card rs-vacio"><h2>Aún no hay resultados</h2><p class="nota">El panel se arma solo con las pruebas que corriges con la cámara: logro por curso y asignatura, OA más débiles, habilidades y estudiantes por reforzar.</p><ol class="pasos"><li><span>Crea una prueba en Crear o en el Banco de preguntas.</span></li><li><span>Imprime las hojas de respuesta.</span></li><li><span>Corrígelas con la cámara en el Corrector.</span></li></ol><button class="btn pri full" id="rsIr">Ir al Corrector</button></div>`; activarSegCurriculo(); filtros(); $("#rsIr").onclick = ()=> abrirHerramienta("corrector"); return; }
+    // agregados
+    const general = prom_(filas.map(x=> x.logro)), porAl = {};
+    filas.forEach(x=>{ const k = x.curso + "|" + x.al; (porAl[k] = porAl[k] || {curso:x.curso, al:x.al, v:[], asigs:new Set()}).v.push(x.logro); porAl[k].asigs.add(x.asig); });
+    const alumnos = Object.values(porAl).map(a=> Object.assign(a, {p:prom_(a.v)})), bajos = alumnos.filter(a=> a.p < 60).sort((a,b)=> a.p - b.p);
+    const pruebas = new Set(filas.map(x=> x.pr.id));
+    const cursos = Array.from(new Set(todas.map(x=> x.curso))).sort((a,b)=> nivelDeCurso(a) - nivelDeCurso(b) || a.localeCompare(b)), asigs = Array.from(new Set(todas.map(x=> x.asig)));
+    const celda = (cu, as)=> prom_(todas.filter(x=> x.curso === cu && x.asig === as).map(x=> x.logro));
+    // evolución
+    const meses = Array.from(new Set(filas.map(x=> x.f.getFullYear() * 12 + x.m))).sort((a,b)=> a - b).slice(-10);
+    // habilidades
+    const hab = {}; filas.forEach(x=> (x.pr.habs||[]).forEach((h,i)=>{ if(!h) return; (hab[h] = hab[h] || []).push(x.ok[i] ? 100 : 0); }));
+    // OA
+    const oaA = {}; filas.forEach(x=> x.oas.forEach(n=>{ const k = `${x.curso}|${x.asig}|${n}`; (oaA[k] = oaA[k] || {curso:x.curso, asig:x.asig, n, v:[]}).v.push(x.logro); }));
+    const oaL = Object.values(oaA).map(o=> Object.assign(o, {p:prom_(o.v)})).sort((a,b)=> a.p - b.p);
+    // textos de los OA
+    const textos = {}; for(const as of new Set(oaL.map(o=> o.asig))){ try{ const d = await curriculo(as); Object.entries(d.niveles||{}).forEach(([nv, x])=> (x.oas||[]).forEach(o=> textos[`${as}|${nv}|${numOA(o.c)}`] = o)); }catch(e){} }
+    const oaObj = (o)=> textos[`${o.asig}|${nivelDeCurso(o.curso)}|${o.n}`];
+    // currículum evaluado
+    const pares = []; cursos.forEach(cu=> asigs.forEach(as=>{ if(todas.some(x=> x.curso === cu && x.asig === as)) pares.push({cu, as}); }));
+    const curEv = pares.map(({cu, as})=>{ const prog = Object.values(textos).filter(o=> o && o.k !== "actitud" && textos[`${as}|${nivelDeCurso(cu)}|${numOA(o.c)}`] === o);
+      const ev = {}; oaL.filter(o=> o.curso === cu && o.asig === as).forEach(o=> ev[o.n] = o.p); return {cu, as, prog, ev}; });
+    const filtro = F.foco ? F.foco.split("|") : null;
+    c.innerHTML = cab + `
+      <div class="card rs-hero"><div class="rs-big"><small>Logro general${filtro ? ` · ${esc(filtro[0])} · ${esc(filtro[1])}` : ""}</small><b style="color:${colLogro(general)}">${general}%</b><i class="rs-barra"><i style="width:${general}%; background:${colLogro(general)}"></i></i></div>
+        <div class="rs-kpis"><div><b style="color:${bajos.length ? "#c2410c" : "#1e8a5f"}">${Math.round(bajos.length * 100 / alumnos.length)}%</b>por reforzar<small>${bajos.length} de ${alumnos.length} estudiantes</small></div><div><b>${pruebas.size}</b>pruebas<small>${filas.length} hojas corregidas</small></div></div>
+        ${filtro ? `<button class="btn sec full" id="rsTodo" style="margin-top:10px">Ver todos los cursos</button>` : ""}</div>
+      ${(()=>{ const acc = []; const habL = Object.entries(hab).map(([h,v])=>({h, p:prom_(v)})).sort((a,b)=> a.p - b.p);
+        if(oaL[0] && oaL[0].p < 75) acc.push(`<b>Prioriza OA ${oaL[0].n}</b> en ${esc(oaL[0].curso)} · ${esc(abrevAsig(oaL[0].asig))}: logro ${oaL[0].p}%.`);
+        if(habL[0] && habL[0].p < 75) acc.push(`<b>Trabaja la habilidad «${esc(habL[0].h)}»</b>: es la más baja (${habL[0].p}%).`);
+        const cb = cursos.map(cu=>({cu, n:bajos.filter(a=> a.curso === cu).length})).sort((a,b)=> b.n - a.n)[0];
+        if(cb && cb.n) acc.push(`<b>Arma un grupo de refuerzo en ${esc(cb.cu)}</b>: ${cb.n} estudiante${cb.n===1?"":"s"} bajo 60%.`);
+        const sinEv = curEv.map(x=>({x, f:x.prog.length - Object.keys(x.ev).length})).sort((a,b)=> b.f - a.f)[0];
+        if(sinEv && sinEv.f > 0) acc.push(`<b>Evalúa más OA en ${esc(sinEv.x.cu)} · ${esc(abrevAsig(sinEv.x.as))}</b>: ${sinEv.f} sin resultados.`);
+        return acc.length ? `<div class="card rs-qh"><h2>Qué hacer ahora</h2><ol class="pasos">${acc.slice(0,3).map(t=>`<li><span>${t}</span></li>`).join("")}</ol></div>` : ""; })()}
+      <div class="card"><h2>Logro por curso y asignatura</h2><div class="rs-tabla"><table><thead><tr><th>Curso</th>${asigs.map(a=>`<th>${esc(abrevAsig(a))}</th>`).join("")}</tr></thead><tbody>${cursos.map(cu=>`<tr><td>${esc(cu.replace(" básico",""))}</td>${asigs.map(as=>{ const v = celda(cu, as); return v == null ? `<td class="vac">·</td>` : `<td><button data-foco="${esc(cu + "|" + as)}" class="${F.foco === cu + "|" + as ? "on" : ""}" style="--c:${colLogro(v)}">${v}%</button></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
+        <p class="nota rs-ley"><span style="--c:#1e8a5f">75% o más</span><span style="--c:#c98400">60 a 74%</span><span style="--c:#d23f31">bajo 60%</span> · Toca un valor para ver solo ese curso.</p></div>
+      ${meses.length > 1 ? `<div class="card"><h2>Evolución</h2><div class="rs-evo">${meses.map(k=>{ const v = prom_(filas.filter(x=> x.f.getFullYear() * 12 + x.m === k).map(x=> x.logro)); return `<div><span style="height:${Math.max(6, v)}%; background:${colLogro(v)}"><em>${v}%</em></span><small>${MESES_C[k % 12]}</small></div>`; }).join("")}</div></div>` : ""}
+      ${Object.keys(hab).length ? `<div class="card"><h2>Logro por habilidad</h2>${Object.entries(hab).map(([h,v])=>({h, p:prom_(v), n:v.length})).sort((a,b)=> a.p - b.p).map(x=>`<div class="rs-hab"><div><b>${esc(x.h)}</b><span style="color:${colLogro(x.p)}">${x.p}%</span></div><i><i style="width:${x.p}%; background:${colLogro(x.p)}"></i></i><small>${x.n} respuestas</small></div>`).join("")}</div>` : ""}
+      ${oaL.length ? `<div class="card"><h2>OA que más necesitan apoyo</h2>${oaL.slice(0, 5).map((o,k)=>{ const ob = oaObj(o); return `<div class="rs-oa" style="--c:${colLogro(o.p)}"><div class="rs-oa-c"><b>OA ${o.n}</b><small>${esc(o.curso)} · ${esc(abrevAsig(o.asig))}</small><span>${o.p}%</span></div>${ob ? `<p>${esc(ob.t)}</p>` : ""}${o.p < 75 && ob ? `<button class="rs-refb" data-ref="${k}">✨ Guía de refuerzo</button>` : ""}</div>`; }).join("")}</div>` : ""}
+      <div class="card"><h2>Estudiantes por reforzar</h2>${bajos.length ? `<p class="nota" style="margin-top:0">Promedio de logro bajo 60% en las pruebas corregidas.</p>${cursos.filter(cu=> bajos.some(a=> a.curso === cu)).map((cu,k)=>`<details class="rs-al" ${k === 0 ? "open" : ""}><summary>${esc(cu)} <small>${bajos.filter(a=> a.curso === cu).length}</small></summary>${bajos.filter(a=> a.curso === cu).map(a=>`<div><span>${esc(a.al)}</span><small>${a.v.length} prueba${a.v.length===1?"":"s"}</small><b style="color:${colLogro(a.p)}">${a.p}%</b></div>`).join("")}</details>`).join("")}` : `<p class="nota" style="margin:0">Nadie bajo 60%. 👏</p>`}</div>
+      <div class="card"><h2>Currículum evaluado</h2><p class="nota" style="margin-top:0">Cada punto es un OA del programa. Con color, los que ya tienen resultados.</p>${curEv.map(x=>`<div class="rs-cur"><div><b>${esc(x.cu)} · ${esc(abrevAsig(x.as))}</b><small>${Object.keys(x.ev).length} de ${x.prog.length} OA</small></div><div class="rs-dots">${x.prog.map(o=>{ const v = x.ev[numOA(o.c)]; return `<i title="${esc(o.c)}${v != null ? " · " + v + "%" : ""}" style="${v != null ? `background:${colLogro(v)}; border-color:${colLogro(v)}` : ""}"></i>`; }).join("")}</div></div>`).join("")}</div>
+      <button class="btn pri full" id="rsPdf">🖨️ Informe para UTP y Dirección</button>`;
+    activarSegCurriculo(); filtros();
+    $$("[data-foco]").forEach(b=> b.onclick = ()=>{ F.foco = F.foco === b.dataset.foco ? "" : b.dataset.foco; LS.set("resB", F); pintar().then(()=> window.scrollTo({top:0, behavior:"smooth"})); });
+    if($("#rsTodo")) $("#rsTodo").onclick = ()=>{ F.foco = ""; LS.set("resB", F); pintar(); };
+    $$("[data-ref]").forEach(b=> b.onclick = ()=>{ const o = oaL[+b.dataset.ref], ob = oaObj(o); irConOA("ficha", o.asig, o.curso, ob); });
+    $("#rsPdf").onclick = async ()=>{
+      const NAVY = "#0f3a52", T = (t, extra)=> Object.assign({text:t, fontSize:12.5, bold:true, color:NAVY, margin:[0,10,0,5]}, extra || {});
+      const lin = {hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4};
+      const content = [await cabPDF(F.asig || "Todas las asignaturas", ""), {text:"Informe de resultados de aprendizaje", fontSize:16, bold:true, color:NAVY, alignment:"center"},
+        {text:`${F.per ? F.per + "° semestre" : "Año completo"}${F.asig ? " · " + F.asig : ""}${filtro ? " · " + filtro.join(" · ") : ""} · ${new Date().toLocaleDateString("es-CL")}`, alignment:"center", color:"#666", fontSize:10, margin:[0,2,0,8]},
+        {text:`Logro general ${general}%. ${bajos.length} de ${alumnos.length} estudiantes (${Math.round(bajos.length*100/alumnos.length)}%) tienen un logro promedio bajo 60% y requieren refuerzo. Datos de ${pruebas.size} pruebas y ${filas.length} hojas corregidas.`, alignment:"justify"},
+        T("Logro por curso y asignatura"), {table:{headerRows:1, widths:[60].concat(asigs.map(()=> "*")), body:[[{text:"Curso", bold:true}].concat(asigs.map(a=>({text:abrevAsig(a), bold:true, alignment:"center"})))].concat(cursos.map(cu=> [cu].concat(asigs.map(as=>{ const v = celda(cu, as); return {text: v == null ? "—" : v + "%", alignment:"center", bold:v != null, color:colLogro(v)}; }))))}, layout:lin}];
+      if(Object.keys(hab).length) content.push(T("Logro por habilidad"), {table:{headerRows:1, widths:["*", 60, 70], body:[[{text:"Habilidad", bold:true}, {text:"Logro", bold:true}, {text:"Respuestas", bold:true}]].concat(Object.entries(hab).map(([h,v])=> [h, {text:prom_(v) + "%", bold:true, color:colLogro(prom_(v))}, String(v.length)]))}, layout:lin});
+      if(oaL.length) content.push(T("OA con menor logro"), {table:{headerRows:1, widths:[40, 70, "*", 40], body:[[{text:"OA", bold:true}, {text:"Curso", bold:true}, {text:"Objetivo", bold:true}, {text:"Logro", bold:true}]].concat(oaL.slice(0, 8).map(o=>{ const ob = oaObj(o); return ["OA " + o.n, `${o.curso}\n${abrevAsig(o.asig)}`, {text: ob ? sinEmoji(ob.t) : "", alignment:"justify", fontSize:8.5}, {text:o.p + "%", bold:true, color:colLogro(o.p)}]; }))}, layout:lin});
+      if(bajos.length) content.push(T("Estudiantes por reforzar"), {table:{headerRows:1, widths:[70, "*", 60, 45], body:[[{text:"Curso", bold:true}, {text:"Estudiante", bold:true}, {text:"Pruebas", bold:true}, {text:"Logro", bold:true}]].concat(bajos.slice().sort((a,b)=> nivelDeCurso(a.curso) - nivelDeCurso(b.curso) || a.curso.localeCompare(b.curso) || a.p - b.p).map(a=> [a.curso, a.al, String(a.v.length), {text:a.p + "%", bold:true, color:colLogro(a.p)}]))}, layout:lin});
+      content.push(T("Currículum evaluado"), {table:{headerRows:1, widths:["*", 90, 70], body:[[{text:"Curso y asignatura", bold:true}, {text:"OA con resultados", bold:true}, {text:"Logro", bold:true}]].concat(curEv.map(x=> [`${x.cu} · ${x.as}`, `${Object.keys(x.ev).length} de ${x.prog.length}`, {text:(celda(x.cu, x.as) ?? "—") + "%", bold:true, color:colLogro(celda(x.cu, x.as))}]))}, layout:lin});
+      await hacerPDF({pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9.5}, content}, "Informe de resultados");
+    };
+  };
+  const filtros = ()=>{ $("#rsP").onchange = e=>{ F.per = e.target.value; LS.set("resB", F); pintar(); }; $("#rsA").onchange = e=>{ F.asig = e.target.value; F.foco = ""; LS.set("resB", F); pintar(); }; };
+  pintar();
+}
+const abrevAsig = (a)=> ({"Lenguaje y Comunicación":"Lenguaje", "Educación Física y Salud":"Ed. Física", "Historia, Geografía y Ciencias Sociales":"Historia", "Ciencias Naturales":"Ciencias", "Matemática":"Matemática", "Inglés":"Inglés", "Artes Visuales":"Artes", "Música":"Música", "Tecnología":"Tecnología", "Orientación":"Orientación"}[a] || a);
 function irConOA(dest, asig, curso, o, soloInds){
   const L = Array.isArray(o) ? o : [o];
   if(dest === "actividad"){ LS.set("actB", Object.assign(LS.get("actB", {}), {asig, curso, oas:L.map(x=>x.c)})); abrirHerramienta("actividades"); return; }
@@ -5350,6 +5452,7 @@ function pintarGuias(){
   const c = $("#guiasBody"); if(!c) return;
   if(G.abierta) return abrirGuia(G.abierta, true);
   if(LS.get("curVista", "cob") === "cob") return pintarCobertura(c);
+  if(LS.get("curVista") === "res") return pintarResultados(c);
   c.innerHTML = segCurriculo("guias") + `<div class="g-hero"><h1>Guías para profes</h1><p>Lee lo esencial, pruébalo con un curso y anota cómo te fue. Cada guía te lleva a las herramientas de la app que sirven para aplicarla.</p></div><div id="gLista"><p class="nota">Cargando…</p></div>`;
   activarSegCurriculo();
   guiasIndice().then(()=> pintarListaGuias()).catch(e=>{ $("#gLista").innerHTML = `<p class="nota">${esc(e.message)}</p>`; });
