@@ -434,6 +434,7 @@ body.editando .editando-bar{display:flex}
 .co-habs .h0{--hc:#1d4ed8; --hc-t:#e2eafd} .co-habs .h1{--hc:#7c3aed; --hc-t:#efe7fd} .co-habs .h2{--hc:#b45309; --hc-t:#fbeedb}
 .ch-filas{display:grid; gap:5px} .ch-f{display:grid; grid-template-columns:26px 1fr; gap:4px 8px; align-items:center} .ch-f > b{color:var(--marino); text-align:right; font-size:14px}
 .ch-f{grid-template-columns:26px 1fr 52px !important} .ch-f > div{display:grid; grid-template-columns:repeat(3,1fr); gap:5px} .ch-f small{grid-column:2 / 4;}
+.prop-ch{display:grid !important; grid-template-columns:repeat(3,1fr); gap:6px}
 .bc-habs{display:grid !important; grid-template-columns:1fr 1fr; gap:6px} .bc-hab{background:#efe7fd !important; color:#6d28d9 !important}
 .bc-est{border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; margin:0 0 12px} .bc-est summary{cursor:pointer; font-weight:800; color:var(--marino); display:flex; justify-content:space-between; gap:8px; font-size:14px} .bc-est summary small{color:var(--soft); font-weight:700; text-align:right}
 .an-pcab{display:flex; justify-content:space-between; align-items:center; gap:8px} .an-pcab h2{margin:0}
@@ -1053,6 +1054,8 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
       <div id="ticketZona" style="display:none; margin-top:14px">
         <label class="simce-op"><input type="checkbox" id="chkTicket"><span><b>Incluir tickets de salida</b><small>Tres preguntas breves alineadas al objetivo de la clase, 4 por hoja para recortar, con sus respuestas en la pauta.</small></span></label>
       </div>
+      <div id="propZona" style="display:none; margin-top:14px"><b style="display:block; font-size:15px">¿Para qué es la ficha?</b>
+        <div class="chips prop-ch" style="margin-top:6px"><button type="button" data-pp="clase">En clases</button><button type="button" data-pp="repaso">Repaso</button><button type="button" data-pp="tarea">Para la casa</button></div></div>
       <div id="simceZona" style="display:none; margin-top:14px">
         <label class="simce-op"><input type="checkbox" id="chkSimce"><span><b>Estilo SIMCE</b><small>Preguntas de alternativas A, B, C, D y hoja de respuestas aparte para marcar. Se puede corregir con la cámara.</small></span></label>
       </div>
@@ -1313,7 +1316,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.38.0";
+const VERSION_APP = "2.39.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1324,10 +1327,14 @@ const PLANTILLAS = [
   {id:"lectura", ico:"📖", nom:"Comprensión lectora", des:"Texto + preguntas", guia:"Comprensión lectora: una sección 'texto' con una lectura breve adecuada a la edad sobre el tema, seguida de preguntas de selección múltiple, verdadero o falso y respuesta abierta (literales, inferenciales y de opinión)."},
   {id:"evaluacion", ico:"✅", nom:"Prueba", des:"Con puntajes", guia:"Prueba o evaluación escrita: cada sección lleva 'puntaje' (número entero). Ítems claros, sin ambigüedad, con dificultad progresiva."},
   {id:"ticket", oculta:true, ico:"🎟️", nom:"Ticket de salida", des:"3 preguntas breves", guia:"Ticket de salida muy breve (media hoja): 2 o 3 secciones cortas para verificar lo aprendido en la clase, incluida una pregunta de autoevaluación."},
-  {id:"sopa", ico:"🔤", nom:"Sopa de letras", des:"Vocabulario del tema", guia:"Una sección 'sopa' con 8 a 12 palabras clave del tema (para refuerzo 6 a 8), más una o dos secciones breves que usen ese vocabulario (completar o unir)."},
+  {id:"ensayo", ico:"🏆", nom:"Ensayo SIMCE", des:"Textos + preguntas por habilidad", guia:"Ensayo tipo SIMCE: 2 o 3 estímulos distintos (secciones 'texto'), cada uno seguido de una sección 'seleccion' de 4 a 8 preguntas sobre ese estímulo, con 4 alternativas. En Lenguaje los estímulos son textos de distinto tipo (narrativo, informativo, no literario como afiche o noticia). En otras asignaturas son situaciones, tablas, gráficos, fuentes o problemas contextualizados. Reparte las preguntas entre todas las habilidades, con dificultad variada (fáciles, medias y difíciles). Entre 12 y 24 preguntas en total."},
+  {id:"diagnostica", ico:"🧪", nom:"Evaluación diagnóstica", des:"Aprendizajes previos", guia:"Evaluación diagnóstica de inicio de unidad o de año: mide los aprendizajes previos que el curso necesita para los OA indicados (contenidos clave del curso anterior y prerrequisitos), con dificultad progresiva y sin contenidos que aún no se enseñan. Cada pregunta mide una sola idea. Al final una sección 'abierta' breve: «¿Qué sé de este tema?»."},
+  {id:"pendiente", ico:"🎯", nom:"Prueba de lo pendiente", des:"OA aún sin evaluar", guia:"Prueba que cubre TODOS los OA indicados (son los que aún no se han evaluado en el curso): al menos 2 preguntas por OA, agrupadas por OA, con dificultad progresiva."},
+  {id:"organizador", ico:"🗺️", nom:"Organizador gráfico", des:"Mapas, cuadros y líneas de tiempo", guia:"Ficha de organizadores gráficos para completar sobre el tema: elige 2 o 3 de estos, los que mejor calcen con el contenido: cuadro comparativo (sección 'tabla' con criterios en filas y elementos en columnas, celdas vacías para completar), línea de tiempo o secuencia (sección 'tabla' con columnas Fecha/Paso y Hecho/Descripción), cuadro SQA (sección 'tabla' con columnas Lo que sé / Lo que quiero saber / Lo que aprendí), mapa conceptual (sección 'dibujo' cuya consigna da el concepto central y 5 a 8 conceptos para conectar), causa y efecto ('tabla'). Antes, una sección 'texto' breve con la información necesaria para completarlos."},
+  {id:"sopa", oculta:true, ico:"🔤", nom:"Sopa de letras", des:"Vocabulario del tema", guia:"Una sección 'sopa' con 8 a 12 palabras clave del tema (para refuerzo 6 a 8), más una o dos secciones breves que usen ese vocabulario (completar o unir)."},
   {id:"registro", ico:"📊", nom:"Registro de actividad", des:"Tablas para anotar", guia:"Ficha de registro práctica: secciones 'tabla' para anotar datos (por ejemplo frecuencia cardiaca, repeticiones, tiempos, hábitos diarios), con instrucciones claras de cómo medir, y una o dos preguntas de reflexión."},
-  {id:"repaso", ico:"🔁", nom:"Guía de repaso", des:"Resumen + ejercicios", guia:"Guía de repaso: una sección 'texto' corta con un resumen de los contenidos clave, seguida de ejercicios variados para practicar."},
-  {id:"tarea", ico:"🏠", nom:"Tarea para la casa", des:"Para hacer en familia", guia:"Tarea para la casa: actividades que el estudiante pueda hacer solo o con su familia, sin materiales especiales, con una sección 'dibujo' o 'tabla' y una pregunta de reflexión."}
+  {id:"repaso", oculta:true, ico:"🔁", nom:"Guía de repaso", des:"Resumen + ejercicios", guia:"Guía de repaso: una sección 'texto' corta con un resumen de los contenidos clave, seguida de ejercicios variados para practicar."},
+  {id:"tarea", oculta:true, ico:"🏠", nom:"Tarea para la casa", des:"Para hacer en familia", guia:"Tarea para la casa: actividades que el estudiante pueda hacer solo o con su familia, sin materiales especiales, con una sección 'dibujo' o 'tabla' y una pregunta de reflexión."}
 ];
 const NIVELES = [
   {id:"refuerzo", nom:"Refuerzo", pt:"●", des:"Más apoyo, ejemplos y andamiaje"},
@@ -1402,8 +1409,10 @@ const LET = "abcdefghijklmnop";
 /* Pruebas estilo SIMCE e indicadores evaluados */
 const LETM = "ABCDEFGH";
 const NUMERADOS = ["seleccion","vf","completar","abierta"];
-const esSimce = (f)=> !!(f && f.cfg && f.cfg.simce);
-const esPruebaF = (f, nv)=> f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
+const PL_EVAL = ["evaluacion","ensayo","diagnostica","pendiente"];
+const esEval = (pl)=> PL_EVAL.includes(pl);
+const esSimce = (f)=> !!(f && f.cfg && (f.cfg.simce || f.cfg.plantilla === "ensayo"));
+const esPruebaF = (f, nv)=> esEval(f.cfg.plantilla) || nv.secciones.some(s=>s.puntaje);
 /* Un indicador válido se redacta en presente y tercera persona plural ("Describen…", "Identifican…"); se descartan fragmentos del OA ("describiendo…") */
 const indValido = (x)=>{ x = String(x||"").trim(); if(!x || !/^[A-ZÁÉÍÓÚÑ]/.test(x)) return false; const w = x.split(/\s+/)[0].replace(/[,;:]$/,"").toLowerCase(); return !/(ando|iendo|yendo)$/.test(w) && !/(ar|er|ir)$/.test(w); };
 const indicadoresVer = (f)=> f.cfg.verInd === false ? [] : (f.data.indicadores||[]).map(x=>String(x).trim()).filter(indValido);
@@ -1561,7 +1570,10 @@ function armarCrear(){
 }
 function pintarPlantillas(){
   if(typeof pintarTipos === "function" && $("#tipos")) setTimeout(pintarTipos);
-  $("#plantillas").innerHTML = PLANTILLAS.filter(p=> !p.oculta).map(p=>`<button class="pl ${p.id===st.plantilla?"on":""}" data-id="${p.id}" style="--c:${COL_PL[p.id].c}; --ct:${COL_PL[p.id].t}"><span class="mos">${ico(ICO_PL[p.id]||"file-text")}</span><span><b>${esc(p.nom)}</b><small>${esc(p.des)}</small></span></button>`).join("");
+  const ORD_PL = ["guia","ficha","lectura","organizador","evaluacion","ensayo","diagnostica","pendiente","registro","sopa","repaso","tarea","ticket"], ef = $("#selAsig") && $("#selAsig").value === "Educación Física y Salud";
+  if(st.plantilla === "registro" && !ef) st.plantilla = "guia";
+  if(st.plantilla === "repaso" || st.plantilla === "tarea"){ st.proposito = st.plantilla; st.plantilla = "ficha"; }
+  $("#plantillas").innerHTML = PLANTILLAS.filter(p=> (!p.oculta || p.id === st.plantilla) && (p.id !== "registro" || ef)).sort((a,b)=> ORD_PL.indexOf(a.id) - ORD_PL.indexOf(b.id)).map(p=>`<button class="pl ${p.id===st.plantilla?"on":""}" data-id="${p.id}" style="--c:${COL_PL[p.id].c}; --ct:${COL_PL[p.id].t}"><span class="mos">${ico(ICO_PL[p.id]||"file-text")}</span><span><b>${esc(p.nom)}</b><small>${esc(p.des)}</small></span></button>`).join("");
 }
 function pintarNiveles(){
   $("#niveles").innerHTML = NIVELES.map(n=>`<button class="nivel ${st.niveles.includes(n.id)?"on":""}" data-id="${n.id}" style="--c:${COL_NV[n.id].c}; --ct:${COL_NV[n.id].t}"><span class="chk">✓</span><span class="t"><b>${esc(n.nom)}</b><small>${esc(n.des)}</small></span><span class="pt">${n.pt}</span></button>`).join("");
@@ -1571,7 +1583,21 @@ function notaModo(){
   const l = $("#lnkAj"); if(l) l.onclick = (e)=>{ e.preventDefault(); ir("ajustes"); };
 }
 
-$("#plantillas").addEventListener("click", e=>{ const b = e.target.closest(".pl"); if(!b) return; st.plantilla = b.dataset.id; pintarPlantillas(); });
+$("#plantillas").addEventListener("click", e=>{ const b = e.target.closest(".pl"); if(!b) return; const antes = st.plantilla; st.plantilla = b.dataset.id;
+  if(esEval(st.plantilla) && !esEval(antes)) st.simce = true;
+  pintarPlantillas(); if(st.plantilla === "pendiente") cargarPendientes(); });
+$("#propZona").addEventListener("click", e=>{ const b = e.target.closest("[data-pp]"); if(!b) return; st.proposito = b.dataset.pp; pintarTipos(); });
+async function cargarPendientes(){
+  const asig = $("#selAsig").value, curso = $("#selCurso").value, nivel = nivelDeCurso(curso);
+  let oas = []; try{ const d = await curriculo(asig); oas = ((d.niveles[nivel]||{}).oas || []).filter(o=> o.k !== "actitud"); }catch(e){}
+  if(!oas.length){ toast("No hay OA cargados para esa asignatura y curso"); return; }
+  const ev = evidenciasCob(asig, nivel), pend = oas.filter(o=> !(ev[numOA(o.c)]||[]).some(x=> x.ev));
+  if(!pend.length){ toast(`En ${curso} ya evaluaste todos los OA de ${asig}. 👏`, 3500); return; }
+  const usar = pend.slice(0, 6);
+  st.oas = usar.map(o=>({c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:false, i:(o.i||[]).slice(0,10)})); pintarOAZona();
+  toast(`${pend.length} OA sin evaluar en ${curso}. Puse ${usar.length === pend.length ? "todos" : "los primeros " + usar.length}; puedes quitar o agregar.`, 4500);
+}
+["#selAsig","#selCurso"].forEach(id=> $(id).addEventListener("change", ()=>{ pintarPlantillas(); if(st.plantilla === "pendiente") setTimeout(cargarPendientes, 50); }));
 /* Tipos de pregunta: para Prueba, Ficha de trabajo y Guía de repaso */
 const TIPOS_ITEM = [
   {id:"seleccion", ico:"list-checks", nom:"Alternativas", pide:'"seleccion": selección múltiple con 4 alternativas y una sola correcta'},
@@ -1582,11 +1608,12 @@ const TIPOS_ITEM = [
   {id:"unir", ico:"arrow-right-left", nom:"Términos pareados", pide:'"unir": términos pareados (concepto y definición)'},
   {id:"ordenar", ico:"arrow-down-1-0", nom:"Ordenar", pide:'"ordenar": secuencia de pasos para ordenar'}
 ];
-const CON_TIPOS = ["evaluacion","ficha","repaso","guia"];
-const SIN_TICKET = ["evaluacion","ticket"];
+const CON_TIPOS = ["evaluacion","ficha","repaso","guia","diagnostica","pendiente"];
+const SIN_TICKET = ["evaluacion","ticket","ensayo","diagnostica","pendiente","organizador"];
 function pintarTipos(){
   $("#tiposZona").style.display = CON_TIPOS.includes(st.plantilla) ? "block" : "none";
-  $("#simceZona").style.display = st.plantilla === "evaluacion" ? "block" : "none"; $("#chkSimce").checked = !!st.simce;
+  $("#simceZona").style.display = esEval(st.plantilla) && st.plantilla !== "ensayo" ? "block" : "none"; $("#chkSimce").checked = !!st.simce;
+  $("#propZona").style.display = st.plantilla === "ficha" ? "block" : "none"; $$("#propZona [data-pp]").forEach(b=> b.classList.toggle("on", (st.proposito || "clase") === b.dataset.pp));
   $("#ticketZona").style.display = SIN_TICKET.includes(st.plantilla) ? "none" : "block"; $("#chkTicket").checked = conTicketDe(st.plantilla);
   $("#tipos").innerHTML = TIPOS_ITEM.map(t=>`<button class="${st.tipos.includes(t.id)?"on":""}" data-t="${t.id}">${ico(t.ico)}<span>${esc(t.nom)}</span>${st.tipos.includes(t.id)?ico("check","chk-t"):""}</button>`).join("");
 }
@@ -1688,7 +1715,8 @@ Tipos de sección permitidos (usa solo estos, con estos campos exactos):
 Cada sección puede llevar además "consigna" (indicación breve) y "puntaje" (número entero).`;
 
 function construirPrompt(cfg){
-  const pl = PLANTILLAS.find(p=>p.id===cfg.plantilla);
+  let pl = PLANTILLAS.find(p=>p.id===cfg.plantilla);
+  if(cfg.plantilla === "ficha" && (cfg.proposito === "repaso" || cfg.proposito === "tarea")) pl = PLANTILLAS.find(p=> p.id === cfg.proposito);
   const nivelesTxt = cfg.niveles.map(id=>{
     if(id==="refuerzo") return '- "refuerzo": mismas metas con más apoyo: instrucciones cortas y claras, un ejemplo resuelto al inicio de cada sección, banco de palabras, menos ítems y opciones más simples.';
     if(id==="esperado") return '- "esperado": actividades exactamente al nivel del objetivo del curso.';
@@ -1699,7 +1727,7 @@ function construirPrompt(cfg){
 Crea una guía o ficha para estudiantes de ${cfg.curso} de ${cfg.asig}, alineada a las Bases Curriculares y Programas de Estudio del Mineduc (Chile).
 
 Tipo de ficha: ${pl.nom}. ${pl.guia}${(cfg.tipos||[]).length ? `
-Tipos de pregunta elegidos por el profesor: usa SOLO estos y en este orden, una sección por cada tipo (la comprensión lectora lleva su lectura y luego sus preguntas)${cfg.plantilla === "evaluacion" ? ", cada una con su puntaje" : ""}:
+Tipos de pregunta elegidos por el profesor: usa SOLO estos y en este orden, una sección por cada tipo (la comprensión lectora lleva su lectura y luego sus preguntas)${esEval(cfg.plantilla) ? ", cada una con su puntaje" : ""}:
 ` + cfg.tipos.map((t,i)=>`${i+1}. ` + TIPOS_ITEM.find(x=>x.id===t).pide).join("\n") + `
 Reparte la cantidad de ítems entre esas secciones. No agregues otros tipos de sección.` : ""}
 `;
@@ -1726,7 +1754,7 @@ ENFOQUE PRINCIPAL: esta ficha es de refuerzo de la habilidad «${cfg.focoHab}»,
   t += `
 Habilidades (como las evalúa el SIMCE): ${habsLista(cfg.asig).join(", ")}. Escribe en "habilidades" las que se desarrollan en esta ficha (de 1 a 3, solo de esa lista) y procura que las actividades trabajen esas habilidades, no solo la memoria.
 `;
-  if(cfg.plantilla === "evaluacion") t += `En cada ítem de "seleccion", "vf", "completar" y "abierta" agrega "hab": la habilidad que evalúa ese ítem, exactamente una de: ${habsLista(cfg.asig).join(", ")}. Reparte los ítems entre las habilidades, como en la matriz de una prueba SIMCE (todas presentes, con más peso en las intermedias).
+  if(esEval(cfg.plantilla)) t += `En cada ítem de "seleccion", "vf", "completar" y "abierta" agrega "hab": la habilidad que evalúa ese ítem, exactamente una de: ${habsLista(cfg.asig).join(", ")}. Reparte los ítems entre las habilidades, como en la matriz de una prueba SIMCE (todas presentes, con más peso en las intermedias).
 `;
   if(cfg.conTicket) t += `
 Para no repetir: la verificación del aprendizaje y la autoevaluación van SOLO en el ticket de salida. Dentro de la ficha no agregues preguntas de autoevaluación ("¿cómo me sentí?", "¿qué me costó?") ni un ticket.${cfg.plantilla === "guia" ? " El Cierre de la guía es una síntesis breve del contenido (por ejemplo completar un organizador o una idea clave), no una autoevaluación." : ""}
@@ -1735,10 +1763,10 @@ Ticket de salida: agrega en el JSON raíz "ticket": {"items":[{"q":"pregunta bre
   if(cfg.objetivo) t += `
 Objetivo de la clase escrito por el profesor (cópialo textual en "objetivo" y alinea TODAS las actividades a él): ${cfg.objetivo}
 `;
-  if(cfg.plantilla === "evaluacion") t += `
+  if(esEval(cfg.plantilla)) t += `
 Indicadores evaluados: agrega en el JSON raíz "indicadores": la lista (de 2 a 6) de indicadores de evaluación que mide esta prueba${cfg.oas && cfg.oas.length ? ", copiados del programa" : ", redactados como en los Programas de Estudio"}. Cada indicador va en presente y tercera persona plural, empezando con mayúscula, por ejemplo "Describen los ambientes de una narración" o "Identifican el problema y la solución de un cuento"; nunca en gerundio ("describiendo…") ni en infinitivo ("describir…"). En cada ítem de "seleccion", "vf", "completar" y "abierta" agrega "ind": el texto exacto del indicador que evalúa ese ítem (uno de la lista).
 `;
-  if(cfg.plantilla === "evaluacion" && cfg.simce) t += `
+  if(esEval(cfg.plantilla) && cfg.simce) t += `
 FORMATO SIMCE (muy importante): la prueba se responde como el SIMCE, marcando en una hoja de respuestas aparte.
 - Las preguntas cerradas son de selección múltiple ("seleccion") con 4 alternativas y una sola correcta. No uses "vf", "completar", "unir" ni "ordenar".
 - Cada pregunta tiene un enunciado completo y claro; las alternativas son plausibles, de largo parecido y sin "todas las anteriores" ni "ninguna de las anteriores".
@@ -1934,7 +1962,7 @@ function semillaDe(ni, si){ return hash((st.ficha?.id||"") + "|" + ni + "|" + si
 
 function hojaHTML(ni, opts={}){
   const f = st.ficha, d = f.data, nv = d.niveles[ni], meta = NIVELES.find(n=>n.id===nv.nivel);
-  const esPrueba = f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
+  const esPrueba = esEval(f.cfg.plantilla) || nv.secciones.some(s=>s.puntaje);
   const total = nv.secciones.reduce((s,x)=>s+(x.puntaje||0),0);
   let h = `<div class="hoja ${opts.pdf?"pdf":""}" style="font-size:${(15*letraDe(f)).toFixed(2)}px">`;
   h += cabecera(f, meta);
@@ -1963,7 +1991,7 @@ function hojaRespHTML(f, nv, meta, opts={}){
     <div class="hr-ej">Rellena completamente el círculo: <span class="hr-ok"></span> así sí &nbsp;&nbsp; <span class="hr-mal">✓</span> <span class="hr-mal">✕</span> así no. Usa lápiz grafito.</div>
     <div class="hr-grid">${cols.map(c=>`<div>${c.map(fila).join("")}</div>`).join("")}</div></div>`;
 }
-const etObjetivo = (f)=> f.cfg.plantilla === "evaluacion" ? "Objetivo de la evaluación" : "Objetivo de la clase";
+const etObjetivo = (f)=> esEval(f.cfg.plantilla) ? "Objetivo de la evaluación" : "Objetivo de la clase";
 const oaTextos = (f)=> (f.data.oaTxt||[]).filter(x=> x && x.c && String(x.t||"").trim());
 /* Agrega el texto oficial de los OA (desde el programa) a la ficha: así la hoja lleva el objetivo de aprendizaje y el de la clase */
 /* Habilidades como las evalúa el SIMCE (matrices de evaluación de la Agencia de Calidad) */
@@ -2165,7 +2193,7 @@ async function llenarSelOA(f){
 }
 function pintarPruebaFila(){
   const f = st.ficha, z = $("#pruebaFila");
-  const es = f && (f.cfg.plantilla === "evaluacion" || f.data.niveles.some(nv=> nv.secciones.some(s=>s.puntaje)));
+  const es = f && (esEval(f.cfg.plantilla) || f.data.niveles.some(nv=> nv.secciones.some(s=>s.puntaje)));
   const objs = f ? filaObjetivos(f) : "";
   if(!es || st.tab === "pauta" || st.tab === "ticket"){ z.innerHTML = objs; llenarSelOA(f); return; }
   const hayInd = (f.data.indicadores||[]).some(indValido), nv = f.data.niveles[st.tab] || f.data.niveles[0];
@@ -2241,7 +2269,7 @@ function guardarFichaPronto(){ clearTimeout(guardarFichaPronto._t); guardarFicha
 function leerCfg(){
   return {origen:st.origen, plantilla:st.plantilla, tipos: CON_TIPOS.includes(st.plantilla) ? st.tipos.slice() : [], asig:$("#selAsig").value, curso:$("#selCurso").value, tema:$("#txtTema").value.trim(),
     cant:$("#selCant").value, tiempo:$("#selTiempo").value, niveles:st.niveles.slice(), pauta:$("#chkPauta").checked, oas:(st.oas||[]).slice(),
-    focoHab: st.focoHab || "", simce: st.plantilla === "evaluacion" && !!st.simce, verInd: true, objetivo: $("#txtObjetivo").value.trim(), conTicket: !SIN_TICKET.includes(st.plantilla) && conTicketDe(st.plantilla)};
+    focoHab: st.focoHab || "", simce: st.plantilla === "ensayo" || (esEval(st.plantilla) && !!st.simce), proposito: st.plantilla === "ficha" ? (st.proposito || "clase") : "", verInd: true, objetivo: $("#txtObjetivo").value.trim(), conTicket: !SIN_TICKET.includes(st.plantilla) && conTicketDe(st.plantilla)};
 }
 $("#btnCrear").onclick = async ()=>{
   const cfg = leerCfg();
@@ -2531,7 +2559,7 @@ async function crearPDF(partes){
   }
   function hojaPDF(ni){
     const nv = d.niveles[ni], meta = NIVELES.find(n=>n.id===nv.nivel);
-    const esPrueba = f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
+    const esPrueba = esEval(f.cfg.plantilla) || nv.secciones.some(s=>s.puntaje);
     const total = nv.secciones.reduce((s,x)=>s+(x.puntaje||0),0);
     const out = [cab(meta.pt.length), titulo(d.titulo), campos(esPrueba, total)];
     const oat = oaTextos(f);
@@ -2675,7 +2703,7 @@ async function crearWord(partes){
   }
   function bloqueHoja(ni){
     const nv = d.niveles[ni], meta = NIVELES.find(n=>n.id===nv.nivel);
-    const esPrueba = f.cfg.plantilla === "evaluacion" || nv.secciones.some(s=>s.puntaje);
+    const esPrueba = esEval(f.cfg.plantilla) || nv.secciones.some(s=>s.puntaje);
     const total = nv.secciones.reduce((s,x)=>s+(x.puntaje||0),0);
     kL = 1; const encabezado = cab(meta.pt); kL = letraDe(f);
     const out = encabezado.concat([titulo(d.titulo),
@@ -3315,7 +3343,7 @@ function beep(tipo){ const s = q.sonido; q.sonido = true; sonar(0); sonar(tipo);
 const MOMENTOS = [
   {n:"01", et:"Preparar", ico:"📋", tit:"Prepara tus clases", des:"Actividades, estaciones y material para cualquier asignatura.", h:[
     ["actividades","💡","Ideas de actividades"],
-    ["juegos","🎪","Banco de juegos de EF"],["estaciones","🏃","Estaciones y circuitos"],["calculos","🧮","Cálculos mentales"],["papel","📐","Papel técnico"],["tickets","✂️","Tarjetas para recortar"]]},
+    ["juegos","🎪","Banco de juegos de EF"],["estaciones","🏃","Estaciones y circuitos"],["calculos","🧮","Cálculos mentales"],["sopa","🔤","Sopa de letras"],["papel","📐","Papel técnico"],["tickets","✂️","Tarjetas para recortar"]]},
   {n:"02", et:"En clases", ico:"👥", tit:"Dirige la clase", des:"Pasa lista, organiza grupos y maneja los tiempos.", h:[
     ["asistencia","✅","Asistencia"],["reloj","⏱️","Temporizador e intervalos"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["plano","🪑","Plano de sala"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
   {n:"03", et:"Evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige, crea rúbricas y pruebas, y calcula notas.", h:[
@@ -3345,6 +3373,7 @@ const NOMBRES_H = {midia:"Mi día"}; MOMENTOS.forEach(m=>m.h.forEach(([id,,nom])
 let herrActual = null;
 function abrirHerramienta(id){
   if(id === "fichas"){ ir("crear"); return; }
+  if(id === "sopa"){ ir("crear"); st.plantilla = "sopa"; pintarPlantillas(); window.scrollTo({top:0}); toast("Sopa de letras lista en Crear: elige curso, OA o tema y toca Crear", 4000); return; }
   if(id === "registro"){ window.open(URL_EVALEF, "_blank"); toast("Abre Consolidado en Evaluaciones EF para ver los promedios"); return; }
   if(id === "quiz"){ if(!fichas.length){ toast("Primero crea una ficha: el quiz usa sus preguntas"); ir("crear"); return; } ir("mis"); toast("Abre una ficha y toca “Quiz en la pizarra”", 3500); return; }
   herrActual = id; ir("tool");
@@ -5370,7 +5399,7 @@ const nrmInd = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u03
 function evidenciasInd(asig, nivel){ // clave nrmInd(texto) -> [{k, ev, logro}]
   const ev = {}; const add = (t, x)=>{ const k = nrmInd(t); if(!k) return; (ev[k] = ev[k] || []).push(x); };
   const mismo = (a, cur)=> a === asig && nivelDeCurso(cur) === nivel;
-  fichas.forEach(f=>{ const cf = f.cfg || {}; if(!mismo(cf.asig, cf.curso)) return; const prueba = cf.plantilla === "evaluacion", x = {k: prueba ? "prueba" : "ficha", ev:prueba}, vistos = new Set();
+  fichas.forEach(f=>{ const cf = f.cfg || {}; if(!mismo(cf.asig, cf.curso)) return; const prueba = esEval(cf.plantilla), x = {k: prueba ? "prueba" : "ficha", ev:prueba}, vistos = new Set();
     (cf.oas||[]).forEach(o=>{ if(o.elegidos) (o.i||[]).forEach(t=> vistos.add(t)); });
     ((f.data && f.data.niveles) || []).forEach(nv=> (nv.secciones||[]).forEach(se=> (se.items||[]).forEach(it=>{ if(it && it.ind) vistos.add(it.ind); })));
     vistos.forEach(t=> add(t, x)); });
@@ -5389,7 +5418,7 @@ function evidenciasCob(asig, nivel){
   const mismo = (a, cur)=> a === asig && nivelDeCurso(cur) === nivel;
   fichas.forEach(f=>{ const cf = f.cfg || {}; if(!mismo(cf.asig, cf.curso)) return;
     const ns = (cf.oas||[]).length ? cf.oas.map(o=> numOA(o.c)) : numsOA(f.data && f.data.oa);
-    const prueba = cf.plantilla === "evaluacion"; new Set(ns).forEach(n=> add(n, {k: prueba ? "prueba" : "ficha", t:(f.data && f.data.titulo) || "Ficha", f:f.actualizada || f.creada, ev:prueba, id:f.id})); });
+    const prueba = esEval(cf.plantilla); new Set(ns).forEach(n=> add(n, {k: prueba ? "prueba" : "ficha", t:(f.data && f.data.titulo) || "Ficha", f:f.actualizada || f.creada, ev:prueba, id:f.id})); });
   (K.kit.bancoPreg||[]).forEach(q=>{ if(!mismo(q.asig, q.curso)) return; (q.oas||[]).forEach(c=> add(numOA(c), {k:"pregunta", t:"Pregunta del banco", f:q.t})); });
   (K.kit.rubricas||[]).forEach(r=>{ if(!mismo(r.asig, r.curso)) return; numsOA(r.oa).forEach(nu=> add(nu, {k:"instrumento", t:r.tit + " · " + tipoIns(r).nom, f:r.t, ev:true})); });
   (K.kit.actividades||[]).forEach(a=>{ if(!mismo(a.asig, a.curso)) return; numsOA(a.oa).forEach(nu=> add(nu, {k:"actividad", t:a.n, f:a.t})); });
@@ -6363,14 +6392,14 @@ HERR.juegos = async (c)=>{
 };
 
 /* Color propio de cada plantilla: se usa en Crear, en Mis fichas y en la pestaña de la ficha */
-const COL_PL = {guia:{c:"#0f766e",t:"#d9f2ee"}, ficha:{c:"#2563eb",t:"#e3ecfd"}, lectura:{c:"#7c3aed",t:"#efe7fd"}, evaluacion:{c:"#dc2626",t:"#fde6e6"}, ticket:{c:"#b7791f",t:"#fbf0d9"},
+const COL_PL = {ensayo:{c:"#1d4ed8",t:"#e2eafd"}, diagnostica:{c:"#0891b2",t:"#dcf3f8"}, pendiente:{c:"#be123c",t:"#fde4ea"}, organizador:{c:"#65a30d",t:"#ecf6da"}, guia:{c:"#0f766e",t:"#d9f2ee"}, ficha:{c:"#2563eb",t:"#e3ecfd"}, lectura:{c:"#7c3aed",t:"#efe7fd"}, evaluacion:{c:"#dc2626",t:"#fde6e6"}, ticket:{c:"#b7791f",t:"#fbf0d9"},
   sopa:{c:"#db2777",t:"#fce7f1"}, registro:{c:"#15803d",t:"#ddf3e4"}, repaso:{c:"#ea580c",t:"#fdeadc"}, tarea:{c:"#a16207",t:"#f8eccf"}};
 const COL_NV = {refuerzo:{c:"#1e8a5f",t:"#e1f3ea"}, esperado:{c:"#1f7fb0",t:"#e0eff8"}, ampliacion:{c:"#7457c0",t:"#ece6f8"}};
-const ICO_PL = {guia:"compass", ficha:"file-text", lectura:"book-open", evaluacion:"clipboard-check", ticket:"ticket", sopa:"grid-3x3", registro:"chart-column", repaso:"repeat", tarea:"house"};
+const ICO_PL = {ensayo:"trophy", diagnostica:"target", pendiente:"flag", organizador:"layout-grid", guia:"compass", ficha:"file-text", lectura:"book-open", evaluacion:"clipboard-check", ticket:"ticket", sopa:"grid-3x3", registro:"chart-column", repaso:"repeat", tarea:"house"};
 const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
-  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb"};
+  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", sopa:"grid-3x3", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"messages-square"}, {c:"#0f6b78", ct:"#dcf0f2", i:"notebook-pen"}];
 /* palabras para el buscador de herramientas */
 const CLAVES_H = {asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
