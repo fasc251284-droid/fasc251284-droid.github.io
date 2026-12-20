@@ -425,6 +425,13 @@ body.editando .editando-bar{display:flex}
 .bienv{position:fixed; inset:0; z-index:200; background:rgba(10,32,46,.55); display:grid; place-items:center; padding:18px; backdrop-filter:blur(3px)}
 .bienv-c{background:#fff; border-radius:24px; padding:22px 18px 18px; width:100%; max-width:420px; box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .bienv-c img{width:54px; height:54px; display:block; margin:0 auto 8px} .bienv-c h2{text-align:center; margin:0 0 6px; color:var(--marino)} .bienv-c > p{font-size:14.5px; color:#33454f; text-align:center; margin:0 0 12px}
+.co-habs summary{display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer; font-size:16px; color:var(--marino)} .co-habs summary small{font-size:12.5px; color:var(--soft); font-weight:700}
+.ch-oa{margin:10px 0 4px; border:1.5px solid var(--line); border-radius:12px; padding:9px 12px} .ch-oa summary{cursor:pointer; font-weight:800; color:var(--marino); font-size:14px; display:flex; justify-content:space-between; gap:8px} .ch-oa summary small{color:var(--soft); font-weight:700}
+.ch-ley{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px} .ch-ley span{font-size:12px; font-weight:800; border-radius:999px; padding:3px 9px; background:var(--hc-t); color:var(--hc)}
+.co-habs .h0{--hc:#1d4ed8; --hc-t:#e2eafd} .co-habs .h1{--hc:#7c3aed; --hc-t:#efe7fd} .co-habs .h2{--hc:#b45309; --hc-t:#fbeedb}
+.ch-filas{display:grid; gap:5px} .ch-f{display:grid; grid-template-columns:26px 1fr; gap:4px 8px; align-items:center} .ch-f > b{color:var(--marino); text-align:right; font-size:14px}
+.ch-f > div{display:grid; grid-template-columns:repeat(3,1fr); gap:5px} .ch-f small{grid-column:2; font-size:12px; color:var(--soft); margin-top:-2px}
+.ch-f button{min-height:36px; border-radius:9px; border:1.5px solid var(--line); background:#fff; font-weight:800; font-size:12.5px; color:var(--hc)} .ch-f button.on{background:var(--hc); border-color:var(--hc); color:#fff}
 .cob-ck{width:22px; height:22px; border-radius:7px; border:2px solid #b7c4cd; background:#fff; flex:0 0 auto}
 .cob-oa.sel{background:#eef5fb; border-color:var(--marino)} .cob-oa.sel .cob-ck{background:var(--marino); border-color:var(--marino); box-shadow:inset 0 0 0 3px #fff}
 .cob-oa.modo-v .cob-ev{display:none}
@@ -1293,7 +1300,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.36.0";
+const VERSION_APP = "2.37.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1758,7 +1765,7 @@ ${ESQUEMA}`;
 /* ---------- Gemini ---------- */
 async function llamarGemini(texto, foto, opts={json:true}){
   const parts = [{text:texto}];
-  if(foto) parts.push({inline_data:{mime_type:foto.mime, data:foto.data}});
+  if(foto) (Array.isArray(foto) ? foto : [foto]).forEach(f=> parts.push({inline_data:{mime_type:f.mime, data:f.data}}));
   /* Rapidez: se le pide a Gemini que "piense" lo mínimo. Los Gemini 3 usan thinkingLevel y los 2.5 thinkingBudget;
      si un modelo no acepta el ajuste, se repite la llamada sin él. */
   const cuerpoPara = (m, conAjuste)=>{
@@ -4519,6 +4526,47 @@ HERR.corrector = (c)=>{
       {text:"Logro por estudiante y habilidad", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
       tablaPDF([["N°","Estudiante"].concat(lh.map(x=>x.h)).map(t=>({text:t, bold:true}))].concat(porEst), [22, "*"].concat(lh.map(()=>70)))];
   };
+  /* Habilidades y OA por pregunta: así se analiza cualquier prueba, también las hechas fuera de la app */
+  let habAbierto = false;
+  const tarjetaHabs = async (pr, abiertaH)=>{
+    const cont = $("#coHabs"); if(!cont) return;
+    if(!pr.asig) pr.asig = ASIG_PROF();
+    pr.habs = Array.from({length:pr.n}, (_,i)=> (pr.habs||[])[i] || ""); pr.temas = Array.from({length:pr.n}, (_,i)=> (pr.temas||[])[i] || "");
+    const H = habsLista(pr.asig), listas = pr.habs.filter(Boolean).length, nivel = nivelDeCurso(nombreCurso(pr.curso));
+    let oas = []; try{ const d = await curriculo(pr.asig); oas = ((d.niveles[nivel]||{}).oas || []).filter(o=> o.k !== "actitud"); }catch(e){}
+    const oaSel = numsOA(pr.oa).map(n=> (oas.find(o=> numOA(o.c) === n) || {}).c).filter(Boolean);
+    const abrir = abiertaH || habAbierto || listas < pr.n;
+    cont.innerHTML = `<details class="card co-habs" ${abrir ? "open" : ""}><summary><b>Habilidades de cada pregunta</b><small>${listas === pr.n ? "✓ " : ""}${listas} de ${pr.n}${listas < pr.n ? " · falta asignar" : ""}</small></summary>
+      <p class="nota">Con esto la app te dice qué habilidades están más y menos desarrolladas, igual que el SIMCE. Sirve para cualquier prueba, también las que hiciste fuera de la app.</p>
+      <label class="campo"><span>Asignatura</span><select class="inp" id="chA">${ASIGNATURAS.map(a=>`<option ${a===pr.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+      <button class="btn oro full" id="chIA" type="button">📷 Analizar la prueba con IA</button>
+      <input type="file" id="chInp" accept="image/*" multiple style="display:none">
+      ${oas.length ? `<details class="ch-oa" ${abiertaH === "oa" ? "open" : ""}><summary>OA que evalúa <small>${oaSel.length ? esc(oaSel.join(", ")) : "opcional"}</small></summary>${oaChipsHTML(oas, oaSel, "chOA")}</details>` : ""}
+      <div class="ch-ley">${H.map((h,k)=>`<span class="h${k}">${esc(h)}</span>`).join("")}</div>
+      <div class="ch-filas">${pr.habs.map((h,i)=>`<div class="ch-f"><b>${i+1}</b><div>${H.map((x,k)=>`<button data-hq="${i}" data-hk="${k}" class="h${k} ${h===x?"on":""}" title="${esc(x)}">${esc(x.split(" ")[0].slice(0,4))}</button>`).join("")}</div>${pr.temas[i] ? `<small>${esc(pr.temas[i])}</small>` : ""}</div>`).join("")}</div>
+      <p class="nota" style="margin:8px 0 0">«Analizar con IA»: sube fotos de las páginas de la prueba (con las preguntas). La IA propone la habilidad y el tema de cada pregunta; tú revisas y corriges con un toque.</p></details>`;
+    const guardarH = (re)=>{ pr.t = Date.now(); guardarKit(); if(re){ const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); } };
+    $("#chA").onchange = e=>{ pr.asig = e.target.value; pr.habs = pr.habs.map(()=> ""); pr.oa = ""; guardarH(true); };
+    const oc = $("#chOA"); if(oc) oc.onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; const cods = togOA(oaSel, b.dataset.moa, oas); pr.oa = cods.join(", "); guardarH(); tarjetaHabs(pr, "oa"); };
+    cont.querySelector(".ch-filas").onclick = e=>{ const b = e.target.closest("[data-hq]"); if(!b) return; const i = +b.dataset.hq, x = H[+b.dataset.hk]; pr.habs[i] = pr.habs[i] === x ? "" : x; habAbierto = true; guardarH(true); };
+    $("#chIA").onclick = ()=>{ if(!ajustes.clave){ toast("Activa «Crear automáticamente (gratis)» en Ajustes", 4000); return; } $("#chInp").click(); };
+    $("#chInp").onchange = async e=>{ const fs = Array.from(e.target.files || []).slice(0, 6); e.target.value = ""; if(!fs.length) return;
+      cargando(true, "Analizando la prueba…", `${fs.length} foto${fs.length===1?"":"s"} · ${pr.n} preguntas`);
+      try{ const fotos = []; for(const f of fs) fotos.push(await reducirImagen(f, 1600));
+        const t = await llamarGemini(`Eres experto en evaluación educativa en Chile (Agencia de Calidad de la Educación, SIMCE). Las fotos muestran una prueba de ${pr.asig} de ${nombreCurso(pr.curso)}, en orden de páginas.
+Analiza las preguntas de selección múltiple numeradas del 1 al ${pr.n}. Para cada una indica la habilidad que evalúa, usando SOLO una de estas: ${H.join(", ")}.
+${pr.asig === "Lenguaje y Comunicación" ? "Localizar = extraer información explícita del texto. Interpretar y relacionar = inferir, comprender el sentido global o relacionar partes. Reflexionar = evaluar el texto, su forma, propósito o contenido desde la propia experiencia o conocimientos." : pr.asig.startsWith("Historia") ? "Conocimiento y comprensión = reconocer o explicar hechos y conceptos. Aplicación = usar conceptos o fuentes en una situación. Razonamiento = analizar, comparar, inferir o argumentar." : "Conocimiento = recordar o reconocer hechos, conceptos o procedimientos. Aplicación = usar lo aprendido para resolver problemas rutinarios. Razonamiento = analizar, justificar o resolver problemas no rutinarios."}
+${oas.length ? `Indica también qué OA de esta lista evalúa cada pregunta (código), o "" si ninguno calza:\n${oas.map(o=> o.c + ": " + o.t).join("\n")}` : ""}
+Agrega un "tema" de máximo 6 palabras. Si una pregunta no se ve en las fotos, déjala con habilidad "".
+Responde solo JSON: {"preguntas":[{"n":1,"habilidad":"...","oa":"OA 1","tema":"..."}]}`, fotos, {temp:0.1});
+        const arr = (extraerJSON(t).preguntas || []); let ok = 0; const oasV = new Set();
+        arr.forEach(q=>{ const i = (+q.n || 0) - 1; if(i < 0 || i >= pr.n) return; if(H.includes(q.habilidad)){ pr.habs[i] = q.habilidad; ok++; } if(q.tema) pr.temas[i] = String(q.tema).slice(0, 60);
+          const o = oas.find(x=> numOA(x.c) === numOA(q.oa)); if(o) oasV.add(o.c); });
+        if(!ok) throw new Error("No se reconocieron las preguntas en las fotos. Prueba con fotos más nítidas.");
+        if(oasV.size && !pr.oa) pr.oa = oas.filter(o=> oasV.has(o.c)).map(o=> o.c).join(", ");
+        guardarKit(); cargando(false); toast(`${ok} de ${pr.n} preguntas analizadas. Revisa y corrige con un toque.`, 4500); const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y});
+      }catch(err){ cargando(false); toast(esErrorRed(err) ? SIN_RED : (err.message || "No se pudo analizar"), 4500); } };
+  };
   const pintarPrueba = (pr)=>{
     const al = nomina(pr.curso), lista_ = Object.entries(pr.res||{}).sort((a,b)=>a[0].localeCompare(b[0]));
     const listaPauta = pr.pauta.every(Boolean);
@@ -4530,10 +4578,12 @@ HERR.corrector = (c)=>{
       <input type="file" id="coInp" accept="image/*" capture="environment" style="display:none">
       <div id="coRev"></div>
       <div class="card" style="margin-top:12px"><h2>Resultados (${lista_.length}/${al.length || "—"})</h2>${lista_.length ? `<table class="t-res"><tr><th>Estudiante</th><th>Puntaje</th><th>Nota</th></tr>${lista_.map(([n,r])=>{ const p = puntajePrueba(pr, r.r), no = notaEscala(p, pr.n, pr.exig, 1); return `<tr class="${no<4?"bajo":""}" data-al="${esc(n)}"><td>${esc(n)}</td><td>${p}/${pr.n}</td><td><b>${fmt1(no)}</b></td></tr>`; }).join("")}</table><p class="nota">Toca un nombre para revisar su hoja.</p>` : `<p class="nota">Aún no hay hojas corregidas.</p>`}</div>
+      <div id="coHabs"></div>
       ${analisisHTML(pr, lista_)}
       ${lista_.length ? `<button class="btn ${(pr.habs||[]).some(Boolean) ? "sec" : "pri"} full" id="coPdf">🖨️ Ver e imprimir resultados</button>` : ""}
       <button class="btn peligro full" id="coBorrar" style="margin-top:10px">Borrar esta prueba</button>`;
-    $("#coVolver").onclick = ()=>{ abierta = null; pintar(); };
+    $("#coVolver").onclick = ()=>{ abierta = null; habAbierto = false; pintar(); };
+    tarjetaHabs(pr);
     $("#gPauta").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const q = +b.dataset.q; pr.pauta[q] = pr.pauta[q] === b.dataset.l ? "" : b.dataset.l; pr.t = Date.now(); guardarKit(); pintarPrueba(pr); };
     $("#coEx").onchange = e=>{ pr.exig = Math.max(40, Math.min(80, +e.target.value || 60)); pr.t = Date.now(); guardarKit(); pintarPrueba(pr); };
     $("#coBorrar").onclick = ()=>{ if(confirm(`¿Borrar “${pr.nom}” y sus resultados?`)){ borrarDelKit("corrector", pr.id); abierta = null; pintar(); } };
