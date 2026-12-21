@@ -447,6 +447,13 @@ body.editando .editando-bar{display:flex}
 .ch-pt{min-height:36px; border-radius:9px; border:1.5px dashed #b7c4cd; background:#fff; font-weight:800; font-size:12px; color:var(--soft)} .ch-pt.on{border-style:solid; border-color:var(--marino); background:var(--marino); color:#fff}
 .ch-f small{ font-size:12px; color:var(--soft); margin-top:-2px}
 .ch-f button{min-height:36px; border-radius:9px; border:1.5px solid var(--line); background:#fff; font-weight:800; font-size:12.5px; color:var(--hc)} .ch-f button.on{background:var(--hc); border-color:var(--hc); color:#fff}
+.aj-det > summary{cursor:pointer; font-weight:800; color:var(--marino); font-size:15px; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px}
+.aj-det > summary::-webkit-details-marker{display:none}
+.aj-det > summary::after{content:"›"; font-size:22px; color:var(--soft); transition:transform .15s; line-height:1}
+.aj-det[open] > summary::after{transform:rotate(90deg)}
+.card .aj-det{margin-top:14px; padding-top:10px; border-top:1px solid var(--borde, #e3e9ee)}
+details.card.aj-det > summary{font-size:17px} .aj-det summary small{font-weight:600; color:var(--soft)}
+.aj-sub{display:block; font-size:14px; color:var(--soft); margin:2px 0 6px}
 .cob-ck{width:22px; height:22px; border-radius:7px; border:2px solid #b7c4cd; background:#fff; flex:0 0 auto}
 .cob-oa.sel{background:#eef5fb; border-color:var(--marino)} .cob-oa.sel .cob-ck{background:var(--marino); border-color:var(--marino); box-shadow:inset 0 0 0 3px #fff}
 .cob-oa.modo-v .cob-ev{display:none}
@@ -1053,7 +1060,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
       <h2><span class="tit-ic" style="--c:#e0980f"><svg class="ic"><use href="#i-layout-grid"/></svg></span>Elige una plantilla</h2>
       <div class="plantillas" id="plantillas"></div>
       <div id="ticketZona" style="display:none; margin-top:14px">
-        <label class="simce-op"><input type="checkbox" id="chkTicket"><span><b>Incluir tickets de salida</b><small>Tres preguntas breves alineadas al objetivo de la clase, 4 por hoja para recortar, con sus respuestas en la pauta.</small></span></label>
+        <label class="simce-op"><input type="checkbox" id="chkTicket"><span><b>Incluir tickets de salida</b><small>3 preguntas breves sobre el objetivo, 4 por hoja para recortar.</small></span></label>
       </div>
       <div id="propZona" style="display:none; margin-top:14px"><b style="display:block; font-size:15px">¿Para qué es la ficha?</b>
         <div class="chips prop-ch" style="margin-top:6px"><button type="button" data-pp="clase">En clases</button><button type="button" data-pp="repaso">Repaso</button><button type="button" data-pp="tarea">Para la casa</button></div></div>
@@ -1079,7 +1086,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
       </label>
       <div class="campo obj-campo"><span>Objetivo de la clase <em>(opcional)</em></span>
         <textarea class="inp" id="txtObjetivo" rows="2" placeholder="Ej: Identificar los efectos de la actividad física en el cuerpo, midiendo su pulso antes y después de correr."></textarea>
-        <div class="obj-pie"><small>Si lo escribes, sale tal cual en la ficha y las actividades se alinean a él. Si lo dejas vacío, la app lo redacta desde el OA o el tema.</small><button class="btn sec" id="btnObjIA" type="button">✨ Proponer</button></div></div>
+        <div class="obj-pie"><small>Si lo dejas vacío, la app lo redacta desde el OA.</small><button class="btn sec" id="btnObjIA" type="button">✨ Proponer</button></div></div>
       <div class="fila2">
         <label class="campo"><span>Cantidad de actividades</span>
           <select class="inp" id="selCant"><option value="pocas">Pocas (corta)</option><option value="normal" selected>Normal</option><option value="muchas">Muchas (larga)</option></select>
@@ -1133,57 +1140,49 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
   <section class="vista" id="v-ajustes">
     <div class="card"><h2>Mi perfil</h2>
       <label class="campo"><span>Nombre y apellido</span><input class="inp" id="pfNom" autocomplete="name"></label>
-      <label class="campo"><span>Asignatura principal</span><select class="inp" id="pfAsig"></select></label>
-      <p class="nota" style="margin:0">Se usa en el encabezado, en las firmas y en lo que redacta la IA.</p></div>
-    <div class="card"><h2>Mis cursos y listas</h2><div id="misListas"></div></div>
-    <div class="card"><h2>Cuenta de Evaluaciones EF <small style="font-weight:600; color:var(--soft)">(opcional)</small></h2><div id="cuentaK"></div></div>
+      <label class="campo" style="margin-bottom:0"><span>Asignatura principal</span><select class="inp" id="pfAsig"></select></label></div>
     <div class="card">
-      <h2>Crear automáticamente (gratis)</h2>
-      <p class="nota" style="margin-top:0">Con una clave gratuita de Google Gemini la app crea las fichas sola. Sin clave también funciona: te da una instrucción para pegar en Claude o ChatGPT y tú pegas la respuesta.</p>
-      <div class="aviso">
-        <b>Cómo sacar la clave (una sola vez):</b><br>
-        1. Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.<br>
-        2. Toca <b>“Create API key”</b> y cópiala.<br>
-        3. Pégala aquí abajo. No pide tarjeta. Queda guardada solo en este teléfono.
-      </div>
+      <h2>Crear con IA (gratis)</h2>
       <label class="campo"><span>Clave de Gemini</span><input class="inp" id="inpClave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AQ.… o AIza…"></label>
       <div class="fila2">
         <button class="btn sec" id="btnVerClave">👁 Mostrar</button>
         <button class="btn pri" id="btnProbar">Guardar y probar</button>
       </div>
       <p class="nota" id="estadoClave"></p>
+      <details class="aj-det" id="claveAyuda"><summary>¿Cómo saco la clave?</summary>
+        <ol class="pasos" style="margin-top:8px"><li><span>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</span></li><li><span>Toca <b>«Create API key»</b> y cópiala.</span></li><li><span>Pégala arriba y toca «Guardar y probar».<small>No pide tarjeta y queda guardada solo en este teléfono. Sin clave, la app te da una instrucción para pegar en Claude o ChatGPT.</small></span></li></ol></details>
     </div>
+    <div class="card"><h2>Mis cursos y listas</h2><div id="misListas"></div></div>
     <div class="card">
-      <h2>Encabezado de las fichas</h2>
-      <label class="campo"><span>Línea 1</span><input class="inp enc" data-k="enc1"></label>
-      <label class="campo"><span>Línea 2</span><input class="inp enc" data-k="enc2"></label>
-      <label class="campo"><span>Línea 3</span><input class="inp enc" data-k="enc3"></label>
-      <label class="campo"><span>Línea 4</span><input class="inp enc" data-k="enc4"></label>
-      <p class="nota" style="margin-top:0">La línea 4 es tu nombre. La última línea es la asignatura de cada ficha.</p>
-      <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="chkEscudo"> Mostrar escudo del colegio</label></label>
-    </div>
-    <div class="card">
-      <h2>Papel para imprimir</h2>
+      <h2>Documentos</h2>
+      <b class="aj-sub">Papel</b>
       <div class="seg" id="segPapel"><button data-p="carta">Carta</button><button data-p="oficio">Oficio</button></div>
-      <p class="nota" style="margin-bottom:0">Se usa en las fichas (PDF y Word) y en los documentos de Herramientas.</p>
+      <details class="aj-det"><summary>Encabezado del colegio</summary>
+        <label class="campo" style="margin-top:8px"><span>Línea 1</span><input class="inp enc" data-k="enc1"></label>
+        <label class="campo"><span>Línea 2</span><input class="inp enc" data-k="enc2"></label>
+        <label class="campo"><span>Línea 3</span><input class="inp enc" data-k="enc3"></label>
+        <input class="inp enc" data-k="enc4" type="hidden">
+        <p class="nota" style="margin-top:0">Debajo van tu nombre (de «Mi perfil») y la asignatura de cada documento.</p>
+        <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="chkEscudo"> Mostrar escudo del colegio</label></label>
+      </details>
     </div>
     <div class="card">
       <h2>Respaldo</h2>
-      <p class="nota" style="margin-top:0">Guarda una copia de todas tus fichas, décimas, planos de sala y ajustes en un archivo. La clave de Gemini no se incluye.</p>
+      <p class="nota" style="margin-top:0">Un archivo con todo lo tuyo, para guardarlo o pasarlo a otro teléfono. No incluye la clave.</p>
       <div class="fila2">
         <button class="btn pri" id="btnRespaldo">⬇️ Respaldar</button>
         <button class="btn sec" id="btnRestaurar">Restaurar</button>
       </div>
       <input type="file" id="inpRestaurar" accept=".json,application/json" style="display:none">
     </div>
-    <div class="card">
-      <h2>Mis otras apps</h2>
-      <div class="apps-lista">
+    <details class="card aj-det"><summary>Cuenta de Evaluaciones EF <small>(opcional)</small></summary><div id="cuentaK" style="margin-top:10px"></div></details>
+    <details class="card aj-det"><summary>Otras apps del colegio</summary>
+      <div class="apps-lista" style="margin-top:10px">
         <a href="https://fasc251284-droid.github.io/evaluaciones-ef/" target="_blank" rel="noopener"><b>Evaluaciones EF</b><small>Cursos, instrumentos y registro de calificaciones</small></a>
         <a href="../horarios/" target="_blank" rel="noopener"><b>Horarios JP2</b><small>Horario del colegio sin topes</small></a>
         <a href="../notas/" target="_blank" rel="noopener"><b>Notas JP2</b><small>Notas del libro de clases desde una foto</small></a>
       </div>
-    </div>
+    </details>
     <div class="ver-app">Fichas JP2 · versión <span id="verApp"></span></div>
   </section>
 </main>
@@ -1317,7 +1316,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.40.5";
+const VERSION_APP = "2.41.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1581,7 +1580,7 @@ function pintarNiveles(){
   $("#niveles").innerHTML = NIVELES.map(n=>`<button class="nivel ${st.niveles.includes(n.id)?"on":""}" data-id="${n.id}" style="--c:${COL_NV[n.id].c}; --ct:${COL_NV[n.id].t}"><span class="chk">✓</span><span class="t"><b>${esc(n.nom)}</b><small>${esc(n.des)}</small></span><span class="pt">${n.pt}</span></button>`).join("");
 }
 function notaModo(){
-  $("#notaModo").innerHTML = ajustes.clave ? "Se crea automáticamente con tu clave de Gemini." : "Sin clave: te daré una instrucción para pegar en Claude o ChatGPT. <a href='#' id='lnkAj'>Hacerlo automático</a>";
+  $("#notaModo").innerHTML = ajustes.clave ? "" : "Sin clave: te daré una instrucción para pegar en Claude o ChatGPT. <a href='#' id='lnkAj'>Hacerlo automático</a>";
   const l = $("#lnkAj"); if(l) l.onclick = (e)=>{ e.preventDefault(); ir("ajustes"); };
 }
 
@@ -2868,6 +2867,7 @@ $("#lista").addEventListener("click", e=>{
 /* ---------- Ajustes ---------- */
 function pintarAjustes(){
   try{ pintarPerfil(); pintarMisListas(); }catch(e){ console.error(e); }
+  try{ $("#claveAyuda").open = !ajustes.clave; const ck = $("#cuentaK"); if(ck && K.user) ck.closest("details").open = true; }catch(e){}
   $("#inpClave").value = ajustes.clave; $$(".enc").forEach(i=> i.value = ajustes[i.dataset.k] || ""); $("#chkEscudo").checked = ajustes.escudo; $("#verApp").textContent = VERSION_APP; pintarPapel();
   if(typeof pintarCuenta === "function") pintarCuenta();
   $("#estadoClave").textContent = ajustes.clave ? "✓ Clave guardada. Las fichas se crean automáticamente." : "Sin clave: se usa el modo copiar y pegar.";
@@ -3296,7 +3296,7 @@ function editorLista(cont, cid, alGuardar){
   const q = (x)=> cont.querySelector(x);
   const desdeCuenta = (K.rosters[cid]||[]).length > 0, L = (rostersLocales()[cid] || []);
   if(desdeCuenta){ cont.innerHTML = `<p class="nota">La lista del ${esc(nombreCurso(cid))} viene de tu cuenta de Evaluaciones EF (${K.rosters[cid].length} estudiantes).</p>`; return; }
-  cont.innerHTML = `<label class="campo"><span>Estudiantes del ${esc(nombreCurso(cid))} · uno por línea, en el orden del libro</span><textarea class="inp" id="elTxt" rows="9" placeholder="Pega aquí la lista. Ej:&#10;Ana Rojas Pérez&#10;Benjamín Soto Díaz">${esc(L.join("\n"))}</textarea></label>
+  cont.innerHTML = `<label class="campo"><span>Estudiantes del ${esc(nombreCurso(cid))} · uno por línea, en el orden del libro</span><textarea class="inp" id="elTxt" rows="7" placeholder="Pega aquí la lista. Ej:&#10;Ana Rojas Pérez&#10;Benjamín Soto Díaz">${esc(L.join("\n"))}</textarea></label>
     <p class="nota" id="elCta" style="margin:-4px 0 8px">${L.length} estudiantes</p>
     <div class="fila2"><button class="btn sec" id="elFoto" type="button">📷 Desde una foto</button><button class="btn pri" id="elOk" type="button">Guardar lista</button></div>
     <input type="file" id="elInp" accept="image/*" style="display:none">`;
@@ -3318,7 +3318,7 @@ function abrirListas(cid){ if(cid) K.curso = cid; ir("ajustes"); setTimeout(()=>
 function pintarMisListas(){
   const c = $("#misListas"); if(!c) return;
   const n = (cid)=> nomina(cid).length;
-  c.innerHTML = `<p class="nota" style="margin-top:0">Las herramientas con nómina (asistencia, grupos, planillas, corrector, resultados…) usan estas listas. Quedan en este teléfono y en tu respaldo.</p>
+  c.innerHTML = `<p class="nota" style="margin-top:0">Las usan asistencia, grupos, planillas y el corrector.</p>
     <div class="cursos" id="mlCursos">${CURSOS_K.map(([id,l])=>`<button data-c="${id}" class="${id===K.curso?"on":""}">${l}<small class="ml-n">${n(id) || "—"}</small></button>`).join("")}</div><div id="mlEd"></div>`;
   $("#mlCursos").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; K.curso = b.dataset.c; LS.set("cursoK", K.curso); pintarMisListas(); };
   editorLista($("#mlEd"), K.curso, ()=> pintarMisListas());
@@ -3393,8 +3393,8 @@ const MOMENTOS = [
     ["leccionario","📒","Leccionario"],["bitacora","📷","Bitácora con fotos"],["transcribir","📷","Foto a documento"],["acto","📣","Libreto de actos"],["diplomas","🏅","Diplomas"],["implementos","📦","Préstamo de implementos"]]}
 ];
 function pintarMomentos(){
-  $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; return `<div class="mom" style="--c:${c.c}; --ct:${c.ct}"><div class="cab-m"><span class="mos">${ico(c.i)}</span><div><div class="et">${m.n} · ${esc(m.et)}</div><h2>${esc(m.tit)}</h2></div></div><p>${esc(m.des)}</p>` +
-    m.h.map(([id, , nom, tag])=>`<button class="herr" data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(nom)}</span>${tag?`<small>${esc(tag)}</small>`:""}${`<span class="h-star" data-fav="${id}" role="button" aria-label="Agregar a favoritas">☆</span>`}${ico("chevron-right","flecha")}</button>`).join("") + `</div>`; }).join("");
+  $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; return `<div class="mom" style="--c:${c.c}; --ct:${c.ct}"><div class="cab-m"><span class="mos">${ico(c.i)}</span><div><h2>${esc(m.tit)}</h2><p>${esc(m.des)}</p></div></div>` +
+    m.h.filter(([id])=> id !== "juegos" || ASIG_PROF() === "Educación Física y Salud").map(([id, , nom, tag])=>`<button class="herr" data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(nom)}</span>${tag?`<small>${esc(tag)}</small>`:""}${`<span class="h-star" data-fav="${id}" role="button" aria-label="Agregar a favoritas">☆</span>`}${ico("chevron-right","flecha")}</button>`).join("") + `</div>`; }).join("");
   if(typeof pintarFavH === "function") pintarFavH();
 }
 /* Buscador de herramientas */
@@ -5425,7 +5425,7 @@ const CAT_G = {
   tec:{n:"Tecnología e IA", c:"#0f3a52", ct:"#dbe6ee"}, ef:{n:"Educación Física", c:"#cf4a2c", ct:"#fbe3dd"}, bienestar:{n:"Bienestar docente", c:"#b83a72", ct:"#fbe2ee"}};
 const G = {indice:null, cache:{}, cat:"", q:"", abierta:null};
 /* ---------- Cobertura curricular: qué OA del año ya trabajaste y evaluaste ---------- */
-const segCurriculo = (v)=> `<div class="seg cur-seg"><button data-cv="cob" class="${v==="cob"?"on":""}">🎯 Cobertura</button><button data-cv="res" class="${v==="res"?"on":""}">📊 Resultados</button><button data-cv="guias" class="${v==="guias"?"on":""}">📚 Guías</button></div>`;
+const segCurriculo = (v)=> `<div class="seg cur-seg"><button data-cv="cob" class="${v==="cob"?"on":""}">Cobertura</button><button data-cv="res" class="${v==="res"?"on":""}">Resultados</button><button data-cv="guias" class="${v==="guias"?"on":""}">Guías</button></div>`;
 function activarSegCurriculo(){ $$("[data-cv]").forEach(b=> b.onclick = ()=>{ LS.set("curVista", b.dataset.cv); G.abierta = null; pintarGuias(); window.scrollTo({top:0}); }); }
 const numOA = (t)=>{ const m = String(t||"").match(/OA\s*0*(\d+)/i); return m ? +m[1] : null; };
 const numsOA = (t)=> Array.from(String(t||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> +m[1]);
@@ -6440,7 +6440,7 @@ const ICO_PL = {ensayo:"trophy", diagnostica:"target", pendiente:"flag", organiz
 const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
-  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", sopa:"grid-3x3", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb"};
+  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", sopa:"type", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"messages-square"}, {c:"#0f6b78", ct:"#dcf0f2", i:"notebook-pen"}];
 /* palabras para el buscador de herramientas */
 const CLAVES_H = {asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
