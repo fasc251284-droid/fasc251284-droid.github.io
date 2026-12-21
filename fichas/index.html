@@ -447,11 +447,50 @@ body.editando .editando-bar{display:flex}
 .ch-pt{min-height:36px; border-radius:9px; border:1.5px dashed #b7c4cd; background:#fff; font-weight:800; font-size:12px; color:var(--soft)} .ch-pt.on{border-style:solid; border-color:var(--marino); background:var(--marino); color:#fff}
 .ch-f small{ font-size:12px; color:var(--soft); margin-top:-2px}
 .ch-f button{min-height:36px; border-radius:9px; border:1.5px solid var(--line); background:#fff; font-weight:800; font-size:12.5px; color:var(--hc)} .ch-f button.on{background:var(--hc); border-color:var(--hc); color:#fff}
+/* Normativa: promoción, apoyos, retroalimentación, reflexión */
+.pm-fuente{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid #e8eef2; font-size:14px}
+.pm-fuente:first-of-type{border-top:0}
+.pm-fuente b{min-width:98px; color:var(--marino); white-space:nowrap} .pm-fuente span{color:var(--soft); line-height:1.35}
+.pm-fuente b::before{content:"○ "; color:#b8c4cc} .pm-fuente.ok b::before{content:"● "; color:#1e8a5f}
+.pm-kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 12px}
+.pm-kpis > *{background:#fff; border:1px solid #e3e9ee; border-radius:14px; padding:10px 8px; text-align:center; font-size:12.5px; color:var(--soft); font-family:inherit}
+.pm-kpis b{display:block; font-size:24px; color:var(--marino)} .pm-kpis button b{color:#c0392b} .pm-kpis button.on{border-color:#c0392b; background:#fdeeee}
+.pm-lista{padding:6px 10px} .pm-lista > .nota{padding:8px}
+.pm-fila{display:flex; align-items:center; gap:10px; width:100%; background:none; border:0; border-bottom:1px solid #eef2f5; padding:11px 4px; text-align:left; font-family:inherit; color:inherit; cursor:pointer}
+.pm-fila:last-child{border-bottom:0} .pm-fila .flecha{width:18px; height:18px; color:var(--soft); flex:none}
+.pm-n{flex:1; min-width:0} .pm-n b{display:block; font-size:15px; overflow-wrap:anywhere} .pm-n small{display:block; color:var(--soft); font-size:12.5px; margin-top:2px}
+.pm-dot{width:11px; height:11px; border-radius:50%; flex:none; background:#b8c4cc}
+.pm-dot.riesgo{background:#c0392b} .pm-dot.ok{background:#1e8a5f} .pm-dot.ap{background:#7457c0}
+.pm-estado{border-left:4px solid var(--c); background:#f6f8fa; border-radius:10px; padding:9px 12px; margin:0 0 12px}
+.pm-estado b{color:var(--c); display:block} .pm-estado small{display:block; color:#44525c; margin-top:2px}
+.pm-notas{margin-bottom:10px}
+.pm-seg{display:flex; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid #eef2f5; font-size:14px}
+.pm-seg span{flex:1} .pm-seg button, .ep-fila button{border:0; background:#f1f4f6; border-radius:8px; width:30px; height:30px; color:var(--soft); flex:none}
+.pm-segN{display:flex; gap:8px; margin-top:8px} .pm-segN .inp{flex:1}
+.ep-fila{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #eef2f5}
+.ep-fila > div{flex:1} .ep-fila b{display:block; font-size:14px} .ep-fila small{display:block; color:var(--soft); font-size:13px; margin-top:2px}
+.nv-ref{margin:0 0 12px} .nv-cab{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px}
+.nv-cab b{font-size:14px; color:var(--marino)} .nv-cab small{color:var(--soft); font-size:12px}
+.nv-barra{display:flex; height:12px; border-radius:7px; overflow:hidden; background:#eef2f5; gap:2px}
+.nv-ley{display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:6px; font-size:12.5px; color:#44525c}
+.nv-ley i{display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px}
+.nv-nota{display:block; color:var(--soft); font-size:11.5px; margin-top:5px; line-height:1.3}
+.rs-hero .nv-ref{margin:14px 0 0}
+.nv-pt{display:inline-block; width:8px; height:8px; border-radius:50%; margin-left:6px; vertical-align:middle}
+.rt-al{border-bottom:1px solid #eef2f5; padding:8px 0} .rt-al summary{font-weight:700; cursor:pointer}
+.rt-t{margin-top:8px; min-height:96px; font-size:14px}
+.rf-dom{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:10px}
+.rf-dom button{border:1px solid #e3e9ee; background:#fff; border-radius:12px; padding:8px 6px; font-family:inherit; text-align:center}
+.rf-dom button.on{border-color:var(--azul); background:var(--azul-claro)}
+.rf-dom b{display:block; color:var(--marino)} .rf-dom small{color:var(--soft)}
+.rf-dom i{display:block; height:5px; background:#eef2f5; border-radius:3px; margin:5px 0 3px; overflow:hidden} .rf-dom i i{background:var(--azul); margin:0; height:100%}
 .aj-det > summary{cursor:pointer; font-weight:800; color:var(--marino); font-size:15px; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px}
 .aj-det > summary::-webkit-details-marker{display:none}
 .aj-det > summary::after{content:"›"; font-size:22px; color:var(--soft); transition:transform .15s; line-height:1}
 .aj-det[open] > summary::after{transform:rotate(90deg)}
 .card .aj-det{margin-top:14px; padding-top:10px; border-top:1px solid var(--borde, #e3e9ee)}
+.card > .aj-det:first-child{margin-top:0; padding-top:0; border-top:0}
+.d-adap{display:block; margin-top:12px} .d-adap > span{display:block; font-size:14px; font-weight:700; color:var(--soft); margin-bottom:6px}
 details.card.aj-det > summary{font-size:17px} .aj-det summary small{font-weight:600; color:var(--soft)}
 .aj-sub{display:block; font-size:14px; color:var(--soft); margin:2px 0 6px}
 .cob-ck{width:22px; height:22px; border-radius:7px; border:2px solid #b7c4cd; background:#fff; flex:0 0 auto}
@@ -1316,7 +1355,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.41.0";
+const VERSION_APP = "2.42.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1389,7 +1428,8 @@ const OFICIO_PT = {width:612, height:935};
 function papelPDF(){ return ajustes.papel === "oficio" ? OFICIO_PT : "LETTER"; }
 function papelWord(){ return {width:12240, height: ajustes.papel === "oficio" ? 18709 : 15840}; }
 function pintarPapel(){ $$("#segPapel button, #dPapel button").forEach(b=> b.classList.toggle("on", b.dataset.p === (ajustes.papel||"carta"))); }
-function letraDe(f){ const k = +((f && f.cfg && f.cfg.letra) || 1); return [1, 1.15, 1.3].includes(k) ? k : 1; }
+let ADAP = null;   // hoja adecuada para un estudiante (Decreto 83)
+function letraDe(f){ if(ADAP && ADAP.letra) return 1.3; const k = +((f && f.cfg && f.cfg.letra) || 1); return [1, 1.15, 1.3].includes(k) ? k : 1; }
 /* Avisos de conexión */
 const SIN_RED = "Sin conexión a internet. Conéctate a wifi o datos y vuelve a intentarlo.";
 function esErrorRed(e){ return !navigator.onLine || /load failed|failed to fetch|networkerror|network request failed|internet connection/i.test(String(e && e.message || e)); }
@@ -2399,7 +2439,9 @@ $("#btnDescargar").onclick = ()=>{
   const f = st.ficha;
   $("#dOpcs").innerHTML = f.data.niveles.map((nv,i)=>{ const m = NIVELES.find(n=>n.id===nv.nivel); return `<label><input type="checkbox" value="${i}" checked> ${m.pt} ${esc(m.nom)}</label>`; }).join("") +
     (((f.data.ticket||{}).items||[]).length ? `<label><input type="checkbox" value="ticket" checked> 🎟️ Tickets de salida (4 por hoja)</label>` : "") +
-    `<label><input type="checkbox" value="pauta" ${f.cfg.pauta!==false?"checked":""}> 🔑 Pauta de respuestas</label>`;
+    `<label><input type="checkbox" value="pauta" ${f.cfg.pauta!==false?"checked":""}> 🔑 Pauta de respuestas</label>` + opcionesAdap(f);
+  const sa = $("#dAdap"); if(sa) sa.onchange = ()=>{ const a = listaKit("apoyos").find(x=> x.id === sa.value), iR = f.data.niveles.findIndex(nv=> nv.nivel === "refuerzo");
+    if(a && (a.objetivos||[]).includes("Graduación del nivel de complejidad") && iR >= 0){ $$("#dOpcs input[type=checkbox]").forEach(i=>{ if(/^\d+$/.test(i.value)) i.checked = +i.value === iR; }); toast("Se eligió la versión de refuerzo (graduación de la complejidad)"); } };
   $("#dListo").style.display = "none"; archivoListo = null; pintarPapel();
   abrirVentana("#vDescargar");
 };
@@ -2431,11 +2473,12 @@ $("#dPdf").onclick = async ()=>{
   cargando(true, "Armando el PDF…");
   try{
     await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts);
+    prepararAdap(); avisoAdap();
     const blob = await crearPDF(partes);
-    listoParaCompartir(blob, nombreArchivo("pdf"));
+    listoParaCompartir(blob, ADAP ? nombreArchivo("pdf").replace(/\.pdf$/, ` - ${ADAP.al}.pdf`) : nombreArchivo("pdf"));
     verAntesDeImprimir(archivoListo);
   }catch(e){ toast(e.message || "No se pudo crear el PDF", 4000); }
-  finally{ cargando(false); }
+  finally{ cargando(false); ADAP = null; }
 };
 /* Escudo en tamaño liviano para los PDF */
 /* Escudo muy tenue para la marca de agua de los diplomas */
@@ -2503,7 +2546,7 @@ async function crearPDF(partes){
   function campos(esPrueba, total){
     const c = (t)=>({text:t, fontSize:9.5, border:[false,false,false,true], margin:[0,6,0,1]});
     const e = {text:"", border:[false,false,false,false]};
-    const fila = [c("Nombre:"), e, c("Curso:"), e, c("Fecha:")], anchos = ["*",12,100,12,85];
+    const fila = [c(ADAP ? "Nombre: " + ADAP.al : "Nombre:"), e, c("Curso:"), e, c("Fecha:")], anchos = ["*",12,100,12,85];
     if(esPrueba){ fila.push(e, c(`Puntaje:      /${total||""}`)); anchos.push(12, 85); }
     return {table:{widths:anchos, body:[fila]}, layout:{hLineWidth:()=>0.7, vLineWidth:()=>0, hLineColor:()=>"#555", paddingLeft:()=>0, paddingRight:()=>0, paddingTop:()=>0, paddingBottom:()=>1}, margin:[0,0,0,8]};
   }
@@ -2692,10 +2735,11 @@ $("#dWord").onclick = async ()=>{
   cargando(true, "Armando el Word…");
   try{
     await cargarScript(LIB.docx);
+    prepararAdap(); avisoAdap();
     const blob = await crearWord(partes);
-    listoParaCompartir(blob, nombreArchivo("docx"));
+    listoParaCompartir(blob, ADAP ? nombreArchivo("docx").replace(/\.docx$/, ` - ${ADAP.al}.docx`) : nombreArchivo("docx"));
   }catch(e){ toast(e.message || "No se pudo crear el Word", 4000); }
-  finally{ cargando(false); }
+  finally{ cargando(false); ADAP = null; }
 };
 async function crearWord(partes){
   const D = window.docx; const f = st.ficha, d = f.data;
@@ -2743,7 +2787,7 @@ async function crearWord(partes){
     const total = nv.secciones.reduce((s,x)=>s+(x.puntaje||0),0);
     kL = 1; const encabezado = cab(meta.pt); kL = letraDe(f);
     const out = encabezado.concat([titulo(d.titulo),
-      P(T("Nombre: ______________________________   Curso: ________   Fecha: ________" + (esPrueba ? `   Puntaje: ____/${total||""}` : ""), {size:20}), {spacing:{after:160}})]);
+      P(T((ADAP ? "Nombre: " + ADAP.al + "   " : "Nombre: ______________________________   ") + "Curso: ________   Fecha: ________" + (esPrueba ? `   Puntaje: ____/${total||""}` : ""), {size:20}), {spacing:{after:160}})]);
     const oat = oaTextos(f), cajaObj = {shading:{fill:"EEF5FA", type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:"1F7FB0", space:6}}};
     if(oat.length) out.push(P([T("Objetivo de aprendizaje: ", {bold:true, size:20})].concat(oaCompacto(f) ? [T(oaCompacto(f), {size:20})] : oat.flatMap(o=>[T(o.c + " ", {bold:true, size:20}), T(o.t + " ", {size:20})])), Object.assign({spacing:{after: d.objetivo ? 0 : 120}}, cajaObj)));
     if(d.objetivo && oat.length) out.push(P([T(etObjetivo(f) + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], Object.assign({spacing:{after:120}}, cajaObj)));
@@ -2786,7 +2830,7 @@ async function crearWord(partes){
       kL = 1; cab(meta.pt).forEach(x=> out.push(x));
       out.push(titulo("Hoja de respuestas"));
       out.push(P(T(`${d.titulo} · ${f.cfg.asig} · ${f.cfg.curso}`, {size:19, color:"555555"}), {alignment:D.AlignmentType.CENTER, spacing:{after:120}}));
-      out.push(P(T("Nombre: ______________________________   Curso: ________   Fecha: ________", {size:20}), {spacing:{after:160}}));
+      out.push(P(T((ADAP ? "Nombre: " + ADAP.al + "   " : "Nombre: ______________________________   ") + "Curso: ________   Fecha: ________", {size:20}), {spacing:{after:160}}));
       out.push(P([T("Rellena completamente el círculo de tu respuesta. ", {bold:true, size:19}), T("No marques con visto ni con cruz. Usa lápiz grafito.", {size:19})], {spacing:{after:200}}));
       const col = Math.ceil(q.length / 3), cols = [q.slice(0,col), q.slice(col,2*col), q.slice(2*col)];
       const filas = Array.from({length:col}, (_,r)=> cols.map(c=> c[r] ? `${c[r].num}.   ` + (c[r].tipo === "vf" ? ["V","F"] : LETM.slice(0, c[r].ops).split("")).map(l=>`(${l})`).join("  ") : ""));
@@ -3219,6 +3263,7 @@ async function bajarKit(){
     K.kit.decimas = dec;
     K.kit.planos = Object.assign({}, n.planos || {}, K.kit.planos || {});
     K.kit.rostersLocal = Object.assign({}, n.rostersLocal || {}, K.kit.rostersLocal || {});
+    K.kit.promoMan = Object.assign({}, n.promoMan || {}, K.kit.promoMan || {});
     // fichas: se juntan las del teléfono y las de la nube; gana la más reciente
     const mapa = {}; (n.fichas||[]).concat(fichas).forEach(f=>{ if(f && f.id && (!mapa[f.id] || (f.actualizada||0) > (mapa[f.id].actualizada||0))) mapa[f.id] = f; });
     const borradas = new Set([...(n.borradas || []), ...(K.kit.borradas || [])]);
@@ -3229,7 +3274,7 @@ async function bajarKit(){
     Object.entries(K.kit.asistencia || {}).forEach(([cid, dias])=>{ asis[cid] = asis[cid] || {}; Object.entries(dias||{}).forEach(([f, r])=>{ if(!asis[cid][f] || (r.t||0) > (asis[cid][f].t||0)) asis[cid][f] = r; }); });
     K.kit.asistencia = asis;
     // pruebas, calendario y entrevistas: se juntan; gana la versión más reciente de cada una
-    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades","cobertura"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
+    ["corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades","cobertura","apoyos","episodios","acompana","reflexiones"].forEach(k=>{ const m = {}; (n[k]||[]).concat(K.kit[k]||[]).forEach(x=>{ if(x && x.id && (!m[x.id] || (x.t||0) > (m[x.id].t||0))) m[x.id] = x; });
       K.kit[k] = Object.values(m).filter(x=>!borradas.has(x.id)); });
     LS.set("fichas", fichas);
   }
@@ -3241,7 +3286,7 @@ async function subirKit(){
   if(!K.sb || !K.user) return false;
   const contenido = {decimas:K.kit.decimas, planos:K.kit.planos, fichas, borradas:K.kit.borradas||[],
     asistencia:K.kit.asistencia||{}, corrector:K.kit.corrector||[], calendario:K.kit.calendario||[], entrevistas:K.kit.entrevistas||[], transcripciones:K.kit.transcripciones||[],
-    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[], bancoPreg:K.kit.bancoPreg||[], actividades:K.kit.actividades||[], cobertura:K.kit.cobertura||[]};
+    accidentes:K.kit.accidentes||[], autorizaciones:K.kit.autorizaciones||[], salud:K.kit.salud||[], inventario:K.kit.inventario||[], prestamos:K.kit.prestamos||[], bitacora:K.kit.bitacora||[], indPropios:K.kit.indPropios||[], guiasProg:K.kit.guiasProg||[], rubricas:K.kit.rubricas||[], bancoPreg:K.kit.bancoPreg||[], actividades:K.kit.actividades||[], cobertura:K.kit.cobertura||[], apoyos:K.kit.apoyos||[], episodios:K.kit.episodios||[], acompana:K.kit.acompana||[], reflexiones:K.kit.reflexiones||[], promoMan:K.kit.promoMan||{}};
   const { error } = await K.sb.from(SB_TABLA).upsert({user_id:K.user.id, curso_id:KIT_ID, contenido, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
   if(error){ console.warn("kit:", error.message); return false; }
   return true;
@@ -3386,11 +3431,11 @@ const MOMENTOS = [
   {n:"02", et:"En clases", ico:"👥", tit:"Dirige la clase", des:"Pasa lista, organiza grupos y maneja los tiempos.", h:[
     ["asistencia","✅","Asistencia"],["reloj","⏱️","Temporizador e intervalos"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["plano","🪑","Plano de sala"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
   {n:"03", et:"Evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige, crea rúbricas y pruebas, y calcula notas.", h:[
-    ["corrector","📷","Corrector con cámara"],["rubrica","📐","Instrumentos de evaluación"],["banco","🗂️","Banco de preguntas"],["planillas","🗒️","Planillas con la nómina"],["decimas","➕","Registro de décimas"],["escala","📏","Escala de notas"],["promedios","🧮","Calculadora de promedios"],["exportar","📊","Exportar notas al libro"],["calendario","📅","Calendario de evaluaciones"]]},
+    ["corrector","📷","Corrector con cámara"],["rubrica","📐","Instrumentos de evaluación"],["banco","🗂️","Banco de preguntas"],["planillas","🗒️","Planillas con la nómina"],["decimas","➕","Registro de décimas"],["escala","📏","Escala de notas"],["promedios","🧮","Calculadora de promedios"],["exportar","📊","Exportar notas al libro"],["calendario","📅","Calendario de evaluaciones"],["promocion","📈","Promoción y acompañamiento"]]},
   {n:"04", et:"Curso y familias", ico:"🤝", tit:"Acompaña a tu curso", des:"Comunicaciones, entrevistas, autorizaciones y cuidado de los estudiantes.", h:[
-    ["comunicacion","✉️","Comunicaciones"],["entrevistas","🤝","Entrevistas con apoderados"],["informe","🏠","Informe al hogar"],["autorizaciones","📝","Autorizaciones con colilla"],["anotacion","🖊️","Anotaciones"],["salud","❤️","Indicaciones médicas"],["accidente","🚑","Accidente escolar"]]},
+    ["comunicacion","✉️","Comunicaciones"],["entrevistas","🤝","Entrevistas con apoderados"],["apoyos","🧩","Inclusión: PACI y apoyos"],["informe","🏠","Informe al hogar"],["autorizaciones","📝","Autorizaciones con colilla"],["anotacion","🖊️","Anotaciones"],["salud","❤️","Indicaciones médicas"],["accidente","🚑","Accidente escolar"]]},
   {n:"05", et:"Registros", ico:"🗂️", tit:"Registra y documenta", des:"Leccionario, bitácora, documentos, actos, diplomas e implementos.", h:[
-    ["leccionario","📒","Leccionario"],["bitacora","📷","Bitácora con fotos"],["transcribir","📷","Foto a documento"],["acto","📣","Libreto de actos"],["diplomas","🏅","Diplomas"],["implementos","📦","Préstamo de implementos"]]}
+    ["leccionario","📒","Leccionario"],["bitacora","📷","Bitácora con fotos"],["reflexion","💭","Reflexión de mi clase (MBE)"],["transcribir","📷","Foto a documento"],["acto","📣","Libreto de actos"],["diplomas","🏅","Diplomas"],["implementos","📦","Préstamo de implementos"]]}
 ];
 function pintarMomentos(){
   $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; return `<div class="mom" style="--c:${c.c}; --ct:${c.ct}"><div class="cab-m"><span class="mos">${ico(c.i)}</span><div><h2>${esc(m.tit)}</h2><p>${esc(m.des)}</p></div></div>` +
@@ -3930,14 +3975,19 @@ HERR.comunicacion = (c)=> panelRedaccion(c, {tit:"Nueva comunicación", archivo:
 Contenido a comunicar: ${m}
 Tono: ${v_("rdTono")}. Español de Chile, claro, respetuoso y sin errores. Incluye saludo, el mensaje ordenado (con fecha, hora, lugar o materiales si corresponde), una despedida y la firma "${[nombreProf(), cargoProf()].filter(Boolean).join(", ")}". Máximo 180 palabras. No inventes datos que no estén en el contenido.`; }});
 
+const MEDIDAS_F = ["Sin medida aún","Diálogo formativo con el estudiante","Acción de reparación del daño","Trabajo pedagógico o servicio formativo","Citación al apoderado","Derivación a Convivencia Escolar"];
 HERR.anotacion = (c)=> panelRedaccion(c, {tit:"Nueva anotación", archivo:"Instrucción anotación", conCurso:true, foto:"rdHecho",
-  campos:(nom)=> selAlumno(nom) + `<label class="campo"><span>Tipo</span><select class="inp" id="rdTipo"><option>Positiva</option><option>Negativa</option><option>Observación</option></select></label>
+  campos:(nom)=> selAlumno(nom) + `<label class="campo"><span>Tipo</span><select class="inp" id="rdTipo" onchange="document.getElementById('rdConv').style.display = this.value === 'Negativa' ? 'block' : 'none'"><option>Positiva</option><option>Negativa</option><option>Observación</option></select></label>
     <label class="campo"><span>¿Qué pasó?</span><textarea class="inp" id="rdHecho" placeholder="Ej: ayudó a un compañero que se lesionó y avisó de inmediato al profesor."></textarea></label>
+    <div id="rdConv" style="display:none"><label class="campo"><span>Medida formativa</span><select class="inp" id="rdMed">${MEDIDAS_F.map(m=>`<option>${m}</option>`).join("")}</select></label>
+      <label class="opcs" style="display:block; margin-bottom:10px"><label style="border:0"><input type="checkbox" id="rdProt"> Avisé a Convivencia Escolar para activar el protocolo</label></label>
+      <p class="nota" style="margin-top:0">Ley 21.809: se prefieren las medidas formativas y deben ser proporcionales a la falta y a la edad.</p></div>
     <label class="campo"><span>Fecha</span><input class="inp" id="rdFecha" value="${hoyTxt()}"></label>`,
   prompt:()=>{ const h = v_("rdHecho"), a = v_("rdAl"); if(!h){ toast("Describe lo que pasó"); return null; }
+    const neg = v_("rdTipo") === "Negativa", med = neg && v_("rdMed") && v_("rdMed") !== MEDIDAS_F[0] ? v_("rdMed") : "", prot = neg && $("#rdProt") && $("#rdProt").checked;
     return `Redacta una anotación ${v_("rdTipo").toLowerCase()} para el libro de clases (registro escolar chileno) del estudiante ${a || "(nombre del estudiante)"} del ${nombreCurso(K.curso)}, en la asignatura de Educación Física y Salud, con fecha ${v_("rdFecha")}.
 Hecho observado por el profesor: ${h}
-Reglas: redacción objetiva y en tercera persona, describe solo conductas observables (qué hizo, cuándo y dónde), sin juicios de valor, sin adjetivos descalificadores ni diagnósticos, lenguaje formal y respetuoso. ${v_("rdTipo") === "Negativa" ? "Si corresponde, menciona la acción tomada por el profesor (conversación, aviso al apoderado) solo si aparece en el hecho." : ""} Entre 25 y 70 palabras, en un solo párrafo.`; }});
+Reglas: redacción objetiva y en tercera persona, describe solo conductas observables (qué hizo, cuándo y dónde), sin juicios de valor, sin adjetivos descalificadores ni diagnósticos, lenguaje formal y respetuoso. ${neg ? "Si corresponde, menciona la acción tomada por el profesor (conversación, aviso al apoderado) solo si aparece en el hecho." : ""}${med ? ` Termina indicando la medida formativa aplicada: ${med.toLowerCase()}.` : ""}${prot ? " Indica que se informó a Convivencia Escolar para activar el protocolo correspondiente." : ""} Entre 25 y 70 palabras, en un solo párrafo.`; }});
 
 HERR.leccionario = (c)=> panelRedaccion(c, {tit:"Nuevo leccionario", archivo:"Instrucción leccionario", conCurso:true, foto:"rdAct",
   campos:()=>`<label class="campo"><span>Fecha</span><input class="inp" id="rdFecha" value="${hoyTxt()}"></label>
@@ -4682,15 +4732,17 @@ Responde solo JSON: {"preguntas":[{"n":1,"habilidad":"...","oa":"OA 1","tema":".
       <button class="btn sec full" id="coMano" style="margin-top:10px">✍️ Corregir a mano</button>
       <input type="file" id="coInp" accept="image/*" capture="environment" style="display:none">
       <div id="coRev"></div>
-      <div class="card" style="margin-top:12px"><h2>Resultados (${lista_.length}/${al.length || "—"})</h2>${lista_.length ? `<table class="t-res"><tr><th>Estudiante</th><th>Puntaje</th><th>Nota</th></tr>${lista_.map(([n,r])=>{ const p = puntajePrueba(pr, r.r), no = notaEscala(p, maxPr(pr), pr.exig, 1); return `<tr class="${no<4?"bajo":""}" data-al="${esc(n)}"><td>${esc(n)}</td><td>${p}/${maxPr(pr)}</td><td><b>${fmt1(no)}</b></td></tr>`; }).join("")}</table><p class="nota">Toca un nombre para revisar su hoja.</p>` : `<p class="nota">Aún no hay hojas corregidas.</p>`}</div>
+      <div class="card" style="margin-top:12px"><h2>Resultados (${lista_.length}/${al.length || "—"})</h2>${lista_.length ? `${nivelesHTML(lista_.map(([,r])=> Math.round(puntajePrueba(pr, r.r) * 100 / maxPr(pr))))}<table class="t-res"><tr><th>Estudiante</th><th>Puntaje</th><th>Nota</th></tr>${lista_.map(([n,r])=>{ const p = puntajePrueba(pr, r.r), no = notaEscala(p, maxPr(pr), pr.exig, 1), nv = nivelRef(Math.round(p * 100 / maxPr(pr))); return `<tr class="${no<4?"bajo":""}" data-al="${esc(n)}"><td>${esc(n)}</td><td>${p}/${maxPr(pr)}</td><td><b>${fmt1(no)}</b><i class="nv-pt" style="background:${nv.c}" title="${nv.t}"></i></td></tr>`; }).join("")}</table><p class="nota">Toca un nombre para revisar su hoja.</p>` : `<p class="nota">Aún no hay hojas corregidas.</p>`}</div>
       <div id="coHabs"></div>
       ${analisisHTML(pr, lista_)}
       ${preguntasHTML(pr, lista_)}
+      ${retroHTML(pr, lista_)}
       ${lista_.length ? `<button class="btn ${(pr.habs||[]).some(Boolean) ? "sec" : "pri"} full" id="coPdf">🖨️ Ver e imprimir resultados</button>` : ""}
       <button class="btn peligro full" id="coBorrar" style="margin-top:10px">Borrar esta prueba</button>`;
     $("#coVolver").onclick = ()=>{ abierta = null; habAbierto = false; pintar(); };
     const bo = $("#coOrden"); if(bo) bo.onclick = ()=>{ ordenDif = !ordenDif; const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); };
     tarjetaHabs(pr);
+    activarRetro(pr, lista_, ()=>{ const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); });
     $("#gPauta").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const q = +b.dataset.q; pr.pauta[q] = pr.pauta[q] === b.dataset.l ? "" : b.dataset.l; pr.t = Date.now(); guardarKit(); pintarPrueba(pr); };
     $("#coEx").onchange = e=>{ pr.exig = Math.max(40, Math.min(80, +e.target.value || 60)); pr.t = Date.now(); guardarKit(); pintarPrueba(pr); };
     $("#coBorrar").onclick = ()=>{ if(confirm(`¿Borrar “${pr.nom}” y sus resultados?`)){ borrarDelKit("corrector", pr.id); abierta = null; pintar(); } };
@@ -5584,7 +5636,7 @@ function pintarResultados(c){
     c.innerHTML = cab + `
       <div class="card rs-hero"><div class="rs-big"><small>Logro general${filtro ? ` · ${esc(filtro[0])} · ${esc(filtro[1])}` : ""}</small><b style="color:${colLogro(general)}">${general}%</b><i class="rs-barra"><i style="width:${general}%; background:${colLogro(general)}"></i></i></div>
         <div class="rs-kpis"><div><b style="color:${bajos.length ? "#c2410c" : "#1e8a5f"}">${Math.round(bajos.length * 100 / alumnos.length)}%</b>por reforzar<small>${bajos.length} de ${alumnos.length} estudiantes</small></div><div><b>${pruebas.size}</b>pruebas<small>${filas.length} hojas corregidas</small></div></div>
-        ${filtro ? `<button class="btn sec full" id="rsTodo" style="margin-top:10px">Ver todos los cursos</button>` : ""}</div>
+        ${filtro ? `<button class="btn sec full" id="rsTodo" style="margin-top:10px">Ver todos los cursos</button>` : ""}${nivelesHTML(alumnos.map(a=> a.p), "Estudiantes por nivel de logro")}</div>
       ${(()=>{ const acc = []; const habL = Object.entries(hab).map(([h,v])=>({h, p:prom_(v)})).sort((a,b)=> a.p - b.p);
         if(oaL[0] && oaL[0].p < 75) acc.push(`<b>Prioriza OA ${oaL[0].n}</b> en ${esc(oaL[0].curso)} · ${esc(abrevAsig(oaL[0].asig))}: logro ${oaL[0].p}%.`);
         if(habL[0] && habL[0].p < 75) acc.push(`<b>Trabaja la habilidad «${esc(habL[0].h)}»</b>: es la más baja (${habL[0].p}%).`);
@@ -6437,13 +6489,469 @@ const COL_PL = {ensayo:{c:"#1d4ed8",t:"#e2eafd"}, diagnostica:{c:"#0891b2",t:"#d
   sopa:{c:"#db2777",t:"#fce7f1"}, registro:{c:"#15803d",t:"#ddf3e4"}, repaso:{c:"#ea580c",t:"#fdeadc"}, tarea:{c:"#a16207",t:"#f8eccf"}};
 const COL_NV = {refuerzo:{c:"#1e8a5f",t:"#e1f3ea"}, esperado:{c:"#1f7fb0",t:"#e0eff8"}, ampliacion:{c:"#7457c0",t:"#ece6f8"}};
 const ICO_PL = {ensayo:"trophy", diagnostica:"target", pendiente:"flag", organizador:"layout-grid", guia:"compass", ficha:"file-text", lectura:"book-open", evaluacion:"clipboard-check", ticket:"ticket", sopa:"grid-3x3", registro:"chart-column", repaso:"repeat", tarea:"house"};
+/* ================= Normativa: Decreto 67, Decreto 83, Ley TEA y MBE ================= */
+const listaKit = (k)=> (K.kit[k] = K.kit[k] || []);
+const palNom = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zñ ]/g," ").split(/\s+/).filter(x=>x.length>1);
+function mismoNombre(a, b){ const A = palNom(a), B = palNom(b); if(!A.length || !B.length) return false; const [c, l] = A.length <= B.length ? [A, B] : [B, A]; return c.every(w=> l.includes(w)); }
+const anioEsc = ()=>{ const d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); };
+const lsCrudo = (k)=>{ try{ return JSON.parse(localStorage.getItem(k) || "null"); }catch(e){ return null; } };
+const r1 = (x)=> Math.round(x*10 + 1e-9) / 10;
+const tablaDatosPDF = (filas, ancho=130)=>({table:{widths:[ancho,"*"], body:filas.map(([k,v])=>[{text:k, bold:true}, v || "—"])},
+  layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r,n,ci)=> ci===0 ? "#eef5fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:10, margin:[0,0,0,10]});
+const secPDF = (t)=>({text:t, bold:true, fontSize:11.5, color:"#0f3a52", margin:[0,8,0,4]});
+const txtPDF = (t)=>({text: sinEmoji(String(t||"").trim()) || "—", fontSize:10.5, lineHeight:1.3, alignment:"justify", margin:[0,0,0,4]});
+const firmasPDF = (arr)=>({columns: arr.map(t=>({stack:[{canvas:[{type:"line", x1:0, y1:0, x2:140, y2:0, lineWidth:0.8}]}, {text:t, fontSize:9, margin:[0,4,0,0]}], width:"*", alignment:"center"})), margin:[0,46,0,0], unbreakable:true});
+const listaPDF = (arr)=> arr.length ? {ul: arr.map(x=> sinEmoji(x)), fontSize:10.5, margin:[0,0,0,4]} : txtPDF("—");
+const profTxt = ()=> String(ajustes.enc4||"").replace(/^Profesora?:\s*/i,"").replace(/\.$/,"") || nombreProf();
+
+/* ---------- Promoción y acompañamiento (Decreto 67, art. 10, 11 y 12) ---------- */
+/* Notas finales por asignatura desde la app Notas JP2 de este mismo teléfono */
+function notasDeNotasJP2(cid){
+  const d = lsCrudo("notasjp2:datos:" + cid); if(!d || !Array.isArray(d.asignaturas)) return null;
+  const nomN = lsCrudo("notasjp2:nomina:" + cid) || [];
+  const num = (v)=> typeof v === "number" && v >= 1 && v <= 7 ? v : null;
+  const avg = (a)=>{ const v = a.map(num).filter(x=> x !== null); return v.length ? r1(v.reduce((s,x)=> s + x, 0) / v.length) : null; };
+  const filas = [];
+  d.asignaturas.forEach(a=>{
+    if(!a || !Array.isArray(a.filas) || !a.filas.length || a.conceptual) return;
+    if(/religi|orientaci|consejo de curso/i.test(a.nombre || "")) return;   // no inciden en la promoción
+    a.filas.forEach(f=>{ if(!f) return;
+      const notas = Array.isArray(f.notas) ? f.notas : [], s1 = num(f.s1), s2 = num(f.s2);
+      const fin = s1 === null && s2 === null ? avg(notas) : avg([s1, s2 !== null ? s2 : avg(notas)]);
+      if(fin === null) return;
+      filas.push({asig:a.nombre, promedia:a.promedia !== false, n:+f.n || 0, nombre:String(f.nombre || nomN[(+f.n||0) - 1] || "").trim(), fin}); });
+  });
+  return filas.length ? filas : null;
+}
+/* Asistencia anual desde la app Asistencia JP2 (libro de clases) */
+function asisDeAsistJP2(cid){
+  const d = lsCrudo(`asistjp2:datos:${anioEsc()}:${cid}`); if(!d || !d.meses) return null;
+  const por = {};
+  Object.values(d.meses).forEach(M=> ((M && M.filas) || []).forEach(f=>{ let a = 0, x = 0; for(const ch of String(f.m||"")){ if(ch === ".") a++; else if(ch === "x") x++; }
+    if(a + x){ const p = por[f.n] = por[f.n] || {a:0, f:0}; p.a += a; p.f += x; } }));
+  const nom = Array.isArray(d.nomina) ? d.nomina : [];
+  const out = Object.entries(por).map(([n, v])=>({n:+n, nombre:String(nom[n-1] || "").trim(), pct: r1(v.a * 100 / (v.a + v.f))}));
+  return out.length ? out : null;
+}
+/* Asistencia de tus clases (herramienta Asistencia de esta app), como respaldo */
+function asisDeMisClases(cid){
+  const dias = (K.kit.asistencia || {})[cid] || {}, F = Object.keys(dias).filter(f=> f.startsWith(String(anioEsc())));
+  if(F.length < 5) return null;
+  return (al)=> r1((F.length - F.filter(f=> ((dias[f] || {}).aus || []).includes(al)).length) * 100 / F.length);
+}
+const ASIG_PROMO = ASIGNATURAS.filter(a=> !/Religi|Orientaci/.test(a));
+function datosPromocion(cid){
+  const al = nomina(cid), notas = notasDeNotasJP2(cid), asisL = asisDeAsistJP2(cid), asisC = asisL ? null : asisDeMisClases(cid);
+  const man = ((K.kit.promoMan || {})[cid]) || {};
+  const est = al.map((nom, i)=>{
+    const m = man[nom] || {};
+    const filas = (notas || []).filter(f=> f.nombre ? mismoNombre(f.nombre, nom) : f.n === i + 1);
+    const porAsig = {}; filas.forEach(f=>{ porAsig[f.asig] = f; });
+    const fins = Object.values(porAsig);
+    let prom = fins.filter(f=> f.promedia).length ? r1(fins.filter(f=> f.promedia).reduce((s,f)=> s + f.fin, 0) / fins.filter(f=> f.promedia).length) : null;
+    let rep = fins.filter(f=> f.fin < 4).map(f=>({asig:f.asig, nota:f.fin}));
+    let asis = null, fAsis = "";
+    const fa = asisL && (asisL.find(x=> x.nombre && mismoNombre(x.nombre, nom)) || asisL.find(x=> !x.nombre && x.n === i + 1));
+    if(fa){ asis = fa.pct; fAsis = "libro"; } else if(asisC){ asis = asisC(nom); fAsis = "clases"; }
+    if(m.asis != null && m.asis !== ""){ asis = +m.asis; fAsis = "manual"; }
+    if(m.prom != null && m.prom !== ""){ prom = +m.prom; }
+    if(Array.isArray(m.rep)) rep = m.rep.map(a=> rep.find(x=> x.asig === a) || {asig:a, nota:null});
+    const x = {nom, i, asis, fAsis, prom, rep, notas:fins, man:m};
+    x.estado = estadoPromo(x);
+    return x;
+  });
+  return {est, notas:!!notas, asis: asisL ? "libro" : asisC ? "clases" : ""};
+}
+function estadoPromo(x){
+  const motivos = [], nr = x.rep.length, sinNotas = x.prom == null && !nr;
+  if(x.asis == null && sinNotas) return {k:"sd", t:"Faltan datos", motivos};
+  if(x.asis != null && x.asis < 85) motivos.push(`Asistencia ${fmt1(x.asis)}% (bajo 85%)`);
+  if(nr === 1 && !(x.prom >= 4.5)) motivos.push(`1 asignatura reprobada y promedio ${fmt1(x.prom)} (se pide 4,5)`);
+  if(nr === 2 && !(x.prom >= 5)) motivos.push(`2 asignaturas reprobadas y promedio ${fmt1(x.prom)} (se pide 5,0)`);
+  if(nr >= 3) motivos.push(`${nr} asignaturas reprobadas`);
+  if(motivos.length) return {k:"riesgo", t:"En riesgo", motivos};
+  return {k:"ok", t: x.asis == null || sinNotas ? "Sin riesgo con los datos que hay" : "Cumple los requisitos", motivos};
+}
+const ACCIONES_ACOMP = ["Tutoría o apoyo individual","Reforzamiento en las asignaturas reprobadas","Material diferenciado","Evaluaciones con adecuaciones","Tutor par (compañero/a)","Seguimiento semanal de asistencia","Entrevistas periódicas con el apoderado","Rutina de estudio en casa","Derivación a equipo PIE","Derivación a convivencia o dupla psicosocial"];
+HERR.promocion = (c)=>{
+  let sel = null, soloRiesgo = false;
+  const planDe = (cid, nom)=> listaKit("acompana").find(p=> p.curso === cid && p.al === nom && p.anio === anioEsc());
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    const D = datosPromocion(K.curso);
+    if(sel){ const x = D.est.find(e=> e.nom === sel); if(x) return pintarAlumno(x); sel = null; }
+    const cuenta = (k)=> D.est.filter(e=> e.estado.k === k).length;
+    const orden = {riesgo:0, sd:1, ok:2}, L = D.est.slice().sort((a,b)=> orden[a.estado.k] - orden[b.estado.k] || a.i - b.i).filter(e=> !soloRiesgo || e.estado.k === "riesgo");
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Datos de ${esc(nombreCurso(K.curso))}</h2>
+      <div class="pm-fuente ${D.notas ? "ok" : ""}"><b>Notas</b><span>${D.notas ? "Promedios finales desde Notas JP2" : "No hay notas de este curso en Notas JP2 en este teléfono. Puedes anotarlas a mano en cada estudiante."}</span></div>
+      <div class="pm-fuente ${D.asis ? "ok" : ""}"><b>Asistencia</b><span>${D.asis === "libro" ? "Asistencia anual desde Asistencia JP2 (libro de clases)" : D.asis === "clases" ? "Asistencia de tus clases (no la anual del libro)" : "Sin datos de asistencia. Ábrela en Asistencia JP2 o anótala a mano."}</span></div>
+      <details class="aj-det"><summary>Reglas que usa (Decreto 67, art. 10)</summary><p class="nota" style="margin:8px 0 0">Promueve con asistencia de 85% o más y además: todas las asignaturas aprobadas, o una reprobada con promedio final 4,5 o más, o dos reprobadas con promedio 5,0 o más. Religión y Orientación no cuentan. Quien no cumple queda en riesgo: el colegio decide su promoción con un informe (art. 11) y le da acompañamiento pedagógico (art. 12).</p></details></div>
+      <div class="pm-kpis"><button data-f="riesgo" class="${soloRiesgo?"on":""}"><b>${cuenta("riesgo")}</b>en riesgo</button><div><b>${cuenta("ok")}</b>sin riesgo</div><div><b>${cuenta("sd")}</b>faltan datos</div></div>
+      <div class="card pm-lista">${L.map(e=>{ const p = planDe(K.curso, e.nom);
+        return `<button class="pm-fila" data-al="${esc(e.nom)}"><span class="pm-dot ${e.estado.k}"></span><span class="pm-n"><b>${esc(e.nom)}</b><small>${e.asis != null ? `Asist. ${fmt1(e.asis)}%` : "Asist. —"} · ${e.prom != null ? `Prom. ${fmt1(e.prom)}` : "Prom. —"}${e.rep.length ? ` · ${e.rep.length} bajo 4,0` : ""}${p ? " · 📋 con plan" : ""}</small></span>${ico("chevron-right","flecha")}</button>`; }).join("") || `<p class="nota">Nadie en riesgo con los datos actuales.</p>`}</div>
+      ${cuenta("riesgo") ? `<button class="btn pri full" id="pmInf">🖨️ Informe del curso para el consejo (PDF)</button>` : ""}`;
+    activarCursos(()=>{ sel = null; pintar(); });
+    c.querySelector("[data-f]").onclick = ()=>{ soloRiesgo = !soloRiesgo; pintar(); };
+    c.querySelectorAll(".pm-fila").forEach(b=> b.onclick = ()=>{ sel = b.dataset.al; pintar(); window.scrollTo({top:0}); });
+    const bi = $("#pmInf"); if(bi) bi.onclick = ()=> informeCurso(D);
+  };
+  const informeCurso = async (D)=>{
+    const R = D.est.filter(e=> e.estado.k === "riesgo");
+    await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Estudiantes en riesgo de repitencia"),
+      {text:`${nombreCurso(K.curso)} · Año ${anioEsc()} · Datos al ${fISO(hoyISO())}. Criterios del Decreto 67/2018, artículo 10.`, fontSize:10, color:"#444", margin:[0,0,0,10]},
+      {table:{headerRows:1, widths:[16,"*",52,44,"*",50], body:[["N°","Estudiante","Asist.","Prom.","Motivo","Plan"].map(t=>({text:t, bold:true, fillColor:"#0f3a52", color:"#fff", fontSize:9.5})),
+        ...R.map(e=>[String(e.i+1), e.nom, e.asis != null ? fmt1(e.asis) + "%" : "—", e.prom != null ? fmt1(e.prom) : "—", e.estado.motivos.join(". ") + (e.rep.length ? `\nBajo 4,0: ${e.rep.map(r=> r.asig + (r.nota != null ? " " + fmt1(r.nota) : "")).join(", ")}` : ""), planDe(K.curso, e.nom) ? "Sí" : "Pendiente"])]},
+        layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", paddingTop:()=>4, paddingBottom:()=>4}, fontSize:9.5, dontBreakRows:true},
+      {text:"La decisión de promoción de estos estudiantes se toma con el informe técnico-pedagógico (art. 11) y cada uno recibe un plan de acompañamiento pedagógico (art. 12).", fontSize:9.5, color:"#444", margin:[0,10,0,0]}]},
+      `Riesgo de repitencia ${nombreCurso(K.curso)}`);
+  };
+  const pintarAlumno = (x)=>{
+    const p = planDe(K.curso, x.nom), m = x.man;
+    const col = {riesgo:"#c0392b", ok:"#1e8a5f", sd:"#6b7a85"}[x.estado.k];
+    c.innerHTML = `<button class="btn sec" id="pmVolver" style="margin-bottom:10px">‹ ${esc(nombreCurso(K.curso))}</button>
+      <div class="card"><h2>${esc(x.nom)}</h2><div class="pm-estado" style="--c:${col}"><b>${esc(x.estado.t)}</b>${x.estado.motivos.map(t=>`<small>${esc(t)}</small>`).join("")}</div>
+      ${x.notas.length ? `<table class="t-res pm-notas"><tr><th>Asignatura</th><th>Final</th></tr>${x.notas.sort((a,b)=> a.fin - b.fin).map(f=>`<tr class="${f.fin<4?"bajo":""}"><td>${esc(f.asig)}</td><td><b>${fmt1(f.fin)}</b></td></tr>`).join("")}</table>` : ""}
+      <details class="aj-det" ${x.notas.length && x.asis != null ? "" : "open"}><summary>Corregir o completar a mano</summary>
+        <div class="fila2" style="margin-top:8px"><label class="campo"><span>Asistencia anual (%)</span><input class="inp" id="pmA" inputmode="decimal" value="${m.asis != null ? m.asis : ""}" placeholder="${x.asis != null ? fmt1(x.asis) : "Ej: 88"}"></label>
+        <label class="campo"><span>Promedio general</span><input class="inp" id="pmP" inputmode="decimal" value="${m.prom != null ? String(m.prom).replace(".", ",") : ""}" placeholder="${x.prom != null ? fmt1(x.prom) : "Ej: 5,2"}"></label></div>
+        <div class="campo"><span>Asignaturas reprobadas</span>${chipsHTML("pmR", ASIG_PROMO, x.rep.map(r=> ASIG_PROMO.find(a=> mismoNombre(a, r.asig) || a === r.asig) || r.asig))}</div>
+        <div class="fila2"><button class="btn sec" id="pmBorrarMan" type="button">Usar datos automáticos</button><button class="btn pri" id="pmGMan" type="button">Guardar datos</button></div></details></div>
+      <div class="card"><h2>Plan de acompañamiento</h2>${p ? planHTML(p) : `<p class="nota" style="margin-top:0">Informe para la decisión de promoción (art. 11) y acciones de apoyo (art. 12). ${x.estado.k === "riesgo" ? "Este estudiante lo necesita." : "Puedes hacerlo también de forma preventiva."}</p><button class="btn pri full" id="pmNuevo">📋 Crear plan</button>`}</div>`;
+    $("#pmVolver").onclick = ()=>{ sel = null; pintar(); };
+    const guardarMan = (obj)=>{ const PM = K.kit.promoMan = K.kit.promoMan || {}; PM[K.curso] = PM[K.curso] || {}; if(obj) PM[K.curso][x.nom] = obj; else delete PM[K.curso][x.nom]; guardarKit(); };
+    $("#pmGMan").onclick = ()=>{ const a = leerNum($("#pmA").value), pr = leerNum($("#pmP").value);
+      if(a != null && (a < 0 || a > 100)){ toast("La asistencia va de 0 a 100"); return; } if(pr != null && (pr < 1 || pr > 7)){ toast("El promedio va de 1,0 a 7,0"); return; }
+      guardarMan({asis:a, prom:pr, rep:chipsSel("pmR")}); toast("Datos guardados ✓"); pintar(); };
+    $("#pmBorrarMan").onclick = ()=>{ guardarMan(null); toast("Se usan los datos de Notas y Asistencia"); pintar(); };
+    $("#pmR").onclick = e=>{ const b = e.target.closest("button"); if(b) b.classList.toggle("on"); };
+    const bn = $("#pmNuevo"); if(bn) bn.onclick = ()=>{ const np = {id:"ac" + uid(), t:Date.now(), curso:K.curso, al:x.nom, anio:anioEsc(), apuntes:"", progreso:"", brecha:"", socio:"", acciones:[], otras:"", resp:profTxt(), desde:hoyISO(), hasta:"", seg:[], decision:""};
+      listaKit("acompana").push(np); guardarKit(); pintar(); };
+    if(p) activarPlan(p, x);
+  };
+  const planHTML = (p)=> `<label class="campo"><span>Lo que sabes del estudiante (apuntes)</span><textarea class="inp pmc" data-k="apuntes" placeholder="Ej: le cuesta la lectura comprensiva, falta los lunes, en EF participa con entusiasmo, vive con la abuela">${esc(p.apuntes)}</textarea></label>
+      <button class="btn sec full" id="pmIA" type="button">✨ Redactar el informe con estos datos</button>
+      <label class="campo" style="margin-top:10px"><span>a) Progreso en el aprendizaje durante el año</span><textarea class="inp pmc" data-k="progreso">${esc(p.progreso)}</textarea></label>
+      <label class="campo"><span>b) Brecha con los logros del curso y consecuencias para el curso siguiente</span><textarea class="inp pmc" data-k="brecha">${esc(p.brecha)}</textarea></label>
+      <label class="campo"><span>c) Consideraciones socioemocionales</span><textarea class="inp pmc" data-k="socio">${esc(p.socio)}</textarea></label>
+      <div class="campo"><span>Acciones de acompañamiento</span>${chipsHTML("pmAcc", ACCIONES_ACOMP, p.acciones)}</div>
+      <label class="campo"><span>Otras acciones o detalles</span><textarea class="inp pmc" data-k="otras" style="min-height:60px" placeholder="Ej: refuerzo de Matemática los miércoles con la profesora de PIE">${esc(p.otras)}</textarea></label>
+      <label class="campo"><span>Responsables</span><input class="inp pmc" data-k="resp" value="${esc(p.resp)}"></label>
+      <div class="fila2"><label class="campo"><span>Desde</span><input class="inp pmc" data-k="desde" type="date" value="${esc(p.desde)}"></label><label class="campo"><span>Hasta</span><input class="inp pmc" data-k="hasta" type="date" value="${esc(p.hasta)}"></label></div>
+      <div class="campo"><span>Seguimiento</span>${(p.seg||[]).map((s,k)=>`<div class="pm-seg"><b>${fISO(s.f).slice(0,5)}</b><span>${esc(s.t)}</span><button type="button" data-sb="${k}" aria-label="Quitar">✕</button></div>`).join("")}
+        <div class="pm-segN"><input class="inp" id="pmSegT" placeholder="Ej: mejoró asistencia en abril"><button class="btn sec" id="pmSegA" type="button">Agregar</button></div></div>
+      <div class="fila2"><button class="btn peligro" id="pmBorrar" type="button">Borrar plan</button><button class="btn pri" id="pmPdf" type="button">🖨️ PDF</button></div>`;
+  const activarPlan = (p, x)=>{
+    const guardar = ()=>{ p.t = Date.now(); guardarKit(); };
+    c.querySelectorAll(".pmc").forEach(el=> el.addEventListener("input", ()=>{ p[el.dataset.k] = el.value; guardar(); }));
+    $("#pmAcc").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; b.classList.toggle("on"); p.acciones = chipsSel("pmAcc"); guardar(); };
+    $("#pmSegA").onclick = ()=>{ const t = $("#pmSegT").value.trim(); if(!t) return; (p.seg = p.seg || []).push({f:hoyISO(), t}); guardar(); pintar(); };
+    c.querySelectorAll("[data-sb]").forEach(b=> b.onclick = ()=>{ p.seg.splice(+b.dataset.sb, 1); guardar(); pintar(); });
+    $("#pmBorrar").onclick = ()=>{ if(confirm("¿Borrar este plan de acompañamiento?")){ borrarDelKit("acompana", p.id); pintar(); } };
+    $("#pmIA").onclick = async ()=>{
+      const datos = `Asistencia anual: ${x.asis != null ? fmt1(x.asis) + "%" : "sin dato"}. Promedio general: ${x.prom != null ? fmt1(x.prom) : "sin dato"}. Asignaturas bajo 4,0: ${x.rep.map(r=> r.asig + (r.nota != null ? " (" + fmt1(r.nota) + ")" : "")).join(", ") || "ninguna"}. ${x.notas.length ? "Promedios finales: " + x.notas.map(f=> f.asig + " " + fmt1(f.fin)).join(", ") + "." : ""}`;
+      if(!p.apuntes.trim() && !x.notas.length && x.asis == null){ toast("Escribe primero tus apuntes del estudiante"); return; }
+      const pr = `Eres jefe técnico-pedagógico de un colegio de Chile. Redacta el informe técnico-pedagógico del artículo 11 del Decreto 67/2018 para un estudiante de ${nombreCurso(K.curso)} en riesgo de repitencia, y propone acciones de acompañamiento (artículo 12).
+Datos: ${datos}
+Apuntes del docente: ${p.apuntes || "(sin apuntes)"}
+Reglas: usa solo estos datos; no inventes hechos, diagnósticos ni datos familiares; si falta información escribe "Se requiere completar con antecedentes del profesor jefe". Lenguaje formal, respetuoso, en tercera persona, sin nombrar al estudiante. Cada campo entre 35 y 80 palabras.
+Responde solo JSON: {"progreso":"a) progreso en el aprendizaje durante el año","brecha":"b) magnitud de la brecha entre lo aprendido y los logros del curso, y consecuencias para la continuidad en el curso superior","socio":"c) consideraciones socioemocionales","acciones":["2 a 4 elegidas de: ${ACCIONES_ACOMP.join(" | ")}"],"otras":"una o dos acciones concretas y medibles"}`;
+      if(!ajustes.clave){ abrirManual(pr, false, "Redactar informe con Claude o ChatGPT", (txt)=>{ aplicarIA(extraerJSON(txt)); }); return; }
+      cargando(true, "Redactando el informe…", "");
+      try{ aplicarIA(extraerJSON(await llamarGemini(pr, null, {json:true}))); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
+    };
+    const aplicarIA = (j)=>{ if(!j) return; ["progreso","brecha","socio"].forEach(k=>{ if(j[k]) p[k] = String(j[k]).trim(); });
+      if(Array.isArray(j.acciones)) p.acciones = Array.from(new Set(p.acciones.concat(j.acciones.filter(a=> ACCIONES_ACOMP.includes(a)))));
+      if(j.otras && !p.otras.trim()) p.otras = String(j.otras).trim(); guardar(); pintar(); toast("Revísalo y ajústalo si hace falta"); };
+    $("#pmPdf").onclick = async ()=>{
+      await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Informe pedagógico y plan de acompañamiento"),
+        {text:"Decreto 67/2018, artículos 11 y 12", alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
+        tablaDatosPDF([["Estudiante", x.nom], ["Curso y año", `${nombreCurso(K.curso)} · ${p.anio}`], ["Asistencia anual", x.asis != null ? fmt1(x.asis) + "%" : "—"], ["Promedio general", x.prom != null ? fmt1(x.prom) : "—"],
+          ["Asignaturas bajo 4,0", x.rep.map(r=> r.asig + (r.nota != null ? " (" + fmt1(r.nota) + ")" : "")).join(", ") || "Ninguna"], ["Situación", [x.estado.t].concat(x.estado.motivos).join(". ")]]),
+        secPDF("Informe técnico-pedagógico (art. 11)"), {text:"a) Progreso en el aprendizaje durante el año", bold:true, fontSize:10.5}, txtPDF(p.progreso),
+        {text:"b) Brecha entre lo aprendido y los logros del curso, y consecuencias para el curso superior", bold:true, fontSize:10.5}, txtPDF(p.brecha),
+        {text:"c) Consideraciones socioemocionales", bold:true, fontSize:10.5}, txtPDF(p.socio),
+        secPDF("Plan de acompañamiento pedagógico (art. 12)"), listaPDF(p.acciones.concat(p.otras.trim() ? [p.otras.trim()] : [])),
+        tablaDatosPDF([["Responsables", p.resp], ["Período", `${p.desde ? fISO(p.desde) : "—"} al ${p.hasta ? fISO(p.hasta) : "—"}`]]),
+        ...(p.seg && p.seg.length ? [secPDF("Seguimiento"), {ul:p.seg.map(s=> `${fISO(s.f)}: ${sinEmoji(s.t)}`), fontSize:10.5}] : []),
+        firmasPDF(["Docente / Profesor/a jefe", "Jefe/a UTP", "Apoderado/a (toma conocimiento)"])]}, `Plan de acompañamiento ${x.nom}`);
+    };
+  };
+  pintar();
+};
+
+/* ---------- Inclusión: PACI, adecuaciones y plan de apoyo (Decreto 83/2015 y Ley 21.545) ---------- */
+const TIPOS_APOYO = ["Programa PIE","NEE transitoria","NEE permanente","Autismo (Ley 21.545)","Apoyo de aula (sin diagnóstico)"];
+const ACCESO_AP = [
+  ["Presentación de la información", ["Instrucciones de a una","Apoyo visual o pictogramas","Lectura en voz alta de las preguntas","Letra más grande","Ejemplo resuelto o modelado"]],
+  ["Formas de respuesta", ["Respuesta oral","Demostrar en vez de escribir","Marcar en vez de escribir","Material concreto o calculadora"]],
+  ["Entorno", ["Ubicación preferente","Espacio con menos estímulos","Compañero/a tutor","Protector auditivo"]],
+  ["Organización del tiempo", ["Más tiempo en evaluaciones","Pausas durante la clase","Evaluación en dos partes"]]];
+const OBJ_AP = ["Graduación del nivel de complejidad","Priorización de OA","Temporalización","Enriquecimiento del currículum","Eliminación de aprendizajes (último recurso)"];
+const TEA_CAMPOS = [["senales","Señales de que empieza a desregularse","Ej: se tapa los oídos, se mece, deja de responder"],["desenc","Lo que suele gatillarlo","Ej: ruido fuerte, cambios de rutina sin aviso, filas largas"],
+  ["ayuda","Lo que le ayuda","Ej: anticiparle los cambios, hablarle bajo y corto, darle 5 minutos en el rincón tranquilo"],["evitar","Lo que hay que evitar","Ej: tocarlo sin avisar, retarlo frente al curso"],
+  ["calma","Espacio de calma y adulto de referencia","Ej: biblioteca con la asistente; si no está, inspectoría"],["apod","Contacto del apoderado","Nombre y teléfono"],["esp","Indicaciones de especialistas","Lo que indique el informe médico o del equipo PIE"]];
+const apoyoDe = (cid, al)=> listaKit("apoyos").find(a=> a.curso === cid && a.al === al);
+const apoyosDelCurso = (cid)=> listaKit("apoyos").filter(a=> a.curso === cid && ((a.tipos||[]).length || (a.acceso||[]).length || (a.objetivos||[]).length));
+HERR.apoyos = (c)=>{
+  let sel = null, nuevoEp = false;
+  const pintar = ()=>{
+    if(!necesitaNominas(c, pintar)) return;
+    if(sel) return pintarAlumno(sel);
+    const al = nomina(), con = al.filter(n=> { const a = apoyoDe(K.curso, n); return a && ((a.tipos||[]).length || (a.acceso||[]).length || (a.objetivos||[]).length); });
+    const fila = (n)=>{ const a = apoyoDe(K.curso, n) || {}; const tags = (a.tipos||[]).map(t=> t.replace(/ \(.*\)/, "")).concat((a.objetivos||[]).length ? ["PACI"] : []);
+      return `<button class="pm-fila" data-al="${esc(n)}"><span class="pm-dot ${tags.length ? "ap" : "sd"}"></span><span class="pm-n"><b>${esc(n)}</b>${tags.length || (a.acceso||[]).length ? `<small>${esc(tags.join(" · "))}${(a.acceso||[]).length ? `${tags.length ? " · " : ""}${a.acceso.length} adecuaci${a.acceso.length === 1 ? "ón" : "ones"} de acceso` : ""}</small>` : ""}</span>${ico("chevron-right","flecha")}</button>`; };
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Estudiantes con apoyos</h2>${con.length ? `<div class="pm-lista">${con.map(fila).join("")}</div>` : `<p class="nota" style="margin-top:0">Aún no hay apoyos registrados en ${esc(nombreCurso(K.curso))}. Toca un estudiante para agregar sus adecuaciones, su PACI o su plan de apoyo.</p>`}</div>
+      <div class="card"><details class="aj-det" ${con.length ? "" : "open"}><summary>Resto del curso</summary><div class="pm-lista" style="margin-top:6px">${al.filter(n=> !con.includes(n)).map(fila).join("")}</div></details></div>
+      <p class="nota" style="text-align:center">Primero DUA para todo el curso; las adecuaciones son para quien las necesita. Las NEE las define el equipo PIE.</p>`;
+    activarCursos(()=>{ sel = null; pintar(); });
+    c.querySelectorAll(".pm-fila").forEach(b=> b.onclick = ()=>{ sel = b.dataset.al; pintar(); window.scrollTo({top:0}); });
+  };
+  const pintarAlumno = (nom)=>{
+    let a = apoyoDe(K.curso, nom);
+    if(!a){ a = {id:"ap" + uid(), t:0, curso:K.curso, al:nom, tipos:[], acceso:[], objetivos:[], asigs:[], oa:"", descObj:"", fort:"", nec:"", estr:"", desde:"", hasta:"", resp:"", recursos:"", seg:"", result:"", tea:{}}; }
+    const eps = listaKit("episodios").filter(e=> e.curso === K.curso && e.al === nom).sort((x,y)=> (y.fecha + y.hora).localeCompare(x.fecha + x.hora));
+    const conTEA = (a.tipos||[]).includes("Autismo (Ley 21.545)") || Object.values(a.tea||{}).some(v=> String(v||"").trim());
+    c.innerHTML = `<button class="btn sec" id="apVolver" style="margin-bottom:10px">‹ ${esc(nombreCurso(K.curso))}</button>
+      <div class="card"><h2>${esc(nom)}</h2><div class="campo"><span>Tipo de apoyo</span>${chipsHTML("apTipos", TIPOS_APOYO, a.tipos)}</div>
+        <p class="nota" style="margin:0">Se guarda solo, en este teléfono y en tu cuenta.</p></div>
+      <div class="card"><h2>Adecuaciones de acceso</h2><p class="nota" style="margin-top:0">No bajan la exigencia del OA. Las que se pueden imprimir (letra más grande, nombre) se aplican solas al descargar una ficha para este estudiante.</p>
+        ${ACCESO_AP.map(([g, ops], k)=>`<div class="campo"><span>${g}</span>${chipsHTML("apAcc" + k, ops, a.acceso)}</div>`).join("")}</div>
+      <div class="card"><details class="aj-det" ${(a.objetivos||[]).length ? "open" : ""}><summary>PACI: adecuaciones en los objetivos</summary>
+        <div class="campo" style="margin-top:8px"><span>Criterios</span>${chipsHTML("apObj", OBJ_AP, a.objetivos)}</div>
+        <div class="campo"><span>Asignaturas</span>${chipsHTML("apAsig", ASIGNATURAS, a.asigs)}</div>
+        <label class="campo"><span>OA que se adecúan</span><input class="inp apc" data-k="oa" value="${esc(a.oa)}" placeholder="Ej: EF OA 1 y OA 6; Matemática OA 3"></label>
+        <label class="campo"><span>Cómo se adecúan</span><textarea class="inp apc" data-k="descObj" placeholder="Ej: lanzar a un blanco más amplio y a menor distancia; problemas con números hasta 100">${esc(a.descObj)}</textarea></label>
+        <label class="campo"><span>Fortalezas del estudiante</span><textarea class="inp apc" data-k="fort" style="min-height:60px">${esc(a.fort)}</textarea></label>
+        <label class="campo"><span>Necesidades de apoyo y contexto</span><textarea class="inp apc" data-k="nec" style="min-height:60px">${esc(a.nec)}</textarea></label>
+        <label class="campo"><span>Estrategias</span><textarea class="inp apc" data-k="estr" placeholder="Cómo se trabajará en clases">${esc(a.estr)}</textarea></label>
+        <button class="btn sec full" id="apIA" type="button" style="margin-bottom:10px">✨ Proponer estrategias</button>
+        <div class="fila2"><label class="campo"><span>Desde</span><input class="inp apc" data-k="desde" type="date" value="${esc(a.desde)}"></label><label class="campo"><span>Hasta</span><input class="inp apc" data-k="hasta" type="date" value="${esc(a.hasta)}"></label></div>
+        <label class="campo"><span>Responsables</span><input class="inp apc" data-k="resp" value="${esc(a.resp)}" placeholder="Ej: docente de asignatura y educadora diferencial"></label>
+        <label class="campo"><span>Recursos</span><input class="inp apc" data-k="recursos" value="${esc(a.recursos)}"></label>
+        <label class="campo"><span>Seguimiento</span><textarea class="inp apc" data-k="seg" style="min-height:60px" placeholder="Fechas de revisión y avances">${esc(a.seg)}</textarea></label>
+        <label class="campo"><span>Evaluación y resultados</span><textarea class="inp apc" data-k="result" style="min-height:60px">${esc(a.result)}</textarea></label>
+        <button class="btn pri full" id="apPaci" type="button">🖨️ PACI (PDF)</button></details></div>
+      <div class="card"><details class="aj-det" ${conTEA ? "open" : ""}><summary>Plan de apoyo emocional y conductual</summary>
+        <p class="nota" style="margin:8px 0">Para anticipar y acompañar una desregulación (Ley 21.545). Se entrega a quienes trabajan con el estudiante.</p>
+        ${TEA_CAMPOS.map(([k, t, ph])=>`<label class="campo"><span>${t}</span><textarea class="inp apt" data-k="${k}" style="min-height:56px" placeholder="${esc(ph)}">${esc((a.tea||{})[k] || "")}</textarea></label>`).join("")}
+        <button class="btn pri full" id="apPlan" type="button">🖨️ Plan de apoyo (PDF)</button></details></div>
+      <div class="card"><h2>Registro de episodios</h2>
+        ${nuevoEp ? `<div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="epF" value="${hoyISO()}"></label><label class="campo"><span>Hora</span><input class="inp" type="time" id="epH" value="${new Date().toTimeString().slice(0,5)}"></label></div>
+          <label class="campo"><span>Antes del episodio (contexto)</span><textarea class="inp" id="epA" style="min-height:56px" placeholder="Ej: cambio de sala sin aviso, clase con mucho ruido"></textarea></label>
+          <label class="campo"><span>Qué pasó (conductas observables)</span><textarea class="inp" id="epC" style="min-height:56px"></textarea></label>
+          <label class="campo"><span>Qué se hizo</span><textarea class="inp" id="epAc" style="min-height:56px" placeholder="Ej: se acompañó al espacio de calma; volvió a la clase a los 10 minutos"></textarea></label>
+          <div class="fila2"><label class="campo"><span>Duración aprox.</span><input class="inp" id="epD" placeholder="Ej: 15 min"></label><label class="campo"><span>¿Se avisó al apoderado?</span><select class="inp" id="epAp"><option>Sí</option><option>No</option></select></label></div>
+          <div class="fila2"><button class="btn sec" id="epCancel" type="button">Cancelar</button><button class="btn pri" id="epG" type="button">Guardar</button></div>`
+        : `<button class="btn sec full" id="epNuevo" type="button">＋ Registrar un episodio</button>`}
+        ${eps.map(e=>`<div class="ep-fila"><div><b>${fISO(e.fecha).slice(0,5)} · ${esc(e.hora||"")}</b><small>${esc(e.conducta)}</small>${e.acciones ? `<small>Se hizo: ${esc(e.acciones)}</small>` : ""}</div><button type="button" data-eb="${e.id}" aria-label="Borrar">✕</button></div>`).join("")}
+        ${eps.length ? `<button class="btn sec full" id="epPdf" type="button" style="margin-top:8px">🖨️ Registro de episodios (PDF)</button>` : ""}</div>
+      <button class="btn peligro full" id="apBorrar" type="button">Borrar los apoyos de este estudiante</button>`;
+    const guardar = ()=>{ a.t = Date.now(); if(!listaKit("apoyos").includes(a)) listaKit("apoyos").push(a); guardarKit(); };
+    $("#apVolver").onclick = ()=>{ sel = null; nuevoEp = false; pintar(); };
+    const chip = (id, fn)=> $("#" + id).onclick = e=>{ const b = e.target.closest("button"); if(!b) return; b.classList.toggle("on"); fn(); guardar(); };
+    chip("apTipos", ()=> a.tipos = chipsSel("apTipos"));
+    ACCESO_AP.forEach((_, k)=> chip("apAcc" + k, ()=> a.acceso = ACCESO_AP.flatMap((__, j)=> chipsSel("apAcc" + j))));
+    chip("apObj", ()=> a.objetivos = chipsSel("apObj")); chip("apAsig", ()=> a.asigs = chipsSel("apAsig"));
+    c.querySelectorAll(".apc").forEach(el=> el.addEventListener("input", ()=>{ a[el.dataset.k] = el.value; guardar(); }));
+    c.querySelectorAll(".apt").forEach(el=> el.addEventListener("input", ()=>{ a.tea = a.tea || {}; a.tea[el.dataset.k] = el.value; guardar(); }));
+    $("#apBorrar").onclick = ()=>{ if(confirm(`¿Borrar los apoyos registrados de ${nom}?`)){ if(a.id) borrarDelKit("apoyos", a.id); sel = null; pintar(); } };
+    $("#apIA").onclick = async ()=>{
+      const pr = `Eres educador/a diferencial en un colegio de Chile (Decreto 83/2015). Propón estrategias de aula concretas para un estudiante de ${nombreCurso(K.curso)}.
+Tipo de apoyo: ${(a.tipos||[]).join(", ") || "no indicado"}. Adecuaciones de acceso: ${(a.acceso||[]).join(", ") || "ninguna"}. Criterios de adecuación en objetivos: ${(a.objetivos||[]).join(", ") || "ninguno"}. Asignaturas: ${(a.asigs||[]).join(", ") || ASIG_PROF()}. OA: ${a.oa || "no indicados"}.
+Fortalezas: ${a.fort || "no indicadas"}. Necesidades: ${a.nec || "no indicadas"}.
+Reglas: entre 4 y 6 estrategias breves, una por línea comenzando con "- ", aplicables por el docente en la clase, sin diagnosticar ni inventar antecedentes. Solo el texto.`;
+      if(!ajustes.clave){ abrirManual(pr, false, "Estrategias con Claude o ChatGPT", (txt)=>{ a.estr = String(txt).trim(); guardar(); pintar(); }); return; }
+      cargando(true, "Buscando estrategias…", "");
+      try{ const t = (await llamarGemini(pr, null, {json:false})).trim(); a.estr = a.estr.trim() ? a.estr.trim() + "\n" + t : t; guardar(); pintar(); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
+    };
+    $("#apPaci").onclick = async ()=>{
+      const acc = ACCESO_AP.map(([g, ops])=> [g, ops.filter(o=> (a.acceso||[]).includes(o))]).filter(([, l])=> l.length);
+      await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Plan de Adecuaciones Curriculares Individualizado (PACI)"),
+        {text:"Decreto 83/2015", alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
+        tablaDatosPDF([["Estudiante", nom], ["Curso y año", `${nombreCurso(K.curso)} · ${anioEsc()}`], ["Tipo de apoyo", (a.tipos||[]).join(", ")], ["Período", `${a.desde ? fISO(a.desde) : "—"} al ${a.hasta ? fISO(a.hasta) : "—"}`], ["Responsables", a.resp], ["Docente", profTxt()]]),
+        secPDF("1. Fortalezas, necesidades de apoyo y contexto"), {text:"Fortalezas", bold:true, fontSize:10.5}, txtPDF(a.fort), {text:"Necesidades de apoyo", bold:true, fontSize:10.5}, txtPDF(a.nec),
+        secPDF("2. Adecuaciones de acceso"), acc.length ? {stack: acc.map(([g, l])=>({text:[{text:g + ": ", bold:true}, l.join("; ") + "."], fontSize:10.5, margin:[0,0,0,3]}))} : txtPDF("No requiere."),
+        secPDF("3. Adecuaciones en los objetivos de aprendizaje"), tablaDatosPDF([["Criterios", (a.objetivos||[]).join(", ")], ["Asignaturas", (a.asigs||[]).join(", ")], ["OA", a.oa], ["Descripción", sinEmoji(a.descObj)]]),
+        secPDF("4. Estrategias y recursos"), txtPDF(a.estr), tablaDatosPDF([["Recursos", a.recursos]]),
+        secPDF("5. Seguimiento"), txtPDF(a.seg), secPDF("6. Evaluación y resultados"), txtPDF(a.result),
+        firmasPDF(["Docente", "Educador/a diferencial", "Jefe/a UTP", "Apoderado/a"])]}, `PACI ${nom}`);
+    };
+    $("#apPlan").onclick = async ()=>{
+      await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Plan de apoyo emocional y conductual"),
+        {text:"Ley 21.545 · Documento de uso interno para docentes y asistentes", alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
+        tablaDatosPDF([["Estudiante", nom], ["Curso", nombreCurso(K.curso)], ["Actualizado", fISO(hoyISO())]]),
+        tablaDatosPDF(TEA_CAMPOS.map(([k, t])=> [t, sinEmoji((a.tea||{})[k] || "")]), 160)]}, `Plan de apoyo ${nom}`);
+    };
+    const en = $("#epNuevo"); if(en) en.onclick = ()=>{ nuevoEp = true; pintarAlumno(nom); };
+    const ec = $("#epCancel"); if(ec) ec.onclick = ()=>{ nuevoEp = false; pintarAlumno(nom); };
+    const eg = $("#epG"); if(eg) eg.onclick = ()=>{ const conducta = $("#epC").value.trim(); if(!conducta){ toast("Describe lo que pasó"); return; }
+      listaKit("episodios").push({id:"ep" + uid(), t:Date.now(), curso:K.curso, al:nom, fecha:$("#epF").value || hoyISO(), hora:$("#epH").value, antes:$("#epA").value.trim(), conducta, acciones:$("#epAc").value.trim(), duracion:$("#epD").value.trim(), apod:$("#epAp").value});
+      guardarKit(); nuevoEp = false; toast("Episodio registrado ✓"); pintarAlumno(nom); };
+    c.querySelectorAll("[data-eb]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar este registro?")){ borrarDelKit("episodios", b.dataset.eb); pintarAlumno(nom); } });
+    const ep = $("#epPdf"); if(ep) ep.onclick = async ()=>{
+      await hacerPDF({pageOrientation:"landscape", content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Registro de episodios de desregulación"),
+        {text:`${nom} · ${nombreCurso(K.curso)}`, alignment:"center", fontSize:10, margin:[0,-6,0,10]},
+        {table:{headerRows:1, widths:[60,"*","*","*",50,50], body:[["Fecha","Antes (contexto)","Qué pasó","Qué se hizo","Duración","Aviso apod."].map(t=>({text:t, bold:true, fillColor:"#0f3a52", color:"#fff", fontSize:9.5})),
+          ...eps.slice().reverse().map(e=>[`${fISO(e.fecha)}\n${e.hora||""}`, sinEmoji(e.antes), sinEmoji(e.conducta), sinEmoji(e.acciones), e.duracion, e.apod])]},
+          layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", paddingTop:()=>4, paddingBottom:()=>4}, fontSize:9.5, dontBreakRows:true}]}, `Episodios ${nom}`);
+    };
+  };
+  pintar();
+};
+/* Hoja adecuada al descargar una ficha: estudiantes del curso de la ficha con apoyos */
+function opcionesAdap(f){
+  const n = nivelDeCurso(f.cfg && f.cfg.curso), cid = n ? "c" + n : "";
+  const L = cid ? apoyosDelCurso(cid).filter(a=> (a.acceso||[]).length || (a.objetivos||[]).length) : [];
+  return L.length ? `<div class="d-adap"><span>Hoja con adecuaciones para</span><select class="inp" id="dAdap"><option value="">Nadie (hoja normal)</option>${L.map(a=>`<option value="${a.id}">${esc(a.al)}</option>`).join("")}</select></div>` : "";
+}
+function prepararAdap(){
+  const s = $("#dAdap"), a = s && s.value ? listaKit("apoyos").find(x=> x.id === s.value) : null;
+  ADAP = a ? {al:a.al, letra:(a.acceso||[]).includes("Letra más grande"), acc:a.acceso||[]} : null;
+  return ADAP;
+}
+function avisoAdap(){
+  if(!ADAP) return;
+  const noImp = ADAP.acc.filter(x=> !["Letra más grande"].includes(x)), quien = ADAP.al.split(" ")[0];
+  if(noImp.length) setTimeout(()=> toast(`Recuerda con ${quien}: ${noImp.slice(0,3).join(", ").toLowerCase()}${noImp.length > 3 ? "…" : ""}`, 6000), 400);
+}
+
+/* ---------- Nivel de logro referencial (como los Estándares de Aprendizaje) ---------- */
+const NIV_REF = [{t:"Adecuado", c:"#1e8a5f", min:70}, {t:"Elemental", c:"#c27c0e", min:45}, {t:"Insuficiente", c:"#c0392b", min:0}];
+const nivelRef = (p)=> NIV_REF.find(n=> p >= n.min);
+function nivelesHTML(pcts, titulo){
+  if(!pcts.length) return "";
+  const cnt = NIV_REF.map(n=> pcts.filter(p=> nivelRef(p) === n).length);
+  return `<div class="nv-ref"><div class="nv-cab"><b>${titulo || "Niveles de logro"}</b><small>referencial</small></div><div class="nv-barra">${NIV_REF.map((n,k)=> cnt[k] ? `<i style="flex:${cnt[k]}; background:${n.c}"></i>` : "").join("")}</div>
+    <div class="nv-ley">${NIV_REF.map((n,k)=>`<span><i style="background:${n.c}"></i>${n.t} <b>${cnt[k]}</b></span>`).join("")}</div>
+    <small class="nv-nota">Adecuado 70% o más · Elemental 45–69% · Insuficiente bajo 45%. Es una estimación con tu prueba: los Estándares oficiales salen del puntaje SIMCE.</small></div>`;
+}
+
+/* ---------- Retroalimentación por estudiante (Decreto 67: evaluación formativa) ---------- */
+function retroAuto(pr, r){
+  const ok = pr.pauta.map((p,i)=> r.r[i] === p);
+  const grupos = (arr)=>{ const g = {}; (arr||[]).forEach((k,i)=>{ if(k && i < pr.n) (g[k] = g[k] || []).push(i); }); return Object.entries(g).map(([k, qs])=>({k, qs, pct: Math.round(qs.filter(i=> ok[i]).length * 100 / qs.length)})); };
+  let G = grupos(pr.inds); if(G.length < 2) G = grupos(pr.habs); if(G.length < 2) G = grupos(pr.temas);
+  const malas = ok.map((x,i)=> x ? -1 : i + 1).filter(i=> i > 0), logro = Math.round(puntajePrueba(pr, r.r) * 100 / maxPr(pr));
+  const fuertes = G.filter(g=> g.pct >= 70).sort((a,b)=> b.pct - a.pct).slice(0, 2), debiles = G.filter(g=> g.pct < 60).sort((a,b)=> a.pct - b.pct).slice(0, 2);
+  const minus = (t)=> t.charAt(0).toLowerCase() + t.slice(1);
+  const yy = (arr)=> arr.length > 1 ? arr.slice(0, -1).join(", ") + " y " + arr[arr.length - 1] : arr.join("");
+  const logras = fuertes.length ? ": " + fuertes.map(g=> minus(g.k)).join("; ") : logro >= 70 ? " responder correctamente la mayoría de las preguntas" : logro >= 40 ? ` responder bien ${ok.filter(Boolean).length} de ${pr.n} preguntas` : " enfrentar la prueba completa";
+  const falta = debiles.length ? ": " + debiles.map(g=> minus(g.k)).join("; ") : malas.length ? ` las preguntas ${yy(malas.slice(0, 5))}` : "";
+  const paso = !malas.length ? "Desafíate explicándole a un compañero cómo resolviste las preguntas más difíciles." : malas.length <= 3 ? `Revisa ${malas.length === 1 ? "la pregunta" : "las preguntas"} ${yy(malas)}: busca por qué la alternativa correcta es la correcta y anótalo con tus palabras.` : `Elige dos de las preguntas ${yy(malas.slice(0, 6))}, vuelve a resolverlas y pide ayuda en la que no entiendas.`;
+  return {logras: "Logras" + logras + ".", falta: falta ? "Te falta reforzar" + falta + "." : "No tienes errores: ¡muy bien!", paso: "Próximo paso: " + paso};
+}
+function retroHTML(pr, filas){
+  if(!filas.length || !pr.pauta.every(Boolean)) return "";
+  const fb = pr.fb || {}, hay = filas.some(([n])=> fb[n]);
+  return `<div class="card"><h2>Retroalimentación para cada estudiante</h2>
+    <p class="nota" style="margin-top:0">Qué logra, qué le falta y su próximo paso, según sus respuestas${(pr.inds||[]).some(Boolean) ? " y los indicadores" : (pr.habs||[]).some(Boolean) ? " y las habilidades" : ""} de cada pregunta.</p>
+    ${hay ? filas.map(([n])=>{ const x = fb[n]; if(!x) return ""; return `<details class="rt-al"><summary>${esc(n)}</summary><textarea class="inp rt-t" data-al="${esc(n)}">${esc([x.logras, x.falta, x.paso].join("\n"))}</textarea></details>`; }).join("") : ""}
+    <div class="fila2" style="margin-top:8px"><button class="btn sec" id="rtGen" type="button">${hay ? "↻ Rehacer" : "💬 Preparar"}</button><button class="btn ${hay ? "pri" : "sec"}" id="rtPdf" type="button" ${hay ? "" : "disabled"}>🖨️ Imprimir</button></div>
+    ${hay && ajustes.clave ? `<button class="btn sec full" id="rtIA" type="button" style="margin-top:8px">✨ Mejorar la redacción con IA</button>` : ""}</div>`;
+}
+function activarRetro(pr, filas, repintar){
+  const g = $("#rtGen"); if(!g) return;
+  g.onclick = ()=>{ pr.fb = {}; filas.forEach(([n, r])=>{ pr.fb[n] = retroAuto(pr, r); }); pr.t = Date.now(); guardarKit(); repintar(); toast("Retroalimentación lista: revísala o edítala"); };
+  $$(".rt-t").forEach(t=> t.addEventListener("input", ()=>{ const [l, f, p] = t.value.split("\n"); pr.fb[t.dataset.al] = {logras:l||"", falta:f||"", paso:(p||"") + (t.value.split("\n").slice(3).length ? "\n" + t.value.split("\n").slice(3).join("\n") : "")}; pr.t = Date.now(); guardarKit(); }));
+  const ia = $("#rtIA"); if(ia) ia.onclick = async ()=>{
+    const ids = filas.filter(([n])=> pr.fb[n]).map(([n, r], k)=>({id:"e" + (k+1), n, malas: pr.pauta.map((p,i)=> r.r[i] === p ? 0 : i + 1).filter(Boolean)}));
+    const preg = Array.from({length:pr.n}, (_,i)=> `${i+1}: ${[(pr.habs||[])[i], (pr.inds||[])[i], (pr.temas||[])[i]].filter(Boolean).join(" · ") || "sin datos"}`).join("\n");
+    const p = `Eres profesor/a de ${pr.asig || ASIG_PROF()} en ${nombreCurso(pr.curso)} (Chile). Escribe retroalimentación formativa breve para cada estudiante según las preguntas que respondió mal en la prueba "${pr.nom}".
+Preguntas (número: habilidad · indicador · tema):
+${preg}
+Estudiantes (id: preguntas incorrectas):
+${ids.map(x=> `${x.id}: ${x.malas.join(", ") || "ninguna"}`).join("\n")}
+Reglas: tutea, lenguaje simple para un niño de ${nombreCurso(pr.curso)}, positivo y concreto, sin notas ni puntajes. "logras" empieza con "Logras", "falta" con "Te falta" y "paso" con "Próximo paso:". Máximo 22 palabras cada uno.
+Responde solo JSON: {"retro":[{"id":"e1","logras":"","falta":"","paso":""}]}`;
+    cargando(true, "Mejorando la retroalimentación…", "");
+    try{ const j = extraerJSON(await llamarGemini(p, null, {json:true})) || {};
+      (j.retro || []).forEach(x=>{ const e = ids.find(y=> y.id === x.id); if(e && x.logras) pr.fb[e.n] = {logras:String(x.logras), falta:String(x.falta||""), paso:String(x.paso||"")}; });
+      pr.t = Date.now(); guardarKit(); repintar(); toast("Listo ✓"); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
+  };
+  const pd = $("#rtPdf"); if(pd) pd.onclick = async ()=>{
+    const cab = await cabPDF(pr.asig || "", nombreCurso(pr.curso));
+    const tarjetas = filas.filter(([n])=> pr.fb[n]).map(([n, r])=>{ const x = pr.fb[n], pts = puntajePrueba(pr, r.r), pct = Math.round(pts * 100 / maxPr(pr)), nv = nivelRef(pct);
+      return {unbreakable:true, margin:[0,0,0,12], table:{widths:["*"], body:[[{stack:[
+        {columns:[{text:n, bold:true, fontSize:12, color:"#0f3a52"}, {text:`${pts}/${maxPr(pr)} pts · Nota ${fmt1(notaEscala(pts, maxPr(pr), pr.exig, 1))} · ${nv.t}`, width:"auto", fontSize:9.5, color:nv.c, bold:true}]},
+        {text:sinEmoji(pr.nom), fontSize:9, color:"#666", margin:[0,1,0,6]},
+        {text:[{text:"• ", bold:true, color:"#1e8a5f"}, sinEmoji(x.logras)], fontSize:10.5, margin:[0,0,0,3]},
+        {text:[{text:"• ", bold:true, color:"#c27c0e"}, sinEmoji(x.falta)], fontSize:10.5, margin:[0,0,0,3]},
+        {text:[{text:"• ", bold:true, color:"#1f7fb0"}, sinEmoji(x.paso)], fontSize:10.5}]}]]},
+        layout:{hLineWidth:()=>0.8, vLineWidth:()=>0.8, hLineColor:()=>"#9fb7c6", vLineColor:()=>"#9fb7c6", paddingLeft:()=>10, paddingRight:()=>10, paddingTop:()=>8, paddingBottom:()=>8}}; });
+    await hacerPDF({content:[cab, tituloPDF("Retroalimentación · " + sinEmoji(pr.nom))].concat(tarjetas)}, "Retroalimentación " + pr.nom);
+  };
+}
+
+/* ---------- Reflexión de mi clase (Marco para la Buena Enseñanza 2021) ---------- */
+const MBE = [
+  ["A","Preparación de la enseñanza",["1. Aprendizaje y desarrollo de los estudiantes","2. Conocimiento disciplinar, didáctico y del currículum","3. Planificación de la enseñanza","4. Planificación de la evaluación"]],
+  ["B","Ambiente propicio para el aprendizaje",["5. Ambiente respetuoso y organizado","6. Desarrollo personal y social"]],
+  ["C","Enseñanza para el aprendizaje de todos",["7. Estrategias para el aprendizaje profundo","8. Estrategias para el desarrollo del pensamiento","9. Evaluación y retroalimentación para el aprendizaje"]],
+  ["D","Responsabilidades profesionales",["10. Ética profesional","11. Aprendizaje profesional continuo","12. Compromiso con el mejoramiento de la comunidad escolar"]]];
+const dominioDe = (est)=> (MBE.find(d=> d[2].includes(est)) || ["?"])[0];
+const PREG_REF = [["bien","¿Qué funcionó y por qué?","Ej: el juego de inicio activó a todos; los grupos armados antes ahorraron tiempo"],["mal","¿Qué no resultó como esperaba?","Ej: la explicación del circuito fue larga y se perdió tiempo de práctica"],
+  ["evid","¿Qué evidencia tengo de que aprendieron?","Ej: 20 de 28 lograron el lanzamiento con técnica en la lista de cotejo"],["cambio","¿Qué haré distinto la próxima clase?","Ej: demostración de 1 minuto y tarjetas con imágenes en cada estación"]];
+HERR.reflexion = (c)=>{
+  let edit = null, filtro = "";
+  const lista = ()=> listaKit("reflexiones");
+  const pintar = ()=>{
+    const e = edit || {fecha:hoyISO(), curso:K.curso, asig:ASIG_PROF(), clase:"", est:[], bien:"", mal:"", evid:"", cambio:"", texto:""};
+    const todas = lista().slice().sort((a,b)=> b.fecha.localeCompare(a.fecha)), L = filtro ? todas.filter(r=> (r.est||[]).some(s=> dominioDe(s) === filtro)) : todas;
+    const porDom = MBE.map(d=> todas.filter(r=> (r.est||[]).some(s=> d[2].includes(s))).length), max = Math.max(1, ...porDom);
+    c.innerHTML = `<div class="card"><h2>${edit && edit.id ? "Editar reflexión" : "Nueva reflexión"}</h2>
+      <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="rfF" value="${e.fecha}"></label>
+      <label class="campo"><span>Curso</span><select class="inp" id="rfC">${CURSOS_K.map(([id])=>`<option value="${id}" ${id===e.curso?"selected":""}>${nombreCurso(id)}</option>`).join("")}</select></label></div>
+      <label class="campo"><span>Clase u OA</span><input class="inp" id="rfCl" value="${esc(e.clase)}" placeholder="Ej: OA 1 · lanzamientos con precisión"></label>
+      ${PREG_REF.map(([k, t, ph])=>`<label class="campo"><span>${t}</span><textarea class="inp" id="rf_${k}" style="min-height:60px" placeholder="${esc(ph)}">${esc(e[k])}</textarea></label>`).join("")}
+      <details class="aj-det" ${(e.est||[]).length ? "open" : ""}><summary>Estándares del MBE que toca</summary>${MBE.map(([l, n, ests])=>`<div class="campo" style="margin-top:8px"><span>${l} · ${n}</span>${chipsHTML("rfE" + l, ests, e.est||[])}</div>`).join("")}</details>
+      <button class="btn sec full" id="rfIA" type="button" style="margin-top:10px">✨ Redactar reflexión</button>
+      <label class="campo" style="margin-top:10px"><span>Reflexión (puedes editarla)</span><textarea class="inp" id="rfT" style="min-height:130px">${esc(e.texto)}</textarea></label>
+      <div class="fila2"><button class="btn sec" id="rfLimpiar" type="button">${edit && edit.id ? "Cancelar" : "Limpiar"}</button><button class="btn pri" id="rfG" type="button">Guardar</button></div></div>
+      ${todas.length ? `<div class="card"><h2>Mis reflexiones (${todas.length})</h2>
+        <div class="rf-dom">${MBE.map(([l, n], k)=>`<button type="button" data-dom="${l}" class="${filtro===l?"on":""}"><b>${l}</b><i><i style="width:${porDom[k]*100/max}%"></i></i><small>${porDom[k]}</small></button>`).join("")}</div>
+        ${L.map(r=>`<div class="cal-fila"><div class="cal-f"><b>${diaSem(r.fecha)}</b>${fISO(r.fecha).slice(0,5)}</div><div class="cal-t" data-ed="${r.id}"><b>${esc(nombreCurso(r.curso))}${r.clase ? " · " + esc(r.clase) : ""}</b><br><small>${esc((r.est||[]).map(s=> "Estándar " + s.split(".")[0] + " (" + dominioDe(s) + ")").join(" · ") || "Sin estándar")}</small></div><button class="btn-ico" data-b="${r.id}" aria-label="Borrar">✕</button></div>`).join("")}
+        <button class="btn pri full" id="rfPdf" type="button" style="margin-top:10px">🖨️ Registro de reflexiones (PDF)</button></div>` : ""}`;
+    c.querySelectorAll(".chips.sel").forEach(ch=> ch.onclick = ev=>{ const b = ev.target.closest("button"); if(b) b.classList.toggle("on"); });
+    const leer = ()=>({id:(edit && edit.id) || "", fecha:$("#rfF").value || hoyISO(), curso:$("#rfC").value, asig:e.asig || ASIG_PROF(), clase:$("#rfCl").value.trim(), est: MBE.flatMap(([l])=> chipsSel("rfE" + l)),
+      bien:$("#rf_bien").value.trim(), mal:$("#rf_mal").value.trim(), evid:$("#rf_evid").value.trim(), cambio:$("#rf_cambio").value.trim(), texto:$("#rfT").value.trim()});
+    $("#rfIA").onclick = async ()=>{
+      const d = leer(); if(!d.bien && !d.mal && !d.evid){ toast("Responde primero alguna pregunta"); return; }
+      const p = `Redacta una reflexión pedagógica en primera persona de un/a docente de ${d.asig} sobre su clase en ${nombreCurso(d.curso)} (${d.clase || "sin OA indicado"}), para su registro profesional en Chile.
+Qué funcionó: ${d.bien || "-"}
+Qué no resultó: ${d.mal || "-"}
+Evidencia de aprendizaje: ${d.evid || "-"}
+Qué hará distinto: ${d.cambio || "-"}
+Estándares del Marco para la Buena Enseñanza 2021 relacionados: ${d.est.join("; ") || "elige el más pertinente y nómbralo"}.
+Reglas: un párrafo de 90 a 140 palabras; describe, analiza (por qué pasó) y proyecta (qué cambiará); nombra el estándar del MBE; no inventes datos que no estén arriba. Solo el texto.`;
+      if(!ajustes.clave){ abrirManual(p, false, "Reflexión con Claude o ChatGPT", (txt)=>{ $("#rfT").value = String(txt).trim(); }); return; }
+      cargando(true, "Redactando…", "");
+      try{ $("#rfT").value = (await llamarGemini(p, null, {json:false})).trim(); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
+    };
+    $("#rfLimpiar").onclick = ()=>{ edit = null; pintar(); };
+    $("#rfG").onclick = ()=>{ const d = leer(); if(!d.bien && !d.mal && !d.texto){ toast("Escribe tu reflexión"); return; } d.t = Date.now();
+      if(d.id){ const i = lista().findIndex(x=> x.id === d.id); if(i >= 0) lista()[i] = d; } else { d.id = "rf" + uid(); lista().push(d); }
+      guardarKit(); edit = null; toast("Reflexión guardada ✓"); pintar(); };
+    c.querySelectorAll("[data-dom]").forEach(b=> b.onclick = ()=>{ filtro = filtro === b.dataset.dom ? "" : b.dataset.dom; pintar(); });
+    c.querySelectorAll("[data-ed]").forEach(x=> x.onclick = ()=>{ edit = Object.assign({}, lista().find(y=> y.id === x.dataset.ed)); pintar(); window.scrollTo({top:0, behavior:"smooth"}); });
+    c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar esta reflexión?")){ borrarDelKit("reflexiones", b.dataset.b); pintar(); } });
+    const pd = $("#rfPdf"); if(pd) pd.onclick = async ()=>{
+      const R = L.slice().reverse();
+      await hacerPDF({content:[await cabPDF("", ""), tituloPDF("Registro de reflexión pedagógica"), {text:`Marco para la Buena Enseñanza 2021 · ${profTxt()}`, alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
+        ...R.map(r=>({unbreakable:true, margin:[0,0,0,12], stack:[{text:`${diaSem(r.fecha)} ${fISO(r.fecha)} · ${nombreCurso(r.curso)}${r.clase ? " · " + sinEmoji(r.clase) : ""}`, bold:true, fontSize:11, color:"#0f3a52"},
+          (r.est||[]).length ? {text:"MBE: " + r.est.map(s=> dominioDe(s) + " " + s).join("; "), fontSize:9, color:"#1f7fb0", margin:[0,2,0,4]} : {text:""},
+          r.texto ? txtPDF(r.texto) : {stack: PREG_REF.filter(([k])=> r[k]).map(([k, t])=>({text:[{text:t + " ", bold:true}, sinEmoji(r[k])], fontSize:10.5, margin:[0,0,0,3]}))}]}))]}, "Reflexiones pedagógicas");
+    };
+  };
+  pintar();
+};
+
 const ICO_H = {fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
-  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", sopa:"type", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb"};
+  autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"ferris-wheel", sopa:"type", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb", promocion:"target", apoyos:"puzzle", reflexion:"message-square"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"messages-square"}, {c:"#0f6b78", ct:"#dcf0f2", i:"notebook-pen"}];
 /* palabras para el buscador de herramientas */
-const CLAVES_H = {asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
+const CLAVES_H = {promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
   plano:"sala puestos ubicacion", marcador:"puntos equipos competencia", ruido:"volumen silencio microfono", juegos:"actividades educacion fisica clase juegos", actividades:"ideas actividad inicio cierre juego de aula dinamica cooperativo lenguaje matematica ciencias historia ingles artes musica tecnologia", estaciones:"circuito tarjetas",
   corrector:"prueba hoja respuestas foto camara nota notas corregir", rubrica:"rubrica rúbrica lista de cotejo escala de apreciación autoevaluación coevaluación instrumento criterios niveles pauta", banco:"preguntas prueba armar", planillas:"lista cotejo nomina curso notas registro", decimas:"participacion puntos extra notas",
   escala:"notas tabla exigencia", promedios:"notas promedio calcular", exportar:"notas excel libro digital", calendario:"fechas pruebas evaluaciones",
