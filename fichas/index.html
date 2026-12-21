@@ -1317,7 +1317,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.40.0";
+const VERSION_APP = "2.40.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1454,7 +1454,7 @@ async function curriculo(asig){
   return CURR[a];
 }
 const nivelDeCurso = (c)=>{ const m = String(c||"").match(/^(\d)° básico/); return m ? m[1] : null; };
-const MAX_OA = 3;
+const maxOA = ()=> ["evaluacion","ensayo","diagnostica","pendiente"].includes(st.plantilla) ? 8 : 3;
 /* Con OA elegido el tema pasa a ser opcional: sirve para aterrizar el OA al curso */
 const PH_TEMA = "Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física.";
 function pintarTema(){
@@ -1480,7 +1480,7 @@ async function abrirOA(){
   try{ d = await curriculo(asig); }catch(e){ toast(e.message, 4000); return; } finally{ cargando(false); }
   const nv = d && d.niveles[n]; if(!nv){ toast("No hay OA para este curso"); return; }
   $("#oaTit").textContent = `${nv.nombre} · ${n}° básico`;
-  $("#oaSub").innerHTML = `Elige hasta ${MAX_OA}. Texto oficial del Mineduc${nv.estado === "propuesta" ? " (propuesta curricular)" : ""}. <a href="${esc(nv.url)}" target="_blank" rel="noopener">Ver en curriculumnacional.cl</a>`;
+  $("#oaSub").innerHTML = `Elige hasta ${maxOA()}. Texto oficial del Mineduc${nv.estado === "propuesta" ? " (propuesta curricular)" : ""}. <a href="${esc(nv.url)}" target="_blank" rel="noopener">Ver en curriculumnacional.cl</a>`;
   const ejes = Array.from(new Set(nv.oas.map(o=>o.e).filter(Boolean)));
   $("#oaEje").innerHTML = `<option value="">Todos los ejes</option>` + ejes.map(e=>`<option>${esc(e)}</option>`).join("");
   $("#oaBus").value = "";
@@ -1509,7 +1509,7 @@ async function abrirOA(){
     $$("#oaLista details").forEach(dt=> dt.addEventListener("toggle", ()=>{ const c = dt.closest(".oa-it").dataset.c; dt.open ? abiertos.add(c) : abiertos.delete(c); }));
   };
   const repintar = ()=>{ const y = $("#oaLista").scrollTop; pintar(); $("#oaLista").scrollTop = y; };
-  const elegirOA = (c)=>{ if(sel.has(c)) return true; if(sel.size >= MAX_OA){ toast(`Máximo ${MAX_OA} OA por ficha`); return false; } sel.add(c); return true; };
+  const elegirOA = (c)=>{ if(sel.has(c)) return true; if(sel.size >= maxOA()){ toast(`Máximo ${maxOA()} OA por ficha`); return false; } sel.add(c); return true; };
   const agregar = (it)=>{
     const inp = it.querySelector("[data-nuevo]"), txt = inp.value.trim().replace(/\s+/g, " "); if(!txt){ inp.focus(); return; }
     const c = it.dataset.c, o = nv.oas.find(x=>x.c === c);
@@ -2017,7 +2017,11 @@ function hojaRespHTML(f, nv, meta, opts={}){
 const etObjetivo = (f)=> esEval(f.cfg.plantilla) ? "Objetivo de la evaluación" : "Objetivo de la clase";
 const oaTextos = (f)=> (f.data.oaTxt||[]).filter(x=> x && x.c && String(x.t||"").trim());
 /* En la diagnóstica la hoja del estudiante lleva solo los códigos (el texto completo va en la pauta) */
-const oaCompacto = (f)=> f.cfg && f.cfg.plantilla === "diagnostica" && oaTextos(f).length > 1 ? `${oaTextos(f).map(o=> o.c).join(", ")}${f.cfg.nivelOA ? ` de ${f.cfg.nivelOA}° básico` : ""} (aprendizajes del año anterior)` : "";
+const oaCompacto = (f)=>{ if(!f.cfg || !oaTextos(f).length) return "";
+  const cods = oaTextos(f).map(o=> o.c).join(", ");
+  if(f.cfg.plantilla === "diagnostica") return `${cods}${f.cfg.nivelOA ? ` de ${f.cfg.nivelOA}° básico` : ""} (aprendizajes del año anterior)`;
+  if(esSimce(f)) return cods;
+  return ""; };
 /* Agrega el texto oficial de los OA (desde el programa) a la ficha: así la hoja lleva el objetivo de aprendizaje y el de la clase */
 /* Habilidades como las evalúa el SIMCE (matrices de evaluación de la Agencia de Calidad) */
 const HAB_SIMCE = {"Lenguaje y Comunicación":["Localizar","Interpretar y relacionar","Reflexionar"],
@@ -2613,7 +2617,7 @@ async function crearPDF(partes){
   }
   function pautaPDF(){
     const out = [cab("PAUTA"), titulo("Pauta: " + d.titulo)];
-    if(oaCompacto(f)) out.push({stack:[{text:`OA que se diagnostican${f.cfg.nivelOA ? ` (${f.cfg.nivelOA}° básico)` : ""}`, bold:true, color:AZUL, margin:[0,0,0,4]}].concat(oaTextos(f).map(o=>({text:[{text:o.c + ": ", bold:true}, o.t], fontSize:9, alignment:"justify", margin:[0,0,0,3]}))), margin:[0,0,0,8]});
+    if(oaCompacto(f)) out.push({stack:[{text: f.cfg.plantilla === "diagnostica" ? `OA que se diagnostican${f.cfg.nivelOA ? ` (${f.cfg.nivelOA}° básico)` : ""}` : "Objetivos de aprendizaje evaluados", bold:true, color:AZUL, margin:[0,0,0,4]}].concat(oaTextos(f).map(o=>({text:[{text:o.c + ": ", bold:true}, o.t], fontSize:9, alignment:"justify", margin:[0,0,0,3]}))), margin:[0,0,0,8]});
     d.niveles.forEach((nv, ni)=>{
       const meta = NIVELES.find(n=>n.id===nv.nivel);
       out.push({text:meta.nom, bold:true, fontSize:13, color:AZUL, margin:[0,10,0,4]});
@@ -2789,6 +2793,7 @@ async function crearWord(partes){
   function bloquePauta(){
     kL = 1;
     const out = cab("PAUTA").concat([titulo("Pauta: " + d.titulo)]);
+    if(oaCompacto(f)){ out.push(P([T(f.cfg.plantilla === "diagnostica" ? "OA que se diagnostican" : "Objetivos de aprendizaje evaluados", {bold:true, size:20})], {spacing:{after:60}})); oaTextos(f).forEach(o=> out.push(P([T(o.c + ": ", {bold:true, size:18}), T(o.t, {size:18})], {spacing:{after:40}, alignment:D.AlignmentType.JUSTIFIED}))); }
     d.niveles.forEach((nv, ni)=>{
       const meta = NIVELES.find(n=>n.id===nv.nivel);
       out.push(P(T(`${meta.pt} ${meta.nom}`, {bold:true, size:26, color:AZUL}), {spacing:{before:240, after:80}, border:{bottom:{style:D.BorderStyle.SINGLE,size:4,color:"CCCCCC",space:2}}}));
