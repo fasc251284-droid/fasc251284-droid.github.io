@@ -1065,6 +1065,25 @@ input.inp[type=range]{background:none}
 input.inp[list]{padding-right:38px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b7383' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center}
 input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .t-exp th{white-space:normal; line-height:1.15; vertical-align:bottom}
+/* ===== Botones con color según lo que hacen ===== */
+.btn{border:0}
+.btn .ic{color:currentColor!important}
+.btn.pri{background:linear-gradient(135deg,#2c95d0 0%,#1b5f95 100%); color:#fff; border:0; box-shadow:0 6px 14px rgba(27,95,149,.26)}
+.btn.sec{background:#eaf4fb; color:#175f85; border:1.5px solid #cde4f2; box-shadow:none}
+.btn.sec.t-nav{background:#fff; color:var(--marino); border:1.5px solid #d3e0ea}
+.btn.t-ia{background:linear-gradient(135deg,#9a6bff 0%,#6a3fd8 100%)!important; color:#fff!important; border:0!important; box-shadow:0 6px 14px rgba(106,63,216,.26)!important}
+.btn.t-ok{background:linear-gradient(135deg,#27ad73 0%,#17835a 100%)!important; color:#fff!important; border:0!important; box-shadow:0 6px 14px rgba(23,131,90,.25)!important}
+.btn.t-wa{background:linear-gradient(135deg,#2fc265 0%,#1b9247 100%)!important; color:#fff!important; border:0!important; box-shadow:0 6px 14px rgba(27,146,71,.25)!important}
+.btn.sec.t-word{background:#ebf0fe; color:#2a54c6; border-color:#d2ddfb}
+.btn.sec.t-excel{background:#e7f6ed; color:#16794a; border-color:#c7ead5}
+.btn.sec.t-add, .btn.pri.t-add{background:#e3f6f3!important; color:#0d7f6f!important; border:1.5px dashed #8fd3c6!important; box-shadow:none!important}
+.btn.sec.t-foto{background:#fff0ea; color:#c24e2b; border-color:#f6d3c6}
+.btn.sec.t-imp{background:#e8f1fb; color:#1b5f95; border-color:#c9ddf2}
+.btn.sec.t-copia{background:#fff6e2; color:#9a6100; border-color:#f3dfae}
+.btn.peligro{background:#fdecea!important; color:#b8392e!important; border:1.5px solid #f5cdc8!important; box-shadow:none!important}
+.btn.oro{background:linear-gradient(135deg,#f6c041 0%,#e09a0f 100%); color:#3a2600; box-shadow:0 6px 14px rgba(224,154,15,.28)}
+.btn[disabled]{filter:grayscale(.6); opacity:.5; box-shadow:none!important}
+.btn:active{filter:brightness(1.06)}
 </style>
 </head>
 <body>
@@ -1355,7 +1374,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.42.1";
+const VERSION_APP = "2.43.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1428,6 +1447,25 @@ const OFICIO_PT = {width:612, height:935};
 function papelPDF(){ return ajustes.papel === "oficio" ? OFICIO_PT : "LETTER"; }
 function papelWord(){ return {width:12240, height: ajustes.papel === "oficio" ? 18709 : 15840}; }
 function pintarPapel(){ $$("#segPapel button, #dPapel button").forEach(b=> b.classList.toggle("on", b.dataset.p === (ajustes.papel||"carta"))); }
+
+/* Color de cada botón según su acción (IA, guardar, imprimir, WhatsApp, Word…) */
+function tonoBotones(){
+  document.querySelectorAll(".btn:not([data-tono])").forEach(b=>{
+    const t = b.textContent.trim().toLowerCase(); let k = "";
+    if(/✨|con ia|^proponer|redactar|sugerir/.test(t)) k = "ia";
+    else if(/whatsapp/.test(t)) k = "wa";
+    else if(/^‹|›$|^volver|^cancelar|^descartar|^cerrar/.test(t)) k = "nav";
+    else if(/\bword\b/.test(t)) k = "word";
+    else if(/excel/.test(t)) k = "excel";
+    else if(/📷|📸|foto|galería/.test(t)) k = "foto";
+    else if(/^＋|^\+ |^agregar|registrar un/.test(t)) k = "add";
+    else if(/copiar/.test(t)) k = "copia";
+    else if(/^guardar|^listo$|guardar y probar/.test(t) && b.classList.contains("pri")) k = "ok";
+    else if(/🖨|imprimir|\bpdf\b|⬇️|respaldar/.test(t)) k = "imp";
+    b.dataset.tono = k || "-"; if(k) b.classList.add("t-" + k);
+  });
+}
+{ let pend = false; new MutationObserver(()=>{ if(pend) return; pend = true; requestAnimationFrame(()=>{ pend = false; tonoBotones(); }); }).observe(document.body, {childList:true, subtree:true}); tonoBotones(); }
 let ADAP = null;   // hoja adecuada para un estudiante (Decreto 83)
 function letraDe(f){ if(ADAP && ADAP.letra) return 1.3; const k = +((f && f.cfg && f.cfg.letra) || 1); return [1, 1.15, 1.3].includes(k) ? k : 1; }
 /* Avisos de conexión */
