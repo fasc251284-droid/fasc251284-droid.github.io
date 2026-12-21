@@ -1,0 +1,92 @@
+/* Diseño de la app: azul, azul marino y dorado. Todo el tema vive en este archivo. */
+@font-face{font-family:Nun; src:url(nunito.woff2) format("woff2"); font-weight:200 1000; font-display:swap}
+body,button,input,select,textarea{font-family:Nun,sans-serif!important}
+:root{--sec:#1f7fb0; --secl:#e3f1f9}
+body{background:var(--secl)!important}
+.top{background:var(--sec)!important; box-shadow:none!important; padding-bottom:18px!important; border-radius:0 0 26px 26px}
+.top .tit b{font-size:25px!important; font-weight:900!important; letter-spacing:-.4px!important; line-height:1.1}
+.top .tit span{font-size:14px!important; font-weight:700; color:#fff!important}
+.top img{width:48px!important;height:48px!important;border-radius:16px!important;box-shadow:none!important}
+.card,.mom,.midia,.g-card{border-radius:24px!important; box-shadow:none!important; border:0!important}
+.card h2,.mom h2{font-size:19px!important; font-weight:900!important}
+.tit-ic{display:none!important}
+#plantillas{grid-template-columns:1fr 1fr!important; gap:10px!important}
+.pl{background:color-mix(in srgb,var(--c) 88%,#000)!important; border:0!important; border-radius:20px!important; min-height:112px!important; flex-direction:column!important; align-items:flex-start!important; justify-content:space-between; padding:13px 14px!important; box-shadow:none!important}
+.pl::before,.pl::after{display:none!important}
+.pl .mos{background:none!important; color:#fff!important; width:30px!important; height:30px!important}
+.pl .mos .ic{width:30px!important;height:30px!important}
+.pl b{color:#fff!important; font-size:16.5px!important; font-weight:900!important; line-height:1.1!important} .pl small{color:#fff!important; font-size:13px!important; font-weight:600}
+.pl.on{outline:3px solid #14293a; outline-offset:2px}
+.seg{border-radius:999px!important; background:var(--secl)!important} .seg button{border-radius:999px!important; font-weight:800!important} .seg button.on{background:var(--sec)!important; color:#fff!important; box-shadow:none!important} .seg button.on .ic{color:#fff!important}
+.btn{border-radius:999px!important; font-weight:900!important; box-shadow:none!important}
+.cursos button{border-radius:50%!important; aspect-ratio:1; min-height:0!important; box-shadow:none!important; font-weight:900!important} .cursos button.on{background:var(--sec)!important}
+.mom .cab-m .mos{box-shadow:none!important; border-radius:50%!important}
+.herr{font-weight:800!important; border-top:0!important} .herr .mos{border-radius:50%!important; background:var(--c)!important; color:#fff!important}
+.midia{background:#ffd566!important} .midia .mos{background:#fff!important} .midia .et{color:#5a3c00!important} .midia p,.midia .nota,.midia *{color:#3b2a05}
+.cob-num div{border-left:0!important; border-radius:14px!important; background:color-mix(in srgb,var(--c) 14%,#fff)!important}
+.cob-oa{border:0!important; border-radius:18px!important; background:#f7f8fa!important}
+.nav{border-top:0!important; background:#fff!important; box-shadow:0 -2px 14px rgba(20,41,58,.08)!important}
+.nav button{font-weight:800!important} .nav button .pastilla{background:none!important}
+.nav button .ic{color:#6b7d89!important}
+.nav button.on .pastilla{background:var(--sec)!important; box-shadow:none!important; transform:none!important} .nav button.on .ic{color:#fff!important} .nav button.on{color:var(--sec)!important}
+
+/* ajustes: plantillas compactas, escudo grande sin fondo */
+.top{min-height:84px!important; padding:calc(env(safe-area-inset-top) + 10px) 16px 12px!important; gap:14px!important}
+.top img{background:none!important; padding:0!important; border-radius:0!important; width:auto!important; height:66px!important; object-fit:contain!important; filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
+#plantillas{gap:8px!important}
+.pl{min-height:62px!important; flex-direction:row!important; align-items:center!important; justify-content:flex-start!important; padding:8px 11px!important; border-radius:16px!important; gap:9px!important}
+.pl .mos,.pl .mos .ic{width:24px!important;height:24px!important} .pl b{font-size:15px!important}
+#plantillas .pl small{display:none!important}
+.chips button.on,.cob-fil button.on{background:var(--sec)!important; border-color:var(--sec)!important; color:#fff!important}
+@media (min-width:1000px){
+  .top{border-radius:0!important; margin-left:0!important; padding-left:26px!important}
+  .top img{height:72px!important}
+  .nav{top:0!important; padding-top:112px!important; background:#fff!important; border-right:0!important; box-shadow:none!important; z-index:19}
+  .nav button{font-size:16.5px!important; min-height:54px!important; border-radius:16px!important}
+  .nav button.on{background:var(--secl)!important}
+  body{background:var(--secl)!important}
+  .vista.on{max-width:1240px!important}
+  #v-crear.on{display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 20px; align-items:start; max-width:1160px!important}
+  #v-crear > *{grid-column:2}
+  #v-crear > .card:nth-of-type(1){grid-column:1; grid-row:1}
+  #v-crear > .card:nth-of-type(2){grid-column:1; grid-row:2 / span 6}
+  #plantillas .pl{min-height:88px!important; padding:12px 14px!important} #plantillas .pl small{display:block!important}
+}
+@media (min-width:1000px){
+  #v-crear.on{grid-template-rows:auto 1fr auto auto auto}
+  #v-crear > .card:nth-of-type(2){grid-row:2 / span 4!important}
+  #v-crear > .card:nth-of-type(3){grid-row:1 / span 2}
+  #v-crear > .card:nth-of-type(4){grid-row:3} #v-crear > .crear-pie{grid-row:4} #v-crear > .nota{grid-row:5}
+  .cursos{display:flex!important; gap:10px!important} .cursos button{flex:0 0 52px!important; width:52px!important; height:52px!important}
+  .cob-fil{grid-template-columns:repeat(4,1fr)!important}
+  .cob-num{grid-template-columns:repeat(4,1fr)!important} .cob-num div{padding:14px!important} .cob-num b{font-size:26px!important}
+  #v-guias .seg{max-width:560px}
+}
+/* paleta reducida: azul, marino y dorado del escudo */
+body{--sec:#1b6ca0!important; --secl:#e4eff7!important}
+body{background:#f1f5f8!important}
+.top{background:#14406b!important; box-shadow:inset 0 -4px 0 #f0b429!important}
+@media (max-width:999px){.top{border-radius:0!important; padding-bottom:16px!important}}
+.pl{background:#1b6ca0!important}
+.pl[data-id=prueba],.pl[data-id=evaluacion],.pl[data-id=ensayo],.pl[data-id=diagnostica],.pl[data-id=pendiente]{background:#14406b!important}
+.pl.on{background:#f0b429!important; outline:0!important} .pl.on b,.pl.on small,.pl.on .mos{color:#14293a!important}
+.mom .cab-m .mos{background:#14406b!important} .herr .mos{background:#e4eff7!important; color:#1b6ca0!important}
+.midia{background:#fdf0cc!important}
+.cob-num div{background:#eef4f9!important} .cob-res .anillo{background:conic-gradient(#1b6ca0 calc(var(--v)*1%),#e3ebf1 0)!important}
+.btn.t-ia,.btn.pri,.btn.t-ok{background:#1b6ca0!important; color:#fff!important}
+.seg{background:#e1eaf1!important}
+.nav button.on .pastilla{background:#14406b!important} .nav button.on{color:#14406b!important}
+@media (min-width:1000px){body{background:#f1f5f8!important} #v-crear.on{grid-template-rows:auto auto auto auto 1fr!important}}
+
+/* botones: azul para actuar, celeste para lo secundario; solo WhatsApp (verde) y borrar (rojo) cambian */
+.btn.pri,.btn.t-ia,.btn.t-ok{box-shadow:none!important}
+.btn.sec:not(.t-ia):not(.t-nav),.btn.sec.t-add,.btn.pri.t-add{background:#e4eff7!important; color:#14406b!important; border:1.5px solid #c9dff0!important}
+.btn.t-add{border-style:dashed!important}
+.btn.oro{background:#f0b429!important; color:#14293a!important}
+.btn.peligro,.btn.sec.peligro{background:#fdecea!important; color:#b8392e!important; border-color:#f5cdc8!important}
+.btn.t-wa{background:#1b8a48!important; color:#fff!important; border:0!important}
+/* un solo tono en guías, juegos y tipos de instrumento */
+.g-card,.j-it,.tipos button,[data-tipo][style*="--c"]{--c:#1b6ca0!important; --ct:#e4eff7!important}
+@media (max-width:999px){
+  .top .tit b{white-space:normal!important; font-size:22px!important; line-height:1.12!important; overflow:visible}
+}
