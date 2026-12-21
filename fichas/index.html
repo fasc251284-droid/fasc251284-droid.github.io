@@ -1098,6 +1098,9 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .nav:has(button.on[data-v=guias]){border-top-color:#c0436f; background:linear-gradient(#fdf1f5, #fff)}
 .nav:has(button.on[data-v=ajustes]){border-top-color:#7457c0; background:linear-gradient(#f5f2fc, #fff)}
 @media (min-width: 900px){ .nav{border-top:0; border-right:3px solid #1f7fb0} .nav button.on{background:var(--ct)} }
+.lc-oat{margin:8px 0 0; padding:9px 11px; background:#eef6fb; border-radius:10px; font-size:13.5px; line-height:1.4; color:#24414f}
+.lc-ind{display:flex; gap:10px; align-items:flex-start; padding:9px 2px; border-bottom:1px solid #eef2f5; font-size:14px; line-height:1.35}
+.lc-ind input{width:20px; height:20px; flex:none; margin-top:1px; accent-color:var(--azul)}
 </style>
 </head>
 <body>
@@ -1388,7 +1391,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.43.1";
+const VERSION_APP = "2.44.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4041,14 +4044,43 @@ HERR.anotacion = (c)=> panelRedaccion(c, {tit:"Nueva anotación", archivo:"Instr
 Hecho observado por el profesor: ${h}
 Reglas: redacción objetiva y en tercera persona, describe solo conductas observables (qué hizo, cuándo y dónde), sin juicios de valor, sin adjetivos descalificadores ni diagnósticos, lenguaje formal y respetuoso. ${neg ? "Si corresponde, menciona la acción tomada por el profesor (conversación, aviso al apoderado) solo si aparece en el hecho." : ""}${med ? ` Termina indicando la medida formativa aplicada: ${med.toLowerCase()}.` : ""}${prot ? " Indica que se informó a Convivencia Escolar para activar el protocolo correspondiente." : ""} Entre 25 y 70 palabras, en un solo párrafo.`; }});
 
+/* Leccionario: OA e indicadores elegidos desde el programa del curso */
+const leccSel = ()=>{ const T = LS.get("leccSel", {}); return T[K.curso] = T[K.curso] || {asig:ASIG_PROF(), oa:"", inds:[]}, T; };
+let LECC_OA = [];
+async function cargarLecc(){
+  const T = leccSel(), S = T[K.curso], box = $("#lcOAbox"); if(!box) return;
+  const asig = $("#lcAsig").value; if(S.asig !== asig){ S.asig = asig; S.oa = ""; S.inds = []; LS.set("leccSel", T); }
+  let nv = null; try{ const d = await curriculo(asig); nv = d && d.niveles[K.curso.slice(1)]; }catch(e){}
+  LECC_OA = nv ? nv.oas.filter(o=> o.k !== "actitud") : [];
+  if(!LECC_OA.length){ box.innerHTML = `<p class="nota" style="margin:0">No hay programa cargado para esta asignatura: escribe el objetivo abajo.</p>`; $("#lcIndW").style.display = "none"; return; }
+  const o = LECC_OA.find(x=> x.c === S.oa), nivel = K.curso.slice(1);
+  box.innerHTML = `<div class="oa-multi" id="lcOA">${LECC_OA.map(x=>`<button type="button" data-oa="${esc(x.c)}" class="${x.c === S.oa ? "on" : ""}" title="${esc(x.t)}">${esc(x.c.replace(/^OA\s*/, "OA "))}</button>`).join("")}</div>
+    ${o ? `<p class="lc-oat"><b>${esc(o.c)}</b> ${esc(o.t)}</p>` : `<p class="nota" style="margin:6px 0 0">Toca el OA que trabajaste.</p>`}`;
+  const inds = o ? indsDeOA(asig, nivel, o) : [];
+  $("#lcIndW").style.display = inds.length ? "block" : "none";
+  $("#lcInd").innerHTML = inds.map((t, k)=>`<label class="lc-ind"><input type="checkbox" data-ind="${k}" ${S.inds.includes(t) ? "checked" : ""}><span>${esc(t)}</span></label>`).join("");
+  $("#lcOA").onclick = e=>{ const b = e.target.closest("[data-oa]"); if(!b) return; S.oa = S.oa === b.dataset.oa ? "" : b.dataset.oa; S.inds = []; LS.set("leccSel", T); cargarLecc(); };
+  $("#lcInd").onchange = ()=>{ S.inds = $$("#lcInd input:checked").map(i=> inds[+i.dataset.ind]); LS.set("leccSel", T); };
+}
 HERR.leccionario = (c)=> panelRedaccion(c, {tit:"Nuevo leccionario", archivo:"Instrucción leccionario", conCurso:true, foto:"rdAct",
+  despues:()=>{ $("#lcAsig").onchange = cargarLecc; cargarLecc(); },
   campos:()=>`<label class="campo"><span>Fecha</span><input class="inp" id="rdFecha" value="${hoyTxt()}"></label>
-    <label class="campo"><span>Objetivo u OA de la clase</span><input class="inp" id="rdOA" placeholder="Ej: OA 1 · Habilidades motrices de locomoción"></label>
+    <label class="campo"><span>Asignatura</span><select class="inp" id="lcAsig">${ASIGNATURAS.map(a=>`<option ${a === leccSel()[K.curso].asig ? "selected" : ""}>${a}</option>`).join("")}</select></label>
+    <div class="campo"><span>OA de la clase</span><div id="lcOAbox"><p class="nota" style="margin:0">Cargando OA…</p></div></div>
+    <div class="campo" id="lcIndW" style="display:none"><span>Indicadores que trabajaste</span><div id="lcInd"></div></div>
+    <label class="campo"><span>Objetivo de la clase (opcional)</span><input class="inp" id="rdOA" placeholder="Ej: Lanzar un balón a un blanco con precisión"></label>
+    <label class="opcs" style="display:block; margin-bottom:10px"><label style="border:0"><input type="checkbox" id="lcCob" checked> Marcar el OA como trabajado en Cobertura</label></label>
     <label class="campo"><span>Lo que hicieron</span><textarea class="inp" id="rdAct" placeholder="Ej: calentamiento con juego de la pinta, circuito de saltos y desplazamientos, vuelta a la calma con estiramientos e hidratación."></textarea></label>
     <label class="campo"><span>Formato</span><select class="inp" id="rdForm"><option>Inicio, desarrollo y cierre</option><option>Un párrafo breve</option></select></label>`,
   prompt:()=>{ const a = v_("rdAct"); if(!a){ toast("Escribe lo que hicieron en la clase"); return null; }
-    return `Redacta el registro de leccionario (contenido de la clase para el libro de clases, Chile) de ${ASIG_PROF()}, ${nombreCurso(K.curso)}, fecha ${v_("rdFecha")}.
-Objetivo / OA: ${v_("rdOA") || "(deducir del desarrollo)"}
+    const S = leccSel()[K.curso], asig = $("#lcAsig").value, o = LECC_OA.find(x=> x.c === S.oa), nivel = K.curso.slice(1);
+    if(o && $("#lcCob").checked){ const L = kitLista("cobertura"), id = `cb-${asig}-${nivel}-${o.c}`;
+      if(!L.some(x=> x.id === id)){ L.push({id, t:Date.now(), asig, nivel, c:o.c, est:"trab"}); guardarKit(); } }
+    return `Redacta el registro de leccionario (contenido de la clase para el libro de clases, Chile) de ${asig}, ${nombreCurso(K.curso)}, fecha ${v_("rdFecha")}.
+OA del programa: ${o ? `${o.c}: ${o.t}` : "(no indicado)"}
+Objetivo de la clase: ${v_("rdOA") || (o ? "(redáctalo a partir del OA y de lo realizado)" : "(deducir del desarrollo)")}
+Indicadores trabajados: ${S.inds.length && o ? S.inds.join("; ") : "(no indicados)"}
+Empieza con una línea "Objetivo:" que nombre el código del OA (si lo hay) y el objetivo de la clase en una frase. Si hay indicadores, refléjalos en lo que hicieron o evidenciaron los estudiantes, sin copiarlos textualmente.
 Lo realizado: ${a}
 Formato: ${v_("rdForm") === "Un párrafo breve" ? "un párrafo de 40 a 70 palabras" : "tres líneas que comiencen con 'Inicio:', 'Desarrollo:' y 'Cierre:' (máximo 90 palabras en total)"}. Redacción en tercera persona o impersonal ("Se realiza…", "Los estudiantes…"), formal, sin inventar actividades que no estén en lo realizado.`; }});
 
