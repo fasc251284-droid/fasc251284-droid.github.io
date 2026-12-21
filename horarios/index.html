@@ -441,7 +441,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "2.3.3";
+const VERSION_APP = "2.3.4";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -481,6 +481,9 @@ function cargar(){
   try{ const t=localStorage.getItem(CLAVE); if(t){ S=normalizar(JSON.parse(t)); return true; } }catch(e){}
   return false;
 }
+/* Música en 5° a 8° básico: 1 hora semanal */
+const esMusica = a => /^\s*m[úu]sica\s*$/i.test(a||"");
+const es5a8 = cu => !!cu && /^\s*[5-8]/.test(cu.nombre) && !/medio/i.test(cu.nombre);
 function normalizar(o){
   const base = { anio:2027, colegio:"Colegio Juan Pablo II", ratio:65, horas:[], diaHoras:[8,8,8,8,6], salas:[], docentes:[], cursos:[], cargas:[], lecciones:[] };
   const s = Object.assign(base, o||{});
@@ -492,6 +495,10 @@ function normalizar(o){
   /* Consejo de profesores con hora de reloj: puede ir después de clases */
   if(!s.reunionJP2){ s.reunion={d:1,ini:"16:30",fin:"18:00"}; s.reunionJP2=1; }
   delete s.consejo;
+  /* Ajuste único: baja de 2 a 1 hora y deja la clase en el mismo lugar del horario */
+  if(!s.musica1h){ s.musica1h=1; s.cargas.forEach(c=>{ if(+c.horas===2 && esMusica(c.asig) && es5a8(s.cursos.find(x=>x.id===c.cursoId))){
+    c.horas=1; c.horasCo=Math.min(+c.horasCo||0,1); const co=!!c.coId && c.horasCo>0; s.lecciones.filter(L=>L.cargaId===c.id).forEach((L,i)=>{ if(i===0){ L.len=1; L.co=co; } else L.cargaId=null; }); } });
+    s.lecciones=s.lecciones.filter(L=>L.cargaId); }
   s.pieJec ??= true;
   s.cursos.forEach(c=>{ c.pie ??= {n:0}; });
   s.cargas.forEach(c=>{ c.horas=+c.horas||0; c.horasCo=+c.horasCo||0; });
@@ -515,7 +522,7 @@ function ejemplo(){
       add("Tecnología",1,j); add("Orientación",1,j); add("Religión",2,"d12"); add("Taller de Lectura",4,j);
     } else {
       add("Lenguaje",6,"d5",null,"d14",4); add("Matemática",6,"d6",null,"d14",4); add("Inglés",3,"d9"); add("Historia",4,"d8");
-      add("Ciencias Naturales",4,"d7","lab"); add("Artes Visuales",2,"d11"); add("Música",2,"d11","mus"); add("Ed. Física y Salud",4,"d10","gim");
+      add("Ciencias Naturales",4,"d7","lab"); add("Artes Visuales",2,"d11"); add("Música",1,"d11","mus"); add("Ed. Física y Salud",4,"d10","gim");
       add("Tecnología",1,"d7","comp"); add("Orientación",1,"d8"); add("Religión",2,"d12");
       add(i<6?"Taller de Matemática":"Taller de Lenguaje",3,i<6?"d6":"d5");
     }
@@ -1146,7 +1153,8 @@ const cursoCorto = c => c.nombre.replace(/\s*B[áa]sico\s*/i,"").trim() || c.nom
 function listaAsignaturas(){ const r=[]; [...ASIGNATURAS, ...S.cargas.map(c=>c.asig), ...S.docentes.flatMap(d=>d.asigs||[])].forEach(a=>{ a=String(a||"").trim(); if(a && !r.some(x=>igual(x,a))) r.push(a); }); return r; }
 /* Asignaturas de un docente: las que se le indicaron más las que ya tiene en algún curso */
 function asigsDe(id){ const r=[]; [...(docente(id)?.asigs||[]), ...S.cargas.filter(c=>c.docenteId===id).map(c=>c.asig)].forEach(a=>{ if(!r.some(x=>igual(x,a))) r.push(a); }); return r; }
-function horasTipicas(a){ if(esEF(a)) return HORAS_EF; const n={}; S.cargas.forEach(c=>{ if(igual(c.asig,a)) n[c.horas]=(n[c.horas]||0)+1; }); const k=Object.entries(n).sort((x,y)=>y[1]-x[1])[0]; return k?+k[0]:2; }
+const horasNueva = (a,cuId,h) => esMusica(a) && es5a8(curso(cuId)) ? 1 : h;
+function horasTipicas(a){ if(esEF(a)) return HORAS_EF; if(esMusica(a)) return 2; const n={}; S.cargas.forEach(c=>{ if(igual(c.asig,a)) n[c.horas]=(n[c.horas]||0)+1; }); const k=Object.entries(n).sort((x,y)=>y[1]-x[1])[0]; return k?+k[0]:2; }
 /* Lista de docentes con los de la asignatura primero */
 function optsDocAsig(sel,asig){
   const de=asig?S.docentes.filter(d=>asigsDe(d.id).some(a=>igual(a,asig))):[]; if(!de.length) return optsDoc(sel);
@@ -1181,7 +1189,7 @@ function abrirAsignatura(a){
     S.docentes.forEach(d=>{ const esta=docs.some(x=>x.id===d.id); d.asigs=(d.asigs||[]).filter(x=>!igual(x,a)); if(esta) d.asigs.push(a); });
     S.cursos.forEach(cu=>{ const t=quien[cu.id], c=carga(cu.id);
       if(c){ c.docenteId=t; if(t && hm){ c.horas=h; c.horasCo=Math.min(c.horasCo||0,h); } }
-      else if(t) S.cargas.push({id:uid(),cursoId:cu.id,asig:a,horas:h,docenteId:t,salaId:null,coId:null,horasCo:0,div:null,juntos:[]}); });
+      else if(t) S.cargas.push({id:uid(),cursoId:cu.id,asig:a,horas:hm?h:horasNueva(a,cu.id,h),docenteId:t,salaId:null,coId:null,horasCo:0,div:null,juntos:[]}); });
     sincronizarLecciones(); guardar(); render();
     toast(S.lecciones.some(L=>L.d==null) || UI.conf.length ? "Guardado. Al terminar, usa 'Generar horario'" : a+" guardada");
   };
@@ -1197,10 +1205,10 @@ function abrirAsignatura(a){
         $("#pDocs",ov).innerHTML = docs.length ? docs.map(d=>`<button type="button" data-d="${d.id}" aria-pressed="${d.id===act}" class="${d.id===act?"on":""}">${esc(d.nombre)}<small>${verH(d.contrato)} h</small></button>`).join("") : `<p class="nota" style="margin:0">Todavía no hay nadie anotado. Escribe el nombre abajo.</p>`;
         const otros=S.docentes.filter(d=>!docs.some(x=>x.id===d.id));
         $("#pYa",ov).innerHTML = otros.length ? `<p class="nota" style="margin:0;width:100%">O toca a uno que ya anotaste:</p>`+otros.map(d=>`<button type="button" data-ya="${d.id}">+ ${esc(d.nombre)}<small>${verH(d.contrato)} h</small></button>`).join("") : "";
-        const hs=[...new Set(S.cursos.filter(cu=>quien[cu.id]).map(cu=>hm?h:carga(cu.id)?.horas||h))].sort((x,y)=>x-y);
+        const hs=[...new Set(S.cursos.filter(cu=>quien[cu.id]).map(cu=>hm?h:carga(cu.id)?.horas||horasNueva(a,cu.id,h)))].sort((x,y)=>x-y);
         $("#pCursos",ov).innerHTML = !S.cursos.length ? `<button class="btn lin full" type="button" id="pBas">Crear 1° a 8° básico</button>` :
           `<div class="asg" style="${tono(a)}"><div class="asg-h"><b>${act?"Cursos de "+esc(nom(act)):"Cursos"}</b><label><input type="text" inputmode="numeric" id="pH" aria-label="Horas semanales" value="${hs.length>1?"":hs[0]||h}" placeholder="${hs.join("/")}">h</label></div>
-          <div class="asg-c">${S.cursos.map(cu=>{ const t=quien[cu.id], on=t && t===act, c=carga(cu.id); return `<button type="button" data-cu="${cu.id}" aria-pressed="${!!on}" class="${on?"on":t?"otro":""}">${esc(cursoCorto(cu))}<small>${t?(on?(hm?h:c?.horas||h)+" h":esc(nom(t))):c?"Sin docente":"No la tiene"}</small></button>`; }).join("")}</div></div>
+          <div class="asg-c">${S.cursos.map(cu=>{ const t=quien[cu.id], on=t && t===act, c=carga(cu.id); return `<button type="button" data-cu="${cu.id}" aria-pressed="${!!on}" class="${on?"on":t?"otro":""}">${esc(cursoCorto(cu))}<small>${t?(on?(hm?h:c?.horas||horasNueva(a,cu.id,h))+" h":esc(nom(t))):c?"Sin docente":"No la tiene"}</small></button>`; }).join("")}</div></div>
           ${act?`<label class="contrato" style="justify-content:space-between;margin:0 2px 12px">Contrato de ${esc(nom(act))}<span style="display:flex;align-items:center;gap:6px"><input type="text" inputmode="decimal" id="pConA" value="${verH(docs.find(d=>d.id===act).contrato)}"> h</span></label><button class="btn mal full" type="button" id="pQuitar">Quitar a ${esc(nom(act))} de ${esc(a)}</button>`:""}`;
       };
       $("#pDocs",ov).onclick=e=>{ const b=e.target.closest("[data-d]"); if(b){ act=b.dataset.d; pintar(); } };
@@ -1303,15 +1311,15 @@ function editarDocente(id){
         // Primero suelta los cursos desmarcados; después asigna los marcados (y crea la asignatura si el curso no la tenía)
         S.cargas.forEach(c=>{ if(c.docenteId!==did) return; const x=sel.find(x=>igual(x.a,c.asig)); if(!x || !cursosDe(c).some(cu=>x.cursos.has(cu))) c.docenteId=null; });
         sel.forEach(x=>x.cursos.forEach(cu=>{ const cs=cargasEn(x.a,cu);
-          if(!cs.length) S.cargas.push({id:uid(),cursoId:cu,asig:x.a,horas:x.h,docenteId:did,salaId:null,coId:null,horasCo:0,div:null,juntos:[]});
+          if(!cs.length) S.cargas.push({id:uid(),cursoId:cu,asig:x.a,horas:x.hm?x.h:horasNueva(x.a,cu,x.h),docenteId:did,salaId:null,coId:null,horasCo:0,div:null,juntos:[]});
           else { const c=cs.find(c=>c.docenteId===did)||cs[0]; c.docenteId=did; if(x.hm){ c.horas=x.h; c.horasCo=Math.min(c.horasCo||0,x.h); } } }));
         sincronizarLecciones(); guardar(); render();
         if(S.lecciones.some(L=>L.d==null) || UI.conf.length) toast("Guardado. Usa 'Generar horario' para acomodar los cambios",3600); else toast("Docente guardado"); }}],
     ov=>{
       const pintarAsigs=()=>{
-        $("#fAsigs",ov).innerHTML = sel.map((x,i)=>{ const hs=[...new Set([...x.cursos].map(cu=>x.hm?x.h:(cargasEn(x.a,cu)[0]?.horas||x.h)))].sort((p,q)=>p-q), hv=hs.length>1?"":(hs[0]||x.h); return `<div class="asg" style="${tono(x.a)}"><div class="asg-h"><b>${esc(x.a)}</b><label><input type="text" inputmode="numeric" data-h="${i}" value="${hv}" placeholder="${hs.join("/")}" aria-label="Horas semanales de ${esc(x.a)}">h</label><button type="button" data-x="${i}" aria-label="Quitar ${esc(x.a)}">×</button></div>
+        $("#fAsigs",ov).innerHTML = sel.map((x,i)=>{ const hs=[...new Set([...x.cursos].map(cu=>x.hm?x.h:(cargasEn(x.a,cu)[0]?.horas||horasNueva(x.a,cu,x.h))))].sort((p,q)=>p-q), hv=hs.length>1?"":(hs[0]||x.h); return `<div class="asg" style="${tono(x.a)}"><div class="asg-h"><b>${esc(x.a)}</b><label><input type="text" inputmode="numeric" data-h="${i}" value="${hv}" placeholder="${hs.join("/")}" aria-label="Horas semanales de ${esc(x.a)}">h</label><button type="button" data-x="${i}" aria-label="Quitar ${esc(x.a)}">×</button></div>
           ${S.cursos.length?`<div class="asg-c">${S.cursos.map(cu=>{ const cs=cargasEn(x.a,cu.id), on=x.cursos.has(cu.id), otro=cs.find(c=>c.docenteId && c.docenteId!==id);
-            return `<button type="button" data-i="${i}" data-cu="${cu.id}" aria-pressed="${on}" class="${on?"on":""}">${esc(cursoCorto(cu))}<small>${on?(x.hm?x.h:cs[0]?.horas||x.h)+" h":otro?esc(nombreDoc(otro.docenteId)):cs.length?"Sin docente":"No la tiene"}</small></button>`; }).join("")}</div>`
+            return `<button type="button" data-i="${i}" data-cu="${cu.id}" aria-pressed="${on}" class="${on?"on":""}">${esc(cursoCorto(cu))}<small>${on?(x.hm?x.h:cs[0]?.horas||horasNueva(x.a,cu.id,x.h))+" h":otro?esc(nombreDoc(otro.docenteId)):cs.length?"Sin docente":"No la tiene"}</small></button>`; }).join("")}</div>`
             :`<p class="nota" style="margin:0">Crea los cursos en Datos para poder asignarlos.</p>`}</div>`; }).join("");
         $("#fMas",ov).innerHTML = listaAsignaturas().filter(a=>!sel.some(x=>igual(x.a,a))).map(a=>`<button type="button" data-a="${esc(a)}">+ ${esc(a)}</button>`).join("")+`<button type="button" data-otra>+ Otra…</button>`;
       };
