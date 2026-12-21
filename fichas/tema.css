@@ -9,7 +9,6 @@ body{background:var(--secl)!important}
 .top img{width:48px!important;height:48px!important;border-radius:16px!important;box-shadow:none!important}
 .card,.mom,.midia,.g-card{border-radius:24px!important; box-shadow:none!important; border:0!important}
 .card h2,.mom h2{font-size:19px!important; font-weight:900!important}
-.tit-ic{display:none!important}
 #plantillas{grid-template-columns:1fr 1fr!important; gap:10px!important}
 .pl{background:color-mix(in srgb,var(--c) 88%,#000)!important; border:0!important; border-radius:20px!important; min-height:112px!important; flex-direction:column!important; align-items:flex-start!important; justify-content:space-between; padding:13px 14px!important; box-shadow:none!important}
 .pl::before,.pl::after{display:none!important}
@@ -63,11 +62,11 @@ body{background:var(--secl)!important}
   #v-guias .seg{max-width:560px}
 }
 /* color por sección */
-body{--sec:#1778b5; --sec2:#0f5d90; --secl:#e2f1fb}
-body:has(.nav button.on[data-v=mis]){--sec:#b36b00; --sec2:#8f5500; --secl:#fdf1d8}
-body:has(.nav button.on[data-v=herr]){--sec:#16805a; --sec2:#0f6345; --secl:#e0f4ea}
-body:has(.nav button.on[data-v=guias]){--sec:#c03a6b; --sec2:#9a2a53; --secl:#fce6ee}
-body:has(.nav button.on[data-v=ajustes]){--sec:#6b4cc0; --sec2:#523799; --secl:#ede8fb}
+body{--campo:#d3ebfc; --suave:#a9d6f8; --sec:#1778b5; --sec2:#0f5d90; --secl:#e2f1fb}
+body:has(.nav button.on[data-v=mis]){--campo:#ffe9bd; --suave:#ffd68a; --sec:#b36b00; --sec2:#8f5500; --secl:#fdf1d8}
+body:has(.nav button.on[data-v=herr]){--campo:#cdf3df; --suave:#9fe3c0; --sec:#16805a; --sec2:#0f6345; --secl:#e0f4ea}
+body:has(.nav button.on[data-v=guias]){--campo:#ffd9e6; --suave:#ffb7cf; --sec:#c03a6b; --sec2:#9a2a53; --secl:#fce6ee}
+body:has(.nav button.on[data-v=ajustes]){--campo:#e3dafd; --suave:#cbbcfa; --sec:#6b4cc0; --sec2:#523799; --secl:#ede8fb}
 .top{transition:background .2s}
 /* cada plantilla con su color; la elegida lleva borde y ✓ */
 .pl[data-id=guia]{background:#1778b5!important}
@@ -97,3 +96,14 @@ body:has(.nav button.on[data-v=ajustes]){--sec:#6b4cc0; --sec2:#523799; --secl:#
 /* el fondo llega siempre hasta abajo */
 html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-sizing:border-box}
 .chips:not(.sel) button.on{background:var(--sec)!important; border-color:var(--sec)!important; color:#fff!important}
+/* más tonalidad en tarjetas y formularios */
+.card > h2,.card > summary{color:var(--sec2)}
+.tit-ic{background:var(--sec)!important; color:#fff!important; border-radius:12px!important}
+.campo > span,.campo > span *{color:color-mix(in srgb,var(--sec2) 72%,#10222f)!important; font-weight:800!important}
+.inp{background-color:var(--campo)!important; border-color:color-mix(in oklab,var(--sec) 55%,#fff)!important; color:#10222f!important; font-weight:700!important}
+.inp:focus{background-color:#fff!important; border-color:var(--sec)!important; box-shadow:0 0 0 4px color-mix(in srgb,var(--sec) 22%,transparent)!important}
+.inp::placeholder{color:color-mix(in srgb,var(--sec2) 62%,#6b7d89)!important; opacity:1; font-weight:500}
+.nota,.card small{color:#46596a}
+.btn.sec:not(.t-ia):not(.t-nav):not(.peligro):not(.t-wa){background:var(--suave)!important; border-color:color-mix(in oklab,var(--sec) 60%,#fff)!important}
+.seg{background:var(--campo)!important} .seg button:not(.on){color:var(--sec2)!important}
+#v-crear textarea.inp{min-height:104px}
