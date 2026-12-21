@@ -162,6 +162,18 @@ nav.tabs button.on svg{background:var(--marino); color:#fff}
 
 /* ---- Ley 20.903 ---- */
 .ley{padding:14px; border-radius:18px; background:#fff; margin-bottom:10px}
+.barra.tres{display:flex; overflow:visible; background:#cfe9dc}
+.barra.tres i{position:static; border-radius:0} .barra.tres i:first-child{border-radius:5px 0 0 5px} .barra.tres i.tr{background:var(--oro)}
+.partes{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:10px 0 8px}
+.partes div{font-size:13px; color:var(--soft); line-height:1.25} .partes b{display:block; font-size:16.5px; color:var(--ink); font-weight:750; letter-spacing:-.2px}
+.partes div::before{content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:var(--azul)}
+.partes div:nth-child(2)::before{background:var(--oro)} .partes div:nth-child(3)::before{background:#7cc9a4}
+.ley .prep{background:#eef8f2; border-radius:10px; padding:8px 11px; font-size:14px; color:#0b4f35; margin-top:8px}
+.ley .ojo{background:#fff1cc; border-radius:10px; padding:8px 11px; font-size:13.5px; color:#5e3f00; margin-top:8px}
+.tabla-ley{padding:4px 14px} .tabla-ley summary{font-weight:700; color:var(--azul); min-height:44px; display:flex; align-items:center; cursor:pointer}
+.tabla-ley table{width:100%; border-collapse:collapse; font-size:14.5px; font-variant-numeric:tabular-nums; margin-bottom:10px}
+.tabla-ley th{font-size:13px; font-weight:650; color:var(--soft); text-align:right; padding:6px 4px; vertical-align:bottom} .tabla-ley td{text-align:right; padding:7px 4px; border-top:1px solid var(--line)}
+.tabla-ley th:first-child,.tabla-ley td:first-child{text-align:left} .tabla-ley td:nth-child(2){font-weight:750}
 .balance{display:flex; align-items:center; gap:14px; background:var(--marino); color:#fff; border-radius:18px; padding:16px; margin-bottom:14px}
 .balance strong{font-size:38px; line-height:1; font-weight:820; letter-spacing:-1.5px; white-space:nowrap}
 .balance span{font-size:15px; line-height:1.3; color:#dbe2fa}
@@ -337,13 +349,14 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
     <div id="leyDocentes">
     <h2>Horas lectivas</h2>
     <div class="balance" id="balLey"></div>
-    <label class="campo">Proporción lectivas / no lectivas
+    <label class="campo">¿El colegio tiene 80% o más de alumnos prioritarios?
       <select class="in" id="selRatio" onchange="S.ratio=+this.value; guardar(); render()">
-        <option value="65">65 / 35 (general)</option>
-        <option value="60">60 / 40 (80% o más de alumnos prioritarios)</option>
+        <option value="65">No: 65/35 para todos los docentes</option>
+        <option value="60">Sí: 60/40 para los docentes de 1° a 4°</option>
       </select>
     </label>
-    <p class="nota">Ajusta las horas de contrato de cada docente directamente aquí. Cálculo referencial: cada hora pedagógica es de 45 minutos y se compara con la proporción del contrato. Incluye las horas de co-docencia PIE.</p>
+    <p class="nota">Alumnos prioritarios no es lo mismo que índice de vulnerabilidad: confírmalo con Dirección. Las clases son de 45 minutos y el contrato va en horas de 60.</p>
+    <details class="tarjeta tabla-ley"><summary>Ver la tabla por horas de contrato</summary><div id="tablaLey"></div></details>
     <div id="listaLey"></div>
     </div>
     <div id="leyPIE" hidden>
@@ -441,7 +454,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "2.3.5";
+const VERSION_APP = "2.4.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -1036,18 +1049,36 @@ function verConflictos(){
 /* ---------- Ley 20.903 ---------- */
 function horasDocente(t){ let n=0; S.cargas.forEach(c=>{ if(c.docenteId===t) n+=c.horas; if(c.coId===t && c.coId!==c.docenteId) n+=Math.min(c.horasCo,c.horas);
   if(c.div?.docenteId===t && t!==c.docenteId && t!==c.coId) n+=c.horas; }); return n; }
-function maxPed(contrato){ return Math.floor(contrato*S.ratio/100/0.75 + 1e-9); }
+/* Tabla Mineduc: con 44 h, 38 clases (65/35) o 35 (60/40) y 3 h de recreo; con menos horas, la misma proporción */
+const redondo = x => Math.floor(x+.5+1e-9);
+const maxClases = (contrato,r=65) => redondo(contrato*(r===60?35:38)/44);
+const minRecreo = contrato => redondo(contrato*180/44);
+const hm = m => { m=Math.max(0,Math.round(m)); return Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":""); };
+/* El 60/40 rige solo para docentes de 1° a 4° en colegios con 80% o más de prioritarios */
+const es1a4 = cu => !!cu && /^\s*[1-4]/.test(cu.nombre) && !/medio/i.test(cu.nombre);
+function ciclosDe(id){ let a=false,b=false; S.cargas.forEach(c=>{ if(c.docenteId===id || c.div?.docenteId===id || (c.coId===id && c.horasCo>0)) cursosDe(c).forEach(x=>{ if(es1a4(curso(x))) a=true; else b=true; }); }); return {primero:a,otros:b}; }
+function leyDocente(d){
+  const ci=S.ratio===60?ciclosDe(d.id):{}, regla=ci.primero && !ci.otros?60:65, mixto=!!(ci.primero && ci.otros);
+  const ped=horasDocente(d.id), max=maxClases(d.contrato,regla), aula=ped*45, recreo=minRecreo(d.contrato), total=d.contrato*60;
+  const noLec=Math.max(0,total-aula-recreo), minNoLec=total-max*45-recreo;
+  return { ped, max, regla, mixto, max60:maxClases(d.contrato,60), aula, recreo, total, noLec, minNoLec, prep:Math.ceil(Math.max(noLec,minNoLec)/2), ok:ped<=max };
+}
 function renderLey(){
   $("#selRatio").value=String(S.ratio);
   if(!S.docentes.length){ $("#balLey").innerHTML="<span>Aún no hay docentes para revisar.</span>"; $("#listaLey").innerHTML=`<div class="vacio">Agrega docentes en la pestaña Datos.</div>`; return; }
-  const pasados=S.docentes.filter(d=>horasDocente(d.id)>maxPed(d.contrato));
+  const pasados=S.docentes.filter(d=>!leyDocente(d).ok), tb=r=>`<table><tr><th>Contrato</th><th>Máximo de clases</th><th>Recreo</th><th>No lectivas</th></tr>${Array.from({length:44},(_,i)=>44-i).map(c=>`<tr><td>${c} h</td><td>${maxClases(c,r)}</td><td>${hm(minRecreo(c))}</td><td>${hm(c*60-maxClases(c,r)*45-minRecreo(c))}</td></tr>`).join("")}</table>`;
+  $("#tablaLey").innerHTML = (S.ratio===60?`<h3>60/40, docentes de 1° a 4°</h3>${tb(60)}<h3>65/35, los demás</h3>`:"")+tb(65)+`<p class="nota">Ley 20.903 y Estatuto Docente, artículo 69.</p>`;
   $("#balLey").innerHTML=`<strong>${S.docentes.length-pasados.length} de ${S.docentes.length}</strong><span>docentes dentro del máximo legal${pasados.length?`<em>Revisar: ${esc(pasados.map(d=>d.nombre).join(", "))}</em>`:""}</span>`;
   $("#listaLey").innerHTML = S.docentes.map(d=>{
-    const ped=horasDocente(d.id), cron=ped*0.75, pct=d.contrato?cron/d.contrato*100:0, mx=maxPed(d.contrato), ok=ped<=mx;
+    const L=leyDocente(d), w=m=>Math.min(100,m/L.total*100), con=vieneAlConsejo(d.id), pie=horasCoDocente(d.id);
     return `<div class="ley"><div class="fila1"><b>${esc(d.nombre)}</b><label class="contrato">Contrato<input type="text" inputmode="decimal" data-con="${d.id}" value="${String(d.contrato).replace(".",",")}"> h</label></div>
-      <div class="barra"><i class="${ok?"":"mal"}" style="width:${Math.min(100,pct)}%"></i><u style="left:${S.ratio}%"></u></div>
-      <div class="det"><span>Lectivas ${ped} h ped. = ${fmt1(cron)} h (${fmt1(pct)}%)</span><span class="estado ${ok?"ok":"mal"}">${ok?"Cumple":"Excede en "+(ped-mx)+" h"}</span></div>
-      <div class="det" style="margin-top:3px"><span>Máximo: ${mx} h pedagógicas</span><span>No lectivas ${fmt1(Math.max(0,100-pct))}% · ${plural(ventanasDe(d.id),"ventana")}</span></div>${horasCoDocente(d.id)?`<div class="det" style="margin-top:3px"><span>Incluye ${horasCoDocente(d.id)} h ped. de co-docencia PIE en aula común</span></div>`:""}${vieneAlConsejo(d.id)?`<div class="det" style="margin-top:3px"><span>Consejo de profesores: ${fmtH(pedConsejo())} h ped., dentro de las no lectivas</span></div>`:""}</div>`;
+      <div class="det" style="margin-top:8px;align-items:center"><span style="color:var(--ink);font-size:15px"><b>${fmtH(L.ped)} de ${L.max} clases</b>${S.ratio===60?` (${L.regla}/${100-L.regla})`:""}</span><span class="estado ${L.ok?"ok":"mal"}">${L.ok?"Cumple":"Excede en "+plural(L.ped-L.max,"clase")}</span></div>
+      <div class="barra tres"><i class="${L.ok?"":"mal"}" style="width:${w(L.aula)}%"></i><i class="tr" style="width:${Math.min(100-w(L.aula),w(L.recreo))}%"></i><u style="left:${w(L.max*45)}%"></u></div>
+      <div class="partes"><div>Clases<b>${hm(L.aula)}</b></div><div>Recreo<b>${hm(L.recreo)}</b></div><div>No lectivas<b>${hm(L.noLec)}</b></div></div>
+      <div class="det"><span>Mínimo de no lectivas: ${hm(L.minNoLec)}</span><span>${plural(ventanasDe(d.id),"ventana")}</span></div>
+      <div class="prep"><b>${hm(L.prep)}</b> como mínimo para preparar clases y evaluar (50% de las no lectivas)</div>
+      ${L.mixto?`<div class="ojo">Hace clases en los dos ciclos. Aquí se usa 65/35; si le corresponde 60/40, su máximo sería ${L.max60} clases. Confírmalo con UTP.</div>`:""}
+      ${pie||con?`<div class="det" style="margin-top:8px"><span>${[pie?`Incluye ${fmtH(pie)} clases de co-docencia PIE.`:"",con?`El consejo (${hm(minutos(S.reunion.fin)-minutos(S.reunion.ini))}) va dentro de las no lectivas.`:""].filter(Boolean).join(" ")}</span></div>`:""}</div>`;
   }).join("");
 }
 
@@ -1137,7 +1168,7 @@ function renderDatos(){
     : `<div class="vacio" style="padding:14px">Sin cursos todavía.<br><button class="btn pri" style="margin-top:10px" onclick="crearCursosBasica()">Crear 1° a 8° básico</button></div>`;
   $("#listaAsigs").innerHTML = listaAsignaturas().map((a,i)=>{ const cs=S.cargas.filter(c=>igual(c.asig,a)), sin=cs.filter(c=>!c.docenteId).length, ds=S.docentes.filter(d=>asigsDe(d.id).some(x=>igual(x,a)));
     return `<button class="item" onclick="editarAsignatura(${i})"><i style="align-self:stretch;width:6px;border-radius:4px;background:${color(a)}"></i><div class="t"><b>${esc(a)}</b><span>${ds.length?esc(ds.map(d=>d.nombre).join(", ")):"Sin profesores anotados"}</span></div>${sin?`<span class="tag mal">${plural(sin,"curso")} sin docente</span>`:""}${flecha}</button>`; }).join("");
-  $("#listaDocentes").innerHTML = S.docentes.length ? S.docentes.map(d=>{ const h=horasDocente(d.id), mx=maxPed(d.contrato), nb=d.bloqueos.length;
+  $("#listaDocentes").innerHTML = S.docentes.length ? S.docentes.map(d=>{ const h=horasDocente(d.id), mx=leyDocente(d).max, nb=d.bloqueos.length;
     return `<button class="item" onclick="editarDocente('${d.id}')"><div class="t"><b>${esc(d.nombre)}</b><span>${esc(asigsDe(d.id).join(", ")) || (horasCoDocente(d.id)?"Co-docencia PIE":"Sin asignaturas")}</span><span>${d.contrato} h contrato${d.dias && d.dias.some(x=>!x) ? " · viene "+DIAS_C.filter((_,i)=>d.dias[i]).join(", ") : ""}${nb?" · "+nb+" h no disponible":""}</span></div><span class="tag ${h>mx?"mal":""}">${h} h</span>${flecha}</button>`; }).join("")
     : `<div class="vacio">Sin docentes todavía.</div>`;
   $("#listaSalas").innerHTML = S.salas.map(s=>{ const n=S.cargas.filter(c=>c.salaId===s.id).reduce((a,c)=>a+c.horas,0);
@@ -1434,9 +1465,9 @@ function paginas(tipo){
   const P=[];
   const deCurso=id=>{ const c=curso(id); P.push({titulo:c.nombre, sub:[c.sala, horasCurso(id)+" h semanales"].filter(Boolean).join(" · "), vista:"curso",
     lecs:S.lecciones.filter(L=>L.d!=null && cursosDe(cargaDe(L)).includes(id))}); };
-  const deDoc=id=>{ const hrs=horasDocente(id), dc=docente(id), cron=hrs*0.75, noLect=Math.max(0, dc.contrato-cron), v=ventanasDe(id);
+  const deDoc=id=>{ const hrs=horasDocente(id), dc=docente(id);
     const dias = dc.dias && dc.dias.some(x=>!x) ? " · Viene: "+DIAS_C.filter((_,i)=>dc.dias[i]).join(", ") : "";
-    P.push({doc:id, titulo:nombreDocPag(id), sub:`Contrato ${String(dc.contrato).replace(".",",")} h · Lectivas ${hrs} h ped. (${String(Math.round(cron*10)/10).replace(".",",")} h cron.) · No lectivas ${String(Math.round(noLect*10)/10).replace(".",",")} h · ${v} hora${v===1?"":"s"} suelta${v===1?"":"s"}${dias}`, vista:"docente",
+    P.push({doc:id, titulo:nombreDocPag(id), sub:`Contrato ${String(dc.contrato).replace(".",",")} h · ${hrs} clases (${hm(hrs*45)}) · Recreo ${hm(leyDocente(dc).recreo)} · No lectivas ${hm(leyDocente(dc).noLec)}${dias}`, vista:"docente",
     lecs:S.lecciones.filter(L=>L.d!=null && docentesDe(L).includes(id))}); };
   const deSala=id=>P.push({titulo:sala(id).nombre, sub:"Sala especial", vista:"sala", lecs:S.lecciones.filter(L=>L.d!=null && salasDe(cargaDe(L)).includes(id))});
   if(tipo==="cursos") S.cursos.forEach(c=>deCurso(c.id));
@@ -1521,9 +1552,9 @@ async function exportarExcel(){
     XLSX.utils.book_append_sheet(wb,ws,nombreHoja(p.titulo));
   };
   paginas("cursos").forEach(hojaDe); paginas("docentes").forEach(hojaDe);
-  const res=[["Docente","Horas contrato","Horas lectivas (ped.)","Máximo Ley 20.903","Estado","Ventanas"]];
-  S.docentes.forEach(d=>{ const h=horasDocente(d.id), mx=maxPed(d.contrato); res.push([d.nombre,d.contrato,h,mx,h<=mx?"Cumple":"Excede",ventanasDe(d.id)]); });
-  const ws=XLSX.utils.aoa_to_sheet(res); ws["!cols"]=[{wch:22},{wch:15},{wch:20},{wch:18},{wch:10},{wch:10}];
+  const res=[["Docente","Horas contrato","Clases asignadas (45 min)","Máximo de clases","Regla","Estado","Tiempo en clases","Recreo","No lectivas","Mínimo no lectivas","Mínimo para preparar y evaluar (50%)","Ventanas"]];
+  S.docentes.forEach(d=>{ const L=leyDocente(d); res.push([d.nombre,d.contrato,L.ped,L.max,L.regla+"/"+(100-L.regla)+(L.mixto?" (ambos ciclos: confirmar)":""),L.ok?"Cumple":"Excede",hm(L.aula),hm(L.recreo),hm(L.noLec),hm(L.minNoLec),hm(L.prep),ventanasDe(d.id)]); });
+  const ws=XLSX.utils.aoa_to_sheet(res); ws["!cols"]=[22,15,24,17,26,10,17,13,14,19,34,10].map(wch=>({wch}));
   XLSX.utils.book_append_sheet(wb,ws,nombreHoja("Resumen docentes"));
   const pr=[[`PIE · Decreto 170 (Lineamientos técnicos 2027) · ${S.pieJec===false?"Sin JEC":"Con JEC"}`],[],["Curso","Estudiantes PIE","Base mínima (h cron.)","Docente diferencial requerido (h ped.)","Co-docencia asignada (h ped.)","En el horario (h ped.)","Docente(s) diferencial(es)","Estado"]];
   S.cursos.forEach(cu=>{ const p=pieCurso(cu); if(!p.activo) return; pr.push([cu.nombre,p.n,p.baseCron,p.reqDif,p.asign,p.ubic,p.docs.map(nombreDoc).join(", "),p.ok?"Cumple":"Faltan "+p.falta+" h"]); });
