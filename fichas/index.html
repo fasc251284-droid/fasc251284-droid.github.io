@@ -1317,7 +1317,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.40.2";
+const VERSION_APP = "2.40.3";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2494,7 +2494,7 @@ async function crearPDF(partes){
     const cols = [];
     if(escudo) cols.push({image:escudo, width:40, height:40});
     cols.push({width:"*", margin:[escudo ? 4 : 0, 1, 0, 0], stack: lineasEnc(f).map(l=>({text:l, fontSize:8, lineHeight:1.08}))});
-    return {columns:cols, columnGap:6, margin:[40, 18, 40, 0]};
+    return {stack:[{columns:cols, columnGap:6}, {canvas:[{type:"line", x1:0, y1:0, x2:1000, y2:0, lineWidth:0.6, lineColor:"#c9d6df"}], margin:[0,6,0,0]}], margin:[40, 18, 40, 0]};
   }
   function cab(marca){
     const der = marca === "PAUTA" ? {text:"PAUTA", color:CELESTE, fontSize:8, bold:true, width:40, alignment:"right"} : puntos(marca);
@@ -2651,7 +2651,7 @@ async function crearPDF(partes){
       if(esPruebaF(f, nv) && q.some(x=>x.ind || x.hab)) out.push({stack:[{text:"Tabla de especificaciones", bold:true, color:AZUL, margin:[0,10,0,4]},
         (()=>{ const cOA = q.some(x=>x.oa), cCog = q.some(x=>x.cog), cErr = q.some(x=>x.err);
           const w = [22, cErr ? 55 : 80].concat(cOA ? [34] : [], conHab ? [62] : [], cCog ? [44] : [], ["*"], cErr ? ["*"] : []);
-          return {table:{headerRows:1, widths:w, body:[[th("N°"), th("Respuesta")].concat(cOA ? [th("OA")] : [], conHab ? [th("Habilidad")] : [], cCog ? [th("Nivel")] : [], [th("Indicador que evalúa")], cErr ? [th("Error que revela / pauta")] : [])].concat(q.map(x=>[String(x.num), String(x.resp)].concat(cOA ? [x.oa || "—"] : [], conHab ? [x.hab || "—"] : [], cCog ? [x.cog || "—"] : [], [x.ind || "—"], cErr ? [x.err || "—"] : [])))}, layout:bordeGris, fontSize: cErr ? 8 : 9}; })()]});
+          return {table:{headerRows:1, dontBreakRows:true, widths:w, body:[[th("N°"), th("Respuesta")].concat(cOA ? [th("OA")] : [], conHab ? [th("Habilidad")] : [], cCog ? [th("Nivel")] : [], [th("Indicador que evalúa")], cErr ? [th("Error que revela / pauta")] : [])].concat(q.map(x=>[String(x.num), String(x.resp)].concat(cOA ? [x.oa || "—"] : [], conHab ? [x.hab || "—"] : [], cCog ? [x.cog || "—"] : [], [x.ind || "—"], cErr ? [x.err || "—"] : [])))}, layout:bordeGris, fontSize: cErr ? 8 : 9}; })()]});
     });
     if(((d.ticket||{}).items||[]).length) out.push({stack:[{text:"Ticket de salida", bold:true, fontSize:13, color:AZUL, margin:[0,12,0,4]}].concat(d.ticket.items.map((it,k)=>({text:`${k+1}) ${it.resp || "Respuesta personal"}`, color:"#1e6b49", margin:[14,0,0,2]})))});
     return out;
@@ -2674,7 +2674,7 @@ async function crearPDF(partes){
     bloque.forEach(x=>contenido.push(x));
   });
   const def = {
-    pageSize:papelPDF(), pageMargins:[40, 70, 40, 40], header: ()=> encPagina(),
+    pageSize:papelPDF(), pageMargins:[40, 92, 40, 40], header: ()=> encPagina(),
     info:{title:d.titulo, author:nombreProf(), creator:"Colegio Juan Pablo Segundo", producer:"Colegio Juan Pablo Segundo"},
     defaultStyle:{font:"Roboto", fontSize:11, lineHeight:1.15},
     content:contenido
@@ -2840,7 +2840,7 @@ async function crearWord(partes){
     return out;
   }
   const secciones = partes.map(pt=>({
-    properties:{page:{size:papelWord(), margin:{top:1750, bottom:900, left:1080, right:1080, header:420}}},
+    properties:{page:{size:papelWord(), margin:{top:2000, bottom:900, left:1080, right:1080, header:420}}},
     headers:{default: new D.Header({children: (kL = 1, cabTabla(""))})},
     children: pt === "pauta" ? bloquePauta() : pt === "ticket" ? bloqueTicket() : bloqueHoja(pt)
   }));
