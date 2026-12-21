@@ -195,6 +195,7 @@ nav.tabs button.on svg{background:var(--marino); color:#fff}
 
 /* ---- Datos ---- */
 h2{font-size:27px; line-height:1.08; font-weight:800; font-stretch:104%; letter-spacing:-.6px; margin:6px 2px 12px}
+h4{font-size:16px; font-weight:750; margin:12px 0 2px; color:var(--marino)}
 h3{font-size:19px; font-weight:750; letter-spacing:-.2px; margin:0 0 10px}
 .lista{display:flex; flex-direction:column; gap:0}
 .lista .item + .item{border-top:1px solid var(--line)}
@@ -438,6 +439,11 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
       <div class="lista" id="listaDocentes"></div>
     </div>
     <div class="tarjeta">
+      <div class="sec-cab"><h3>Kínder y Pre-kínder</h3><button class="btn lin" style="white-space:nowrap" onclick="editarParv()">+ Clase</button></div>
+      <p class="nota" style="margin:0 0 4px">Anota aquí sus clases de Ed. Física, Religión e Inglés con su propia hora. Son fijas: el horario de 1° a 8° se arma alrededor.</p>
+      <div id="listaParv"></div>
+    </div>
+    <div class="tarjeta">
       <div class="sec-cab"><h3>Salas especiales</h3><button class="btn lin" onclick="editarSala()">+ Sala</button></div>
       <p class="nota" style="margin-top:0">Gimnasio, laboratorio, sala de computación… El horario evita que dos cursos las usen a la misma hora.</p>
       <div class="lista" id="listaSalas"></div>
@@ -504,7 +510,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "2.6.0";
+const VERSION_APP = "2.7.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -561,7 +567,7 @@ function normalizar(o){
   if(!s.reunionJP2){ s.reunion={d:1,ini:"16:30",fin:"18:00"}; s.reunionJP2=1; }
   delete s.consejo;
   s.archivo ??= {};
-  s.noLecMan ??= {}; s.asistentes ??= []; s.apoyos ??= []; s.reemplazos ??= [];
+  s.noLecMan ??= {}; s.asistentes ??= []; s.apoyos ??= []; s.reemplazos ??= []; s.parv ??= [];
   s.asistentes.forEach(a=>{ a.horas ??= {}; a.bloqueos ??= []; if(!Array.isArray(a.dias) || a.dias.length!==5) a.dias=[1,1,1,1,1]; });
   /* Ajuste único: baja de 2 a 1 hora y deja la clase en el mismo lugar del horario */
   if(!s.musica1h){ s.musica1h=1; s.cargas.forEach(c=>{ if(+c.horas===2 && esMusica(c.asig) && es5a8(s.cursos.find(x=>x.id===c.cursoId))){
@@ -638,7 +644,14 @@ function cabe(d,h,len){
   for(let k=0;k<len;k++){ if(!activa(d,h+k)) return false; if(k>0 && S.horas[h+k-1].pausa) return false; }
   return true;
 }
-const bloq = (t,d,h) => { const x=docente(t); return !!x && ((x.dias && !x.dias[d]) || x.bloqueos.includes(d+"-"+h)); };
+/* Kínder y Pre-kínder: horario fijo, con su propia hora de reloj. Bloquea al docente (y la sala) en las horas que toca */
+const cruza = (x,d,h) => { const H=S.horas[h]; return x.d===d && !!H && minutos(H.ini)<minutos(x.fin) && minutos(x.ini)<minutos(H.fin); };
+const parvEn = (t,d,h) => S.parv.find(x=>x.docenteId===t && cruza(x,d,h));
+const parvSala = (sa,d,h) => sa ? S.parv.find(x=>x.salaId===sa && cruza(x,d,h)) : null;
+const pedParv = t => Math.round(S.parv.filter(x=>x.docenteId===t).reduce((n,x)=>n+minutos(x.fin)-minutos(x.ini),0)/45*2)/2;
+const horasQueToca = x => S.horas.map((_,h)=>h).filter(h=>cruza(x,x.d,h));
+const bloq = (t,d,h) => { const x=docente(t); return !!x && ((x.dias && !x.dias[d]) || x.bloqueos.includes(d+"-"+h) || !!parvEn(t,d,h)); };
+const motivo = (t,d,h) => { const x=parvEn(t,d,h); return x ? `está con ${x.curso} (${x.ini} a ${x.fin})` : "no está disponible"; };
 function rango(d,h,len){ const a=S.horas[h], b=S.horas[Math.min(h+len-1,S.horas.length-1)]; return `${DIAS[d].toLowerCase()} ${a?.ini||""}–${b?.fin||""}`; }
 function pareja(h){ // la otra hora del mismo tramo de 2 (entre pausas)
   let ini=h; while(ini>0 && !S.horas[ini-1].pausa) ini--;
@@ -688,6 +701,7 @@ function libre(O,L,d,h){
   for(let i=0;i<L.len;i++){ const key=K(d,h+i);
     for(const cu of cursosDe(c)) if(O.curso[cu]?.[key]) return false;
     for(const t of ts){ if(O.doc[t]?.[key] || bloq(t,d,h+i)) return false; }
+    if(salasDe(c).some(sa=>parvSala(sa,d,h+i))) return false;
     for(const sa of salasDe(c)) if(O.sala[sa]?.[key]) return false;
   }
   return true;
@@ -697,6 +711,7 @@ function bloqueadores(O,L,d,h){
   const c=cargaDe(L), ts=docentesDe(L), set=new Set();
   for(let i=0;i<L.len;i++){ const key=K(d,h+i);
     for(const cu of cursosDe(c)){ const a=O.curso[cu]?.[key]; if(a) set.add(a); }
+    if(salasDe(c).some(sa=>parvSala(sa,d,h+i))) return null;
     for(const t of ts){ if(bloq(t,d,h+i)) return null; const b=O.doc[t]?.[key]; if(b) set.add(b); }
     for(const sa of salasDe(c)){ const x=O.sala[sa]?.[key]; if(x) set.add(x); }
   }
@@ -813,11 +828,14 @@ function conflictos(){
     if(!cabe(L.d,L.h,L.len)) res.push({tipo:"Fuera de la jornada", texto:`${c.asig} de ${curso(c.cursoId)?.nombre} quedó fuera de la jornada (${rango(L.d,L.h,L.len)}).`, ids:[L.id], cursoId:c.cursoId});
     for(let i=0;i<L.len;i++){ const key=K(L.d,L.h+i);
       docentesDe(L).forEach(t=>{ (mapa.doc[t+"|"+key] ??= []).push(L); if(bloq(t,L.d,L.h+i)){ const id="b"+t+L.id; if(!vistos.has(id)){ vistos.add(id);
-        res.push({tipo:"Docente no disponible", texto:`${nombreDoc(t)} no está disponible el ${rango(L.d,L.h,L.len)} (${c.asig}, ${curso(c.cursoId)?.nombre}).`, ids:[L.id], cursoId:c.cursoId}); } } });
+        res.push({tipo:"Docente no disponible", texto:`${nombreDoc(t)} ${motivo(t,L.d,L.h+i)} el ${rango(L.d,L.h,L.len)} (${c.asig}, ${curso(c.cursoId)?.nombre}).`, ids:[L.id], cursoId:c.cursoId}); } } });
       salasDe(c).forEach(sa=>(mapa.sala[sa+"|"+key] ??= []).push(L));
       cursosDe(c).forEach(cu=>(mapa.curso[cu+"|"+key] ??= []).push(L));
     }
   }
+  puestas.forEach(L=>{ const c=cargaDe(L); if(!c) return; salasDe(c).forEach(sa=>{ for(let i=0;i<L.len;i++){ const x=parvSala(sa,L.d,L.h+i); if(x){ res.push({tipo:"Choque de sala",texto:`${sala(sa)?.nombre} está con ${x.curso} (${x.ini} a ${x.fin}) y con ${curso(c.cursoId)?.nombre} el ${DIAS[L.d].toLowerCase()}.`,ids:[L.id],cursoId:c.cursoId}); break; } } }); });
+  S.parv.forEach((x,i)=>S.parv.slice(i+1).forEach(y=>{ if(x.d!==y.d || minutos(x.ini)>=minutos(y.fin) || minutos(y.ini)>=minutos(x.fin)) return; const q=x.curso===y.curso?x.curso:x.docenteId===y.docenteId?nombreDoc(x.docenteId):x.salaId&&x.salaId===y.salaId?sala(x.salaId)?.nombre:"";
+    if(q) res.push({tipo:"Kínder y Pre-kínder",texto:`${q} tiene dos clases a la misma hora el ${DIAS[x.d].toLowerCase()} (${x.ini} y ${y.ini}).`,ids:[],cursoId:null}); }));
   const agregar=(tipo,arr,quien)=>{ if(arr.length<2) return; const ids=arr.map(L=>L.id).sort(); const id=tipo+ids.join(); if(vistos.has(id)) return; vistos.add(id);
     const cursos=[...new Set(arr.map(L=>curso(cargaDe(L).cursoId)?.nombre))];
     const L0=arr[0];
@@ -850,7 +868,8 @@ function avisos(){
 /* Choques que tendría L si se pusiera en (d,h), sin contar las lecciones de "ignorar" */
 function choquesDe(L,d,h,ignorar){
   const c=cargaDe(L), ts=docentesDe(L), out=[];
-  for(const t of ts) for(let i=0;i<L.len;i++) if(bloq(t,d,h+i)){ out.push({tipo:"Docente no disponible", texto:`${nombreDoc(t)} no está disponible el ${rango(d,h,L.len)}.`}); break; }
+  for(const t of ts) for(let i=0;i<L.len;i++) if(bloq(t,d,h+i)){ out.push({tipo:"Docente no disponible", texto:`${nombreDoc(t)} ${motivo(t,d,h+i)} el ${rango(d,h,L.len)}.`}); break; }
+  salasDe(c).forEach(sa=>{ for(let i=0;i<L.len;i++){ const x=parvSala(sa,d,h+i); if(x){ out.push({tipo:"Choque de sala", texto:`${sala(sa)?.nombre} está con ${x.curso} (${x.ini} a ${x.fin}).`}); break; } } });
   for(const M of S.lecciones){
     if(M.d==null || M===L || ignorar.has(M.id) || M.d!==d) continue;
     if(M.h+M.len<=h || h+L.len<=M.h) continue;
@@ -924,9 +943,9 @@ function renderHorario(){
   if(UI.vista==="curso"){ const c=curso(sel); lecs=S.lecciones.filter(L=>cursosDe(cargaDe(L)).includes(sel));
     titulo=c.nombre; sub=[c.sala, lecs.reduce((a,L)=>a+L.len,0)+" horas"].filter(Boolean).join(", ")+(jefeDe(c)?`. Jefe: ${jefeDe(c)}`:""); }
   else if(UI.vista==="docente"){ lecs=S.lecciones.filter(L=>docentesDe(L).includes(sel));
-    const hrs=lecs.reduce((a,L)=>a+L.len,0); titulo=nombreDoc(sel); sub=`${hrs} horas${vieneAlConsejo(sel)?` + ${fmtH(pedConsejo())} de consejo`:""}${ventanasDe(sel)?", "+plural(ventanasDe(sel),"ventana"):""}`; if(jefaturas(sel).length) sub+=`. Jefatura: ${jefaturas(sel).join(", ")}`; }
+    const hrs=lecs.reduce((a,L)=>a+L.len,0)+pedParv(sel); titulo=nombreDoc(sel); sub=`${fmtH(hrs)} horas${vieneAlConsejo(sel)?` + ${fmtH(pedConsejo())} de consejo`:""}${ventanasDe(sel)?", "+plural(ventanasDe(sel),"ventana"):""}`; if(jefaturas(sel).length) sub+=`. Jefatura: ${jefaturas(sel).join(", ")}`; }
   else if(UI.vista==="asis"){ const a=asistente(sel); lecs=[]; titulo=a.nombre; sub=`${a.cargo}, ${horasAsis(a)} horas con cursos`; }
-  else { lecs=S.lecciones.filter(L=>salasDe(cargaDe(L)).includes(sel)); titulo=sala(sel).nombre; sub=`${lecs.reduce((a,L)=>a+L.len,0)} h ocupadas`; }
+  else { lecs=S.lecciones.filter(L=>salasDe(cargaDe(L)).includes(sel)); titulo=sala(sel).nombre; { const kp=S.parv.filter(x=>x.salaId===sel).length; sub=`${lecs.reduce((a,L)=>a+L.len,0)} horas ocupadas${kp?` y ${plural(kp,"clase")} de Kínder y Pre-kínder`:""}`; } }
 
   // Pendientes (solo en vista por curso)
   const pend=lecs.filter(L=>L.d==null);
@@ -970,8 +989,8 @@ function diaHTML(lecs,ex=[]){
   const hc=horasConsejo();
   if(fuera || (hc.length && S.reunion.d===d)){ const R=S.reunion, a=y(R.ini), b=y(R.fin); hc.forEach(h=>ocup.add(h));
     html+=`${fuera?`<div class="h" style="top:${a}px">${R.ini}</div>`:""}<div class="consejo" style="position:absolute;left:0;right:0;top:${a+1}px;height:${b-a-2}px;border-radius:14px;flex-direction:column;align-items:flex-start;padding:10px 14px;justify-content:flex-start;text-align:left;font-stretch:100%"><b style="font-size:20px;line-height:1.12">Consejo de profesores</b><span style="margin-top:auto;font-size:14px;font-weight:500">${R.ini} a ${R.fin}</span></div>`; }
-  ex.forEach((x,i)=>{ if(x.d!==d || x.h>=nH) return; const a=y(H[x.h].ini), b=y(H[Math.min(x.h+x.len,nH)-1].fin); for(let j=0;j<x.len;j++) ocup.add(x.h+j);
-    html+=`<button class="cl${b-a<100?" baja":""}${UI.vista==="docente"?" nl":""}" data-ex="${i}" style="--c:${x.color};--t:${tinta(x.color)};--n:1;left:0;right:0;top:${a+1}px;height:${b-a-2}px"><b>${esc(x.a)}</b><span>${esc(x.b)}</span>${x.c?`<span>${esc(x.c)}</span>`:""}<span class="abajo">${H[x.h].ini} a ${H[Math.min(x.h+x.len,nH)-1].fin}</span></button>`; });
+  ex.forEach((x,i)=>{ if(x.d!==d || (!x.parv && x.h>=nH)) return; const de=x.ini||H[x.h].ini, hasta=x.fin||H[Math.min(x.h+x.len,nH)-1].fin, a=y(de), b=y(hasta); for(let j=0;j<x.len;j++) ocup.add(x.h+j);
+    html+=`<button class="cl${b-a<100?" baja":""}${UI.vista==="docente"&&!x.parv?" nl":""}" data-ex="${i}" style="--c:${x.color};--t:${tinta(x.color)};--n:1;left:0;right:0;top:${a+1}px;height:${b-a-2}px"><b>${esc(x.a)}</b><span>${esc(x.parv?(b-a<100?x.c+", "+x.b:x.c):x.b)}</span>${x.c&&!x.parv?`<span>${esc(x.c)}</span>`:""}<span class="abajo">${de} a ${hasta}</span></button>`; });
   const pri=Math.min(...deHoy.map(L=>L.h)), ult=Math.max(...deHoy.map(L=>L.h+L.len-1));
   tramos().forEach(t=>{ for(let h=t.h;h<t.h+t.len;h++){ if(ocup.has(h)) continue; let f=h; while(f+1<t.h+t.len && !ocup.has(f+1)) f++;
     const a=y(H[h].ini), b=y(H[f].fin), ven=UI.vista==="docente" && h>pri && f<ult;
@@ -1014,7 +1033,7 @@ function grillaHTML(lecs,ex=[]){
   }
   if(CF) html+=`<div class="hora" style="grid-row:${filaC};grid-column:1"><b>${CF.ini}</b>${CF.fin}</div><div class="consejo" style="grid-row:${filaC};grid-column:${CF.d+2}">Consejo de profesores</div>`;
   const hc=horasConsejo(); if(hc.length) html+=`<div class="consejo" style="grid-row:${filaDe[hc[0]]} / ${filaDe[hc[hc.length-1]]+1};grid-column:${S.reunion.d+2}">Consejo de profesores</div>`;
-  ex.forEach((x,i)=>{ if(x.h<nH) html+=`<button class="lec ext${x.len===1?" h1":""}${UI.vista==="docente"?" nl":""}" data-ex="${i}" style="grid-row:${filaDe[x.h]} / span ${x.len};grid-column:${x.d+2};--c:${x.color};--t:${tinta(x.color)};--n:${x.d*4+x.h}"><b>${esc(x.a)}</b>${x.len>1||UI.vista==="asis"?`<span>${esc(x.c||x.b)}</span>`:""}${x.len>1&&x.c?`<span>${esc(x.b)}</span>`:""}</button>`; });
+  ex.forEach((x,i)=>{ if(x.h!=null && x.h<nH) html+=`<button class="lec ext${x.len===1?" h1":""}${UI.vista==="docente"&&!x.parv?" nl":""}" data-ex="${i}" style="grid-row:${filaDe[x.h]} / ${filaDe[Math.min(x.h+x.len,nH)-1]+1};grid-column:${x.d+2};--c:${x.color};--t:${tinta(x.color)};--n:${x.d*4+x.h}"><b>${esc(x.a)}</b>${x.len>1||UI.vista==="asis"||x.parv?`<span>${esc(x.parv&&x.len===1?x.b:x.c||x.b)}</span>`:""}${x.len>1&&x.c?`<span>${esc(x.b)}</span>`:""}</button>`; });
   const idsChoque=new Set(); (UI.conf||[]).forEach(c=>c.ids.forEach(i=>idsChoque.add(i)));
   for(const M of lecs){
     if(M.h>=nH) continue;
@@ -1045,7 +1064,7 @@ function renderJefes(){
 /* ---------- Horas no lectivas: se calculan sobre los espacios libres; solo se guarda lo cambiado a mano ---------- */
 const PREP="Preparar y evaluar", TIPOS_NL=[PREP,"Atención de apoderados","Trabajo colaborativo","Reunión equipo PIE","Otra no lectiva"];
 const C_NL="#f7f9fd", C_AP="#e2d5fb";
-function ocupadas(t){ const o=new Set(); S.lecciones.forEach(L=>{ if(L.d!=null && docentesDe(L).includes(t)) for(let i=0;i<L.len;i++) o.add(L.d+"-"+(L.h+i)); }); return o; }
+function ocupadas(t){ const o=new Set(); S.lecciones.forEach(L=>{ if(L.d!=null && docentesDe(L).includes(t)) for(let i=0;i<L.len;i++) o.add(L.d+"-"+(L.h+i)); }); S.parv.forEach(x=>{ if(x.docenteId===t) horasQueToca(x).forEach(h=>o.add(x.d+"-"+h)); }); return o; }
 function noLectivas(t){
   const d0=docente(t); if(!d0) return {bloques:[],puestas:0,meta:0,fuera:0};
   const L=leyDocente(d0), con=vieneAlConsejo(t) ? minutos(S.reunion.fin)-minutos(S.reunion.ini) : 0;
@@ -1112,9 +1131,38 @@ function editarApoyo(a,d,h,b){
 }
 /* Bloques que no son clases: no lectivas del docente u horas del asistente PIE */
 function extrasDe(vista,id){
-  if(vista==="docente") return noLectivas(id).bloques.map(b=>({...b,color:C_NL,a:b.tipo,b:"No lectiva",c:""}));
+  const pv=f=>S.parv.filter(f).map(x=>{ const hs=horasQueToca(x); return {parv:x.id,d:x.d,h:hs[0]??null,len:hs.length,ini:x.ini,fin:x.fin,color:color(x.asig),a:x.curso,b:x.ini+" a "+x.fin,c:abreviar(x.asig)}; });
+  if(vista==="sala") return pv(x=>x.salaId===id);
+  if(vista==="docente") return [...noLectivas(id).bloques.map(b=>({...b,color:C_NL,a:b.tipo,b:"No lectiva",c:""})),...pv(x=>x.docenteId===id)];
   if(vista==="asis") return bloquesAsis(id).map(b=>({...b,curso:b.c,color:C_AP,a:curso(b.c)?.nombre||"",b:b.lugar,c:(()=>{ const L=S.lecciones.find(L=>L.d===b.d && L.h<=b.h && b.h<L.h+L.len && cursosDe(cargaDe(L)).includes(b.c)); return L?abreviar(cargaDe(L).asig):""; })()}));
   return [];
+}
+/* ---------- Kínder y Pre-kínder ---------- */
+const PARV=["Pre-kínder","Kínder"], ASIG_PARV=["Ed. Física y Salud","Religión","Inglés"];
+const leccionParv = x => { const hs=horasQueToca(x); return {id:"p"+x.id,ext:x,d:x.d,h:hs[0]??0,len:hs.length}; };
+const iniDe = L => L.ext ? L.ext.ini : S.horas[L.h].ini, finDe = L => L.ext ? L.ext.fin : S.horas[Math.min(L.h+L.len,S.horas.length)-1].fin;
+function docHabitual(a){ const n={}; S.cargas.forEach(c=>{ if(c.docenteId && igual(c.asig,a)) n[c.docenteId]=(n[c.docenteId]||0)+c.horas; }); return Object.keys(n).sort((x,y)=>n[y]-n[x])[0] || S.docentes.find(d=>asigsDe(d.id).some(x=>igual(x,a)))?.id || ""; }
+function renderParv(){
+  $("#listaParv").innerHTML = PARV.map(c=>{ const l=S.parv.filter(x=>x.curso===c).sort((a,b)=>a.d-b.d||minutos(a.ini)-minutos(b.ini));
+    return `<h4>${c}</h4>`+(l.length?`<div class="lista">${l.map(x=>`<button class="item" onclick="editarParv('${x.id}')"><i style="align-self:stretch;width:6px;border-radius:4px;background:${color(x.asig)}"></i><div class="t"><b>${DIAS[x.d]}, ${x.ini} a ${x.fin}</b><span>${esc(x.asig)}, ${esc(nombreDoc(x.docenteId))}${x.salaId?", "+esc(sala(x.salaId)?.nombre||""):""}</span></div>${flecha}</button>`).join("")}</div>`:`<p class="nota" style="margin:0 0 6px">Sin clases anotadas.</p>`); }).join("");
+}
+function editarParv(id,base){
+  const x=id?porId(S.parv,id):{curso:PARV[0],asig:ASIG_PARV[0],d:0,ini:"09:00",fin:"09:45",...(base||{})};
+  if(!id){ x.docenteId=docHabitual(x.asig); x.salaId=esEF(x.asig)?(S.salas.find(s=>/gimnasio|patio|multicancha/i.test(s.nombre))?.id||null):null; }
+  const op=(l,v)=>l.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("");
+  const guardarP=ov=>{ const o={curso:$("#kCur",ov).value,asig:$("#kAsi",ov).value,docenteId:$("#kDoc",ov).value||null,salaId:$("#kSal",ov).value||null,d:+$("#kDia",ov).value,ini:$("#kIni",ov).value,fin:$("#kFin",ov).value};
+    if(!o.docenteId){ toast("Elige al profesor"); return null; } if(!o.ini || !o.fin || o.fin<=o.ini){ toast("Revisa la hora: debe terminar después de empezar"); return null; }
+    if(id) Object.assign(x,o); else S.parv.push({id:uid(),...o}); guardar(); render();
+    toast(UI.conf.length?"Guardado, pero choca con el horario. Usa 'Generar horario' y 'Acomodar solo los cambios'":"Clase de "+o.curso+" guardada",UI.conf.length?4200:2400); return o; };
+  hoja(id?"Editar clase":"Nueva clase", `<div class="dos"><label class="campo">Curso<select class="in" id="kCur">${op(PARV,x.curso)}</select></label><label class="campo">Asignatura<select class="in" id="kAsi">${op(ASIG_PARV,x.asig)}</select></label></div>
+    <div class="dos"><label class="campo">Profesor<select class="in" id="kDoc">${optsDocAsig(x.docenteId,x.asig)}</select></label><label class="campo">Lugar<select class="in" id="kSal">${optsSala(x.salaId)}</select></label></div>
+    <label class="campo">Día<select class="in" id="kDia">${DIAS.map((d,i)=>`<option value="${i}" ${i===x.d?"selected":""}>${d}</option>`).join("")}</select></label>
+    <div class="dos"><label class="campo">Desde<input class="in" type="time" id="kIni" value="${x.ini}"></label><label class="campo">Hasta<input class="in" type="time" id="kFin" value="${x.fin}"></label></div>
+    <p class="nota" style="margin:0">Escribe la hora exacta de ellos, aunque no calce con los bloques de 1° a 8°.</p>`,
+    id ? [{t:"Eliminar",cls:"mal",fn:()=>{ S.parv=S.parv.filter(y=>y.id!==id); guardar(); render(); toast("Clase eliminada"); }},{t:"Guardar",cls:"pri",fn:ov=>!!guardarP(ov)}]
+       : [{t:"Guardar",fn:ov=>!!guardarP(ov)},{t:"Guardar y agregar otra",cls:"pri",fn:ov=>{ const o=guardarP(ov); if(!o) return false; setTimeout(()=>editarParv(null,{curso:o.curso,asig:o.asig,d:Math.min(4,o.d+1),ini:o.ini,fin:o.fin}),30); }}],
+    ov=>{ $("#kAsi",ov).onchange=e=>{ const a=e.target.value; $("#kDoc",ov).innerHTML=optsDocAsig(docHabitual(a),a); $("#kSal",ov).value=esEF(a)?(S.salas.find(s=>/gimnasio|patio|multicancha/i.test(s.nombre))?.id||""):""; };
+      $("#kIni",ov).onchange=e=>{ const v=e.target.value; if(!v) return; const t=minutos(v)+45; $("#kFin",ov).value=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); }; });
 }
 /* ---------- Reemplazos ---------- */
 const RE={quien:null,fecha:null,todos:{}};
@@ -1122,21 +1170,21 @@ const isoHoy=()=>{ const d=new Date(); while(d.getDay()===0||d.getDay()===6) d.s
 const diaDe=f=>{ const [y,m,d]=f.split("-").map(Number), n=new Date(y,m-1,d).getDay(); return n>=1&&n<=5?n-1:-1; };
 const fechaCL=f=>f.split("-").reverse().join("-");
 function candidatos(L,ausente,fecha){
-  const c=cargaDe(L), nl={};
+  const c=L.ext?{asig:L.ext.asig,cursoId:null}:cargaDe(L);
   return S.docentes.filter(d=>d.id!==ausente && !S.reemplazos.some(r=>r.fecha===fecha && r.por===d.id && r.lec!==L.id && r.h<L.h+L.len && L.h<r.h+r.len) && !S.reemplazos.some(r=>r.fecha===fecha && r.ausente===d.id))
-    .filter(d=>{ const o=ocupadas(d.id); for(let i=0;i<L.len;i++) if(bloq(d.id,L.d,L.h+i) || o.has(L.d+"-"+(L.h+i))) return false; return true; })
+    .filter(d=>{ const o=ocupadas(d.id); if(L.ext && !L.len) return !d.dias || !!d.dias[L.d]; for(let i=0;i<L.len;i++) if(bloq(d.id,L.d,L.h+i) || o.has(L.d+"-"+(L.h+i))) return false; return true; })
     .map(d=>({d,misma:asigsDe(d.id).some(a=>igual(a,c.asig)),curso:cursosDe(c).some(cu=>S.cargas.some(x=>x.docenteId===d.id && cursosDe(x).includes(cu))),n:S.reemplazos.filter(r=>r.por===d.id).length,pie:horasCoDocente(d.id)>0}))
     .sort((a,b)=>a.pie-b.pie || b.misma-a.misma || b.curso-a.curso || a.n-b.n || a.d.nombre.localeCompare(b.d.nombre));
 }
 function renderReemp(){
   RE.fecha ||= isoHoy(); if(!docente(RE.quien)) RE.quien=null; const d=diaDe(RE.fecha);
   $("#rQuien").innerHTML=optsDoc(RE.quien,"Elige al docente"); $("#rFecha").value=RE.fecha;
-  let html=""; const clases = RE.quien && d>=0 ? S.lecciones.filter(L=>L.d===d && docentesDe(L).includes(RE.quien)).sort((a,b)=>a.h-b.h) : [];
+  let html=""; const clases = RE.quien && d>=0 ? S.lecciones.filter(L=>L.d===d && docentesDe(L).includes(RE.quien)).concat(S.parv.filter(x=>x.d===d && x.docenteId===RE.quien).map(leccionParv)).sort((a,b)=>minutos(iniDe(a))-minutos(iniDe(b))) : [];
   if(!RE.quien) html=`<div class="vacio">Elige quién falta y la fecha para ver sus clases y quién está libre.</div>`;
   else if(d<0) html=`<div class="vacio">Esa fecha es fin de semana.</div>`;
   else if(!clases.length) html=`<div class="vacio">${esc(nombreDoc(RE.quien))} no tiene clases el ${DIAS[d].toLowerCase()}.</div>`;
-  else html=clases.map(L=>{ const c=cargaDe(L), soloPie=c.docenteId!==RE.quien && c.div?.docenteId!==RE.quien, r=S.reemplazos.find(r=>r.fecha===RE.fecha && r.ausente===RE.quien && r.lec===L.id);
-    const cab=`<div class="fila1"><b>${esc(cursosTexto(c))}</b><span class="estado ${soloPie||r?"ok":"mal"}">${soloPie?"Co-docencia":r?"Cubierta":"Sin cubrir"}</span></div><div class="det"><span>${S.horas[L.h].ini} a ${S.horas[Math.min(L.h+L.len,S.horas.length)-1].fin}, ${esc(c.asig)}</span></div>`;
+  else html=clases.map(L=>{ const c=L.ext||cargaDe(L), soloPie=c.docenteId!==RE.quien && c.div?.docenteId!==RE.quien, r=S.reemplazos.find(r=>r.fecha===RE.fecha && r.ausente===RE.quien && r.lec===L.id);
+    const cab=`<div class="fila1"><b>${esc(L.ext?L.ext.curso:cursosTexto(c))}</b><span class="estado ${soloPie||r?"ok":"mal"}">${soloPie?"Co-docencia":r?"Cubierta":"Sin cubrir"}</span></div><div class="det"><span>${iniDe(L)} a ${finDe(L)}, ${esc(c.asig)}</span></div>`;
     if(soloPie) return `<div class="ley">${cab}<p class="nota" style="margin:8px 0 0">El curso queda con ${esc(nombreDoc(c.docenteId))}. Falta solo el apoyo PIE.</p></div>`;
     const cs=candidatos(L,RE.quien,RE.fecha), ver=RE.todos[L.id]?cs:cs.slice(0,4); if(r && !ver.some(x=>x.d.id===r.por)){ const x=cs.find(x=>x.d.id===r.por); if(x) ver.push(x); }
     return `<div class="ley">${cab}${cs.length?`<div class="opciones" style="margin-top:10px">${ver.map(x=>`<button type="button" class="cand ${r?.por===x.d.id?"on":""}" data-rl="${L.id}" data-rp="${x.d.id}"><b>${esc(x.d.nombre)}</b><small>${x.pie?"Equipo PIE":x.misma?"Misma asignatura":x.curso?"Conoce al curso":"Libre"}${x.n?`, lleva ${x.n}`:""}</small></button>`).join("")}</div>${cs.length>4?`<button type="button" class="btn lin full" style="margin-top:8px" data-rt="${L.id}">${RE.todos[L.id]?"Ver menos":`Ver los ${cs.length} que están libres`}</button>`:""}`:`<p class="nota" style="margin:8px 0 0">Nadie está libre a esa hora.</p>`}</div>`; }).join("")+`<button type="button" class="btn pri full" onclick="avisoReemp()">Copiar aviso para enviar</button>`;
@@ -1152,8 +1200,9 @@ function avisoReemp(){
 }
 function ventanasDe(t){
   const nl=new Set(); noLectivas(t).bloques.forEach(b=>{ for(let i=0;i<b.len;i++) nl.add(b.d+"-"+(b.h+i)); });
+  const todas=ocupadas(t);
   let n=0; for(let d=0;d<5;d++){ const occ=new Set();
-    S.lecciones.forEach(L=>{ if(L.d===d && docentesDe(L).includes(t)) for(let i=0;i<L.len;i++) occ.add(L.h+i); });
+    todas.forEach(k=>{ const [a,b]=k.split("-").map(Number); if(a===d) occ.add(b); });
     if(occ.size){ const a=Math.min(...occ), b=Math.max(...occ); for(let h=a;h<=b;h++) if(!occ.has(h) && !nl.has(d+"-"+h)) n++; } }
   return n;
 }
@@ -1225,7 +1274,7 @@ function correrGenerador(modo){
     const g=$("#tarjetaGrilla"); g.classList.add("armando"); setTimeout(()=>g.classList.remove("armando"),1300);
     if(r.sin===0) toast("Listo: horario sin topones ✓");
     else hoja("Quedaron clases sin ubicar", `<p>${r.sin} bloque(s) no caben sin producir choques. Revisa en cada curso la franja <b>Sin ubicar</b>.</p>
-      <p class="nota">Causas comunes: un docente con demasiadas horas o poca disponibilidad, una sala especial muy usada, o un curso con más horas que la jornada. Puedes ubicarlos a mano o ajustar los datos y volver a generar.</p>`,[{t:"Entendido",cls:"pri"}]);
+      <p class="nota">Causas comunes: clases de Kínder o Pre-kínder que parten a mitad de un bloque (le quitan al profesor el bloque completo, o dos), un docente con demasiadas horas o poca disponibilidad, una sala especial muy usada, o un curso con más horas que la jornada. Puedes ubicarlos a mano o ajustar los datos y volver a generar.</p>`,[{t:"Entendido",cls:"pri"}]);
   },60);
 }
 
@@ -1233,7 +1282,7 @@ function correrGenerador(modo){
 function verConflictos(){
   const conf=UI.conf||[];
   const sin=S.lecciones.filter(L=>L.d==null).length;
-  let html = conf.length ? conf.map((c,i)=>`<div class="choque"><b>${esc(c.tipo)}</b>${esc(c.texto)}<br><button class="btn lin" data-i="${i}">Ver en el curso</button></div>`).join("")
+  let html = conf.length ? conf.map((c,i)=>`<div class="choque"><b>${esc(c.tipo)}</b>${esc(c.texto)}${c.cursoId?`<br><button class="btn lin" data-i="${i}">Ver en el curso</button>`:""}</div>`).join("")
     : `<div class="vacio" style="padding:14px"><b style="color:var(--ok)">0 conflictos detectados</b><br>Ningún docente, sala ni curso tiene dos clases a la vez.</div>`;
   if(sin) html+=`<p class="nota">${sin} bloque(s) aún sin ubicar.</p>`;
   const av=avisos();
@@ -1246,7 +1295,7 @@ function verConflictos(){
 
 /* ---------- Ley 20.903 ---------- */
 function horasDocente(t){ let n=0; S.cargas.forEach(c=>{ if(c.docenteId===t) n+=c.horas; if(c.coId===t && c.coId!==c.docenteId) n+=Math.min(c.horasCo,c.horas);
-  if(c.div?.docenteId===t && t!==c.docenteId && t!==c.coId) n+=c.horas; }); return n; }
+  if(c.div?.docenteId===t && t!==c.docenteId && t!==c.coId) n+=c.horas; }); return n+pedParv(t); }
 /* Tabla Mineduc: con 44 h, 38 clases (65/35) o 35 (60/40) y 3 h de recreo; con menos horas, la misma proporción */
 const redondo = x => Math.floor(x+.5+1e-9);
 const maxClases = (contrato,r=65) => redondo(contrato*(r===60?35:38)/44);
@@ -1270,13 +1319,13 @@ function renderLey(){
   $("#listaLey").innerHTML = S.docentes.map(d=>{
     const L=leyDocente(d), w=m=>Math.min(100,m/L.total*100), con=vieneAlConsejo(d.id), pie=horasCoDocente(d.id);
     return `<div class="ley"><div class="fila1"><b>${esc(d.nombre)}</b><label class="contrato">Contrato<input type="text" inputmode="decimal" data-con="${d.id}" value="${String(d.contrato).replace(".",",")}"> h</label></div>
-      <div class="det" style="margin-top:8px;align-items:center"><span style="color:var(--ink);font-size:15px"><b>${fmtH(L.ped)} de ${L.max} clases</b>${S.ratio===60?` (${L.regla}/${100-L.regla})`:""}</span><span class="estado ${L.ok?"ok":"mal"}">${L.ok?"Cumple":"Excede en "+plural(L.ped-L.max,"clase")}</span></div>
+      <div class="det" style="margin-top:8px;align-items:center"><span style="color:var(--ink);font-size:15px"><b>${fmtH(L.ped)} de ${L.max} clases</b>${S.ratio===60?` (${L.regla}/${100-L.regla})`:""}</span><span class="estado ${L.ok?"ok":"mal"}">${L.ok?"Cumple":"Excede en "+fmtH(L.ped-L.max)+(L.ped-L.max===1?" clase":" clases")}</span></div>
       <div class="barra tres"><i class="${L.ok?"":"mal"}" style="width:${w(L.aula)}%"></i><i class="tr" style="width:${Math.min(100-w(L.aula),w(L.recreo))}%"></i><u style="left:${w(L.max*45)}%"></u></div>
       <div class="partes"><div>Clases<b>${hm(L.aula)}</b></div><div>Recreo<b>${hm(L.recreo)}</b></div><div>No lectivas<b>${hm(L.noLec)}</b></div></div>
       <div class="det"><span>Mínimo de no lectivas: ${hm(L.minNoLec)}</span><span>${plural(ventanasDe(d.id),"ventana")}</span></div>
       <div class="prep"><b>${hm(L.prep)}</b> como mínimo para preparar clases y evaluar (50% de las no lectivas)</div>
       ${L.mixto?`<div class="ojo">Hace clases en los dos ciclos. Aquí se usa 65/35; si le corresponde 60/40, su máximo sería ${L.max60} clases. Confírmalo con UTP.</div>`:""}
-      ${pie||con?`<div class="det" style="margin-top:8px"><span>${[pie?`Incluye ${fmtH(pie)} clases de co-docencia PIE.`:"",con?`El consejo (${hm(minutos(S.reunion.fin)-minutos(S.reunion.ini))}) va dentro de las no lectivas.`:""].filter(Boolean).join(" ")}</span></div>`:""}</div>`;
+      ${pie||con||pedParv(d.id)?`<div class="det" style="margin-top:8px"><span>${[pie?`Incluye ${fmtH(pie)} clases de co-docencia PIE.`:"",pedParv(d.id)?`Incluye ${fmtH(pedParv(d.id))} de Kínder y Pre-kínder.`:"",con?`El consejo (${hm(minutos(S.reunion.fin)-minutos(S.reunion.ini))}) va dentro de las no lectivas.`:""].filter(Boolean).join(" ")}</span></div>`:""}</div>`;
   }).join("");
 }
 
@@ -1374,14 +1423,14 @@ function renderDatos(){
   $("#listaAsigs").innerHTML = listaAsignaturas().map((a,i)=>{ const cs=S.cargas.filter(c=>igual(c.asig,a)), sin=cs.filter(c=>!c.docenteId).length, ds=S.docentes.filter(d=>asigsDe(d.id).some(x=>igual(x,a)));
     return `<button class="item" onclick="editarAsignatura(${i})"><i style="align-self:stretch;width:6px;border-radius:4px;background:${color(a)}"></i><div class="t"><b>${esc(a)}</b><span>${ds.length?esc(ds.map(d=>d.nombre).join(", ")):"Sin profesores anotados"}</span></div>${sin?`<span class="tag mal">${plural(sin,"curso")} sin docente</span>`:""}${flecha}</button>`; }).join("");
   $("#listaDocentes").innerHTML = S.docentes.length ? S.docentes.map(d=>{ const h=horasDocente(d.id), mx=leyDocente(d).max, nb=d.bloqueos.length;
-    return `<button class="item" onclick="editarDocente('${d.id}')"><div class="t"><b>${esc(d.nombre)}</b><span>${esc(asigsDe(d.id).join(", ")) || (horasCoDocente(d.id)?"Co-docencia PIE":"Sin asignaturas")}</span><span>${d.contrato} h contrato${d.dias && d.dias.some(x=>!x) ? " · viene "+DIAS_C.filter((_,i)=>d.dias[i]).join(", ") : ""}${nb?" · "+nb+" h no disponible":""}</span></div><span class="tag ${h>mx?"mal":""}">${h} h</span>${flecha}</button>`; }).join("")
+    return `<button class="item" onclick="editarDocente('${d.id}')"><div class="t"><b>${esc(d.nombre)}</b><span>${esc(asigsDe(d.id).join(", ")) || (horasCoDocente(d.id)?"Co-docencia PIE":"Sin asignaturas")}</span><span>${d.contrato} h contrato${d.dias && d.dias.some(x=>!x) ? " · viene "+DIAS_C.filter((_,i)=>d.dias[i]).join(", ") : ""}${nb?" · "+nb+" h no disponible":""}</span></div><span class="tag ${h>mx?"mal":""}">${fmtH(h)} h</span>${flecha}</button>`; }).join("")
     : `<div class="vacio">Sin docentes todavía.</div>`;
   $("#listaSalas").innerHTML = S.salas.map(s=>{ const n=S.cargas.filter(c=>c.salaId===s.id).reduce((a,c)=>a+c.horas,0);
     return `<button class="item" onclick="editarSala('${s.id}')"><div class="t"><b>${esc(s.nombre)}</b><span>${n} h a la semana</span></div>${flecha}</button>`; }).join("") || `<div class="vacio">Sin salas especiales.</div>`;
   const pc=pedConsejo();
   $("#resJornada").innerHTML = `<b style="color:var(--ink)">Año ${S.anio}: ${tot} horas de clases a la semana${pc?` y ${fmtH(pc)} de consejo, ${fmtH(tot+pc)} en total`:""}</b>
     <div class="jor-dias">${DIAS.map((d,i)=>{ const con=S.reunion?.d===i, cl=clasesDia(i), fin=salidaDia(i), alm=fin!==S.horas[S.diaHoras[i]-1]?.fin && fin!=="—"; return `<div><b>${d}</b><span>${S.horas[0]?.ini||""} a ${con && S.reunion.fin>fin ? S.reunion.fin : fin}${con?`<small>${cl} de clases + ${fmtH(pc)} de consejo (${S.reunion.ini} a ${S.reunion.fin})</small>`:alm?`<small>Clases hasta las ${S.horas[S.diaHoras[i]-1].fin}, después almuerzo</small>`:""}</span><strong>${fmtH(totalDia(i))} h</strong></div>`; }).join("")}</div>`;
-  renderJefes();
+  renderJefes(); renderParv();
   $("#verApp").textContent = "Versión "+VERSION_APP;
   pintarNube();
 }
@@ -1421,7 +1470,8 @@ function borrarAnio(){ const a=S.anio, arch={...S.archivo}, otro=Object.keys(arc
 function horasDe(o){ const m={}; o.docentes.forEach(d=>m[d.id]={id:d.id,nombre:d.nombre,contrato:+d.contrato||0,clases:0,asig:{}});
   o.cargas.forEach(c=>{ const suma=(t,a,h)=>{ if(!m[t]||!h) return; m[t].clases+=h; m[t].asig[a]=(m[t].asig[a]||0)+h; };
     suma(c.docenteId,c.asig,c.horas); if(c.coId && c.coId!==c.docenteId) suma(c.coId,"Co-docencia PIE",Math.min(+c.horasCo||0,c.horas));
-    const t2=c.div?.docenteId; if(t2 && t2!==c.docenteId && t2!==c.coId) suma(t2,c.div.asig||c.asig,c.horas); }); return Object.values(m); }
+    const t2=c.div?.docenteId; if(t2 && t2!==c.docenteId && t2!==c.coId) suma(t2,c.div.asig||c.asig,c.horas); });
+  (o.parv||[]).forEach(x=>{ const h=Math.round((minutos(x.fin)-minutos(x.ini))/45*2)/2; if(m[x.docenteId]){ m[x.docenteId].clases+=h; const k=x.asig+" en "+x.curso; m[x.docenteId].asig[k]=(m[x.docenteId].asig[k]||0)+h; } }); return Object.values(m); }
 function cambiosAnio(a){
   const antes=horasDe(S.archivo[a]), hoy=horasDe(S), usados=new Set(), out=[];
   hoy.forEach(d=>{ const p=antes.find(x=>x.id===d.id)||antes.find(x=>llave(x.nombre)===llave(d.nombre)); if(p) usados.add(p.id);
@@ -1581,7 +1631,7 @@ function editarDocente(id){
     <div class="dias-doc" id="fDias">${DIAS_C.map((x,i)=>`<button type="button" data-d="${i}" class="${dias[i]?"on":""}">${x}</button>`).join("")}</div>
     <h3 style="margin-top:12px">Horas no disponibles</h3><p class="nota" style="margin-top:0">Dentro de esos días, toca las horas en que <b>no</b> puede hacer clases (otro colegio, permiso, etc.).</p>${grid}`,
     [...(id?[{t:"Eliminar",cls:"mal",fn:()=>{ if(!confirm("¿Eliminar a "+d.nombre+"? Sus asignaturas quedarán sin docente.")) return false;
-        S.docentes=S.docentes.filter(x=>x.id!==id); S.cursos.forEach(c=>{ if(c.jefeId===id) c.jefeId=null; }); delete S.noLecMan[id]; S.cargas.forEach(c=>{ if(c.docenteId===id) c.docenteId=null; if(c.coId===id){ c.coId=null; c.horasCo=0; } }); sincronizarLecciones(); guardar(); render(); }}]:[]),
+        S.docentes=S.docentes.filter(x=>x.id!==id); S.cursos.forEach(c=>{ if(c.jefeId===id) c.jefeId=null; }); delete S.noLecMan[id]; S.parv=S.parv.filter(x=>x.docenteId!==id); S.cargas.forEach(c=>{ if(c.docenteId===id) c.docenteId=null; if(c.coId===id){ c.coId=null; c.horasCo=0; } }); sincronizarLecciones(); guardar(); render(); }}]:[]),
      {t:"Guardar",cls:"pri",fn:ov=>{ const n=$("#fNom",ov).value.trim(); if(!n){ toast("Escribe el nombre"); return false; }
         const con=leerContrato($("#fCon",ov).value); if(!con){ toast("Escribe sus horas de contrato (1 a 44)"); return false; }
         const datos={nombre:n, contrato:con, bloqueos:[...bl], dias:dias.slice()};
@@ -1678,7 +1728,7 @@ function leerRespaldo(inp){
 }
 function cargarEjemplo(){ if(!confirm("Esto reemplaza los datos actuales por el ejemplo. ¿Continuar?")) return; const arch=S.archivo, an=S.anio; S=ejemplo(); S.reemplazos=[]; S.archivo=arch; S.anio=an; generar("rehacer"); UI.mover=null; render(); toast("Ejemplo cargado"); }
 function empezarEnBlanco(){ if(!confirm("Se borrarán cursos, docentes, asignaturas y horario. ¿Continuar?")) return;
-  S.cursos=[]; S.docentes=[]; S.cargas=[]; S.lecciones=[]; S.asistentes=[]; S.apoyos=[]; S.reemplazos=[]; S.noLecMan={}; UI.mover=null; guardar(); render(); toast("Listo. Agrega tus cursos y docentes"); }
+  S.cursos=[]; S.docentes=[]; S.cargas=[]; S.lecciones=[]; S.asistentes=[]; S.apoyos=[]; S.reemplazos=[]; S.noLecMan={}; S.parv=[]; UI.mover=null; guardar(); render(); toast("Listo. Agrega tus cursos y docentes"); }
 
 /* ================= Hojas ================= */
 function hoja(titulo, cuerpo, botones=[], alMontar){
@@ -1711,9 +1761,9 @@ function paginas(tipo){
     lecs:S.lecciones.filter(L=>L.d!=null && cursosDe(cargaDe(L)).includes(id))}); };
   const deDoc=id=>{ const hrs=horasDocente(id), dc=docente(id);
     const dias = dc.dias && dc.dias.some(x=>!x) ? " · Viene: "+DIAS_C.filter((_,i)=>dc.dias[i]).join(", ") : "";
-    P.push({doc:id, titulo:nombreDocPag(id), sub:`Contrato ${String(dc.contrato).replace(".",",")} h · ${hrs} clases (${hm(hrs*45)}) · Recreo ${hm(leyDocente(dc).recreo)} · No lectivas ${hm(leyDocente(dc).noLec)}${jefaturas(id).length?" · Jefatura: "+jefaturas(id).join(", "):""}${dias}`, vista:"docente", ex:extrasDe("docente",id),
+    P.push({doc:id, titulo:nombreDocPag(id), sub:`Contrato ${String(dc.contrato).replace(".",",")} h · ${fmtH(hrs)} clases (${hm(hrs*45)}) · Recreo ${hm(leyDocente(dc).recreo)} · No lectivas ${hm(leyDocente(dc).noLec)}${jefaturas(id).length?" · Jefatura: "+jefaturas(id).join(", "):""}${dias}`, vista:"docente", ex:extrasDe("docente",id),
     lecs:S.lecciones.filter(L=>L.d!=null && docentesDe(L).includes(id))}); };
-  const deSala=id=>P.push({titulo:sala(id).nombre, sub:"Sala especial", vista:"sala", lecs:S.lecciones.filter(L=>L.d!=null && salasDe(cargaDe(L)).includes(id))});
+  const deSala=id=>P.push({titulo:sala(id).nombre, sub:"Sala especial", vista:"sala", ex:extrasDe("sala",id), lecs:S.lecciones.filter(L=>L.d!=null && salasDe(cargaDe(L)).includes(id))});
   const deAsis=id=>{ const a=asistente(id); P.push({titulo:a.nombre, sub:`${a.cargo} · Contrato ${verH(a.contrato)} h · ${horasAsis(a)} h con cursos`, vista:"asis", lecs:[], ex:extrasDe("asis",id)}); };
   if(tipo==="asis"){ S.asistentes.forEach(a=>deAsis(a.id)); return P; }
   if(tipo==="cursos") S.cursos.forEach(c=>deCurso(c.id));
@@ -1759,7 +1809,7 @@ async function exportarPDF(tipo){
       doc.setTextColor(94,63,0); doc.setFont("helvetica","bold"); doc.setFontSize(9.5); doc.text("Consejo de profesores", x+colW/2, y0+alto/2-.4, {align:"center"});
       doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.text(`${R.ini} a ${R.fin}`, x+colW/2, y0+alto/2+3.4, {align:"center"});
       if(CF){ doc.setFontSize(8); doc.setTextColor(83,106,122); doc.text(R.ini, m+tW-2, y0+alto/2-.6, {align:"right"}); doc.text(R.fin, m+tW-2, y0+alto/2+2.8, {align:"right"}); } }
-    (p.ex||[]).forEach(L=>{ if(L.h>=nH) return; const x=m+tW+L.d*colW, y0=yDe[L.h], alto=yDe[L.h+L.len-1]+hH-y0, [r,g,b]=rgb(L.color); doc.setFillColor(r,g,b); doc.setDrawColor(r-25,g-25,b-25); doc.roundedRect(x+.5,y0+.4,colW-1,alto-.8,1.6,1.6,"FD");
+    (p.ex||[]).forEach(L=>{ if(L.h==null || L.h>=nH) return; const x=m+tW+L.d*colW, y0=yDe[L.h], alto=yDe[L.h+L.len-1]+hH-y0, [r,g,b]=rgb(L.color); doc.setFillColor(r,g,b); doc.setDrawColor(r-25,g-25,b-25); doc.roundedRect(x+.5,y0+.4,colW-1,alto-.8,1.6,1.6,"FD");
       doc.setTextColor(16,43,56); doc.setFont("helvetica","bold"); doc.setFontSize(p.vista==="docente"?9:10.5); doc.text(L.a,x+2.5,y0+4.6); doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(61,83,97); let ty=y0+8.8; [L.c,L.b].filter(Boolean).forEach(t=>{ if(ty<y0+alto-1){ doc.text(t,x+2.5,ty); ty+=3.7; } }); });
     p.lecs.forEach(L=>{ if(L.h>=nH) return; const x=m+tW+L.d*colW, y0=yDe[L.h], alto=yDe[L.h+L.len-1]+hH-y0;
       const [r,g,b]=rgb(color(cargaDe(L).asig)); doc.setFillColor(r,g,b); doc.setDrawColor(r-25,g-25,b-25); doc.roundedRect(x+.5,y0+.4,colW-1,alto-.8,1.6,1.6,"FD");
@@ -1792,7 +1842,7 @@ async function exportarExcel(){
     const filaDe=[];
     for(let h=0;h<nH;h++){ filaDe[h]=aoa.length; aoa.push([`${S.horas[h].ini}–${S.horas[h].fin}`,"","","","",""]);
       if(S.horas[h].pausa && h<nH-1){ merges.push({s:{r:aoa.length,c:0},e:{r:aoa.length,c:5}}); aoa.push([S.horas[h].pausa]); } }
-    (p.ex||[]).forEach(L=>{ if(L.h>=nH) return; const r=filaDe[L.h]; aoa[r][L.d+1]=[L.a,L.c,L.b].filter(Boolean).join(" · "); if(L.len>1) merges.push({s:{r,c:L.d+1},e:{r:filaDe[L.h+L.len-1],c:L.d+1}}); });
+    (p.ex||[]).forEach(L=>{ if(L.h==null || L.h>=nH) return; const r=filaDe[L.h]; aoa[r][L.d+1]=[L.a,L.c,L.b].filter(Boolean).join(" · "); if(L.len>1) merges.push({s:{r,c:L.d+1},e:{r:filaDe[L.h+L.len-1],c:L.d+1}}); });
     p.lecs.forEach(L=>{ if(L.h>=nH) return; const r=filaDe[L.h]; aoa[r][L.d+1]=textoCelda(L,p.vista).filter(Boolean).join(" · ");
       if(L.len>1) merges.push({s:{r,c:L.d+1},e:{r:filaDe[L.h+L.len-1],c:L.d+1}}); });
     for(let h=0;h<nH;h++) for(let d=0;d<5;d++) if(!activa(d,h) && !aoa[filaDe[h]][d+1]) aoa[filaDe[h]][d+1]=enConsejo(d,h)?"Consejo de profesores":"—";
@@ -1811,6 +1861,7 @@ async function exportarExcel(){
   XLSX.utils.book_append_sheet(wb,wsP,nombreHoja("PIE por curso"));
   const hj=(n,f,w)=>{ const x=XLSX.utils.aoa_to_sheet(f); x["!cols"]=w.map(wch=>({wch})); XLSX.utils.book_append_sheet(wb,x,nombreHoja(n)); };
   hj("Profesores jefe",[["Curso","Profesor(a) jefe"],...S.cursos.map(c=>[c.nombre,jefeDe(c)||"Sin asignar"])],[16,28]);
+  if(S.parv.length) hj("Kínder y Pre-kínder",[["Curso","Día","Hora","Asignatura","Profesor(a)","Lugar"],...S.parv.slice().sort((a,b)=>a.curso.localeCompare(b.curso)||a.d-b.d||a.ini.localeCompare(b.ini)).map(x=>[x.curso,DIAS[x.d],x.ini+" a "+x.fin,x.asig,nombreDoc(x.docenteId),sala(x.salaId)?.nombre||"Sala del curso"])],[14,12,15,20,22,18]);
   if(S.reemplazos.length) hj("Reemplazos",[["Fecha","Hora","Curso","Asignatura","Ausente","Reemplaza","Horas (45 min)"],...S.reemplazos.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.h-b.h).map(r=>[fechaCL(r.fecha),r.ini+" a "+r.fin,r.curso,r.asig,r.ausNombre,r.porNombre,r.len])],[12,15,16,22,20,20,14]);
   wb.Props={Title:`Horario ${S.anio}`, Author:S.colegio};
   const out=XLSX.write(wb,{bookType:"xlsx",type:"array"}); c.remove();
@@ -1822,8 +1873,8 @@ $("#listaJefes").addEventListener("change",e=>{ const x=e.target.closest("[data-
 $("#rQuien").onchange=e=>{ RE.quien=e.target.value||null; RE.todos={}; renderReemp(); };
 $("#rFecha").onchange=e=>{ if(e.target.value) RE.fecha=e.target.value; RE.todos={}; renderReemp(); };
 $("#rClases").onclick=e=>{ const t=e.target.closest("[data-rt]"); if(t){ RE.todos[t.dataset.rt]=!RE.todos[t.dataset.rt]; renderReemp(); return; }
-  const b=e.target.closest("[data-rl]"); if(!b) return; const L=porId(S.lecciones,b.dataset.rl), c=cargaDe(L), ya=S.reemplazos.find(r=>r.fecha===RE.fecha && r.ausente===RE.quien && r.lec===L.id);
-  S.reemplazos=S.reemplazos.filter(r=>r!==ya); if(ya?.por!==b.dataset.rp) S.reemplazos.push({id:uid(),fecha:RE.fecha,ausente:RE.quien,ausNombre:nombreDoc(RE.quien),lec:L.id,d:L.d,h:L.h,len:L.len,ini:S.horas[L.h].ini,fin:S.horas[L.h+L.len-1].fin,curso:cursosTexto(c),asig:c.asig,por:b.dataset.rp,porNombre:nombreDoc(b.dataset.rp)});
+  const b=e.target.closest("[data-rl]"); if(!b) return; const px=S.parv.find(x=>"p"+x.id===b.dataset.rl), L=px?leccionParv(px):porId(S.lecciones,b.dataset.rl), c=L.ext||cargaDe(L), ya=S.reemplazos.find(r=>r.fecha===RE.fecha && r.ausente===RE.quien && r.lec===L.id);
+  S.reemplazos=S.reemplazos.filter(r=>r!==ya); if(ya?.por!==b.dataset.rp) S.reemplazos.push({id:uid(),fecha:RE.fecha,ausente:RE.quien,ausNombre:nombreDoc(RE.quien),lec:L.id,d:L.d,h:L.h,len:L.len||1,ini:iniDe(L),fin:finDe(L),curso:L.ext?L.ext.curso:cursosTexto(c),asig:c.asig,por:b.dataset.rp,porNombre:nombreDoc(b.dataset.rp)});
   guardar(); renderReemp(); };
 $("#rHist").onclick=e=>{ const b=e.target.closest("[data-rq]"); if(!b || !confirm("¿Eliminar este registro?")) return; S.reemplazos=S.reemplazos.filter(r=>r.id!==b.dataset.rq); guardar(); renderReemp(); };
 $("#segLey").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; UI.ley=b.dataset.l; render(); };
@@ -1851,7 +1902,7 @@ $("#cabGrilla").onclick=e=>{ const b=e.target.closest("[data-m]"); if(b) cambiar
     if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*2){ const n=UI.dia+(dx<0?1:-1); if(n>=0 && n<5){ UI.dia=n; render(); } } },{passive:true}); }
 $("#tarjetaGrilla").onclick=e=>{
   const bd=e.target.closest("[data-dia]"); if(bd){ UI.dia=+bd.dataset.dia; render(); return; }
-  const xe=e.target.closest("[data-ex]"); if(xe){ const x=UI.ex[+xe.dataset.ex], t=UI.sel[UI.vista]; if(UI.vista==="docente") editarNoLec(t,x.d,x.h,x.len); else editarApoyo(t,x.d,x.h,{...x,c:x.curso}); return; }
+  const xe=e.target.closest("[data-ex]"); if(xe){ const x=UI.ex[+xe.dataset.ex], t=UI.sel[UI.vista]; if(x.parv) editarParv(x.parv); else if(UI.vista==="docente") editarNoLec(t,x.d,x.h,x.len); else editarApoyo(t,x.d,x.h,{...x,c:x.curso}); return; }
   const lb=e.target.closest(".libre,.slot"); if(lb && (UI.vista==="docente"||UI.vista==="asis")){ const [d,h]=(lb.dataset.lib||lb.dataset.d+"-"+lb.dataset.h).split("-").map(Number), t=UI.sel[UI.vista]; if(!activa(d,h) || !t) return;
     if(UI.vista==="asis") editarApoyo(t,d,h); else if(bloq(t,d,h)) toast("No está disponible a esa hora"); else editarNoLec(t,d,h); return; }
   const lec=e.target.closest("[data-lec]"), slot=e.target.closest(".slot");
