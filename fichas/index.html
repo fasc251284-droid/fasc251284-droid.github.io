@@ -1110,6 +1110,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-mom .chips.sel button, #lcFichas button{width:auto!important; flex:0 0 auto; min-height:38px; padding:6px 13px; border-radius:999px; font-size:14px}
 .lc-mom .chips.sel button::before, #lcFichas button::before{display:none!important}
 .lc-mom .chips.sel button.on, #lcFichas button.on{background:var(--azul)!important; color:#fff!important; border-color:var(--azul)!important}
+.lc-dd{border:1.5px solid #d3e0ea; border-radius:14px; background:#fff; margin-bottom:8px; overflow:hidden}
+.lc-dd > summary{list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 14px; cursor:pointer; min-height:52px}
+.lc-dd > summary::-webkit-details-marker{display:none}
+.lc-dd > summary::after{content:"›"; font-size:22px; color:var(--soft); transition:transform .15s; line-height:1}
+.lc-dd[open] > summary::after{transform:rotate(90deg)}
+.lc-dd > summary b{display:block; font-size:15px; color:var(--marino)} .lc-dd > summary small{display:block; font-size:13px; color:#1f7fb0; font-weight:600; margin-top:2px}
+.lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
+.lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -1400,7 +1408,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.45.0";
+const VERSION_APP = "2.45.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4124,9 +4132,12 @@ Formato: ${v_("rdForm") === "Un párrafo breve" ? "un párrafo de 40 a 70 palabr
   function pintarMom(){
     const S = leccSel()[K.curso], box = $("#lcMom"); if(!box) return;
     const M = S.mom || {i:[], d:[], c:[]}, ops = momLecc($("#lcAsig").value);
-    box.innerHTML = [["i","Inicio"],["d","Desarrollo"],["c","Cierre"]].map(([k, t])=>`<div class="lc-mom"><b>${t}</b>${chipsHTML("lcM" + k, ops[k], M[k] || [])}</div>`).join("");
-    box.onclick = e=>{ const b = e.target.closest(".chips button"); if(!b) return; b.classList.toggle("on");
-      const T2 = leccSel(); T2[K.curso].mom = {i:chipsSel("lcMi"), d:chipsSel("lcMd"), c:chipsSel("lcMc")}; LS.set("leccSel", T2); };
+    const res = (L)=> L.length ? L.join(", ") : "Nada elegido";
+    box.innerHTML = [["i","Inicio"],["d","Desarrollo"],["c","Cierre"]].map(([k, t])=>`<details class="lc-dd" id="lcM${k}"><summary><span><b>${t}</b><small>${esc(res(M[k] || []))}</small></span></summary>
+      <div class="lc-ops">${ops[k].map(o=>`<label class="lc-ind"><input type="checkbox" value="${esc(o)}" ${(M[k] || []).includes(o) ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div></details>`).join("");
+    const sel = (k)=> $$(`#lcM${k} input:checked`).map(i=> i.value);
+    box.onchange = e=>{ const d = e.target.closest("details"); if(!d) return; d.querySelector("summary small").textContent = res(sel(d.id.slice(3)));
+      const T2 = leccSel(); T2[K.curso].mom = {i:sel("i"), d:sel("d"), c:sel("c")}; LS.set("leccSel", T2); };
   }
 };
 
