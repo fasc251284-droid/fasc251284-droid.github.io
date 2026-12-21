@@ -244,7 +244,10 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .pf button.on{border-color:var(--marino); background:var(--marino); color:#fff}
 .pf button small{font-size:13px; font-weight:500; opacity:.8; margin-left:5px}
 .pf.ya{gap:7px; margin:-4px 0 16px} .pf.ya button{border-width:1.5px; min-height:44px; padding:6px 11px; font-size:14.5px; font-weight:600}
-.pf-n{display:grid; grid-template-columns:minmax(0,1fr) 74px 96px; gap:7px; align-items:end; margin-bottom:16px}
+.pf-n{display:grid; grid-template-columns:minmax(0,1fr) 104px; gap:7px; align-items:end; margin-bottom:12px}
+#pConW{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff1cc; border-radius:12px; padding:8px 12px; margin-bottom:14px; font-size:15px; font-weight:600}
+#pConW .in{width:84px; margin:0; text-align:center; font-weight:700}
+#pRec{margin:-4px 2px 12px; font-size:14px; color:var(--ok); font-weight:650}
 .pf-n label.campo{margin:0} .pf-n .btn{padding:11px 6px}
 .asg-c button.otro{background:var(--azul-claro); border-color:#b9c7f5}
 .asg-c button.otro small{color:var(--azul-oscuro); font-weight:650}
@@ -434,7 +437,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "2.3.1";
+const VERSION_APP = "2.3.2";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -1158,9 +1161,9 @@ function abrirAsignatura(a){
   const buscar=n=>docs.find(x=>llave(x.nombre)===llave(n)) || S.docentes.find(x=>llave(x.nombre)===llave(n));
   const anotar=ov=>{ const n=$("#pNom",ov).value.trim(); if(!n) return false;
     const con=leerContrato($("#pCon",ov).value), ya=buscar(n);
-    if(!con && !ya){ toast("Escribe sus horas de contrato (1 a 44)"); $("#pCon",ov).focus(); return false; }
+    if(!con && !ya){ $("#pConW",ov).hidden=false; toast("Escribe sus horas de contrato (1 a 44)"); $("#pCon",ov).focus(); return false; }
     let d=ya && docs.find(x=>x.id===ya.id); if(!d){ d=ya?{id:ya.id,nombre:ya.nombre,contrato:ya.contrato}:{id:uid(),nombre:n,nuevo:true}; docs.push(d); }
-    if(con) d.contrato=con; act=d.id; $("#pNom",ov).value=""; $("#pCon",ov).value=""; return true; };
+    if(con) d.contrato=con; act=d.id; $("#pNom",ov).value=""; $("#pCon",ov).value=""; $("#pConW",ov).hidden=$("#pRec",ov).hidden=true; return true; };
   const guardarTodo=ov=>{
     if($("#pNom",ov).value.trim() && !anotar(ov)) return false;
     docs.forEach(x=>{ const d=docente(x.id); if(d) d.contrato=x.contrato; });
@@ -1173,7 +1176,8 @@ function abrirAsignatura(a){
     toast(S.lecciones.some(L=>L.d==null) || UI.conf.length ? "Guardado. Al terminar, usa 'Generar horario'" : a+" guardada");
   };
   hoja(a, `<h3>¿Quiénes la hacen?</h3><div class="pf" id="pDocs"></div>
-    <div class="pf-n"><label class="campo">Agregar profesor<input class="in" id="pNom" list="pLista" autocomplete="off" placeholder="Nombre"></label><label class="campo">Contrato<input class="in" id="pCon" inputmode="decimal" placeholder="h" style="text-align:center;padding:10px 4px"></label><button class="btn pri" type="button" id="pMas">Agregar</button></div>
+    <div class="pf-n"><label class="campo">Agregar profesor<input class="in" id="pNom" list="pLista" autocomplete="off" placeholder="Nombre"></label><button class="btn pri" type="button" id="pMas">Agregar</button></div>
+    <label id="pConW" hidden><span>Es nuevo. ¿Cuántas horas de contrato tiene?</span><input class="in" id="pCon" inputmode="decimal" placeholder="h"></label><p id="pRec" hidden></p>
     <datalist id="pLista">${S.docentes.map(d=>`<option value="${esc(d.nombre)}">`).join("")}</datalist>
     <div class="pf ya" id="pYa"></div>
     <div id="pCursos"></div>`,
@@ -1192,9 +1196,8 @@ function abrirAsignatura(a){
       $("#pDocs",ov).onclick=e=>{ const b=e.target.closest("[data-d]"); if(b){ act=b.dataset.d; pintar(); } };
       $("#pMas",ov).onclick=()=>{ if(anotar(ov)) pintar(); else if(!$("#pNom",ov).value.trim()) toast("Escribe el nombre del profesor"); };
       $("#pYa",ov).onclick=e=>{ const b=e.target.closest("[data-ya]"); if(!b) return; const d=docente(b.dataset.ya); docs.push({id:d.id,nombre:d.nombre,contrato:d.contrato}); act=d.id; pintar(); };
-      /* Al reconocer el nombre, muestra sus horas guardadas */
-      let auto=false; $("#pCon",ov).oninput=()=>{ auto=false; };
-      $("#pNom",ov).oninput=e=>{ const ya=buscar(e.target.value), c=$("#pCon",ov); if(ya){ c.value=verH(ya.contrato); auto=true; } else if(auto){ c.value=""; auto=false; } };
+      /* Las horas solo se piden si el profesor es nuevo; si ya existe, se muestran las guardadas */
+      $("#pNom",ov).oninput=e=>{ const n=e.target.value.trim(), ya=n && buscar(n), r=$("#pRec",ov); $("#pConW",ov).hidden=!n || !!ya; if(ya) $("#pCon",ov).value=""; r.hidden=!ya; if(ya) r.textContent=`${ya.nombre} ya está anotado con ${verH(ya.contrato)} horas. Toca Agregar.`; };
       $("#pNom",ov).onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); if(anotar(ov)) pintar(); } };
       $("#pCursos",ov).onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
         if(b.id==="pBas"){ crearCursosBasica(); S.cursos.forEach(cu=>quien[cu.id]=null); pintar(); return; }
