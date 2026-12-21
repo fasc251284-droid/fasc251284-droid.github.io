@@ -1317,7 +1317,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.40.3";
+const VERSION_APP = "2.40.4";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2734,7 +2734,7 @@ async function crearWord(partes){
     borders:{top:NADA, left:NADA, right:NADA, bottom:NADA, insideVertical:NADA, insideHorizontal:NADA},
     rows: Array.from({length:n}, ()=> new D.TableRow({height:{value:Math.round(440*kL), rule:D.HeightRule.EXACT}, children:[new D.TableCell({borders:{top:NADA, left:NADA, right:NADA, bottom:{style:D.BorderStyle.SINGLE, size:4, color:"888888"}}, children:[new D.Paragraph("")]})]}))})];
   function tablaSimple(filas, cab_){
-    return new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows: filas.map((f_, r)=> new D.TableRow({children: f_.map(c=> new D.TableCell({borders:bordes,
+    return new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows: filas.map((f_, r)=> new D.TableRow({cantSplit:true, tableHeader: !!(cab_ && r === 0), children: f_.map(c=> new D.TableCell({borders:bordes,
       shading: (cab_ && r===0) ? {fill:"E4F0F8", type:D.ShadingType.CLEAR, color:"auto"} : undefined,
       margins:{top:60, bottom:60, left:90, right:90}, children:[P(T(c, {bold: cab_ && r===0, size:20}), {spacing:{after:0}})]}))}))});
   }
@@ -2841,7 +2841,7 @@ async function crearWord(partes){
   }
   const secciones = partes.map(pt=>({
     properties:{page:{size:papelWord(), margin:{top:2000, bottom:900, left:1080, right:1080, header:420}}},
-    headers:{default: new D.Header({children: (kL = 1, cabTabla(""))})},
+    headers:{default: new D.Header({children: (kL = 1, cabTabla("").slice(0, 1).concat([new D.Paragraph({border:{bottom:{style:D.BorderStyle.SINGLE, size:4, color:"C9D6DF", space:1}}, spacing:{before:60, after:0}, children:[]})]))})},
     children: pt === "pauta" ? bloquePauta() : pt === "ticket" ? bloqueTicket() : bloqueHoja(pt)
   }));
   const doc = new D.Document({creator:"", lastModifiedBy:"", title:d.titulo, description:"", styles:{default:{document:{run:{font:FUENTE, size:22}}}}, sections:secciones});
