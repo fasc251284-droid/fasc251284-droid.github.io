@@ -62,31 +62,31 @@ body{background:var(--secl)!important}
   .cob-num{grid-template-columns:repeat(4,1fr)!important} .cob-num div{padding:14px!important} .cob-num b{font-size:26px!important}
   #v-guias .seg{max-width:560px}
 }
-/* paleta reducida: azul, marino y dorado del escudo */
-body{--sec:#1b6ca0!important; --secl:#e4eff7!important}
-body{background:#f1f5f8!important}
-.top{background:#14406b!important; box-shadow:inset 0 -4px 0 #f0b429!important}
-@media (max-width:999px){.top{border-radius:0!important; padding-bottom:16px!important}}
-.pl{background:#1b6ca0!important}
-.pl[data-id=prueba],.pl[data-id=evaluacion],.pl[data-id=ensayo],.pl[data-id=diagnostica],.pl[data-id=pendiente]{background:#14406b!important}
-.pl.on{background:#f0b429!important; outline:0!important} .pl.on b,.pl.on small,.pl.on .mos{color:#14293a!important}
-.mom .cab-m .mos{background:#14406b!important} .herr .mos{background:#e4eff7!important; color:#1b6ca0!important}
-.midia{background:#fdf0cc!important}
-.cob-num div{background:#eef4f9!important} .cob-res .anillo{background:conic-gradient(#1b6ca0 calc(var(--v)*1%),#e3ebf1 0)!important}
-.btn.t-ia,.btn.pri,.btn.t-ok{background:#1b6ca0!important; color:#fff!important}
-.seg{background:#e1eaf1!important}
-.nav button.on .pastilla{background:#14406b!important} .nav button.on{color:#14406b!important}
-@media (min-width:1000px){body{background:#f1f5f8!important} #v-crear.on{grid-template-rows:auto auto auto auto 1fr!important}}
-
-/* botones: azul para actuar, celeste para lo secundario; solo WhatsApp (verde) y borrar (rojo) cambian */
-.btn.pri,.btn.t-ia,.btn.t-ok{box-shadow:none!important}
-.btn.sec:not(.t-ia):not(.t-nav),.btn.sec.t-add,.btn.pri.t-add{background:#e4eff7!important; color:#14406b!important; border:1.5px solid #c9dff0!important}
+/* color por sección */
+body{--sec:#1778b5; --sec2:#0f5d90; --secl:#e2f1fb}
+body:has(.nav button.on[data-v=mis]){--sec:#b36b00; --sec2:#8f5500; --secl:#fdf1d8}
+body:has(.nav button.on[data-v=herr]){--sec:#16805a; --sec2:#0f6345; --secl:#e0f4ea}
+body:has(.nav button.on[data-v=guias]){--sec:#c03a6b; --sec2:#9a2a53; --secl:#fce6ee}
+body:has(.nav button.on[data-v=ajustes]){--sec:#6b4cc0; --sec2:#523799; --secl:#ede8fb}
+.top{transition:background .2s}
+/* plantillas en tres familias: enseñar, leer y organizar, evaluar */
+.pl{background:#1778b5!important}
+.pl[data-id=lectura],.pl[data-id=organizador],.pl[data-id=registro]{background:#16805a!important}
+.pl[data-id=prueba],.pl[data-id=evaluacion],.pl[data-id=ensayo],.pl[data-id=diagnostica],.pl[data-id=pendiente]{background:#c2491d!important}
+.pl.on{background:#ffc83d!important; outline:0!important; box-shadow:0 0 0 3px #14293a!important}
+.pl.on b,.pl.on small,.pl.on .mos{color:#14293a!important}
+/* botones con el color de la sección */
+.btn.pri,.btn.t-ia,.btn.t-ok{background:var(--sec)!important; color:#fff!important; box-shadow:none!important}
+.btn.sec:not(.t-ia):not(.t-nav),.btn.sec.t-add,.btn.pri.t-add{background:var(--secl)!important; color:var(--sec2)!important; border:1.5px solid color-mix(in srgb,var(--sec) 28%,#fff)!important}
 .btn.t-add{border-style:dashed!important}
-.btn.oro{background:#f0b429!important; color:#14293a!important}
+.btn.oro{background:#ffc83d!important; color:#14293a!important}
 .btn.peligro,.btn.sec.peligro{background:#fdecea!important; color:#b8392e!important; border-color:#f5cdc8!important}
 .btn.t-wa{background:#1b8a48!important; color:#fff!important; border:0!important}
-/* un solo tono en guías, juegos y tipos de instrumento */
-.g-card,.j-it,.tipos button,[data-tipo][style*="--c"]{--c:#1b6ca0!important; --ct:#e4eff7!important}
+.chips.sel button.on:not([style]){background:var(--secl)!important; color:var(--sec2)!important; border-color:var(--sec)!important}
+@media (min-width:1000px){ #v-crear.on{grid-template-rows:auto auto auto auto 1fr!important} }
 @media (max-width:999px){
   .top .tit b{white-space:normal!important; font-size:22px!important; line-height:1.12!important; overflow:visible}
 }
+/* el fondo llega siempre hasta abajo */
+html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-sizing:border-box}
+.chips:not(.sel) button.on{background:var(--sec)!important; border-color:var(--sec)!important; color:#fff!important}
