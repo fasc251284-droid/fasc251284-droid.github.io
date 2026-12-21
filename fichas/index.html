@@ -1084,6 +1084,20 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .btn.oro{background:linear-gradient(135deg,#f6c041 0%,#e09a0f 100%); color:#3a2600; box-shadow:0 6px 14px rgba(224,154,15,.28)}
 .btn[disabled]{filter:grayscale(.6); opacity:.5; box-shadow:none!important}
 .btn:active{filter:brightness(1.06)}
+/* ===== Barra inferior: cada pestaña con su color ===== */
+.nav button{color:#6b7d89}
+.nav button .ic{color:var(--c); opacity:.75}
+.nav button .pastilla{background:var(--ct); transition:background .2s, transform .2s, box-shadow .2s}
+.nav button.on{color:var(--c)}
+.nav button.on .pastilla{background:linear-gradient(135deg, color-mix(in srgb, var(--c) 78%, #fff) 0%, var(--c) 100%); box-shadow:0 4px 10px color-mix(in srgb, var(--c) 40%, transparent); transform:translateY(-1px)}
+.nav button.on .ic{color:#fff; opacity:1}
+.nav{border-top:3px solid #1f7fb0; transition:border-color .2s, background .2s}
+.nav:has(button.on[data-v=crear]){border-top-color:#1f7fb0; background:linear-gradient(#f2f8fc, #fff)}
+.nav:has(button.on[data-v=mis]){border-top-color:#c98a06; background:linear-gradient(#fdf8ec, #fff)}
+.nav:has(button.on[data-v=herr]){border-top-color:#1e8a5f; background:linear-gradient(#eff9f4, #fff)}
+.nav:has(button.on[data-v=guias]){border-top-color:#c0436f; background:linear-gradient(#fdf1f5, #fff)}
+.nav:has(button.on[data-v=ajustes]){border-top-color:#7457c0; background:linear-gradient(#f5f2fc, #fff)}
+@media (min-width: 900px){ .nav{border-top:0; border-right:3px solid #1f7fb0} .nav button.on{background:var(--ct)} }
 </style>
 </head>
 <body>
@@ -1374,7 +1388,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.43.0";
+const VERSION_APP = "2.43.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
