@@ -242,6 +242,11 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul, #1f7fb0);
 
   <!-- LEY 20.903 -->
   <section class="vista" id="v-ley">
+    <div class="seg" id="segLey" style="margin-bottom:12px">
+      <button data-l="docentes" class="on">Docentes · Ley 20.903</button>
+      <button data-l="pie">PIE por curso</button>
+    </div>
+    <div id="leyDocentes">
     <h2>Ley 20.903 · Horas lectivas</h2>
     <label class="campo">Proporción lectivas / no lectivas
       <select class="in" id="selRatio" onchange="S.ratio=+this.value; guardar(); render()">
@@ -251,6 +256,28 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul, #1f7fb0);
     </label>
     <p class="nota">Ajusta las horas de contrato de cada docente directamente aquí. Cálculo referencial: cada hora pedagógica es de 45 minutos y se compara con la proporción del contrato. Incluye las horas de co-docencia PIE.</p>
     <div id="listaLey"></div>
+    </div>
+    <div id="leyPIE" hidden>
+      <h2>PIE · Decreto 170</h2>
+      <p class="nota" style="margin-top:-4px">Según los Lineamientos técnicos del Mineduc (dic. 2026), que rigen desde 2027. El Decreto 170 no cambió: los lineamientos precisan cómo aplicarlo.</p>
+      <label class="campo">Jornada del establecimiento
+        <select class="in" id="selJEC" onchange="S.pieJec=this.value==='1'; guardar(); render()">
+          <option value="1">Con JEC (Jornada Escolar Completa)</option>
+          <option value="0">Sin JEC</option>
+        </select>
+      </label>
+      <div class="tarjeta" style="font-size:13.5px; color:var(--soft)">
+        <b style="color:var(--ink)">Cómo se calcula (hasta 5 estudiantes PIE por curso)</b>
+        <ul style="margin:6px 0 0; padding-left:18px">
+          <li>Base mínima del curso: <b id="pieTxtBase"></b>.</li>
+          <li>De ella, el docente de educación diferencial en aula común: <b id="pieTxtDif"></b>. Es la co-docencia PIE que aparece en el horario.</li>
+          <li>Los asistentes de la educación pueden cubrir hasta <b id="pieTxtAsis"></b>.</li>
+          <li>Por cada estudiante con NEE permanente sobre 5: +3 a 6 h cronológicas, con al menos 3 h pedagógicas del docente diferencial.</li>
+          <li>Estas horas no se usan para evaluaciones diagnósticas ni para reemplazar a docentes con licencia, y respetan la proporción lectivas / no lectivas de cada contrato.</li>
+        </ul>
+      </div>
+      <div id="listaPIE"></div>
+    </div>
   </section>
 
   <!-- DATOS -->
@@ -319,7 +346,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul, #1f7fb0);
 </nav>
 
 <script>
-const VERSION_APP = "1.4.0";
+const VERSION_APP = "1.5.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -368,6 +395,8 @@ function normalizar(o){
   }
   s.docentes.forEach(d=>{ d.bloqueos ??= []; d.contrato = +d.contrato || 44; if(!Array.isArray(d.dias) || d.dias.length!==5) d.dias=[1,1,1,1,1]; });
   s.consejo ??= [];
+  s.pieJec ??= true;
+  s.cursos.forEach(c=>{ c.pie ??= {n:0}; });
   s.cargas.forEach(c=>{ c.horas=+c.horas||0; c.horasCo=+c.horasCo||0; });
   return s;
 }
@@ -381,14 +410,14 @@ function ejemplo(){
   docentes.find(d=>d.id==="d12").bloqueos = [0,1,2,3,4,5,6,7].map(h=>"4-"+h); // no disponible el viernes
   const cursos=[], cargas=[];
   ["1° Básico","2° Básico","3° Básico","4° Básico","5° Básico","6° Básico","7° Básico","8° Básico"].forEach((n,i)=>{
-    const id="c"+(i+1); cursos.push({id,nombre:n,sala:"Sala "+(i+1)});
+    const id="c"+(i+1); cursos.push({id,nombre:n,sala:"Sala "+(i+1),pie:{n:[5,4,5,6,5,4,5,5][i]}});
     const add=(asig,horas,doc,sala=null,co=null,horasCo=0)=>cargas.push({id:uid(),cursoId:id,asig,horas,docenteId:doc,salaId:sala,coId:co,horasCo});
     if(i<4){ const j="d"+(i+1);
-      add("Lenguaje",8,j,null,"d13",2); add("Matemática",6,j,null,"d13",2); add("Historia",3,j); add("Ciencias Naturales",3,j);
+      add("Lenguaje",8,j,null,"d13",4); add("Matemática",6,j,null,"d13",4); add("Historia",3,j); add("Ciencias Naturales",3,j);
       add("Inglés",2,"d9"); add("Artes Visuales",2,j); add("Música",2,"d11","mus"); add("Ed. Física y Salud",4,"d10","gim");
       add("Tecnología",1,j); add("Orientación",1,j); add("Religión",2,"d12"); add("Taller de Lectura",4,j);
     } else {
-      add("Lenguaje",6,"d5",null,"d14",2); add("Matemática",6,"d6",null,"d14",2); add("Inglés",3,"d9"); add("Historia",4,"d8");
+      add("Lenguaje",6,"d5",null,"d14",4); add("Matemática",6,"d6",null,"d14",4); add("Inglés",3,"d9"); add("Historia",4,"d8");
       add("Ciencias Naturales",4,"d7","lab"); add("Artes Visuales",2,"d11"); add("Música",2,"d11","mus"); add("Ed. Física y Salud",4,"d10","gim");
       add("Tecnología",1,"d7","comp"); add("Orientación",1,"d8"); add("Religión",2,"d12");
       add(i<6?"Taller de Matemática":"Taller de Lenguaje",3,i<6?"d6":"d5");
@@ -641,7 +670,8 @@ function render(){
   $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===UI.tab));
   $$(".vista").forEach(v=>v.classList.toggle("on",v.id==="v-"+UI.tab));
   if(UI.tab==="horario") renderHorario();
-  if(UI.tab==="ley") renderLey();
+  if(UI.tab==="ley"){ const pie=UI.ley==="pie"; $("#leyDocentes").hidden=pie; $("#leyPIE").hidden=!pie;
+    $$("#segLey button").forEach(b=>b.classList.toggle("on",b.dataset.l===(UI.ley||"docentes"))); pie?renderPIE():renderLey(); }
   if(UI.tab==="datos") renderDatos();
   if(UI.tab==="exportar") $("#txtActual").textContent = tituloActual();
   renderMover();
@@ -848,8 +878,82 @@ function renderLey(){
     return `<div class="ley"><div class="fila1"><b>${esc(d.nombre)}</b><label class="contrato">Contrato<input type="text" inputmode="decimal" data-con="${d.id}" value="${String(d.contrato).replace(".",",")}"> h</label></div>
       <div class="barra"><i class="${ok?"":"mal"}" style="width:${Math.min(100,pct)}%"></i><u style="left:${S.ratio}%"></u></div>
       <div class="det"><span>Lectivas ${ped} h ped. = ${fmt1(cron)} h (${fmt1(pct)}%)</span><span class="estado ${ok?"ok":"mal"}">${ok?"Cumple":"Excede en "+(ped-mx)+" h"}</span></div>
-      <div class="det" style="margin-top:3px"><span>Máximo: ${mx} h pedagógicas</span><span>No lectivas ${fmt1(Math.max(0,100-pct))}% · ${plural(ventanasDe(d.id),"ventana")}</span></div></div>`;
+      <div class="det" style="margin-top:3px"><span>Máximo: ${mx} h pedagógicas</span><span>No lectivas ${fmt1(Math.max(0,100-pct))}% · ${plural(ventanasDe(d.id),"ventana")}</span></div>${horasCoDocente(d.id)?`<div class="det" style="margin-top:3px"><span>Incluye ${horasCoDocente(d.id)} h ped. de co-docencia PIE en aula común</span></div>`:""}</div>`;
   }).join("");
+}
+
+/* ---------- PIE · Decreto 170 (Lineamientos técnicos 2027) ---------- */
+const PIE_REGLA = { jec:{base:10, dif:8, asis:5.3}, sin:{base:7, dif:6, asis:3.3} };
+const reglaPIE = () => S.pieJec===false ? PIE_REGLA.sin : PIE_REGLA.jec;
+const fmtH = n => String(Math.round(n*10)/10).replace(".",",");
+/* Horas pedagógicas de co-docencia PIE de un curso: asignadas (en asignaturas) y ubicadas (en el horario) */
+function pieCurso(cu){
+  const r=reglaPIE(), n=Math.max(0,+(cu.pie?.n)||0), extra=Math.max(0,n-5);
+  let asign=0, ubic=0; const docs=new Set();
+  S.cargas.forEach(c=>{ if(c.cursoId===cu.id && c.coId){ const h=Math.min(c.horasCo||0,c.horas); if(h){ asign+=h; docs.add(c.coId); } } });
+  S.lecciones.forEach(L=>{ if(L.co && L.d!=null){ const c=cargaDe(L); if(c?.cursoId===cu.id && c.coId) ubic+=L.len; } });
+  const reqDif=r.dif+3*extra, baseCron=r.base+3*extra;
+  return { n, extra, reqDif, baseCron, asis:r.asis, asign, ubic, docs:[...docs], activo:n>0||asign>0, ok:asign>=reqDif, falta:Math.max(0,reqDif-asign) };
+}
+function horasCoDocente(t){ let n=0; S.cargas.forEach(c=>{ if(c.coId===t && c.coId!==c.docenteId) n+=Math.min(c.horasCo||0,c.horas); }); return n; }
+function renderPIE(){
+  const r=reglaPIE();
+  $("#selJEC").value = S.pieJec===false ? "0" : "1";
+  $("#pieTxtBase").textContent = r.base+" h cronológicas semanales";
+  $("#pieTxtDif").textContent = (S.pieJec===false?"4 h 30 min":"6 h")+" cronológicas ("+r.dif+" h pedagógicas)";
+  $("#pieTxtAsis").textContent = (S.pieJec===false?"2 h 30 min":"4 h")+" cronológicas ("+fmtH(r.asis)+" h pedagógicas)";
+  if(!S.cursos.length){ $("#listaPIE").innerHTML=`<div class="vacio">Agrega cursos en la pestaña Datos.</div>`; return; }
+  $("#listaPIE").innerHTML = S.cursos.map(cu=>{
+    const p=pieCurso(cu);
+    const campo=`<label class="contrato">Estudiantes PIE<input type="text" inputmode="numeric" data-pien="${cu.id}" value="${p.n}"></label>`;
+    if(!p.activo) return `<div class="ley"><div class="fila1"><b>${esc(cu.nombre)}</b>${campo}</div><div class="det" style="margin-top:6px"><span>Sin PIE. Escribe cuántos estudiantes tiene para calcular sus horas.</span></div></div>`;
+    const pct=p.reqDif?Math.min(100,p.asign/p.reqDif*100):0;
+    const resto=Math.max(0,p.baseCron-p.asign*0.75);
+    return `<div class="ley"><div class="fila1"><b>${esc(cu.nombre)}</b>${campo}</div>
+      <div class="barra"><i class="${p.ok?"":"mal"}" style="width:${pct}%"></i></div>
+      <div class="det"><span>Docente diferencial en aula: <b>${fmtH(p.asign)} de ${p.reqDif} h ped.</b></span><span class="estado ${p.ok?"ok":"mal"}">${p.ok?"Cumple":"Faltan "+fmtH(p.falta)+" h"}</span></div>
+      <div class="det" style="margin-top:3px"><span>Base del curso: ${fmtH(p.baseCron)} h cron.${p.extra?` (incluye +3 h por ${plural(p.extra,"estudiante")} sobre 5)`:""}</span><span>En el horario: ${fmtH(p.ubic)} h</span></div>
+      <div class="det" style="margin-top:3px"><span>${p.docs.length?"Co-docencia: "+esc(p.docs.map(nombreDoc).join(", ")):"Sin docente diferencial asignado"}</span></div>
+      <div class="det" style="margin-top:3px"><span>Resto de la base: ${fmtH(resto)} h cron., con asistentes (hasta ${fmtH(p.asis)} h ped.) o en aula de recursos</span></div>
+      <button class="btn lin full" style="margin-top:9px" onclick="asignarPIE('${cu.id}')">${p.asign?"Ajustar horas PIE":"Asignar horas PIE"}</button></div>`;
+  }).join("");
+}
+/* Reparte las horas del docente diferencial entre las asignaturas del curso (bloques de 2 h) */
+const PRIORIDAD_PIE = ["leng","matem","cienc","hist","ingl"];
+function propuestaPIE(lista, req){
+  const prio=c=>{ const a=c.asig.toLowerCase(); const i=PRIORIDAD_PIE.findIndex(k=>a.includes(k)); return i<0?99:i; };
+  const orden=lista.filter(c=>prio(c)<99).sort((a,b)=>prio(a)-prio(b));
+  const out={}; orden.forEach(c=>out[c.id]=0);
+  let falta=req, vuelta=true;
+  while(falta>0 && vuelta){ vuelta=false;
+    for(const c of orden){ if(falta<=0) break; const lib=c.horas-out[c.id]; if(lib<=0) continue; const t=Math.min(2,lib,falta); out[c.id]+=t; falta-=t; vuelta=true; } }
+  return out;
+}
+function asignarPIE(cursoId){
+  const cu=curso(cursoId), p=pieCurso(cu), lista=S.cargas.filter(c=>c.cursoId===cursoId);
+  const actual = p.docs[0] || S.docentes.find(d=>/navarro|silva|diferencial|pie/i.test(d.nombre))?.id || "";
+  const prop = p.asign ? Object.fromEntries(lista.map(c=>[c.id, c.coId?Math.min(c.horasCo||0,c.horas):0])) : propuestaPIE(lista,p.reqDif);
+  hoja("PIE · "+cu.nombre, `<div class="total" id="pTot"></div>
+    <label class="campo">Docente de educación diferencial<select class="in" id="pDoc">${optsDoc(actual,"Elige un docente")}</select></label>
+    <p class="nota" style="margin-top:0">Horas pedagógicas de co-docencia en cada asignatura. Mínimo del curso: <b>${p.reqDif} h</b>.</p>
+    ${lista.map(c=>`<div class="item" style="min-height:0;padding:8px 12px;margin-bottom:6px"><div class="t"><b>${esc(c.asig)}</b><span>${c.horas} h · ${esc(nombreDoc(c.docenteId))}</span></div>
+      <input class="in p-h" data-c="${c.id}" data-max="${c.horas}" type="text" inputmode="numeric" style="width:64px;margin:0;text-align:center" value="${prop[c.id]||0}"></div>`).join("")}
+    <button class="btn lin full" type="button" id="pAuto">Repartir automático (${p.reqDif} h)</button>`,
+    [{t:"Cancelar"},{t:"Guardar",cls:"pri",fn:ov=>{
+      const doc=$("#pDoc",ov).value; const tot=$$(".p-h",ov).reduce((a,i)=>a+(+i.value||0),0);
+      if(tot>0 && !doc){ toast("Elige el docente de educación diferencial"); return false; }
+      $$(".p-h",ov).forEach(i=>{ const c=porId(S.cargas,i.dataset.c), h=Math.max(0,Math.min(+i.dataset.max,Math.round(+i.value||0)));
+        if(h>0){ c.coId=doc; c.horasCo=h; } else if(c.coId){ c.coId=null; c.horasCo=0; } });
+      sincronizarLecciones(); guardar(); render();
+      const pend=S.lecciones.filter(L=>L.d==null).length;
+      toast(pend ? "Guardado. Usa 'Generar horario' para ubicar la co-docencia" : "Horas PIE guardadas");
+    }}],
+    ov=>{
+      const tot=()=>{ const t=$$(".p-h",ov).reduce((a,i)=>a+(+i.value||0),0), el=$("#pTot",ov);
+        el.textContent=`Co-docencia: ${t} de ${p.reqDif} h ped.${t>=p.reqDif?" ✓":" — faltan "+(p.reqDif-t)+" h"}`; el.className="total "+(t>=p.reqDif?"ok":"mal"); };
+      $$(".p-h",ov).forEach(i=>i.oninput=tot); tot();
+      $("#pAuto",ov).onclick=()=>{ const pr=propuestaPIE(lista,p.reqDif); $$(".p-h",ov).forEach(i=>i.value=pr[i.dataset.c]||0); tot(); };
+    });
 }
 
 /* ---------- Datos ---------- */
@@ -1133,12 +1237,23 @@ async function exportarExcel(){
   S.docentes.forEach(d=>{ const h=horasDocente(d.id), mx=maxPed(d.contrato); res.push([d.nombre,d.contrato,h,mx,h<=mx?"Cumple":"Excede",ventanasDe(d.id)]); });
   const ws=XLSX.utils.aoa_to_sheet(res); ws["!cols"]=[{wch:22},{wch:15},{wch:20},{wch:18},{wch:10},{wch:10}];
   XLSX.utils.book_append_sheet(wb,ws,nombreHoja("Resumen docentes"));
+  const pr=[[`PIE · Decreto 170 (Lineamientos técnicos 2027) · ${S.pieJec===false?"Sin JEC":"Con JEC"}`],[],["Curso","Estudiantes PIE","Base mínima (h cron.)","Docente diferencial requerido (h ped.)","Co-docencia asignada (h ped.)","En el horario (h ped.)","Docente(s) diferencial(es)","Estado"]];
+  S.cursos.forEach(cu=>{ const p=pieCurso(cu); if(!p.activo) return; pr.push([cu.nombre,p.n,p.baseCron,p.reqDif,p.asign,p.ubic,p.docs.map(nombreDoc).join(", "),p.ok?"Cumple":"Faltan "+p.falta+" h"]); });
+  const wsP=XLSX.utils.aoa_to_sheet(pr); wsP["!cols"]=[{wch:14},{wch:15},{wch:20},{wch:32},{wch:28},{wch:20},{wch:26},{wch:14}];
+  XLSX.utils.book_append_sheet(wb,wsP,nombreHoja("PIE por curso"));
   wb.Props={Title:`Horario ${S.anio}`, Author:S.colegio};
   const out=XLSX.write(wb,{bookType:"xlsx",type:"array"}); c.remove();
   entregar(new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), `Horario-${S.anio}.xlsx`);
 }
 
 /* ================= Eventos ================= */
+$("#segLey").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; UI.ley=b.dataset.l; render(); };
+$("#listaPIE").addEventListener("change",e=>{
+  const inp=e.target.closest("[data-pien]"); if(!inp) return;
+  const cu=curso(inp.dataset.pien), v=Math.round(+String(inp.value).replace(",",".")||0);
+  if(v<0 || v>45){ toast("Escribe un número de estudiantes válido"); inp.value=cu.pie?.n||0; return; }
+  cu.pie={...(cu.pie||{}), n:v}; guardar(); renderPIE();
+});
 $("#listaLey").addEventListener("change",e=>{
   const inp=e.target.closest("[data-con]"); if(!inp) return;
   const d=docente(inp.dataset.con); const v=Math.round((+String(inp.value).replace(",",".")||0)*2)/2;
