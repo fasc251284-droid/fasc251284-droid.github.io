@@ -6,95 +6,142 @@
 <title>Horarios · Colegio Juan Pablo II</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Horarios JP2">
-<meta name="theme-color" content="#1f7fb0">
+<meta name="theme-color" content="#14245c">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <style>
+@font-face{font-family:"Archivo"; src:url("archivo.woff2") format("woff2"); font-weight:100 900; font-stretch:62% 125%; font-display:swap}
 :root{
-  --bg:#f4f8fa; --surface:#fff; --surface-2:#edf4f8; --ink:#102b38; --soft:#536a7a; --line:#d5e2ea;
-  --azul:#1f7fb0; --azul-oscuro:#175f85; --azul-claro:#e4f0f8; --oro:#e0980f;
-  --ok:#1e8a5f; --ok-claro:#e6f6ee; --mal:#b8392e; --mal-claro:#fdecea;
-  --fila:46px; --nav:64px;
+  --bg:#edf1f9; --surface:#fff; --surface-2:#dbe3f3; --ink:#101a3a; --soft:#4d5878; --line:#d3dbec;
+  --marino:#14245c; --marino-2:#23377d; --azul:#2746c7; --azul-oscuro:#1c3496; --azul-claro:#e2e8fd; --celeste:#59c5f2; --oro:#ffc53d;
+  --ok:#0f7a50; --ok-claro:#dcf5e8; --mal:#c02a2a; --mal-claro:#fde6e4;
+  --fila:52px; --nav:78px;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0; background:var(--bg); color:var(--ink);
-  font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px); overflow-x:hidden}
-body.moviendo{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 150px)}
+  font:16px/1.38 "Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 14px); overflow-x:hidden}
+body.moviendo{padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 160px)}
 button,input,select{font:inherit; color:inherit}
 button{cursor:pointer}
+:focus-visible{outline:3px solid var(--celeste); outline-offset:2px}
 
 /* ---- Cabecera ---- */
-.top{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line); padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;
-  display:flex; align-items:center; gap:10px}
-.top img{width:36px; height:36px; object-fit:contain}
+.top{position:sticky; top:0; z-index:20; background:var(--marino); color:#fff;
+  padding:calc(env(safe-area-inset-top) + 10px) max(16px,calc((100vw - 1076px)/2)) 10px; display:flex; align-items:center; gap:11px}
+.top img{width:40px; height:40px; object-fit:contain; background:#fff; border-radius:11px; padding:2px}
 .top .tit{flex:1; min-width:0}
-.top .tit b{display:block; font-size:17px; letter-spacing:-.2px}
-.top .tit span{display:block; font-size:12.5px; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.chip-conf{border:0; border-radius:999px; padding:7px 11px; font-size:13px; font-weight:600;
-  background:var(--ok-claro); color:var(--ok); display:flex; align-items:center; gap:6px; white-space:nowrap; min-height:36px}
-.chip-conf i{width:8px; height:8px; border-radius:50%; background:currentColor; display:inline-block}
-.chip-conf.mal{background:var(--mal-claro); color:var(--mal)}
+.top .tit b{display:block; font-size:20px; line-height:1.1; font-weight:750; font-stretch:108%; letter-spacing:-.3px}
+.top .tit span{display:block; font-size:13px; color:#c3cdf0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.chip-conf{border:0; border-radius:10px; padding:7px 11px; font-size:14px; font-weight:650; font-stretch:88%;
+  background:#1f7d5c; color:#fff; display:flex; align-items:center; gap:7px; white-space:nowrap; min-height:44px}
+.chip-conf i{width:9px; height:9px; border-radius:50%; background:#8ff0c5; display:inline-block}
+.chip-conf.mal{background:var(--mal)} .chip-conf.mal i{background:#fff}
 
-main{max-width:1100px; margin:0 auto; padding:12px 12px 0}
+main{max-width:1100px; margin:0 auto; padding:14px 12px 0}
 .vista{display:none} .vista.on{display:block}
 
-/* ---- Controles ---- */
-.seg{display:flex; background:var(--surface-2); border-radius:12px; padding:3px; gap:3px}
-.seg button{flex:1; border:0; background:transparent; border-radius:9px; padding:9px 6px; font-size:15px; font-weight:600; color:var(--soft); min-height:40px}
-.seg button.on{background:var(--azul); color:#fff; box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.chips{display:flex; gap:7px; overflow-x:auto; padding:10px 2px 4px; scrollbar-width:none}
+/* ---- Selector de curso, docente o sala (sobre el azul de la cabecera) ---- */
+.banda{position:relative; isolation:isolate; margin:-14px -12px 14px; padding:6px 16px 16px; color:#fff}
+.banda::before{content:""; position:absolute; z-index:-1; inset:0; background:var(--marino)}
+.banda .seg{background:none; padding:0; gap:22px; border-radius:0}
+.banda .seg button{flex:0 0 auto; padding:9px 0 7px; border-radius:0; color:#c3cdf0; font-size:16px; border-bottom:3px solid transparent; min-height:44px}
+.banda .seg button.on{background:none; color:#fff; box-shadow:none; border-color:var(--oro)}
+.seg{display:flex; background:var(--surface-2); border-radius:13px; padding:4px; gap:4px}
+.seg button{flex:1; border:0; background:transparent; border-radius:10px; padding:9px 6px; font-size:15px; font-weight:650; color:var(--soft); min-height:42px}
+.seg button.on{background:var(--marino); color:#fff}
+.chips{display:flex; gap:7px; overflow-x:auto; scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:0 0 auto; border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 13px; font-size:14.5px; min-height:38px; white-space:nowrap}
-.chips button.on{background:var(--azul); border-color:var(--azul); color:#fff; font-weight:600}
-.chips.peq button{font-size:13px; padding:6px 11px; min-height:32px}
-.chips.peq button.on{background:var(--azul-claro); color:var(--azul-oscuro); border-color:#b8d6ea}
-.barra-acc{display:flex; gap:8px; align-items:center; margin:8px 0 6px}
-.btn{border:0; border-radius:12px; padding:11px 15px; font-weight:600; font-size:15px; min-height:44px;
-  background:var(--surface-2); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; gap:7px}
-.btn.pri{background:var(--azul); color:#fff}
-.btn.oro{background:var(--oro); color:#fff}
-.btn.mal{background:var(--mal-claro); color:var(--mal)}
-.btn.lin{background:#fff; border:1px solid var(--line)}
-.btn.full{width:100%}
-.btn svg{width:18px; height:18px}
-.resumen{font-size:13px; color:var(--soft); flex:1; text-align:right}
+.banda .chips{margin:12px -16px 0; padding:0 16px}
+.chips button{flex:0 0 auto; border:0; background:var(--marino-2); color:#e4e9fb; border-radius:12px; padding:8px 14px; font-size:15.5px; font-weight:600; min-height:46px; white-space:nowrap}
+.chips button.on{background:#fff; color:var(--marino); font-weight:750}
+/* Teclas de curso: todas a la vista, sin deslizar */
+.chips.teclas{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:6px}
+.chips.teclas button{padding:0; font-size:19px; font-weight:700; min-height:50px}
+.chips.teclas button.on{font-weight:850}
 
-/* ---- Grilla ---- */
-.tarjeta{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:10px; margin-bottom:12px}
-.cab-grilla{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:2px 4px 8px}
-.cab-grilla b{font-size:17px}
-.cab-grilla span{font-size:13px; color:var(--soft)}
-.grid{display:grid; grid-template-columns:40px repeat(5,minmax(0,1fr)); gap:3px; position:relative}
-.dia{font-size:12.5px; font-weight:700; color:var(--soft); text-align:center; align-self:center}
-.hora{font-size:10.5px; color:var(--soft); text-align:right; padding-right:3px; line-height:1.15; align-self:center; font-variant-numeric:tabular-nums}
-.pausa{grid-column:1 / -1; font-size:10.5px; color:var(--soft); text-align:center; background:repeating-linear-gradient(90deg,#eef3f6 0 6px,transparent 6px 10px);
-  border-radius:6px; line-height:16px; text-transform:uppercase; letter-spacing:.6px}
-.slot{border-radius:8px; background:#f6f9fb; border:1px dashed #e1eaf0; min-height:0}
-.slot.off{background:repeating-linear-gradient(135deg,#f1f4f6 0 5px,#e8edf0 5px 10px); border:0}
-.slot.dest-ok{background:var(--ok-claro); border:2px solid #7cc8a3}
-.slot.dest-mal{background:var(--mal-claro); border:2px dashed #e2a29b}
-.lec{border-radius:9px; padding:5px 5px 4px; font-size:11px; line-height:1.2; overflow:hidden; position:relative;
-  border:1px solid rgba(16,43,56,.08); display:flex; flex-direction:column; gap:1px; min-width:0; text-align:left; cursor:pointer}
-.lec b{font-size:11.5px; font-weight:700; overflow-wrap:anywhere; hyphens:auto}
-.lec span{color:#3d5361; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* ---- Título y herramientas del horario ---- */
+.barra-acc{display:flex; gap:14px; align-items:center; margin-bottom:14px}
+.btn{border:0; border-radius:13px; padding:11px 16px; font-weight:650; font-size:15.5px; min-height:46px;
+  background:var(--surface-2); color:var(--ink); display:inline-flex; align-items:center; justify-content:center; gap:8px}
+.btn:active,.lec:active,.item:active,.cl:active{transform:scale(.98)}
+.btn.pri{background:var(--azul); color:#fff}
+.btn.oro{background:var(--oro); color:var(--marino); font-weight:750}
+.btn.mal{background:var(--mal-claro); color:var(--mal)}
+.btn.lin{background:#fff; border:1.5px solid var(--line)}
+.btn.full{width:100%}
+.btn svg{width:19px; height:19px}
+.resumen{font-size:13.5px; color:var(--soft); flex:1; min-width:0}
+.resumen u{display:block; height:7px; border-radius:4px; background:#d2daee; margin-top:5px; overflow:hidden; text-decoration:none}
+.resumen u i{display:block; height:100%; background:var(--ok); border-radius:4px; transition:width .5s}
+.cab-grilla{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 10px}
+.cab-grilla b{display:block; font-size:27px; line-height:1.05; font-weight:800; font-stretch:106%; letter-spacing:-.7px}
+.cab-grilla span{font-size:14px; color:var(--soft)}
+.modo{flex:0 0 auto; width:176px}
+.modo button{min-height:40px; padding:6px 4px}
+.filtro{display:flex; gap:18px; margin:12px 2px 0; border-top:1px solid var(--line)}
+.filtro button{border:0; background:none; padding:10px 0; min-height:44px; font-size:14.5px; font-stretch:92%; color:var(--soft); white-space:nowrap}
+.filtro button.on{color:var(--azul); font-weight:700; box-shadow:inset 0 3px 0 -1px var(--azul)}
+
+/* ---- Semana ---- */
+.tarjeta{background:var(--surface); border-radius:18px; padding:14px; margin-bottom:14px}
+#tarjetaGrilla{background:none; padding:0; margin:0; border-radius:0}
+.grid{display:grid; grid-template-columns:33px repeat(5,minmax(0,1fr)); gap:4px 3px; position:relative; margin:0 -4px}
+.dia{font-size:14px; font-weight:650; color:var(--soft); text-align:center; align-self:center; padding:5px 0; border-radius:9px}
+.dia.hoy{background:var(--marino); color:#fff}
+.hora{font-size:12px; font-stretch:75%; color:var(--soft); text-align:right; padding:2px 3px 0 0; line-height:1.15; align-self:start; font-variant-numeric:tabular-nums}
+.hora b{display:block; color:var(--ink); font-weight:700}
+.pausa{grid-column:2 / -1; font-size:11.5px; font-stretch:90%; color:var(--soft); text-align:center; line-height:16px}
+.slot{border-radius:9px; background:#e3e9f5; min-height:0}
+.slot.off{background:repeating-linear-gradient(135deg,#e3e8f3 0 5px,#d9e0ee 5px 10px)}
+.slot.dest-ok{background:#b9ecd0; box-shadow:inset 0 0 0 2px #1f9d69; cursor:pointer}
+.slot.dest-mal{background:var(--mal-claro); box-shadow:inset 0 0 0 1.5px #dc8d86; cursor:pointer}
+.lec{border:0; border-radius:9px; padding:6px 3px 4px 6px; font-size:12px; font-stretch:70%; line-height:1.18; overflow:hidden; position:relative;
+  background:var(--c); color:var(--t); display:flex; flex-direction:column; justify-content:flex-start; gap:1px; min-width:0; text-align:left}
+.lec b{font-size:13px; font-stretch:62%; font-weight:750; overflow-wrap:break-word}
+.lec span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .lec.h1 b{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.lec .pie{font-size:9.5px; font-weight:700; color:#6d3db2; background:#f1eafb; border-radius:4px; padding:0 4px; align-self:flex-start; margin-top:1px}
-.lec .fija{position:absolute; top:3px; right:3px; width:12px; height:12px; color:var(--azul-oscuro)}
-.lec.con-choque{border:2px solid var(--mal); box-shadow:0 0 0 2px var(--mal-claro)}
-.lec.sel{outline:3px solid var(--azul); outline-offset:1px; z-index:2; transform:scale(1.02)}
-.lec.swap{outline:2px dashed var(--azul); outline-offset:1px}
-.lec.swap-mal{outline:2px dashed var(--mal); outline-offset:1px}
-.lec.tenue{opacity:.28}
-.pend{display:flex; gap:7px; flex-wrap:wrap; align-items:center; background:#fff8ea; border:1px solid #f1d9a6; border-radius:12px; padding:9px 10px; margin-bottom:10px; font-size:13.5px}
-.pend b{color:#8a5a00}
-.pend button{border:1px solid #e8c983; background:#fff; border-radius:999px; padding:6px 10px; font-size:13px; min-height:34px}
-.pend button.sel{background:var(--azul); color:#fff; border-color:var(--azul)}
-.vacio{padding:26px 14px; text-align:center; color:var(--soft)}
+.pie{font-style:normal; font-size:11px; font-weight:700; color:#fff; background:#6231b5; border-radius:5px; padding:1px 4px; align-self:flex-start; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px}
+.lec .fija{position:absolute; bottom:3px; right:3px; width:13px; height:13px}
+.lec.con-choque{box-shadow:inset 0 0 0 3px var(--mal)}
+.lec.sel{outline:3px solid var(--azul); outline-offset:1px; z-index:2}
+.lec.swap{outline:2.5px dashed var(--azul); outline-offset:-2px}
+.lec.swap-mal{outline:2.5px dashed var(--mal); outline-offset:-2px}
+.lec.tenue,.cl.tenue{opacity:.25}
+@keyframes encaja{from{opacity:0; transform:translateY(-16px) scale(.9)}}
+.armando .lec,.armando .cl{animation:encaja .38s cubic-bezier(.2,1.2,.4,1) backwards; animation-delay:calc(var(--n)*22ms)}
+
+/* ---- Día: línea de tiempo a escala real ---- */
+.dias-tira{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:12px}
+.dias-tira button{border:0; background:#fff; border-radius:12px; min-height:48px; font-size:15px; font-weight:650; color:var(--soft); line-height:1.1; padding:4px 0}
+.dias-tira button small{display:block; font-size:12px; font-weight:600; color:var(--azul)}
+.dias-tira button.on{background:var(--marino); color:#fff} .dias-tira button.on small{color:var(--oro)}
+.linea{position:relative; margin-left:46px; touch-action:pan-y}
+.linea .h{position:absolute; left:-46px; width:40px; text-align:right; font-size:13px; font-stretch:85%; font-weight:650; font-variant-numeric:tabular-nums; color:var(--soft)}
+.cl{position:absolute; border:0; border-radius:14px; background:var(--c); color:var(--t); padding:10px 14px; text-align:left; display:flex; flex-direction:column; gap:1px; overflow:hidden}
+.cl b{font-size:20px; line-height:1.12; font-weight:780; letter-spacing:-.3px; font-stretch:98%}
+.cl span{font-size:15px}
+.cl .abajo{margin-top:auto; display:flex; align-items:center; gap:8px; font-size:14px; font-variant-numeric:tabular-nums}
+.cl .pie{font-size:13px; padding:2px 7px; margin:0}
+.cl.baja{padding:6px 14px; flex-direction:row; flex-wrap:wrap; align-items:center; align-content:center; gap:0 9px} .cl.baja b{font-size:17px} .cl.baja .abajo{display:none}
+.cl.con-choque{box-shadow:inset 0 0 0 3px var(--mal)}
+.rec{position:absolute; left:0; right:0; display:flex; align-items:center; gap:10px; font-size:13px; color:var(--soft)}
+.rec::after{content:""; flex:1; height:1px; background:#c3cde3}
+.libre{position:absolute; left:0; right:0; border-radius:14px; border:1.5px dashed #b9c4de; display:flex; align-items:center; padding:0 14px; font-size:14.5px; color:var(--soft)}
+.ahora{position:absolute; left:-46px; width:56px; height:0; border-top:2px solid var(--mal); z-index:4; pointer-events:none}
+.ahora b{position:absolute; left:0; top:-12px; background:var(--mal); color:#fff; border-radius:7px; font-size:12.5px; font-stretch:85%; line-height:21px; width:42px; text-align:center; font-variant-numeric:tabular-nums}
+
+.pend{display:flex; gap:7px; flex-wrap:wrap; align-items:center; background:#fff1cc; border-radius:14px; padding:10px 12px; margin-bottom:12px; font-size:14px}
+.pend b{color:#6b4700}
+.pend button{border:0; background:#fff; border-radius:9px; padding:6px 11px; font-size:14px; font-weight:600; min-height:44px}
+.pend button.sel{background:var(--azul); color:#fff}
+.vacio{padding:30px 14px; text-align:center; color:var(--soft)}
 
 /* ---- Barra de mover ---- */
 .mover{position:fixed; left:0; right:0; bottom:calc(var(--nav) + env(safe-area-inset-bottom)); z-index:25; padding:8px 12px;
@@ -106,55 +153,60 @@ main{max-width:1100px; margin:0 auto; padding:12px 12px 0}
 .mover .acc .btn{flex:1; padding:9px 8px; font-size:14px}
 
 /* ---- Navegación inferior ---- */
-nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.97); backdrop-filter:blur(10px);
-  border-top:1px solid var(--line); display:flex; padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-nav.tabs button{flex:1; border:0; background:none; display:flex; flex-direction:column; align-items:center; gap:2px;
-  font-size:11.5px; color:var(--soft); padding:6px 2px; min-height:52px; font-weight:600}
-nav.tabs button svg{width:24px; height:24px}
-nav.tabs button.on{color:var(--azul)}
+nav.tabs{position:fixed; z-index:30; left:0; right:0; bottom:0; background:#fff; box-shadow:0 -1px 0 var(--line); display:flex; justify-content:center; gap:4px; padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1; max-width:170px; border:0; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  font-size:12.5px; font-stretch:92%; color:var(--soft); min-height:64px; font-weight:600}
+nav.tabs button svg{width:25px; height:25px; box-sizing:content-box; padding:4px 18px; border-radius:12px}
+nav.tabs button.on{color:var(--marino); font-weight:750}
+nav.tabs button.on svg{background:var(--marino); color:#fff}
 
 /* ---- Ley 20.903 ---- */
-.ley{padding:12px; border:1px solid var(--line); border-radius:14px; background:#fff; margin-bottom:10px}
+.ley{padding:14px; border-radius:18px; background:#fff; margin-bottom:10px}
+.balance{display:flex; align-items:center; gap:14px; background:var(--marino); color:#fff; border-radius:18px; padding:16px; margin-bottom:14px}
+.balance strong{font-size:38px; line-height:1; font-weight:820; letter-spacing:-1.5px; white-space:nowrap}
+.balance span{font-size:15px; line-height:1.3; color:#dbe2fa}
+.balance em{font-style:normal; display:block; color:var(--oro); font-weight:650}
 .ley .fila1{display:flex; justify-content:space-between; gap:8px; align-items:baseline}
-.ley .fila1 b{font-size:16px}
+.ley .fila1 b{font-size:18px; font-weight:720}
 .ley .fila1 span{font-size:13px; color:var(--soft)}
 .ley .fila1{align-items:center}
 .contrato{display:flex; align-items:center; gap:6px; font-size:13.5px; color:var(--soft); font-weight:600; white-space:nowrap}
 .contrato input{width:68px; min-height:40px; border:1px solid var(--line); border-radius:10px; padding:6px 8px; font-size:16px; text-align:center; background:#fff; color:var(--ink); font-weight:700}
-.barra{position:relative; height:12px; background:#eaf1f5; border-radius:999px; margin:9px 0 6px; overflow:visible}
-.barra i{position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:var(--azul)}
+.barra{position:relative; height:14px; background:#dfe5f3; border-radius:5px; margin:9px 0 6px; overflow:visible}
+.barra i{position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--azul)}
 .barra i.mal{background:var(--mal)}
 .barra u{position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--ink); border-radius:2px}
 .ley .det{display:flex; justify-content:space-between; font-size:13px; color:var(--soft); gap:8px; flex-wrap:wrap}
-.estado{font-size:12px; font-weight:700; border-radius:999px; padding:3px 9px}
+.estado{font-size:13px; font-weight:700; border-radius:7px; padding:3px 9px}
 .estado.ok{background:var(--ok-claro); color:var(--ok)} .estado.mal{background:var(--mal-claro); color:var(--mal)}
 .nota{font-size:13px; color:var(--soft); margin:4px 2px 12px}
 
 /* ---- Datos ---- */
-h2{font-size:18px; margin:6px 2px 10px}
-h3{font-size:15px; margin:0 0 8px}
-.lista{display:flex; flex-direction:column; gap:7px}
-.item{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 12px; min-height:52px; text-align:left; width:100%}
+h2{font-size:27px; line-height:1.08; font-weight:800; font-stretch:104%; letter-spacing:-.6px; margin:6px 2px 12px}
+h3{font-size:19px; font-weight:750; letter-spacing:-.2px; margin:0 0 10px}
+.lista{display:flex; flex-direction:column; gap:0}
+.lista .item + .item{border-top:1px solid var(--line)}
+.item{display:flex; align-items:center; gap:10px; background:#fff; border:0; border-radius:0; padding:12px 0; min-height:52px; text-align:left; width:100%}
 .item .t{flex:1; min-width:0}
-.item .t b{display:block; font-size:15.5px}
+.item .t b{display:block; font-size:16.5px; font-weight:680}
 .item .t span{display:block; font-size:13px; color:var(--soft)}
-.item .tag{font-size:12px; font-weight:700; border-radius:999px; padding:3px 8px; background:var(--surface-2); color:var(--soft); white-space:nowrap}
+.item .tag{font-size:13px; font-weight:700; border-radius:7px; padding:3px 8px; background:var(--surface-2); color:var(--soft); white-space:nowrap}
 .item .tag.mal{background:var(--mal-claro); color:var(--mal)} .item .tag.ok{background:var(--ok-claro); color:var(--ok)}
-.item svg{width:18px; height:18px; color:#9fb3bd; flex:0 0 auto}
+.item svg{width:18px; height:18px; color:#8290b3; flex:0 0 auto}
 .sec-cab{display:flex; justify-content:space-between; align-items:center; margin:2px 0 8px}
 .sec-cab h3{margin:0}
 .sec-cab .btn{padding:7px 12px; min-height:38px; font-size:14px}
 
 /* ---- Hojas (modales) ---- */
-.ov{position:fixed; inset:0; z-index:50; background:rgba(10,25,33,.45); display:flex; align-items:flex-end; justify-content:center; animation:fade .15s}
+.ov{position:fixed; inset:0; z-index:50; background:rgba(12,20,54,.6); display:flex; align-items:flex-end; justify-content:center; animation:fade .15s}
 @keyframes fade{from{opacity:0}}
-.sh{background:#fff; width:100%; max-width:640px; max-height:92vh; border-radius:20px 20px 0 0; display:flex; flex-direction:column;
+.sh{background:#fff; width:100%; max-width:640px; max-height:92vh; border-radius:24px 24px 0 0; display:flex; flex-direction:column;
   padding-bottom:env(safe-area-inset-bottom); animation:sube .2s ease-out}
 @keyframes sube{from{transform:translateY(40px)}}
 @media(min-width:700px){.ov{align-items:center}.sh{border-radius:20px}}
-.sh-h{display:flex; align-items:center; gap:8px; padding:14px 16px 10px; border-bottom:1px solid var(--line)}
-.sh-h b{flex:1; font-size:17px}
-.sh-h .x{border:0; background:var(--surface-2); border-radius:50%; width:36px; height:36px; font-size:22px; line-height:1}
+.sh-h{display:flex; align-items:center; gap:8px; padding:16px 16px 10px}
+.sh-h b{flex:1; font-size:21px; font-weight:780; letter-spacing:-.3px}
+.sh-h .x{border:0; background:var(--surface-2); border-radius:12px; width:44px; height:44px; font-size:24px; line-height:1}
 .sh-b{padding:14px 16px; overflow:auto; -webkit-overflow-scrolling:touch}
 .sh-f{display:flex; gap:8px; padding:10px 16px 14px; border-top:1px solid var(--line)}
 .sh-f .btn{flex:1}
@@ -177,18 +229,18 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .bloq button.fuera{background:#eef2f4; border-color:#eef2f4; color:#9fb1bc; pointer-events:none}
 .dias-doc{display:flex; gap:6px}
 details.mas{margin-top:8px; border-top:1px dashed var(--line); padding-top:6px}
-details.mas summary{font-weight:700; font-size:14px; color:var(--azul, #1f7fb0); cursor:pointer; padding:6px 0}
+details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:pointer; padding:6px 0}
 .juntos{display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:14px}
 .juntos label{display:flex; align-items:center; gap:6px; min-height:34px}
 .juntos input{width:20px; height:20px}
 .dias-doc button{flex:1; min-height:44px; border:1.5px solid var(--line); background:#fff; border-radius:10px; font-weight:700; font-size:14px; color:var(--soft)}
-.dias-doc button.on{background:var(--azul, #1f7fb0); border-color:var(--azul, #1f7fb0); color:#fff}
-.consejo{background:#fff3d6; border:1.5px dashed #e0a92c; color:#8a5d00; border-radius:8px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center; padding:4px; z-index:1}
+.dias-doc button.on{background:var(--azul); border-color:var(--azul); color:#fff}
+.consejo{background:#ffe7a8; color:#5e3f00; border-radius:9px; font-size:12px; font-stretch:76%; font-weight:700; display:flex; align-items:center; justify-content:center; text-align:center; padding:4px; z-index:1}
 .choque{background:var(--mal-claro); border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:14px; color:#7d241c}
 .choque b{display:block; margin-bottom:2px}
 .choque .btn{margin-top:8px; padding:6px 12px; min-height:36px; font-size:13.5px}
 .opc{display:flex; flex-direction:column; gap:10px}
-.opc .btn{justify-content:flex-start; text-align:left; padding:13px 14px}
+.opc .btn{flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; text-align:left; padding:13px 15px}
 .opc .btn small{display:block; font-weight:400; font-size:13px; opacity:.85}
 .jor{display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:6px; margin-bottom:6px; align-items:center}
 .jor .in{margin-top:0; padding:8px; font-size:16px}
@@ -202,10 +254,14 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul, #1f7fb0);
 @keyframes gira{to{transform:rotate(360deg)}}
 
 @media(min-width:760px){
-  :root{--fila:54px}
-  .grid{grid-template-columns:56px repeat(5,minmax(0,1fr)); gap:5px}
-  .lec{font-size:12.5px; padding:7px} .lec b{font-size:13px} .hora{font-size:12px} .dia{font-size:14px}
+  html,body{overflow-x:clip}
+  .banda::before{inset:0 -50vw}
+  :root{--fila:58px}
+  .grid{grid-template-columns:56px repeat(5,minmax(0,1fr)); gap:5px; margin:0}
+  .lec{font-size:14px; font-stretch:92%; padding:8px 9px} .lec b{font-size:15.5px; font-stretch:95%} .hora{font-size:14px; font-stretch:90%} .dia{font-size:15.5px}
+  .chips.teclas{grid-auto-columns:64px}
 }
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important; animation-delay:0s!important; transition:none!important}}
 </style>
 </head>
 <body>
@@ -219,35 +275,39 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul, #1f7fb0);
 <main>
   <!-- HORARIO -->
   <section class="vista on" id="v-horario">
-    <div class="seg" id="segVista">
-      <button data-v="curso" class="on">Por curso</button>
-      <button data-v="docente">Por docente</button>
-      <button data-v="sala">Por sala</button>
+    <div class="banda">
+      <div class="seg" id="segVista">
+        <button data-v="curso" class="on">Cursos</button>
+        <button data-v="docente">Docentes</button>
+        <button data-v="sala">Salas</button>
+      </div>
+      <div class="chips" id="chipsSel"></div>
     </div>
-    <div class="chips" id="chipsSel"></div>
-    <div class="chips peq" id="chipsRes">
-      <button data-r="todo" class="on">Vista completa</button>
+    <div id="pendientes"></div>
+    <div id="cabGrilla"></div>
+    <div class="tarjeta" id="tarjetaGrilla"></div>
+    <div class="filtro" id="chipsRes">
+      <button data-r="todo" class="on">Todas las clases</button>
       <button data-r="salas">Salas especiales</button>
       <button data-r="pie">Co-docencia PIE</button>
     </div>
+    <p class="nota" id="ayudaGrilla"></p>
     <div class="barra-acc">
       <button class="btn oro" onclick="abrirGenerar()">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Generar horario</button>
       <span class="resumen" id="resumen"></span>
     </div>
-    <div id="pendientes"></div>
-    <div class="tarjeta" id="tarjetaGrilla"></div>
-    <p class="nota" id="ayudaGrilla"></p>
   </section>
 
   <!-- LEY 20.903 -->
   <section class="vista" id="v-ley">
     <div class="seg" id="segLey" style="margin-bottom:12px">
-      <button data-l="docentes" class="on">Docentes · Ley 20.903</button>
+      <button data-l="docentes" class="on">Ley 20.903</button>
       <button data-l="pie">PIE por curso</button>
     </div>
     <div id="leyDocentes">
-    <h2>Ley 20.903 · Horas lectivas</h2>
+    <h2>Horas lectivas</h2>
+    <div class="balance" id="balLey"></div>
     <label class="campo">Proporción lectivas / no lectivas
       <select class="in" id="selRatio" onchange="S.ratio=+this.value; guardar(); render()">
         <option value="65">65 / 35 (general)</option>
@@ -258,7 +318,8 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul, #1f7fb0);
     <div id="listaLey"></div>
     </div>
     <div id="leyPIE" hidden>
-      <h2>PIE · Decreto 170</h2>
+      <h2>PIE, Decreto 170</h2>
+      <div class="balance" id="balPIE"></div>
       <p class="nota" style="margin-top:-4px">Según los Lineamientos técnicos del Mineduc (dic. 2026), que rigen desde 2027. El Decreto 170 no cambió: los lineamientos precisan cómo aplicarlo.</p>
       <label class="campo">Jornada del establecimiento
         <select class="in" id="selJEC" onchange="S.pieJec=this.value==='1'; guardar(); render()">
@@ -346,7 +407,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul, #1f7fb0);
 </nav>
 
 <script>
-const VERSION_APP = "1.5.0";
+const VERSION_APP = "2.0.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -368,7 +429,7 @@ const URL_JSPDF = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.j
 const URL_XLSX = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
 
 let S = null;
-const UI = { tab:"horario", vista:"curso", sel:{curso:null, docente:null, sala:null}, mover:null, resaltar:"todo" };
+const UI = { tab:"horario", vista:"curso", sel:{curso:null, docente:null, sala:null}, mover:null, resaltar:"todo", dia:null, modo:(()=>{ try{ return localStorage.getItem("horarios-jp2-modo")||"semana"; }catch(e){ return "semana"; } })() };
 
 /* ================= Utilidades ================= */
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -684,9 +745,13 @@ function tituloActual(){
 }
 
 /* ---------- Colores por asignatura ---------- */
-const PALETA = [["leng","#dcebfb"],["mate","#e8e2fb"],["hist","#fbe3e6"],["cien","#dff4e6"],["ingl","#fdf3cf"],["fís","#ffe6d2"],["fis","#ffe6d2"],
-  ["arte","#fde0f0"],["mús","#ece0fb"],["mus","#ece0fb"],["tecn","#d9f3f3"],["orien","#ebeff2"],["relig","#f3ead9"],["taller","#e1f5ec"],["consej","#ebeff2"]];
-const EXTRA = ["#e3f0d6","#f9e6d9","#dde7f5","#f6dff1","#e6e6f8","#d8eef0"];
+const PALETA = [["leng","#bcd3ff"],["mate","#d6c8ff"],["hist","#ffc9c4"],["cien","#b5ebc6"],["ingl","#ffe58f"],["fís","#ffcc9c"],["fis","#ffcc9c"],
+  ["arte","#ffc4e1"],["mús","#f0c3f7"],["mus","#f0c3f7"],["tecn","#aee9ec"],["orien","#d0d8e6"],["relig","#e6d6b0"],["taller","#cfeaa5"],["consej","#d0d8e6"]];
+const EXTRA = ["#cfeaa5","#ffd4bd","#c3dcf5","#f3cbe8","#d5d5fa","#b9e9dc"];
+/* Tinta del mismo tono que el fondo, siempre oscura para leerla al sol */
+function tinta(hex){ const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)); const m=(r+g+b)/3;
+  return "rgb("+[r,g,b].map(v=>Math.max(0,Math.min(110,Math.round(38+(v-m)*.75)))).join(",")+")"; }
+const tono = asig => { const c=color(asig); return `--c:${c};--t:${tinta(c)}`; };
 function color(asig){ const a=(asig||"").toLowerCase(); for(const [k,c] of PALETA) if(a.includes(k)) return c;
   let h=0; for(const ch of a) h=(h*31+ch.charCodeAt(0))>>>0; return EXTRA[h%EXTRA.length]; }
 
@@ -701,26 +766,33 @@ function renderHorario(){
   if(!ops.find(o=>o.id===UI.sel[UI.vista])) UI.sel[UI.vista]=ops[0]?.id||null;
   $$("#segVista button").forEach(b=>b.classList.toggle("on",b.dataset.v===UI.vista));
   $$("#chipsRes button").forEach(b=>b.classList.toggle("on",b.dataset.r===UI.resaltar));
-  $("#chipsSel").innerHTML = ops.map(o=>`<button data-id="${o.id}" class="${o.id===UI.sel[UI.vista]?"on":""}">${esc(o.t)}</button>`).join("");
+  const cortos = ops.map(o=>o.t.replace(/\s*B[áa]sico\s*/i,"").trim());
+  const teclas = UI.vista==="curso" && ops.length>2 && ops.length<=9 && cortos.every(t=>t.length<=3);
+  $("#chipsSel").classList.toggle("teclas",teclas);
+  $("#chipsSel").innerHTML = ops.map((o,i)=>`<button data-id="${o.id}" aria-label="${esc(o.t)}" class="${o.id===UI.sel[UI.vista]?"on":""}">${esc(teclas?cortos[i]:o.t)}</button>`).join("");
   const sel=UI.sel[UI.vista];
   const puestas=S.lecciones.filter(L=>L.d!=null).length, total=S.lecciones.length;
   const hP=S.lecciones.filter(L=>L.d!=null).reduce((a,L)=>a+L.len,0), hT=S.lecciones.reduce((a,L)=>a+L.len,0);
-  $("#resumen").textContent = total ? `${hP} de ${hT} h ubicadas` : "";
-  if(!sel){ $("#tarjetaGrilla").innerHTML=`<div class="vacio">${UI.vista==="sala"?"No hay salas especiales. Agrégalas en Datos.":"Aún no hay datos. Agrégalos en la pestaña Datos."}</div>`; $("#pendientes").innerHTML=""; $("#ayudaGrilla").textContent=""; return; }
+  $("#resumen").innerHTML = total ? `${hP} de ${hT} horas ubicadas<u><i style="width:${hP/hT*100}%"></i></u>` : "";
+  if(!sel){ $("#tarjetaGrilla").innerHTML=`<div class="vacio">${UI.vista==="sala"?"No hay salas especiales. Agrégalas en Datos.":"Aún no hay datos. Agrégalos en la pestaña Datos."}</div>`; $("#pendientes").innerHTML=""; $("#cabGrilla").innerHTML=""; $("#ayudaGrilla").textContent=""; return; }
 
   let lecs, titulo, sub;
   if(UI.vista==="curso"){ const c=curso(sel); lecs=S.lecciones.filter(L=>cursosDe(cargaDe(L)).includes(sel));
-    titulo=c.nombre; sub=`${c.sala||""} · ${lecs.reduce((a,L)=>a+L.len,0)} h`; }
+    titulo=c.nombre; sub=[c.sala, lecs.reduce((a,L)=>a+L.len,0)+" horas"].filter(Boolean).join(", "); }
   else if(UI.vista==="docente"){ lecs=S.lecciones.filter(L=>docentesDe(L).includes(sel));
-    const hrs=lecs.reduce((a,L)=>a+L.len,0); titulo="Prof. "+nombreDoc(sel); sub=`${hrs} h · ${plural(ventanasDe(sel),"ventana")}`; }
+    const hrs=lecs.reduce((a,L)=>a+L.len,0); titulo=nombreDoc(sel); sub=`${hrs} horas, ${plural(ventanasDe(sel),"ventana")}`; }
   else { lecs=S.lecciones.filter(L=>salasDe(cargaDe(L)).includes(sel)); titulo=sala(sel).nombre; sub=`${lecs.reduce((a,L)=>a+L.len,0)} h ocupadas`; }
 
   // Pendientes (solo en vista por curso)
   const pend=lecs.filter(L=>L.d==null);
   $("#pendientes").innerHTML = (UI.vista==="curso" && pend.length) ? `<div class="pend"><b>Sin ubicar:</b>${pend.map(L=>`<button data-pend="${L.id}" class="${UI.mover===L.id?"sel":""}">${esc(cargaDe(L).asig)} · ${L.len} h</button>`).join("")}</div>` : "";
 
-  $("#tarjetaGrilla").innerHTML = `<div class="cab-grilla"><b>${esc(titulo)}</b><span>${esc(sub)}</span></div>` + grillaHTML(lecs.filter(L=>L.d!=null));
-  $("#ayudaGrilla").textContent = UI.vista==="curso" ? "Toca una clase para moverla o fijarla. Te aviso antes si se produce un choque." : "Toca una clase para ver el detalle o ir a moverla en su curso.";
+  const dia = UI.modo==="dia" && !UI.mover, puestasV=lecs.filter(L=>L.d!=null);
+  $("#cabGrilla").innerHTML = `<div class="cab-grilla"><div><b>${esc(titulo)}</b><span>${esc(sub)}</span></div>
+    <div class="seg modo"><button data-m="dia" class="${dia?"on":""}">Día</button><button data-m="semana" class="${dia?"":"on"}">Semana</button></div></div>`;
+  $("#tarjetaGrilla").innerHTML = dia ? diaHTML(puestasV) : grillaHTML(puestasV);
+  if(dia) ponerAhora();
+  $("#ayudaGrilla").textContent = dia ? "Desliza a los lados para cambiar de día. Toca una clase para ver el detalle o moverla." : UI.vista==="curso" ? "Toca una clase para moverla o fijarla. Te aviso antes si se produce un choque." : "Toca una clase para ver el detalle o ir a moverla en su curso.";
 }
 function nombreClase(c){ return c.div?.asig ? `${c.asig} / ${c.div.asig}` : c.asig; }
 function cursosTexto(c){ return cursosDe(c).map(id=>curso(id)?.nombre).filter(Boolean).join(" + "); }
@@ -737,13 +809,47 @@ function abreviar(a){
   if(innerWidth>=760) return a;
   return a.replace(/ y Salud$/i,"").replace(/Ciencias Naturales/i,"Ciencias").replace(/Artes Visuales/i,"Artes").replace(/^Taller de /i,"Taller ");
 }
+/* ---------- Vista de día: las clases ocupan su duración real ---------- */
+const minutos = t => { const [h,m]=String(t||"0:0").split(":").map(Number); return h*60+m; };
+const diaHoy = () => { const n=new Date().getDay(); return n>=1 && n<=5 ? n-1 : -1; };
+const PX_MIN = 1.45;
+function diaHTML(lecs){
+  if(UI.dia==null) UI.dia=Math.max(0,diaHoy());
+  const d=UI.dia, H=S.horas, nH=H.length; if(!nH) return "";
+  const t0=minutos(H[0].ini), y=t=>Math.round((minutos(t)-t0)*PX_MIN), alto=y(H[nH-1].fin);
+  let html=`<div class="dias-tira">${DIAS_C.map((x,i)=>`<button data-dia="${i}" class="${i===d?"on":""}">${x}${i===diaHoy()?"<small>Hoy</small>":""}</button>`).join("")}</div><div class="linea" style="height:${alto}px">`;
+  tramos().forEach(t=>{ html+=`<div class="h" style="top:${y(t.ini)}px">${t.ini}</div>`; });
+  for(let h=0;h<nH-1;h++) if(H[h].pausa){ const a=y(H[h].fin), b=y(H[h+1].ini); html+=`<div class="rec" style="top:${a}px;height:${b-a}px">${esc(H[h].pausa)}, ${minutos(H[h+1].ini)-minutos(H[h].fin)} min</div>`; }
+  const deHoy=lecs.filter(L=>L.d===d && L.h<nH).sort((a,b)=>a.h-b.h), ocup=new Set();
+  deHoy.forEach(L=>{ for(let i=0;i<L.len;i++) ocup.add(L.h+i); });
+  (S.consejo||[]).filter(c=>c.d===d && c.h<nH).forEach(c=>{ const a=y(H[c.h].ini), b=y(H[Math.min(c.h+c.len,nH)-1].fin); for(let i=0;i<c.len;i++) ocup.add(c.h+i);
+    html+=`<div class="consejo" style="position:absolute;left:0;right:0;top:${a}px;height:${b-a}px;font-size:16px;font-stretch:100%">Consejo de profesores</div>`; });
+  const pri=Math.min(...deHoy.map(L=>L.h)), ult=Math.max(...deHoy.map(L=>L.h+L.len-1));
+  tramos().forEach(t=>{ for(let h=t.h;h<t.h+t.len;h++){ if(ocup.has(h)) continue; let f=h; while(f+1<t.h+t.len && !ocup.has(f+1)) f++;
+    const a=y(H[h].ini), b=y(H[f].fin), ven=UI.vista==="docente" && h>pri && f<ult;
+    html+=`<div class="libre" style="top:${a+2}px;height:${b-a-4}px">${activa(d,h)?(ven?"Ventana":"Libre"):"Sin clases"}</div>`; h=f; } });
+  const choca=new Set(); (UI.conf||[]).forEach(c=>c.ids.forEach(i=>choca.add(i)));
+  deHoy.forEach((L,n)=>{ const c=cargaDe(L), [a,b,s]=etiqueta(L), fin=H[Math.min(L.h+L.len,nH)-1].fin, y1=y(H[L.h].ini), al=y(fin)-y1;
+    const junt=deHoy.filter(M=>M.h<L.h+L.len && L.h<M.h+M.len), k=junt.length, pos=junt.indexOf(L);
+    let cls="cl"; if(al<100) cls+=" baja"; if(choca.has(L.id)) cls+=" con-choque";
+    if((UI.resaltar==="salas" && !salasDe(c).length) || (UI.resaltar==="pie" && !L.co)) cls+=" tenue";
+    html+=`<button class="${cls}" data-lec="${L.id}" style="${tono(c.asig)};--n:${n*3};top:${y1+1}px;height:${al-2}px;left:${pos/k*100}%;width:calc(${100/k}% - ${k>1?3:0}px)"><b>${esc(UI.vista==="curso"?nombreClase(c):a)}</b><span>${esc(b)}</span><span>${esc(s||"")}</span><span class="abajo">${H[L.h].ini} a ${fin}${L.co&&c.coId?`<em class="pie">PIE: ${esc(nombreDoc(c.coId))}</em>`:""}</span></button>`; });
+  if(d===diaHoy()) html+=`<div class="ahora" id="ahora" hidden><b></b></div>`;
+  return html+"</div>";
+}
+function ponerAhora(){ const el=$("#ahora"); if(!el) return; const n=new Date(), m=n.getHours()*60+n.getMinutes(), a=minutos(S.horas[0].ini), z=minutos(S.horas[S.horas.length-1].fin);
+  el.hidden = m<a || m>z; el.style.top=(m-a)*PX_MIN+"px"; el.firstElementChild.textContent=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"); }
+setInterval(ponerAhora,30000);
+document.addEventListener("visibilitychange",ponerAhora);
+function cambiarModo(m){ UI.modo=m; UI.mover=null; try{ localStorage.setItem("horarios-jp2-modo",m); }catch(e){} render(); }
+
 function grillaHTML(lecs){
   const nH=S.horas.length; let fila=2; const filaDe=[]; const plantilla=["auto"]; let pausas="";
   for(let h=0;h<nH;h++){ filaDe[h]=fila++; plantilla.push("var(--fila)");
     if(S.horas[h].pausa && h<nH-1){ pausas+=`<div class="pausa" style="grid-row:${fila}">${esc(S.horas[h].pausa)}</div>`; fila++; plantilla.push("16px"); } }
   let html=`<div class="grid" style="grid-template-rows:${plantilla.join(" ")}"><div></div>`;
-  DIAS_C.forEach((d,i)=>html+=`<div class="dia" style="grid-row:1;grid-column:${i+2}">${d}</div>`);
-  for(let h=0;h<nH;h++) html+=`<div class="hora" style="grid-row:${filaDe[h]};grid-column:1">${S.horas[h].ini}<br>${S.horas[h].fin}</div>`;
+  DIAS_C.forEach((d,i)=>html+=`<div class="dia${i===diaHoy()?" hoy":""}" style="grid-row:1;grid-column:${i+2}">${d}</div>`);
+  for(let h=0;h<nH;h++) html+=`<div class="hora" style="grid-row:${filaDe[h]};grid-column:1"><b>${S.horas[h].ini}</b>${S.horas[h].fin}</div>`;
   html+=pausas;
   // Estado de destinos al mover
   const L=UI.mover && UI.vista==="curso" ? porId(S.lecciones,UI.mover) : null;
@@ -768,10 +874,10 @@ function grillaHTML(lecs){
     if(L && M.id!==L.id){ const e=destinos[M.d+"-"+M.h]; if(e && e.tipo==="swap") cls+= e.choques.length?" swap-mal":" swap"; }
     if(UI.resaltar==="salas" && !c.salaId) cls+=" tenue";
     if(UI.resaltar==="pie" && !M.co) cls+=" tenue";
-    const pie = M.co && c.coId ? `<em class="pie">PIE · ${esc(nombreDoc(c.coId))}</em>` : "";
+    const pie = M.co && c.coId ? `<em class="pie">PIE ${esc(nombreDoc(c.coId).replace(/^[A-ZÁÉÍÓÚÑ]\.\s*/,""))}</em>` : "";
     const fija = M.fija ? `<svg class="fija" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>` : "";
     const corto = M.len===1; if(corto) cls+=" h1";
-    html+=`<button class="${cls}" data-lec="${M.id}" style="grid-row:${filaDe[M.h]} / span ${M.len};grid-column:${M.d+2};background:${color(c.asig)}">${fija}<b>${esc(a)}</b><span>${esc(b)}</span>${corto?"":`<span>${esc(s||"")}</span>`}${corto?"":pie}</button>`;
+    html+=`<button class="${cls}" data-lec="${M.id}" style="grid-row:${filaDe[M.h]} / span ${M.len};grid-column:${M.d+2};${tono(c.asig)};--n:${M.d*4+M.h}">${fija}<b>${esc(a)}</b><span>${esc(b)}</span>${corto?"":`<span>${esc(s||"")}</span>`}${corto?"":pie}</button>`;
   }
   return html+"</div>";
 }
@@ -829,7 +935,7 @@ function detalleLeccion(L){
     ["Sala",c.salaId?sala(c.salaId)?.nombre:curso(c.cursoId)?.sala],["Horario",rango(L.d,L.h,L.len)]];
   if(L.co && c.coId) filas.push(["Co-docencia PIE",nombreDoc(c.coId)]);
   hoja(c.asig, filas.map(([a,b])=>`<div class="item" style="min-height:0;padding:9px 12px"><div class="t"><span>${a}</span><b>${esc(b||"—")}</b></div></div>`).join("<div style='height:6px'></div>"),
-    [{t:"Cerrar"},{t:"Moverla en su curso",cls:"pri",fn:()=>{ UI.vista="curso"; UI.sel.curso=c.cursoId; UI.mover=L.id; render(); }}]);
+    [{t:"Cerrar"},{t:"Mover clase",cls:"pri",fn:()=>{ UI.vista="curso"; UI.sel.curso=c.cursoId; UI.mover=L.id; render(); }}]);
 }
 
 /* ---------- Generar ---------- */
@@ -845,6 +951,7 @@ function correrGenerador(modo){
   UI.mover=null;
   setTimeout(()=>{
     const r=generar(modo); c.remove(); render();
+    const g=$("#tarjetaGrilla"); g.classList.add("armando"); setTimeout(()=>g.classList.remove("armando"),1300);
     if(r.sin===0) toast("Listo: horario sin topones ✓");
     else hoja("Quedaron clases sin ubicar", `<p>${r.sin} bloque(s) no caben sin producir choques. Revisa en cada curso la franja <b>Sin ubicar</b>.</p>
       <p class="nota">Causas comunes: un docente con demasiadas horas o poca disponibilidad, una sala especial muy usada, o un curso con más horas que la jornada. Puedes ubicarlos a mano o ajustar los datos y volver a generar.</p>`,[{t:"Entendido",cls:"pri"}]);
@@ -861,7 +968,7 @@ function verConflictos(){
   const av=avisos();
   if(av.length) html+=`<h3 style="margin:16px 0 6px">Sugerencias (${av.length})</h3><p class="nota" style="margin-top:0">No son choques: son cosas que conviene mejorar. "Generar horario → Armar todo de nuevo" intenta corregirlas solo.</p>`+
     av.map((c,i)=>`<div class="choque" style="border-color:#f0d9a8; background:#fff8e8"><b style="color:#9a6a00">${esc(c.tipo)}</b>${esc(c.texto)}<br><button class="btn lin" data-a="${i}">Ver en el curso</button></div>`).join("");
-  const ir=c=>{ UI.tab="horario"; UI.vista="curso"; UI.sel.curso=c.cursoId; render(); };
+  const ir=c=>{ UI.tab="horario"; UI.modo="semana"; UI.vista="curso"; UI.sel.curso=c.cursoId; render(); };
   hoja("Conflictos", html, [{t:"Cerrar"}], ov=>{ $$("[data-i]",ov).forEach(b=>b.onclick=()=>{ ov.remove(); ir(conf[+b.dataset.i]); });
     $$("[data-a]",ov).forEach(b=>b.onclick=()=>{ ov.remove(); ir(av[+b.dataset.a]); }); });
 }
@@ -872,7 +979,9 @@ function horasDocente(t){ let n=0; S.cargas.forEach(c=>{ if(c.docenteId===t) n+=
 function maxPed(contrato){ return Math.floor(contrato*S.ratio/100/0.75 + 1e-9); }
 function renderLey(){
   $("#selRatio").value=String(S.ratio);
-  if(!S.docentes.length){ $("#listaLey").innerHTML=`<div class="vacio">Agrega docentes en la pestaña Datos.</div>`; return; }
+  if(!S.docentes.length){ $("#balLey").innerHTML="<span>Aún no hay docentes para revisar.</span>"; $("#listaLey").innerHTML=`<div class="vacio">Agrega docentes en la pestaña Datos.</div>`; return; }
+  const pasados=S.docentes.filter(d=>horasDocente(d.id)>maxPed(d.contrato));
+  $("#balLey").innerHTML=`<strong>${S.docentes.length-pasados.length} de ${S.docentes.length}</strong><span>docentes dentro del máximo legal${pasados.length?`<em>Revisar: ${esc(pasados.map(d=>d.nombre).join(", "))}</em>`:""}</span>`;
   $("#listaLey").innerHTML = S.docentes.map(d=>{
     const ped=horasDocente(d.id), cron=ped*0.75, pct=d.contrato?cron/d.contrato*100:0, mx=maxPed(d.contrato), ok=ped<=mx;
     return `<div class="ley"><div class="fila1"><b>${esc(d.nombre)}</b><label class="contrato">Contrato<input type="text" inputmode="decimal" data-con="${d.id}" value="${String(d.contrato).replace(".",",")}"> h</label></div>
@@ -902,7 +1011,9 @@ function renderPIE(){
   $("#pieTxtBase").textContent = r.base+" h cronológicas semanales";
   $("#pieTxtDif").textContent = (S.pieJec===false?"4 h 30 min":"6 h")+" cronológicas ("+r.dif+" h pedagógicas)";
   $("#pieTxtAsis").textContent = (S.pieJec===false?"2 h 30 min":"4 h")+" cronológicas ("+fmtH(r.asis)+" h pedagógicas)";
-  if(!S.cursos.length){ $("#listaPIE").innerHTML=`<div class="vacio">Agrega cursos en la pestaña Datos.</div>`; return; }
+  if(!S.cursos.length){ $("#balPIE").innerHTML="<span>Aún no hay cursos para revisar.</span>"; $("#listaPIE").innerHTML=`<div class="vacio">Agrega cursos en la pestaña Datos.</div>`; return; }
+  const cp=S.cursos.map(cu=>[cu,pieCurso(cu)]).filter(x=>x[1].activo), falt=cp.filter(x=>!x[1].ok);
+  $("#balPIE").innerHTML = cp.length ? `<strong>${cp.length-falt.length} de ${cp.length}</strong><span>cursos con las horas PIE mínimas${falt.length?`<em>Faltan horas: ${esc(falt.map(x=>x[0].nombre).join(", "))}</em>`:""}</span>` : `<span>Escribe cuántos estudiantes PIE tiene cada curso para calcular sus horas.</span>`;
   $("#listaPIE").innerHTML = S.cursos.map(cu=>{
     const p=pieCurso(cu);
     const campo=`<label class="contrato">Estudiantes PIE<input type="text" inputmode="numeric" data-pien="${cu.id}" value="${p.n}"></label>`;
@@ -1188,7 +1299,7 @@ async function exportarPDF(tipo){
     const yDe=[]; let y=top+cab;
     for(let h=0;h<nH;h++){ yDe[h]=y; y+=hH; if(S.horas[h].pausa && h<nH-1){ doc.setFillColor(238,243,246); doc.rect(m,y+.4,W-2*m,pauH-.8,"F");
       doc.setFontSize(6.5); doc.setTextColor(110,130,140); doc.text(S.horas[h].pausa.toUpperCase(), W/2, y+pauH/2+1.1, {align:"center"}); y+=pauH; } }
-    for(let d=0;d<5;d++){ const x=m+tW+d*colW; doc.setFillColor(31,127,176); doc.roundedRect(x+.5,top,colW-1,cab-1,1.2,1.2,"F"); doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.text(DIAS[d], x+colW/2, top+4.4, {align:"center"}); }
+    for(let d=0;d<5;d++){ const x=m+tW+d*colW; doc.setFillColor(20,36,92); doc.roundedRect(x+.5,top,colW-1,cab-1,1.2,1.2,"F"); doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.text(DIAS[d], x+colW/2, top+4.4, {align:"center"}); }
     for(let h=0;h<nH;h++){ doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(83,106,122);
       doc.text(`${S.horas[h].ini}`, m+tW-2, yDe[h]+hH/2-.6, {align:"right"}); doc.text(`${S.horas[h].fin}`, m+tW-2, yDe[h]+hH/2+2.8, {align:"right"});
       for(let d=0;d<5;d++){ const x=m+tW+d*colW; if(activa(d,h)){ doc.setDrawColor(222,232,238); doc.setFillColor(248,251,252); doc.roundedRect(x+.5,yDe[h]+.4,colW-1,hH-.8,1.2,1.2,"FD"); } } }
@@ -1265,10 +1376,16 @@ $("#segVista").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; U
 $("#chipsSel").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; UI.sel[UI.vista]=b.dataset.id; UI.mover=null; render(); };
 $("#chipsRes").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; UI.resaltar=b.dataset.r; render(); };
 $("#pendientes").onclick=e=>{ const b=e.target.closest("[data-pend]"); if(!b) return; UI.mover = UI.mover===b.dataset.pend ? null : b.dataset.pend; render(); };
+$("#cabGrilla").onclick=e=>{ const b=e.target.closest("[data-m]"); if(b) cambiarModo(b.dataset.m); };
+{ let x0=0,y0=0; const g=$("#tarjetaGrilla");
+  g.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  g.addEventListener("touchend",e=>{ if(UI.modo!=="dia" || UI.mover) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*2){ const n=UI.dia+(dx<0?1:-1); if(n>=0 && n<5){ UI.dia=n; render(); } } },{passive:true}); }
 $("#tarjetaGrilla").onclick=e=>{
+  const bd=e.target.closest("[data-dia]"); if(bd){ UI.dia=+bd.dataset.dia; render(); return; }
   const lec=e.target.closest("[data-lec]"), slot=e.target.closest(".slot");
   if(lec){ const id=lec.dataset.lec, L=porId(S.lecciones,id);
-    if(UI.vista!=="curso"){ detalleLeccion(L); return; }
+    if(UI.vista!=="curso" || (UI.modo==="dia" && !UI.mover)){ detalleLeccion(L); return; }
     if(UI.mover && UI.mover!==id){ intentarMover(L.d,L.h); return; }
     UI.mover = UI.mover===id ? null : id; render(); return; }
   if(slot && UI.mover){ intentarMover(+slot.dataset.d,+slot.dataset.h); }
