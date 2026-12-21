@@ -137,7 +137,7 @@ main{max-width:1100px; margin:0 auto; padding:14px 12px 0}
 .ahora{position:absolute; left:-46px; width:56px; height:0; border-top:2px solid var(--mal); z-index:4; pointer-events:none}
 .ahora b{position:absolute; left:0; top:-12px; background:var(--mal); color:#fff; border-radius:7px; font-size:12.5px; font-stretch:85%; line-height:21px; width:42px; text-align:center; font-variant-numeric:tabular-nums}
 
-.pend{display:flex; gap:7px; flex-wrap:wrap; align-items:center; background:#fff1cc; border-radius:14px; padding:10px 12px; margin-bottom:12px; font-size:14px}
+.pend{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-items:stretch; background:#fff1cc; border-radius:14px; padding:10px 12px; margin-bottom:12px; font-size:14px}
 .pend b{color:#6b4700}
 .pend button{border:0; background:#fff; border-radius:9px; padding:6px 11px; font-size:14px; font-weight:600; min-height:44px}
 .pend button.sel{background:var(--azul); color:#fff}
@@ -240,6 +240,19 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .bloq button.no{background:var(--mal-claro); border-color:#e8b3ad; color:var(--mal); font-weight:700}
 .bloq button:disabled{background:#eef2f4; border-color:#eef2f4}
 .bloq button.fuera{background:#eef2f4; border-color:#eef2f4; color:#9fb1bc; pointer-events:none}
+.pend b,.pf > p{grid-column:1 / -1}
+.pf > button:last-child:nth-child(odd),.asg-mas > button:last-child:nth-child(odd){grid-column:1 / -1}
+.pf.ya > button:last-child:nth-child(odd){grid-column:auto} .pf.ya > button:last-child:nth-child(even){grid-column:1 / -1}
+.pend > button:last-child:nth-child(even){grid-column:1 / -1}
+@media(min-width:760px){.pf,.asg-mas,.pend{grid-template-columns:repeat(4,minmax(0,1fr))} .pf > button:last-child,.asg-mas > button:last-child,.pend > button:last-child{grid-column:auto!important}}
+.anios{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.anios button{border:2px solid var(--line); background:#fff; border-radius:12px; min-height:52px; font-size:18px; font-weight:750}
+.anios button.on{background:var(--marino); border-color:var(--marino); color:#fff} .anios button.mas{border:2px dashed #9fb0dc; color:var(--azul); font-size:16px; font-weight:650}
+.anios > button:last-child:nth-child(odd){grid-column:1 / -1}
+.cambio{background:#f1f4fb; border-radius:14px; padding:12px 14px; margin-bottom:9px}
+.cambio .fila1{display:flex; justify-content:space-between; align-items:center; gap:8px} .cambio .fila1 b{font-size:17px}
+.pares{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; font-size:13px; color:var(--soft)} .pares b{display:block; font-size:16.5px; color:var(--ink)}
+.cambio ul{margin:8px 0 0; padding-left:18px; font-size:14.5px}
 .jor-dias{margin-top:8px}
 .jor-dias div{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); font-size:15px}
 .jor-dias b{width:86px; color:var(--ink)} .jor-dias span{flex:1} .jor-dias small{display:block; font-size:13px; color:#7a5200; font-weight:600}
@@ -255,7 +268,7 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .asg-c button{border:1.5px solid var(--line); background:#fff; border-radius:11px; min-height:50px; padding:3px 2px; font-size:16px; font-weight:700; line-height:1.15; min-width:0}
 .asg-c button small{display:block; font-size:11.5px; font-stretch:78%; font-weight:500; color:var(--soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .asg-c button.on{background:var(--marino); border-color:var(--marino); color:#fff} .asg-c button.on small{color:var(--oro)}
-.pf{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px}
+.pf{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:12px}
 .pf button{border:2px solid var(--line); background:#fff; border-radius:12px; padding:8px 14px; min-height:48px; font-size:16px; font-weight:650}
 .pf button.on{border-color:var(--marino); background:var(--marino); color:#fff}
 .pf button small{font-size:13px; font-weight:500; opacity:.8; margin-left:5px}
@@ -267,7 +280,7 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .pf-n label.campo{margin:0} .pf-n .btn{padding:11px 6px}
 .asg-c button.otro{background:var(--azul-claro); border-color:#b9c7f5}
 .asg-c button.otro small{color:var(--azul-oscuro); font-weight:650}
-.asg-mas{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px}
+.asg-mas{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px}
 .asg-mas button{border:1.5px solid var(--line); background:#fff; border-radius:11px; padding:7px 12px; min-height:44px; font-size:14.5px; font-weight:600}
 details.mas{margin-top:8px; border-top:1px dashed var(--line); padding-top:6px}
 details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:pointer; padding:6px 0}
@@ -386,6 +399,13 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
   <!-- DATOS -->
   <section class="vista" id="v-datos">
     <div class="tarjeta">
+      <h3>Año del horario</h3>
+      <div class="anios" id="listaAnios"></div>
+      <p class="nota" id="notaAnio" style="margin:10px 0 0"></p>
+      <button class="btn lin full" id="btnComparar" style="margin-top:10px" onclick="compararAnios()"></button>
+      <button class="btn mal full" id="btnBorrarAnio" style="margin-top:8px" onclick="borrarAnio()"></button>
+    </div>
+    <div class="tarjeta">
       <div class="sec-cab"><h3>Profesores por asignatura</h3><button class="btn lin" onclick="nuevaAsignatura()" style="white-space:nowrap">+ Otra</button></div>
       <p class="nota" style="margin:0 0 4px">Toca una asignatura para anotar quiénes la hacen y en qué cursos.</p>
       <div class="lista" id="listaAsigs"></div>
@@ -454,7 +474,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "2.4.0";
+const VERSION_APP = "2.5.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -510,6 +530,7 @@ function normalizar(o){
   /* Consejo de profesores con hora de reloj: puede ir después de clases */
   if(!s.reunionJP2){ s.reunion={d:1,ini:"16:30",fin:"18:00"}; s.reunionJP2=1; }
   delete s.consejo;
+  s.archivo ??= {};
   /* Ajuste único: baja de 2 a 1 hora y deja la clase en el mismo lugar del horario */
   if(!s.musica1h){ s.musica1h=1; s.cargas.forEach(c=>{ if(+c.horas===2 && esMusica(c.asig) && es5a8(s.cursos.find(x=>x.id===c.cursoId))){
     c.horas=1; c.horasCo=Math.min(+c.horasCo||0,1); const co=!!c.coId && c.horasCo>0; s.lecciones.filter(L=>L.cargaId===c.id).forEach((L,i)=>{ if(i===0){ L.len=1; L.co=co; } else L.cargaId=null; }); } });
@@ -604,7 +625,14 @@ function sincronizarLecciones(){
   for(const c of S.cargas){
     const quiero=unidades(c), tengo=por[c.id]||[];
     if(firma(quiero)===firma(tengo)) nuevas.push(...tengo);
-    else quiero.forEach(u=>nuevas.push({id:uid(),cargaId:c.id,len:u.len,co:u.co,d:null,h:null,fija:false}));
+    else {
+      /* Al subir o bajar horas se conservan las clases ya puestas y solo se agrega o quita la diferencia */
+      const libres=tengo.slice().sort((a,b)=>(b.fija?2:0)+(b.d!=null?1:0)-(a.fija?2:0)-(a.d!=null?1:0)), faltan=[];
+      const tomar=f=>{ const i=libres.findIndex(f); return i<0?null:libres.splice(i,1)[0]; };
+      quiero.forEach(u=>{ const L=tomar(L=>L.len===u.len && !!L.co===!!u.co); if(L) nuevas.push(L); else faltan.push(u); });
+      faltan.forEach(u=>{ const L=u.len===1 ? tomar(L=>L.len===2 && !!L.co===!!u.co) : null;
+        if(L){ L.len=1; nuevas.push(L); } else nuevas.push({id:uid(),cargaId:c.id,len:u.len,co:u.co,d:null,h:null,fija:false}); });
+    }
   }
   S.lecciones=nuevas;
 }
@@ -710,15 +738,21 @@ let LX={};
 function generar(modo){
   sincronizarLecciones();
   LX={}; S.lecciones.forEach(L=>LX[L.id]=L);
-  const quedan = S.lecciones.filter(L=>L.d!=null && (L.fija || modo==="completar") && cabe(L.d,L.h,L.len));
+  let quedan = S.lecciones.filter(L=>L.d!=null && (L.fija || modo==="completar") && cabe(L.d,L.h,L.len));
+  if(modo==="completar"){ // las que chocan (y no tienen candado) se sueltan para reubicarlas
+    const O=nuevaOcc(); quedan.sort((a,b)=>(b.fija?1:0)-(a.fija?1:0));
+    quedan = quedan.filter(L=>{ if(!L.fija && !libre(O,L,L.d,L.h)) return false; ocupar(O,L,L.d,L.h,L.id); return true; });
+  }
   const fijos = new Set(quedan.map(L=>L.id));
   const libres = S.lecciones.filter(L=>!fijos.has(L.id));
+  /* Al acomodar cambios, una clase puesta sin candado puede moverse solo si hace falta para que quepa otra */
+  const movibles = modo==="completar" ? quedan.filter(L=>!L.fija) : []; movibles.forEach(L=>fijos.delete(L.id));
   const carga={}; S.lecciones.forEach(L=>docentesDe(L).forEach(t=>carga[t]=(carga[t]||0)+L.len));
   const t0=performance.now(); let mejor=null, it=0;
   while(performance.now()-t0 < 3000 && it < 500){
     it++;
     const O=nuevaOcc(); quedan.forEach(L=>ocupar(O,L,L.d,L.h,L.id));
-    const pos=new Map();
+    const pos=new Map(movibles.map(L=>[L.id,[L.d,L.h]]));
     const orden = libres.map(L=>{ const c=cargaDe(L); let s=L.len*20+(c.salaId?8:0)+(L.co?10:0);
       docentesDe(L).forEach(t=>s+=carga[t]/2); return [s+Math.random()*8,L]; })
       .sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
@@ -726,11 +760,12 @@ function generar(modo){
     for(const L of orden){ const p=mejorPos(O,L); if(p){ ocupar(O,L,p[0],p[1],L.id); pos.set(L.id,p); } else sin.push(L); }
     for(let pasada=0; pasada<4 && sin.length; pasada++)
       for(let i=sin.length-1;i>=0;i--) if(reparar(O,sin[i],pos,fijos)) sin.splice(i,1);
-    const total = sin.length*1000 + costoGlobal(O,pos);
+    const total = sin.length*1000 + costoGlobal(O,pos) + movibles.filter(L=>{ const q=pos.get(L.id); return q[0]!==L.d || q[1]!==L.h; }).length*60;
     if(!mejor || total<mejor.total) mejor={total,pos:new Map(pos),sin:sin.length};
     if(mejor.sin===0 && mejor.total<40 && it>=60) break;
   }
   libres.forEach(L=>{ const p=mejor?.pos.get(L.id); if(p){ L.d=p[0]; L.h=p[1]; } else { L.d=null; L.h=null; } });
+  if(mejor) movibles.forEach(L=>{ const q=mejor.pos.get(L.id); L.d=q[0]; L.h=q[1]; });
   guardar();
   return { sin: mejor?mejor.sin:libres.length };
 }
@@ -1015,7 +1050,7 @@ function detalleLeccion(L){
 function abrirGenerar(){
   hoja("Generar horario", `<div class="opc">
     <button class="btn pri" data-m="rehacer">Armar todo de nuevo<small>Respeta solo las clases fijadas con candado.</small></button>
-    <button class="btn lin" data-m="completar">Completar lo que falta<small>Mantiene lo que ya está ubicado y agrega lo pendiente.</small></button></div>
+    <button class="btn lin" data-m="completar">Acomodar solo los cambios<small>Mantiene el horario, ubica lo pendiente y mueve lo que choque.</small></button></div>
     <p class="nota">Cuadra cursos, docentes, salas especiales y co-docencia PIE sin topones, respetando la disponibilidad de cada docente.</p>`, [],
     ov=>$$("[data-m]",ov).forEach(b=>b.onclick=()=>{ ov.remove(); correrGenerador(b.dataset.m); }));
 }
@@ -1162,6 +1197,11 @@ function asignarPIE(cursoId){
 const flecha=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg>`;
 function horasCurso(id){ return S.cargas.filter(c=>cursosDe(c).includes(id)).reduce((a,c)=>a+c.horas,0); }
 function renderDatos(){
+  const an=listaAnios(), ant=anioAnterior();
+  $("#listaAnios").innerHTML = an.map(a=>`<button type="button" class="${a===S.anio?"on":""}" aria-pressed="${a===S.anio}" onclick="cambiarAnio(${a})">${a}</button>`).join("")+`<button type="button" class="mas" onclick="nuevoAnio()">Preparar ${an[an.length-1]+1}</button>`;
+  $("#notaAnio").textContent = an.length>1 ? `Estás en ${S.anio}. Cada año guarda su propio horario, docentes y horas.` : `Cuando cambien las horas, prepara el año siguiente: ${S.anio} queda guardado tal como está.`;
+  $("#btnBorrarAnio").hidden=an.length<2; $("#btnBorrarAnio").textContent="Eliminar el horario "+S.anio;
+  $("#btnComparar").hidden=!ant; if(ant) $("#btnComparar").textContent=`Ver qué cambió desde ${ant}`;
   const tot=totalSlots();
   $("#listaCursos").innerHTML = S.cursos.length ? S.cursos.map(c=>{ const h=horasCurso(c.id), n=S.cargas.filter(x=>x.cursoId===c.id).length;
     return `<button class="item" onclick="editarCargas('${c.id}')"><div class="t"><b>${esc(c.nombre)}</b><span>${esc(c.sala||"")} · ${n} asignaturas</span></div><span class="tag ${h===tot?"ok":"mal"}">${h}/${tot} h</span>${flecha}</button>`; }).join("")
@@ -1195,6 +1235,43 @@ function optsDocAsig(sel,asig){
   const de=asig?S.docentes.filter(d=>asigsDe(d.id).some(a=>igual(a,asig))):[]; if(!de.length) return optsDoc(sel);
   const o=d=>`<option value="${d.id}" ${d.id===sel?"selected":""}>${esc(d.nombre)}</option>`, otros=S.docentes.filter(d=>!de.includes(d));
   return `<option value="">Sin docente</option><optgroup label="Enseñan ${esc(asig)}">${de.map(o).join("")}</optgroup>${otros.length?`<optgroup label="Otros docentes">${otros.map(o).join("")}</optgroup>`:""}`;
+}
+/* ---------- Años: cada uno guarda su propio horario, docentes, horas y jornada ---------- */
+const listaAnios = () => [...Object.keys(S.archivo||{}).map(Number), S.anio].sort((a,b)=>a-b);
+const anioAnterior = () => listaAnios().filter(a=>a<S.anio).pop();
+function fotoAnio(){ const o=JSON.parse(JSON.stringify(S)); delete o.archivo; delete o._editado; return o; }
+function ponerAnio(o,arch){ S=normalizar(o); S.archivo=arch; sincronizarLecciones(); UI.mover=null; UI.sel={curso:null,docente:null,sala:null}; guardar(); render(); }
+function cambiarAnio(a){ if(a===S.anio) return; const arch={...S.archivo,[S.anio]:fotoAnio()}, o=arch[a]; if(!o) return; delete arch[a]; ponerAnio(o,arch); toast("Horario "+a); }
+function nuevoAnio(){
+  const a=Math.max(...listaAnios())+1;
+  hoja("Preparar "+a, `<p style="margin-top:0">Se copia el horario ${S.anio} con sus cursos, docentes, horas y jornada. Lo que cambies en ${a} no modifica ${S.anio}.</p>
+    <div class="opc"><button class="btn pri" data-c="todo">Copiar también las clases puestas<small>Después ajustas solo lo que cambia.</small></button>
+    <button class="btn lin" data-c="datos">Copiar sin las clases puestas<small>Para armar el horario de nuevo.</small></button></div>`, [{t:"Cancelar"}],
+    ov=>$$("[data-c]",ov).forEach(b=>b.onclick=()=>{ const o=fotoAnio(); o.anio=a; if(b.dataset.c==="datos") o.lecciones.forEach(L=>{ L.d=null; L.h=null; L.fija=false; });
+      const arch={...S.archivo,[S.anio]:fotoAnio()}; ov.remove(); ponerAnio(o,arch); toast(`Listo: ahora trabajas en ${a}`); }));
+}
+function borrarAnio(){ const a=S.anio, arch={...S.archivo}, otro=Object.keys(arch).map(Number).sort((x,y)=>Math.abs(x-a)-Math.abs(y-a))[0]; if(!otro || !confirm(`¿Eliminar el horario ${a}? No se puede recuperar.`)) return; const o=arch[otro]; delete arch[otro]; ponerAnio(o,arch); toast(`Horario ${a} eliminado. Estás en ${otro}`); }
+/* Horas por docente y asignatura de un año cualquiera */
+function horasDe(o){ const m={}; o.docentes.forEach(d=>m[d.id]={id:d.id,nombre:d.nombre,contrato:+d.contrato||0,clases:0,asig:{}});
+  o.cargas.forEach(c=>{ const suma=(t,a,h)=>{ if(!m[t]||!h) return; m[t].clases+=h; m[t].asig[a]=(m[t].asig[a]||0)+h; };
+    suma(c.docenteId,c.asig,c.horas); if(c.coId && c.coId!==c.docenteId) suma(c.coId,"Co-docencia PIE",Math.min(+c.horasCo||0,c.horas));
+    const t2=c.div?.docenteId; if(t2 && t2!==c.docenteId && t2!==c.coId) suma(t2,c.div.asig||c.asig,c.horas); }); return Object.values(m); }
+function cambiosAnio(a){
+  const antes=horasDe(S.archivo[a]), hoy=horasDe(S), usados=new Set(), out=[];
+  hoy.forEach(d=>{ const p=antes.find(x=>x.id===d.id)||antes.find(x=>llave(x.nombre)===llave(d.nombre)); if(p) usados.add(p.id);
+    const det=[...new Set([...Object.keys(d.asig),...Object.keys(p?.asig||{})])].map(k=>[k,p?.asig[k]||0,d.asig[k]||0]).filter(x=>x[1]!==x[2]);
+    if(!p) out.push({nombre:d.nombre,tipo:"nuevo",antes:0,hoy:d.clases,c0:0,c1:d.contrato,det});
+    else if(det.length || p.contrato!==d.contrato) out.push({nombre:d.nombre,tipo:d.clases>p.clases?"sube":d.clases<p.clases?"baja":"igual",antes:p.clases,hoy:d.clases,c0:p.contrato,c1:d.contrato,det}); });
+  antes.filter(p=>!usados.has(p.id)).forEach(p=>out.push({nombre:p.nombre,tipo:"sale",antes:p.clases,hoy:0,c0:p.contrato,c1:0,det:[]}));
+  return out;
+}
+function compararAnios(){
+  const a=anioAnterior(); if(!a) return; const L=cambiosAnio(a), dif=x=>(x.hoy>x.antes?"+":"−")+plural(Math.abs(x.hoy-x.antes),"clase");
+  const et={nuevo:["ok","Nuevo"],sale:["mal","Ya no está"]};
+  hoja(`Cambios de ${a} a ${S.anio}`, L.length ? L.map(x=>`<div class="cambio"><div class="fila1"><b>${esc(x.nombre)}</b><span class="estado ${et[x.tipo]?et[x.tipo][0]:x.tipo==="baja"?"mal":"ok"}">${et[x.tipo]?et[x.tipo][1]:x.tipo==="igual"?"Mismas clases":dif(x)}</span></div>
+      <div class="pares"><div>Clases<b>${x.tipo==="nuevo"?fmtH(x.hoy):x.tipo==="sale"?fmtH(x.antes):fmtH(x.antes)+" a "+fmtH(x.hoy)}</b></div><div>Contrato<b>${x.tipo==="nuevo"?verH(x.c1):x.c0===x.c1||x.tipo==="sale"?verH(x.c0):verH(x.c0)+" a "+verH(x.c1)} h</b></div></div>
+      ${x.det.length && x.tipo!=="nuevo"?`<ul>${x.det.map(([k,p,q])=>`<li>${esc(k)}: ${!p?`${fmtH(q)} clases nuevas`:!q?`ya no la hace (tenía ${fmtH(p)})`:`de ${fmtH(p)} a ${fmtH(q)}`}</li>`).join("")}</ul>`:""}</div>`).join("")
+    : `<div class="vacio">Todos los docentes tienen las mismas horas que en ${a}.</div>`, [{t:"Cerrar"}]);
 }
 function crearCursosBasica(){ for(let i=1;i<=8;i++) S.cursos.push({id:uid(),nombre:i+"° Básico",sala:"Sala "+i,pie:{n:0}}); guardar(); render(); toast("Cursos creados"); }
 function nuevaAsignatura(){ const a=(prompt("Nombre de la asignatura o taller")||"").trim(); if(a) abrirAsignatura(a); }
@@ -1406,7 +1483,8 @@ function editarJornada(){
     [{t:"Cancelar"},{t:"Guardar",cls:"pri",fn:ov=>{
       const cd=$("#jConD",ov).value, ci=$("#jConI",ov).value, cf=$("#jConF",ov).value;
       if(cd!=="" && (!ci || !cf || cf<=ci)){ toast("Revisa la hora del consejo: debe terminar después de empezar"); return false; }
-      S.anio=+$("#jAnio",ov).value||S.anio; S.colegio=$("#jCol",ov).value.trim()||S.colegio;
+      const na=+$("#jAnio",ov).value||S.anio; if(na!==S.anio && S.archivo[na]){ toast(`Ya existe un horario ${na}. Cámbiate a él en Datos`); return false; }
+      S.anio=na; S.colegio=$("#jCol",ov).value.trim()||S.colegio;
       S.horas=$$(".jor",ov).map(r=>({ini:$(".j-ini",r).value,fin:$(".j-fin",r).value,pausa:$(".j-pau",r).value}));
       if(S.horas.length) S.horas[S.horas.length-1].pausa="";
       S.diaHoras=$$(".j-dia",ov).map(s=>Math.min(+s.value,S.horas.length));
@@ -1428,11 +1506,11 @@ function descargarRespaldo(){
 }
 function leerRespaldo(inp){
   const f=inp.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=()=>{ try{ const o=JSON.parse(r.result); if(!o.cursos||!o.horas) throw 0; S=normalizar(o); sincronizarLecciones(); guardar(); render(); toast("Respaldo cargado"); }
+  r.onload=()=>{ try{ const o=JSON.parse(r.result); if(!o.cursos||!o.horas) throw 0; const arch={...S.archivo,...(o.archivo||{})}; S=normalizar(o); delete arch[S.anio]; S.archivo=arch; sincronizarLecciones(); guardar(); render(); toast("Respaldo cargado"); }
     catch(e){ toast("Ese archivo no es un respaldo válido"); } inp.value=""; };
   r.readAsText(f);
 }
-function cargarEjemplo(){ if(!confirm("Esto reemplaza los datos actuales por el ejemplo. ¿Continuar?")) return; S=ejemplo(); generar("rehacer"); UI.mover=null; render(); toast("Ejemplo cargado"); }
+function cargarEjemplo(){ if(!confirm("Esto reemplaza los datos actuales por el ejemplo. ¿Continuar?")) return; const arch=S.archivo, an=S.anio; S=ejemplo(); S.archivo=arch; S.anio=an; generar("rehacer"); UI.mover=null; render(); toast("Ejemplo cargado"); }
 function empezarEnBlanco(){ if(!confirm("Se borrarán cursos, docentes, asignaturas y horario. ¿Continuar?")) return;
   S.cursos=[]; S.docentes=[]; S.cargas=[]; S.lecciones=[]; UI.mover=null; guardar(); render(); toast("Listo. Agrega tus cursos y docentes"); }
 
