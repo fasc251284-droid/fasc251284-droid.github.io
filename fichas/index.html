@@ -1317,7 +1317,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.40.4";
+const VERSION_APP = "2.40.5";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2490,11 +2490,11 @@ async function crearPDF(partes){
   }
   function puntos(n){ return {canvas: Array.from({length:n}, (_,k)=>({type:"ellipse", x:6 + k*9, y:5, r1:3, r2:3, color:CELESTE})), width:32, alignment:"right"}; }
   /* El encabezado del colegio va en TODAS las páginas (header de pdfmake); en el contenido queda solo la marca del nivel o «PAUTA» */
-  function encPagina(){
+  function encPagina(ancho){
     const cols = [];
     if(escudo) cols.push({image:escudo, width:40, height:40});
     cols.push({width:"*", margin:[escudo ? 4 : 0, 1, 0, 0], stack: lineasEnc(f).map(l=>({text:l, fontSize:8, lineHeight:1.08}))});
-    return {stack:[{columns:cols, columnGap:6}, {canvas:[{type:"line", x1:0, y1:0, x2:1000, y2:0, lineWidth:0.6, lineColor:"#c9d6df"}], margin:[0,6,0,0]}], margin:[40, 18, 40, 0]};
+    return {stack:[{columns:cols, columnGap:6}, {canvas:[{type:"line", x1:0, y1:0, x2:(ancho || 595) - 80, y2:0, lineWidth:0.6, lineColor:"#c9d6df"}], margin:[0,6,0,0]}], margin:[40, 18, 40, 0]};
   }
   function cab(marca){
     const der = marca === "PAUTA" ? {text:"PAUTA", color:CELESTE, fontSize:8, bold:true, width:40, alignment:"right"} : puntos(marca);
@@ -2674,7 +2674,7 @@ async function crearPDF(partes){
     bloque.forEach(x=>contenido.push(x));
   });
   const def = {
-    pageSize:papelPDF(), pageMargins:[40, 92, 40, 40], header: ()=> encPagina(),
+    pageSize:papelPDF(), pageMargins:[40, 92, 40, 40], header: (pag, total, tam)=> encPagina(tam && tam.width),
     info:{title:d.titulo, author:nombreProf(), creator:"Colegio Juan Pablo Segundo", producer:"Colegio Juan Pablo Segundo"},
     defaultStyle:{font:"Roboto", fontSize:11, lineHeight:1.15},
     content:contenido
