@@ -441,7 +441,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "2.3.4";
+const VERSION_APP = "2.3.5";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -489,8 +489,10 @@ function normalizar(o){
   const s = Object.assign(base, o||{});
   s.reglas = Object.assign({exigentesTemprano:true, menosVentanas:true, matLengManana:true, efNoAlmuerzo:true}, s.reglas||{});
   if(!s.jornadaJP2){
-    s.horas = JORNADA_JP2.map(h=>({...h})); s.diaHoras = [8,8,8,8,8]; s.jornadaJP2 = 1; s._jornadaNueva = true;
+    s.horas = JORNADA_JP2.map(h=>({...h})); s.diaHoras = [8,8,8,8,6]; s.jornadaJP2 = 1; s.viernesJP2 = 1; s._jornadaNueva = true;
   }
+  /* Viernes: clases hasta las 14:15, almuerzo y salida a las 14:45 */
+  if(!s.viernesJP2){ s.viernesJP2=1; if(s.diaHoras[4]===8 && s.horas[5]?.pausa==="Almuerzo"){ s.diaHoras[4]=6; s._jornadaNueva=true; } }
   s.docentes.forEach(d=>{ d.bloqueos ??= []; d.asigs ??= []; d.contrato = +d.contrato || 44; if(!Array.isArray(d.dias) || d.dias.length!==5) d.dias=[1,1,1,1,1]; });
   /* Consejo de profesores con hora de reloj: puede ir después de clases */
   if(!s.reunionJP2){ s.reunion={d:1,ini:"16:30",fin:"18:00"}; s.reunionJP2=1; }
@@ -524,10 +526,10 @@ function ejemplo(){
       add("Lenguaje",6,"d5",null,"d14",4); add("Matemática",6,"d6",null,"d14",4); add("Inglés",3,"d9"); add("Historia",4,"d8");
       add("Ciencias Naturales",4,"d7","lab"); add("Artes Visuales",2,"d11"); add("Música",1,"d11","mus"); add("Ed. Física y Salud",4,"d10","gim");
       add("Tecnología",1,"d7","comp"); add("Orientación",1,"d8"); add("Religión",2,"d12");
-      add(i<6?"Taller de Matemática":"Taller de Lenguaje",3,i<6?"d6":"d5");
+      add(i<6?"Taller de Matemática":"Taller de Lenguaje",4,i<6?"d6":"d5");
     }
   });
-  return normalizar({ horas, diaHoras:[8,8,8,8,8], jornadaJP2:1, salas, docentes, cursos, cargas, lecciones:[] });
+  return normalizar({ horas, diaHoras:[8,8,8,8,6], jornadaJP2:1, viernesJP2:1, salas, docentes, cursos, cargas, lecciones:[] });
 }
 
 /* ================= Accesos ================= */
@@ -551,6 +553,8 @@ const enConsejo = (d,h) => { const R=S.reunion, H=S.horas[h]; return !!R && !!H 
 const horasConsejo = () => S.reunion ? S.horas.map((_,h)=>h).filter(h=>enConsejo(S.reunion.d,h)) : [];
 /* Horas pedagógicas (45 min) del consejo: 16:30 a 18:00 son 2 */
 const pedConsejo = () => S.reunion ? Math.round((minutos(S.reunion.fin)-minutos(S.reunion.ini))/45*2)/2 : 0;
+/* Hora de salida: si después de la última clase viene el almuerzo, se sale al terminar el almuerzo */
+const salidaDia = d => { const n=S.diaHoras[d]||0, u=S.horas[n-1]; return !u ? "—" : u.pausa==="Almuerzo" && S.horas[n] ? S.horas[n].ini : u.fin; };
 const clasesDia = d => S.horas.filter((_,h)=>activa(d,h)).length;
 /* Horas del día para los docentes: clases más consejo */
 const totalDia = d => clasesDia(d) + (S.reunion?.d===d ? pedConsejo() : 0);
@@ -881,7 +885,7 @@ function diaHTML(lecs){
   const pri=Math.min(...deHoy.map(L=>L.h)), ult=Math.max(...deHoy.map(L=>L.h+L.len-1));
   tramos().forEach(t=>{ for(let h=t.h;h<t.h+t.len;h++){ if(ocup.has(h)) continue; let f=h; while(f+1<t.h+t.len && !ocup.has(f+1)) f++;
     const a=y(H[h].ini), b=y(H[f].fin), ven=UI.vista==="docente" && h>pri && f<ult;
-    html+=`<div class="libre" style="top:${a+2}px;height:${b-a-4}px">${activa(d,h)?(ven?"Ventana":"Libre"):"Sin clases"}</div>`; h=f; } });
+    html+=`<div class="libre" style="top:${a+2}px;height:${b-a-4}px">${activa(d,h)?(ven?"Ventana":"Libre"):h>=(S.diaHoras[d]||0) && S.diaHoras[d]?`Salida a las ${salidaDia(d)}`:"Sin clases"}</div>`; h=f; } });
   const choca=new Set(); (UI.conf||[]).forEach(c=>c.ids.forEach(i=>choca.add(i)));
   deHoy.forEach((L,n)=>{ const c=cargaDe(L), [a,b,s]=etiqueta(L), fin=H[Math.min(L.h+L.len,nH)-1].fin, y1=y(H[L.h].ini), al=y(fin)-y1;
     const junt=deHoy.filter(M=>M.h<L.h+L.len && L.h<M.h+M.len), k=junt.length, pos=junt.indexOf(L);
@@ -1140,7 +1144,7 @@ function renderDatos(){
     return `<button class="item" onclick="editarSala('${s.id}')"><div class="t"><b>${esc(s.nombre)}</b><span>${n} h a la semana</span></div>${flecha}</button>`; }).join("") || `<div class="vacio">Sin salas especiales.</div>`;
   const pc=pedConsejo();
   $("#resJornada").innerHTML = `<b style="color:var(--ink)">Año ${S.anio}: ${tot} horas de clases a la semana${pc?` y ${fmtH(pc)} de consejo, ${fmtH(tot+pc)} en total`:""}</b>
-    <div class="jor-dias">${DIAS.map((d,i)=>{ const con=S.reunion?.d===i, cl=clasesDia(i), fin=S.horas[S.diaHoras[i]-1]?.fin||"—"; return `<div><b>${d}</b><span>${S.horas[0]?.ini||""} a ${con && S.reunion.fin>fin ? S.reunion.fin : fin}${con?`<small>${cl} de clases + ${fmtH(pc)} de consejo (${S.reunion.ini} a ${S.reunion.fin})</small>`:""}</span><strong>${fmtH(totalDia(i))} h</strong></div>`; }).join("")}</div>`;
+    <div class="jor-dias">${DIAS.map((d,i)=>{ const con=S.reunion?.d===i, cl=clasesDia(i), fin=salidaDia(i), alm=fin!==S.horas[S.diaHoras[i]-1]?.fin && fin!=="—"; return `<div><b>${d}</b><span>${S.horas[0]?.ini||""} a ${con && S.reunion.fin>fin ? S.reunion.fin : fin}${con?`<small>${cl} de clases + ${fmtH(pc)} de consejo (${S.reunion.ini} a ${S.reunion.fin})</small>`:alm?`<small>Clases hasta las ${S.horas[S.diaHoras[i]-1].fin}, después almuerzo</small>`:""}</span><strong>${fmtH(totalDia(i))} h</strong></div>`; }).join("")}</div>`;
   $("#verApp").textContent = "Versión "+VERSION_APP;
   pintarNube();
 }
@@ -1352,7 +1356,7 @@ function editarJornada(){
     <h3>Horas pedagógicas</h3><p class="nota" style="margin-top:0">Inicio · término · qué viene después (recreo, almuerzo o la hora siguiente).</p>
     <div id="jHoras">${S.horas.map(filas).join("")}</div>
     <div class="dos"><button class="btn lin" type="button" id="jMas">+ Hora</button><button class="btn lin" type="button" id="jMenos">− Última hora</button></div>
-    <button class="btn lin" type="button" id="jColegio" style="width:100%; margin-top:8px">Usar jornada del colegio (9:00 a 16:15)</button>
+    <button class="btn lin" type="button" id="jColegio" style="width:100%; margin-top:8px">Usar jornada del colegio (9:00 a 16:15, viernes 14:45)</button>
     <h3 style="margin-top:14px">Horas de clases por día</h3><p class="nota" style="margin-top:0">Sin contar el consejo: esas horas se suman solas al día que corresponda.</p><div class="dos">${dias}</div>
     <h3 style="margin-top:14px">Consejo de profesores</h3>
     <p class="nota" style="margin-top:0">Si coincide con horas de clase, esas horas quedan libres para todos. Si es después de clases, aparece en el horario de los docentes.</p>
@@ -1384,7 +1388,7 @@ function editarJornada(){
       $("#jMas",ov).onclick=()=>{ const ult=$$(".jor",ov).pop(); const fin=ult?$(".j-fin",ult).value:"08:00"; const [hh,mm]=fin.split(":").map(Number); const t=hh*60+mm+45;
         $("#jHoras",ov).insertAdjacentHTML("beforeend",filas({ini:fin,fin:String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"),pausa:""})); };
       $("#jMenos",ov).onclick=()=>{ const f=$$(".jor",ov); if(f.length>1) f.pop().remove(); };
-      $("#jColegio",ov).onclick=()=>{ $("#jHoras",ov).innerHTML = JORNADA_JP2.map(filas).join(""); $$(".j-dia",ov).forEach(s=>{ s.innerHTML = Array.from({length:9},(_,n)=>`<option value="${n}" ${n===8?"selected":""}>${n} horas</option>`).join(""); }); toast("Jornada del colegio cargada: toca Guardar"); };
+      $("#jColegio",ov).onclick=()=>{ $("#jHoras",ov).innerHTML = JORNADA_JP2.map(filas).join(""); $$(".j-dia",ov).forEach((s,di)=>{ s.innerHTML = Array.from({length:9},(_,n)=>`<option value="${n}" ${n===(di===4?6:8)?"selected":""}>${n} horas</option>`).join(""); }); toast("Jornada del colegio cargada: toca Guardar"); };
     });
 }
 function descargarRespaldo(){
@@ -1580,13 +1584,22 @@ async function conectarNube(){
   return NUBE.sb;
 }
 function estadoNube(t){ NUBE.estado = t; const e=$("#nubeEstado"); if(e) e.textContent = t; }
+/* Tras un cambio de jornada reubica solo las clases que quedaron fuera. No marca el horario como "editado",
+   para no pisar una copia más nueva guardada en la nube desde otro equipo. */
+function acomodarJornada(){
+  if(!S._jornadaNueva) return; delete S._jornadaNueva; tocarCargas();
+  const e=S._editado; let sin=0;
+  if(S.lecciones.some(L=>L.d!=null && !cabe(L.d,L.h,L.len))) sin=generar("completar").sin;
+  S._editado=e; try{ localStorage.setItem(CLAVE,JSON.stringify(S)); }catch(x){}
+  setTimeout(()=>toast(sin ? `Viernes hasta las ${salidaDia(4)}. Quedaron ${sin} clases por ubicar: usa 'Generar horario'` : `Jornada actualizada: el viernes se sale a las ${salidaDia(4)}`, 4200), 600);
+}
 async function bajarNube(){
   if(!NUBE.user) return;
   const { data, error } = await NUBE.sb.from(SB_TABLA).select("contenido, actualizado").eq("user_id", NUBE.user.id).eq("curso_id", FILA_NUBE).maybeSingle();
   if(error){ estadoNube("No se pudo leer la nube: " + error.message); return; }
   const remoto = data?.contenido;
   if(remoto && (remoto._editado||0) > (S._editado||0)){
-    S = normalizar(remoto); delete S._jornadaNueva; localStorage.setItem(CLAVE, JSON.stringify(S)); sincronizarLecciones(); render();
+    S = normalizar(remoto); sincronizarLecciones(); acomodarJornada(); localStorage.setItem(CLAVE, JSON.stringify(S)); render();
     toast("Se cargó el horario guardado en tu cuenta ✓");
   } else if(!remoto || (S._editado||0) > (remoto._editado||0)) await subirNube();
   estadoNube("✓ Guardado en tu cuenta · " + new Date().toLocaleTimeString("es-CL",{hour:"2-digit", minute:"2-digit"}));
@@ -1621,12 +1634,7 @@ function pintarNube(){
 /* ================= Inicio ================= */
 if(!cargar()){ S=ejemplo(); generar("rehacer"); }
 sincronizarLecciones();
-if(S._jornadaNueva){
-  delete S._jornadaNueva; tocarCargas();
-  const fuera = S.lecciones.filter(L=>L.d!=null && !cabe(L.d,L.h,L.len)).length;
-  if(fuera) generar("completar"); else guardar();
-  setTimeout(()=>toast("Jornada del colegio aplicada: 9:00 a 16:15"), 600);
-}
+acomodarJornada();
 render();
 if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) {
   /* Al llegar una versión nueva, la app se recarga sola (si no hay una ventana abierta ni una clase moviéndose) */
