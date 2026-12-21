@@ -69,12 +69,19 @@ body:has(.nav button.on[data-v=herr]){--sec:#16805a; --sec2:#0f6345; --secl:#e0f
 body:has(.nav button.on[data-v=guias]){--sec:#c03a6b; --sec2:#9a2a53; --secl:#fce6ee}
 body:has(.nav button.on[data-v=ajustes]){--sec:#6b4cc0; --sec2:#523799; --secl:#ede8fb}
 .top{transition:background .2s}
-/* plantillas en tres familias: enseñar, leer y organizar, evaluar */
-.pl{background:#1778b5!important}
-.pl[data-id=lectura],.pl[data-id=organizador],.pl[data-id=registro]{background:#16805a!important}
-.pl[data-id=prueba],.pl[data-id=evaluacion],.pl[data-id=ensayo],.pl[data-id=diagnostica],.pl[data-id=pendiente]{background:#c2491d!important}
-.pl.on{background:#ffc83d!important; outline:0!important; box-shadow:0 0 0 3px #14293a!important}
-.pl.on b,.pl.on small,.pl.on .mos{color:#14293a!important}
+/* cada plantilla con su color; la elegida lleva borde y ✓ */
+.pl[data-id=guia]{background:#1778b5!important}
+.pl[data-id=ficha]{background:#4a5bc7!important}
+.pl[data-id=lectura]{background:#8347b8!important}
+.pl[data-id=organizador]{background:#16805a!important}
+.pl[data-id=evaluacion]{background:#c2491d!important}
+.pl[data-id=ensayo]{background:#9a6200!important}
+.pl[data-id=diagnostica]{background:#0b7c86!important}
+.pl[data-id=pendiente]{background:#bf3565!important}
+.pl[data-id=registro]{background:#547a14!important}
+#plantillas .pl.on{box-shadow:0 0 0 3px #fff,0 0 0 6px #14293a!important}
+#plantillas .pl.on b,#plantillas .pl.on small,#plantillas .pl.on .mos{color:#fff!important}
+#plantillas .pl.on::after{content:"✓"!important; display:grid!important; place-items:center; position:absolute!important; inset:auto!important; right:7px!important; top:7px!important; width:20px!important; height:20px!important; border-radius:50%; background:#fff!important; color:#14293a; font-size:13px; font-weight:900}
 /* botones con el color de la sección */
 .btn.pri,.btn.t-ia,.btn.t-ok{background:var(--sec)!important; color:#fff!important; box-shadow:none!important}
 .btn.sec:not(.t-ia):not(.t-nav),.btn.sec.t-add,.btn.pri.t-add{background:var(--secl)!important; color:var(--sec2)!important; border:1.5px solid color-mix(in srgb,var(--sec) 28%,#fff)!important}
