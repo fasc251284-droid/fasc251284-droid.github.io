@@ -1317,7 +1317,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.40.1";
+const VERSION_APP = "2.40.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2489,13 +2489,16 @@ async function crearPDF(partes){
     return n;
   }
   function puntos(n){ return {canvas: Array.from({length:n}, (_,k)=>({type:"ellipse", x:6 + k*9, y:5, r1:3, r2:3, color:CELESTE})), width:32, alignment:"right"}; }
-  function cab(marca){
-    const der = marca === "PAUTA" ? {text:"PAUTA", color:CELESTE, fontSize:8, bold:true, width:40, alignment:"right"} : puntos(marca);
+  /* El encabezado del colegio va en TODAS las páginas (header de pdfmake); en el contenido queda solo la marca del nivel o «PAUTA» */
+  function encPagina(){
     const cols = [];
     if(escudo) cols.push({image:escudo, width:40, height:40});
     cols.push({width:"*", margin:[escudo ? 4 : 0, 1, 0, 0], stack: lineasEnc(f).map(l=>({text:l, fontSize:8, lineHeight:1.08}))});
-    cols.push(der);
-    return {columns:cols, columnGap:6, margin:[0,0,0,8], _fijo:true};
+    return {columns:cols, columnGap:6, margin:[40, 18, 40, 0]};
+  }
+  function cab(marca){
+    const der = marca === "PAUTA" ? {text:"PAUTA", color:CELESTE, fontSize:8, bold:true, width:40, alignment:"right"} : puntos(marca);
+    return {columns:[{text:"", width:"*"}, der], margin:[0,-4,0,4], _fijo:true};
   }
   const titulo = (t)=>({text:t, fontSize:17, bold:true, color:AZUL, alignment:"center", margin:[0,0,0,8]});
   function campos(esPrueba, total){
@@ -2671,7 +2674,7 @@ async function crearPDF(partes){
     bloque.forEach(x=>contenido.push(x));
   });
   const def = {
-    pageSize:papelPDF(), pageMargins:[40, 34, 40, 40],
+    pageSize:papelPDF(), pageMargins:[40, 70, 40, 40], header: ()=> encPagina(),
     info:{title:d.titulo, author:nombreProf(), creator:"Colegio Juan Pablo Segundo", producer:"Colegio Juan Pablo Segundo"},
     defaultStyle:{font:"Roboto", fontSize:11, lineHeight:1.15},
     content:contenido
@@ -2708,7 +2711,7 @@ async function crearWord(partes){
   const bordes = {top:borde, bottom:borde, left:borde, right:borde};
   const ANCHO = 10080; // ancho útil en twips (carta con márgenes de 1080)
 
-  function cab(extra){
+  function cabTabla(extra){
     const celdas = [];
     const anchos = [];
     if(escudo){ anchos.push(1000); celdas.push(new D.TableCell({borders:sinBorde, width:{size:1000, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
@@ -2723,6 +2726,8 @@ async function crearWord(partes){
       borders:{top:NO, left:NO, right:NO, bottom:NO, insideHorizontal:NO, insideVertical:NO}}),
       P(T(""), {spacing:{after:60}})];
   }
+  /* En el Word el encabezado del colegio va en el encabezado de página (se repite en todas las hojas); en el cuerpo queda solo la marca */
+  const cab = (extra)=> extra ? [P(T(extra, {size:18, color:"1F7FB0"}), {alignment:D.AlignmentType.RIGHT, spacing:{after:40}})] : [];
   const titulo = (t)=> P(T(t, {bold:true, size:34, color:AZUL}), {alignment:D.AlignmentType.CENTER, spacing:{before:80, after:160}});
   const NADA = {style:D.BorderStyle.NONE, size:0, color:"FFFFFF"};
   const lineas = (n)=> [new D.Table({width:{size:ANCHO-360, type:D.WidthType.DXA}, columnWidths:[ANCHO-360], layout:D.TableLayoutType.FIXED, indent:{size:360, type:D.WidthType.DXA},
@@ -2754,7 +2759,7 @@ async function crearWord(partes){
     nv.secciones.forEach((s, si)=>{
       const o = inicioNum(f, nv, si);
       out.push(P([T(`${ROM[si]||si+1}. ${tituloSec(s)}`, {bold:true, color:AZUL, size:23}), T(s.puntaje ? `   (${s.puntaje} pts)` : "", {size:20, color:"555555"})], {spacing:{before:240, after:80}, keepNext:true}));
-      if(s.consigna) out.push(P(T(s.consigna, {size:21, color:"333333"}), {keepNext:true}));
+      if(s.consigna) out.push(P(runsNeg(s.consigna).map(r=> typeof r === "string" ? T(r, {size:21, color:"333333"}) : T(r.text, {size:21, color:"333333", bold:true})), {keepNext:true}));
       switch(s.tipo){
         case "texto": s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).forEach(x=> out.push(P(T(x), {alignment:D.AlignmentType.JUSTIFIED, spacing:{after:120}}))); break;
         case "seleccion": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); it.opciones.forEach((op,k)=> out.push(P(T(sim ? `${LETM[k]}.   ${op}` : `${LET[k]}) ${op}`), {indent:{left:500}, spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
@@ -2835,7 +2840,8 @@ async function crearWord(partes){
     return out;
   }
   const secciones = partes.map(pt=>({
-    properties:{page:{size:papelWord(), margin:{top:900, bottom:900, left:1080, right:1080}}},
+    properties:{page:{size:papelWord(), margin:{top:1750, bottom:900, left:1080, right:1080, header:420}}},
+    headers:{default: new D.Header({children: (kL = 1, cabTabla(""))})},
     children: pt === "pauta" ? bloquePauta() : pt === "ticket" ? bloqueTicket() : bloqueHoja(pt)
   }));
   const doc = new D.Document({creator:"", lastModifiedBy:"", title:d.titulo, description:"", styles:{default:{document:{run:{font:FUENTE, size:22}}}}, sections:secciones});
