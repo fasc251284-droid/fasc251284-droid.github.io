@@ -1355,7 +1355,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <script>
 "use strict";
-const VERSION_APP = "2.42.0";
+const VERSION_APP = "2.42.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3645,7 +3645,7 @@ HERR.plano = (c)=>{
     };
     $("#plPdf").onclick = async ()=>{
       const body = []; for(let f=0; f<p.filas; f++) body.push(p.puestos.slice(f*p.cols, (f+1)*p.cols).map(n=>({text:n||"", alignment:"center", fontSize:9.5, margin:[0,12,0,12], fillColor:n?"#eef5fa":"#ffffff"})));
-      await hacerPDF({pageOrientation:"landscape", content:[await cabPDF("", nombreCurso(K.curso)), {text:`Plano de sala · ${nombreCurso(K.curso)}`, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,8]},
+      await pdfDoc("", nombreCurso(K.curso), {pageOrientation:"landscape", content:[{text:`Plano de sala · ${nombreCurso(K.curso)}`, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,8]},
         {table:{widths:["*"], body:[[{text:"PIZARRA", bold:true, color:"#fff", fillColor:"#1f5f45", alignment:"center"}]]}, layout:"noBorders", margin:[0,0,0,10]},
         {table:{widths:Array(p.cols).fill("*"), body}, layout:{hLineWidth:()=>4, vLineWidth:()=>4, hLineColor:()=>"#fff", vLineColor:()=>"#fff", fillColor:()=>"#eef5fa", paddingLeft:()=>3, paddingRight:()=>3}}]}, `Plano de sala ${nombreCurso(K.curso)}`);
     };
@@ -4808,7 +4808,7 @@ Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente $
       const body = [["N°","Estudiante","Puntaje","Nota"].map(t=>({text:t, bold:true}))].concat(filas.map(([n,r],i)=>{ const p = puntajePrueba(pr, r.r), no = notaEscala(p, maxPr(pr), pr.exig, 1); return [String(i+1), n, `${p}/${maxPr(pr)}`, {text:fmt1(no), bold:true, color: no < 4 ? "#b3261e" : "#1e6b49"}]; }));
       const pct = Array.from({length:pr.n}, (_,i)=> Math.round(filas.filter(([,r])=> r.r[i] === pr.pauta[i]).length * 100 / filas.length));
       const notas = filas.map(([,r])=> notaEscala(puntajePrueba(pr, r.r), maxPr(pr), pr.exig, 1)), prom = notas.reduce((a,b)=>a+b,0) / notas.length;
-      await hacerPDF({content:[await cabPDF("", nombreCurso(pr.curso)), tituloPDF(`Resultados · ${sinEmoji(pr.nom)}`),
+      await pdfDoc("", nombreCurso(pr.curso), {content:[tituloPDF(`Resultados · ${sinEmoji(pr.nom)}`),
         {text:`${pr.n} preguntas · ${maxPr(pr)} puntos · exigencia ${pr.exig}% · promedio del curso ${fmt1(prom)} · aprobados ${notas.filter(n=>n>=4).length} de ${notas.length}`, fontSize:9.5, color:"#444", margin:[0,0,0,8]},
         tablaPDF(body, [22,"*",60,50]),
         {text:"Análisis por pregunta", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
@@ -4846,7 +4846,7 @@ HERR.calendario = (c)=>{
       window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank"); };
     if($("#caPdf")) $("#caPdf").onclick = async ()=>{
       const body = [["Fecha","Asignatura","Evaluación","Contenido / materiales"].map(t=>({text:t, bold:true}))].concat(prox.map(x=>[`${diaSem(x.fecha)} ${fISO(x.fecha)}`, x.asig, {text:x.tipo, bold:true}, sinEmoji(x.cont)]));
-      await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF(`Calendario de evaluaciones · ${nombreCurso(K.curso)}`), tablaPDF(body, [78,110,95,"*"])]}, "Calendario " + nombreCurso(K.curso));
+      await pdfDoc("", nombreCurso(K.curso), {content:[tituloPDF(`Calendario de evaluaciones · ${nombreCurso(K.curso)}`), tablaPDF(body, [78,110,95,"*"])]}, "Calendario " + nombreCurso(K.curso));
     };
   };
   pintar();
@@ -6498,12 +6498,28 @@ const lsCrudo = (k)=>{ try{ return JSON.parse(localStorage.getItem(k) || "null")
 const r1 = (x)=> Math.round(x*10 + 1e-9) / 10;
 const tablaDatosPDF = (filas, ancho=130)=>({table:{widths:[ancho,"*"], body:filas.map(([k,v])=>[{text:k, bold:true}, v || "—"])},
   layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r,n,ci)=> ci===0 ? "#eef5fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:10, margin:[0,0,0,10]});
-const secPDF = (t)=>({text:t, bold:true, fontSize:11.5, color:"#0f3a52", margin:[0,8,0,4]});
+const secPDF = (t)=>({text:t, bold:true, fontSize:11.5, color:"#0f3a52", margin:[0,8,0,4], headlineLevel:1});
+const subPDF = (t)=>({text:t, bold:true, fontSize:10.5, headlineLevel:1});
 const txtPDF = (t)=>({text: sinEmoji(String(t||"").trim()) || "—", fontSize:10.5, lineHeight:1.3, alignment:"justify", margin:[0,0,0,4]});
-const firmasPDF = (arr)=>({columns: arr.map(t=>({stack:[{canvas:[{type:"line", x1:0, y1:0, x2:140, y2:0, lineWidth:0.8}]}, {text:t, fontSize:9, margin:[0,4,0,0]}], width:"*", alignment:"center"})), margin:[0,46,0,0], unbreakable:true});
+const firmasPDF = (arr, antes=[])=>({unbreakable:true, stack: antes.concat([{columnGap:14, columns: arr.map(t=>({stack:[{canvas:[{type:"line", x1:0, y1:0, x2: arr.length > 3 ? 112 : 150, y2:0, lineWidth:0.8}]}, {text:t, fontSize:9, margin:[0,4,0,0]}], width:"*", alignment:"center"})), margin:[0,40,0,0]}])});
 const listaPDF = (arr)=> arr.length ? {ul: arr.map(x=> sinEmoji(x)), fontSize:10.5, margin:[0,0,0,4]} : txtPDF("—");
 const profTxt = ()=> String(ajustes.enc4||"").replace(/^Profesora?:\s*/i,"").replace(/\.$/,"") || nombreProf();
 
+/* Documentos de estas herramientas: encabezado del colegio en todas las hojas, como las guías y pruebas */
+async function pdfDoc(asig, derecha, def, nombre){
+  let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
+  const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, ajustes.enc4, (asig || ASIG_PROF()).replace(/\.$/,"") + "."].filter(x=> String(x||"").trim());
+  def.pageMargins = [40,92,40,46];
+  def.header = (pag, total, tam)=>{ const w = (tam && tam.width) || 612, cols = [];
+    if(escudo) cols.push({image:escudo, width:40, height:40});
+    cols.push({width:"*", margin:[escudo ? 4 : 0, 1, 0, 0], stack: lineas.map(l=>({text:l, fontSize:8, lineHeight:1.08}))});
+    if(derecha) cols.push({text:derecha, width:120, alignment:"right", fontSize:8, color:"#1f7fb0", bold:true});
+    return {stack:[{columns:cols, columnGap:6}, {canvas:[{type:"line", x1:0, y1:0, x2:w-80, y2:0, lineWidth:0.6, lineColor:"#c9d6df"}], margin:[0,6,0,0]}], margin:[40,18,40,0]}; };
+  def.footer = (pag, total)=> total > 1 ? {text:`${pag} / ${total}`, alignment:"right", fontSize:8, color:"#8a99a3", margin:[40,14,40,0]} : null;
+  /* un título nunca queda solo al final de una hoja */
+  def.pageBreakBefore = (n, siguientes)=> n.headlineLevel === 1 && siguientes.length === 0;
+  await hacerPDF(def, nombre);
+}
 /* ---------- Promoción y acompañamiento (Decreto 67, art. 10, 11 y 12) ---------- */
 /* Notas finales por asignatura desde la app Notas JP2 de este mismo teléfono */
 function notasDeNotasJP2(cid){
@@ -6597,7 +6613,7 @@ HERR.promocion = (c)=>{
   };
   const informeCurso = async (D)=>{
     const R = D.est.filter(e=> e.estado.k === "riesgo");
-    await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Estudiantes en riesgo de repitencia"),
+    await pdfDoc("", nombreCurso(K.curso), {content:[tituloPDF("Estudiantes en riesgo de repitencia"),
       {text:`${nombreCurso(K.curso)} · Año ${anioEsc()} · Datos al ${fISO(hoyISO())}. Criterios del Decreto 67/2018, artículo 10.`, fontSize:10, color:"#444", margin:[0,0,0,10]},
       {table:{headerRows:1, widths:[16,"*",52,44,"*",50], body:[["N°","Estudiante","Asist.","Prom.","Motivo","Plan"].map(t=>({text:t, bold:true, fillColor:"#0f3a52", color:"#fff", fontSize:9.5})),
         ...R.map(e=>[String(e.i+1), e.nom, e.asis != null ? fmt1(e.asis) + "%" : "—", e.prom != null ? fmt1(e.prom) : "—", e.estado.motivos.join(". ") + (e.rep.length ? `\nBajo 4,0: ${e.rep.map(r=> r.asig + (r.nota != null ? " " + fmt1(r.nota) : "")).join(", ")}` : ""), planDe(K.curso, e.nom) ? "Sí" : "Pendiente"])]},
@@ -6663,17 +6679,17 @@ Responde solo JSON: {"progreso":"a) progreso en el aprendizaje durante el año",
       if(Array.isArray(j.acciones)) p.acciones = Array.from(new Set(p.acciones.concat(j.acciones.filter(a=> ACCIONES_ACOMP.includes(a)))));
       if(j.otras && !p.otras.trim()) p.otras = String(j.otras).trim(); guardar(); pintar(); toast("Revísalo y ajústalo si hace falta"); };
     $("#pmPdf").onclick = async ()=>{
-      await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Informe pedagógico y plan de acompañamiento"),
+      await pdfDoc("", nombreCurso(K.curso), {content:[tituloPDF("Informe pedagógico y plan de acompañamiento"),
         {text:"Decreto 67/2018, artículos 11 y 12", alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
         tablaDatosPDF([["Estudiante", x.nom], ["Curso y año", `${nombreCurso(K.curso)} · ${p.anio}`], ["Asistencia anual", x.asis != null ? fmt1(x.asis) + "%" : "—"], ["Promedio general", x.prom != null ? fmt1(x.prom) : "—"],
           ["Asignaturas bajo 4,0", x.rep.map(r=> r.asig + (r.nota != null ? " (" + fmt1(r.nota) + ")" : "")).join(", ") || "Ninguna"], ["Situación", [x.estado.t].concat(x.estado.motivos).join(". ")]]),
-        secPDF("Informe técnico-pedagógico (art. 11)"), {text:"a) Progreso en el aprendizaje durante el año", bold:true, fontSize:10.5}, txtPDF(p.progreso),
-        {text:"b) Brecha entre lo aprendido y los logros del curso, y consecuencias para el curso superior", bold:true, fontSize:10.5}, txtPDF(p.brecha),
-        {text:"c) Consideraciones socioemocionales", bold:true, fontSize:10.5}, txtPDF(p.socio),
+        secPDF("Informe técnico-pedagógico (art. 11)"), subPDF("a) Progreso en el aprendizaje durante el año"), txtPDF(p.progreso),
+        subPDF("b) Brecha entre lo aprendido y los logros del curso, y consecuencias para el curso superior"), txtPDF(p.brecha),
+        subPDF("c) Consideraciones socioemocionales"), txtPDF(p.socio),
         secPDF("Plan de acompañamiento pedagógico (art. 12)"), listaPDF(p.acciones.concat(p.otras.trim() ? [p.otras.trim()] : [])),
-        tablaDatosPDF([["Responsables", p.resp], ["Período", `${p.desde ? fISO(p.desde) : "—"} al ${p.hasta ? fISO(p.hasta) : "—"}`]]),
-        ...(p.seg && p.seg.length ? [secPDF("Seguimiento"), {ul:p.seg.map(s=> `${fISO(s.f)}: ${sinEmoji(s.t)}`), fontSize:10.5}] : []),
-        firmasPDF(["Docente / Profesor/a jefe", "Jefe/a UTP", "Apoderado/a (toma conocimiento)"])]}, `Plan de acompañamiento ${x.nom}`);
+        ...(p.seg && p.seg.length ? [tablaDatosPDF([["Responsables", p.resp], ["Período", `${p.desde ? fISO(p.desde) : "—"} al ${p.hasta ? fISO(p.hasta) : "—"}`]])] : []),
+        firmasPDF(["Docente / Profesor/a jefe", "Jefe/a UTP", "Apoderado/a (toma conocimiento)"], p.seg && p.seg.length ? [secPDF("Seguimiento"), {ul:p.seg.map(s=> `${fISO(s.f)}: ${sinEmoji(s.t)}`), fontSize:10.5}]
+          : [tablaDatosPDF([["Responsables", p.resp], ["Período", `${p.desde ? fISO(p.desde) : "—"} al ${p.hasta ? fISO(p.hasta) : "—"}`]])])]}, `Plan de acompañamiento ${x.nom}`);
     };
   };
   pintar();
@@ -6766,18 +6782,18 @@ Reglas: entre 4 y 6 estrategias breves, una por línea comenzando con "- ", apli
     };
     $("#apPaci").onclick = async ()=>{
       const acc = ACCESO_AP.map(([g, ops])=> [g, ops.filter(o=> (a.acceso||[]).includes(o))]).filter(([, l])=> l.length);
-      await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Plan de Adecuaciones Curriculares Individualizado (PACI)"),
+      await pdfDoc("", nombreCurso(K.curso), {content:[tituloPDF("Plan de Adecuaciones Curriculares Individualizado (PACI)"),
         {text:"Decreto 83/2015", alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
         tablaDatosPDF([["Estudiante", nom], ["Curso y año", `${nombreCurso(K.curso)} · ${anioEsc()}`], ["Tipo de apoyo", (a.tipos||[]).join(", ")], ["Período", `${a.desde ? fISO(a.desde) : "—"} al ${a.hasta ? fISO(a.hasta) : "—"}`], ["Responsables", a.resp], ["Docente", profTxt()]]),
         secPDF("1. Fortalezas, necesidades de apoyo y contexto"), {text:"Fortalezas", bold:true, fontSize:10.5}, txtPDF(a.fort), {text:"Necesidades de apoyo", bold:true, fontSize:10.5}, txtPDF(a.nec),
         secPDF("2. Adecuaciones de acceso"), acc.length ? {stack: acc.map(([g, l])=>({text:[{text:g + ": ", bold:true}, l.join("; ") + "."], fontSize:10.5, margin:[0,0,0,3]}))} : txtPDF("No requiere."),
         secPDF("3. Adecuaciones en los objetivos de aprendizaje"), tablaDatosPDF([["Criterios", (a.objetivos||[]).join(", ")], ["Asignaturas", (a.asigs||[]).join(", ")], ["OA", a.oa], ["Descripción", sinEmoji(a.descObj)]]),
         secPDF("4. Estrategias y recursos"), txtPDF(a.estr), tablaDatosPDF([["Recursos", a.recursos]]),
-        secPDF("5. Seguimiento"), txtPDF(a.seg), secPDF("6. Evaluación y resultados"), txtPDF(a.result),
-        firmasPDF(["Docente", "Educador/a diferencial", "Jefe/a UTP", "Apoderado/a"])]}, `PACI ${nom}`);
+        secPDF("5. Seguimiento"), txtPDF(a.seg),
+        firmasPDF(["Docente", "Educador/a diferencial", "Jefe/a UTP", "Apoderado/a"], [secPDF("6. Evaluación y resultados"), txtPDF(a.result)])]}, `PACI ${nom}`);
     };
     $("#apPlan").onclick = async ()=>{
-      await hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Plan de apoyo emocional y conductual"),
+      await pdfDoc("", nombreCurso(K.curso), {content:[tituloPDF("Plan de apoyo emocional y conductual"),
         {text:"Ley 21.545 · Documento de uso interno para docentes y asistentes", alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
         tablaDatosPDF([["Estudiante", nom], ["Curso", nombreCurso(K.curso)], ["Actualizado", fISO(hoyISO())]]),
         tablaDatosPDF(TEA_CAMPOS.map(([k, t])=> [t, sinEmoji((a.tea||{})[k] || "")]), 160)]}, `Plan de apoyo ${nom}`);
@@ -6789,7 +6805,7 @@ Reglas: entre 4 y 6 estrategias breves, una por línea comenzando con "- ", apli
       guardarKit(); nuevoEp = false; toast("Episodio registrado ✓"); pintarAlumno(nom); };
     c.querySelectorAll("[data-eb]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar este registro?")){ borrarDelKit("episodios", b.dataset.eb); pintarAlumno(nom); } });
     const ep = $("#epPdf"); if(ep) ep.onclick = async ()=>{
-      await hacerPDF({pageOrientation:"landscape", content:[await cabPDF("", nombreCurso(K.curso)), tituloPDF("Registro de episodios de desregulación"),
+      await pdfDoc("", nombreCurso(K.curso), {pageOrientation:"landscape", content:[tituloPDF("Registro de episodios de desregulación"),
         {text:`${nom} · ${nombreCurso(K.curso)}`, alignment:"center", fontSize:10, margin:[0,-6,0,10]},
         {table:{headerRows:1, widths:[60,"*","*","*",50,50], body:[["Fecha","Antes (contexto)","Qué pasó","Qué se hizo","Duración","Aviso apod."].map(t=>({text:t, bold:true, fillColor:"#0f3a52", color:"#fff", fontSize:9.5})),
           ...eps.slice().reverse().map(e=>[`${fISO(e.fecha)}\n${e.hora||""}`, sinEmoji(e.antes), sinEmoji(e.conducta), sinEmoji(e.acciones), e.duracion, e.apod])]},
@@ -6869,7 +6885,6 @@ Responde solo JSON: {"retro":[{"id":"e1","logras":"","falta":"","paso":""}]}`;
       pr.t = Date.now(); guardarKit(); repintar(); toast("Listo ✓"); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
   };
   const pd = $("#rtPdf"); if(pd) pd.onclick = async ()=>{
-    const cab = await cabPDF(pr.asig || "", nombreCurso(pr.curso));
     const tarjetas = filas.filter(([n])=> pr.fb[n]).map(([n, r])=>{ const x = pr.fb[n], pts = puntajePrueba(pr, r.r), pct = Math.round(pts * 100 / maxPr(pr)), nv = nivelRef(pct);
       return {unbreakable:true, margin:[0,0,0,12], table:{widths:["*"], body:[[{stack:[
         {columns:[{text:n, bold:true, fontSize:12, color:"#0f3a52"}, {text:`${pts}/${maxPr(pr)} pts · Nota ${fmt1(notaEscala(pts, maxPr(pr), pr.exig, 1))} · ${nv.t}`, width:"auto", fontSize:9.5, color:nv.c, bold:true}]},
@@ -6878,7 +6893,7 @@ Responde solo JSON: {"retro":[{"id":"e1","logras":"","falta":"","paso":""}]}`;
         {text:[{text:"• ", bold:true, color:"#c27c0e"}, sinEmoji(x.falta)], fontSize:10.5, margin:[0,0,0,3]},
         {text:[{text:"• ", bold:true, color:"#1f7fb0"}, sinEmoji(x.paso)], fontSize:10.5}]}]]},
         layout:{hLineWidth:()=>0.8, vLineWidth:()=>0.8, hLineColor:()=>"#9fb7c6", vLineColor:()=>"#9fb7c6", paddingLeft:()=>10, paddingRight:()=>10, paddingTop:()=>8, paddingBottom:()=>8}}; });
-    await hacerPDF({content:[cab, tituloPDF("Retroalimentación · " + sinEmoji(pr.nom))].concat(tarjetas)}, "Retroalimentación " + pr.nom);
+    await pdfDoc(pr.asig || "", nombreCurso(pr.curso), {content:[tituloPDF("Retroalimentación · " + sinEmoji(pr.nom))].concat(tarjetas)}, "Retroalimentación " + pr.nom);
   };
 }
 
@@ -6936,7 +6951,7 @@ Reglas: un párrafo de 90 a 140 palabras; describe, analiza (por qué pasó) y p
     c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar esta reflexión?")){ borrarDelKit("reflexiones", b.dataset.b); pintar(); } });
     const pd = $("#rfPdf"); if(pd) pd.onclick = async ()=>{
       const R = L.slice().reverse();
-      await hacerPDF({content:[await cabPDF("", ""), tituloPDF("Registro de reflexión pedagógica"), {text:`Marco para la Buena Enseñanza 2021 · ${profTxt()}`, alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
+      await pdfDoc("", "", {content:[tituloPDF("Registro de reflexión pedagógica"), {text:`Marco para la Buena Enseñanza 2021 · ${profTxt()}`, alignment:"center", fontSize:9.5, color:"#555", margin:[0,-6,0,10]},
         ...R.map(r=>({unbreakable:true, margin:[0,0,0,12], stack:[{text:`${diaSem(r.fecha)} ${fISO(r.fecha)} · ${nombreCurso(r.curso)}${r.clase ? " · " + sinEmoji(r.clase) : ""}`, bold:true, fontSize:11, color:"#0f3a52"},
           (r.est||[]).length ? {text:"MBE: " + r.est.map(s=> dominioDe(s) + " " + s).join("; "), fontSize:9, color:"#1f7fb0", margin:[0,2,0,4]} : {text:""},
           r.texto ? txtPDF(r.texto) : {stack: PREG_REF.filter(([k])=> r[k]).map(([k, t])=>({text:[{text:t + " ", bold:true}, sinEmoji(r[k])], fontSize:10.5, margin:[0,0,0,3]}))}]}))]}, "Reflexiones pedagógicas");
