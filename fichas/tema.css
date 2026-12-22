@@ -126,3 +126,5 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 .tipos button .ic{color:var(--sec)!important}
 .tipos button.on{background:var(--sec)!important; border-color:var(--sec)!important; color:#fff!important; box-shadow:none!important} .tipos button.on .ic{color:#fff!important}
 .tipos button:last-child:nth-child(odd),#plantillas .pl:last-child:nth-child(odd){grid-column:1 / -1}
+.ca-vista{background:#fff; border:1.5px solid color-mix(in oklab,var(--sec) 40%,#fff); border-radius:14px; padding:8px; overflow:hidden}
+.ca-vista img{display:block; width:100%; height:auto}
