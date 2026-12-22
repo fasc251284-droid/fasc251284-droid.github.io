@@ -130,3 +130,7 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 .chips.ca4 button{font-size:14px!important; padding:6px 2px!important}
 .ca-vista{background:#fff; border:1.5px solid color-mix(in oklab,var(--sec) 40%,#fff); border-radius:14px; padding:8px; overflow:hidden}
 .ca-vista img{display:block; width:100%; height:auto}
+
+.ef-ok{margin-top:10px; padding:12px; border-radius:14px; background:var(--secl)}
+.ef-ok p{margin:0 0 10px; font-size:14px}
+.ef-ok a.btn{display:flex; align-items:center; justify-content:center; text-decoration:none}
