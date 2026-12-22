@@ -134,3 +134,15 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 .ef-ok{margin-top:10px; padding:12px; border-radius:14px; background:var(--secl)}
 .ef-ok p{margin:0 0 10px; font-size:14px}
 .ef-ok a.btn{display:flex; align-items:center; justify-content:center; text-decoration:none}
+
+.as-dias{display:grid; gap:8px}
+.as-dia{display:grid!important; grid-template-columns:46px minmax(0,1fr) 58px; align-items:center; gap:10px; width:100%; padding:8px 10px; text-align:left; border:1.5px solid color-mix(in oklab,var(--sec) 30%,#fff); border-radius:14px; background:#fff; color:#1d2b36; font:inherit}
+.as-dia.on{border-color:var(--sec); background:var(--secl)}
+.as-fe{display:grid; justify-items:center; line-height:1.1; padding:5px 0; border-radius:10px; background:var(--sec); color:#fff} .as-fe b{font-size:18px} .as-dia .as-fe b,.as-dia .as-fe small{color:#fff!important} .as-dia .as-fe small{font-size:11px; font-weight:700; color:#fff!important; opacity:1}
+.as-de b{display:block; font-size:14.5px} .as-de small{display:block; font-size:13px; color:#51606b; overflow-wrap:anywhere}
+.as-dia em{font-style:normal; font-weight:800; text-align:right; color:#1e6b49} .as-dia em.bajo{color:#b3261e}
+.as-plan{overflow-x:auto; border:1px solid color-mix(in oklab,var(--sec) 30%,#fff); border-radius:12px; -webkit-overflow-scrolling:touch}
+.as-plan table{border-collapse:separate; border-spacing:0; width:100%; font-size:14px}
+.as-plan th,.as-plan td{padding:7px 6px; text-align:center; border-bottom:1px solid #e3eaee; min-width:34px; white-space:nowrap} .as-plan th{background:var(--secl); font-weight:800} .as-plan th small{display:block; font-size:11px; font-weight:700}
+.as-plan th:first-child,.as-plan td:first-child{position:sticky; left:0; z-index:1; text-align:left; white-space:normal; min-width:118px; max-width:150px; background:#fff; border-right:1px solid #d5e0e6} .as-plan th:first-child{background:var(--secl)}
+.as-plan tr:last-child td{border-bottom:0} .as-plan .no{color:#b3261e; font-weight:800; background:#fdecea} .as-plan .si{color:#1e6b49} .as-plan .bajo td:last-child{color:#b3261e}
