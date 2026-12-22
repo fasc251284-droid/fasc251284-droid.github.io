@@ -113,7 +113,7 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 .chips button,#lcFichas button{width:100%!important; min-width:0; min-height:48px!important; border-radius:14px!important; white-space:normal; line-height:1.2; font-weight:700!important; overflow-wrap:normal; word-break:normal; hyphens:none}
 .chips:not(.sel) button{justify-content:center; text-align:center; padding:8px 10px!important}
 .chips:not(.sel) button:not(.on){background:var(--campo)!important; color:var(--sec2)!important; border:1.5px solid color-mix(in oklab,var(--sec) 45%,#fff)!important}
-.chips:not(.grilla3):not(.prop-ch) > button:last-child:nth-child(odd){grid-column:1 / -1}
+.chips:not(.grilla3):not(.prop-ch):not(.ca4) > button:last-child:nth-child(odd){grid-column:1 / -1}
 .fila2:not(:has(.campo)):not(:has(.inp)){align-items:stretch!important}
 .ventana .btn{line-height:1.2}
 /* título largo de una ficha: máximo dos líneas */
@@ -126,5 +126,7 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 .tipos button .ic{color:var(--sec)!important}
 .tipos button.on{background:var(--sec)!important; border-color:var(--sec)!important; color:#fff!important; box-shadow:none!important} .tipos button.on .ic{color:#fff!important}
 .tipos button:last-child:nth-child(odd),#plantillas .pl:last-child:nth-child(odd){grid-column:1 / -1}
+.chips.ca4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.chips.ca4 button{font-size:14px!important; padding:6px 2px!important}
 .ca-vista{background:#fff; border:1.5px solid color-mix(in oklab,var(--sec) 40%,#fff); border-radius:14px; padding:8px; overflow:hidden}
 .ca-vista img{display:block; width:100%; height:auto}
