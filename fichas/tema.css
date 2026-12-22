@@ -146,3 +146,10 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 .as-plan th,.as-plan td{padding:7px 6px; text-align:center; border-bottom:1px solid #e3eaee; min-width:34px; white-space:nowrap} .as-plan th{background:var(--secl); font-weight:800} .as-plan th small{display:block; font-size:11px; font-weight:700}
 .as-plan th:first-child,.as-plan td:first-child{position:sticky; left:0; z-index:1; text-align:left; white-space:normal; min-width:118px; max-width:150px; background:#fff; border-right:1px solid #d5e0e6} .as-plan th:first-child{background:var(--secl)}
 .as-plan tr:last-child td{border-bottom:0} .as-plan .no{color:#b3261e; font-weight:800; background:#fdecea} .as-plan .si{color:#1e6b49} .as-plan .bajo td:last-child{color:#b3261e}
+
+.pla-fe{margin:2px 0 12px; padding:12px; border-radius:16px; background:var(--secl)} .pla-fe[hidden]{display:none}
+.pla-g5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px}
+.pla-g5 button{min-height:46px; padding:4px 2px; border:1.5px solid color-mix(in oklab,var(--sec) 35%,#fff); border-radius:12px; background:#fff; color:#1d2b36; font:inherit; font-weight:800; font-size:14px; line-height:1.15}
+.pla-g5 button.on{background:var(--sec); border-color:var(--sec); color:#fff} .pla-g5 button small{display:block; font-size:11px; font-weight:700; color:inherit}
+.pla-g5 button.sin{border-style:dashed; color:#6a7780; text-decoration:line-through} .pla-mes + .pla-mes{margin-top:14px} .pla-mes > b{display:block; margin-bottom:6px}
+.pla-lk{border:0; background:none; padding:4px 0; color:var(--sec); font:inherit; font-weight:800; text-decoration:underline}
