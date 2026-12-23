@@ -1,12 +1,12 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-2.60.0";
+const CACHE = "fichas-jp2-2.61.0";
 const CACHE_LIB = "fichas-jp2-lib-1";
-const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=2.60.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=2.60.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=2.61.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=2.61.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const EXTERNOS = ["cdn.jsdelivr.net"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASICOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASICOS.map((u) => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -33,9 +33,21 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  /* La app: primero la red (para recibir versiones nuevas) y sin señal, la caché */
-  e.respondWith(
-    fetch(req, {cache: "no-store"}).then((res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
-      .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
-  );
+  /* Revisión de versión: siempre directa y sin guardar copias */
+  if (/\/version\.json$/.test(url.pathname) || /\/index\.html$/.test(url.pathname) && url.searchParams.has("v")) return;
+
+  /* Archivos marcados con la versión (estilos, currículo): no cambian, primero la caché */
+  const red = () => fetch(req, {cache: "no-cache"}).then((res) => { if (res.ok) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); } return res; });
+  if (url.searchParams.get("v") && CACHE.endsWith(url.searchParams.get("v"))) {
+    e.respondWith(caches.open(CACHE).then((c) => c.match(req)).then((r) => r || red()));
+    return;
+  }
+
+  /* La app: primero la red para recibir versiones nuevas. Si la señal es mala y no responde en 3 segundos, se abre la copia guardada */
+  const viva = red(); e.waitUntil(viva.catch(() => {}));
+  e.respondWith((async () => {
+    const guardada = await caches.open(CACHE).then((c) => c.match(req, {ignoreSearch: req.mode === "navigate"})) || (req.mode === "navigate" ? await caches.match("./index.html") : undefined);
+    if (!guardada) return viva;
+    return Promise.race([viva.then((r) => r.ok ? r : guardada, () => guardada), new Promise((ok) => setTimeout(() => ok(guardada), 3000))]);
+  })());
 });

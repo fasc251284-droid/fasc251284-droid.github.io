@@ -209,3 +209,9 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .ventana{overscroll-behavior:contain}
 @media screen{ .top{position:fixed!important; top:0; left:0; right:0} body{padding-top:var(--alto-top,calc(96px + env(safe-area-inset-top)))} }
 .top img{height:80px!important; margin:-7px -8px!important; filter:none!important} @media (min-width:1000px){.top img{height:86px!important}}
+
+/* teléfonos angostos o con letra ampliada */
+.fav-grid{grid-template-columns:repeat(2,minmax(0,1fr))} @media (min-width:700px){.fav-grid{grid-template-columns:repeat(4,minmax(0,1fr))}} .fav-grid button{min-width:0} .fav-grid button>*{min-width:0; overflow-wrap:anywhere}
+.nav button{min-width:0} @media (max-width:350px){ .nav{padding-left:2px!important; padding-right:2px!important} .nav button{font-size:10.5px!important; letter-spacing:-.02em} .fav-grid button{padding-left:8px!important; padding-right:6px!important; gap:7px!important; font-size:14px!important} }
+.toast{width:max-content; max-width:min(440px,calc(100vw - 32px))!important; box-sizing:border-box}
+@media (max-width:360px){ .mar-fila{flex-wrap:wrap} .mar-fila .inp{flex:1 0 calc(100% - 22px)} .mar-fila b{margin-left:20px; flex:1; text-align:left} }
