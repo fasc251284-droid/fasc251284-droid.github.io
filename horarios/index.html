@@ -104,7 +104,7 @@ main{max-width:1100px; margin:0 auto; padding:14px 12px 0}
 .lec b{font-size:13px; font-stretch:62%; font-weight:750; overflow-wrap:break-word}
 .lec span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .lec.h1 b{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.pie{font-style:normal; font-size:11px; font-weight:700; color:#fff; background:#6231b5; border-radius:5px; padding:1px 4px; align-self:flex-start; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px}
+.pie{font-style:normal; font-size:11px; font-stretch:64%; letter-spacing:0; font-weight:700; color:#fff; background:#6231b5; border-radius:5px; padding:1px 4px; align-self:flex-start; max-width:100%; white-space:normal; line-height:1.2; overflow:hidden; margin-top:2px}
 .lec .fija{position:absolute; bottom:3px; right:3px; width:13px; height:13px}
 .lec.con-choque{box-shadow:inset 0 0 0 3px var(--mal)}
 .lec.sel{outline:3px solid var(--azul); outline-offset:1px; z-index:2}
@@ -115,7 +115,7 @@ main{max-width:1100px; margin:0 auto; padding:14px 12px 0}
 .armando .lec,.armando .cl{animation:encaja .38s cubic-bezier(.2,1.2,.4,1) backwards; animation-delay:calc(var(--n)*22ms)}
 
 /* ---- Día: línea de tiempo a escala real ---- */
-.dias-tira{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:12px}
+.dias-tira{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin-bottom:12px}
 .dias-tira button{border:0; background:#fff; border-radius:12px; min-height:48px; font-size:15px; font-weight:650; color:var(--soft); line-height:1.1; padding:4px 0}
 .dias-tira button small{display:block; font-size:12px; font-weight:600; color:var(--azul)}
 .dias-tira button.on{background:var(--marino); color:#fff} .dias-tira button.on small{color:var(--oro)}
@@ -161,7 +161,7 @@ nav.tabs button.on svg{background:var(--marino); color:#fff}
 .ley{padding:14px; border-radius:18px; background:#fff; margin-bottom:10px}
 .barra.tres{display:flex; overflow:visible; background:#cfe9dc}
 .barra.tres i{position:static; border-radius:0} .barra.tres i:first-child{border-radius:5px 0 0 5px} .barra.tres i.tr{background:var(--oro)}
-.partes{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:10px 0 8px}
+.partes{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:10px 0 8px}
 .partes div{font-size:13px; color:var(--soft); line-height:1.25} .partes b{display:block; font-size:16.5px; color:var(--ink); font-weight:750; letter-spacing:-.2px}
 .partes div::before{content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; background:var(--azul)}
 .partes div:nth-child(2)::before{background:var(--oro)} .partes div:nth-child(3)::before{background:#7cc9a4}
@@ -224,15 +224,22 @@ h3{font-size:19px; font-weight:750; letter-spacing:-.2px; margin:0 0 10px}
 label.campo{display:block; font-size:13px; color:var(--soft); font-weight:600; margin-bottom:10px}
 .in{display:block; width:100%; margin-top:4px; border:1px solid var(--line); border-radius:10px; padding:10px 11px; font-size:16px; background:#fff; min-height:44px}
 select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23536a7a' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center; padding-right:30px}
+@media(max-width:600px){.jor input::-webkit-calendar-picker-indicator{display:none}}
+/* iPhone da ancho y alto propios a los campos de fecha y hora: aquí se igualan a los demás */
+label.campo,.jor > *{min-width:0} .dos > .campo:last-child:nth-child(odd){grid-column:1 / -1}
+.dos .in{font-stretch:84%; text-overflow:ellipsis}
+input[type=date].in,input[type=time].in{-webkit-appearance:none; appearance:none; min-width:0; max-width:100%; text-align:left; line-height:normal}
+select.in,input[type=date].in,input[type=time].in{height:46px}
+input.in::-webkit-date-and-time-value{text-align:left; margin:0; min-height:0}
 .campo input[type=checkbox]{flex:0 0 22px}
-.dos{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.dos{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px}
 .cg{border:1px solid var(--line); border-radius:14px; padding:10px 10px 2px; margin-bottom:10px; background:#fbfdfe}
 .cg .cg-cab{display:flex; gap:8px; align-items:flex-start}
 .cg .cg-cab label{flex:1}
 .cg .del{border:0; background:var(--mal-claro); color:var(--mal); border-radius:10px; width:44px; height:44px; margin-top:20px; font-size:20px}
 .total{position:sticky; top:-14px; background:#fff; z-index:2; padding:6px 0 10px; font-size:14px; font-weight:600}
 .total.mal{color:var(--mal)} .total.ok{color:var(--ok)}
-.bloq{display:grid; grid-template-columns:44px repeat(5,1fr); gap:4px; font-size:12px}
+.bloq{display:grid; grid-template-columns:44px repeat(5,minmax(0,1fr)); gap:4px; font-size:12px}
 .bloq div{text-align:center; color:var(--soft); align-self:center}
 .bloq button{border:1px solid var(--line); background:#fff; border-radius:8px; min-height:34px; font-size:12px}
 .bloq button.no{background:var(--mal-claro); border-color:#e8b3ad; color:var(--mal); font-weight:700}
@@ -249,7 +256,7 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .anios > button:last-child:nth-child(odd){grid-column:1 / -1}
 .cambio{background:#f1f4fb; border-radius:14px; padding:12px 14px; margin-bottom:9px}
 .cambio .fila1{display:flex; justify-content:space-between; align-items:center; gap:8px} .cambio .fila1 b{font-size:17px}
-.pares{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; font-size:13px; color:var(--soft)} .pares b{display:block; font-size:16.5px; color:var(--ink)}
+.pares{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-top:8px; font-size:13px; color:var(--soft)} .pares b{display:block; font-size:16.5px; color:var(--ink)}
 .cambio ul{margin:8px 0 0; padding-left:18px; font-size:14.5px}
 .opciones{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-items:stretch}
 .opciones > button{width:100%; min-width:0; min-height:50px} .opciones > button:last-child:nth-child(odd){grid-column:1 / -1}
@@ -261,7 +268,7 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .quitar{border:0; background:var(--mal-claro); color:var(--mal); border-radius:10px; width:44px; height:44px; font-size:22px; flex:0 0 auto}
 .lec.nl,.cl.nl{border:1.5px dashed #93a4cc; color:#33436e} .lec.nl{padding:5px 2px 3px 5px}
 .lec.ext b{font-weight:650} .lec.ext.h1 b{white-space:normal; line-height:1.1} .libre{cursor:pointer}
-@media(min-width:760px){.opciones{grid-template-columns:repeat(4,minmax(0,1fr))} .sh .opciones{grid-template-columns:repeat(2,minmax(0,1fr))} .opciones > button:last-child:nth-child(odd){grid-column:auto} #listaJefes{display:grid; grid-template-columns:1fr 1fr; gap:0 24px} #listaJefes .nota,#listaJefes .vacio{grid-column:1 / -1}}
+@media(min-width:760px){.opciones{grid-template-columns:repeat(4,minmax(0,1fr))} .sh .opciones{grid-template-columns:repeat(2,minmax(0,1fr))} .opciones > button:last-child:nth-child(odd){grid-column:auto} #listaJefes{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 24px} #listaJefes .nota,#listaJefes .vacio{grid-column:1 / -1}}
 .grupo{margin:20px 4px 8px; font-size:16px; color:var(--soft); font-weight:650}
 .sec{padding:0; margin-bottom:9px; scroll-margin-top:calc(env(safe-area-inset-top) + 96px)} .sec > summary{list-style:none; display:flex; align-items:center; gap:10px; padding:13px 16px; min-height:64px; cursor:pointer}
 .sec > summary::-webkit-details-marker{display:none} .sec > summary span{flex:1; min-width:0} .sec > summary b{display:block; font-size:17.5px; font-weight:720}
@@ -282,7 +289,7 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .gen td{height:46px; border-radius:8px; background:#e3e9f5; padding:4px 5px; font-size:12.5px; font-stretch:74%; line-height:1.15; vertical-align:top; overflow:hidden}
 .gen td b{display:block; font-size:13.5px} .gen td.hr{background:var(--bg); text-align:right; font-variant-numeric:tabular-nums; color:var(--soft); font-stretch:80%} .gen td.hr,.gen th:first-child{position:sticky; left:-12px; z-index:2}
 .gen td.pz{height:16px; background:none; font-size:12px; font-stretch:90%; color:var(--soft); padding:0; text-align:left} .gen td.cla{background:var(--c); color:var(--t); cursor:pointer}
-.dosb{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px} .dosb .btn:disabled{opacity:.45}
+.dosb{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-bottom:14px} .dosb .btn:disabled{opacity:.45}
 .inicio{background:#fff; border-radius:18px; padding:20px 18px; margin-bottom:14px} .inicio h3{font-size:21px} .inicio p{margin:0 0 14px}
 .jor-dias{margin-top:8px}
 .jor-dias div{display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); font-size:15px}
@@ -315,7 +322,7 @@ select.in{appearance:none; background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .asg-mas button{border:1.5px solid var(--line); background:#fff; border-radius:11px; padding:7px 12px; min-height:44px; font-size:14.5px; font-weight:600}
 details.mas{margin-top:8px; border-top:1px dashed var(--line); padding-top:6px}
 details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:pointer; padding:6px 0}
-.juntos{display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; font-size:14px}
+.juntos{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4px 10px; font-size:14px}
 .juntos label{display:flex; align-items:center; gap:6px; min-height:34px}
 .juntos input{width:20px; height:20px}
 .dias-doc button{flex:1; min-height:44px; border:1.5px solid var(--line); background:#fff; border-radius:10px; font-weight:700; font-size:14px; color:var(--soft)}
@@ -327,7 +334,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 .opc{display:flex; flex-direction:column; gap:10px}
 .opc .btn{flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; text-align:left; padding:13px 15px}
 .opc .btn small{display:block; font-weight:400; font-size:13px; opacity:.85}
-.jor{display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:6px; margin-bottom:6px; align-items:center}
+.jor{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr); gap:6px; margin-bottom:6px; align-items:center}
 .jor .in{margin-top:0; padding:8px; font-size:16px}
 .ver{font-size:12px; color:#9fb3bd; text-align:center; margin:18px 0 6px}
 
@@ -530,7 +537,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "3.0.0";
+const VERSION_APP = "3.0.1";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -638,6 +645,11 @@ let _cargaIdx = null;
 function cargaDe(L){ if(!_cargaIdx){ _cargaIdx={}; S.cargas.forEach(c=>_cargaIdx[c.id]=c); } return _cargaIdx[L.cargaId]; }
 function tocarCargas(){ _cargaIdx=null; }
 const nombreDoc = id => docente(id)?.nombre || "Sin docente";
+/* En casillas angostas: "Yasna González" pasa a "Y. González". Si dos docentes quedarían iguales, va el nombre completo */
+const abrevNombre = n => { const w=n.trim().split(/\s+/); return w.length<2 || /\.$/.test(w[0]) ? n : w[0][0]+". "+w[w.length>3?2:1]; };
+const nombreCorto = id => { const d=docente(id); if(!d) return "Sin docente"; const a=abrevNombre(d.nombre); return S.docentes.some(x=>x.id!==id && abrevNombre(x.nombre)===a) ? d.nombre : a; };
+const nombreGrilla = id => innerWidth<760 && UI.modo!=="dia" ? nombreCorto(id) : nombreDoc(id);
+const salaGrilla = n => innerWidth<760 && UI.modo!=="dia" ? (n||"").replace(/^Sala de /,"S. ") : n;
 function docentesDe(L){ const c=cargaDe(L); const r=[]; if(c?.docenteId) r.push(c.docenteId); if(L.co && c?.coId && c.coId!==c.docenteId) r.push(c.coId);
   if(c?.div?.docenteId && !r.includes(c.div.docenteId)) r.push(c.div.docenteId); return r; }
 /* Cursos que ocupa una clase: el suyo y los que van juntos (talleres mixtos) */
@@ -989,11 +1001,11 @@ function nombreClase(c){ return c.div?.asig ? `${c.asig} / ${c.div.asig}` : c.as
 function cursosTexto(c){ return cursosDe(c).map(id=>curso(id)?.nombre).filter(Boolean).join(" + "); }
 function etiqueta(L){
   const c=cargaDe(L); const v=UI.vista;
-  const sl = c.salaId ? sala(c.salaId)?.nombre : curso(c.cursoId)?.sala;
-  if(v==="curso") return [abreviar(nombreClase(c)), (c.div?.docenteId ? nombreDoc(c.docenteId)+" / "+nombreDoc(c.div.docenteId) : nombreDoc(c.docenteId)), (c.juntos||[]).length ? "con "+cursosDe(c).filter(x=>x!==UI.sel.curso).map(id=>curso(id)?.nombre).join(", ") : sl];
+  const sl = c.salaId ? sala(c.salaId)?.nombre : curso(c.cursoId)?.sala, sg=salaGrilla(sl);
+  if(v==="curso") return [abreviar(nombreClase(c)), (c.div?.docenteId ? nombreGrilla(c.docenteId)+" / "+nombreGrilla(c.div.docenteId) : nombreGrilla(c.docenteId)), (c.juntos||[]).length ? "con "+cursosDe(c).filter(x=>x!==UI.sel.curso).map(id=>curso(id)?.nombre).join(", ") : sg];
   if(v==="docente" && c.div?.docenteId===UI.sel.docente) return [cursosTexto(c), abreviar(c.div.asig), c.div.salaId ? sala(c.div.salaId)?.nombre : "2° grupo"];
-  if(v==="docente") return [cursosTexto(c), abreviar(c.asig), sl];
-  return [curso(c.cursoId)?.nombre, abreviar(c.asig), v==="sala" ? nombreDoc(c.docenteId) : sl];
+  if(v==="docente") return [cursosTexto(c), abreviar(c.asig), sg];
+  return [curso(c.cursoId)?.nombre, abreviar(c.asig), v==="sala" ? nombreGrilla(c.docenteId) : sg];
 }
 /* En pantallas angostas se acortan los nombres largos (en PDF y Excel van completos) */
 function abreviar(a){
@@ -1067,7 +1079,7 @@ function grillaHTML(lecs,ex=[]){
     if(idsChoque.has(M.id)) cls+=" con-choque";
     if(UI.mover===M.id) cls+=" sel";
     if(L && M.id!==L.id){ const e=destinos[M.d+"-"+M.h]; if(e && e.tipo==="swap") cls+= e.choques.length?" swap-mal":" swap"; }
-    const pie = M.co && c.coId ? `<em class="pie">PIE ${esc(nombreDoc(c.coId).replace(/^[A-ZÁÉÍÓÚÑ]\.\s*/,""))}</em>` : "";
+    const pie = M.co && c.coId ? `<em class="pie">PIE ${esc(nombreCorto(c.coId).replace(/^[A-ZÁÉÍÓÚÑ]\.\s*/,""))}</em>` : "";
     const fija = M.fija ? `<svg class="fija" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>` : "";
     const corto = M.len===1; if(corto) cls+=" h1";
     html+=`<button class="${cls}" data-lec="${M.id}" style="grid-row:${filaDe[M.h]} / span ${M.len};grid-column:${M.d+2};${tono(c.asig)};--n:${M.d*4+M.h}">${fija}<b>${esc(a)}</b><span>${esc(b)}</span>${corto?"":`<span>${esc(s||"")}</span>`}${corto?"":pie}</button>`;
@@ -1175,7 +1187,7 @@ function claseEn(cu,d,h){ return S.lecciones.find(L=>L.d===d && L.h<=h && h<L.h+
 function renderGeneral(){
   if(UI.dia==null) UI.dia=Math.max(0,diaHoy()); const d=UI.dia, H=S.horas;
   $("#pendientes").innerHTML=""; UI.ex=[]; $("#cabGrilla").innerHTML=`<div class="cab-grilla"><b>Todo el colegio</b></div>`;
-  let f=""; H.forEach((x,h)=>{ f+=`<tr><td class="hr"><b>${x.ini}</b>${x.fin}</td>`+S.cursos.map(c=>{ const L=claseEn(c.id,d,h); if(!L) return "<td></td>"; if(L.h<h) return ""; const k=cargaDe(L); return `<td class="cla" rowspan="${L.len}" data-lec="${L.id}" style="${tono(k.asig)}"><b>${esc(abreviar(k.asig))}</b>${esc(k.docenteId?nombreDoc(k.docenteId):"Sin docente")}</td>`; }).join("")+"</tr>";
+  let f=""; H.forEach((x,h)=>{ f+=`<tr><td class="hr"><b>${x.ini}</b>${x.fin}</td>`+S.cursos.map(c=>{ const L=claseEn(c.id,d,h); if(!L) return "<td></td>"; if(L.h<h) return ""; const k=cargaDe(L); return `<td class="cla" rowspan="${L.len}" data-lec="${L.id}" style="${tono(k.asig)}"><b>${esc(abreviar(k.asig))}</b>${esc(k.docenteId?nombreCorto(k.docenteId):"Sin docente")}</td>`; }).join("")+"</tr>";
     if(x.pausa && h<H.length-1) f+=`<tr><td class="hr pz"></td><td class="pz" colspan="${S.cursos.length}">${esc(x.pausa)}</td></tr>`; });
   if(!S.lecciones.some(L=>L.d!=null)) $("#pendientes").innerHTML=tarjetaInicio();
   $("#tarjetaGrilla").innerHTML=`<div class="dias-tira">${DIAS_C.map((x,i)=>`<button data-dia="${i}" class="${i===d?"on":""}">${x}${i===diaHoy()?"<small>Hoy</small>":""}</button>`).join("")}</div><div class="gen"><table><tr><th></th>${S.cursos.map(c=>`<th>${esc(cursoCorto(c))}</th>`).join("")}</tr>${f}</table></div>`;
@@ -1730,7 +1742,7 @@ function editarDocente(id){
       const pintarAsigs=()=>{
         $("#fAsigs",ov).innerHTML = sel.map((x,i)=>{ const hs=[...new Set([...x.cursos].map(cu=>x.hm?x.h:(cargasEn(x.a,cu)[0]?.horas||horasNueva(x.a,cu,x.h))))].sort((p,q)=>p-q), hv=hs.length>1?"":(hs[0]||x.h); return `<div class="asg" style="${tono(x.a)}"><div class="asg-h"><b>${esc(x.a)}</b><label><input type="text" inputmode="numeric" data-h="${i}" value="${hv}" placeholder="${hs.join("/")}" aria-label="Horas semanales de ${esc(x.a)}">h</label><button type="button" data-x="${i}" aria-label="Quitar ${esc(x.a)}">×</button></div>
           ${S.cursos.length?`<div class="asg-c">${S.cursos.map(cu=>{ const cs=cargasEn(x.a,cu.id), on=x.cursos.has(cu.id), otro=cs.find(c=>c.docenteId && c.docenteId!==id);
-            return `<button type="button" data-i="${i}" data-cu="${cu.id}" aria-pressed="${on}" class="${on?"on":""}">${esc(cursoCorto(cu))}<small>${on?(x.hm?x.h:cs[0]?.horas||horasNueva(x.a,cu.id,x.h))+" h":otro?esc(nombreDoc(otro.docenteId)):cs.length?"Sin docente":"No la tiene"}</small></button>`; }).join("")}</div>`
+            return `<button type="button" data-i="${i}" data-cu="${cu.id}" aria-pressed="${on}" class="${on?"on":""}">${esc(cursoCorto(cu))}<small>${on?(x.hm?x.h:cs[0]?.horas||horasNueva(x.a,cu.id,x.h))+" h":otro?esc(nombreCorto(otro.docenteId)):cs.length?"Sin docente":"No la tiene"}</small></button>`; }).join("")}</div>`
             :`<p class="nota" style="margin:0">Crea los cursos en Datos para poder asignarlos.</p>`}</div>`; }).join("");
         $("#fMas",ov).innerHTML = listaAsignaturas().filter(a=>!sel.some(x=>igual(x.a,a))).map(a=>`<button type="button" data-a="${esc(a)}">+ ${esc(a)}</button>`).join("")+`<button type="button" data-otra>+ Otra…</button>`;
       };
@@ -1758,8 +1770,8 @@ function editarJornada(){
     <select class="in j-pau"><option value="">Sigue</option><option ${h.pausa==="Recreo"?"selected":""}>Recreo</option><option ${h.pausa==="Almuerzo"?"selected":""}>Almuerzo</option></select></div>`;
   const nH=S.horas.length;
   const dias=DIAS.map((d,i)=>`<label class="campo">${d}<select class="in j-dia">${Array.from({length:nH+1},(_,n)=>`<option value="${n}" ${S.diaHoras[i]===n?"selected":""}>${n} horas</option>`).join("")}</select></label>`).join("");
-  hoja("Jornada", `<div class="dos"><label class="campo">Año del horario<input class="in" id="jAnio" type="number" inputmode="numeric" value="${S.anio}"></label>
-      <label class="campo">Establecimiento<input class="in" id="jCol" value="${esc(S.colegio)}"></label></div>
+  hoja("Jornada", `<label class="campo">Año del horario<input class="in" id="jAnio" type="number" inputmode="numeric" value="${S.anio}"></label>
+      <label class="campo">Establecimiento<input class="in" id="jCol" value="${esc(S.colegio)}"></label>
     <h3>Horas pedagógicas</h3><p class="nota" style="margin-top:0">Inicio · término · qué viene después (recreo, almuerzo o la hora siguiente).</p>
     <div id="jHoras">${S.horas.map(filas).join("")}</div>
     <div class="dos"><button class="btn lin" type="button" id="jMas">+ Hora</button><button class="btn lin" type="button" id="jMenos">− Última hora</button></div>
