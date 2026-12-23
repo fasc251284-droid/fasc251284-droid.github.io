@@ -221,3 +221,7 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .cargando #cargandoTxt{font-size:23px; font-weight:800; color:#fff} .cargando .nota{color:#fff!important; font-size:16px!important; margin:0}
 .cargando .spin{width:58px; height:58px; border:5px solid rgba(255,255,255,.28); border-top-color:#fff}
 .cargando .aviso,.cargando .aviso.ok{background:rgba(0,0,0,.2)!important; color:#fff!important; border:0!important; border-radius:18px; padding:13px 18px; font-size:15.5px; line-height:1.4}
+
+/* en el teléfono, los pares con textos largos van uno por fila para que no se corten */
+@media (max-width:699px){ .fila2:has(#selAsig,#acA,#pCab,#ruA,#plaAl,#caT,#inPer,#acDer,#lcAsig,#bkA){grid-template-columns:minmax(0,1fr)!important; flex-direction:column} .fila2:has(#selAsig,#acA,#pCab,#ruA,#plaAl,#caT,#inPer,#acDer,#lcAsig,#bkA)>*{width:100%} }
+#tfModo,#imI{font-size:16px; letter-spacing:-.025em; padding-left:10px; padding-right:30px}
