@@ -184,3 +184,7 @@ body:has(.nav button.on[data-v=ajustes]){--campo:#ede7fe; --suave:#dbd0fb; --sec
 @media (min-width:1000px){ .ins-tipos{grid-template-columns:repeat(3,minmax(0,1fr))} .ins-tipos.pla-usos{grid-template-columns:repeat(4,minmax(0,1fr))} }
 .cob-num > div:last-child:nth-child(odd){grid-column:1 / -1}
 @media (min-width:1000px){ .cob-num{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important} .cob-num > div:last-child:nth-child(odd){grid-column:auto} }
+
+.rev{margin:0 0 12px; padding:13px 15px; border-radius:18px; font-size:14.5px; line-height:1.4} .rev > b{display:block; font-size:16px} .rev p{margin:4px 0 0}
+.rev.bien{background:#e3f5ea; color:#12482f} .rev.mal{background:#fff3d9; color:#4a3300} .rev .btn{min-height:46px} .rev > .btn{margin-top:9px}
+.rev-it{margin-top:11px; padding:12px; border-radius:14px; background:#fff; color:#1d2b36} .rev-it small{font-weight:800; color:#8a5a00} .rev-it .fila2{margin-top:10px}
