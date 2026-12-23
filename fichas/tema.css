@@ -225,3 +225,25 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 /* en el teléfono, los pares con textos largos van uno por fila para que no se corten */
 @media (max-width:699px){ .fila2:has(#selAsig,#acA,#pCab,#ruA,#plaAl,#caT,#inPer,#acDer,#lcAsig,#bkA){grid-template-columns:minmax(0,1fr)!important; flex-direction:column} .fila2:has(#selAsig,#acA,#pCab,#ruA,#plaAl,#caT,#inPer,#acDer,#lcAsig,#bkA)>*{width:100%} }
 #tfModo,#imI{font-size:16px; letter-spacing:-.025em; padding-left:10px; padding-right:30px}
+
+/* pantallas para proyectar: todo a la vista en cualquier tamaño */
+.proy{justify-content:flex-start!important; overflow-y:auto} .proy #proyBody{margin:auto!important}
+.reloj-et{text-align:center}
+.proy .grupos{max-width:none; align-items:stretch} .proy .grupo{min-width:0; overflow-wrap:break-word}
+.proy .grupo b{font-size:calc(clamp(18px,2.2vw,34px)*var(--z,1))} .proy .grupo div{font-size:calc(clamp(16px,1.9vw,30px)*var(--z,1)); line-height:1.35}
+.proy .ruleta-wrap{width:min(86vw,calc(100dvh - 325px),640px); min-width:210px}
+@media (orientation:landscape) and (max-height:540px){
+  .proy:has(.ruleta-wrap) #proyBody{display:grid!important; grid-template-columns:auto minmax(0,1fr); gap:4px 28px; align-items:center; width:100%; padding:0 24px}
+  .proy:has(.ruleta-wrap) .ruleta-wrap{grid-column:1; grid-row:1 / span 4; width:min(46vw,calc(100dvh - 60px))}
+  .proy:has(.ruleta-wrap) #proyBody>:not(.ruleta-wrap){grid-column:2}
+  .reloj-big{font-size:clamp(60px,34vh,150px)!important} .reloj-btns{margin-top:12px} }
+.quiz .q-enun{font-size:calc(clamp(22px,4vw,60px)*var(--z,1))} .quiz .q-op{font-size:calc(clamp(17px,2.6vw,40px)*var(--z,1)); min-height:calc(clamp(64px,13vh,150px)*var(--z,1)); padding-block:calc(clamp(12px,2vh,26px)*var(--z,1))}
+.quiz .q-lect{font-size:calc(clamp(17px,2.3vw,34px)*var(--z,1))} .quiz .q-orden li{font-size:calc(clamp(17px,2.4vw,36px)*var(--z,1)); padding-block:calc(clamp(10px,1.8vh,20px)*var(--z,1))}
+.q-centro{justify-content:flex-start!important; overflow-y:auto} .q-centro>:first-child{margin-top:auto!important} .q-centro>:last-child{margin-bottom:auto!important}
+.mp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important; max-width:none; padding:0 4px} .mp-eq{min-width:0; padding-block:calc(18px*var(--z,1))} .mp-n{overflow-wrap:break-word; font-size:calc(clamp(18px,3vw,36px)*var(--z,1))} .mp-p{font-size:calc(clamp(60px,14vw,190px)*var(--z,1))} .mp-b button{min-width:0; flex:1 1 0; max-width:90px}
+@media (min-width:700px){ .mp-grid{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))!important} }
+.mp-eq{container-type:inline-size} .mp-p{font-size:min(calc(clamp(60px,14vw,190px)*var(--z,1)),46cqw)}
+.q-centro{padding-inline:10px} .q-ops .q-op:last-child:nth-child(odd){grid-column:1/-1} .quiz.revelado .q-op.ok{transform:none!important; outline-offset:-1px}
+@media (max-width:640px){ .q-eqs{display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible!important} .q-eq{text-align:center; padding-inline:4px; font-size:12.5px; overflow:hidden; text-overflow:ellipsis}
+  .quiz.revelado .q-marcar{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%} .q-marcar>span{grid-column:1/-1; text-align:center} .q-tm{min-width:0; overflow-wrap:anywhere} }
+@media (max-height:540px){ .q-fin .podio>div{min-height:64px!important} .q-fin h2{font-size:26px!important; margin:0 0 6px!important} }
