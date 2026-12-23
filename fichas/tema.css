@@ -160,3 +160,27 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 #rpCuerpo .campo{margin-bottom:14px} #rpCuerpo .ins-act{margin-bottom:14px}
 .rp-oa{margin:20px 0 14px; padding:11px 13px; border-radius:14px; background:var(--secl); font-size:14px} .rp-oa > b{display:block; font-size:15px} .rp-oa span{display:block; margin-top:5px; line-height:1.4}
 #rpCuerpo .oa-inds{margin-bottom:10px}
+
+/* ===== Color más suave (2.57): fondos claros y el color fuerte solo en lo importante ===== */
+body{--campo:#e4f2fc; --suave:#cbe5f8; --secl:#ebf5fc}
+body:has(.nav button.on[data-v=mis]){--campo:#fff1d3; --suave:#ffe2ad; --secl:#fef6e6}
+body:has(.nav button.on[data-v=herr]){--campo:#dff5ea; --suave:#c3ebd6; --secl:#eaf7f0}
+body:has(.nav button.on[data-v=guias]){--campo:#ffe8ef; --suave:#ffd3e1; --secl:#fdf0f4}
+body:has(.nav button.on[data-v=ajustes]){--campo:#ede7fe; --suave:#dbd0fb; --secl:#f3effd}
+#plantillas .pl[data-id=guia]{--pc:#1778b5} #plantillas .pl[data-id=ficha]{--pc:#4a5bc7} #plantillas .pl[data-id=lectura]{--pc:#8347b8} #plantillas .pl[data-id=organizador]{--pc:#16805a} #plantillas .pl[data-id=evaluacion]{--pc:#c2491d} #plantillas .pl[data-id=ensayo]{--pc:#9a6200} #plantillas .pl[data-id=diagnostica]{--pc:#0b7c86} #plantillas .pl[data-id=pendiente]{--pc:#bf3565} #plantillas .pl[data-id=registro]{--pc:#547a14} #plantillas .pl[data-id=sopa]{--pc:#b8276b} #plantillas .pl[data-id=ticket]{--pc:#9a6200} #plantillas .pl[data-id=repaso]{--pc:#c2491d} #plantillas .pl[data-id=tarea]{--pc:#8f5500} 
+#plantillas .pl{background:color-mix(in srgb,var(--pc) 13%,#fff)!important}
+#plantillas .pl b{color:color-mix(in srgb,var(--pc) 72%,#0d1f2b)!important} #plantillas .pl small{color:#465866!important}
+#plantillas .pl .mos{width:38px!important; height:38px!important; flex:0 0 38px; border-radius:12px!important; background:var(--pc)!important; display:grid; place-items:center} #plantillas .pl .mos .ic{width:21px!important; height:21px!important; color:#fff!important}
+#plantillas .pl.on{background:var(--pc)!important; box-shadow:none!important; outline:0!important} #plantillas .pl.on .mos{background:rgba(255,255,255,.22)!important}
+.fav-h{border-top:0!important; border-radius:24px!important; padding:16px!important; box-shadow:none!important} .fav-h h2{margin:0 0 12px; font-size:19px; font-weight:900; color:var(--sec2)}
+.fav-grid{gap:10px!important} .fav-grid button{position:relative; min-height:60px!important; padding:9px 11px!important; border:0!important; border-radius:16px!important; background:color-mix(in srgb,var(--c) 11%,#fff)!important; color:#14293a; font-size:15px!important; font-weight:800!important; line-height:1.15}
+.fav-grid .mos{width:38px!important; height:38px!important; border-radius:12px!important; background:var(--c)!important; color:#fff!important} .fav-grid button i{position:absolute; right:8px; top:5px; font-style:normal; font-size:12px; color:#b37300}
+#hTodas{margin-bottom:14px} #momentos.plegado{display:none!important}
+@media (min-width:1000px){
+  .fav-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important} .fav-grid button{min-height:72px!important}
+  /* menos alto y menos bajar en pantalla grande */
+  .chips.ca4#caNivel{grid-template-columns:repeat(8,minmax(0,1fr))}
+}
+@media (min-width:1000px){ .ins-tipos{grid-template-columns:repeat(3,minmax(0,1fr))} .ins-tipos.pla-usos{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.cob-num > div:last-child:nth-child(odd){grid-column:1 / -1}
+@media (min-width:1000px){ .cob-num{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important} .cob-num > div:last-child:nth-child(odd){grid-column:auto} }
