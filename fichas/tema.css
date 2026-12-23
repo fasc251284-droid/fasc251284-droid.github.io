@@ -247,3 +247,5 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 @media (max-width:640px){ .q-eqs{display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible!important} .q-eq{text-align:center; padding-inline:4px; font-size:12.5px; overflow:hidden; text-overflow:ellipsis}
   .quiz.revelado .q-marcar{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%} .q-marcar>span{grid-column:1/-1; text-align:center} .q-tm{min-width:0; overflow-wrap:anywhere} }
 @media (max-height:540px){ .q-fin .podio>div{min-height:64px!important} .q-fin h2{font-size:26px!important; margin:0 0 6px!important} }
+.g-fila.duda{outline:3px solid #f0b429; outline-offset:2px; border-radius:12px; background:#fff8e5}
+.co-fallas{display:grid; grid-template-columns:repeat(3,1fr); gap:8px} .co-fallas img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; border:1px solid #d5dfe0}
