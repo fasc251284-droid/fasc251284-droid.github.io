@@ -188,3 +188,17 @@ body:has(.nav button.on[data-v=ajustes]){--campo:#ede7fe; --suave:#dbd0fb; --sec
 .rev{margin:0 0 12px; padding:13px 15px; border-radius:18px; font-size:14.5px; line-height:1.4} .rev > b{display:block; font-size:16px} .rev p{margin:4px 0 0}
 .rev.bien{background:#e3f5ea; color:#12482f} .rev.mal{background:#fff3d9; color:#4a3300} .rev .btn{min-height:46px} .rev > .btn{margin-top:9px}
 .rev-it{margin-top:11px; padding:12px; border-radius:14px; background:#fff; color:#1d2b36} .rev-it small{font-weight:800; color:#8a5a00} .rev-it .fila2{margin-top:10px}
+
+.nube{margin:0 0 12px; padding:11px 14px; border-radius:16px; font-size:13.5px; line-height:1.35} .nube:empty{display:none} .nube b{display:block; font-size:15px}
+.nube.ok{background:#e3f5ea; color:#12482f} .nube.pend{background:#fff3d9; color:#4a3300} .nube.local{background:#eef2f5; color:#33454f}
+/* legibilidad y toque */
+.cob-est{background:color-mix(in srgb,var(--c) 70%,#10222f)!important; font-size:12px!important; color:#fff!important}
+.j-fav:not(.on){color:#6b7780!important} .tipo-pl{font-size:12px!important; color:color-mix(in srgb,var(--c,#1f5f8b) 78%,#000)!important} .est-n{background:#0f5d90!important; color:#fff!important}
+.ml-n,.anillo small{font-size:12px!important} .asiento{font-size:11.5px} .asiento span{font-size:11.5px!important}
+.card summary,.ventana summary{min-height:44px; padding-block:11px}
+#ruU{height:36px} .pla-lk{min-height:40px}
+.btn.sec.t-ia{background:var(--suave)!important; color:var(--sec2)!important; border:1.5px solid color-mix(in oklab,var(--sec) 60%,#fff)!important}
+.asiento.vacio{color:#5d6b75!important} #plaTr{color:#0c4f7c!important} #vacioCrear{background:var(--sec2)!important}
+.cob-est{background:color-mix(in srgb,var(--c) 55%,#10222f)!important}
+#mlCursos .ml-n{color:inherit!important; opacity:1!important}
+.dec-fila button{color:#0a5a38!important}
