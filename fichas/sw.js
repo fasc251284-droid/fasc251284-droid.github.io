@@ -1,8 +1,8 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-2.59.0";
+const CACHE = "fichas-jp2-2.60.0";
 const CACHE_LIB = "fichas-jp2-lib-1";
-const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=2.59.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=2.59.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=2.60.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=2.60.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const EXTERNOS = ["cdn.jsdelivr.net"];
 
 self.addEventListener("install", (e) => {
@@ -26,6 +26,12 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.origin !== location.origin) return;
+
+  /* Imágenes y letras no cambian dentro de una versión: primero la caché, así aparecen al tiro aunque la señal sea mala */
+  if (/\.(png|woff2|ttf)$/.test(url.pathname)) {
+    e.respondWith(caches.open(CACHE).then((c) => c.match(req).then((r) => r || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    return;
+  }
 
   /* La app: primero la red (para recibir versiones nuevas) y sin señal, la caché */
   e.respondWith(

@@ -202,3 +202,10 @@ body:has(.nav button.on[data-v=ajustes]){--campo:#ede7fe; --suave:#dbd0fb; --sec
 .cob-est{background:color-mix(in srgb,var(--c) 55%,#10222f)!important}
 #mlCursos .ml-n{color:inherit!important; opacity:1!important}
 .dec-fila button{color:#0a5a38!important}
+
+/* encabezado y barra de abajo quietos: sin rebote al llegar arriba o al final */
+html,body{overscroll-behavior-y:none}
+html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
+.ventana{overscroll-behavior:contain}
+@media screen{ .top{position:fixed!important; top:0; left:0; right:0} body{padding-top:var(--alto-top,calc(96px + env(safe-area-inset-top)))} }
+.top img{height:80px!important; margin:-7px -8px!important; filter:none!important} @media (min-width:1000px){.top img{height:86px!important}}
