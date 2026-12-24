@@ -434,7 +434,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.11.0";
+const VERSION_APP = "2.12.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -2306,9 +2306,11 @@ function aplicarLectura(modo) {
    hasta que se pasan al libro. */
 const CORRECTOR = { pruebas: [], elegida: null };
 /* El mismo cálculo que usa el Corrector. */
-function notaDePrueba(p, r) {
-  const pts = Array.from({ length: p.n }, (_, i) => +((p.pts || [])[i]) || 1), total = pts.reduce((x, y) => x + y, 0);
-  const pje = pts.reduce((t, w, i) => t + (r[i] && r[i] === p.pauta[i] ? w : 0), 0), corte = total * p.exig / 100, min = p.min === 1 ? 1 : 2;
+function notaDePrueba(p, r, e) {
+  const esc = +p.esc || 0; // puntos de las preguntas escritas: sin ellos todavía no hay nota
+  if (esc && (e === undefined || e === null || e === "")) return null;
+  const pts = Array.from({ length: p.n }, (_, i) => +((p.pts || [])[i]) || 1), total = Math.round((pts.reduce((x, y) => x + y, 0) + esc) * 100) / 100;
+  const pje = Math.round((Math.round(pts.reduce((t, w, i) => t + (r[i] && r[i] === p.pauta[i] ? w : 0), 0) * 100) / 100 + Math.min(esc, +e || 0)) * 100) / 100, corte = total * p.exig / 100, min = p.min === 1 ? 1 : 2;
   const n = pje <= corte ? min + (4 - min) * (corte ? pje / corte : 1) : 4 + 3 * ((pje - corte) / (total - corte || 1));
   return Math.round(Math.min(7, Math.max(min, n)) * 10) / 10;
 }
@@ -2344,26 +2346,27 @@ function emparejarNotas(lista) {
   return { calzan: calzan.sort((x, y) => x.n - y.n), fuera, sin: libres };
 }
 function previaCorrector(titulo, lista, fecha) {
-  const a = asigActual(), bajas = lista.filter((x) => nota(x.nota) === null), m = emparejarNotas(lista.filter((x) => nota(x.nota) !== null));
+  const a = asigActual(), falta = lista.filter((x) => x.nota === null), bajas = lista.filter((x) => x.nota !== null && nota(x.nota) === null), m = emparejarNotas(lista.filter((x) => nota(x.nota) !== null));
   CORRECTOR.elegida = m;
   const igual = a.columnas.some((_, k) => m.calzan.length > 1 && m.calzan.every((c) => a.filas[c.i].notas[k] === c.nota));
   const nombres = (l) => l.map((x) => esc(x.nombre)).join(", ");
   modal(`<h3>${esc(titulo)}</h3>
-    <p class="sub" style="margin:4px 0 10px">Se ${m.calzan.length === 1 ? "agrega 1 nota" : `agregan ${m.calzan.length} notas`} a ${esc(a.nombre)} como una nota nueva. Las que ya están no se tocan.${a.filas.some((f) => f.s2 !== null) ? " El promedio del 2° semestre sigue siendo el del libro: cámbialo cuando lo anotes allá." : ""}</p>
+    <p class="sub" style="margin:4px 0 10px">${!m.calzan.length ? "Todavía no hay notas listas para agregar." : `Se ${m.calzan.length === 1 ? "agrega 1 nota" : `agregan ${m.calzan.length} notas`} a ${esc(a.nombre)} como una nota nueva. Las que ya están no se tocan.`}${m.calzan.length && a.filas.some((f) => f.s2 !== null) ? " El promedio del 2° semestre sigue siendo el del libro: cámbialo cuando lo anotes allá." : ""}</p>
     ${igual ? `<p class="aviso"><b>Ya hay una nota igual a esta.</b> Puede que la hayas agregado antes.</p>` : ""}
     ${m.fuera.length ? `<p class="aviso"><b>No encontré en esta lista a:</b> ${nombres(m.fuera)}. Su nota no se agrega; escríbela tú si corresponde.</p>` : ""}
+    ${falta.length ? `<p class="aviso"><b>Falta el puntaje de las preguntas escritas:</b> ${nombres(falta)}. Anótalo en el Corrector para tener su nota.</p>` : ""}
     ${bajas.length ? `<p class="aviso"><b>Fuera de la escala 2,0 a 7,0:</b> ${bajas.map((x) => `${esc(x.nombre)} (${num1(x.nota)})`).join(", ")}. No se agregan.</p>` : ""}
-    ${m.sin.length ? `<p class="sub" style="margin:0 0 10px"><b>Quedan sin esta nota:</b> ${nombres(m.sin.map((x) => ({ nombre: x.nombre || "N° " + x.n })))}.</p>` : ""}
-    <label class="lbl" for="corr-col">Fecha o nombre de la nota</label>
+    ${m.calzan.length && m.sin.length ? `<p class="sub" style="margin:0 0 10px"><b>Quedan sin esta nota:</b> ${nombres(m.sin.map((x) => ({ nombre: x.nombre || "N° " + x.n })))}.</p>` : ""}
+    ${!m.calzan.length ? "" : `<label class="lbl" for="corr-col">Fecha o nombre de la nota</label>
     <input class="campo" id="corr-col" maxlength="16" value="${esc(fecha)}" autocomplete="off">
-    <div class="co-lista">${m.calzan.map((c) => `<div><span class="mono">${c.n}</span><span>${esc(c.nombre)}</span><b${c.nota < 4 ? ' class="baja"' : ""}>${num1(c.nota)}</b></div>`).join("")}</div>
+    <div class="co-lista">${m.calzan.map((c) => `<div><span class="mono">${c.n}</span><span>${esc(c.nombre)}</span><b${c.nota < 4 ? ' class="baja"' : ""}>${num1(c.nota)}</b></div>`).join("")}</div>`}
     <div class="fila" style="margin-top:12px">${m.calzan.length ? `<button class="btn pri" data-a="corr-aplicar">Agregar ${m.calzan.length === 1 ? "la nota" : "las notas"}</button>` : ""}<button class="btn" data-a="corrector">Volver</button></div>`);
 }
 const diaMes = (t) => { const d = new Date(t || Date.now()); return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
 function elegirPrueba(k) {
   const p = CORRECTOR.pruebas[k]; if (!p) return;
   const cuando = Math.min(...Object.values(p.res).map((r) => r.t || p.t || Date.now()));
-  previaCorrector(p.nom, Object.entries(p.res).map(([nombre, r]) => ({ nombre, nota: notaDePrueba(p, r.r || []) })), diaMes(cuando));
+  previaCorrector(p.nom, Object.entries(p.res).map(([nombre, r]) => ({ nombre, nota: notaDePrueba(p, r.r || [], r.e) })), diaMes(cuando));
 }
 function pegarNotas() {
   const l = $("#corr-pegado").value.split(/\n/).map((x) => x.trim()).filter(Boolean).map((x) => { const m = x.match(/^(?:\d{1,2}[.)]?\s+)?(.*?)[\s;]+([1-7][.,]\d)$/); return m ? { nombre: m[1].trim(), nota: Number(m[2].replace(",", ".")) } : null; }).filter((x) => x && x.nombre);
