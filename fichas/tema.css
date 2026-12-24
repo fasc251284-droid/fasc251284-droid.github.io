@@ -266,3 +266,5 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .card:has(#lcForm .on[data-k=comp]) ~ #rdOut #lcRot{display:none!important}
 .pm-dias{display:grid; grid-template-columns:repeat(5,1fr); gap:8px} .pm-dias button{min-height:46px; border:1.5px solid color-mix(in srgb,var(--sec) 35%,#fff); border-radius:14px; background:#fff; color:var(--sec2); font-weight:800; font-size:16px} .pm-dias button.on{background:var(--sec); border-color:var(--sec); color:#fff}
 .pm-clase{margin:16px 0 8px; padding:8px 12px; border-radius:10px; background:var(--secl); color:var(--sec2); font-weight:800; font-size:14.5px} .pm-oa{margin:10px 0 2px; font-weight:800; font-size:14px; color:var(--sec2)} .pm-pie{padding:10px 0 14px; border-bottom:1px solid #e3eaef; margin-bottom:10px}
+.pm-dias button{line-height:1.15; padding:7px 0} .pm-dias button small{display:block; font-size:12.5px; font-weight:700}
+.pm-dias button small{color:inherit!important}
