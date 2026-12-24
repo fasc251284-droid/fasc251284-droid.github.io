@@ -263,3 +263,4 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .card:has(#lcForm):not(:has(#lcForm .on[data-k=comp])) :is(#lcIndW,#lcFormW,#lcMi,#lcMc){display:none!important}
 .card:has(#lcForm .on[data-k=obj]) #lcMomW,.card:has(#lcForm .on[data-k=act]) #lcObjW{display:none!important}
 .card:has(#lcForm):not(:has(#lcForm .on[data-k=comp])) ~ #rdOut #rdTxt{min-height:120px!important}
+.card:has(#lcForm .on[data-k=comp]) ~ #rdOut #lcRot{display:none!important}
