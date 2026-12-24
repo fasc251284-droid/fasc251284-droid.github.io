@@ -434,7 +434,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.12.0";
+const VERSION_APP = "2.12.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -2317,7 +2317,14 @@ function notaDePrueba(p, r, e) {
 async function buscarPruebas() {
   const mapa = new Map(), borradas = new Set();
   const sumar = (k) => { if (!k || typeof k !== "object") return; (k.borradas || []).forEach((x) => borradas.add(x));
-    (Array.isArray(k.corrector) ? k.corrector : []).forEach((p) => { if (p && p.id && Array.isArray(p.pauta) && (!mapa.has(p.id) || (p.t || 0) > (mapa.get(p.id).t || 0))) mapa.set(p.id, p); }); };
+    (Array.isArray(k.corrector) ? k.corrector : []).forEach((p) => { if (!p || !p.id || !Array.isArray(p.pauta)) return;
+      /* La misma prueba puede estar corregida por partes en dos equipos: se juntan las hojas, la más reciente de cada estudiante. */
+      const v = mapa.get(p.id); if (!v) { mapa.set(p.id, p); return; }
+      const res = Object.assign({}, v.res), quit = Object.assign({}, v.quit);
+      Object.entries(p.res || {}).forEach(([n, r]) => { if (!res[n] || (r.t || 0) > (res[n].t || 0)) res[n] = r; });
+      Object.entries(p.quit || {}).forEach(([n, t]) => { quit[n] = Math.max(quit[n] || 0, t); });
+      Object.keys(res).forEach((n) => { if (quit[n] && (res[n].t || 0) <= quit[n]) delete res[n]; });
+      mapa.set(p.id, Object.assign({}, (p.t || 0) > (v.t || 0) ? p : v, { res, quit })); }); };
   sumar(lsGet("fichasjp2_kit", null));
   const u = await usuario();
   if (u) { try { const { data } = await sb.from(TABLA).select("borradas:contenido->borradas, corrector:contenido->corrector").eq("user_id", u.id).eq("curso_id", "kit-jp2").maybeSingle(); sumar(data); } catch {} }
