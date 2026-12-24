@@ -366,6 +366,9 @@ details.parciales summary{font-weight:700; color:var(--azul-oscuro); padding:6px
 .h-tabla-inf td, .h-tabla-inf th{padding:2px 5px; line-height:1.2}
 .acc-desc{margin:-4px 0 8px; color:var(--soft); font-size:13.5px; line-height:1.35}
 .acc-rejilla .acc-ancho{grid-column:1 / -1}
+.co-op{display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; min-height:56px; margin-bottom:8px; text-align:left; white-space:normal} .co-op small{font-size:13px; font-weight:600; color:var(--soft)}
+.co-pegar{margin-top:6px; border-top:1px solid var(--line); padding-top:4px} .co-pegar summary{min-height:44px; display:flex; align-items:center; font-weight:700; cursor:pointer}
+.co-lista{margin-top:12px; border:1px solid var(--line); border-radius:12px; max-height:38vh; overflow:auto} .co-lista>div{display:grid; grid-template-columns:28px 1fr auto; gap:8px; align-items:center; padding:9px 12px; font-size:15px; border-bottom:1px solid var(--line)} .co-lista>div:last-child{border-bottom:0} .co-lista .mono{color:var(--soft)} .co-lista .baja{color:var(--rojo)}
 .acciones .ind-tit:first-of-type{margin-top:10px}
 
 /* Primeros lugares */
@@ -431,7 +434,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.10.0";
+const VERSION_APP = "2.11.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1861,9 +1864,9 @@ function htmlCambios(a) {
   const l = cambiosDe(a);
   if (!l.length) return "";
   const ahora = (f, k) => (k === "s1" || k === "s2" ? f[k] : f.notas[+k]);
-  return `<p class="aviso aviso-mod"><b><span class="punto-mod"></span> ${l.length} ${l.length === 1 ? "nota modificada" : "notas modificadas"} en la app:</b> recuerda ${l.length === 1 ? "revisarla o corregirla" : "revisarlas o corregirlas"} en el libro de clases. En los PDF y Word salen con el mismo punto.
-    ${l.map(({ f, k }) => `<br>• <b>N° ${f.n} ${esc(nombreFila(f))}</b>, ${esc(rotuloCasilla(a, k))}: ${f.mod[k] === null ? "estaba vacía" : num1(f.mod[k])} → <b>${ahora(f, k) === null ? "vacía" : num1(ahora(f, k))}</b>`).join("")}
-    <br><button class="enlace" style="padding:4px 0;min-height:0" data-a="mod-listo">Ya las pasé al libro: quitar los puntos</button></p>`;
+  return `<div class="aviso aviso-mod"><b><span class="punto-mod"></span> ${l.length} ${l.length === 1 ? "nota modificada" : "notas modificadas"} en la app:</b> recuerda ${l.length === 1 ? "revisarla o corregirla" : "revisarlas o corregirlas"} en el libro de clases. En los PDF y Word salen con el mismo punto.
+    ${l.length > 6 ? `<details><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700">Ver la lista</summary>` : ""}${l.map(({ f, k }, i) => `${i || l.length <= 6 ? "<br>" : ""}• <b>N° ${f.n} ${esc(nombreFila(f))}</b>, ${esc(rotuloCasilla(a, k))}: ${f.mod[k] === null ? "estaba vacía" : num1(f.mod[k])} → <b>${ahora(f, k) === null ? "vacía" : num1(ahora(f, k))}</b>`).join("")}
+    ${l.length > 6 ? "</details>" : "<br>"}<button class="enlace" style="padding:4px 0;min-height:0" data-a="mod-listo">Ya las pasé al libro: quitar los puntos</button></div>`;
 }
 
 /* Comprobación con el libro: el promedio del 2° semestre escrito en el libro tiene
@@ -1873,8 +1876,12 @@ function htmlCambios(a) {
 const promCrudo = (notas) => { const v = notas.filter((x) => typeof x === "number"); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
 function noCalza(a, f) {
   if (a.conceptual || retFila(f) || f.revisado || typeof f.s2 !== "number") return false;
-  const v = f.notas.filter((x) => typeof x === "number");
-  return v.length >= 2 && Math.abs(promCrudo(v) - f.s2) > 0.0501;
+  const difiere = (v) => v.length >= 2 && Math.abs(promCrudo(v) - f.s2) > 0.0501;
+  if (!difiere(f.notas.filter((x) => typeof x === "number"))) return false;
+  /* Una nota agregada en la app que todavía no está en el libro no puede calzar con el promedio
+     escrito: si las notas que sí son del libro calzan, la fila está bien leída. */
+  const delLibro = f.notas.filter((x, k) => typeof x === "number" && !(esMod(f, k) && f.mod[String(k)] === null));
+  return delLibro.length === f.notas.filter((x) => typeof x === "number").length || difiere(delLibro);
 }
 /* Aviso de filas que no calzan: se rehace al corregir una casilla y desaparece cuando ya no queda ninguna. */
 function htmlCorridos(a) {
@@ -1956,6 +1963,7 @@ function vistaAsignatura() {
     <h3 class="ind-tit" style="margin-top:0">Editar</h3>
     <div class="acc-rejilla">
       <button class="btn acc-pri" data-a="leer-abrir">📷 Agregar otra foto</button>
+      <button class="btn acc-ancho" data-a="corrector">✅ Traer notas del Corrector</button>
       <button class="btn" data-a="columna">➕ Agregar nota</button>
       <button class="btn" data-a="agregar-estudiante">👤 Agregar estudiante</button>
       <button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
@@ -2290,6 +2298,85 @@ function aplicarLectura(modo) {
   LECTURA.resultado = null; LECTURA.fotos = [];
   cerrarModal(); guardar(); pintar(); window.scrollTo(0, 0);
   if (deshacer) toast(deshacer.texto, true);
+}
+
+/* ---------- Notas del Corrector (Fichas JP2) ----------
+   Las pruebas corregidas con la cámara se agregan como una nota nueva. Nunca cambian una nota
+   que ya está ni agregan estudiantes: el libro manda. Quedan con el punto de "modificada"
+   hasta que se pasan al libro. */
+const CORRECTOR = { pruebas: [], elegida: null };
+/* El mismo cálculo que usa el Corrector. */
+function notaDePrueba(p, r) {
+  const pts = Array.from({ length: p.n }, (_, i) => +((p.pts || [])[i]) || 1), total = pts.reduce((x, y) => x + y, 0);
+  const pje = pts.reduce((t, w, i) => t + (r[i] && r[i] === p.pauta[i] ? w : 0), 0), corte = total * p.exig / 100, min = p.min === 1 ? 1 : 2;
+  const n = pje <= corte ? min + (4 - min) * (corte ? pje / corte : 1) : 4 + 3 * ((pje - corte) / (total - corte || 1));
+  return Math.round(Math.min(7, Math.max(min, n)) * 10) / 10;
+}
+async function buscarPruebas() {
+  const mapa = new Map(), borradas = new Set();
+  const sumar = (k) => { if (!k || typeof k !== "object") return; (k.borradas || []).forEach((x) => borradas.add(x));
+    (Array.isArray(k.corrector) ? k.corrector : []).forEach((p) => { if (p && p.id && Array.isArray(p.pauta) && (!mapa.has(p.id) || (p.t || 0) > (mapa.get(p.id).t || 0))) mapa.set(p.id, p); }); };
+  sumar(lsGet("fichasjp2_kit", null));
+  const u = await usuario();
+  if (u) { try { const { data } = await sb.from(TABLA).select("borradas:contenido->borradas, corrector:contenido->corrector").eq("user_id", u.id).eq("curso_id", "kit-jp2").maybeSingle(); sumar(data); } catch {} }
+  return [...mapa.values()].filter((p) => p.curso === S.cursoId && !borradas.has(p.id) && p.pauta.every(Boolean) && Object.keys(p.res || {}).length).sort((x, y) => (y.t || 0) - (x.t || 0));
+}
+async function abrirCorrector() {
+  modal(`<h3>Buscando tus pruebas…</h3><div class="cargando"></div>`);
+  const curso = S.cursoId; CORRECTOR.pruebas = await buscarPruebas();
+  if (!$("#capa .cargando") || S.cursoId !== curso) return;
+  const l = CORRECTOR.pruebas;
+  modal(`<h3>Notas del Corrector</h3>
+    <p class="sub" style="margin:4px 0 12px">${l.length ? `Pruebas de ${esc(cursoActual().nombre)} que corregiste en Fichas JP2. Elige cuál agregar a ${esc(asigActual().nombre)}.` : `No encontré pruebas corregidas de ${esc(cursoActual().nombre)}. Entra con la misma cuenta en Fichas JP2 y aquí, o pega las notas.`}</p>
+    ${l.map((p, k) => `<button class="btn co-op" data-a="corr-elegir" data-k="${k}"><b>${esc(p.nom)}</b><small>${Object.keys(p.res).length} ${Object.keys(p.res).length === 1 ? "nota" : "notas"}${p.asig ? " · " + esc(p.asig) : ""}</small></button>`).join("")}
+    <details class="co-pegar"${l.length ? "" : " open"}><summary>Pegar notas copiadas</summary>
+      <p class="sub" style="margin:6px 0">En el Corrector toca «Copiar notas en orden de lista» y pégalas aquí.</p>
+      <textarea id="corr-pegado" class="campo" rows="4" placeholder="1  Nombre del estudiante  6,5"></textarea>
+      <button class="btn pri" style="margin-top:8px" data-a="corr-pegar">Ver las notas</button></details>
+    <button class="btn" style="margin-top:12px" data-a="cerrar">Cancelar</button>`);
+}
+/* Empareja por nombre con las filas del libro; cada fila se usa una sola vez. */
+function emparejarNotas(lista) {
+  const a = asigActual(), libres = a.filas.map((f, i) => ({ i, f, n: f.n, nombre: nombreFila(f) })).filter((x) => !retFila(x.f)), calzan = [], fuera = [];
+  const usar = (x, e) => { libres.splice(libres.indexOf(e), 1); calzan.push({ i: e.i, n: e.n, nombre: e.nombre, nota: x.nota }); };
+  const resto = lista.filter((x) => { const e = libres.filter((y) => paraBuscar(y.nombre) === paraBuscar(x.nombre)); if (e.length === 1) { usar(x, e[0]); return false; } return true; });
+  resto.forEach((x) => { const e = libres.filter((y) => y.nombre && mismaPersona(y.nombre, x.nombre)); if (e.length === 1) usar(x, e[0]); else fuera.push(x); });
+  return { calzan: calzan.sort((x, y) => x.n - y.n), fuera, sin: libres };
+}
+function previaCorrector(titulo, lista, fecha) {
+  const a = asigActual(), bajas = lista.filter((x) => nota(x.nota) === null), m = emparejarNotas(lista.filter((x) => nota(x.nota) !== null));
+  CORRECTOR.elegida = m;
+  const igual = a.columnas.some((_, k) => m.calzan.length > 1 && m.calzan.every((c) => a.filas[c.i].notas[k] === c.nota));
+  const nombres = (l) => l.map((x) => esc(x.nombre)).join(", ");
+  modal(`<h3>${esc(titulo)}</h3>
+    <p class="sub" style="margin:4px 0 10px">Se ${m.calzan.length === 1 ? "agrega 1 nota" : `agregan ${m.calzan.length} notas`} a ${esc(a.nombre)} como una nota nueva. Las que ya están no se tocan.${a.filas.some((f) => f.s2 !== null) ? " El promedio del 2° semestre sigue siendo el del libro: cámbialo cuando lo anotes allá." : ""}</p>
+    ${igual ? `<p class="aviso"><b>Ya hay una nota igual a esta.</b> Puede que la hayas agregado antes.</p>` : ""}
+    ${m.fuera.length ? `<p class="aviso"><b>No encontré en esta lista a:</b> ${nombres(m.fuera)}. Su nota no se agrega; escríbela tú si corresponde.</p>` : ""}
+    ${bajas.length ? `<p class="aviso"><b>Fuera de la escala 2,0 a 7,0:</b> ${bajas.map((x) => `${esc(x.nombre)} (${num1(x.nota)})`).join(", ")}. No se agregan.</p>` : ""}
+    ${m.sin.length ? `<p class="sub" style="margin:0 0 10px"><b>Quedan sin esta nota:</b> ${nombres(m.sin.map((x) => ({ nombre: x.nombre || "N° " + x.n })))}.</p>` : ""}
+    <label class="lbl" for="corr-col">Fecha o nombre de la nota</label>
+    <input class="campo" id="corr-col" maxlength="16" value="${esc(fecha)}" autocomplete="off">
+    <div class="co-lista">${m.calzan.map((c) => `<div><span class="mono">${c.n}</span><span>${esc(c.nombre)}</span><b${c.nota < 4 ? ' class="baja"' : ""}>${num1(c.nota)}</b></div>`).join("")}</div>
+    <div class="fila" style="margin-top:12px">${m.calzan.length ? `<button class="btn pri" data-a="corr-aplicar">Agregar ${m.calzan.length === 1 ? "la nota" : "las notas"}</button>` : ""}<button class="btn" data-a="corrector">Volver</button></div>`);
+}
+const diaMes = (t) => { const d = new Date(t || Date.now()); return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
+function elegirPrueba(k) {
+  const p = CORRECTOR.pruebas[k]; if (!p) return;
+  const cuando = Math.min(...Object.values(p.res).map((r) => r.t || p.t || Date.now()));
+  previaCorrector(p.nom, Object.entries(p.res).map(([nombre, r]) => ({ nombre, nota: notaDePrueba(p, r.r || []) })), diaMes(cuando));
+}
+function pegarNotas() {
+  const l = $("#corr-pegado").value.split(/\n/).map((x) => x.trim()).filter(Boolean).map((x) => { const m = x.match(/^(?:\d{1,2}[.)]?\s+)?(.*?)[\s;]+([1-7][.,]\d)$/); return m ? { nombre: m[1].trim(), nota: Number(m[2].replace(",", ".")) } : null; }).filter((x) => x && x.nombre);
+  if (!l.length) { toast("No encontré notas en ese texto"); return; }
+  previaCorrector("Notas pegadas", l, diaMes());
+}
+function aplicarCorrector() {
+  const a = asigActual(), m = CORRECTOR.elegida; if (!a || !m || !m.calzan.length) return;
+  anotarDeshacer(m.calzan.length === 1 ? "Se agregó 1 nota" : `Se agregaron ${m.calzan.length} notas`);
+  const k = a.columnas.length; a.columnas.push(($("#corr-col").value.trim() || "N" + (k + 1)).slice(0, 16));
+  a.filas.forEach((f) => f.notas.push(null));
+  m.calzan.forEach((c) => { const f = a.filas[c.i]; f.notas[k] = c.nota; marcarCambio(f, k, null, c.nota); });
+  CORRECTOR.elegida = null; cerrarModal(); guardar(); pintar.mantenerScroll = true; pintar(); toast(deshacer.texto, true);
 }
 
 /* ---------- Excel ---------- */
@@ -3192,6 +3279,10 @@ document.addEventListener("click", async (evt) => {
     setTimeout(() => { const c = document.querySelector(`[data-r="${as.filas.length - 1}"][data-c="nota"], [data-r="${as.filas.length - 1}"][data-c="s1"]`); if (c) { c.scrollIntoView({ block: "center" }); c.focus(); } }, 80);
     return;
   }
+  if (a === "corrector") { abrirCorrector(); return; }
+  if (a === "corr-elegir") { elegirPrueba(+btn.dataset.k); return; }
+  if (a === "corr-pegar") { pegarNotas(); return; }
+  if (a === "corr-aplicar") { aplicarCorrector(); return; }
   if (a === "columna") {
     const as = asigActual(); as.columnas.push("N" + (as.columnas.length + 1)); as.filas.forEach((f) => f.notas.push(null));
     guardar(); pintar.mantenerScroll = true; pintar(); return;
