@@ -257,3 +257,9 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .mis-busca{margin-bottom:6px} .mis-busca .h-buscar{max-width:none} .mis-busca[hidden]{display:none}
 .lista .item .t b{white-space:normal!important; display:-webkit-box!important; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.25}
 .h-buscar .inp:focus{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b7383' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important; background-repeat:no-repeat!important; background-position:14px center!important}
+/* leccionario: solo lo que pide el formato elegido */
+.lc-form{display:grid; grid-template-columns:1fr 1fr; gap:8px} .lc-form button{min-height:48px; padding:8px 10px; border:1.5px solid color-mix(in srgb,var(--sec) 35%,#fff); border-radius:14px; background:#fff; color:var(--sec2); font-weight:800; font-size:14px; line-height:1.2} .lc-form button.on{background:var(--sec); border-color:var(--sec); color:#fff}
+@media(min-width:900px){.lc-form{grid-template-columns:repeat(4,1fr)}}
+.card:has(#lcForm):not(:has(#lcForm .on[data-k=comp])) :is(#lcIndW,#lcFormW,#lcMi,#lcMc){display:none!important}
+.card:has(#lcForm .on[data-k=obj]) #lcMomW,.card:has(#lcForm .on[data-k=act]) #lcObjW{display:none!important}
+.card:has(#lcForm):not(:has(#lcForm .on[data-k=comp])) ~ #rdOut #rdTxt{min-height:120px!important}
