@@ -1,9 +1,7 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-2.78.0";
-const CACHE_LIB = "fichas-jp2-lib-1";
-const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=2.78.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=2.78.0", "./omr.js?v=2.78.0", "./jszip.min.js?v=2.78.0", "./plantillas/planificacion-mensual.docx?v=2.78.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
-const EXTERNOS = ["cdn.jsdelivr.net"];
+const CACHE = "fichas-jp2-2.79.0";
+const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=2.79.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=2.79.0", "./omr.js?v=2.79.0", "./jszip.min.js?v=2.79.0", "./plantillas/planificacion-mensual.docx?v=2.79.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASICOS.map((u) => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));
@@ -11,7 +9,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) =>
-    Promise.all(ks.filter((k) => k.startsWith("fichas-jp2-") && k !== CACHE && k !== CACHE_LIB).map((k) => caches.delete(k)))
+    Promise.all(ks.filter((k) => k.startsWith("fichas-jp2-") && k !== CACHE).map((k) => caches.delete(k)))
   ).then(() => self.clients.claim()));
 });
 
@@ -20,12 +18,13 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  /* Librerías de PDF y Word: primero la caché */
-  if (EXTERNOS.some((d) => url.hostname.endsWith(d))) {
-    e.respondWith(caches.open(CACHE_LIB).then((c) => c.match(req).then((r) => r || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+  if (url.origin !== location.origin) return;
+
+  /* Librerías de PDF, Word y cuenta: llevan la versión en el nombre, así que primero la copia guardada */
+  if (/\/lib\/[^/]+\.js$/.test(url.pathname)) {
+    e.respondWith(caches.open("jp2-lib").then((c) => c.match(req).then((r) => r || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
-  if (url.origin !== location.origin) return;
 
   /* Imágenes y letras no cambian dentro de una versión: primero la caché, así aparecen al tiro aunque la señal sea mala */
   if (/\.(png|woff2|ttf)$/.test(url.pathname)) {

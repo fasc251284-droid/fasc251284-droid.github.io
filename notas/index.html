@@ -434,7 +434,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.13.0";
+const VERSION_APP = "2.14.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -625,11 +625,11 @@ let deshacer = null;
 let sb = null;
 async function iniciarServidor() {
   try {
-    const m = await Promise.race([import("https://esm.sh/@supabase/supabase-js@2"),
+    await Promise.race([cargarScript("../lib/supabase-2.120.0.js"),
       new Promise((_, r) => setTimeout(() => r(new Error("tardó demasiado")), 8000))]);
     /* Misma llave de sesión que Evaluaciones EF: en Safari, si ya entraste
        allá, aquí entras directo. */
-    sb = m.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "sb-evalef-auth" } });
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "sb-evalef-auth" } });
     /* Al abrir el enlace del correo de recuperación, se pide la contraseña nueva. */
     sb.auth.onAuthStateChange((evento) => { if (evento === "PASSWORD_RECOVERY") setTimeout(pedirClaveNueva, 800); });
   } catch { sb = null; }
@@ -2393,8 +2393,7 @@ function aplicarCorrector() {
 /* ---------- Excel ---------- */
 async function cargarXLSX() {
   if (window.XLSX) return window.XLSX;
-  await new Promise((res, rej) => { const s = document.createElement("script");
-    s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await cargarScript("../lib/xlsx-0.18.5.js");
   return window.XLSX;
 }
 let archivoListo = null;
@@ -2445,18 +2444,18 @@ async function descargarExcel() {
    estas notas son de todas las asignaturas). El PDF lleva texto real (nítido al imprimir) y el Word
    queda con tablas normales, para editarlo. */
 const LIB = {
-  pdfmake: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js",
-  pdffonts: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js",
-  docx: "https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"
+  pdfmake: "../lib/pdfmake-0.2.10.js",
+  pdffonts: "../lib/pdfmake-letras-0.2.10.js",
+  docx: "../lib/docx-8.5.0.js"
 };
-function cargarScript(src) {
-  return new Promise((res, rej) => {
-    if ([...document.scripts].some((s) => s.src === src)) return res();
-    const s = document.createElement("script");
-    s.src = src; s.onload = res; s.onerror = () => rej(new Error("No se pudo cargar la herramienta de descarga. Revisa tu conexión."));
-    document.head.appendChild(s);
-  });
+/* Cada librería se pide una sola vez; si falla por mala señal, el próximo intento la vuelve a pedir de verdad */
+const PEDIDOS = {};
+function cargarScript(src){
+  return PEDIDOS[src] = PEDIDOS[src] || new Promise((res, rej)=>{ const s = document.createElement("script"); s.src = src; s.onload = ()=> res(); s.onerror = ()=>{ delete PEDIDOS[src]; s.remove(); rej(new Error("No se pudo cargar la herramienta de descarga. Revisa tu conexión e intenta de nuevo.")); }; document.head.appendChild(s); });
 }
+/* Con buena señal se guardan las librerías de descarga: después funcionan aunque la red del colegio falle */
+setTimeout(async () => { const c = navigator.connection || {}; if (!navigator.onLine || c.saveData || /2g/.test(c.effectiveType || "") || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+  for (const u of Object.values(LIB)) { try { if (!(await caches.match(new URL(u, location.href).href))) await (await fetch(u)).arrayBuffer(); } catch (e) { return; } } }, 7000);
 /* Encabezado del colegio; si el curso tiene profesor(a) jefe, va antes de la última línea. */
 const lineasEncabezado = (asignatura) => ["Colegio Juan Pablo Segundo.", "Balmaceda Sur 335. Los Lagos",
   "Fono: (63) 2 461213 – Región De Los Ríos",

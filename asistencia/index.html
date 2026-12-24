@@ -184,7 +184,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    (punto = asiste, x = ausente): días asistidos y porcentaje
    de cada estudiante por mes y en el año.
    ========================================================= */
-const VERSION_APP = "1.0.0";
+const VERSION_APP = "1.1.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla y cuenta que Evaluaciones EF y Notas JP2, en filas propias ("asist-2026-c4"). */
@@ -312,10 +312,10 @@ function resumenAnual() {
 let sb = null;
 async function iniciarServidor() {
   try {
-    const m = await Promise.race([import("https://esm.sh/@supabase/supabase-js@2"),
+    await Promise.race([cargarScript("../lib/supabase-2.120.0.js"),
       new Promise((_, r) => setTimeout(() => r(new Error("tardó demasiado")), 8000))]);
     /* Misma llave de sesión que Evaluaciones EF y Notas JP2. */
-    sb = m.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "sb-evalef-auth" } });
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "sb-evalef-auth" } });
     sb.auth.onAuthStateChange((evento) => { if (evento === "PASSWORD_RECOVERY") setTimeout(pedirClaveNueva, 800); });
   } catch { sb = null; }
 }
@@ -992,18 +992,18 @@ function aplicarLectura(modo) {
 /* ---------- Descargas: PDF y Excel ----------
    Encabezado de los documentos del colegio: escudo a la izquierda y cinco líneas. */
 const LIB = {
-  pdfmake: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js",
-  pdffonts: "https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js",
-  xlsx: "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
+  pdfmake: "../lib/pdfmake-0.2.10.js",
+  pdffonts: "../lib/pdfmake-letras-0.2.10.js",
+  xlsx: "../lib/xlsx-0.18.5.js"
 };
-function cargarScript(src) {
-  return new Promise((res, rej) => {
-    if ([...document.scripts].some((s) => s.src === src && s.dataset.listo)) return res();
-    const s = document.createElement("script");
-    s.src = src; s.onload = () => { s.dataset.listo = "1"; res(); }; s.onerror = () => rej(new Error("No se pudo cargar la herramienta de descarga. Revisa tu conexión."));
-    document.head.appendChild(s);
-  });
+/* Cada librería se pide una sola vez; si falla por mala señal, el próximo intento la vuelve a pedir de verdad */
+const PEDIDOS = {};
+function cargarScript(src){
+  return PEDIDOS[src] = PEDIDOS[src] || new Promise((res, rej)=>{ const s = document.createElement("script"); s.src = src; s.onload = ()=> res(); s.onerror = ()=>{ delete PEDIDOS[src]; s.remove(); rej(new Error("No se pudo cargar la herramienta de descarga. Revisa tu conexión e intenta de nuevo.")); }; document.head.appendChild(s); });
 }
+/* Con buena señal se guardan las librerías de descarga: después funcionan aunque la red del colegio falle */
+setTimeout(async () => { const c = navigator.connection || {}; if (!navigator.onLine || c.saveData || /2g/.test(c.effectiveType || "") || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+  for (const u of Object.values(LIB)) { try { if (!(await caches.match(new URL(u, location.href).href))) await (await fetch(u)).arrayBuffer(); } catch (e) { return; } } }, 7000);
 const lineasEncabezado = () => ["Colegio Juan Pablo Segundo.", "Balmaceda Sur 335. Los Lagos", "Fono: (63) 2 461213 – Región De Los Ríos",
   "Profesor: Felipe Sanhueza Cárdenas.", "Registro de asistencia."];
 async function escudoPNG() {
