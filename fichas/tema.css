@@ -268,3 +268,5 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .pm-clase{margin:16px 0 8px; padding:8px 12px; border-radius:10px; background:var(--secl); color:var(--sec2); font-weight:800; font-size:14.5px} .pm-oa{margin:10px 0 2px; font-weight:800; font-size:14px; color:var(--sec2)} .pm-pie{padding:10px 0 14px; border-bottom:1px solid #e3eaef; margin-bottom:10px}
 .pm-dias button{line-height:1.15; padding:7px 0} .pm-dias button small{display:block; font-size:12.5px; font-weight:700}
 .pm-dias button small{color:inherit!important}
+.lc-plan{margin:2px 0 14px; padding:14px; border-radius:16px; background:var(--secl); border:1.5px solid color-mix(in srgb,var(--sec) 30%,#fff)} .lc-plan>b{display:block; margin-bottom:8px; color:var(--sec2)} .lc-plan .inp{background-color:#fff; margin-bottom:12px} .lc-plan p{margin:0 0 12px; font-size:15px; line-height:1.4} .lc-plan p:empty{display:none}
+.md-acc{display:grid!important; grid-template-columns:1fr 1fr; gap:8px} .md-acc .btn{width:100%} .md-plan{display:block; margin:6px 0 2px; font-size:13.5px; line-height:1.35; color:#3c4f5b}
