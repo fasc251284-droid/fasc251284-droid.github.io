@@ -251,3 +251,5 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .co-fallas{display:grid; grid-template-columns:repeat(3,1fr); gap:8px} .co-fallas img{width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; border:1px solid #d5dfe0}
 .fila-t{display:inline-block; min-width:18px; text-align:center; border-radius:6px; padding:0 5px; background:#e3ecf4; color:var(--marino); font-weight:800; font-size:11.5px}
 .co-habs summary small{white-space:nowrap; flex:none} .co-habs:not([open]){padding-top:4px; padding-bottom:4px}
+.rev-lupa{display:block; width:100%; padding:0; border:0; background:none; position:relative; cursor:zoom-in} .rev-lupa span{position:absolute; right:10px; bottom:18px; background:rgba(15,40,56,.86); color:#fff; font-size:13px; font-weight:700; border-radius:99px; padding:6px 12px}
+.foto-gr{position:fixed; inset:0; z-index:9999; background:#0d1b24; display:flex; flex-direction:column} .foto-gr .fg-v{flex:1; overflow:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain} .foto-gr img{display:block; max-width:none; margin:0 auto; cursor:zoom-in} .foto-gr .btn{margin:12px 16px calc(12px + env(safe-area-inset-bottom)); flex:none}
