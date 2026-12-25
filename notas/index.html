@@ -435,7 +435,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.15.1";
+const VERSION_APP = "2.15.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -657,7 +657,7 @@ async function cargarCurso() {
   const cid = S.cursoId, turno = ++turnoCarga, kd = claveDe(cid), sigue = () => turno === turnoCarga && claveDe(S.cursoId) === kd;
   corregidoAlAbrir = false;
   S.datos = normalizarCurso(lsGet(PRE + "datos:" + kd, null), cid);
-  S.nomina = S.anio === anioEscolar() ? lsGet(PRE + "nomina:" + cid, null) || nominaLocalEvaluaciones() : [];   // la nómina es la del año en curso
+  S.nomina = S.anio === anioEscolar() ? lsGet(PRE + llaveNomina(cid), null) || nominaLocalEvaluaciones() : [];   // la nómina es la del año en curso
   aplicarNombresConocidos(false);
   pintar();
   const u = await usuario();
@@ -684,8 +684,8 @@ async function cargarCurso() {
   if (S.anio === anioEscolar()) try {
     const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", cid).maybeSingle();
     if (!sigue()) return;
-    const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
-    if (r && r.some(Boolean)) { S.nomina = r; lsSet(PRE + "nomina:" + cid, r); }
+    const r = data && data.contenido && Array.isArray(data.contenido.roster) && deEsteAnio(data.contenido) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
+    if (r && r.some(Boolean)) { S.nomina = r; lsSet(PRE + llaveNomina(cid), r); }
   } catch {}
   const nuevas = await traerCorrecciones();
   if (!sigue()) return;
@@ -877,9 +877,12 @@ function aplicarNotasConocidas() {
   });
   return cambio;
 }
+/* La nómina de Evaluaciones EF lleva su año (sin año = 2026): al empezar un año nuevo no se mezcla con el anterior. */
+const deEsteAnio = (d) => (Number(d && d.anio) || 2026) === S.anio;
+const llaveNomina = (c) => "nomina:" + (S.anio === 2026 ? "" : S.anio + "-") + c;
 function nominaLocalEvaluaciones() {
   const d = lsGet("evalef:" + S.cursoId, null);
-  return d && Array.isArray(d.roster) ? d.roster.map((x) => String(x || "").trim()) : [];
+  return d && Array.isArray(d.roster) && deEsteAnio(d) ? d.roster.map((x) => String(x || "").trim()) : [];
 }
 
 const RELOJES = {};

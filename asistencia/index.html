@@ -184,7 +184,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    (punto = asiste, x = ausente): días asistidos y porcentaje
    de cada estudiante por mes y en el año.
    ========================================================= */
-const VERSION_APP = "1.2.1";
+const VERSION_APP = "1.2.2";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla y cuenta que Evaluaciones EF y Notas JP2, en filas propias ("asist-2026-c4"). */
@@ -325,14 +325,17 @@ async function usuario() {
   if (!sb) return null;
   try { const { data } = await sb.auth.getSession(); return data.session ? data.session.user : null; } catch { return null; }
 }
+/* La nómina de Evaluaciones EF lleva su año (sin año = 2026): al empezar un año nuevo no se mezcla con el anterior. */
+const deEsteAnio = (d) => (Number(d && d.anio) || 2026) === S.anio;
+const llaveNomina = (c) => "nomina:" + (S.anio === 2026 ? "" : S.anio + "-") + c;
 function nominaLocalEvaluaciones() {
   const d = lsGet("evalef:" + S.cursoId, null);
-  return d && Array.isArray(d.roster) ? d.roster.map((x) => String(x || "").trim()) : [];
+  return d && Array.isArray(d.roster) && deEsteAnio(d) ? d.roster.map((x) => String(x || "").trim()) : [];
 }
 async function cargarCurso() {
   const llave = claveDatos(), pendKey = clavePend(), vistoKey = claveVisto(), fila = idFila(), cursoId = S.cursoId;
   S.datos = normalizarDatos(lsGet(llave, null));
-  S.nominaEval = S.anio === anioEscolar() ? lsGet(PRE + "nomina:" + cursoId, null) || nominaLocalEvaluaciones() : [];
+  S.nominaEval = S.anio === anioEscolar() ? lsGet(PRE + llaveNomina(cursoId), null) || nominaLocalEvaluaciones() : [];
   if (S.vista === "mes" && !S.mes) S.vista = "meses";
   pintar();
   const u = await usuario();
@@ -354,8 +357,8 @@ async function cargarCurso() {
   /* Nombres del curso desde la nómina de Evaluaciones EF, si existe. Es la del año en curso: no sirve para años anteriores. */
   if (S.anio === anioEscolar()) try {
     const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", cursoId).maybeSingle();
-    const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
-    if (r && r.some(Boolean) && llave === claveDatos()) { S.nominaEval = r; lsSet(PRE + "nomina:" + cursoId, r); }
+    const r = data && data.contenido && Array.isArray(data.contenido.roster) && deEsteAnio(data.contenido) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
+    if (r && r.some(Boolean) && llave === claveDatos()) { S.nominaEval = r; lsSet(PRE + llaveNomina(cursoId), r); }
   } catch {}
   if (llave === claveDatos()) { congelarNombres(); pintar.mantenerScroll = true; pintar(); }
 }
