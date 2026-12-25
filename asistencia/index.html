@@ -184,7 +184,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    (punto = asiste, x = ausente): días asistidos y porcentaje
    de cada estudiante por mes y en el año.
    ========================================================= */
-const VERSION_APP = "1.2.0";
+const VERSION_APP = "1.2.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla y cuenta que Evaluaciones EF y Notas JP2, en filas propias ("asist-2026-c4"). */
@@ -1035,6 +1035,14 @@ function aplicarLectura(modo) {
 
 /* ---------- Descargas: PDF y Excel ----------
    Encabezado de los documentos del colegio: escudo a la izquierda y cinco líneas. */
+/* Nombre que sale en los documentos: el de cada profesor (Ajustes) o, si no lo ha puesto, el que ya escribió en Fichas JP2. */
+function profe() {
+  const propio = lsGet(PRE + "profe", null);
+  if (propio !== null) return propio;
+  try { return String(JSON.parse(localStorage.getItem("fichasjp2_ajustes") || "{}").enc4 || "").trim(); } catch { return ""; }
+}
+/* Este equipo ya usaba la app cuando el nombre venía fijo: lo conserva. */
+if (lsGet(PRE + "profe", null) === null && !profe() && Object.keys(localStorage).some((k) => k.startsWith(PRE + "visto:"))) lsSet(PRE + "profe", "Profesor: Felipe Sanhueza Cárdenas.");
 const LIB = {
   pdfmake: "../lib/pdfmake-0.2.10.js",
   pdffonts: "../lib/pdfmake-letras-0.2.10.js",
@@ -1049,7 +1057,7 @@ function cargarScript(src){
 setTimeout(async () => { const c = navigator.connection || {}; if (!navigator.onLine || c.saveData || /2g/.test(c.effectiveType || "") || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
   for (const u of Object.values(LIB)) { try { if (!(await caches.match(new URL(u, location.href).href))) await (await fetch(u)).arrayBuffer(); } catch (e) { return; } } }, 7000);
 const lineasEncabezado = () => ["Colegio Juan Pablo Segundo.", "Balmaceda Sur 335. Los Lagos", "Fono: (63) 2 461213 – Región De Los Ríos",
-  "Profesor: Felipe Sanhueza Cárdenas.", "Registro de asistencia."];
+  ...(profe() ? [profe()] : []), "Registro de asistencia."];
 async function escudoPNG() {
   if (escudoPNG.v) return escudoPNG.v;
   const img = new Image(); img.src = "icon-512.png";
@@ -1453,6 +1461,9 @@ document.addEventListener("click", async (evt) => {
       <p class="sub" style="margin:4px 0 10px">${S.sesion ? `Sesión: ${esc(S.sesion.user.email)}` : "Usando la app solo en este equipo."}</p>
       <label class="lbl" for="sel-anio">Año escolar</label>
       <select class="campo" id="sel-anio">${anios.map((x) => `<option value="${x}"${x === S.anio ? " selected" : ""}>${x}</option>`).join("")}</select>
+      <label class="lbl" for="in-profe">Tu nombre en los documentos</label>
+      <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px"><select class="campo" id="in-trato" aria-label="Profesor o profesora"><option>Profesor</option><option${/^Profesora/.test(profe()) ? " selected" : ""}>Profesora</option></select>
+      <input class="campo" id="in-profe" autocapitalize="words" autocomplete="name" placeholder="Nombre y apellido" value="${esc(profe().replace(/^Profesora?:\s*/i, "").replace(/\.$/, ""))}"></div>
       <button class="btn ancho" style="margin-top:12px" data-a="nomina">✏️ Nombres del curso</button>
       <button class="btn ancho" style="margin-top:8px" data-a="clave">🔑 ${claveGemini() ? "Cambiar" : "Poner"} la clave de Gemini</button>
       ${S.sesion ? `<button class="btn ancho" style="margin-top:8px" data-a="salir">Cerrar sesión</button>` : `<button class="btn ancho" style="margin-top:8px" data-a="ir-ingreso">Entrar con mi cuenta</button>`}
@@ -1478,6 +1489,7 @@ document.addEventListener("change", async (evt) => {
   if (el.id === "sel-curso") { S.cursoId = el.value; lsSet(PRE + "curso", S.cursoId); if (S.vista === "mes") { S.vista = "meses"; S.mes = null; } await cargarCurso(); return; }
   if (el.id === "lec-mes") { LECTURA.mes = +el.value; return; }
   if (el.id === "lec-mes-final") { const b = $("#botones-lectura"); if (b) b.innerHTML = botonesLectura(conDatos(mesDe(+el.value)), +el.value); return; }
+  if (el.id === "in-profe" || el.id === "in-trato") { const v = $("#in-profe").value.trim().replace(/\.$/, ""); lsSet(PRE + "profe", v ? `${$("#in-trato").value}: ${v}.` : ""); return; }
   if (el.id === "sel-anio") { S.anio = +el.value; lsSet(PRE + "anio", S.anio === anioEscolar() ? null : S.anio); cerrarModal(); S.vista = "meses"; S.mes = null; await cargarCurso(); toast(`Año ${S.anio}`); return; }
 });
 document.addEventListener("keydown", (evt) => {
