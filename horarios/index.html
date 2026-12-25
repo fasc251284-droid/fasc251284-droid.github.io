@@ -540,7 +540,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "3.2.0";
+const VERSION_APP = "3.3.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -607,7 +607,7 @@ function normalizar(o){
   delete s.consejo;
   s.archivo ??= {};
   s.noLecMan ??= {}; s.asistentes ??= []; s.apoyos ??= []; s.reemplazos ??= []; s.parv ??= [];
-  s.asistentes.forEach(a=>{ a.horas ??= {}; a.bloqueos ??= []; if(!Array.isArray(a.dias) || a.dias.length!==5) a.dias=[1,1,1,1,1]; });
+  s.asistentes.forEach(a=>{ a.horas ??= {}; a.cargo ??= "Asistente PIE"; a.contrato = +a.contrato || 44; a.bloqueos ??= []; if(!Array.isArray(a.dias) || a.dias.length!==5) a.dias=[1,1,1,1,1]; });
   /* Ajuste único: baja de 2 a 1 hora y deja la clase en el mismo lugar del horario */
   if(!s.musica1h){ s.musica1h=1; s.cargas.forEach(c=>{ if(+c.horas===2 && esMusica(c.asig) && es5a8(s.cursos.find(x=>x.id===c.cursoId))){
     c.horas=1; c.horasCo=Math.min(+c.horasCo||0,1); const co=!!c.coId && c.horasCo>0; s.lecciones.filter(L=>L.cargaId===c.id).forEach((L,i)=>{ if(i===0){ L.len=1; L.co=co; } else L.cargaId=null; }); } });
@@ -2058,6 +2058,7 @@ async function conectarNube(){
   const { data } = await NUBE.sb.auth.getSession(); NUBE.user = data?.session?.user || null;
   return NUBE.sb;
 }
+function entrarSola(){ tomarDueno(); sincronizarNube().catch(()=>{}); }
 function estadoNube(t){ NUBE.estado = t; const e=$("#nubeEstado"); if(e) e.textContent = t; }
 /* Tras un cambio de jornada reubica solo las clases que quedaron fuera. No marca el horario como "editado",
    para no pisar una copia más nueva guardada en la nube desde otro equipo. */
@@ -2068,49 +2069,71 @@ function acomodarJornada(){
   S._editado=e; try{ localStorage.setItem(CLAVE,JSON.stringify(S)); }catch(x){}
   setTimeout(()=>toast(sin ? `Viernes hasta las ${salidaDia(4)}. Quedaron ${sin} clases por ubicar: usa 'Generar horario'` : `Jornada actualizada: el viernes se sale a las ${salidaDia(4)}`, 4200), 600);
 }
-/* Al entrar con la cuenta: si hay un horario aquí y otro distinto en la nube, decide la persona, no la fecha */
-async function entrarNube(){
-  const { data } = await NUBE.sb.from(SB_TABLA).select("contenido").eq("user_id", NUBE.user.id).eq("curso_id", FILA_NUBE).maybeSingle(), r=data?.contenido;
-  if(r && S._editado && r._editado!==S._editado){
-    const f=x=>new Date(x||0).toLocaleString("es-CL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}), n=o=>`${(o.docentes||[]).length} docentes, ${(o.lecciones||[]).filter(L=>L.d!=null).length} clases puestas`;
-    const el=await new Promise(ok=>hoja("Hay dos horarios", `<p style="margin-top:0">El de tu cuenta y el de este equipo son distintos. ¿Con cuál sigues? El otro se reemplaza.</p><div class="opc"><button class="btn pri" data-n="nube">El de mi cuenta<small>${n(r)}. Cambiado el ${f(r._editado)}</small></button><button class="btn lin" data-n="aqui">El de este equipo<small>${n(S)}. Cambiado el ${f(S._editado)}</small></button></div>`,[],
-      ov=>{ $(".x",ov).remove(); $$("[data-n]",ov).forEach(b=>b.onclick=()=>{ ok(b.dataset.n); setTimeout(()=>ov.remove(),0); }); ov.addEventListener("click",e=>{ if(e.target===ov) e.stopImmediatePropagation(); },true); }));
-    if(el==="nube") S._editado=0; else S._editado=Date.now();
+/* Lo guardado en la cuenta y lo de este equipo se comparan con la última versión que ambos tuvieron en común (BASE).
+   Si los dos cambiaron desde entonces, decide la persona: nunca se reemplaza en silencio. */
+const BASE = CLAVE+"-base", DUENO = CLAVE+"-dueno", APARTE = CLAVE+"-guardado:";
+const lsLee = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } }, lsPone = (k,v) => { try{ v===null ? localStorage.removeItem(k) : localStorage.setItem(k,v); }catch(e){} };
+const pendienteNube = () => !!S._editado && String(S._editado)!==lsLee(BASE);
+const horaNube = () => estadoNube("✓ Guardado en tu cuenta · " + new Date().toLocaleTimeString("es-CL",{hour:"2-digit", minute:"2-digit"}));
+/* Copia del horario que se va a reemplazar: queda en "Copias automáticas" */
+function copiaAntes(o=S){ const l=leerCopias(), {_editado,...x}=o; if(!(x.docentes||[]).length) return; l.unshift({f:hoy(),s:JSON.stringify(x),d:x.docentes.length,c:(x.lecciones||[]).filter(L=>L.d!=null).length,a:x.anio}); try{ localStorage.setItem(COPIAS,JSON.stringify(l.slice(0,5))); }catch(e){} }
+function ponerDeNube(r){
+  S = normalizar(r); sincronizarLecciones(); acomodarJornada(); lsPone(CLAVE, JSON.stringify(S)); lsPone(BASE, String(S._editado||0)); HIST.previo=fotoS(); HIST.pila=[]; UI.mover=null; render();
+}
+function elegirHorario(r){
+  const f=x=>new Date(x||0).toLocaleString("es-CL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}), n=o=>`${(o.docentes||[]).length} docentes, ${(o.lecciones||[]).filter(L=>L.d!=null).length} clases puestas`;
+  return new Promise(ok=>hoja("Hay dos horarios", `<p style="margin-top:0">El de tu cuenta y el de este equipo son distintos. ¿Con cuál sigues? El otro se reemplaza.</p><div class="opc"><button class="btn pri" data-n="nube">El de mi cuenta<small>${n(r)}. Cambiado el ${f(r._editado)}</small></button><button class="btn lin" data-n="aqui">El de este equipo<small>${n(S)}. Cambiado el ${f(S._editado)}</small></button></div>`,[],
+    ov=>{ $(".x",ov).remove(); $$("[data-n]",ov).forEach(b=>b.onclick=()=>{ ok(b.dataset.n); setTimeout(()=>ov.remove(),0); }); ov.addEventListener("click",e=>{ if(e.target===ov) e.stopImmediatePropagation(); },true); }));
+}
+/* Si entra otra cuenta en este equipo, el horario de la anterior no se le mezcla: queda aparte hasta que vuelva */
+function tomarDueno(){
+  const id=NUBE.user.id, antes=lsLee(DUENO);
+  if(antes && antes!==id){
+    if(pendienteNube()) lsPone(APARTE+antes, JSON.stringify({s:S,b:lsLee(BASE)}));
+    lsPone(COPIAS,null); lsPone(BASE,null); S=planBase(); let g=null; try{ g=JSON.parse(lsLee(APARTE+id)||"null"); }catch(e){}
+    if(g){ S=normalizar(g.s); lsPone(BASE,g.b); lsPone(APARTE+id,null); }
+    sincronizarLecciones(); lsPone(CLAVE, JSON.stringify(S)); HIST.previo=fotoS(); HIST.pila=[]; UI.mover=null; render();
   }
-  await bajarNube();
+  lsPone(DUENO,id);
 }
-async function bajarNube(){
+const entrarNube = () => { tomarDueno(); return sincronizarNube(true); };
+let turnoNube = Promise.resolve();
+const sincronizarNube = alEntrar => turnoNube = turnoNube.catch(()=>{}).then(()=>_sincronizarNube(alEntrar));
+async function _sincronizarNube(alEntrar){
   if(!NUBE.user) return;
-  const { data, error } = await NUBE.sb.from(SB_TABLA).select("contenido, actualizado").eq("user_id", NUBE.user.id).eq("curso_id", FILA_NUBE).maybeSingle();
-  if(error){ estadoNube("No se pudo leer la nube: " + error.message); return; }
-  const remoto = data?.contenido;
-  if(remoto && (remoto._editado||0) > (S._editado||0)){
-    S = normalizar(remoto); sincronizarLecciones(); acomodarJornada(); localStorage.setItem(CLAVE, JSON.stringify(S)); HIST.previo=fotoS(); HIST.pila=[]; render();
-    toast("Se cargó el horario guardado en tu cuenta ✓");
-  } else if(!remoto || (S._editado||0) > (remoto._editado||0)) await subirNube();
-  estadoNube("✓ Guardado en tu cuenta · " + new Date().toLocaleTimeString("es-CL",{hour:"2-digit", minute:"2-digit"}));
+  const yo=NUBE.user.id, { data, error } = await NUBE.sb.from(SB_TABLA).select("contenido, actualizado").eq("user_id", yo).eq("curso_id", FILA_NUBE).maybeSingle();
+  if(NUBE.user?.id!==yo) return;
+  if(error){ estadoNube(pendienteNube() ? "Sin conexión: los cambios están en este equipo y se suben al volver la señal" : "Sin conexión con tu cuenta"); return; }
+  const r=data?.contenido, re=r?._editado||0, base=lsLee(BASE), le=S._editado||0;
+  if(r && re===le){ lsPone(BASE,String(re)); return horaNube(); }
+  if(r){
+    let aqui = le && (base===null ? (alEntrar ? null : le>re) : !pendienteNube() ? false : String(re)===base ? true : null);
+    if(aqui===null){ aqui = await elegirHorario(r)==="aqui"; if(NUBE.user?.id!==yo) return; copiaAntes(aqui?r:S); if(aqui) S._editado=Date.now(); }
+    else if(!aqui && base===null) copiaAntes();
+    if(!aqui){ if((S._editado||0)!==le && base!==null) return _sincronizarNube(); ponerDeNube(r); toast("Se cargó el horario guardado en tu cuenta ✓"); return horaNube(); }
+  } else if(!le) return;
+  const va=S._editado, copia=JSON.parse(JSON.stringify(S));
+  const u = await NUBE.sb.from(SB_TABLA).upsert({user_id:yo, curso_id:FILA_NUBE, contenido:copia, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
+  if(NUBE.user?.id!==yo) return;
+  if(u.error){ estadoNube("Sin conexión: los cambios están en este equipo y se suben al volver la señal"); return; }
+  lsPone(BASE,String(va)); horaNube();
 }
-async function subirNube(){
-  if(!NUBE.user) return;
-  const { error } = await NUBE.sb.from(SB_TABLA).upsert({user_id:NUBE.user.id, curso_id:FILA_NUBE, contenido:S, actualizado:new Date().toISOString()}, {onConflict:"user_id,curso_id"});
-  estadoNube(error ? "No se pudo guardar en la nube (queda en este equipo)" : "✓ Guardado en tu cuenta · " + new Date().toLocaleTimeString("es-CL",{hour:"2-digit", minute:"2-digit"}));
-}
-function subirNubePronto(){ if(!NUBE.user) return; estadoNube("Guardando…"); clearTimeout(NUBE.subiendo); NUBE.subiendo = setTimeout(()=>subirNube().catch(()=>{}), 1500); }
+function subirNubePronto(){ if(!NUBE.user) return; estadoNube("Guardando…"); clearTimeout(NUBE.subiendo); NUBE.subiendo = setTimeout(()=>sincronizarNube().catch(()=>{}), 1500); }
 function pintarNube(){
   const el=$("#nubeCaja"); if(!el) return;
   if(NUBE.user){
     el.innerHTML = `<p class="nota" style="margin-top:0">Conectado como <b>${esc(NUBE.user.email)}</b>. El horario se guarda solo en tu cuenta y lo ves igual en cualquier equipo.</p>
       <p class="nota" id="nubeEstado" style="color:var(--ok)">${esc(NUBE.estado)}</p><button class="btn lin" id="nubeSalir">Cerrar sesión</button>`;
-    $("#nubeSalir").onclick = async ()=>{ await NUBE.sb.auth.signOut(); NUBE.user=null; localStorage.removeItem("horariosCorreo"); pintarNube(); };
+    $("#nubeSalir").onclick = async ()=>{ if(pendienteNube()) await sincronizarNube().catch(()=>{}); await NUBE.sb.auth.signOut({scope:"local"}); NUBE.user=null; localStorage.removeItem("horariosCorreo"); pintarNube(); };
   } else {
     el.innerHTML = `<p class="nota" style="margin-top:0">Entra con tu cuenta de Evaluaciones EF (mismo correo y contraseña) para guardar el horario en la nube y verlo también en el computador.</p>
-      <label class="campo">Correo<input class="in" id="nCorreo" type="email" autocomplete="username" value="${esc(localStorage.getItem("horariosCorreo")||"sanhueza88@hotmail.com")}"></label>
+      <label class="campo">Correo<input class="in" id="nCorreo" type="email" autocomplete="username" value="${esc(localStorage.getItem("horariosCorreo")||"")}"></label>
       <label class="campo">Contraseña<input class="in" id="nClave" type="password" autocomplete="current-password"></label>
       <button class="btn pri" id="nEntrar" style="width:100%">Entrar y guardar en la nube</button><p class="nota" id="nErr" style="color:var(--mal)"></p>`;
     $("#nEntrar").onclick = async ()=>{
-      const b=$("#nEntrar"); b.disabled=true; $("#nErr").textContent="";
+      const b=$("#nEntrar"); if(!$("#nCorreo").value.trim() || !$("#nClave").value){ $("#nErr").textContent="Escribe tu correo y tu contraseña."; return; } b.disabled=true; $("#nErr").textContent="";
       try{ await conectarNube(); const { data, error } = await NUBE.sb.auth.signInWithPassword({email:$("#nCorreo").value.trim(), password:$("#nClave").value});
-        if(error) throw new Error(/invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message);
+        if(error) throw new Error(/invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : /fetch|network|load failed/i.test(error.message) ? "Sin conexión. Inténtalo de nuevo cuando tengas señal." : error.message);
         NUBE.user = data.user; localStorage.setItem("horariosCorreo", $("#nCorreo").value.trim()); await entrarNube(); pintarNube(); render(); toast("Horario conectado a tu cuenta ✓"); }
       catch(e){ $("#nErr").textContent = e.message || "No se pudo entrar"; } finally{ b.disabled=false; }
     };
@@ -2132,8 +2155,9 @@ if("serviceWorker" in navigator && (location.protocol==="https:" || location.hos
     document.addEventListener("visibilitychange",()=>{ if(!document.hidden) r.update().catch(()=>{}); });
   }).catch(()=>{});
 }
-if(localStorage.getItem("horariosCorreo")) conectarNube().then(()=>{ if(NUBE.user){ bajarNube().catch(()=>{}); pintarNube(); } }).catch(()=>{});
-document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && NUBE.user) bajarNube().catch(()=>{}); });
+if(localStorage.getItem("horariosCorreo")) conectarNube().then(()=>{ if(NUBE.user){ entrarSola(); pintarNube(); } }).catch(()=>{});
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden && NUBE.user && !$(".ov") && !UI.mover) sincronizarNube().catch(()=>{}); });
+window.addEventListener("online", ()=>{ if(NUBE.user) sincronizarNube().catch(()=>{}); });
 </script>
 </body>
 </html>
