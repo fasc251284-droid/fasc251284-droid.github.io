@@ -51,7 +51,7 @@ const E = (a)=> [a, a.map(([x, y])=>[200 - x, y])];   // simétrico
 const PO = {
   saltar:{dy:-16, b:E([[56,86],[50,54]]), p:E([[70,146],[84,160]]), piso:186, atras:1, x:li("M46 176v8M154 176v8M34 168v8M166 168v8", 4, "#9fb8c6")},
   correr:{r:6, b:[[[54,112],[58,86]],[[142,108],[150,84]]], p:[[[70,150],[42,150]],[[142,136],[132,168]]], piso:182, x:li("M20 96h18M14 116h20M22 136h14", 4, "#9fb8c6")},
-  sentadilla:{dy:22, b:[[[66,132],[94,126]],[[134,132],[106,126]]], p:E([[58,140],[68,178]]), piso:186},
+  sentadilla:{dy:22, abs:1, b:[[[66,132],[94,126]],[[134,132],[106,126]]], p:E([[58,140],[68,178]]), piso:186},
   equilibrio:{b:E([[56,92],[32,86]]), p:[[[90,152],[92,176]],[[146,136],[112,152]]], piso:186},
   estirar:{r:13, b:[[[52,112],[80,124]],[[164,70],[112,6]]], p:E([[80,152],[74,174]]), piso:186, atras:1},
   cuerda:{dy:-14, b:E([[58,112],[46,108]]), p:E([[78,146],[86,162]]), piso:188, detras:li("M46 94C-26-46 226-46 154 94", 5, "#e8505b"), x:li("M46 94C24 172 40 182 100 182S176 172 154 94", 5, "#e8505b")},
@@ -63,7 +63,9 @@ const PO = {
   circulos:{b:E([[58,92],[30,92]]), p:E([[82,152],[78,174]]), piso:186, x:li("M10 74a24 24 0 1 0 34-4M46 58l-2 13 13 2M190 74a24 24 0 1 1-34-4M154 58l2 13-13 2", 4.5, "#ffb627")},
   estrella:{dy:-16, b:E([[54,80],[32,52]]), p:E([[70,146],[48,166]]), piso:188, atras:1, x:`<path d="M22 22l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1zM178 22l3 8 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z" fill="#ffd23f"/>`},
   lado:{b:E([[58,108],[42,98]]), p:E([[66,150],[54,174]]), piso:186, x:li("M34 150H6M16 140l-11 10 11 10M166 150h28M184 140l11 10-11 10", 6, "#7b5ea7")},
-  silla:{dy:16, b:E([[62,126],[80,142]]), p:E([[80,146],[80,178]]), piso:188, silla:1, x:li("M180 120V74M168 87l12-14 12 14", 6, "#2ba6a0")},
+  silla:{dy:16, abs:1, b:E([[62,126],[80,142]]), p:E([[80,146],[80,178]]), piso:188, silla:1, x:li("M180 120V74M168 87l12-14 12 14", 6, "#2ba6a0")},
+  pie:{b:E([[62,114],[68,134]]), p:E([[86,152],[84,176]]), piso:186},
+  agacha:{dy:12, abs:1, b:E([[62,130],[62,146]]), p:E([[72,146],[84,176]]), piso:186},
   saludo:{b:[[[58,112],[76,126]],[[146,84],[156,52]]], p:E([[86,152],[84,176]]), piso:186}
 };
 function balon(x, y, r, C){ return `<circle cx="${x}" cy="${y}" r="${r}" fill="${C("#ffffff")}" ${bor()}/><path d="M${x} ${y - r*.5}l${r*.48} ${r*.35}-${r*.18} ${r*.56}h-${r*.6}l-${r*.18}-${r*.56}z" fill="${TIN}"/>` + li(`M${x} ${y - r*.5}V${y - r}M${x + r*.48} ${y - r*.15}L${x + r*.95} ${y - r*.3}M${x + r*.3} ${y + r*.41}L${x + r*.6} ${y + r*.8}M${x - r*.3} ${y + r*.41}L${x - r*.6} ${y + r*.8}M${x - r*.48} ${y - r*.15}L${x - r*.95} ${y - r*.3}`, 2.2); }
@@ -76,14 +78,14 @@ function figura(k, po, bn){
     return el(100, 186, 50, 7, bn ? "#ffffff" : "#000000", bn ? "" : 'fill-opacity=".1"') + cola(k, a, 104, 70, C) + pierna(86, 72) + pierna(114, 128) + zp(70, 176, -1) + zp(130, 176, 1) + pa("M74 92Q72 56 100 56Q128 56 126 92Q114 100 100 98Q86 100 74 92Z", C(a.short)) + pa("M78 92Q74 122 88 128H112Q126 122 122 92Q100 102 78 92Z", C(a.polera))
       + `<g transform="translate(100 132) scale(.86)">${cabeza(a, k, C)}</g>` + miembro([[78, 104],[38, 126],[52, 166]], C(a.piel), 11) + miembro([[122, 104],[162, 126],[148, 166]], C(a.piel), 11) + `<circle cx="53" cy="167" r="8" fill="${C(a.piel)}" ${bor()}/><circle cx="147" cy="167" r="8" fill="${C(a.piel)}" ${bor()}/>`;
   }
-  const P = PO[po] || PO.saludo, dy = P.dy || 0, y = (v)=> v + dy;
-  const brazo = (i)=>{ const s = [i ? 118 : 82, y(97)], q = P.b[i], dyb = po === "sentadilla" || po === "silla" ? 0 : dy; const A = [s, [q[0][0], q[0][1] + dyb], [q[1][0], q[1][1] + dyb]]; return miembro(A, C(a.piel), 11.5) + `<circle cx="${A[2][0]}" cy="${A[2][1]}" r="8.4" fill="${C(a.piel)}" ${bor()}/>` + li(`M${s[0]} ${s[1]}L${s[0] + (A[1][0] - s[0])*.42} ${s[1] + (A[1][1] - s[1])*.42}`, 20.5) + li(`M${s[0]} ${s[1]}L${s[0] + (A[1][0] - s[0])*.42} ${s[1] + (A[1][1] - s[1])*.42}`, 14.5, C(a.polera)); };
+  const P = typeof po === "object" ? po : PO[po] || PO.saludo, dy = P.dy || 0, y = (v)=> v + dy;
+  const brazo = (i)=>{ const s = [i ? 118 : 82, y(97)], q = P.b[i], dyb = P.abs ? 0 : dy; const A = [s, [q[0][0], q[0][1] + dyb], [q[1][0], q[1][1] + dyb]]; return miembro(A, C(a.piel), 11.5) + `<circle cx="${A[2][0]}" cy="${A[2][1]}" r="8.4" fill="${C(a.piel)}" ${bor()}/>` + li(`M${s[0]} ${s[1]}L${s[0] + (A[1][0] - s[0])*.42} ${s[1] + (A[1][1] - s[1])*.42}`, 20.5) + li(`M${s[0]} ${s[1]}L${s[0] + (A[1][0] - s[0])*.42} ${s[1] + (A[1][1] - s[1])*.42}`, 14.5, C(a.polera)); };
   const pierna = (i)=>{ const h = [i ? 109 : 91, y(132)], q = P.p[i], A = [h, q[0], q[1]]; return miembro(A, C(a.piel), 13) + zp(A[2][0], A[2][1] + (P.punta ? -2 : 2), i ? 1 : -1, P.punta) + li(`M${h[0]} ${h[1]}L${h[0] + (A[1][0] - h[0])*.5} ${h[1] + (A[1][1] - h[1])*.5}`, 23) + li(`M${h[0]} ${h[1]}L${h[0] + (A[1][0] - h[0])*.5} ${h[1] + (A[1][1] - h[1])*.5}`, 17, C(a.short)); };
   const silla = P.silla ? pa("M62 90H138V150H62Z", C("#ffcf70")) + pa("M66 98H134V120H66Z", C("#fff3d9"), 2.4) + pa("M56 148H144V160H56Z", C("#ffb627")) + pa("M60 160H70V186H60ZM130 160H140V186H130Z", C("#e08e1b")) : "";
   const tronco = pa(`M80 ${y(92)}Q100 ${y(84)} 120 ${y(92)}Q126 ${y(114)} 121 ${y(132)}H79Q74 ${y(114)} 80 ${y(92)}Z`, C(a.polera)) + pa(`M78 ${y(126)}Q100 ${y(132)} 122 ${y(126)}L123 ${y(139)}Q100 ${y(146)} 77 ${y(139)}Z`, C(a.short)) + (bn ? "" : `<path d="M${88} ${y(108)}h24" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".75"/>`);
   const cab = `<g transform="translate(100 ${y(56)})">${cabeza(a, k, C)}</g>`;
   const cuerpo = extra(P.detras) + cola(k, a, 104, y(130), C) + silla + (P.atras ? brazo(0) + brazo(1) : "") + pierna(0) + pierna(1) + tronco + cab + (P.atras ? "" : brazo(0) + brazo(1));
-  return el(100, P.piso, 44, 6.5, bn ? "#ffffff" : "#000000", bn ? "" : 'fill-opacity=".1"') + (P.r ? `<g transform="rotate(${P.r} 100 130)">${cuerpo}</g>` : cuerpo) + extra(P.x);
+  return el(100, P.piso, 44, 6.5, bn ? "#ffffff" : "#000000", bn ? "" : 'fill-opacity=".1"') + (P.r || P.dx ? `<g transform="translate(${P.dx || 0} 0) rotate(${P.r || 0} 100 130)">${cuerpo}</g>` : cuerpo) + extra(P.x);
 }
 const svg = (k, po, px, bn)=> `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px*216/200}" viewBox="0 -22 200 216">${figura(k, po, bn)}</svg>`;
 const en = (k, po, x, y, px, bn)=> `<g transform="translate(${x} ${y}) scale(${px/200})">${figura(k, po, bn)}</g>`;   // dentro de otro dibujo
@@ -202,5 +204,37 @@ function dadoFichas(bn){
   Object.keys(AN).forEach((k, i)=>{ const x = 400 + (i % 3)*108, y = 40 + Math.floor(i/3)*222; s += corte(x, y, 100, 212) + `<rect x="${x + 5}" y="${y + 5}" width="90" height="146" rx="12" fill="${C(COLS[i])}" ${bor(1.8)}/>` + en(k, "saludo", x + 5, y + 34, 90, bn) + `<rect x="${x + 10}" y="${y + 130}" width="80" height="15" rx="7" fill="#ffffff" ${bor(1.2)}/>` + tx(AN[k].n, x + 50, y + 141, k === "monito" ? 8.4 : 10) + li(`M${x} ${y + 158}h100`, 1, "#9aa7b0") + tx("dobla aquí", x + 50, y + 188, 9, "#7b8791"); });
   return hoja(720, 486, s);
 }
-window.DIB60 = {AN, PO, TIN, MOV, figura, svg, en, tablero, cartas, memorice, sacar, cartones, dadoAnimales, dadoFichas};
+/* ===== Movimiento: los personajes hacen el ejercicio de verdad ===== */
+const abs = (po, ex)=>{ const P = PO[po], f = P.abs ? 0 : P.dy || 0; return Object.assign({dy:P.dy || 0, dx:0, r:P.r || 0, abs:1, atras:P.atras, punta:P.punta, silla:P.silla, piso:P.piso, b:P.b.map(q=> q.map(([x, y])=>[x, y + f])), p:P.p}, ex); };
+const espejo = (P)=> Object.assign({}, P, {r:-P.r, b:[P.b[1], P.b[0]].map(q=> q.map(([x, y])=>[200 - x, y])), p:[P.p[1], P.p[0]].map(q=> q.map(([x, y])=>[200 - x, y]))});
+const entre = (A, B, u)=>{ const n = (a, b)=> a + (b - a)*u, l = (a, b)=> a.map((q, i)=> q.map((z, k)=> z.map((v, m)=> n(v, b[i][k][m])))), C = u < .5 ? A : B; return Object.assign({}, C, {dy:n(A.dy, B.dy), dx:n(A.dx, B.dx), r:n(A.r, B.r), b:l(A.b, B.b), p:l(A.p, B.p)}); };
+const DUR = {saltar:.95, correr:.62, sentadilla:2.2, equilibrio:2.6, estirar:4.4, cuerda:.95, lanzar:1.5, pelota:1.5, rodilla:1, palmas:1.3, puntas:1.8, circulos:1.4, estrella:1.1, lado:1.7, silla:2.8, tocar:3, respirar:7, saludo:1.2};
+function cuadroDe(po, t){
+  const f = (t/(DUR[po] || 1.4)) % 1, u = (1 - Math.cos(2*Math.PI*f))/2, o = (x)=> abs(x), pie = o("pie");
+  if(po === "saltar") return entre(o("agacha"), o("saltar"), u);
+  if(po === "correr"){ const A = Object.assign(o("correr"), {r:3}); return Object.assign(entre(A, espejo(A), u), {dy:-7*Math.abs(Math.sin(2*Math.PI*f))}); }
+  if(po === "sentadilla") return entre(pie, o("sentadilla"), u);
+  if(po === "equilibrio") return Object.assign(o("equilibrio"), {r:-3 + 6*u});
+  if(po === "estirar"){ const A = o("estirar"); return entre(A, espejo(A), u); }
+  if(po === "cuerda"){ const a = Math.cos(2*Math.PI*f), dy = -17*Math.max(0, -a), P = o("cuerda"), h = 108 + dy, cy = h + (a > 0 ? -164 : 118)*Math.abs(a), s = li(`M46 ${h}C16 ${cy} 184 ${cy} 154 ${h}`, 5, "#e8505b"); return Object.assign(P, {dy, b:P.b.map(q=> q.map(([x, y])=>[x, y + 14 + dy])), p:P.p.map(q=> q.map(([x, y], i)=>[x, y + (i ? 14 + dy : 6 + dy*.6)])), detras:a > 0 ? s : "", x:a > 0 ? "" : s}); }
+  if(po === "lanzar"){ const B = o("lanzar"), A = Object.assign({}, B, {r:4, b:[B.b[0], [[150,114],[156,92]]]}); return Object.assign(entre(A, B, u), {x:`BALON ${158 + 12*u} ${74 - 76*u} 16`}); }
+  if(po === "pelota"){ const B = o("pelota"), A = Object.assign({}, B, {r:3, p:[B.p[0], [[118,152],[120,174]]]}); return Object.assign(entre(A, B, u), {x:`BALON ${166 + 14*u} ${170 - 12*u} 16`}); }
+  if(po === "rodilla"){ const A = o("rodilla"); return entre(A, espejo(A), u); }
+  if(po === "palmas") return entre(Object.assign({}, pie, {b:E([[44,104],[34,84]])}), o("palmas"), u);
+  if(po === "puntas") return entre(pie, o("puntas"), u);
+  if(po === "circulos"){ const P = o("circulos"), g = 2*Math.PI*f, x = 14*Math.cos(g), y = 14*Math.sin(g); return Object.assign(P, {b:[[[58,94],[32 + x, 90 + y]],[[142,94],[168 - x, 90 + y]]]}); }
+  if(po === "estrella") return entre(o("agacha"), o("estrella"), u);
+  if(po === "lado"){ const A = Object.assign(pie, {dx:-20}), B = Object.assign(o("lado"), {dx:20}); return entre(A, B, u); }
+  if(po === "silla") return entre(o("silla"), Object.assign({}, pie, {silla:1}), u);
+  if(po === "tocar") return f < .5 ? entre(pie, o("palmas"), Math.sin(Math.PI*f*2)) : "tocar";
+  if(po === "respirar") return entre(pie, Object.assign({}, pie, {dy:-4, atras:1, b:E([[42,70],[62,14]])}), u);
+  return entre(pie, Object.assign(o("saludo"), {b:[PO.saludo.b[0], [[146,84],[142 + 22*Math.sin(2*Math.PI*f), 48]]]}), .999);
+}
+/* Mueve al personaje dentro de una caja hasta que se llame a la función que devuelve */
+function animar(caja, k, po){
+  let vivo = true, t0 = null, ult = 0; caja.innerHTML = `<svg viewBox="0 -26 200 222" aria-hidden="true"></svg>`; const sv = caja.firstChild;
+  const paso = (ms)=>{ if(!vivo || !caja.isConnected) return; if(t0 == null) t0 = ms; if(ms - ult > 30){ ult = ms; sv.innerHTML = figura(k, cuadroDe(po, (ms - t0)/1000)); } requestAnimationFrame(paso); };
+  sv.innerHTML = figura(k, cuadroDe(po, 0)); requestAnimationFrame(paso); return ()=>{ vivo = false; };
+}
+window.DIB60 = {AN, PO, TIN, MOV, COLS, figura, svg, en, cuadroDe, animar, tablero, cartas, memorice, sacar, cartones, dadoAnimales, dadoFichas};
 })();
