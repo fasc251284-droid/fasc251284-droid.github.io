@@ -435,7 +435,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.15.0";
+const VERSION_APP = "2.15.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -657,7 +657,7 @@ async function cargarCurso() {
   const cid = S.cursoId, turno = ++turnoCarga, kd = claveDe(cid), sigue = () => turno === turnoCarga && claveDe(S.cursoId) === kd;
   corregidoAlAbrir = false;
   S.datos = normalizarCurso(lsGet(PRE + "datos:" + kd, null), cid);
-  S.nomina = lsGet(PRE + "nomina:" + cid, null) || nominaLocalEvaluaciones();
+  S.nomina = S.anio === anioEscolar() ? lsGet(PRE + "nomina:" + cid, null) || nominaLocalEvaluaciones() : [];   // la nómina es la del año en curso
   aplicarNombresConocidos(false);
   pintar();
   const u = await usuario();
@@ -681,7 +681,7 @@ async function cargarCurso() {
     else S.sync = "ok";
   } catch { if (!sigue()) return; S.sync = "pendiente"; }
   /* Nombres del curso desde la nómina de Evaluaciones EF, si existe. */
-  try {
+  if (S.anio === anioEscolar()) try {
     const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", cid).maybeSingle();
     if (!sigue()) return;
     const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
@@ -782,6 +782,8 @@ function aplicarNombresConocidos(guardarAhora = true) {
   if (aplicarNotasConocidas()) corregidoAlAbrir = true;
   if (S.datos && restaurarArchivo()) corregidoAlAbrir = true;
   if (S.datos && completarRetirados()) corregidoAlAbrir = true;
+  /* El nombre que muestra la tabla queda guardado con sus notas: así no cambia cuando el curso tenga otros estudiantes. */
+  if (guardarAhora && S.datos && S.anio === anioEscolar()) S.datos.asignaturas.forEach((x) => x.filas.forEach((f) => { if (!f.nombre && S.nomina[f.n - 1]) { f.nombre = S.nomina[f.n - 1]; corregidoAlAbrir = true; } }));
   if (corregidoAlAbrir && guardarAhora) { corregidoAlAbrir = false; guardar(); }
 }
 /* Estudiantes retirados del curso (confirmados por el profesor). */

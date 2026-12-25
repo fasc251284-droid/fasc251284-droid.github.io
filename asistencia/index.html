@@ -167,7 +167,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
 .ingreso .tarjeta{text-align:left; margin-top:18px}
 .version{color:var(--soft); font-size:12px; text-align:center; margin-top:18px}
 
-.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:60; background:#102b38; color:#fff;
+.toast{position:fixed; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 32px); bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:60; background:#102b38; color:#fff;
   padding:12px 16px; border-radius:12px; font-size:15px; max-width:92vw; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:12px; align-items:center}
 .toast button{border:1px solid rgba(255,255,255,.4); background:none; color:#fff; border-radius:8px; padding:6px 10px; font-weight:700; min-height:36px}
 </style>
@@ -184,7 +184,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    (punto = asiste, x = ausente): días asistidos y porcentaje
    de cada estudiante por mes y en el año.
    ========================================================= */
-const VERSION_APP = "1.1.0";
+const VERSION_APP = "1.2.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla y cuenta que Evaluaciones EF y Notas JP2, en filas propias ("asist-2026-c4"). */
@@ -204,7 +204,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
-const anioEscolar = () => { const d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); };
+const anioEscolar = () => { const d = new Date(); return d.getMonth() < 2 ? d.getFullYear() - 1 : d.getFullYear(); };
 const diasDelMes = (anio, mes) => new Date(anio, mes, 0).getDate();
 const diaSemana = (anio, mes, d) => new Date(anio, mes - 1, d).getDay();
 const esFinde = (anio, mes, d) => { const w = diaSemana(anio, mes, d); return w === 0 || w === 6; };
@@ -249,7 +249,7 @@ function normalizarDatos(d) {
 /* ---------- Estado ---------- */
 const S = {
   cursoId: lsGet(PRE + "curso", "c1"),
-  anio: lsGet(PRE + "anio", anioEscolar()),
+  anio: lsGet(PRE + "anio", null) || anioEscolar(),
   datos: null,
   vista: "meses",          // meses | mes | anual
   mes: null,
@@ -266,6 +266,8 @@ const claveDatos = () => `${PRE}datos:${S.anio}:${S.cursoId}`;
 const clavePend = () => `${PRE}pend:${S.anio}:${S.cursoId}`;
 const claveVisto = () => `${PRE}visto:${S.anio}:${S.cursoId}`;
 const idFila = () => `asist-${S.anio}-${S.cursoId}`;
+const instante = (t) => { const v = Date.parse(t || ""); return Number.isFinite(v) ? v : 0; };
+const tieneMeses = (d) => !!d && !!d.meses && Object.values(d.meses).some((m) => m && Array.isArray(m.dias) && m.dias.length);
 const nombreDe = (n) => (S.datos.nomina[n - 1] || S.nominaEval[n - 1] || "").trim();
 const mesDe = (mes) => S.datos.meses[mes] || null;
 const conDatos = (M) => !!(M && M.dias.length && M.filas.length);
@@ -329,59 +331,101 @@ function nominaLocalEvaluaciones() {
 }
 async function cargarCurso() {
   const llave = claveDatos(), pendKey = clavePend(), vistoKey = claveVisto(), fila = idFila(), cursoId = S.cursoId;
-  const local = lsGet(llave, null);
-  S.datos = normalizarDatos(local);
-  S.nominaEval = lsGet(PRE + "nomina:" + cursoId, null) || nominaLocalEvaluaciones();
+  S.datos = normalizarDatos(lsGet(llave, null));
+  S.nominaEval = S.anio === anioEscolar() ? lsGet(PRE + "nomina:" + cursoId, null) || nominaLocalEvaluaciones() : [];
   if (S.vista === "mes" && !S.mes) S.vista = "meses";
   pintar();
   const u = await usuario();
-  if (!u) return;
+  if (llave !== claveDatos()) return;
+  if (!u) { congelarNombres(); return; }
   try {
     const { data, error } = await sb.from(TABLA).select("contenido, actualizado").eq("user_id", u.id).eq("curso_id", fila).maybeSingle();
     if (error) throw error;
     if (llave !== claveDatos()) return;
-    const visto = lsGet(vistoKey, ""), pendiente = lsGet(pendKey, false);
+    const local = lsGet(llave, null), pendiente = lsGet(pendKey, false);   // se mira ahora: pudo marcar algo mientras tanto
     if (data && data.contenido && (!pendiente || !local)) {
       S.datos = normalizarDatos(data.contenido);
       lsSet(llave, S.datos); lsSet(vistoKey, data.actualizado); lsSet(pendKey, false);
       S.sync = "ok";
-    } else if (data && pendiente && data.actualizado > visto) avisarConflicto(data);
-    else if (pendiente) subir();
+    } else if (data && pendiente && instante(data.actualizado) !== instante(lsGet(vistoKey, ""))) avisarConflicto(data);
+    else if (pendiente || (!data && tieneMeses(local))) subir();
     else S.sync = "ok";
   } catch { S.sync = "pendiente"; }
-  /* Nombres del curso desde la nómina de Evaluaciones EF, si existe. */
-  try {
+  /* Nombres del curso desde la nómina de Evaluaciones EF, si existe. Es la del año en curso: no sirve para años anteriores. */
+  if (S.anio === anioEscolar()) try {
     const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", cursoId).maybeSingle();
     const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
-    if (r && r.some(Boolean) && cursoId === S.cursoId) { S.nominaEval = r; lsSet(PRE + "nomina:" + cursoId, r); }
+    if (r && r.some(Boolean) && llave === claveDatos()) { S.nominaEval = r; lsSet(PRE + "nomina:" + cursoId, r); }
   } catch {}
-  if (llave === claveDatos()) { pintar.mantenerScroll = true; pintar(); }
+  if (llave === claveDatos()) { congelarNombres(); pintar.mantenerScroll = true; pintar(); }
 }
-let relojSubida = null;
+/* Los nombres quedan guardados con la asistencia de su año: cuando el curso cambie de estudiantes, los de este año no se pierden ni se mezclan. */
+function congelarNombres(soloAnotar) {
+  if (S.anio !== anioEscolar() || !S.nominaEval.length) return;
+  let cambio = false;
+  numerosLista().forEach((n) => { if (!(S.datos.nomina[n - 1] || "").trim() && S.nominaEval[n - 1]) { ponerNombre(n, S.nominaEval[n - 1]); cambio = true; } });
+  if (cambio && !soloAnotar) guardar();
+}
+/* Un mismo equipo puede usarlo más de un profesor: la asistencia de una cuenta nunca se muestra ni se sube en otra.
+   Lo que la anterior no alcanzó a subir se guarda aparte y vuelve cuando esa persona entre de nuevo. */
+function tomarDueno(uid) {
+  const antes = lsGet(PRE + "dueno", "");
+  if (antes === uid) return;
+  if (antes) {
+    const fijas = [PRE + "dueno", PRE + "sinCuenta"], suyas = Object.keys(localStorage).filter((k) => k.startsWith(PRE) && !fijas.includes(k) && !k.startsWith(PRE + "guardado:"));
+    const copia = {}; suyas.filter((k) => k.startsWith(PRE + "pend:") && lsGet(k, false)).forEach((k) => { const c = k.slice((PRE + "pend:").length); ["datos:", "visto:", "pend:"].forEach((x) => { const v = localStorage.getItem(PRE + x + c); if (v !== null) copia[PRE + x + c] = v; }); });
+    if (Object.keys(copia).length && !lsSet(PRE + "guardado:" + antes, copia)) return;
+    suyas.forEach((k) => localStorage.removeItem(k));
+    deshacer = null; LECTURA.fotos = []; LECTURA.resultado = null; S.vista = "meses"; S.mes = null; S.nominaEval = []; S.anio = anioEscolar();
+    const mia = lsGet(PRE + "guardado:" + uid, null);
+    if (mia) { Object.entries(mia).forEach(([k, v]) => { try { localStorage.setItem(k, v); } catch {} }); localStorage.removeItem(PRE + "guardado:" + uid); }
+  }
+  lsSet(PRE + "dueno", uid);
+}
+/* Lo hecho sin cuenta no se pierde al entrar: si la cuenta ya tenía ese curso, la app pregunta. */
+function marcarLoLocal() { Object.keys(localStorage).filter((k) => k.startsWith(PRE + "datos:")).map((k) => k.slice((PRE + "datos:").length)).forEach((c) => { if (tieneMeses(lsGet(PRE + "datos:" + c, null)) && !lsGet(PRE + "visto:" + c, "")) lsSet(PRE + "pend:" + c, true); }); }
+const RELOJES = {};
+const claveCurso = () => `${S.anio}:${S.cursoId}`;
 function guardar() {
-  lsSet(claveDatos(), S.datos);
-  if (S.sinCuenta || !sb || !S.sesion) { S.sync = "local"; pintarEstado(); return; }
-  lsSet(clavePend(), true);
+  const c = claveCurso();
+  congelarNombres(true);
+  if (!lsSet(PRE + "datos:" + c, S.datos)) toast("Este equipo no tiene espacio para guardar. Libera espacio antes de seguir.");
+  lsSet(PRE + "pend:" + c, true);   // también sin cuenta o sin señal: así nunca se pisa al entrar
+  if (S.sinCuenta) { S.sync = "local"; pintarEstado(); return; }
+  if (!sb || !S.sesion) { S.sync = "pendiente"; pintarEstado(); return; }
   S.sync = "guardando"; pintarEstado();
-  clearTimeout(relojSubida);
-  relojSubida = setTimeout(() => subir(), 1200);
+  clearTimeout(RELOJES[c]);
+  RELOJES[c] = setTimeout(() => subir(false, c), 1200);
 }
-async function subir(forzar) {
-  const llave = claveDatos(), pendKey = clavePend(), vistoKey = claveVisto(), fila = idFila();
+async function subir(forzar, c = claveCurso()) {
+  const llave = PRE + "datos:" + c, pendKey = PRE + "pend:" + c, vistoKey = PRE + "visto:" + c, fila = "asist-" + c.replace(":", "-"), aqui = () => c === claveCurso();
   const u = await usuario();
-  if (!u) { S.sync = "pendiente"; pintarEstado(); return; }
+  if (!u) { if (aqui()) { S.sync = "pendiente"; pintarEstado(); } return; }
+  if (lsGet(PRE + "dueno", u.id) !== u.id) return;
   try {
     if (!forzar) {
-      const { data } = await sb.from(TABLA).select("actualizado").eq("user_id", u.id).eq("curso_id", fila).maybeSingle();
-      const visto = lsGet(vistoKey, "");
-      if (data && data.actualizado && data.actualizado > visto) { avisarConflicto(data); return; }
+      const { data, error } = await sb.from(TABLA).select("contenido, actualizado").eq("user_id", u.id).eq("curso_id", fila).maybeSingle();
+      if (error) throw error;
+      if (data && data.actualizado && instante(data.actualizado) !== instante(lsGet(vistoKey, ""))) { if (aqui()) avisarConflicto(data); return; }
     }
+    const texto = localStorage.getItem(llave);
+    if (!texto) return;
     const sello = new Date().toISOString();
-    const { error } = await sb.from(TABLA).upsert({ user_id: u.id, curso_id: fila, contenido: lsGet(llave, S.datos), actualizado: sello }, { onConflict: "user_id,curso_id" });
+    const { error } = await sb.from(TABLA).upsert({ user_id: u.id, curso_id: fila, contenido: JSON.parse(texto), actualizado: sello }, { onConflict: "user_id,curso_id" });
     if (error) throw error;
-    lsSet(vistoKey, sello); lsSet(pendKey, false);
-    if (llave === claveDatos()) { S.sync = "ok"; pintarEstado(); }
-  } catch { S.sync = "pendiente"; pintarEstado(); }
+    lsSet(vistoKey, sello);
+    /* Si se marcó algo más mientras subía, sigue pendiente y se vuelve a subir. */
+    if (localStorage.getItem(llave) !== texto) { clearTimeout(RELOJES[c]); RELOJES[c] = setTimeout(() => subir(false, c), 1200); return; }
+    lsSet(pendKey, false);
+    if (aqui()) { S.sync = "ok"; pintarEstado(); }
+  } catch { if (aqui()) { S.sync = "pendiente"; pintarEstado(); } }
+}
+/* Todos los cursos con cambios sin subir, no solo el que está a la vista. */
+let subiendoTodo = false;
+async function subirPendientes() {
+  if (subiendoTodo || S.sinCuenta || !sb || !S.sesion || $("#capa").innerHTML) return;
+  subiendoTodo = true;
+  try { for (const k of Object.keys(localStorage).filter((x) => x.startsWith(PRE + "pend:"))) if (lsGet(k, false)) await subir(false, k.slice((PRE + "pend:").length)); } finally { subiendoTodo = false; }
 }
 function avisarConflicto(data) {
   S.sync = "pendiente"; pintarEstado();
@@ -391,8 +435,8 @@ function avisarConflicto(data) {
     <div class="fila"><button class="btn pri" data-a="conflicto-servidor">La del otro equipo</button>
     <button class="btn" data-a="conflicto-local">La de este equipo</button></div>`);
 }
-window.addEventListener("online", () => { if (S.datos && lsGet(clavePend(), false)) subir(); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && S.datos && lsGet(clavePend(), false)) subir(); });
+window.addEventListener("online", subirPendientes);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) subirPendientes(); });
 
 /* ---------- Gemini ---------- */
 /* Usa la misma clave gratuita que ya está puesta en Notas JP2, Evaluaciones EF o Fichas JP2. */
@@ -641,12 +685,12 @@ function lecturaDesdeJSON(j, mesElegido) {
   return { mes, mesHoja: mesHoja >= 1 && mesHoja <= 12 ? mesHoja : null, M, nombres, fuera };
 }
 /* Junta un mes ya guardado con una lectura nueva: los días nuevos se agregan y en
-   los días repetidos manda la lectura nueva (salvo casillas que vienen vacías). */
+   los días repetidos manda la lectura nueva (salvo casillas que vienen vacías, o dudosas cuando la que estaba era clara). */
 function combinar(viejo, nuevo) {
   const dias = [...new Set([...viejo.dias, ...nuevo.dias])].sort((a, b) => a - b);
   const ns = [...new Set([...viejo.filas.map((f) => f.n), ...nuevo.filas.map((f) => f.n)])].sort((a, b) => a - b);
   const marca = (M, n, d) => { const f = M.filas.find((x) => x.n === n), k = M.dias.indexOf(d); return f && k >= 0 ? f.m[k] : null; };
-  return { dias, filas: ns.map((n) => ({ n, m: dias.map((d) => { const b = marca(nuevo, n, d); if (b && b !== "-") return b; return marca(viejo, n, d) || b || "-"; }).join("") })) };
+  return { dias, filas: ns.map((n) => ({ n, m: dias.map((d) => { const b = marca(nuevo, n, d); const v = marca(viejo, n, d); if (b === "?" && (v === "." || v === "x")) return v; if (b && b !== "-") return b; return v || b || "-"; }).join("") })) };
 }
 
 /* ---------- Pintar ---------- */
@@ -1179,6 +1223,7 @@ document.addEventListener("click", async (evt) => {
       <input class="campo" id="in-dia" type="number" inputmode="numeric" min="1" max="${diasDelMes(S.anio, S.mes)}" value="${d}">
       <p class="sub" id="aviso-dia" style="color:var(--rojo);margin-top:6px"></p>
       <div class="fila" style="margin-top:8px"><button class="btn pri" data-a="guardar-dia" data-k="${k}">Guardar</button><button class="btn" data-a="cerrar">Cancelar</button></div>
+      ${M.filas.some((f) => f.m[k] === "-") ? `<button class="btn ancho" style="margin-top:14px" data-a="todos-presentes" data-k="${k}">Marcar presentes a los ${M.filas.filter((f) => f.m[k] === "-").length} sin registro</button>` : ""}
       <button class="btn peligro ancho" style="margin-top:14px" data-a="quitar-dia" data-k="${k}">Quitar el día ${d}</button>`);
     return;
   }
@@ -1188,6 +1233,12 @@ document.addEventListener("click", async (evt) => {
     if (nuevo !== M.dias[k] && M.dias.includes(nuevo)) { $("#aviso-dia").textContent = `El día ${nuevo} ya está en la tabla.`; return; }
     M.dias[k] = nuevo;
     ordenarDias(M); guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar(); return;
+  }
+  if (a === "todos-presentes") {
+    const k = +btn.dataset.k, M = mesDe(S.mes);
+    anotarDeshacer(`Día ${M.dias[k]}: presentes los que no tenían registro`);
+    M.filas.forEach((f) => { if (f.m[k] === "-") f.m = f.m.slice(0, k) + "." + f.m.slice(k + 1); });
+    guardar(); cerrarModal(); pintar.mantenerScroll = true; pintar(); toast(deshacer.texto, true); return;
   }
   if (a === "quitar-dia") {
     const k = +btn.dataset.k, M = mesDe(S.mes);
@@ -1277,6 +1328,7 @@ document.addEventListener("click", async (evt) => {
       <label class="lbl" for="in-dias">Días con clases</label>
       <input class="campo" id="in-dias" type="text" inputmode="numeric" placeholder="Ej: 2, 3, 4, 5, 6, 9, 10">
       <button class="btn enlace" data-a="habiles">Poner todos los días de lunes a viernes</button>
+      <label style="display:flex;gap:10px;align-items:center;min-height:48px;margin-top:4px"><input type="checkbox" id="in-todos" checked style="width:24px;height:24px;flex:none"> Partir con todos presentes y marcar solo a los ausentes</label>
       <p class="sub" id="aviso-dia" style="color:var(--rojo);margin-top:6px"></p>
       <div class="fila" style="margin-top:8px"><button class="btn pri" data-a="guardar-dias-mano">Listo</button><button class="btn" data-a="cancelar-mano">Cancelar</button></div>`);
     return;
@@ -1290,7 +1342,7 @@ document.addEventListener("click", async (evt) => {
     const tope = diasDelMes(S.anio, S.mes);
     const dias = [...new Set($("#in-dias").value.split(/[^\d]+/).map(Number).filter((d) => d >= 1 && d <= tope))].sort((x, y) => x - y);
     if (!dias.length) { $("#aviso-dia").textContent = "Escribe al menos un día."; return; }
-    const M = mesDe(S.mes); M.dias = dias; M.filas.forEach((f) => { f.m = "-".repeat(dias.length); });
+    const M = mesDe(S.mes); M.dias = dias; const parte = $("#in-todos").checked ? "." : "-"; M.filas.forEach((f) => { f.m = parte.repeat(dias.length); });
     guardar(); cerrarModal(); pintar(); return;
   }
   if (a === "cancelar-mano") { const M = mesDe(S.mes); if (M && !M.dias.length) delete S.datos.meses[S.mes]; cerrarModal(); pintar(); return; }
@@ -1364,7 +1416,8 @@ document.addEventListener("click", async (evt) => {
     btn.disabled = true; btn.textContent = "Entrando…";
     const { data, error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
     if (error) { S.error = /invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message; pintar(); return; }
-    S.sesion = data.session; S.error = ""; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false);
+    if (!lsGet(PRE + "dueno", "")) marcarLoLocal();
+    tomarDueno(data.session.user.id); S.sesion = data.session; S.error = ""; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false);
     await cargarCurso(); return;
   }
   if (a === "olvide") {
@@ -1390,7 +1443,7 @@ document.addEventListener("click", async (evt) => {
     if (error) { btn.disabled = false; btn.textContent = "Guardar contraseña"; aviso.textContent = "No se pudo guardar: " + error.message; return; }
     modal(`<h3>Contraseña lista</h3><p class="sub" style="margin:6px 0 0">Ya puedes entrar con tu contraseña nueva.</p>
       <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Entendido</button></div>`);
-    if (!S.sesion) { const { data } = await sb.auth.getSession(); if (data.session) { S.sesion = data.session; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); await cargarCurso(); } }
+    if (!S.sesion) { const { data } = await sb.auth.getSession(); if (data.session) { tomarDueno(data.session.user.id); S.sesion = data.session; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); await cargarCurso(); } }
     return;
   }
   if (a === "sin-cuenta") { S.sinCuenta = true; lsSet(PRE + "sinCuenta", true); S.sync = "local"; await cargarCurso(); return; }
@@ -1425,7 +1478,7 @@ document.addEventListener("change", async (evt) => {
   if (el.id === "sel-curso") { S.cursoId = el.value; lsSet(PRE + "curso", S.cursoId); if (S.vista === "mes") { S.vista = "meses"; S.mes = null; } await cargarCurso(); return; }
   if (el.id === "lec-mes") { LECTURA.mes = +el.value; return; }
   if (el.id === "lec-mes-final") { const b = $("#botones-lectura"); if (b) b.innerHTML = botonesLectura(conDatos(mesDe(+el.value)), +el.value); return; }
-  if (el.id === "sel-anio") { S.anio = +el.value; lsSet(PRE + "anio", S.anio); cerrarModal(); S.vista = "meses"; S.mes = null; await cargarCurso(); toast(`Año ${S.anio}`); return; }
+  if (el.id === "sel-anio") { S.anio = +el.value; lsSet(PRE + "anio", S.anio === anioEscolar() ? null : S.anio); cerrarModal(); S.vista = "meses"; S.mes = null; await cargarCurso(); toast(`Año ${S.anio}`); return; }
 });
 document.addEventListener("keydown", (evt) => {
   if (evt.key === "Enter" && evt.target.id === "clave") { const b = document.querySelector('[data-a="entrar"]'); if (b) b.click(); }
@@ -1436,10 +1489,11 @@ document.addEventListener("keydown", (evt) => {
   pintar();
   await iniciarServidor();
   const u = await usuario();
-  if (u) { const { data } = await sb.auth.getSession(); S.sesion = data.session; S.sinCuenta = false; }
+  if (u) { const { data } = await sb.auth.getSession(); S.sesion = data.session; S.sinCuenta = false; tomarDueno(u.id); }
   else if (S.sinCuenta) S.sync = "local";
   S.verificando = false;
   if (S.sesion || S.sinCuenta) await cargarCurso(); else pintar();
+  if (S.sesion) setTimeout(subirPendientes, 3000);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>

@@ -1,6 +1,6 @@
 /* Caché propia de Asistencia JP2. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "asistencia-jp2-1.1.0";
+const CACHE = "asistencia-jp2-1.2.0";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
