@@ -145,7 +145,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
 .ingreso img{width:96px; height:96px; border-radius:50%}
 .ingreso .tarjeta{text-align:left; margin-top:18px}
 
-.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:60; background:#102b38; color:#fff;
+.toast{position:fixed; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 32px); bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:60; background:#102b38; color:#fff;
   padding:12px 16px; border-radius:12px; font-size:15px; max-width:92vw; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:12px; align-items:center}
 .toast button{border:1px solid rgba(255,255,255,.4); background:none; color:#fff; border-radius:8px; padding:6px 10px; font-weight:700}
 td.sem,th.sem{background:var(--oro-claro)}
@@ -420,6 +420,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
 .rev-casilla.mod::after{content:""; position:absolute; top:14px; right:2px; width:8px; height:8px; border-radius:50%; background:#7c3aed; box-shadow:0 0 0 2px #fff}
 .rev-completa{overflow:auto; max-height:70vh; border-radius:10px; border:1px solid var(--line)}
 .rev-completa img{display:block; width:200%; max-width:none}
+.th-col{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font:inherit;color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}.th-col:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
 </style>
 </head>
 <body>
@@ -434,7 +435,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.14.0";
+const VERSION_APP = "2.15.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -594,7 +595,7 @@ function normalizarAsig(a) {
 const JEFES = { c5: ["Profesora jefe", "Liliana Alarcón"] };
 function normalizarCurso(d, cursoId) {
   const c = CURSOS.find((x) => x.id === cursoId) || CURSOS[0];
-  const [tituloBase, jefeBase] = JEFES[c.id] || ["Profesora jefe", ""];
+  const [tituloBase, jefeBase] = (S.anio === 2026 && JEFES[c.id]) || ["Profesora jefe", ""];
   if (!d || typeof d !== "object" || !Array.isArray(d.asignaturas)) return { asignaturas: asignaturasBase(c.nivel), jefe: jefeBase, jefeTitulo: tituloBase };
   /* Al abrir también se juntan las filas repetidas que hayan quedado de lecturas anteriores. */
   return { asignaturas: d.asignaturas.filter((a) => a && typeof a === "object").map(normalizarAsig)
@@ -607,9 +608,16 @@ function normalizarCurso(d, cursoId) {
     jefeTitulo: d.jefe ? (d.jefeTitulo === "Profesor jefe" ? "Profesor jefe" : "Profesora jefe") : tituloBase };
 }
 
+/* ---------- Año escolar ----------
+   Cada año tiene sus propias notas. Las de 2026 conservan el nombre con que nacieron ("c5");
+   las demás llevan el año ("2027-c5"). Enero y febrero siguen siendo del año que termina. */
+const anioEscolar = () => { const d = new Date(); return d.getMonth() < 2 ? d.getFullYear() - 1 : d.getFullYear(); };
+const claveDe = (cursoId) => (S.anio === 2026 ? cursoId : S.anio + "-" + cursoId);
+
 /* ---------- Estado ---------- */
 const S = {
   cursoId: lsGet(PRE + "curso", "c1"),
+  anio: lsGet(PRE + "anio", null) || anioEscolar(),
   datos: null,
   vista: "asignaturas",   // asignaturas | asignatura | resumen
   asigId: null,
@@ -640,41 +648,79 @@ async function usuario() {
 }
 const idFila = (cursoId) => "notas-" + cursoId;
 
+/* Cada carga recuerda su curso: si el profesor cambia de curso mientras responde el
+   servidor, la respuesta atrasada se descarta y nunca cae en el curso equivocado. */
+let turnoCarga = 0;
+const instante = (t) => { const v = Date.parse(t || ""); return Number.isFinite(v) ? v : 0; };
+const tieneNotas = (d) => !!d && Array.isArray(d.asignaturas) && d.asignaturas.some((a) => a && Array.isArray(a.filas) && a.filas.length);
 async function cargarCurso() {
-  const local = lsGet(PRE + "datos:" + S.cursoId, null);
-  S.datos = normalizarCurso(local, S.cursoId);
-  S.nomina = lsGet(PRE + "nomina:" + S.cursoId, null) || nominaLocalEvaluaciones();
-  aplicarNombresConocidos();
+  const cid = S.cursoId, turno = ++turnoCarga, kd = claveDe(cid), sigue = () => turno === turnoCarga && claveDe(S.cursoId) === kd;
+  corregidoAlAbrir = false;
+  S.datos = normalizarCurso(lsGet(PRE + "datos:" + kd, null), cid);
+  S.nomina = lsGet(PRE + "nomina:" + cid, null) || nominaLocalEvaluaciones();
+  aplicarNombresConocidos(false);
   pintar();
   const u = await usuario();
-  if (!u) return;
+  if (!sigue()) return;
+  if (!u) { aplicarNombresConocidos(); return; }
   try {
-    const { data, error } = await sb.from(TABLA).select("contenido, actualizado").eq("user_id", u.id).eq("curso_id", idFila(S.cursoId)).maybeSingle();
+    const { data, error } = await sb.from(TABLA).select("contenido, actualizado").eq("user_id", u.id).eq("curso_id", idFila(kd)).maybeSingle();
+    if (!sigue()) return;
     if (error) throw error;
-    const visto = lsGet(PRE + "visto:" + S.cursoId, "");
-    const pendiente = lsGet(PRE + "pend:" + S.cursoId, false);
+    /* Se mira ahora, no antes de la espera: pudo editar algo mientras tanto. */
+    const local = lsGet(PRE + "datos:" + kd, null), pendiente = lsGet(PRE + "pend:" + kd, false);
     if (data && data.contenido && (!pendiente || !local)) {
-      S.datos = normalizarCurso(data.contenido, S.cursoId);
-      lsSet(PRE + "datos:" + S.cursoId, S.datos); lsSet(PRE + "visto:" + S.cursoId, data.actualizado);
-    } else if (data && pendiente && data.actualizado > visto) {
+      corregidoAlAbrir = false;
+      S.datos = normalizarCurso(data.contenido, cid);
+      lsSet(PRE + "datos:" + kd, S.datos); lsSet(PRE + "visto:" + kd, data.actualizado);
+      if (S.asigId && !asigActual()) { S.vista = "asignaturas"; S.asigId = null; }
+      S.sync = "ok";
+    } else if (data && pendiente && instante(data.actualizado) !== instante(lsGet(PRE + "visto:" + kd, ""))) {
       avisarConflicto(data);
-    } else if (pendiente) subir();
-  } catch { S.sync = "pendiente"; }
+    } else if (pendiente || (!data && tieneNotas(local))) subir(false, kd);
+    else S.sync = "ok";
+  } catch { if (!sigue()) return; S.sync = "pendiente"; }
   /* Nombres del curso desde la nómina de Evaluaciones EF, si existe. */
   try {
-    const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", S.cursoId).maybeSingle();
+    const { data } = await sb.from(TABLA).select("contenido").eq("user_id", u.id).eq("curso_id", cid).maybeSingle();
+    if (!sigue()) return;
     const r = data && data.contenido && Array.isArray(data.contenido.roster) ? data.contenido.roster.map((x) => String(x || "").trim()) : null;
-    if (r && r.some(Boolean)) { S.nomina = r; lsSet(PRE + "nomina:" + S.cursoId, r); }
+    if (r && r.some(Boolean)) { S.nomina = r; lsSet(PRE + "nomina:" + cid, r); }
   } catch {}
-  if (await traerCorrecciones()) S.datos = normalizarCurso(S.datos, S.cursoId);
+  const nuevas = await traerCorrecciones();
+  if (!sigue()) return;
+  if (nuevas) S.datos = normalizarCurso(S.datos, cid);
   aplicarNombresConocidos();
-  pintar();
+  const ed = document.activeElement;
+  if (ed && ed.dataset && ed.dataset.c) refrescarCalculos(+ed.dataset.r); else pintar();   // no le quita la casilla a quien está escribiendo
 }
+/* Un mismo equipo puede usarlo más de un profesor: las notas de una cuenta nunca se
+   muestran ni se suben en otra. Lo que la cuenta anterior no alcanzó a subir se guarda
+   aparte y vuelve cuando esa persona entre de nuevo. */
+function tomarDueno(uid) {
+  const antes = lsGet(PRE + "dueno", "");
+  if (antes === uid) return;
+  if (antes) {
+    const fijas = [PRE + "dueno", PRE + "sinCuenta"], suyas = Object.keys(localStorage).filter((k) => k.startsWith(PRE) && !fijas.includes(k) && !k.startsWith(PRE + "guardado:"));
+    const sinSubir = suyas.filter((k) => k.startsWith(PRE + "pend:") && lsGet(k, false)).map((k) => k.slice((PRE + "pend:").length));
+    const copia = {}; sinSubir.forEach((c) => ["datos:", "visto:", "pend:", "nomina:"].forEach((x) => { const v = localStorage.getItem(PRE + x + c); if (v !== null) copia[PRE + x + c] = v; }));
+    if (sinSubir.length && !lsSet(PRE + "guardado:" + antes, copia)) return;
+    suyas.forEach((k) => localStorage.removeItem(k));
+    CORR = {}; deshacer = null; LECTURA.fotos = []; LECTURA.resultado = null; S.vista = "asignaturas"; S.asigId = null; S.nomina = [];
+    try { indexedDB.deleteDatabase(BD_FOTOS); } catch {}
+    const mia = lsGet(PRE + "guardado:" + uid, null);
+    if (mia) { Object.entries(mia).forEach(([k, v]) => { try { localStorage.setItem(k, v); } catch {} }); localStorage.removeItem(PRE + "guardado:" + uid); }
+  }
+  lsSet(PRE + "dueno", uid);
+}
+/* Lo hecho sin cuenta no se pierde al entrar: queda como pendiente y, si la cuenta ya tenía notas de ese curso, la app pregunta. */
+function marcarLoLocal() { Object.keys(localStorage).filter((x) => x.startsWith(PRE + "datos:")).map((x) => x.slice((PRE + "datos:").length)).forEach((c) => { if (tieneNotas(lsGet(PRE + "datos:" + c, null)) && !lsGet(PRE + "visto:" + c, "")) lsSet(PRE + "pend:" + c, true); }); }
 /* Correcciones confirmadas por el profesor (números de lista y notas exactas).
    No van en esta página pública: llegan del servidor solo con sesión iniciada
    y quedan guardadas en este equipo. */
 let CORR = lsGet(PRE + "correcciones", {});
-const corrDe = (cursoId) => (CORR && typeof CORR === "object" && CORR[cursoId]) || {};
+/* Las correcciones confirmadas son del libro de 2026: no valen para los cursos de otro año. */
+const corrDe = (cursoId) => (S.anio === 2026 && CORR && typeof CORR === "object" && CORR[cursoId]) || {};
 async function traerCorrecciones() {
   if (!sb) return false;
   let token = "";
@@ -731,23 +777,12 @@ function aplicarCargas() {
   setTimeout(() => { if (deshacer) toast(deshacer.texto, true); }, 600);
   return true;
 }
-function aplicarNombresConocidos() {
+function aplicarNombresConocidos(guardarAhora = true) {
   if (aplicarCargas()) corregidoAlAbrir = true;
   if (aplicarNotasConocidas()) corregidoAlAbrir = true;
   if (S.datos && restaurarArchivo()) corregidoAlAbrir = true;
   if (S.datos && completarRetirados()) corregidoAlAbrir = true;
-  /* En todas las asignaturas, cada promedio de semestre vuelve a su fila. */
-  if (S.datos) {
-    const planes = S.datos.asignaturas.map((a) => planRealinear(a)).filter((p) => p.length);
-    const total = planes.reduce((n, p) => n + p.length, 0);
-    if (total) {
-      anotarDeshacer(`Se ordenaron ${total} ${total === 1 ? "promedio" : "promedios"} de semestre que la foto había corrido`);
-      planes.forEach((p) => p.forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; }));
-      corregidoAlAbrir = true;
-      setTimeout(() => { if (deshacer) toast(deshacer.texto, true); }, 600);
-    }
-  }
-  if (corregidoAlAbrir) { corregidoAlAbrir = false; guardar(); }
+  if (corregidoAlAbrir && guardarAhora) { corregidoAlAbrir = false; guardar(); }
 }
 /* Estudiantes retirados del curso (confirmados por el profesor). */
 const retiradosDe = (cursoId) => (Array.isArray(corrDe(cursoId).retirados) ? corrDe(cursoId).retirados : []);
@@ -845,32 +880,47 @@ function nominaLocalEvaluaciones() {
   return d && Array.isArray(d.roster) ? d.roster.map((x) => String(x || "").trim()) : [];
 }
 
-let relojSubida = null;
+const RELOJES = {};
 function guardar() {
-  lsSet(PRE + "datos:" + S.cursoId, S.datos);
-  if (S.sinCuenta || !sb) { S.sync = "local"; pintarEstado(); return; }
-  lsSet(PRE + "pend:" + S.cursoId, true);
+  const cid = claveDe(S.cursoId);
+  if (!lsSet(PRE + "datos:" + cid, S.datos)) toast("Este equipo no tiene espacio para guardar. Libera espacio antes de seguir.");
+  lsSet(PRE + "pend:" + cid, true);   // también sin cuenta o sin señal: así nunca se pisa al entrar
+  if (S.sinCuenta) { S.sync = "local"; pintarEstado(); return; }
+  if (!sb) { S.sync = "pendiente"; pintarEstado(); return; }
   S.sync = "guardando"; pintarEstado();
-  clearTimeout(relojSubida);
-  relojSubida = setTimeout(subir, 1200);
+  clearTimeout(RELOJES[cid]);
+  RELOJES[cid] = setTimeout(() => subir(false, cid), 1200);
 }
-async function subir(forzar) {
-  const cursoId = S.cursoId;
+async function subir(forzar, cursoId = claveDe(S.cursoId)) {   // cursoId ya trae el año
+  const aqui = () => cursoId === claveDe(S.cursoId);
   const u = await usuario();
-  if (!u) { S.sync = "pendiente"; pintarEstado(); return; }
+  if (!u) { if (aqui()) { S.sync = "pendiente"; pintarEstado(); } return; }
+  if (lsGet(PRE + "dueno", u.id) !== u.id) return;
   try {
     if (!forzar) {
-      const { data } = await sb.from(TABLA).select("actualizado").eq("user_id", u.id).eq("curso_id", idFila(cursoId)).maybeSingle();
-      const visto = lsGet(PRE + "visto:" + cursoId, "");
-      if (data && data.actualizado && data.actualizado > visto) { avisarConflicto(data); return; }
+      const { data, error } = await sb.from(TABLA).select("contenido, actualizado").eq("user_id", u.id).eq("curso_id", idFila(cursoId)).maybeSingle();
+      if (error) throw error;
+      if (data && data.actualizado && instante(data.actualizado) !== instante(lsGet(PRE + "visto:" + cursoId, ""))) { if (aqui()) avisarConflicto(data); return; }
     }
+    const texto = localStorage.getItem(PRE + "datos:" + cursoId);
+    if (!texto) return;
     const sello = new Date().toISOString();
-    const { error } = await sb.from(TABLA).upsert({ user_id: u.id, curso_id: idFila(cursoId), contenido: lsGet(PRE + "datos:" + cursoId, S.datos), actualizado: sello },
+    const { error } = await sb.from(TABLA).upsert({ user_id: u.id, curso_id: idFila(cursoId), contenido: JSON.parse(texto), actualizado: sello },
       { onConflict: "user_id,curso_id" });
     if (error) throw error;
-    lsSet(PRE + "visto:" + cursoId, sello); lsSet(PRE + "pend:" + cursoId, false);
-    if (cursoId === S.cursoId) { S.sync = "ok"; pintarEstado(); }
-  } catch { S.sync = "pendiente"; pintarEstado(); }
+    lsSet(PRE + "visto:" + cursoId, sello);
+    /* Si se escribió otra nota mientras subía, sigue pendiente y se vuelve a subir. */
+    if (localStorage.getItem(PRE + "datos:" + cursoId) !== texto) { clearTimeout(RELOJES[cursoId]); RELOJES[cursoId] = setTimeout(() => subir(false, cursoId), 1200); return; }
+    lsSet(PRE + "pend:" + cursoId, false);
+    if (aqui()) { S.sync = "ok"; pintarEstado(); }
+  } catch { if (aqui()) { S.sync = "pendiente"; pintarEstado(); } }
+}
+/* Todos los cursos con cambios sin subir, no solo el que está a la vista. */
+let subiendoTodo = false;
+async function subirPendientes() {
+  if (subiendoTodo || S.sinCuenta || !sb || $("#capa").innerHTML) return;
+  subiendoTodo = true;
+  try { for (const k of Object.keys(localStorage).filter((x) => x.startsWith(PRE + "pend:"))) if (lsGet(k, false)) await subir(false, k.slice((PRE + "pend:").length)); } finally { subiendoTodo = false; }
 }
 function avisarConflicto(data) {
   S.sync = "pendiente"; pintarEstado();
@@ -880,8 +930,8 @@ function avisarConflicto(data) {
     <button class="btn" data-a="conflicto-local">Las de este equipo</button></div>`);
   avisarConflicto.datos = data;
 }
-window.addEventListener("online", () => { if (lsGet(PRE + "pend:" + S.cursoId, false)) subir(); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && lsGet(PRE + "pend:" + S.cursoId, false)) subir(); });
+window.addEventListener("online", subirPendientes);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) subirPendientes(); });
 
 /* ---------- Gemini ---------- */
 function claveGemini() {
@@ -1516,7 +1566,7 @@ async function enviarAlServidor(asig) {
   } catch { clearTimeout(reloj); return null; }
   clearTimeout(reloj);
   if (r.status === 202 || r.ok) {
-    lsSet(PEND_LECTURAS, [...pendientes(), { trabajo, cursoId: S.cursoId, asigId: asig.id, asig: asig.nombre, desde: Date.now() }]);
+    lsSet(PEND_LECTURAS, [...pendientes(), { trabajo, cursoId: S.cursoId, anio: S.anio, asigId: asig.id, asig: asig.nombre, desde: Date.now() }]);
     vigilarLecturas();
     return trabajo;
   }
@@ -1567,7 +1617,7 @@ async function entregarLectura(p, respuesta) {
   try { l = lecturaDesdeJSON(jsonDeRespuesta(respuesta)); }
   catch (e) { modal(`<h3>No se pudo leer la foto de ${esc(p.asig)}</h3><p class="sub" style="margin:6px 0 0">${esc(e.message)}</p>
     <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Cerrar</button></div>`); return; }
-  if (S.cursoId !== p.cursoId) { S.cursoId = p.cursoId; lsSet(PRE + "curso", S.cursoId); await cargarCurso(); }
+  if (S.cursoId !== p.cursoId || S.anio !== (p.anio || 2026)) { S.anio = p.anio || 2026; S.cursoId = p.cursoId; lsSet(PRE + "curso", S.cursoId); await cargarCurso(); }
   if (!S.datos.asignaturas.some((a) => a.id === p.asigId)) { cerrarModal(); toast(`Se leyó la foto, pero ${p.asig} ya no está en el curso.`); return; }
   S.vista = "asignatura"; S.asigId = p.asigId; cerrarModal(); pintar(); window.scrollTo(0, 0);
   LECTURA.revFotos = await fotoLeer("trab:" + p.trabajo);
@@ -1729,7 +1779,7 @@ function pintar() {
   $("#app").innerHTML = `
   <header class="cab">
     <img src="icon-192.png" alt="Colegio Juan Pablo II">
-    <select id="sel-curso" aria-label="Curso">${CURSOS.map((c) => `<option value="${c.id}"${c.id === S.cursoId ? " selected" : ""}>${c.nombre}</option>`).join("")}</select>
+    <select id="sel-curso" aria-label="Curso">${CURSOS.map((c) => `<option value="${c.id}"${c.id === S.cursoId ? " selected" : ""}>${c.nombre}${S.anio === anioEscolar() ? "" : " · " + S.anio}</option>`).join("")}</select>
     <div class="estado" id="estado"></div>
     <button class="btn-ajustes" data-a="ajustes" aria-label="Ajustes">⚙︎</button>
   </header>
@@ -1839,11 +1889,15 @@ function semestreCorrido(a) {
 function planRealinear(a) {
   const antes = a.filas.map((f) => ({ s1: f.s1, s2: f.s2 }));
   const plan = [];
-  semestreCorrido(a).forEach((f) => {
+  /* Solo cuando la foto corrió las filas: la fila vecina que presta su promedio tampoco calza con el suyo.
+     Una fila con notas agregadas o cambiadas en la app, o ya revisada, no se toca. */
+  const corridas = new Set(semestreCorrido(a));
+  corridas.forEach((f) => {
+    if (f.mod || f.revisado) return;
     const i = a.filas.indexOf(f), meta = promedio(f.notas);
     const cand = [];
     for (let j = Math.max(0, i - 2); j <= Math.min(a.filas.length - 1, i + 2); j++)
-      if (j !== i && typeof antes[j].s2 === "number" && Math.abs(antes[j].s2 - meta) < 0.01) cand.push(j);
+      if (j !== i && corridas.has(a.filas[j]) && typeof antes[j].s2 === "number" && Math.abs(antes[j].s2 - meta) < 0.01) cand.push(j);
     if (cand.length === 1) plan.push({ f, s1: antes[cand[0]].s1, s2: antes[cand[0]].s2 });
   });
   return plan;
@@ -1923,7 +1977,8 @@ function vistaAsignatura() {
     <div id="rev-foto"></div>` : `
     <div class="vacio"><div class="ico">📷</div>
       <p class="sub" style="margin:6px 0 14px">Sácale una foto a la página de ${esc(a.nombre)} en el libro y la app arma la tabla con los promedios.</p>
-      <button class="btn pri" data-a="leer-abrir">📷 Leer foto del libro</button></div>`}
+      <button class="btn pri" data-a="leer-abrir">📷 Leer foto del libro</button>
+      <button class="btn" style="margin-top:8px" data-a="a-mano">✍️ Escribir las notas a mano</button></div>`}
   </div>`;
   if (!a.filas.length) return cab + `<div class="fila"><button class="btn" data-a="renombrar">✏️ Cambiar nombre</button>
     <button class="btn peligro" data-a="borrar-asig">🗑️ Quitar asignatura</button></div></div>`;
@@ -1939,7 +1994,7 @@ function vistaAsignatura() {
   <div class="envoltura">
     <table style="width:auto; min-width:100%">
       <thead><tr><th class="col-n">N°</th><th class="izq fija">ESTUDIANTE</th>
-        ${a.columnas.map((c) => `<th>${esc(c)}</th>`).join("")}${sem ? `<th class="sem">1° SEM</th><th class="sem">2° SEM</th>` : ""}<th>${sem ? "FINAL" : "PROM."}</th></tr></thead>
+        ${a.columnas.map((c, k) => `<th><button class="th-col" data-a="col-editar" data-k="${k}" aria-label="Cambiar o quitar la nota ${esc(c)}">${esc(c)}</button></th>`).join("")}${sem ? `<th class="sem">1° SEM</th><th class="sem">2° SEM</th>` : ""}<th>${sem ? "FINAL" : "PROM."}</th></tr></thead>
       <tbody>${filasConHuecos(a).map(({ f, i }) => {
         /* Fila en blanco del mismo alto que las demás: casillas invisibles del mismo tamaño. */
         const hueco = '<input class="celda" tabindex="-1" disabled aria-hidden="true" style="visibility:hidden">';
@@ -2202,6 +2257,7 @@ function pedirJefe(luego) {
     <button class="btn" data-a="cerrar">Cancelar</button></div>`);
   setTimeout(() => { const i = $("#jefe-nombre"); if (i && !i.value) i.focus(); }, 60);
 }
+const aniosDisponibles = () => { const hoy = anioEscolar(), l = new Set([S.anio]); for (let y = 2026; y <= Math.max(hoy, 2026); y++) l.add(y); if (new Date().getMonth() >= 11 || new Date().getMonth() < 2) l.add(hoy + 1); return [...l].sort((a, b) => b - a); };
 function cerrarModal() { $("#capa").innerHTML = ""; }
 function toast(texto, conDeshacer) {
   const t = document.createElement("div");
@@ -2211,7 +2267,7 @@ function toast(texto, conDeshacer) {
   document.body.appendChild(t);
   setTimeout(() => t.remove(), 6000);
 }
-function anotarDeshacer(texto) { deshacer = { cursoId: S.cursoId, datos: JSON.parse(JSON.stringify(S.datos)), texto }; }
+function anotarDeshacer(texto) { deshacer = { cursoId: claveDe(S.cursoId), datos: JSON.parse(JSON.stringify(S.datos)), texto }; }
 
 function abrirLector(error) {
   const a = asigActual();
@@ -2274,22 +2330,29 @@ function aplicarLectura(modo) {
     const off = a.columnas.length, nc = nuevo.columnas.length;
     a.columnas.push(...nuevo.columnas);
     a.filas.forEach((f) => f.notas.push(...Array(nc).fill(null)));
+    const usadas = new Set();
     nuevo.filas.forEach((nf) => {
-      let f = a.filas.find((x) => x.n === nf.n);
-      if (!f && nf.nombre) f = a.filas.find((x) => paraBuscar(nombreFila(x)) === paraBuscar(nf.nombre));
+      /* Manda el nombre; el número sirve si a una de las dos filas le falta el nombre. Si el número calza pero
+         el nombre es de otra persona, sus notas quedan en amarillo para compararlas con el libro. */
+      const libres = a.filas.filter((x) => !usadas.has(x)), igual = nf.nombre ? libres.filter((x) => paraBuscar(nombreFila(x)) === paraBuscar(nf.nombre)) : [];
+      const pareja = nf.nombre && igual.length !== 1 ? libres.filter((x) => nombreFila(x) && mismaPersona(nombreFila(x), nf.nombre)) : [];
+      let f = igual.length === 1 ? igual[0] : pareja.length === 1 ? pareja[0] : libres.find((x) => x.n === nf.n);
+      if (f && nf.nombre && nombreFila(f) && !igual.includes(f) && !pareja.includes(f)) nf.notas.forEach((v, k) => { if (v !== null) nuevo.dudas.push(nf.n + ":" + k); });
+      const deja = f ? f.n : nf.n; if (deja !== nf.n) nuevo.dudas = nuevo.dudas.map((d) => (d.startsWith(nf.n + ":") ? "=" + deja + d.slice(d.indexOf(":")) : d));
       if (!f) { f = { n: nf.n, nombre: nf.nombre, notas: Array(off + nc).fill(null), s1: null, s2: null }; a.filas.push(f); }
+      usadas.add(f);
       if (!f.nombre && nf.nombre) f.nombre = nf.nombre;
       if (nf.s1 !== null) f.s1 = nf.s1;
       if (nf.s2 !== null) f.s2 = nf.s2;
       nf.notas.forEach((v, k) => { f.notas[off + k] = v; });
     });
     a.filas.sort((x, y) => x.n - y.n);
-    a.dudas = a.dudas.concat(nuevo.dudas.map((d) => { const [n, k] = d.split(":"); return `${n}:${+k + off}`; }));
+    a.dudas = a.dudas.concat([...new Set(nuevo.dudas.map((d) => d.replace("=", "")))].map((d) => { const [n, k] = d.split(":"); return `${n}:${+k + off}`; }));
   } else {
     if (a.filas.length) anotarDeshacer("Se reemplazaron las notas");
     a.columnas = nuevo.columnas; a.filas = nuevo.filas; a.dudas = nuevo.dudas;
   }
-  planRealinear(a).forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; });
+  if (modo !== "agregar") planRealinear(a).forEach((x) => { x.f.s1 = x.s1; x.f.s2 = x.s2; });
   completarRetirados();
   if (LECTURA.revFotos && LECTURA.revFotos.length) {
     fotoGuardar(claveRev(S.cursoId, a.id), { fecha: Date.now(), fotos: LECTURA.revFotos, ubic: leida.ubic || [] }).then(() => pintarBotonRev());
@@ -2526,8 +2589,8 @@ function contenidoCertificado(e, asigs) {
   const orden = asigs.map((a, k) => ({ a, k })).sort((x, y) => (x.a.conceptual - y.a.conceptual) || (x.k - y.k));
   return {
     linea5: "Certificado de notas.",
-    titulo: `Certificado de notas ${hoy.getFullYear()}`,
-    intro: [["Estudiante", e.nombre || "N° " + e.n], ["Curso", curso.nombre], ...(S.datos.jefe ? [[S.datos.jefeTitulo, S.datos.jefe]] : []), ["Año escolar", String(hoy.getFullYear())]],
+    titulo: `Certificado de notas ${S.anio}`,
+    intro: [["Estudiante", e.nombre || "N° " + e.n], ["Curso", curso.nombre], ...(S.datos.jefe ? [[S.datos.jefeTitulo, S.datos.jefe]] : []), ["Año escolar", String(S.anio)]],
     cabecera: ["", "Asignatura", ...(sem ? ["1° Sem.", "2° Sem."] : []), "Final"],
     filas: orden.map(({ a, k }, i) => {
       const f = e.filas[k];
@@ -3180,7 +3243,8 @@ document.addEventListener("click", async (evt) => {
     btn.disabled = true; btn.textContent = "Entrando…";
     const { data, error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
     if (error) { S.error = /invalid/i.test(error.message) ? "Correo o contraseña incorrectos." : error.message; pintar(); return; }
-    S.sesion = data.session; S.error = ""; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false);
+    if (!lsGet(PRE + "dueno", "")) marcarLoLocal();
+    tomarDueno(data.session.user.id); S.sesion = data.session; S.error = ""; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false);
     await cargarCurso(); return;
   }
   if (a === "olvide") {
@@ -3209,7 +3273,7 @@ document.addEventListener("click", async (evt) => {
       <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="cerrar">Entendido</button></div>`);
     if (!S.sesion) {
       const { data } = await sb.auth.getSession();
-      if (data.session) { S.sesion = data.session; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); await cargarCurso(); }
+      if (data.session) { tomarDueno(data.session.user.id); S.sesion = data.session; S.sinCuenta = false; lsSet(PRE + "sinCuenta", false); await cargarCurso(); }
     }
     return;
   }
@@ -3217,6 +3281,8 @@ document.addEventListener("click", async (evt) => {
   if (a === "ajustes") {
     modal(`<h3>Ajustes</h3>
       <p class="sub" style="margin:4px 0 10px">${S.sesion ? `Sesión: ${esc(S.sesion.user.email)}` : "Usando la app solo en este equipo."}</p>
+      <label class="lbl" for="sel-anio">Año escolar</label>
+      <select class="campo" id="sel-anio" style="margin-bottom:10px">${aniosDisponibles().map((y) => `<option${y === S.anio ? " selected" : ""}>${y}</option>`).join("")}</select>
       <button class="btn ancho" data-a="clave">🔑 ${claveGemini() ? "Cambiar" : "Poner"} la clave de Gemini</button>
       ${S.sesion ? `<button class="btn ancho" style="margin-top:8px" data-a="salir">Cerrar sesión</button>` : `<button class="btn ancho" style="margin-top:8px" data-a="ir-ingreso">Entrar con mi cuenta</button>`}
       <button class="btn ancho" style="margin-top:8px" data-a="cerrar">Listo</button>
@@ -3264,12 +3330,39 @@ document.addEventListener("click", async (evt) => {
     cerrarModal(); guardar(); pintar(); toast(deshacer.texto, true); return;
   }
   if (a === "deshacer") {
-    if (deshacer && deshacer.cursoId === S.cursoId) {
+    if (deshacer && deshacer.cursoId === claveDe(S.cursoId)) {
       S.datos = deshacer.datos; deshacer = null;
       if (S.asigId && !asigActual()) { S.vista = "asignaturas"; S.asigId = null; }
       guardar(); pintar();
     }
     btn.closest(".toast").remove(); return;
+  }
+  if (a === "a-mano") {
+    const as = asigActual(), l = resumenCurso().estudiantes.filter((e) => e.nombre && !e.vacio);
+    if (!l.length) { btn.dataset.a = "agregar-estudiante"; btn.click(); return; }
+    anotarDeshacer("Se creó la tabla con la lista del curso");
+    as.columnas = ["N1"]; as.filas = l.map((e) => ({ n: e.n, nombre: e.nombre, notas: [null], s1: null, s2: null }));
+    guardar(); pintar(); toast(deshacer.texto, true); return;
+  }
+  if (a === "col-editar") {
+    const as = asigActual(), k = +btn.dataset.k, n = as.filas.filter((f) => f.notas[k] !== null).length;
+    modal(`<h3>Nota ${esc(fechaCol(as, k))}</h3>
+      <label class="lbl" for="col-nom">Fecha o nombre</label><input class="campo" id="col-nom" maxlength="16" value="${/^N\d+$/.test(as.columnas[k]) ? "" : esc(as.columnas[k])}" placeholder="Ej: 15-08" autocomplete="off">
+      <div class="fila" style="margin-top:12px"><button class="btn pri" data-a="col-guardar" data-k="${k}">Guardar</button><button class="btn" data-a="cerrar">Cancelar</button></div>
+      <button class="btn peligro ancho" style="margin-top:10px" data-a="col-quitar" data-k="${k}">🗑️ Quitar esta nota${n ? ` (${n} ${n === 1 ? "estudiante" : "estudiantes"})` : ""}</button>`);
+    return;
+  }
+  if (a === "col-guardar") {
+    const as = asigActual(), k = +btn.dataset.k; as.columnas[k] = $("#col-nom").value.trim().slice(0, 16) || "N" + (k + 1);
+    cerrarModal(); guardar(); pintar.mantenerScroll = true; pintar(); return;
+  }
+  if (a === "col-quitar") {
+    const as = asigActual(), k = +btn.dataset.k; anotarDeshacer("Se quitó una nota");
+    as.columnas.splice(k, 1);
+    as.filas.forEach((f) => { f.notas.splice(k, 1); if (f.mod) { f.mod = Object.fromEntries(Object.entries(f.mod).filter(([x]) => x !== String(k)).map(([x, v]) => [/^\d+$/.test(x) && +x > k ? String(+x - 1) : x, v])); if (!Object.keys(f.mod).length) delete f.mod; } });
+    as.dudas = as.dudas.map((d) => d.split(":").map(Number)).filter(([, c]) => c !== k).map(([n, c]) => `${n}:${c > k ? c - 1 : c}`);
+    as.columnas = as.columnas.map((c, i) => (/^N\d+$/.test(c) ? "N" + (i + 1) : c));
+    cerrarModal(); guardar(); pintar.mantenerScroll = true; pintar(); toast(deshacer.texto, true); return;
   }
   if (a === "agregar-estudiante") {
     /* Para cuando la foto no trajo a alguien (por ejemplo, la última fila quedó fuera). */
@@ -3284,8 +3377,10 @@ document.addEventListener("click", async (evt) => {
     const as = asigActual(), nombre = ($("#est-nombre").value || "").trim();
     if (!nombre) return;
     const n = Math.max(0, ...as.filas.map((f) => f.n)) + 1;
+    anotarDeshacer(`Se agregó a ${nombre}`);
+    if (!as.columnas.length && !conSemestres(as)) as.columnas.push("N1");
     as.filas.push({ n, nombre, notas: as.columnas.map(() => null), s1: null, s2: null });
-    cerrarModal(); guardar(); pintar.mantenerScroll = true; pintar();
+    cerrarModal(); guardar(); pintar.mantenerScroll = true; pintar(); toast(deshacer.texto, true);
     setTimeout(() => { const c = document.querySelector(`[data-r="${as.filas.length - 1}"][data-c="nota"], [data-r="${as.filas.length - 1}"][data-c="s1"]`); if (c) { c.scrollIntoView({ block: "center" }); c.focus(); } }, 80);
     return;
   }
@@ -3390,7 +3485,7 @@ document.addEventListener("click", async (evt) => {
   if (a === "conflicto-servidor") {
     const d = avisarConflicto.datos;
     S.datos = normalizarCurso(d.contenido, S.cursoId);
-    lsSet(PRE + "datos:" + S.cursoId, S.datos); lsSet(PRE + "visto:" + S.cursoId, d.actualizado); lsSet(PRE + "pend:" + S.cursoId, false);
+    const kd = claveDe(S.cursoId); lsSet(PRE + "datos:" + kd, S.datos); lsSet(PRE + "visto:" + kd, d.actualizado); lsSet(PRE + "pend:" + kd, false);
     S.sync = "ok"; cerrarModal(); pintar(); return;
   }
   if (a === "conflicto-local") { cerrarModal(); subir(true); return; }
@@ -3399,6 +3494,7 @@ document.addEventListener("click", async (evt) => {
 document.addEventListener("change", async (evt) => {
   const el = evt.target;
   if (el.id === "selector-fotos") { await fotosElegidas(el); return; }
+  if (el.id === "sel-anio") { S.anio = +el.value; lsSet(PRE + "anio", S.anio === anioEscolar() ? null : S.anio); S.vista = "asignaturas"; S.asigId = null; cerrarModal(); await cargarCurso(); toast(`Estás en las notas de ${S.anio}`); return; }
   if (el.id === "sel-curso") { S.cursoId = el.value; lsSet(PRE + "curso", S.cursoId); S.vista = S.vista === "resumen" ? "resumen" : "asignaturas"; S.asigId = null; await cargarCurso(); return; }
   if (el.dataset && el.dataset.a === "promedia") { asigActual().promedia = el.checked; guardar(); return; }
   if (el.dataset && el.dataset.a === "conceptual") {
@@ -3409,6 +3505,15 @@ document.addEventListener("change", async (evt) => {
     const i = S.datos.asignaturas.indexOf(a);
     S.datos.asignaturas[i] = normalizarAsig(Object.assign({}, a, { conceptual: el.checked, promedia: el.checked ? false : a.promedia }));
     guardar(); pintar.mantenerScroll = true; pintar(); toast(deshacer.texto, true); return;
+  }
+  if (el.dataset && el.dataset.c && (!el.isConnected || !asigActual())) return;   // la tabla ya cambió: nada que repintar
+  if (el.dataset && el.classList.contains("mala") && EDITA && EDITA.el === el) {
+    /* Fuera de escala: vuelve la nota que estaba, no se pierde. */
+    const as = asigActual(), f = as.filas[+el.dataset.r], c = el.dataset.c;
+    if (c === "nota") f.notas[+el.dataset.k] = EDITA.v; else f[c] = EDITA.v;
+    if (EDITA.mod) f.mod = EDITA.mod; else delete f.mod;
+    const malo = el.value; el.value = enCelda(EDITA.v); el.classList.remove("mala"); el.parentElement.classList.toggle("mod", esMod(f, c === "nota" ? el.dataset.k : c));
+    guardar(); refrescarCalculos(+el.dataset.r); toast(as.conceptual ? `«${malo}» no sirve: usa MB, B, S, I o una nota.` : `«${malo}» no sirve: las notas van de 2,0 a 7,0.${EDITA.v === null ? "" : " Quedó la que estaba."}`); return;
   }
   if (el.dataset && el.dataset.c === "nota") {
     const f = asigActual().filas[+el.dataset.r];
@@ -3442,6 +3547,12 @@ document.addEventListener("input", (evt) => {
   quitarDuda(a, f, k, el);
   guardar(); refrescarCalculos(i);
 });
+let EDITA = null;
+document.addEventListener("focusin", (evt) => {
+  const el = evt.target, c = el.dataset && el.dataset.c; if (!["nota", "s1", "s2"].includes(c)) return;
+  const f = (asigActual() || { filas: [] }).filas[+el.dataset.r]; if (!f) return;
+  EDITA = { el, v: c === "nota" ? f.notas[+el.dataset.k] : f[c], mod: f.mod ? Object.assign({}, f.mod) : null };
+});
 /* Tocar una casilla amarilla y salir sin cambiarla también la confirma. */
 document.addEventListener("focusout", (evt) => {
   const el = evt.target;
@@ -3457,6 +3568,10 @@ function quitarDuda(a, f, k, el) {
   if (!a.dudas.length) { const av = $("#aviso-duda"); if (av) av.remove(); }
 }
 document.addEventListener("keydown", (evt) => {
+  const cel = evt.target.dataset;
+  if (evt.key === "Enter" && cel && ["nota", "s1", "s2"].includes(cel.c)) {   // Enter baja a la casilla del estudiante siguiente
+    evt.preventDefault(); const col = [...document.querySelectorAll(`input[data-c="${cel.c}"]${cel.k ? `[data-k="${cel.k}"]` : ""}`)], sig = col[col.indexOf(evt.target) + 1];
+    if (sig) { sig.focus(); sig.select(); } else evt.target.blur(); return; }
   if (evt.key === "Enter" && evt.target.id === "clave") { const b = document.querySelector('[data-a="entrar"]'); if (b) b.click(); }
 });
 
@@ -3465,11 +3580,11 @@ document.addEventListener("keydown", (evt) => {
   pintar();
   await iniciarServidor();
   const u = await usuario();
-  if (u) { const { data } = await sb.auth.getSession(); S.sesion = data.session; S.sinCuenta = false; }
+  if (u) { const { data } = await sb.auth.getSession(); S.sesion = data.session; S.sinCuenta = false; tomarDueno(u.id); }
   else if (S.sinCuenta) S.sync = "local";
   S.verificando = false;
   if (S.sesion || S.sinCuenta) await cargarCurso(); else pintar();
-  if (S.sesion) { vigilarLecturas(); revisarLecturas(); }
+  if (S.sesion) { vigilarLecturas(); revisarLecturas(); setTimeout(subirPendientes, 3000); }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
