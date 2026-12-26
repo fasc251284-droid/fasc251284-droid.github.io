@@ -1152,7 +1152,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=2.99.3">
+<link rel="stylesheet" href="tema.css?v=3.0.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1488,11 +1488,11 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=2.99.3"></script>
-<script src="omr.js?v=2.99.3"></script>
+<script src="caligrafia.js?v=3.0.0"></script>
+<script src="omr.js?v=3.0.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "2.99.3";
+const VERSION_APP = "3.0.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3131,7 +3131,7 @@ async function crearPDF(partes){
   const AZUL = "#0f3a52", CELESTE = "#1f7fb0", ANCHO = 532; // ancho útil en puntos (carta con márgenes de 40)
   let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
   const sinBordes = {hLineWidth:()=>0, vLineWidth:()=>0, paddingLeft:()=>0, paddingRight:()=>0, paddingTop:()=>0, paddingBottom:()=>0};
-  const bordeGris = {hLineWidth:()=>0.7, vLineWidth:()=>0.7, hLineColor:()=>"#777", vLineColor:()=>"#777", paddingLeft:()=>5, paddingRight:()=>5, paddingTop:()=>4, paddingBottom:()=>4};
+  const bordeGris = {hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", paddingLeft:()=>5, paddingRight:()=>5, paddingTop:()=>4, paddingBottom:()=>4};
 
   const kL = letraDe(f);
   /* agranda la letra del contenido de la hoja (no el encabezado del colegio ni la sopa de letras) */
@@ -4180,8 +4180,26 @@ function textoConFirma(txt, o, firma){
   if(fin.length > 420){ const f = fin.match(/[^.;!?]+[.;!?]*\s*/g) || [fin]; if(f.length > 2) t = t.slice(0, corte + 1) + f.slice(0, -2).join("").trim() + "\n" + f.slice(-2).join("").trim(); }
   const n = nodosDeTexto(t, o); let k = n.length - 1; while(k > 0 && n[k].text === " ") k--;
   return n.slice(0, Math.max(0, k)).concat([{unbreakable:true, stack:n.slice(Math.max(0, k)).concat([firma])}]); }
+/* Un solo formato de cuadros en todos los documentos: líneas grises finas, encabezado celeste con letra negra */
+const CUADRO = {linea:"#999", cab:"#e4f0f8", rotulo:"#eef5fa"}, GRISES_C = /^#(777|888|999|aaa|bbb|ccc|b9c6cf|c9d6de)$/i, CABS_C = /^#(e4eef5|eef3f7|0f3a52|e4f0f8)$/i;
+function igualarCuadros(n){
+  if(!n || typeof n !== "object") return n;
+  if(Array.isArray(n)){ n.forEach(igualarCuadros); return n; }
+  const L = n.layout, T = n.table, val = (f, ...a)=>{ try{ return typeof f === "function" ? f(...a) : f; }catch(e){ return null; } };
+  if(T && Array.isArray(T.body) && L && typeof L === "object" && !L.hLineStyle && !L._igual){
+    const M = Object.assign({}, L, {_igual:true});
+    ["h","v"].forEach(k=>{ const c = val(L[k + "LineColor"], 1, n, 0), w = L[k + "LineWidth"]; if(typeof c === "string" && GRISES_C.test(c)){ M[k + "LineColor"] = ()=> CUADRO.linea; M[k + "LineWidth"] = (i, x)=> (w ? val(w, i, x) : 1) > 0 ? 0.5 : 0; } });
+    const fila0 = Array.isArray(T.body[0]) ? T.body[0] : [], negra = (c)=>{ if(!c || typeof c !== "object") return; if(/^#fff(fff)?$|^white$/i.test(c.color || "")) c.color = "#111"; ["text","stack","columns"].forEach(k=>{ if(Array.isArray(c[k])) c[k].forEach(negra); }); };
+    const f = L.fillColor, c0 = typeof f === "function" ? [0,1,2].map(j=> val(f, 0, n, j)).find(x=> typeof x === "string") : null, c1 = typeof f === "function" && T.body.length > 1 ? val(f, 1, n, 0) : null;
+    if(c0 && CABS_C.test(c0) && c1 !== c0){ M.fillColor = (r, x, j)=>{ const v = val(f, r, x, j); return r === 0 && v ? CUADRO.cab : v; }; fila0.forEach(negra); }
+    if(fila0.length > 1 && T.body.length > 1 && fila0.every(c=> c && typeof c === "object" && (CABS_C.test(c.fillColor || "") || c._span || !Object.keys(c).length))) fila0.forEach(c=>{ if(c.fillColor){ c.fillColor = CUADRO.cab; negra(c); } });
+    n.layout = M;
+  }
+  ["stack","columns","content"].forEach(k=> n[k] && igualarCuadros(n[k])); if(T && T.body) igualarCuadros(T.body);
+  return n;
+}
 async function hacerPDF(def, nombre){
-  def = cuidarHojas(encabezadoDePagina(def));
+  def = cuidarHojas(encabezadoDePagina(def)); igualarCuadros(def.content);
   cargando(true, "Armando el PDF…");
   try{
     await cargarPdfmake();
