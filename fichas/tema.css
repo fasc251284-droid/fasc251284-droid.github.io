@@ -273,3 +273,8 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 @media(min-width:900px){.nav button.on{color:var(--sec2)!important}}
 .dc-usadas{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; margin-top:12px; padding-top:12px; border-top:1px solid #e3eaef} .dc-usadas small{display:block; color:#4d606b}
 .inf-fallas{white-space:pre-wrap; overflow-wrap:anywhere; max-height:240px; overflow:auto; margin:10px 0 12px; padding:12px; border-radius:12px; background:#f4f6f8; font:12.5px/1.45 ui-monospace,Menlo,monospace; color:#33454f}
+/* Partir desde un PDF o Word */
+#segOrigen{display:grid; grid-template-columns:repeat(3,minmax(0,1fr))} #segOrigen button{min-width:0; padding:8px 4px; font-size:14px; gap:5px; white-space:nowrap}
+.doc-nom{display:block; margin-bottom:4px; color:var(--marino); overflow-wrap:anywhere} .doc-nom:empty{display:none}
+#docPags{margin-top:12px} #docPags .campo{margin-bottom:10px} .doc-nota{margin:10px 0 0}
+@media(max-width:899px){#segOrigen button .ic{display:none}}
