@@ -222,6 +222,20 @@ input:focus,select:focus{border-color:var(--tom)}
 :root:root{--display:Nun,sans-serif; --body:Nun,sans-serif; --mono:Nun,sans-serif}
 body,button,input,select,textarea{font-family:Nun,sans-serif!important}
 </style>
+<style id="pc">
+/* Computador: aprovecha el ancho de la pantalla. El teléfono no cambia. */
+@media screen and (min-width:1000px){
+  :root{--lado:200px; --act-pc:#d63b2a; --sel-pc:#ffe9e2; --hov-pc:#fff3ee; --linea-pc:#f0e2da}
+  button, select, summary, [role=button]{cursor:pointer}
+  nav{top:0; right:auto; width:var(--lado); padding:24px 12px; border-top:0; border-right:1px solid var(--linea-pc); background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; display:block}
+  nav div{display:flex; flex-direction:column; align-items:stretch; gap:6px; max-width:none}
+  .tab{display:flex; align-items:center; justify-content:flex-start; gap:12px; min-height:48px; padding:6px 12px; font-size:16px} .tab:hover{background:var(--hov-pc)} .tab.on{background:var(--sel-pc); color:var(--act-pc)}
+  .app{max-width:none; margin:0 0 0 var(--lado); padding:0 max(28px, calc((100vw - var(--lado) - 1080px)/2)) 40px}
+  .cab{margin-left:calc(-1 * max(28px, (100vw - var(--lado) - 1080px)/2)); margin-right:calc(-1 * max(28px, (100vw - var(--lado) - 1080px)/2)); padding-left:max(28px, calc((100vw - var(--lado) - 1080px)/2)); padding-right:max(28px, calc((100vw - var(--lado) - 1080px)/2)); border-radius:0; margin-bottom:20px}
+  .hero{grid-template-columns:230px minmax(0,1fr); gap:28px; padding:20px 24px} .oct .big{font-size:42px} .oct.over .big{font-size:36px} .stats{grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px} .st strong{font-size:30px}
+  #v-hoy.on{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(7,auto) 1fr; gap:0 18px; align-items:start} #v-hoy.on > *{grid-column:1 / -1} #v-hoy.on > .meal{grid-column:1} #ayuno{grid-row:5} #ayuno ~ .meal{grid-row:6} #ayuno ~ .meal ~ .meal{grid-row:7} #v-hoy.on > #meals{grid-column:2; grid-row:5 / span 4}
+  .sheet{left:calc(50% + var(--lado)/2 - 310px); right:auto; margin:0; transform:translateY(calc(100% + 60px)); width:620px; max-width:none; border-radius:22px; bottom:24px; max-height:calc(100dvh - 48px)} .sheet.on{transform:none}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -235,7 +249,7 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
         <button class="ib" id="next" aria-label="Día siguiente">›</button>
       </div>
     </div>
-    <p class="sync off" id="sync"><b></b><span>Guardado en este teléfono</span></p></div>
+    <p class="sync off" id="sync"><b></b><span>Guardado en este equipo</span></p></div>
     <div class="hero">
       <div class="oct" id="oct">
         <svg viewBox="0 0 200 200" aria-hidden="true"><path id="octBg" fill="none" stroke="var(--line)" stroke-width="16" stroke-linejoin="round"/><path id="octFg" fill="none" stroke="var(--ink)" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" pathLength="100"/></svg>
@@ -367,7 +381,7 @@ function guardar(p,obj){
   timers[p]=setTimeout(()=>{
     pendientes++;estado('Guardando…');
     const copia=JSON.parse(JSON.stringify(obj));
-    cadenas[p]=(cadenas[p]||Promise.resolve()).then(()=>refDe(p).set(copia)).then(()=>{},e=>{console.warn(e);estado('Sin conexión: guardado en este teléfono','err')}).finally(()=>{if(--pendientes===0&&!syncEl.classList.contains('err'))estado('Sincronizado')});
+    cadenas[p]=(cadenas[p]||Promise.resolve()).then(()=>refDe(p).set(copia)).then(()=>{},e=>{console.warn(e);estado('Sin conexión: guardado en este equipo','err')}).finally(()=>{if(--pendientes===0&&!syncEl.classList.contains('err'))estado('Sincronizado')});
   },600);
 }
 async function traerPerfil(){
@@ -391,16 +405,16 @@ async function traerHistorial(){
   }catch(e){console.warn(e)}
 }
 async function conectar(){
-  if(!window.claude||typeof window.claude.use!=='function'){estado('Guardado en este teléfono','off');return}
-  const aviso=setTimeout(()=>estado('Sin conexión: guardado en este teléfono','off'),10000);
+  if(!window.claude||typeof window.claude.use!=='function'){estado('Guardado en este equipo','off');return}
+  const aviso=setTimeout(()=>estado('Sin conexión: guardado en este equipo','off'),10000);
   try{
     const [db,us]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
     const id=us&&await us.id();
-    if(!db||!id){clearTimeout(aviso);estado('Guardado en este teléfono','off');return}
+    if(!db||!id){clearTimeout(aviso);estado('Guardado en este equipo','off');return}
     DB=db;UID=id;
     await Promise.all([traerPerfil(),traerDia(dia),traerHistorial()]);
     clearTimeout(aviso);estado('Sincronizado');render();
-  }catch(e){clearTimeout(aviso);console.warn(e);estado('Guardado en este teléfono','off')}
+  }catch(e){clearTimeout(aviso);console.warn(e);estado('Guardado en este equipo','off')}
 }
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&DB){await Promise.all([traerPerfil(),traerDia(dia)]);render()}});
 
@@ -775,7 +789,7 @@ function renderAyunoHist(){
 }
 
 /* ---------- inicio ---------- */
-const VERSION_APP = "1.3.0";
+const VERSION_APP = "1.4.0";
 $('#hAgua').innerHTML=icono('agua')+'Agua';$('#hEj').innerHTML=icono('ej')+'Ejercicio';
 $('#ver').textContent=VERSION_APP;
 if("serviceWorker" in navigator && location.protocol==="https:") {let recargado=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(recargado)return;recargado=true;location.reload()});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}

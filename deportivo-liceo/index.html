@@ -51,6 +51,21 @@ ul.obj li span{flex:none;background:var(--amarillo);color:#2e2500;width:24px;hei
 footer{text-align:center;padding:34px 16px 44px;color:var(--gris);font-size:13px;font-weight:600}
 footer b{color:var(--verde);display:block;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
 </style>
+<style id="pc">
+/* Computador: aprovecha el ancho de la pantalla. El teléfono no cambia. */
+@media screen and (min-width:900px){
+  .wrap{max-width:1120px; padding:0 24px}
+  header{padding:44px 24px 66px} .logo{width:160px; height:160px} h1{font-size:40px} .sub{font-size:15px} .lema{font-size:17px; max-width:560px}
+  nav{max-width:1072px; margin-left:auto; margin-right:auto} nav .in{max-width:none; padding:10px; overflow:visible} nav button{font-size:14.5px; padding:12px 10px} nav button:hover{background:#d5e8db}
+  section{padding-top:44px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:stretch}
+  section > h2{grid-column:1 / -1; margin:0; font-size:26px} .card{margin:0; padding:24px; display:flex; flex-direction:column} .card > .btn{margin-top:auto} .card > p + .btn{transform:none} .card > p:last-of-type{margin-bottom:16px} .card > .btn + .btn{margin-top:10px}
+  #horarios{grid-template-columns:repeat(3,minmax(0,1fr))} #horarios .tag{margin:6px 0 0; display:table}
+  #mensualidad .card, #contacto .card{grid-column:1 / -1} .precio{display:grid!important; grid-template-columns:minmax(0,1fr) 300px; gap:4px 28px; align-items:center} .precio strong,.precio p{grid-column:1; margin-bottom:0!important} .precio .btn{grid-column:2; grid-row:1 / span 2; margin:0!important}
+  #objetivos .card{grid-column:1 / -1} ul.obj{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} ul.obj li{margin:0}
+  #contacto .card{display:grid; grid-template-columns:minmax(0,1fr) 230px 230px; gap:4px 14px; align-items:center} #contacto h3,#contacto .dir{grid-column:1; margin-bottom:0!important} #contacto h3{grid-row:1} #contacto .dir{grid-row:2} #contacto .btn{grid-row:1 / span 2; grid-column:2; margin:0!important} #contacto .btn.ve{grid-column:3} .card > p:last-child{margin-bottom:0}
+  .btn:hover{filter:brightness(.95)}
+}
+</style>
 </head>
 <body>
 <header>

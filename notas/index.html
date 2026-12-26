@@ -452,6 +452,24 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
 :root:root{--display:Nun,sans-serif; --body:Nun,sans-serif; --mono:Nun,sans-serif}
 body,button,input,select,textarea{font-family:Nun,sans-serif!important}
 </style>
+<style id="pc">
+/* Computador: aprovecha el ancho de la pantalla. El teléfono no cambia. */
+@media screen and (min-width:1000px){
+  :root{--lado:216px; --act-pc:#0c3550; --sel-pc:#e0eef7; --hov-pc:#f1f6f9; --linea-pc:#dde6ec}
+  button, select, summary, [role=button]{cursor:pointer}
+  .barra{top:0!important; right:auto!important; left:0; bottom:0; width:var(--lado); max-width:none; margin:0; height:auto; display:flex!important; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:4px;
+    padding:82px 12px 20px!important; border:0; border-right:1px solid var(--linea-pc); border-radius:0; background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; z-index:19; }
+  .barra button{flex:0 0 auto!important; width:100%; max-width:none; min-height:48px; margin:0; padding:6px 12px!important; display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; border-radius:12px; font-size:15px; font-weight:650; text-align:left; cursor:pointer}
+  .barra button:hover{background:var(--hov-pc)}
+  .barra button.on{background:var(--sel-pc); color:var(--act-pc); box-shadow:none}
+  .barra button::before, .barra button::after{content:none!important}
+  #app:has(.barra) > main{max-width:none!important; width:auto; margin:0 0 0 var(--lado)!important; padding:22px max(28px, calc((100vw - var(--lado) - 1180px)/2)) 40px!important}
+  .cab{padding:10px 24px 12px}
+  .cab::before{content:"Notas JP2"; order:-1; font-size:19px; font-weight:800; margin-right:10px} .cab img{order:-2}
+  .cab select{flex:0 1 300px} .cab .estado{margin-left:auto; max-width:none} .cab .estado br{display:none}
+  .toast{bottom:28px} .rejilla{grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+  .envoltura table{width:100%} input.nombre{width:290px} .resumen td.nombre-r{max-width:280px}}
+</style>
 </head>
 <body>
 <script>if (window.navigator.standalone === true) document.documentElement.classList.add("ios-app");</script>
@@ -465,7 +483,7 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.17.0";
+const VERSION_APP = "2.18.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -1464,7 +1482,7 @@ function lecturaDesdeJSON(j) {
   return l;
 }
 
-/* ---------- Fotos guardadas en este teléfono ----------
+/* ---------- Fotos guardadas en este equipo ----------
    La última foto leída de cada asignatura queda solo en este equipo (no se sube
    a ninguna parte) para comparar cada fila con su recorte. */
 const BD_FOTOS = "notasjp2-fotos";
@@ -1495,7 +1513,7 @@ async function pintarBotonRev() {
   const el2 = $("#rev-foto"); if (!el2 || !reg || !reg.fotos || !reg.fotos.length) return;
   const f = new Date(reg.fecha);
   el2.innerHTML = `<div class="rev-boton"><button class="btn pri" data-a="rev-abrir">🔍 Comparar con la foto</button>
-    <small>Cada fila al lado de su recorte de la foto del libro (leída el ${f.getDate()}/${f.getMonth() + 1}). La foto queda solo en este teléfono.</small></div>`;
+    <small>Cada fila al lado de su recorte de la foto del libro (leída el ${f.getDate()}/${f.getMonth() + 1}). La foto queda solo en este equipo.</small></div>`;
 }
 function cargarImagenes(reg) {
   if (REV.imgs.length === reg.fotos.length) return Promise.resolve(REV.imgs);
@@ -1562,7 +1580,7 @@ async function abrirRevision(soloAmarillas) {
       <div class="rev-notas">${f.notas.map((_, k) => casilla(f, i, k, fechaCol(a, k))).join("")}${sem ? casilla(f, i, "s1", "1° Sem.") + casilla(f, i, "s2", "2° Sem.") : ""}</div>
     </div>`).join("") : `<p class="sub">No quedan filas en amarillo. 🎉</p>`}
     <div class="fila" style="margin-top:10px">${reg.fotos.map((_, k) => `<button class="btn" data-a="rev-completa" data-k="${k}">🖼️ Ver foto${reg.fotos.length > 1 ? " " + (k + 1) : ""} completa</button>`).join("")}</div>
-    <button class="enlace" style="margin-top:8px" data-a="rev-borrar">Borrar la foto guardada en este teléfono</button>`, "modal-rev");
+    <button class="enlace" style="margin-top:8px" data-a="rev-borrar">Borrar la foto guardada en este equipo</button>`, "modal-rev");
   document.querySelectorAll("canvas[data-rev]").forEach((cv) => {
     const f = a.filas[+cv.dataset.rev], u = ubicDe(reg, f);
     if (!u || !dibujarFranja(cv, reg, u)) { cv.hidden = true; cv.nextElementSibling.hidden = false; }
@@ -3415,7 +3433,7 @@ document.addEventListener("click", async (evt) => {
   if (a === "rev-solo") { abrirRevision(btn.dataset.v === "1"); return; }
   if (a === "rev-cerrar") { cerrarModal(); pintar(); return; }
   if (a === "rev-completa") { verFotoCompleta(+btn.dataset.k); return; }
-  if (a === "rev-borrar") { fotoBorrar(claveRev(S.cursoId, S.asigId)); cerrarModal(); pintar(); toast("Se borró la foto guardada en este teléfono"); return; }
+  if (a === "rev-borrar") { fotoBorrar(claveRev(S.cursoId, S.asigId)); cerrarModal(); pintar(); toast("Se borró la foto guardada en este equipo"); return; }
   if (a === "quitar-foto") { LECTURA.fotos.splice(+btn.dataset.k, 1); abrirLector(); return; }
   if (a === "leer") { await iniciarLectura(); return; }
   if (a === "copiar") {

@@ -392,6 +392,21 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
   .lec{padding:5px 2px 4px 4px; font-size:10px; letter-spacing:-.15px} .lec b{font-size:10.5px; letter-spacing:-.25px; font-weight:800; line-height:1.15} .lec:not(.h1) span{white-space:normal; overflow-wrap:break-word} .lec.h1 span{font-size:9.6px; letter-spacing:-.2px}
   .pie{font-size:9.5px; padding:1px 3px} .consejo{font-size:10.5px; padding:2px} .gen td{font-size:11px} .gen td b{font-size:11.8px; letter-spacing:-.15px} }
 </style>
+<style id="pc">
+/* Computador: aprovecha el ancho de la pantalla. El teléfono no cambia. */
+@media screen and (min-width:1000px){
+  :root{--nav:0px; --lado:216px; --act-pc:#14245c; --sel-pc:#e2e8fd; --hov-pc:#f1f4fb; --linea-pc:#d3dbec}
+  button, select, summary, [role=button]{cursor:pointer}
+  nav.tabs{top:0!important; right:auto!important; left:0; bottom:0; width:var(--lado); max-width:none; margin:0; height:auto; display:flex!important; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:4px;
+    padding:104px 12px 20px!important; border:0; border-right:1px solid var(--linea-pc); border-radius:0; background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; z-index:19; }
+  nav.tabs button{flex:0 0 auto!important; width:100%; max-width:none; min-height:48px; margin:0; padding:6px 12px!important; display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; border-radius:12px; font-size:15px; font-weight:650; text-align:left; cursor:pointer}
+  nav.tabs button:hover{background:var(--hov-pc)}
+  nav.tabs button.on{background:var(--sel-pc); color:var(--act-pc); box-shadow:none}
+  nav.tabs button::before, nav.tabs button::after{content:none!important}
+  body > main{max-width:none!important; width:auto; margin:0 0 0 var(--lado)!important; padding:14px max(28px, calc((100vw - var(--lado) - 1240px)/2)) 40px!important}
+  nav.tabs button svg{padding:0; width:24px; height:24px} nav.tabs button.on svg{background:none; color:inherit}
+  .top{padding-left:24px; padding-right:24px} .mover{left:var(--lado)}}
+</style>
 </head>
 <body>
 
@@ -573,7 +588,7 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
 </nav>
 
 <script>
-const VERSION_APP = "3.5.0";
+const VERSION_APP = "3.6.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -1023,7 +1038,7 @@ function renderHorario(){
     titulo=c.nombre; sub=[c.sala, lecs.reduce((a,L)=>a+L.len,0)+" horas"].filter(Boolean).join(", ")+(jefeDe(c)?`. Jefe: ${jefeDe(c)}`:""); }
   else if(UI.vista==="docente"){ lecs=S.lecciones.filter(L=>docentesDe(L).includes(sel));
     const hrs=lecs.reduce((a,L)=>a+L.len,0)+pedParv(sel); titulo=nombreMedio(sel); sub=`${fmtH(hrs)} horas${vieneAlConsejo(sel)?` + ${fmtH(pedConsejo())} de consejo`:""}${ventanasDe(sel)?", "+plural(ventanasDe(sel),"ventana"):""}`; if(jefaturas(sel).length) sub+=`. Jefatura: ${jefaturas(sel).join(", ")}`; }
-  else if(UI.vista==="asis"){ const a=asistente(sel); lecs=[]; titulo=a.nombre; sub=`${a.cargo}, ${horasAsis(a)} horas con cursos`; }
+  else if(UI.vista==="asis"){ const a=asistente(sel); lecs=[]; titulo=a.nombre; sub=`${a.cargo ? a.cargo + ", " : ""}${horasAsis(a)} horas con cursos`; }
   else { lecs=S.lecciones.filter(L=>salasDe(cargaDe(L)).includes(sel)); titulo=sala(sel).nombre; { const kp=S.parv.filter(x=>x.salaId===sel).length; sub=`${lecs.reduce((a,L)=>a+L.len,0)} horas ocupadas${kp?` y ${plural(kp,"clase")} de Kínder y Pre-kínder`:""}`; } }
 
   // Pendientes (solo en vista por curso)

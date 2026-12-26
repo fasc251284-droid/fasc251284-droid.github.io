@@ -263,6 +263,19 @@ main{flex:1; min-height:0; position:relative}
 :root:root{--display:Nun,sans-serif; --body:Nun,sans-serif; --mono:Nun,sans-serif}
 body,button,input,select,textarea{font-family:Nun,sans-serif!important}
 </style>
+<style id="pc">
+/* Computador: aprovecha el ancho de la pantalla. El teléfono no cambia. */
+@media screen and (min-width:1000px){
+  :root{--lado:188px; --act-pc:#0c5a2b; --sel-pc:#e2f3e6; --hov-pc:#f0f7f2; --linea-pc:#d8e4dc}
+  button, select, summary, [role=button]{cursor:pointer}
+  body{padding-left:var(--lado)} body > .top{margin-left:calc(-1 * var(--lado)); position:relative; z-index:20; padding-left:18px; padding-right:18px}
+  .nav{position:fixed; left:0; top:0; bottom:0; width:var(--lado); height:auto; flex-direction:column; justify-content:flex-start; gap:4px; padding:74px 12px 20px; border-top:0; border-right:1px solid var(--linea-pc); z-index:19}
+  .nav button{flex:0 0 auto; flex-direction:row; justify-content:flex-start; gap:12px; min-height:48px; padding:6px 12px; border-radius:12px; font-size:15px} .nav button:hover{background:var(--hov-pc)} .nav button.on{background:var(--sel-pc)}
+  #v-pizarra.on{grid-template-columns:minmax(0,1fr) 296px; grid-template-areas:"board bar" "board frames" "board cap" "board tools"; grid-template-rows:auto auto auto minmax(0,1fr)}
+  .pz-bar,.frames,.tools{border-left:1px solid var(--line)} .pz-bar{flex-wrap:wrap; padding:12px 14px} .frames{border-top:0; border-bottom:1px solid var(--line); padding:10px 14px; flex-wrap:wrap}
+  .tools{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-content:start; gap:8px; overflow-x:hidden; overflow-y:auto; border-top:0; padding:14px} .tool{width:auto; height:60px; font-size:11.5px} .tool span{max-width:100%} .tool-sep{display:none}
+  .wrap{max-width:1180px; padding:22px 28px 40px} .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px} #sheetBg{align-items:center} #sheet{border-radius:20px; max-height:calc(100dvh - 48px)} #sheet.full{height:calc(100dvh - 48px)}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -329,7 +342,7 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
 <div id="toast"></div>
 <script>
 "use strict";
-const VERSION_APP = "1.2.0";
+const VERSION_APP = "1.3.0";
 
 /* ================= Utilidades ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1520,7 +1533,7 @@ function menuAct(m) {
 }
 function rosterSheet() {
   const r = load("pz_roster", []);
-  openSheet(head("Mi plantel") + `<p style="font-size:14px;color:var(--soft);margin-top:0">Escribe un nombre por línea (nombre o apodo corto). Se guardan solo en este teléfono.</p>
+  openSheet(head("Mi plantel") + `<p style="font-size:14px;color:var(--soft);margin-top:0">Escribe un nombre por línea (nombre o apodo corto). Se guardan solo en este equipo.</p>
     <label class="fld"><textarea id="inRos" rows="10" placeholder="Bruno&#10;Vicho&#10;Roberto">${esc(r.join("\n"))}</textarea></label><button class="btn pri blk" id="okRos">Guardar plantel</button>`);
   $("#okRos").onclick = () => { const v = $("#inRos").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 60); save("pz_roster", v); closeSheet(); toast(`Plantel guardado: ${v.length} jugadores`); };
 }
@@ -1979,7 +1992,7 @@ function pdfBoard() {
 
 /* ================= Respaldo ================= */
 function backupSheet() {
-  openSheet(head("Respaldo") + `<p style="margin-top:0;font-size:14px;color:var(--soft)">Tus ejercicios, sesiones y plantel se guardan en este teléfono. Descarga un respaldo de vez en cuando o para pasarlos a otro equipo.</p>
+  openSheet(head("Respaldo") + `<p style="margin-top:0;font-size:14px;color:var(--soft)">Tus ejercicios, sesiones y plantel se guardan en este equipo. Descarga un respaldo de vez en cuando o para pasarlos a otro equipo.</p>
     <div class="row"><button class="btn pri" id="bkDown">Descargar respaldo</button><label class="btn" style="position:relative;overflow:hidden">Cargar respaldo<input id="bkUp" type="file" accept=".json,application/json" style="position:absolute;inset:0;opacity:0"></label></div>`);
   $("#bkDown").onclick = () => {
     const data = { app: "pizarra-formativa", v: 1, fecha: new Date().toISOString(), myex: myEx(), ses: sesiones(), roster: load("pz_roster", []), doc };
