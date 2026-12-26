@@ -11,7 +11,7 @@ window.LAM = (()=>{
   const desorden = (n)=>{ const a = [...Array(n).keys()], o = []; for(let i=0; i<n; i++) o.push(a[(i * 2 + 1) % n] ?? 0); const v = new Set(o); return v.size === n ? o : a.slice().reverse(); };
   const LAM = {TEMAS, TIPOS, INTER, letra, imagen:(l)=> l.im || null, escudo:"", desorden, ilu:()=> ""};
   /* "🔥 Lava" → dibujo y texto por separado */
-  const RE_E = /^\s*((?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]{2})(?:[\u200d\ufe0f\u{1F3FB}-\u{1F3FF}]|\u200d\p{Extended_Pictographic})*)\s*(?=\S)/u, par = (t)=>{ const m = String(t ?? "").match(RE_E); return m ? {e:m[1], t:String(t).slice(m[0].length)} : {e:"", t:String(t ?? "")}; }; LAM.par = par;
+  const RE_E = /^\s*((?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]{2})(?:\u200d\p{Extended_Pictographic}|[\u200d\ufe0f\u{1F3FB}-\u{1F3FF}\u2640\u2642])*)\s*(?=\S)/u, par = (t)=>{ const m = String(t ?? "").match(RE_E); return m ? {e:m[1], t:String(t).slice(m[0].length)} : {e:"", t:String(t ?? "")}; }; LAM.par = par;
   /* Elementos de una lámina. st: estado de la actividad; sol: con respuestas */
   LAM.piezas = (P, i, st={}, sol=false)=>{
     const l = P.laminas[i], T = TEMAS[P.tema] || TEMAS.oceano, E = [], k = TIPOS[l.k] ? l.k : "contenido", im = LAM.imagen(l), emo = l.e || TIPOS[k][1], C = [T.a, T.r, T.d, SI, "#a85f00", "#7246e8"]; let n = 0;
