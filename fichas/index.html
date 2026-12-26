@@ -254,6 +254,13 @@ body:not(.editando) .hoja .sec[data-si]{cursor:pointer}
 .tr-ba{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:end; height:150px; margin:6px 0 0} .tr-ba div{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%} .tr-ba b{font-size:19px} .tr-ba i{display:block; width:100%; max-width:90px; min-height:3px; border-radius:9px 9px 0 0; transition:height .25s} .tr-bt{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; text-align:center; font-size:13px; font-weight:700; padding-top:5px; border-top:1.5px solid var(--line)}
 .tr-ra{width:100%; margin:16px 0 2px; height:34px; accent-color:#1f7fb0} .tr-me{display:flex; justify-content:space-between; font-size:12.5px; color:var(--soft)} .tr-me b{color:#0f3a52}
 .tr-k{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0} .tr-k div{padding:9px 6px; border-radius:12px; background:#eef5fa; text-align:center; font-size:12.5px; line-height:1.25; color:var(--soft)} .tr-k b{display:block; font-size:21px; color:#0f3a52} .tr-t{width:100%; border-collapse:collapse; font-size:14px} .tr-t th{background:#e4f0f8; text-align:left; padding:7px 8px} .tr-t td{padding:8px; border-top:1px solid var(--line)} .tr-t td:last-child,.tr-t th:last-child{text-align:right; font-weight:800; white-space:nowrap}
+.lam{position:relative; width:100%; aspect-ratio:16/9; background:#fff; overflow:hidden; container-type:inline-size; user-select:none} .lam > *{position:absolute; box-sizing:border-box} .lam-t{line-height:1.2; overflow-wrap:break-word} .lam-t ul{margin:0; padding:0; list-style:none} .lam-t li{position:relative; padding-left:1.05em; margin-bottom:.35em} .lam-t li::before{content:""; position:absolute; left:.1em; top:.46em; width:.36em; height:.36em; border-radius:50%; background:var(--m)}
+.lam-l{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr)); gap:14px; align-items:start; margin:14px 0} .lam-l .card{margin:0} .lam-m{border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:pointer; margin-bottom:10px} .lam-p{display:flex; justify-content:space-between; align-items:center} .lam-p span{font-weight:800; color:var(--soft)} .lam-p .btn{min-width:130px}
+.le-o{display:grid; gap:7px; margin:0 0 12px} .le-o label{display:grid; grid-template-columns:30px 1fr; align-items:center} .le-o input[type=radio]{width:22px; height:22px; margin:0} .le-o small{color:var(--soft); font-size:13px}
+.lam-pr{position:fixed; inset:0; z-index:9999; background:#0b1a24; display:flex; flex-direction:column; touch-action:manipulation} .lam-c{flex:1; min-height:0; display:flex; align-items:center; justify-content:center} .lam-c .lam{width:min(100vw, calc((100vh - 58px)*16/9)); width:min(100vw, calc((100dvh - 58px)*16/9))} .lam-b{flex:0 0 58px; display:flex; gap:10px; align-items:center; justify-content:center; padding-bottom:env(safe-area-inset-bottom); color:#fff; font-size:15px} .lam-b button{min-width:46px; min-height:44px; padding:0 12px; border:0; border-radius:12px; background:#22394a; color:#fff; font:inherit; font-weight:700} .lam-b button:disabled{opacity:.35} .lam-b .r{background:#ffc83d; color:#132430} .lam-b .ic{width:22px; height:22px}
+.pi-g{display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px; margin-top:12px; max-height:52vh; overflow:auto} .pi-g button{padding:4px; border:1.5px solid var(--line); border-radius:12px; background:#fff} .pi-g img{width:100%; aspect-ratio:1; display:block; object-fit:contain} .pi-g .nota{grid-column:1/-1}
+.un-c summary{display:grid; grid-template-columns:1fr auto; gap:3px 10px; min-height:44px; cursor:pointer; list-style:none} .un-c summary::-webkit-details-marker{display:none} .un-c summary b{font-size:17px; color:#0f3a52} .un-c summary small{font-weight:700; color:var(--soft); align-self:center} .un-c summary span{grid-column:1/-1; font-size:14.5px; line-height:1.4} .un-c[open] summary{padding-bottom:12px} .un-i{margin:0 0 12px; padding:10px 12px; border-radius:12px; background:#eef5fa; font-size:14px; line-height:1.4} .un-i p{margin:5px 0 0} .un-t{margin:0 0 8px; font-size:14px; line-height:1.4}
+.vi-t{display:grid; gap:8px; margin:0 0 14px} .vi-t button{padding:11px 13px; border:1.5px solid var(--line); border-radius:14px; background:#fff; text-align:left; font:inherit; color:inherit} .vi-t button.on{border-color:#6a4cb8; background:#f3effc} .vi-t b{display:block; font-size:16px} .vi-t small{font-size:13.5px; color:var(--soft); line-height:1.35} .vi-g{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px; margin:14px 0} .vi-c{margin:0!important; padding:10px!important} .vi-i{display:grid; place-items:center; width:100%; aspect-ratio:1; padding:4px; border:1.5px dashed var(--line); border-radius:12px; background:#fff; color:var(--soft); font:inherit; font-size:14px} .vi-i img{width:100%; height:100%; object-fit:contain} .vi-c textarea{margin-top:8px; font-size:16px; padding:8px; min-height:0} .vi-b{display:grid; grid-template-columns:repeat(4,1fr); align-items:center; text-align:center; margin-top:6px} .vi-b button{min-height:44px; border:0; background:none; color:#40566a} .vi-b button:disabled{opacity:.25} @media(min-width:760px){.vi-t{grid-template-columns:repeat(3,1fr)}}
 .simce-op{display:flex; gap:10px; align-items:flex-start; border:1.5px solid var(--line); border-radius:15px; padding:11px 12px; background:#fff}
 .simce-op input{width:22px; height:22px; margin-top:1px; accent-color:#1d5a8c; flex:0 0 auto} .simce-op b{display:block; font-size:15px} .simce-op small{display:block; color:var(--soft); font-size:13px; line-height:1.35; margin-top:2px}
 .simce-op:has(input:checked){border-color:#1d5a8c; background:#eef5fb}
@@ -1171,7 +1178,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.5.0">
+<link rel="stylesheet" href="tema.css?v=3.6.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1525,12 +1532,12 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.5.0"></script>
-<script src="omr.js?v=3.5.0"></script>
-<script src="simcemat.js?v=3.5.0"></script>
+<script src="caligrafia.js?v=3.6.0"></script>
+<script src="omr.js?v=3.6.0"></script>
+<script src="simcemat.js?v=3.6.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.5.0";
+const VERSION_APP = "3.6.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4197,7 +4204,7 @@ async function sincronizar(){
 /* ---------- Guardado en la nube sin pisar lo de otro equipo ----------
    Cada cosa que cambia lleva la hora del cambio (_m, o K.kit.mt para décimas, planos y listas). Antes de subir se mira si otro
    equipo guardó algo; si es así, primero se junta y después se sube. La subida solo se acepta si nadie guardó entremedio. */
-const LISTAS_KIT = ["leccHist","indTrab","min60","zonas60","cont60","planmes","oaPropios","corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades","cobertura","apoyos","episodios","acompana","reflexiones"];
+const LISTAS_KIT = ["laminas","unidades","visuales","leccHist","indTrab","min60","zonas60","cont60","planmes","oaPropios","corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades","cobertura","apoyos","episodios","acompana","reflexiones"];
 const MAPAS_KIT = ["planos","rostersLocal","promoMan"];
 let huellaKit = null;
 function partesKit(){ // todo lo que puede cambiar, con su clave
@@ -4437,6 +4444,8 @@ async function mejorPDF(def){
   for(const k of [.92, .85, .78]){ const x = await armarPDF(def, k); if(x.hojas < r.hojas) return x.b; }
   return r.b; }
 /* Texto con títulos, viñetas, negritas y tablas convertido en partes del PDF */
+/* Tabla de dos columnas con rótulo corto a la izquierda y texto a la derecha */
+const conRotulo = (F, n)=> n === 2 && F.length > 1 && F.every(f=> String(f[0]||"").length <= 30) && F.some(f=> String(f[1]||"").length > 45);
 function nodosDeTexto(txt, o={}){
   const runs = (t)=> trozosNegrita(sinEmoji(t)).map(x=>({text:x.txt, bold:x.b})), out = [];
   bloquesDeTexto(txt).forEach(b=>{
@@ -4445,8 +4454,10 @@ function nodosDeTexto(txt, o={}){
     else if(b.t === "p") out.push(Object.assign({text:runs(b.txt), margin:[0,0,0,4]}, o));
     else if(b.t === "vacio") out.push({text:" ", fontSize:5});
     else if(b.t === "tabla"){ const n = Math.max(...b.filas.map(f=>f.length));
-      out.push({table:{headerRows:1, widths:Array(n).fill("*"), body:b.filas.map((f,i)=> Array.from({length:n}, (_,k)=>({text:sinEmoji(f[k]||""), bold:i===0})))},
-        layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r===0 ? "#e4f0f8" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:10.5, margin:[0,2,0,8]}); }
+      const ro = conRotulo(b.filas, n), tb = {table:{headerRows:1, dontBreakRows:true, widths:ro ? [128, "*"] : Array(n).fill("*"), body:b.filas.map((f,i)=> Array.from({length:n}, (_,k)=> Object.assign({text:sinEmoji(f[k]||""), bold:i===0 || (ro && k===0)}, ro && i && k===0 ? {fillColor:"#eef5fa"} : {})))},
+        layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r===0 ? "#e4f0f8" : null, paddingTop:()=> ro ? 2.5 : 4, paddingBottom:()=> ro ? 2.5 : 4}, fontSize:ro ? 10 : 10.5, margin:[0,2,0,8]}, a = out[out.length-1];
+      /* el título va junto a su cuadro; si el cuadro es mediano, no se parte entre dos hojas */
+      if(a && a.headlineLevel && b.filas.reduce((s,f)=> s + Math.max(1, Math.ceil(Math.max(...f.map(x=> String(x||"").length)) / (ro ? 78 : 95 / n))), 0) <= 30){ out.pop(); out.push({unbreakable:true, stack:[a, tb]}); } else out.push(tb); }
   });
   return out; }
 /* Texto y firma: la firma siempre va junto al último párrafo, nunca sola en otra hoja */
@@ -4533,14 +4544,14 @@ function beep(tipo){ const s = q.sonido; q.sonido = true; sonar(0); sonar(tipo);
    ===================================================================== */
 const MOMENTOS = [
   {n:"01", et:"Preparar", ico:"📋", tit:"Prepara tus clases", des:"Actividades, estaciones y material para cualquier asignatura.", h:[
-    ["planmes","🗓️","Planificación mensual"],["actividades","💡","Ideas de actividades"],
+    ["presenta","","Presentación de la clase"],["unidad","","Planificación de unidad"],["planmes","🗓️","Planificación mensual"],["actividades","💡","Ideas de actividades"],
     ["juegos","🏃","Actividades 60 minutos"],["estaciones","🏃","Estaciones y circuitos"],["calculos","🧮","Cálculos mentales"],["caligrafia","✏️","Caligrafía"],["papel","📐","Papel técnico"],["tickets","✂️","Tarjetas para recortar"]]},
   {n:"02", et:"En clases", ico:"👥", tit:"Dirige la clase", des:"Pasa lista, organiza grupos y maneja los tiempos.", h:[
     ["asistencia","✅","Asistencia"],["reloj","⏱️","Temporizador e intervalos"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["plano","🪑","Plano de sala"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
   {n:"03", et:"Evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige, crea instrumentos y calcula notas.", h:[
     ["corrector","📷","Corrector con cámara"],["rubrica","📐","Instrumentos de evaluación"],["planillas","🗒️","Planillas con la nómina"],["decimas","➕","Registro de décimas"],["escala","📏","Escala de notas"],["promedios","🧮","Calculadora de promedios"],["exportar","📊","Exportar notas al libro"],["calendario","📅","Calendario de evaluaciones"],["promocion","📈","Promoción y acompañamiento"]]},
   {n:"04", et:"Curso y familias", ico:"🤝", tit:"Acompaña a tu curso", des:"Comunicaciones, entrevistas, autorizaciones y cuidado de los estudiantes.", h:[
-    ["comunicacion","✉️","Comunicaciones"],["entrevistas","🤝","Entrevistas con apoderados"],["apoyos","🧩","Inclusión: PACI y apoyos"],["informe","🏠","Informe al hogar"],["autorizaciones","📝","Autorizaciones con colilla"],["anotacion","🖊️","Anotaciones"],["salud","❤️","Indicaciones médicas"],["accidente","🚑","Accidente escolar"]]},
+    ["comunicacion","✉️","Comunicaciones"],["entrevistas","🤝","Entrevistas con apoderados"],["apoyos","🧩","Inclusión: PACI y apoyos"],["visuales","","Historias y apoyos visuales"],["informe","🏠","Informe al hogar"],["autorizaciones","📝","Autorizaciones con colilla"],["anotacion","🖊️","Anotaciones"],["salud","❤️","Indicaciones médicas"],["accidente","🚑","Accidente escolar"]]},
   {n:"05", et:"Registros", ico:"🗂️", tit:"Registra y documenta", des:"Leccionario, bitácora, documentos, actos, diplomas e implementos.", h:[
     ["documento","📄","Documento a pedido"],["leccionario","📒","Leccionario"],["bitacora","📷","Bitácora con fotos"],["reflexion","💭","Reflexión de mi clase (MBE)"],["transcribir","📷","Foto a documento"],["acto","📣","Libreto de actos"],["diplomas","🏅","Diplomas"],["implementos","📦","Préstamo de implementos"]]}
 ];
@@ -6899,24 +6910,25 @@ async function documentoWord(titulo, asig, txt, nombre){
     anchos.push(ANCHO - (escudo ? 1250 : 0));
     celdas.push(new D.TableCell({borders:{top:NO,bottom:NO,left:NO,right:NO}, width:{size:anchos[anchos.length-1], type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
       children: lineas.map(l=> new D.Paragraph({children:[T(l, {font:"Calibri", size:16, color:"111111"})], spacing:{after:0, line:228}}))}));
-    const hijos = [new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, columnWidths:anchos, layout:D.TableLayoutType.FIXED, rows:[new D.TableRow({cantSplit:true, children:celdas})], borders:{top:NO,left:NO,right:NO,bottom:NO,insideHorizontal:NO,insideVertical:NO}}),
-      new D.Paragraph({children:[T("")], spacing:{after:60}})];
+    /* el encabezado del colegio va en todas las hojas */
+    const hijos = [], cabeza = [new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, columnWidths:anchos, layout:D.TableLayoutType.FIXED, rows:[new D.TableRow({cantSplit:true, children:celdas})], borders:{top:NO,left:NO,right:NO,bottom:NO,insideHorizontal:NO,insideVertical:NO}}),
+      new D.Paragraph({children:[T("", {size:12})], border:{bottom:{style:D.BorderStyle.SINGLE, size:4, color:"C9D6DF", space:1}}, spacing:{after:120}})];
     if(titulo) hijos.push(new D.Paragraph({children:[T(titulo, {bold:true, size:32, color:"0F3A52"})], alignment:D.AlignmentType.CENTER, spacing:{before:80, after:200}}));
     const borde = {style:D.BorderStyle.SINGLE, size:4, color:"999999"};
     sinTituloRepetido(bloquesDeTexto(txt), titulo).forEach(b=>{
-      if(b.t === "h") hijos.push(new D.Paragraph({children:runs(b.txt, {bold:true, size:26, color:"0F3A52"}), spacing:{before:160, after:80}}));
+      if(b.t === "h") hijos.push(new D.Paragraph({keepNext:true, children:runs(b.txt, {bold:true, size:26, color:"0F3A52"}), spacing:{before:160, after:80}}));
       else if(b.t === "li") hijos.push(new D.Paragraph({children:runs(b.txt), bullet:{level:0}, spacing:{after:60}}));
       else if(b.t === "p") hijos.push(new D.Paragraph({children:runs(b.txt), spacing:{after:100, line:300}}));
       else if(b.t === "vacio") hijos.push(new D.Paragraph({children:[T("")], spacing:{after:0}}));
-      else if(b.t === "tabla"){ const n = Math.max(...b.filas.map(f=>f.length)), w = Math.floor(ANCHO/n);
-        hijos.push(new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, columnWidths:Array(n).fill(w), layout:D.TableLayoutType.FIXED,
-          rows:b.filas.map((f,i)=> new D.TableRow({cantSplit:true, children:Array.from({length:n}, (_,k)=> new D.TableCell({width:{size:w, type:D.WidthType.DXA}, borders:{top:borde,bottom:borde,left:borde,right:borde},
-            shading: i===0 ? {fill:"E4F0F8", type:D.ShadingType.CLEAR, color:"auto"} : undefined, margins:{top:60, bottom:60, left:90, right:90},
-            children:[new D.Paragraph({children:[T(f[k]||"", {bold:i===0, size:20})]})]}))}))}));
+      else if(b.t === "tabla"){ const n = Math.max(...b.filas.map(f=>f.length)), ro = conRotulo(b.filas, n), W_ = ro ? [2500, ANCHO - 2500] : Array(n).fill(Math.floor(ANCHO/n)), junta = b.filas.length <= 12;
+        hijos.push(new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, columnWidths:W_, layout:D.TableLayoutType.FIXED,
+          rows:b.filas.map((f,i)=> new D.TableRow({cantSplit:true, tableHeader:i===0, children:Array.from({length:n}, (_,k)=> new D.TableCell({width:{size:W_[k], type:D.WidthType.DXA}, borders:{top:borde,bottom:borde,left:borde,right:borde},
+            shading: i===0 || (ro && k===0) ? {fill:i ? "EEF5FA" : "E4F0F8", type:D.ShadingType.CLEAR, color:"auto"} : undefined, margins:{top:60, bottom:60, left:90, right:90},
+            children:[new D.Paragraph({keepNext:junta && i < b.filas.length - 1, children:[T(f[k]||"", {bold:i===0 || (ro && k===0), size:20})]})]}))}))}));
         hijos.push(new D.Paragraph({children:[T("")], spacing:{after:80}})); }
     });
     const doc = new D.Document({creator:"", title:titulo || "Documento", description:"", styles:{default:{document:{run:{font:F, size:22}}}},
-      numbering:{config:[]}, sections:[{properties:{page:{size:papelWord(), margin:{top:900, bottom:900, left:1080, right:1080}}}, children:hijos}]});
+      numbering:{config:[]}, sections:[{properties:{page:{size:papelWord(), margin:{top:2150, header:560, bottom:900, left:1080, right:1080}}}, headers:{default:new D.Header({children:cabeza})}, children:hijos}]});
     const blob = await D.Packer.toBlob(doc);
     cargando(false); entregarArchivo(blob, (nombre || titulo || "Documento").replace(/[\\/:*?"<>|]/g, "") + ".docx");
   }catch(e){ cargando(false); toast("No se pudo armar el Word: " + e.message, 4500); }
@@ -9265,13 +9277,13 @@ Reglas: un párrafo de 90 a 140 palabras; describe, analiza (por qué pasó) y p
   pintar();
 };
 
-const ICO_H = {documento:"file-text", planmes:"calendar-days", caligrafia:"pen-line", fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
+const ICO_H = {presenta:"presentation", unidad:"clipboard-list", visuales:"image", documento:"file-text", planmes:"calendar-days", caligrafia:"pen-line", fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
   autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"timer", sopa:"type", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb", promocion:"target", apoyos:"puzzle", reflexion:"message-square"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"messages-square"}, {c:"#0f6b78", ct:"#dcf0f2", i:"notebook-pen"}];
 /* palabras para el buscador de herramientas */
-const CLAVES_H = {documento:"carta discurso proyecto oficio solicitud correo acta informe resumen reglamento escribir redactar texto word pdf documento", planmes:"planificacion mensual planificar mes formato colegio word utp unidad semana", caligrafia:"caligrafia escritura letra ligada manuscrita imprenta trazar repasar abecedario silabas nombres lectoescritura", promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
+const CLAVES_H = {presenta:"powerpoint ppt pptx diapositivas laminas presentacion proyectar slides pizarra imagenes", unidad:"planificacion unidad clase a clase planificar anual word oa indicadores utp dua", visuales:"historia social pictogramas pictograma arasaac tea autismo pie nee rutina agenda visual anticipacion tablero comunicacion vocabulario imagenes", documento:"carta discurso proyecto oficio solicitud correo acta informe resumen reglamento escribir redactar texto word pdf documento", planmes:"planificacion mensual planificar mes formato colegio word utp unidad semana", caligrafia:"caligrafia escritura letra ligada manuscrita imprenta trazar repasar abecedario silabas nombres lectoescritura", promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
   plano:"sala puestos ubicacion", marcador:"puntos equipos competencia", ruido:"volumen silencio microfono", juegos:"60 minutos ley 21778 actividad fisica diaria pausa activa recreo activo inicio activo juegos banco educacion fisica movimiento lluvia sala mesa tablero kinder prekinder parvularia proyectar pausa registro informe minutos bingo memorice cartas dado naipe domino", actividades:"ideas actividad inicio cierre juego de aula dinamica cooperativo lenguaje matematica ciencias historia ingles artes musica tecnologia", estaciones:"circuito tarjetas",
   corrector:"prueba hoja respuestas foto camara nota notas corregir", rubrica:"rubrica rúbrica lista de cotejo escala de apreciación autoevaluación coevaluación instrumento criterios niveles pauta", banco:"preguntas prueba armar", planillas:"lista cotejo nomina curso notas registro", decimas:"participacion puntos extra notas",
   escala:"notas tabla exigencia", promedios:"notas promedio calcular", exportar:"notas excel libro digital", calendario:"fechas pruebas evaluaciones",
@@ -9323,5 +9335,6 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
+<script src="clases.js?v=3.6.0"></script>
 </body>
 </html>

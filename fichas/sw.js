@@ -1,7 +1,7 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-3.5.0";
-const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=3.5.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=3.5.0", "./omr.js?v=3.5.0", "./simcemat.js?v=3.5.0", "./jszip.min.js?v=3.5.0", "./act60.json?v=3.5.0", "./dibujos60.js?v=3.5.0", "./plantillas/planificacion-mensual.docx?v=3.5.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const CACHE = "fichas-jp2-3.6.0";
+const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=3.6.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=3.6.0", "./omr.js?v=3.6.0", "./simcemat.js?v=3.6.0", "./clases.js?v=3.6.0", "./jszip.min.js?v=3.6.0", "./act60.json?v=3.6.0", "./dibujos60.js?v=3.6.0", "./plantillas/planificacion-mensual.docx?v=3.6.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASICOS.map((u) => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));
