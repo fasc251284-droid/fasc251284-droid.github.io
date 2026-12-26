@@ -300,3 +300,4 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 @media (max-width:350px){ #plantillas .pl b{font-size:13px!important} #plantillas .pl .mos{width:26px!important; height:26px!important; flex-basis:26px} }
 .m60-pl button:not(.on){color:var(--sec2)!important}
 @media (min-width:700px){.solo-tel{display:none}}
+.viv{position:sticky; top:calc(var(--alto-top,96px) + 8px); z-index:5; border:1.5px solid color-mix(in oklab,var(--sec) 35%,#fff)!important} .viv b{font-size:16px; color:var(--sec2)} .viv-b{height:10px; margin-bottom:10px; border-radius:99px; background:var(--campo); overflow:hidden} .viv-b i{display:block; width:0; height:100%; border-radius:99px; background:var(--sec); transition:width .4s}
