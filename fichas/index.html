@@ -245,7 +245,7 @@ body:not(.editando) .hoja .sec[data-si]{cursor:pointer}
 .tk-auto{margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 12px; font-size:.88em; align-items:center} .tk-auto b{flex-basis:100%} .tk-auto i{display:inline-block; width:11px; height:11px; border:1.2px solid #333; border-radius:50%; margin-right:4px; vertical-align:-1px} .obj-campo em{font-style:normal; font-weight:500; color:var(--soft)} .obj-campo textarea{min-height:68px}
 .obj-pie{display:flex; gap:10px; align-items:flex-start; margin-top:6px} .obj-pie small{flex:1; color:var(--soft); font-size:12.5px; line-height:1.35} .obj-pie .btn{min-height:40px; padding:6px 12px; font-size:14px; flex:0 0 auto}
 .it .lado{display:flex; align-items:center; gap:34px} .it .lado .fig-p{flex:0 0 auto; max-width:62%} .it .lado .ops{margin:0; flex:1 1 auto}
-.fig-p{margin:7px 0 7px 20px; line-height:0} .fig-p svg{max-width:100%; height:auto} .fig-p.chica{margin:0} .fig-p.estim{margin:6px 0 10px; text-align:center; break-inside:avoid} .fig-ed b{display:block; margin-bottom:6px} .fig-ed p{margin:0 0 5px!important; padding:3px 6px; border:1px dashed #9cc0d6; border-radius:5px; text-align:left} .op.op-fig{display:flex; align-items:flex-start; gap:8px; break-inside:avoid; margin:3px 0}
+.fig-p{margin:7px 0 7px 20px; line-height:0} .fig-p svg{max-width:100%; height:auto} .fig-p.chica{margin:0} .fig-p.estim{margin:6px 0 10px; text-align:center; break-inside:avoid} .fig-bt{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:6px 0 10px} .fig-cam{display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:6px 16px; border:1.5px solid #7fb2d2; border-radius:22px; background:#e6f2fa; color:#12506f; font:700 15px Nunito,Arial,sans-serif; white-space:nowrap} .fig-cam svg{width:18px; height:18px} .fig-ed b{display:block; margin-bottom:6px} .fig-ed p{margin:0 0 5px!important; padding:3px 6px; border:1px dashed #9cc0d6; border-radius:5px; text-align:left} .op.op-fig{display:flex; align-items:flex-start; gap:8px; break-inside:avoid; margin:3px 0}
 .q-fig{margin:10px auto; text-align:center; line-height:0} .q-fig svg{height:min(34vh,330px); width:auto; max-width:92%; background:#fff; border-radius:14px; padding:10px} .q-fig.q-estim svg{height:min(calc(100vh - 320px),calc((100vw - 76px) * var(--r,1))); max-width:none; padding:0; border:10px solid #fff; box-sizing:content-box} @media (max-height:560px){ .q-fig.q-estim{margin:4px auto} .q-fig.q-estim svg{height:min(calc(100vh - 222px),calc((100vw - 76px) * var(--r,1)))} } .q-tapa .q-fig.q-estim svg{height:min(calc(100vh - 190px),calc((100vw - 76px) * var(--r,1)))} .q-tapa{position:absolute; inset:0; z-index:5; background:#0f2f44; overflow:auto; padding:18px 14px} .q-tapa[hidden]{display:none} .q-tapa>div{min-height:100%; display:flex; flex-direction:column; justify-content:center; gap:14px} .q-tapa .btn{align-self:center} .q-op .q-figop svg{height:min(13vh,110px); width:auto; background:#fff; border-radius:10px; padding:5px}
 .pa-n{display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:8px} .pa-n .btn{min-height:46px; padding:0}
 .tr-cab,.tr-f{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,150px); gap:10px; align-items:center} .tr-cab{font-size:12.5px; font-weight:800; color:var(--soft); padding:0 4px 6px} .tr-cab div{display:grid; grid-template-columns:45fr 25fr 30fr; text-align:center; font-size:10.5px}
@@ -1178,7 +1178,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.10.0">
+<link rel="stylesheet" href="tema.css?v=3.11.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1536,13 +1536,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.10.0"></script>
-<script src="omr.js?v=3.10.0"></script>
-<script src="simcemat.js?v=3.10.0"></script>
-<script src="imagenes.js?v=3.10.0"></script>
+<script src="caligrafia.js?v=3.11.0"></script>
+<script src="omr.js?v=3.11.0"></script>
+<script src="simcemat.js?v=3.11.0"></script>
+<script src="imagenes.js?v=3.11.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.10.0";
+const VERSION_APP = "3.11.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1688,9 +1688,10 @@ const figPDF = (d, mx, mg)=>{ const g = figSVG(d); if(!g) return null; const w =
 /* Dibujo angosto y alternativas cortas: van lado a lado y se ahorra papel */
 const alLado = (it)=>{ const g = it.fig && !it.figOps && figSVG(it.fig); return !!g && g.w <= 356 && g.h >= 70 && it.opciones.every(o=> String(o).length <= 26); };
 /* Ilustraciones y fotos que usan los dibujos de una ficha: se cargan antes de mostrar o descargar */
-async function prepFicha(f){ if(!f || !window.SIMAT || !SIMAT.preparar) return false; const F = f.data.niveles.flatMap(n=> n.secciones.flatMap(s=> [s.fig].concat((s.items||[]).flatMap(figsDe)))).filter(Boolean); if(!F.length) return false; await cargar3D(); const n = await SIMAT.preparar(F, ilu3D, fotoLeer); if(n && figSVG.k) figSVG.k.clear(); return n; }
+async function prepFicha(f){ if(!f || !window.SIMAT || !SIMAT.preparar) return false; const F = f.data.niveles.flatMap(n=> n.secciones.flatMap(s=> [s.fig].concat((s.items||[]).flatMap(figsDe)))).filter(Boolean); if(!F.length) return false; await cargar3D(); let n = await SIMAT.preparar(F, ilu3D, fotoLeer); if(!n && typeof ponerFotos === "function" && hayPorBuscar(f)) n = await ponerFotos(f); if(n && figSVG.k) figSVG.k.clear(); return !!n; }
+const listaFicha = async (f)=>{ for(let i=0; i<4 && await prepFicha(f); i++); }; // antes de descargar: todo cargado
 const soloFig = (s)=> !!(s.fig && s.soloFig);
-const editaFig = (o, p)=> Object.entries(o).flatMap(([k, v])=> ["dib","id","w","h","k","int"].includes(k) ? [] : typeof v === "string" ? (v.trim() ? [`<p>${E(p + "." + k, v)}</p>`] : []) : v && typeof v === "object" ? editaFig(v, p + "." + k) : []);
+const editaFig = (o, p)=> Object.entries(o).flatMap(([k, v])=> (k === "e" && (o.q || o.es)) || ["dib","id","w","h","k","int","q","es","d","f","foto","nf"].includes(k) ? [] : typeof v === "string" ? (v.trim() ? [`<p>${E(p + "." + k, v)}</p>`] : []) : v && typeof v === "object" ? editaFig(v, p + "." + k) : []);
 const figsDe = (it)=> [it && it.fig].concat((it && it.figOps) || []).filter(Boolean);
 /* Pruebas estilo SIMCE e indicadores evaluados */
 const LETM = "ABCDEFGH";
@@ -2254,12 +2255,18 @@ const CAT_CIE = `{"dib":"escena","t":"título opcional","i":[["🌵","Cactus"],[
 const CAT_TIE = `{"dib":"tiempo","t":"título","h":[["1810","Primera Junta de Gobierno","🏛️"],["1818","Batalla de Maipú","⚔️"]]} (3 a 7 hechos en orden)`;
 const CON_GRAF = /Matem|Ciencias Nat|Historia|Física|Tecnolog/;
 const catFig = (asig, ev, cambio)=> /Matem/.test(asig||"") ? catGraf(asig) : `
-IMÁGENES: la app dibuja a color lo que pidas en "fig". Usa solo las formas de esta lista, con esos campos. Va en dos lugares:
+IMÁGENES: la app pone fotos reales o dibuja a color lo que pidas en "fig". Usa solo las formas de esta lista, con esos campos. Va en dos lugares:
 1) En una sección "texto", como estímulo para las preguntas que siguen: {"tipo":"texto","titulo":"...","consigna":"Observa y lee...","fig":{...}}. Si lleva "fig" no escribas "contenido".
 2) En un ítem de "seleccion": {"pregunta":"...","fig":{...},"opciones":[...],"correcta":0}.
 Textos con diseño (van solo en secciones "texto"):
 ${CAT_TXT}
 ${/Ciencias Nat/.test(asig) ? "Láminas de Ciencias:\n" + CAT_CIE + "\n" : /Historia/.test(asig) ? "Línea de tiempo:\n" + CAT_TIE + "\n" : `Dibujos con nombre: {"dib":"escena","t":"título opcional","i":[["⚽","Balón"],["🏀","Balón de básquetbol"]]} (1 a 6)\n`}${CON_GRAF.test(asig) ? "Gráficos y tablas:\n" + CAT_GRAF + "\n" : ""}
+Fotos reales (la app las busca en bancos de imágenes y elige la que corresponde):
+{"dib":"fotografia","q":"pudu deer","es":"pudú","e":"🦌","t":"título opcional","x":"leyenda opcional"} (una foto; "q": lo que se busca, 1 a 4 palabras en inglés; "es": lo mismo en español; "e": un emoji de respaldo)
+{"dib":"galeria","t":"título opcional","i":[{"q":"cactus desert","es":"cactus en el desierto","e":"🌵","n":"A"},{"q":"water lily pond","es":"nenúfar en una laguna","e":"🪷","n":"B"}]} (2 a 4 fotos para comparar o reconocer; "n": letra o nombre)
+En "noticia", "infografia" y "afiche" agrega siempre "foto":{"q":"...","es":"...","e":"🦌"}.
+Elige foto cuando el tema existe de verdad y se puede fotografiar (animales, plantas, paisajes, lugares y patrimonio de Chile, objetos, alimentos, deportes, fenómenos naturales). Elige lámina cuando hay que mostrar un esquema, un proceso, partes o un experimento.
+No sabes qué foto exacta saldrá: pregunta por lo que cualquier buena foto de eso deja ver, no por cantidades, colores ni detalles del fondo. No pidas personas con nombre, marcas ni personajes.
 CUÁNTAS: ${cambio ? "conserva las que ya hay y agrega o cambia solo las que pida el profesor." : /Lenguaje|Inglés/.test(asig) ? (ev ? "si hay dos o más textos, al menos la mitad son textos con diseño, de formas distintas entre sí (infografía, afiche, noticia, receta o historieta); los demás son cuentos, fábulas u otros textos corridos, sin imagen. Si hay un solo texto, elige la forma que mejor sirva al OA." : "si el OA trabaja textos no literarios, usa al menos un texto con diseño; si es literario, el texto corrido va sin imagen.") : /Ciencias Nat/.test(asig) ? (ev ? "al menos la mitad de las preguntas se responden mirando una imagen (lámina, experimento, gráfico, tabla o infografía), como en el SIMCE. Agrupa 2 a 4 preguntas por imagen cuando se pueda." : "incluye al menos una lámina o un experimento con preguntas sobre él.") : ev ? "al menos un tercio de las preguntas se responden mirando una imagen." : "úsalas cuando ayuden a entender; una bien elegida basta."}
 Preguntas que salen de la imagen: haz que el estudiante observe, compare, interprete e infiera (qué muestra, para qué sirve, qué relación hay entre la imagen y el texto, qué siente un personaje, qué pasaría si…). La respuesta sale de la imagen o de unirla con lo aprendido.
 Cuidados: los datos de la imagen son correctos; la imagen no entrega la respuesta (si preguntas el nombre de una parte, muestra una letra); el enunciado no repite lo que ya se ve y nombra bien la imagen ("Según el afiche…", "Observa el experimento…"); no describas colores ni detalles que tú no definiste. Usa emojis comunes, uno por objeto, que representen de verdad lo que dicen. La sección con la imagen va justo antes de sus preguntas, y la consigna no da números de pregunta (la app numera sola).
@@ -2775,7 +2782,7 @@ function seccionHTML(s, ni, si){
   switch(s.tipo){
     case "texto": {
       if(SIMAT.esTexto && SIMAT.esTexto(s.fig)) s.contenido = SIMAT.texto(s.fig);
-      if(s.fig) h += figHTML(s.fig, "estim"); if(soloFig(s)){ if(document.body.classList.contains("editando") && s.fig.dib !== "foto") h += `<div class="lectura fig-ed"><b>Textos de la imagen</b>${editaFig(s.fig, p + ".fig").join("")}</div>`; break; }
+      if(s.fig) h += figHTML(s.fig, "estim"); h += botFoto(s.fig, p + ".fig", true); if(soloFig(s)){ if(document.body.classList.contains("editando") && s.fig.dib !== "foto") h += `<div class="lectura fig-ed"><b>Textos de la imagen</b>${editaFig(s.fig, p + ".fig").join("")}</div>`; break; }
       const pars = s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim());
       h += `<div class="lectura">` + (document.body.classList.contains("editando") ? `<p>${E(p+".contenido", s.contenido)}</p>` : pars.map((x,i)=>`<p class="ed${nb(i)}" data-p="${p}.contenido">${esc(x)}</p>`).join("")) + `</div>`;
       break;
@@ -2783,7 +2790,7 @@ function seccionHTML(s, ni, si){
     case "seleccion":
       s.items.forEach((it, i)=>{
         const largo = sim || it.opciones.some(o=>o.length>34);
-        h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="${alLado(it) ? "lado" : ""}">${figHTML(it.fig)}<div class="ops ${largo && !it.figOps || alLado(it) ? "una" : ""} ${sim?"simce":""}">` +
+        h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="${alLado(it) ? "lado" : ""}">${figHTML(it.fig)}${it.figOps ? "" : botFoto(it.fig, `${p}.items.${i}.fig`, true)}<div class="ops ${largo && !it.figOps || alLado(it) ? "una" : ""} ${sim?"simce":""}">` +
           it.opciones.map((op,k)=>`<div class="op ${it.figOps ? "op-fig" : ""}"><span class="l">${(sim ? LETM : LET)[k]}</span>${it.figOps ? figHTML(it.figOps[k], "chica") : E(`${p}.items.${i}.opciones.${k}`, op)}</div>`).join("") + `</div></div></div>`;
       });
       break;
@@ -3096,7 +3103,7 @@ $("#btnListoEd").onclick = ()=>{ document.body.classList.remove("editando"); gua
 const REV_TIPOS = ["seleccion","vf","completar"];
 function itemsRev(f){
   const out = []; (f.data.niveles||[]).forEach((nv, ni)=>{ let lectura = "";
-    nv.secciones.forEach((s, si)=>{ if(s.tipo === "texto"){ lectura = (s.fig ? "(El estudiante ve una imagen.) " : "") + s.contenido + (s.fig && !s.soloFig ? `\n[Dibujo: ${(figSVG(s.fig)||{desc:""}).desc}]` : ""); return; } if(!REV_TIPOS.includes(s.tipo)) return;
+    nv.secciones.forEach((s, si)=>{ if(s.tipo === "texto"){ lectura = (s.fig ? "(El estudiante ve una imagen.) " : "") + s.contenido + SIMAT.fotosDe(s.fig).filter(x=> x.d && !s.contenido.includes(x.d)).map(x=> `\n[Foto: ${x.d}]`).join("") + (s.fig && !s.soloFig ? `\n[Dibujo: ${(figSVG(s.fig)||{desc:""}).desc}]` : ""); return; } if(!REV_TIPOS.includes(s.tipo)) return;
       s.items.forEach((it, i)=> out.push({id:out.length + 1, ni, si, i, s, it, tipo:s.tipo, nivel:nv.nivel, num:inicioNum(f, nv, si) + i + 1, lectura, L:esSimce(f) ? LETM : LET})); }); });
   return out;
 }
@@ -3468,7 +3475,7 @@ async function escudoDataURL(){
 }
 /* PDF con texto real (nítido al imprimir), carta u oficio, cortes de página limpios */
 async function crearPDF(partes){
-  const f = st.ficha, d = f.data; await prepFicha(f);
+  const f = st.ficha, d = f.data; await listaFicha(f);
   const AZUL = "#0f3a52", CELESTE = "#1f7fb0", ANCHO = 532; // ancho útil en puntos (carta con márgenes de 40)
   let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
   const sinBordes = {hLineWidth:()=>0, vLineWidth:()=>0, paddingLeft:()=>0, paddingRight:()=>0, paddingTop:()=>0, paddingBottom:()=>0};
@@ -3691,7 +3698,7 @@ $("#dWord").onclick = async ()=>{
   finally{ cargando(false); ADAP = null; }
 };
 async function crearWord(partes){
-  const D = window.docx; const f = st.ficha, d = f.data; await prepFicha(f);
+  const D = window.docx; const f = st.ficha, d = f.data; await listaFicha(f);
   const AZUL = "0F3A52", FUENTE = "Arial";
   let escudo = null;
   if(ajustes.escudo){ try{ escudo = await (await fetch("escudo.png")).arrayBuffer(); }catch(e){} }
@@ -3731,7 +3738,7 @@ async function crearWord(partes){
       margins:{top:60, bottom:60, left:90, right:90}, children:[P(T(c, {bold: cab_ && r===0, size:20}), {spacing:{after:0}, keepNext: filas.length <= 9 && r < filas.length - 1})]}))}))});
   }
   /* Las figuras van como imagen nítida */
-  const FWM = new Map(); for(const nv_ of d.niveles) for(const s_ of nv_.secciones) for(const it_ of (s_.fig ? [s_] : []).concat(s_.items||[])) for(const x_ of figsDe(it_)){ const j_ = JSON.stringify(x_), g_ = figSVG(x_); if(g_ && !FWM.has(j_)) FWM.set(j_, {data: await svgPNG(g_.svg, g_.w, g_.h, 3), w:g_.w, h:g_.h}); }
+  const FWM = new Map(); for(const nv_ of d.niveles) for(const s_ of nv_.secciones) for(const it_ of (s_.fig ? [s_] : []).concat(s_.items||[])) for(const x_ of figsDe(it_)){ const j_ = JSON.stringify(x_), g_ = figSVG(x_); if(g_ && !FWM.has(j_)) FWM.set(j_, {data: await svgPNG(g_.svg, g_.w, g_.h, SIMAT.fotosDe(x_).length ? 2 : 3), w:g_.w, h:g_.h}); }
   const FW = (x, k=1)=>{ const m = x && FWM.get(JSON.stringify(x)); if(!m) return null; const z = Math.min(k, 560/m.w); return new D.ImageRun({data:m.data, transformation:{width:Math.round(m.w*z), height:Math.round(m.h*z)}}); };
   async function bloqueHoja(ni){
     const nv = d.niveles[ni], meta = NIVELES.find(n=>n.id===nv.nivel);
@@ -9412,7 +9419,8 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.10.0"></script>
-<script src="clases.js?v=3.10.0"></script>
+<script src="laminas.js?v=3.11.0"></script>
+<script src="clases.js?v=3.11.0"></script>
+<script src="fotos.js?v=3.11.0"></script>
 </body>
 </html>
