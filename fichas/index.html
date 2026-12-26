@@ -237,8 +237,6 @@ body:not(.editando) .hoja .sec[data-si]{cursor:pointer}
 .obj-pie{display:flex; gap:10px; align-items:flex-start; margin-top:6px} .obj-pie small{flex:1; color:var(--soft); font-size:12.5px; line-height:1.35} .obj-pie .btn{min-height:40px; padding:6px 12px; font-size:14px; flex:0 0 auto}
 .it .lado{display:flex; align-items:center; gap:34px} .it .lado .fig-p{flex:0 0 auto; max-width:62%} .it .lado .ops{margin:0; flex:1 1 auto}
 .fig-p{margin:7px 0 7px 20px; line-height:0} .fig-p svg{max-width:100%; height:auto} .fig-p.chica{margin:0} .op.op-fig{display:flex; align-items:flex-start; gap:8px; break-inside:avoid; margin:3px 0}
-.mat-zona{margin:2px 0 14px; padding:14px; border:1.5px solid #bcd6e8; border-radius:16px; background:#f2f8fc} .mat-zona h3{margin:0 0 3px; font-size:17px; color:#0f3a52} .mat-zona p{margin:0 0 10px; font-size:14px; line-height:1.4; color:var(--soft)} .mat-zona b.et{display:block; margin:10px 0 6px; font-size:14.5px}
-.mat-zona .chips button{min-height:44px} .mat-vis{display:flex; gap:10px; align-items:center; justify-content:space-around; margin:0 0 10px; padding:8px; border-radius:12px; background:#fff} .mat-vis svg{height:58px; width:auto; max-width:24%}
 .q-fig{margin:10px auto; text-align:center; line-height:0} .q-fig svg{height:min(34vh,330px); width:auto; max-width:92%; background:#fff; border-radius:14px; padding:10px} .q-op .q-figop svg{height:min(13vh,110px); width:auto; background:#fff; border-radius:10px; padding:5px}
 .pa-n{display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:8px} .pa-n .btn{min-height:46px; padding:0}
 .tr-cab,.tr-f{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,150px); gap:10px; align-items:center} .tr-cab{font-size:12.5px; font-weight:800; color:var(--soft); padding:0 4px 6px} .tr-cab div{display:grid; grid-template-columns:45fr 25fr 30fr; text-align:center; font-size:10.5px}
@@ -1166,7 +1164,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.3.0">
+<link rel="stylesheet" href="tema.css?v=3.4.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1262,7 +1260,6 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
         <label class="campo"><span>Asignatura</span><select class="inp" id="selAsig"></select></label>
         <label class="campo"><span>Curso</span><select class="inp" id="selCurso"></select></label>
       </div>
-      <div id="matZona" class="mat-zona" style="display:none"></div>
       <div id="oaZona" class="oa-zona"></div>
       <label class="campo"><span id="temaEt">Tema o idea</span>
         <textarea class="inp" id="txtTema" placeholder="Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física."></textarea>
@@ -1521,12 +1518,12 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.3.0"></script>
-<script src="omr.js?v=3.3.0"></script>
-<script src="simcemat.js?v=3.3.0"></script>
+<script src="caligrafia.js?v=3.4.0"></script>
+<script src="omr.js?v=3.4.0"></script>
+<script src="simcemat.js?v=3.4.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.3.0";
+const VERSION_APP = "3.4.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1766,9 +1763,11 @@ const maxOA = ()=> ["evaluacion","ensayo","diagnostica","pendiente"].includes(st
 const PH_TEMA = "Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física.";
 function pintarTema(){
   const con = (st.oas||[]).length > 0, t = $("#txtTema");
-  $("#temaEt").innerHTML = con ? `Tema o idea <small class="opc">(opcional)</small>` : "Tema o idea";
+  const matOk = (planMat({asig:$("#selAsig").value, curso:$("#selCurso").value, plantilla:st.plantilla, origen:st.origen, simce:!!st.simce, tipos:CON_TIPOS.includes(st.plantilla) ? st.tipos : [], oas:[], tema:""})||{}).solo;
+  $("#temaEt").innerHTML = con || matOk ? `Tema o idea <small class="opc">(opcional)</small>` : "Tema o idea";
   const a = $("#selAsig").value, ef = a === "Educación Física y Salud", o = $("#txtObjetivo");
   t.placeholder = con ? (ef ? "Ej: usar el circuito del gimnasio, solo pulso en reposo y después del ejercicio, textos cortos." : "Ej: relacionarlo con la vida en el campo, textos cortos.") : ef ? PH_TEMA : "Ej: " + ({"Lenguaje y Comunicación":"La noticia. Que reconozcan sus partes y distingan hechos de opiniones.","Matemática":"Fracciones. Que las representen y las comparen con dibujos.","Ciencias Naturales":"El ciclo del agua. Que expliquen sus etapas.","Historia, Geografía y Cs. Sociales":"Los pueblos originarios. Que comparen su forma de vida.","Inglés":"My family. Que nombren a los integrantes de la familia en inglés.","Artes Visuales":"El color. Que mezclen primarios y creen un paisaje.","Música":"El pulso y el ritmo. Que los reconozcan en canciones chilenas.","Tecnología":"Reciclaje. Que planifiquen y construyan un objeto útil.","Orientación":"Resolver conflictos. Que propongan acuerdos por medio del diálogo.","Religión":"La amistad en las parábolas. Que la relacionen con su vida."}[a] || "Describe el tema y qué quieres que logren.");
+  if(!con && matOk) t.placeholder = "Ej: geometría, o fracciones con problemas de compras. Si lo dejas vacío, la prueba incluye todos los ejes.";
   if(o) o.placeholder = "Ej: " + (EJ_OBJ[a] || EJ_OBJ["Lenguaje y Comunicación"]);
 }
 function pintarOAZona(){
@@ -1928,7 +1927,7 @@ async function cargarPendientes(){
   st.oas = usar.map(o=>({c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:false, i:(o.i||[]).slice(0,10)})); pintarOAZona();
   toast(`${pend.length} OA sin evaluar en ${curso}. Puse ${usar.length === pend.length ? "todos" : "los primeros " + usar.length}; puedes quitar o agregar.`, 4500);
 }
-["#selAsig","#selCurso"].forEach(id=> $(id).addEventListener("change", ()=>{ pintarPlantillas(); pintarMat(); if(st.plantilla === "pendiente") setTimeout(cargarPendientes, 50); if(st.plantilla === "diagnostica") setTimeout(cargarDiagnostico, 50); }));
+["#selAsig","#selCurso"].forEach(id=> $(id).addEventListener("change", ()=>{ pintarPlantillas(); if(st.plantilla === "pendiente") setTimeout(cargarPendientes, 50); if(st.plantilla === "diagnostica") setTimeout(cargarDiagnostico, 50); }));
 /* Tipos de pregunta: para Prueba, Ficha de trabajo y Guía de repaso */
 const TIPOS_ITEM = [
   {id:"seleccion", ico:"list-checks", nom:"Alternativas", pide:'"seleccion": selección múltiple con 4 alternativas y una sola correcta'},
@@ -1941,32 +1940,52 @@ const TIPOS_ITEM = [
 ];
 const CON_TIPOS = ["evaluacion","ficha","repaso","guia","diagnostica","pendiente"];
 const SIN_TICKET = ["evaluacion","ticket","ensayo","diagnostica","pendiente","organizador"];
-/* ---------- Banco de Matemática con dibujos y gráficos ---------- */
-const MATB = {n:20, ejes:[]};
-const esMat = (a)=> a === "Matemática";
-function pintarMat(){
-  const z = $("#matZona"), nv = +nivelDeCurso($("#selCurso").value), ok = window.SIMAT && esMat($("#selAsig").value) && SIMAT.niveles.includes(nv) && ["ensayo","evaluacion"].includes(st.plantilla) && st.origen === "cero"; z.style.display = ok ? "block" : "none"; if(!ok) return;
-  const E_ = SIMAT.ejes(nv); MATB.ejes = MATB.ejes.filter(e=> E_.includes(e)); const V = [{dib:"cubos", h:[[2,1],[1,1]], s:22},{dib:"triangulo", a:62, b:50, ang:["62°","50°","x"]},{dib:"barras", c:["A","B","C"], v:[4,8,6], paso:2, alto:80}];
-  z.innerHTML = `<h3>Ejercicios con dibujos y gráficos</h3><div class="mat-vis">${V.map(v=> SIMAT.figura(v).svg).join("")}</div><p>Sale al instante y no gasta IA. La app dibuja cada figura y calcula la respuesta, con la hoja de respuestas y la pauta.</p>
-    <b class="et">¿Qué ejes quieres?</b><div class="chips par"><button type="button" data-e="" class="${MATB.ejes.length ? "" : "on"}">Todos</button>${E_.map(e=> `<button type="button" data-e="${esc(e)}" class="${MATB.ejes.includes(e) ? "on" : ""}">${esc(e)}</button>`).join("")}${E_.length % 2 ? "" : `<span></span>`}</div>
-    <b class="et">Cantidad de preguntas</b><div class="chips grilla3">${[10,20,30].map(n=> `<button type="button" data-n="${n}" class="${MATB.n === n ? "on" : ""}">${n}</button>`).join("")}</div>
-    <button type="button" class="btn pri full" id="btnMat" style="margin-top:12px">${ico("sparkles")} Crear prueba con dibujos</button><p style="margin:10px 0 0">Si prefieres un tema propio, sigue más abajo y créala con IA. También puede traer dibujos.</p>`;
-  z.querySelectorAll("[data-e]").forEach(b=> b.onclick = ()=>{ const e = b.dataset.e; MATB.ejes = !e ? [] : MATB.ejes.includes(e) ? MATB.ejes.filter(x=> x !== e) : MATB.ejes.concat(e); if(MATB.ejes.length === E_.length) MATB.ejes = []; pintarMat(); });
-  z.querySelectorAll("[data-n]").forEach(b=> b.onclick = ()=>{ MATB.n = +b.dataset.n; pintarMat(); }); $("#btnMat").onclick = crearMat;
-}
-function seccionesMat(L){ const O = []; L.forEach(x=>{ let s = O.find(y=> y.titulo === x.eje); if(!s) O.push(s = {tipo:"seleccion", titulo:x.eje, consigna:"", items:[]}); s.items.push(x); }); O.forEach(s=> s.puntaje = s.items.length); return O; }
-async function crearMat(){
-  const curso = $("#selCurso").value, nivel = +nivelDeCurso(curso), L = SIMAT.crear({nivel, n:MATB.n, ejes:MATB.ejes, semilla:Date.now() + "-" + Math.random()}); if(!L.length){ toast("No se pudo crear. Intenta de nuevo."); return; }
-  const cfg = Object.assign(leerCfg(), {asig:"Matemática", curso, plantilla:st.plantilla, simce:true, niveles:["esperado"], tipos:["seleccion"], tema:"Ejercicios con dibujos y gráficos", oas:[], objetivo:"", conTicket:false, matB:true, pauta:true}), E_ = MATB.ejes.length ? MATB.ejes : [], min = (t)=> t[0].toLowerCase() + t.slice(1), lista = E_.map(min).join(", ").replace(/, ([^,]*)$/, " y $1"), ord = (a, b)=> parseInt(a.slice(3), 10) - parseInt(b.slice(3), 10);
-  const oas = [...new Set(L.map(x=> x.oa).filter(o=> /^OA \d+$/.test(o)))].sort(ord), data = {titulo:(st.plantilla === "ensayo" ? "Ensayo SIMCE de Matemática" : "Prueba de Matemática") + (E_.length && E_.length < 3 ? ": " + min(lista) : ""), objetivo:`Resolver problemas ${lista ? "de " + lista : "de los distintos ejes de Matemática"}, interpretando figuras, tablas y gráficos, con perseverancia y orden al comprobar sus respuestas.`, oa:oas.join(", "), niveles:[{nivel:"esperado", instrucciones:"", secciones:seccionesMat(L)}]};
-  const f = {id:"f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada:Date.now(), actualizada:Date.now(), cfg, data:normalizar(data, ["esperado"])};
-  try{ const cu = await curriculo("Matemática"), T_ = new Map(cu.niveles[nivel].oas.map(o=> [o.c, o.t])); f.data.oaTxt = oas.filter(c=> T_.has(c)).map(c=> ({c, t:T_.get(c)})); }catch(e){}
-  LS.set("ultimo", {asig:cfg.asig, curso, plantilla:cfg.plantilla, niveles:["esperado"], tipos:st.tipos, simce:true}); st.ficha = f; guardarFicha(); abrirFicha(f); st.volverA = ""; toast(`Lista: ${L.length} preguntas`);
-}
+/* ---------- Matemática: los ejercicios con dibujo entran solos en la misma prueba ----------
+   Según los OA o el tema, la app agrega ejercicios de simcemat.js (dibujo y respuesta calculados). La IA crea solo lo que falta. */
+const planoT = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const EJE_PAL = [[/^geometri/, /^Geometr/], [/^medici/, /^Medici|^Geometr/], [/^dato|^estadist/, /^Datos|^Probab/], [/^numer|^operaci/, /^Números/], [/^patron|^algebr|^funcion/, /^Patrones|^Álgebra/]];
+const PAL_GEN = /^(simce|ensayos?|pruebas?|matematicas?|repas\w*|general\w*|tod[oa]s?|ejes?|contenidos?|preguntas?|ejercicios?|dibujos?|imagen\w*|figuras?|problemas?|resolver|resolucion|tipo|estilo|basico|curso|para|sobre|como|unidad\w*|ano|final|semestr\w*|quiero|haz|crea|crear)$/;
+const N_MAT = {ensayo:{pocas:10, normal:20, muchas:30}, evaluacion:{pocas:8, normal:12, muchas:20}, pendiente:{pocas:8, normal:12, muchas:20}};
+function planMat(cfg){
+  const nivel = +nivelDeCurso(cfg.curso), N = (N_MAT[cfg.plantilla]||{})[cfg.cant || "normal"], tipos = cfg.tipos || [];
+  if(!window.SIMAT || cfg.asig !== "Matemática" || !N || !SIMAT.niveles.includes(nivel) || (cfg.origen && cfg.origen !== "cero")) return null;
+  const sim = cfg.simce || cfg.plantilla === "ensayo"; if(!sim && tipos.length && !tipos.includes("seleccion")) return null;
+  const G = SIMAT.G.filter(g=> g.oa[nivel]), otros = tipos.some(t=> t !== "seleccion"), soloAlt = !otros && (sim || tipos.length === 1), cods = (cfg.oas||[]).map(o=> o.c);
+  const W0 = planoT(cfg.tema).split(/[^a-z0-9ñ]+/).filter(w=> w.length > 3 && !PAL_GEN.test(w)), W = W0.some(w=> /^dato|^estadist/.test(w)) ? W0.filter(w=> !/^probabil/.test(w)) : W0, deEje = W.filter(w=> EJE_PAL.some(([a])=> a.test(w)));
+  let L = cods.length ? G.filter(g=> cods.includes(g.oa[nivel])) : [], solo = false;
+  if(cods.length) solo = soloAlt && !W.length && cods.every(c=> L.some(g=> g.oa[nivel] === c)) && N <= L.length * 3;
+  else if(!W.length){ if(!soloAlt) return null; L = G; solo = true; }
+  else if(deEje.length === W.length){ L = G.filter(g=> deEje.some(w=> EJE_PAL.some(([a, e])=> a.test(w) && (e.test(g.eje) || e.test(SIMAT.ejeDe(g, nivel)))))); solo = soloAlt; }
+  else { const pt = G.map(g=>{ const P = planoT(g.pal).split(" "), I = planoT(g.ind).split(/[^a-z0-9ñ]+/); return W.filter(w=>{ const c = w.length < 6 ? w.replace(/s$/, "") : w.slice(0, Math.max(5, w.length - 3)); return P.some(x=> x.startsWith(c)) || (c.length > 5 && I.some(x=> x.startsWith(c))); }).length; }), mx = Math.max(...pt); if(mx) L = G.filter((_, k)=> pt[k] === mx); }
+  if(!L.length) return null; const n = solo ? N : Math.max(1, Math.min(Math.round(N * .6), L.length * 3));
+  return {nivel, ids:L.map(g=> g.id), n, total:N, faltan:N - n, solo, sim}; }
+const faltaMat = (cfg)=> cfg.mat && !cfg.mat.solo ? `
+EJERCICIOS YA LISTOS: esta prueba ya incluye ${cfg.mat.n} preguntas de alternativas con dibujo sobre: ${[...new Set(SIMAT.G.filter(g=> cfg.mat.ids.includes(g.id)).map(g=> g.ind.replace(/\.$/, "")))].slice(0, 14).join("; ")}. No las escribas ni las repitas: crea SOLO las que faltan, sobre otras situaciones o partes del tema.${cfg.mat.sim ? ' No uses secciones "texto": cada pregunta se entiende sola. Agrega "oa" en cada ítem.' : ""}
+` : "";
+async function integrarMat(data, cfg){
+  if(!cfg.mat || !window.SIMAT) return data; const M = cfg.mat; let T = new Map(), E = new Map();
+  try{ const cu = await curriculo("Matemática"); cu.niveles[M.nivel].oas.forEach(o=>{ T.set(o.c, o.t); E.set(o.c, o.e); }); }catch(e){}
+  data.niveles.forEach((nv, k)=>{ const L = SIMAT.crear({nivel:M.nivel, n:M.n, solo:M.ids, semilla:Date.now() + "-" + k + "-" + Math.random()}); if(!L.length) return;
+    const suelta = nv.secciones.filter((x, i)=> x.tipo === "seleccion" && !(i && nv.secciones[i-1].tipo === "texto"));
+    if(M.sim){ const ejes = SIMAT.ejes(M.nivel), X = L.concat(suelta.flatMap(x=> x.items.map(it=> Object.assign(it, {eje:E.get(it.oa) || ejes.find(e=> planoT(x.titulo).includes(planoT(e))) || "Resolución de problemas"})))), O = [];
+      ejes.concat("Resolución de problemas").forEach(e=>{ const I = X.filter(x=> x.eje === e); if(I.length) O.push({tipo:"seleccion", titulo:e, consigna:"", puntaje:I.length, items:I}); });
+      nv.secciones = O.concat(nv.secciones.filter(x=> !suelta.includes(x))); }
+    else if(suelta.length){ const x = suelta[0], c = x.puntaje ? x.puntaje / x.items.length : 0; x.items = L.concat(x.items); if(c) x.puntaje = Math.round(c * x.items.length); }
+    else nv.secciones.unshift({tipo:"seleccion", titulo:"Selección múltiple", consigna:"Observa el dibujo y elige la alternativa correcta.", puntaje:L.length, items:L}); });
+  if(!(cfg.oas||[]).length){ const C = [...new Set(data.niveles.flatMap(nv=> nv.secciones.flatMap(x=> (x.items||[]).map(it=> it && it.oa))).filter(c=> T.has(c)))].sort((a, b)=> parseInt(a.slice(3), 10) - parseInt(b.slice(3), 10)); if(C.length){ data.oa = C.join(", "); data.oaTxt = C.map(c=> ({c, t:T.get(c)})); } }
+  return data; }
+/* Prueba completa con ejercicios ya listos: no necesita IA */
+async function crearSoloMat(cfg, volver, aviso){
+  const M = cfg.mat = Object.assign({}, cfg.mat, {n:cfg.mat.total}), ejes = [...new Set(SIMAT.G.filter(g=> M.ids.includes(g.id)).map(g=> SIMAT.ejeDe(g, M.nivel)))], min = (t)=> t[0].toLowerCase() + t.slice(1), todos = ejes.length === SIMAT.ejes(M.nivel).length, lista = ejes.map(min).join(", ").replace(/, ([^,]*)$/, " y $1");
+  ["_lista","_habs","_acts","_doc","_prog"].forEach(k=> delete cfg[k]);
+  const data = {titulo:(cfg.plantilla === "ensayo" ? "Ensayo SIMCE de Matemática" : "Prueba de Matemática") + (todos || ejes.length > 2 ? "" : ": " + lista), objetivo:cfg.objetivo || `Resolver problemas de ${todos ? "los distintos ejes de Matemática" : lista}, interpretando figuras, tablas y gráficos, con perseverancia y orden al comprobar sus respuestas.`, oa:(cfg.oas||[]).map(o=> o.c).join(", "), niveles:cfg.niveles.map(n=> ({nivel:n, instrucciones:"", secciones:[]}))};
+  await integrarMat(data, cfg); completarPrueba(data, cfg); const oaTxt = data.oaTxt;
+  const f = {id:"f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada:Date.now(), actualizada:Date.now(), cfg, data:normalizar(data, cfg.niveles)}; if(oaTxt) f.data.oaTxt = oaTxt;
+  st.ficha = f; guardarFicha(); abrirFicha(f); st.volverA = volver || ""; toast(aviso || "¡Prueba lista!", aviso ? 6000 : 2400); }
 /* Cambia un ejercicio del banco por otro del mismo tipo, sin IA */
 function otroMat(f, ni, si, i){ const s = f.data.niveles[ni].secciones[si], a = s.items[i], x = SIMAT.otro(a, +nivelDeCurso(f.cfg.curso), Date.now() + "-" + Math.random()); if(!x) return false; s.items[i] = Object.assign(x, a.hab ? {hab:a.hab} : {}); return true; }
 function pintarTipos(){
-  pintarMat();
+  pintarTema();
   $("#tiposZona").style.display = CON_TIPOS.includes(st.plantilla) ? "block" : "none";
   $("#simceZona").style.display = esEval(st.plantilla) && st.plantilla !== "ensayo" ? "block" : "none"; $("#chkSimce").checked = !!st.simce;
   $("#propZona").style.display = st.plantilla === "ficha" ? "block" : "none"; $$("#propZona [data-pp]").forEach(b=> b.classList.toggle("on", (st.proposito || "clase") === b.dataset.pp));
@@ -1994,7 +2013,7 @@ async function irARefuerzo(o){
     tema:`Refuerzo de la habilidad «${o.hab}» (logro del curso ${o.pct}% en «${o.nom}»).${!oas.length && (o.inds||[]).length ? " Indicadores con menor logro: " + o.inds.join("; ") + "." : ""}`});
 }
 $("#chkTicket").onchange = e=>{ const m = LS.get("ticketPor", {}); m[st.plantilla] = e.target.checked; LS.set("ticketPor", m); };
-$("#chkSimce").onchange = e=>{ st.simce = e.target.checked; if(st.simce) toast("Estilo SIMCE: alternativas A–D y hoja de respuestas", 2600); };
+$("#chkSimce").onchange = e=>{ st.simce = e.target.checked; pintarTema(); if(st.simce) toast("Estilo SIMCE: alternativas A–D y hoja de respuestas", 2600); };
 $("#tipos").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; const id = b.dataset.t;
   st.tipos = st.tipos.includes(id) ? st.tipos.filter(x=>x!==id) : TIPOS_ITEM.map(x=>x.id).filter(x=> x===id || st.tipos.includes(x)); pintarTipos(); });
 $("#niveles").addEventListener("click", e=>{
@@ -2009,7 +2028,7 @@ $("#segOrigen").addEventListener("click", e=>{
   const b = e.target.closest("button"); if(!b) return;
   st.origen = b.dataset.v; $$("#segOrigen button").forEach(x=>x.classList.toggle("on", x===b));
   $("#fotoZona").style.display = st.origen === "foto" ? "block" : "none";
-  $("#docZona").style.display = st.origen === "doc" ? "block" : "none"; pintarMat();
+  $("#docZona").style.display = st.origen === "doc" ? "block" : "none"; pintarTema();
   $("#txtTema").placeholder = st.origen === "doc" ? "Opcional: qué quieres hacer con el documento (ej: crea una prueba con los contenidos de la segunda parte)." : st.origen === "foto" ? "Opcional: qué quieres cambiar o mejorar de la ficha (ej: hazla más entretenida y agrega una sopa de letras)." : "Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física.";
 });
 $("#btnFoto").onclick = () => $("#inpFoto").click();
@@ -2230,7 +2249,7 @@ function construirPrompt(cfg){
     if(id==="esperado") return '- "esperado": actividades exactamente al nivel del objetivo del curso.';
     return '- "ampliacion": mayor desafío: aplicación a situaciones nuevas, análisis, justificación y creación (pensamiento de orden superior).';
   }).join("\n");
-  const cant = {pocas:"entre 6 y 8 ítems en total", normal:"entre 10 y 14 ítems en total", muchas:"entre 16 y 22 ítems en total"}[cfg.cant];
+  const cant = {pocas:"entre 6 y 8 ítems en total", normal:"entre 10 y 14 ítems en total", muchas:"entre 16 y 22 ítems en total"}[cfg.cant], cantM = cfg.mat && !cfg.mat.solo ? `exactamente ${cfg.mat.faltan} ítems en total` : "";
   let t = `Eres un docente chileno experto en ${cfg.asig} y en diseño de material didáctico.
 Crea una guía o ficha para estudiantes de ${cfg.curso} de ${cfg.asig}, alineada a las Bases Curriculares y Programas de Estudio del Mineduc (Chile).
 
@@ -2310,7 +2329,7 @@ FORMATO SIMCE (muy importante): la prueba se responde como el SIMCE, marcando en
 - Al final, agrega 1 o 2 preguntas abiertas ("abierta") que se responden en el cuadernillo.` : ""}
 `;
   t += `
-Extensión: ${cant} por versión. Tiempo estimado: ${cfg.tiempo}.
+${faltaMat(cfg)}Extensión: ${cantM || cant} por versión. Tiempo estimado: ${cfg.tiempo}.
 
 Crea estas versiones (todas sobre el mismo tema y con estructura parecida):
 ${nivelesTxt}${cfg.otras && cfg.otras.length ? `
@@ -3033,22 +3052,25 @@ $("#btnCrear").onclick = async ()=>{
   const cfg = leerCfg();
   if(cfg.origen === "foto" && !st.foto){ toast("Primero elige la foto de la ficha"); return; }
   if(cfg.origen === "doc"){ if(!st.doc || !st.doc.texto){ toast(st.doc ? "Primero toca «Leer estas páginas»" : "Primero elige el PDF o Word"); return; } cfg._doc = st.doc.texto; }
-  if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length){ toast("Escribe el tema o elige un OA del programa"); $("#txtTema").focus(); return; }
+  if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length && !(planMat(cfg)||{}).solo){ toast("Escribe el tema o elige un OA del programa"); $("#txtTema").focus(); return; }
   LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:cfg.niveles, tipos:st.tipos, simce:!!st.simce}); st.focoHab = "";
   await crearFicha(cfg);
 };
 /* volver: a qué pantalla regresa la flecha cuando se creó desde fuera de Crear */
 async function crearFicha(cfg, volver){
+  const mat = planMat(cfg); if(mat) cfg.mat = mat; else delete cfg.mat;
+  if(mat && mat.solo){ await crearSoloMat(cfg, volver); return; }
   try{ const cu = await curriculo(cfg.asig), nv = cu && cu.niveles[nivelDeCurso(cfg.curso)];
     if(nv){ cfg._acts = nv.oas.filter(o=> o.k === "actitud").map(o=> o.t); cfg._habs = nv.oas.filter(o=> o.k === "habilidad").map(o=>({c:o.c, e:o.e, t:o.t}));
       if(!cfg.oas.length){ cfg._lista = nv.oas.filter(o=> o.k === "conocimiento").map(o=>({c:o.c, t:o.t, i:(o.i||[]).slice(0, 8)})); cfg.oaLista = true; } } }catch(e){}
   /* El servidor acepta 60.000 letras por pedido: si el programa del curso es muy extenso, se acorta el documento y no la instrucción */
   if(cfg._doc){ const sobra = construirPrompt(cfg).length - 57000; if(sobra > 0){ cfg._doc = cfg._doc.slice(0, Math.max(4000, cfg._doc.length - sobra)); toast("El documento es largo: usé la primera parte. Si eliges los OA, cabe más.", 5000); } }
   const prompt = construirPrompt(cfg);
-  const recibir = (txt)=>{
+  const recibir = async (txt)=>{
     const data = asegurarMomentos(normalizar(extraerJSON(txt), cfg.niveles), cfg); asegurarApoyo(data, cfg); // sin clave solo ordena
     if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
     completarPrueba(data, cfg);
+    await integrarMat(data, cfg);
     const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
     st.ficha = f; guardarFicha(); abrirFicha(f); st.volverA = volver || "";
     toast("¡Ficha lista!");
@@ -3059,7 +3081,7 @@ async function crearFicha(cfg, volver){
     if(cfg._lista && !esEval(cfg.plantilla)) cfg._prog = cfg._lista.flatMap(o=> o.i||[]); delete cfg._lista; delete cfg._habs; delete cfg._acts; delete cfg._doc;
     const rc = relojCarga("Creando tu ficha…", n);
     try{ await fichaDesdeRespuestas(cfg, await pedirIA(prompts, foto, {tipo:"crear", cfg}, rc.avance)); st.volverA = volver || ""; }
-    catch(e){ toast(e.message, 4500); }
+    catch(e){ if(cfg.mat && navigator.onLine){ await crearSoloMat(cfg, volver, "La IA no respondió. La prueba salió completa con los ejercicios con dibujo de la app."); } else toast(e.message, 4500); }
     finally{ rc.fin(); }
   } else {
     if(cfg._lista && !esEval(cfg.plantilla)) cfg._prog = cfg._lista.flatMap(o=> o.i||[]); delete cfg._lista; delete cfg._habs; delete cfg._acts; delete cfg._doc;
@@ -3103,10 +3125,10 @@ $("#mEnviar").onclick = async ()=>{
 };
 $("#mAbrir").onclick = ()=>{ window.open("https://claude.ai/new", "_blank"); };
 $("#mPegarBtn").onclick = async ()=>{ try{ $("#mPegar").value = await navigator.clipboard.readText(); }catch(e){ toast("Mantén presionado el cuadro y elige Pegar"); } };
-$("#mArmar").onclick = ()=>{
+$("#mArmar").onclick = async ()=>{
   const t = $("#mPegar").value; if(!t.trim()){ toast("Pega primero la respuesta del chat"); return; }
   if(/Responde SOLO con un JSON/i.test(t) || t.trim() === st.ultimoPrompt.trim()){ $("#mPegar").value = ""; toast("Eso es la instrucción del paso 1. Pégala en el chat y trae aquí lo que te responda.", 5500); return; }
-  try{ st.accionManual(t); cerrarVentanas(); }catch(e){ toast(e.message, 4500); }
+  try{ await st.accionManual(t); cerrarVentanas(); }catch(e){ toast(e.message, 4500); }
 };
 
 /* ---------- Pedir cambios ---------- */
@@ -5911,7 +5933,7 @@ async function fichaDesdeRespuestas(cfg, textos){
     if(!data.ticket) delete data.ticket;
   }
   if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
-  completarPrueba(data, cfg); asegurarMomentos(data, cfg); await asegurarApoyo(data, cfg);
+  await integrarMat(data, cfg); completarPrueba(data, cfg); asegurarMomentos(data, cfg); await asegurarApoyo(data, cfg);
   const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
   st.ficha = f; guardarFicha(); abrirFicha(f);
   const dudas = data.niveles.flatMap(n=> n.secciones).filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(x=> x.correcta < 0).length;
