@@ -422,6 +422,30 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
 .rev-completa img{display:block; width:200%; max-width:none}
 .th-col{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font:inherit;color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}.th-col:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
 </style>
+<style>html,body{overscroll-behavior-y:none}</style>
+<script>
+/* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
+(function(){
+  var x0=0,y0=0,uno=false;
+  function puede(e,baja){                       // ¿hay algo que todavía se pueda deslizar en ese sentido?
+    var r=document.scrollingElement||document.documentElement;
+    for(;e&&e.nodeType===1&&e!==r&&e!==document.documentElement;e=e.parentElement){
+      if(e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY)&&(baja?e.scrollTop+e.clientHeight<e.scrollHeight-1:e.scrollTop>0)) return true;
+      if(e!==document.body&&getComputedStyle(e).position==="fixed") return false;      // ventana o barra fija: la página de atrás no se mueve
+    }
+    if(/hidden|clip/.test(getComputedStyle(r).overflowY)) return false;
+    return baja?r.scrollTop+window.innerHeight<r.scrollHeight-1:r.scrollTop>0;
+  }
+  document.addEventListener("touchstart",function(ev){ uno=ev.touches.length===1; if(uno){ x0=ev.touches[0].clientX; y0=ev.touches[0].clientY; } },{passive:true});
+  document.addEventListener("touchmove",function(ev){
+    if(!uno||ev.touches.length!==1||!ev.cancelable||ev.defaultPrevented) return;
+    var v=window.visualViewport; if(v&&(v.scale>1.01||v.height<window.innerHeight-80)) return;      // con zoom o teclado abierto no se toca nada
+    var dx=ev.touches[0].clientX-x0, dy=ev.touches[0].clientY-y0;
+    if(Math.abs(dy)<=Math.abs(dx)) return;
+    if(!puede(ev.target,dy<0)) ev.preventDefault();
+  },{passive:false});
+})();
+</script>
 </head>
 <body>
 <script>if (window.navigator.standalone === true) document.documentElement.classList.add("ios-app");</script>
@@ -435,7 +459,7 @@ td.mod::after{content:""; position:absolute; top:5px; right:5px; width:8px; heig
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.16.0";
+const VERSION_APP = "2.16.1";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones

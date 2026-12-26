@@ -359,6 +359,30 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 @media(min-width:760px){.gen td{font-size:14px; font-stretch:88%} .gen td b{font-size:14.5px} .elige{max-width:420px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important; animation-delay:0s!important; transition:none!important}}
 </style>
+<style>html,body{overscroll-behavior-y:none}</style>
+<script>
+/* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
+(function(){
+  var x0=0,y0=0,uno=false;
+  function puede(e,baja){                       // ¿hay algo que todavía se pueda deslizar en ese sentido?
+    var r=document.scrollingElement||document.documentElement;
+    for(;e&&e.nodeType===1&&e!==r&&e!==document.documentElement;e=e.parentElement){
+      if(e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY)&&(baja?e.scrollTop+e.clientHeight<e.scrollHeight-1:e.scrollTop>0)) return true;
+      if(e!==document.body&&getComputedStyle(e).position==="fixed") return false;      // ventana o barra fija: la página de atrás no se mueve
+    }
+    if(/hidden|clip/.test(getComputedStyle(r).overflowY)) return false;
+    return baja?r.scrollTop+window.innerHeight<r.scrollHeight-1:r.scrollTop>0;
+  }
+  document.addEventListener("touchstart",function(ev){ uno=ev.touches.length===1; if(uno){ x0=ev.touches[0].clientX; y0=ev.touches[0].clientY; } },{passive:true});
+  document.addEventListener("touchmove",function(ev){
+    if(!uno||ev.touches.length!==1||!ev.cancelable||ev.defaultPrevented) return;
+    var v=window.visualViewport; if(v&&(v.scale>1.01||v.height<window.innerHeight-80)) return;      // con zoom o teclado abierto no se toca nada
+    var dx=ev.touches[0].clientX-x0, dy=ev.touches[0].clientY-y0;
+    if(Math.abs(dy)<=Math.abs(dx)) return;
+    if(!puede(ev.target,dy<0)) ev.preventDefault();
+  },{passive:false});
+})();
+</script>
 </head>
 <body>
 
@@ -540,7 +564,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "3.4.0";
+const VERSION_APP = "3.4.1";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},

@@ -1,6 +1,6 @@
 /* Caché propia de Horarios. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "horarios-jp2-3.4.0";
+const CACHE = "horarios-jp2-3.4.1";
 const BASICOS = ["./", "./index.html", "./manifest.json", "./archivo.woff2", "./escudo.png", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
