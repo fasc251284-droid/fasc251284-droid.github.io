@@ -540,7 +540,7 @@ details.mas summary{font-weight:700; font-size:14px; color:var(--azul); cursor:p
 </nav>
 
 <script>
-const VERSION_APP = "3.3.0";
+const VERSION_APP = "3.4.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -1200,13 +1200,24 @@ function renderGeneral(){
   $("#tarjetaGrilla").innerHTML=`<div class="dias-tira">${DIAS_C.map((x,i)=>`<button data-dia="${i}" class="${i===d?"on":""}">${x}${i===diaHoy()?"<small>Hoy</small>":""}</button>`).join("")}</div><div class="gen"><table><tr><th></th>${S.cursos.map(c=>`<th>${esc(cursoCorto(c))}</th>`).join("")}</tr>${f}</table></div>`;
   $("#ayudaGrilla").textContent="Desliza la tabla para ver todos los cursos. Toca una clase para ver el detalle. En PDF salen los cinco días.";
 }
+/* Formato único de impresión del colegio (igual en todas las apps): escudo, líneas del colegio y línea divisoria en todas las hojas */
+function cabHoja(doc,W,m,titulo,sub){
+  try{ doc.addImage(ESCUDO,"PNG",m-(20.9-16.6)/2,5.9,20.9,20.9); }catch(e){}
+  doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(17,17,17);
+  ["Colegio Juan Pablo Segundo.","Balmaceda Sur 335. Los Lagos","Fono: (63) 2 461213 – Región De Los Ríos",`Horarios ${S.anio}.`].forEach((t,i)=>doc.text(t,m+20,10+i*3.6));
+  doc.setTextColor(85,85,85); doc.text(hoy(),W-m,10,{align:"right"});
+  doc.setDrawColor(201,214,223); doc.setLineWidth(.2); doc.line(m,28.2,W-m,28.2);
+  doc.setTextColor(15,58,82); doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text(titulo,W/2,35,{align:"center"});
+  if(sub){ doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(70,89,106); doc.text(sub,W/2,39.6,{align:"center"}); }
+  doc.setLineWidth(.2);
+}
+function pieHojas(doc,W,H,m){ const n=doc.getNumberOfPages(); if(n<2) return; for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(138,153,163); doc.text(`${i} / ${n}`,W-m,H-6,{align:"right"}); } }
 async function pdfGeneral(){
   const c=document.createElement("div"); c.className="cargando"; c.innerHTML="<i></i>Preparando PDF…"; document.body.appendChild(c);
   try{ await cargarLib(URL_JSPDF,"jspdf"); }catch(e){ c.remove(); toast("Sin conexión: no se pudo preparar el PDF"); return; }
   const doc=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"letter"}), W=279.4, H=215.9, m=11, nH=S.horas.length, tW=16, cW=(W-2*m-tW)/Math.max(1,S.cursos.length);
-  for(let d=0;d<5;d++){ if(d) doc.addPage(); try{ doc.addImage(ESCUDO,"PNG",m-1,5,21,21); }catch(e){}
-    doc.setTextColor(16,43,56); doc.setFont("helvetica","bold"); doc.setFontSize(17); doc.text(`${DIAS[d]} · Horario general ${S.anio}`,m+22,15); doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(83,106,122); doc.text(S.colegio,m+22,21);
-    const top=28, nP=S.horas.slice(0,-1).filter(h=>h.pausa).length, hH=(H-top-19-nP*4.2)/nH, Y=[]; let y=top+7;
+  for(let d=0;d<5;d++){ if(d) doc.addPage(); cabHoja(doc,W,m,`${DIAS[d]} · Horario general ${S.anio}`);
+    const top=38.5, nP=S.horas.slice(0,-1).filter(h=>h.pausa).length, hH=(H-top-17-nP*4.2)/nH, Y=[]; let y=top+7;
     for(let h=0;h<nH;h++){ Y[h]=y; y+=hH; if(S.horas[h].pausa && h<nH-1){ doc.setFontSize(6.5); doc.setTextColor(110,130,140); doc.text(S.horas[h].pausa,W/2,y+2.9,{align:"center"}); y+=4.2; } }
     for(let h=0;h<nH;h++){ doc.setFontSize(8); doc.setTextColor(83,106,122); doc.text(S.horas[h].ini,m+tW-2,Y[h]+hH/2-.6,{align:"right"}); doc.text(S.horas[h].fin,m+tW-2,Y[h]+hH/2+2.8,{align:"right"}); }
     S.cursos.forEach((cu,i)=>{ const x=m+tW+i*cW; doc.setFillColor(20,36,92); doc.roundedRect(x+.4,top,cW-.8,6,1.2,1.2,"F"); doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(9.5); doc.text(cu.nombre,x+cW/2,top+4.2,{align:"center"});
@@ -1214,7 +1225,8 @@ async function pdfGeneral(){
         const k=cargaDe(L), al=Y[h+L.len-1]+hH-Y[h], [r,g,b]=rgb(color(k.asig)); doc.setFillColor(r,g,b); doc.setDrawColor(r-25,g-25,b-25); doc.roundedRect(x+.4,Y[h]+.4,cW-.8,al-.8,1.4,1.4,"FD"); let ty=Y[h]+4.4;
         doc.setTextColor(16,43,56); doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.splitTextToSize(k.asig.replace(/ y Salud$/i,""),cW-3.5).slice(0,L.len>1?3:2).forEach(t=>{ doc.text(t,x+2,ty); ty+=3.5; });
         doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(61,83,97); [[k.docenteId,""],[L.co&&k.coId,"PIE: "]].filter(x=>x[0]).map(([id,q])=>{ const n=q+nombreMedio(id); return doc.getTextWidth(n)>cW-3.5?q+nombreCorto(id):n; }).forEach(t=>{ if(ty<Y[h]+al-1){ doc.text(doc.splitTextToSize(t,cW-3.5)[0],x+2,ty); ty+=3.2; } }); } });
-    doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(140,155,165); doc.text(`${S.colegio} · Actualizado el ${hoy()}`,m,H-6); }
+  }
+  pieHojas(doc,W,H,m);
   doc.setProperties({title:`Horario general ${S.anio}`,creator:S.colegio,author:S.colegio}); const blob=pdfLimpio(doc); c.remove(); entregar(blob,`Horario-${S.anio}-general.pdf`);
 }
 function editarParv(id,base){
@@ -1917,10 +1929,8 @@ async function exportarPDF(tipo){
   const W=279.4, H=215.9, m=11;
   P.forEach((p,pi)=>{
     if(pi) doc.addPage();
-    try{ doc.addImage(ESCUDO,"PNG",m-1,5,21,21); }catch(e){}
-    doc.setTextColor(16,43,56); doc.setFont("helvetica","bold"); doc.setFontSize(17); doc.text(`Horario ${S.anio} · ${p.titulo}`, m+22, 15);
-    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(83,106,122); doc.text(`${S.colegio} · ${p.sub}`, m+22, 21);
-    const top=28, tW=20, colW=(W-2*m-tW)/5, nH=S.horas.length;
+    cabHoja(doc,W,m,`Horario ${S.anio} · ${p.titulo}`,p.sub);
+    const top=p.sub?42.5:38.5, tW=20, colW=(W-2*m-tW)/5, nH=S.horas.length;
     const nP=S.horas.slice(0,-1).filter(h=>h.pausa).length, cab=7, pauH=4.2;
     const CF=consejoFuera(p.vista,p.doc), altoC=CF?13:0;
     const hH=(H-top-cab-12-nP*pauH-altoC)/nH;
@@ -1948,9 +1958,8 @@ async function exportarPDF(tipo){
       [b2,s].filter(Boolean).forEach(t=>{ if(ty<y0+alto-1.2){ doc.text(doc.splitTextToSize(t,colW-4)[0],x+2.5,ty); ty+=3.8; } });
       if(pie && ty<y0+alto-1.2){ doc.setTextColor(109,61,178); doc.setFont("helvetica","bold"); doc.setFontSize(7.5); doc.text(doc.splitTextToSize(pie,colW-4)[0],x+2.5,ty); }
     });
-    doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(140,155,165);
-    doc.text(`${S.colegio} · Actualizado el ${hoy()}`, m, H-6);
   });
+  pieHojas(doc,W,H,m);
   doc.setProperties({title:`Horario ${S.anio}`, creator:S.colegio, author:S.colegio});
   const blob=pdfLimpio(doc); c.remove();
   const nom = tipo==="cursos"?"cursos":tipo==="docentes"?"docentes":tipo==="asis"?"equipo-PIE":P[0].titulo.replace(/[^\wáéíóúñ°]+/gi,"-");

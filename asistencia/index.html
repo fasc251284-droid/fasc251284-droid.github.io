@@ -184,7 +184,7 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
    (punto = asiste, x = ausente): días asistidos y porcentaje
    de cada estudiante por mes y en el año.
    ========================================================= */
-const VERSION_APP = "1.2.2";
+const VERSION_APP = "1.3.0";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla y cuenta que Evaluaciones EF y Notas JP2, en filas propias ("asist-2026-c4"). */
@@ -1063,10 +1063,10 @@ const lineasEncabezado = () => ["Colegio Juan Pablo Segundo.", "Balmaceda Sur 33
   ...(profe() ? [profe()] : []), "Registro de asistencia."];
 async function escudoPNG() {
   if (escudoPNG.v) return escudoPNG.v;
-  const img = new Image(); img.src = "icon-512.png";
+  const img = new Image(); img.src = "escudo.png";
   await new Promise((r, j) => { img.onload = r; img.onerror = j; });
-  const c = document.createElement("canvas"); c.width = c.height = 220;
-  c.getContext("2d").drawImage(img, 0, 0, 220, 220);
+  const c = document.createElement("canvas"); c.width = 250; c.height = 299;
+  c.getContext("2d").drawImage(img, 0, 0, 250, 299);
   return (escudoPNG.v = c.toDataURL("image/png"));
 }
 const simboloDoc = (c) => (c === "." ? "•" : c === "x" ? "x" : c === "?" ? "?" : "");
@@ -1098,6 +1098,12 @@ function contenidoAnual() {
     tipoCols: "meses"
   };
 }
+/* Formato único de impresión del colegio (igual en todas las apps): escudo, líneas del colegio y línea divisoria en TODAS las hojas; número de hoja abajo a la derecha */
+const cabJP2 = (escudo, lineas, ancho, m) => ({ margin: [m, 18, m, 0], stack: [
+  { columns: [...(escudo ? [{ image: "escudo", width: 47, height: 56 }] : []),
+    { width: "*", margin: [escudo ? 4 : 0, 1, 0, 0], stack: lineas.map((l) => ({ text: l, fontSize: 8, lineHeight: 1.08 })) },
+    { text: fechaHoy(), fontSize: 8, color: "#555", width: 70, alignment: "right" }], columnGap: 6 },
+  { canvas: [{ type: "line", x1: 0, y1: 0, x2: ancho - 2 * m, y2: 0, lineWidth: 0.6, lineColor: "#c9d6df" }], margin: [0, 6, 0, 0] }] });
 async function crearPDF(c) {
   await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts);
   const AZUL = "#0f3a52";
@@ -1106,8 +1112,8 @@ async function crearPDF(c) {
   const apaisado = nCols > 9;
   const nDatos = nCols - 5;
   let chica = nCols > 26 ? 6.5 : nCols > 18 ? 7.5 : 9, pad = 2.5;
-  const altoHoja = (apaisado ? 612 : 792) - 34 - 50;
-  const fijo = 62 + 32 + 40;
+  const altoHoja = (apaisado ? 612 : 792) - 92 - 40;
+  const fijo = 32 + 40;
   while (fijo + (c.filas.length + 2) * (chica * 1.22 + 2 * pad + 0.5) > altoHoja && chica > 6) { chica -= 0.5; pad = Math.max(1, pad - 0.4); }
   const wNom = c.tipoCols === "dias" ? (nCols > 26 ? 92 : 110) : 140;
   /* Mes: el nombre con ancho fijo y los días se reparten el resto. Año: cada mes con ancho fijo y el nombre ocupa el resto. */
@@ -1122,17 +1128,14 @@ async function crearPDF(c) {
       : c.tipoCols === "dias" && k >= 2 && k < 2 + nDatos && v === "?" ? { fillColor: "#ffe58a", bold: true } : undefined))),
     c.pie.map((v, k) => celda(v, k, { bold: true, fillColor: k === nCols - 1 ? "#cfe3f0" : "#f1f5f8" }))
   ];
-  const cols = [];
-  if (escudo) cols.push({ image: escudo, width: 42, height: 42 });
-  cols.push({ width: "*", margin: [escudo ? 4 : 0, 1, 0, 0], stack: lineasEncabezado().map((l) => ({ text: l, fontSize: 8, lineHeight: 1.08 })) });
-  cols.push({ text: fechaHoy(), fontSize: 8, color: "#555", width: 70, alignment: "right" });
   const doc = {
-    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [34, 30, 34, 44],
+    images: escudo ? { escudo } : {},
+    pageSize: "LETTER", pageOrientation: apaisado ? "landscape" : "portrait", pageMargins: [40, 92, 40, 40],
+    header: (p, total, tam) => cabJP2(escudo, lineasEncabezado(), (tam && tam.width) || (apaisado ? 792 : 612), 40),
     defaultStyle: { fontSize: 9 },
-    footer: (p, total) => (total > 1 ? { text: `${c.titulo} · página ${p} de ${total}`, fontSize: 7, color: "#777", alignment: "center", margin: [0, 16, 0, 0] } : null),
+    footer: (p, total) => (total > 1 ? { text: `${p} / ${total}`, fontSize: 8, color: "#8a99a3", alignment: "right", margin: [40, 10, 40, 0] } : null),
     content: [
-      { columns: cols, columnGap: 6, margin: [0, 0, 0, 8] },
-      { text: c.titulo, fontSize: 14, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 8] },
+      { text: c.titulo, fontSize: 15, bold: true, color: AZUL, alignment: "center", margin: [0, 0, 0, 8] },
       { table: { headerRows: 1, widths: anchos, body: cuerpo, dontBreakRows: true },
         layout: { hLineWidth: () => 0.5, vLineWidth: () => 0.5, hLineColor: () => "#9fb3c0", vLineColor: () => "#9fb3c0",
           paddingLeft: () => 2, paddingRight: () => 2, paddingTop: () => pad, paddingBottom: () => pad } },
