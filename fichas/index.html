@@ -1178,7 +1178,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.7.1">
+<link rel="stylesheet" href="tema.css?v=3.7.2">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1532,12 +1532,12 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.7.1"></script>
-<script src="omr.js?v=3.7.1"></script>
-<script src="simcemat.js?v=3.7.1"></script>
+<script src="caligrafia.js?v=3.7.2"></script>
+<script src="omr.js?v=3.7.2"></script>
+<script src="simcemat.js?v=3.7.2"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.7.1";
+const VERSION_APP = "3.7.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1570,7 +1570,7 @@ async function modelosGemini(clave, guardarEn) {
   try { const g = JSON.parse(localStorage.getItem(guardarEn) || "null"); if (g && Date.now() - g.t < 86400000 && g.lista && g.lista.length) return g.lista.concat(RESPALDO_GEMINI.filter((m) => !g.lista.includes(m))); } catch {}
   let lista = [];
   try {
-    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": clave } });
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": clave }, signal: (()=>{ const k = new AbortController(); setTimeout(()=> k.abort(), 8000); return k.signal; })() });
     if (r.ok) {
       const j = await r.json();
       const ver = (n) => { const m = n.match(/^gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
@@ -2461,29 +2461,29 @@ async function llamarGemini_(texto, foto, opts={json:true}){
   catch(e){ if(esErrorRed(e)){ avisoRed(); throw new Error(SIN_RED); } throw e; }
   const cola = ajustes.modelo ? [ajustes.modelo].concat(disponibles.filter(m=>m!==ajustes.modelo)) : disponibles;
   const probados = new Set();
-  let ultimoError = "", ultimoEstado = 0;
+  let ultimoError = "", ultimoEstado = 0, lentos = 0;
   while(cola.length && probados.size < 7){
     const m = cola.shift();
     if(probados.has(m)) continue;
     probados.add(m);
-    let r;
+    let r, zz = 0, pasado = false; const corta = new AbortController(); // ningún modelo se espera sin límite
     try{
       /* La clave va en la cabecera: así sirven las claves nuevas de Google (AQ.…) y las antiguas (AIza…). */
-      const pedir = (conAjuste)=> fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:"POST", headers:{"Content-Type":"application/json", "x-goog-api-key": String(ajustes.clave||"").trim()}, body:cuerpoPara(m, conAjuste)});
+      const pedir = (conAjuste)=>{ clearTimeout(zz); zz = setTimeout(()=>{ pasado = true; corta.abort(); }, opts.tope || 100000); return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {method:"POST", signal:corta.signal, headers:{"Content-Type":"application/json", "x-goog-api-key": String(ajustes.clave||"").trim()}, body:cuerpoPara(m, conAjuste)}); };
       r = await pedir(!sinAjuste.has(m));
       if(r.status === 400 && !sinAjuste.has(m)){
         const t = await r.clone().text();
         if(/thinking/i.test(t)){ sinAjuste.add(m); LS.set("sinAjusteRapido", Array.from(sinAjuste)); r = await pedir(false); }
       }
-    }catch(e){ throw new Error(SIN_RED); }
+    }catch(e){ clearTimeout(zz); if(pasado){ ultimoError = "Google no respondió a tiempo"; if(++lentos >= 2) break; continue; } throw new Error(SIN_RED); }
     if(r.ok){
-      const j = await r.json();
+      let j; try{ j = await r.json(); }catch(e){ clearTimeout(zz); if(pasado){ ultimoError = "Google no respondió a tiempo"; if(++lentos >= 2) break; continue; } throw new Error(SIN_RED); } clearTimeout(zz);
       const txt = ((j.candidates||[])[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
       if(!txt) throw new Error("La IA no devolvió contenido. Intenta de nuevo.");
       if(ajustes.modelo !== m){ ajustes.modelo = m; LS.set("ajustes", ajustes); }
       return txt;
     }
-    let msg = ""; try{ msg = (await r.json()).error?.message || ""; }catch(e){}
+    clearTimeout(zz); let msg = ""; try{ msg = (await r.json()).error?.message || ""; }catch(e){}
     if((r.status === 400 && /api key/i.test(msg)) || r.status === 401) throw new Error("La clave de Gemini no funcionó. Revisa que esté completa o crea una nueva, y cámbiala en Ajustes.");
     if(r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
     ultimoError = msg || ("Error " + r.status); ultimoEstado = r.status;
@@ -2496,6 +2496,7 @@ async function llamarGemini_(texto, foto, opts={json:true}){
     }
     throw new Error(ultimoError);
   }
+  if(lentos >= 2) throw new Error("Google está muy lento en este momento. Intenta de nuevo en unos minutos.");
   if(ultimoEstado === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
   throw new Error("No se pudo crear: Google no tiene un modelo disponible para esta clave en este momento. Intenta de nuevo más tarde. (" + ultimoError + ")");
 }
@@ -9338,6 +9339,6 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="clases.js?v=3.7.1"></script>
+<script src="clases.js?v=3.7.2"></script>
 </body>
 </html>
