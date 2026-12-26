@@ -278,3 +278,25 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .doc-nom{display:block; margin-bottom:4px; color:var(--marino); overflow-wrap:anywhere} .doc-nom:empty{display:none}
 #docPags{margin-top:12px} #docPags .campo{margin-bottom:10px} .doc-nota{margin:10px 0 0}
 @media(max-width:899px){#segOrigen button .ic{display:none}}
+
+/* ===== revisión de orden 3.7: palabras completas, textos enteros y un solo color por sección ===== */
+.fav-grid button{flex-direction:column; align-items:flex-start!important; justify-content:flex-start; gap:7px!important} .fav-grid button>*{overflow-wrap:normal!important; word-break:normal; hyphens:none}
+@media (min-width:700px){ .fav-grid button{flex-direction:row; align-items:center!important} }
+@media (max-width:350px){ .fav-grid{grid-template-columns:minmax(0,1fr)!important} .fav-grid button{flex-direction:row; align-items:center!important} .fila2:has(.campo){grid-template-columns:minmax(0,1fr)!important; flex-direction:column; row-gap:0!important} .fila2:has(.campo)>*{width:100%} }
+@media (max-width:699px){ .fila2:has(#prA,#unA,#pmAsig){grid-template-columns:minmax(0,1fr)!important; flex-direction:column} .fila2:has(#prA,#unA,#pmAsig)>*{width:100%} .fila2:has(#selAsig,#acA,#pCab,#ruA,#plaAl,#caT,#inPer,#acDer,#lcAsig,#bkA,#prA,#unA,#pmAsig){row-gap:0!important} }
+.card > .campo:last-child,.card > .fila2:last-child > .campo{margin-bottom:0}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)!important}
+.nota a,.card p a{color:var(--sec2)!important; font-weight:800}
+.btn.pri.t-add,.btn.pri.t-add .ic{background:var(--sec)!important; color:#fff!important; border:0!important} .btn.pri.t-add .ic{background:none!important}
+.m60-pl button.on{background:var(--sec)!important; border-color:var(--sec)!important} .est-n{background:var(--sec2)!important}
+:is(.m60-ley,.ins-act)>summary{display:flex; align-items:center; justify-content:space-between; list-style:none; color:var(--sec2)!important; font-size:15px; font-weight:800} :is(.m60-ley,.ins-act)>summary::-webkit-details-marker{display:none} :is(.m60-ley,.ins-act)>summary::after{content:"›"; font-size:22px; line-height:1; color:var(--soft); transition:transform .15s} :is(.m60-ley,.ins-act)[open]>summary::after{transform:rotate(90deg)}
+.aj-det>summary small{margin:0 auto 0 8px}
+.plano-sc{overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px} .asiento{font-size:12.5px!important; box-shadow:none!important; border-radius:12px!important} .asiento span{font-size:12.5px!important; letter-spacing:-.02em}
+.lista .item .t b{-webkit-line-clamp:3!important} .lista .item .t small{display:flex; flex-wrap:wrap; gap:3px 9px; margin-top:4px; align-items:center} .lista .item .t small span{white-space:nowrap}
+.t-exp td:nth-child(2){white-space:normal!important; min-width:130px}
+.tipos button:last-child{grid-column:auto!important}
+#selAsig{padding-left:11px; padding-right:28px; letter-spacing:-.01em}
+@media (max-width:400px){ #plantillas .pl{gap:8px!important; padding:8px 7px!important} #plantillas .pl .mos{width:32px!important; height:32px!important; flex-basis:32px} #plantillas .pl b{font-size:14px!important; letter-spacing:-.01em} }
+@media (max-width:350px){ #plantillas .pl b{font-size:13px!important} #plantillas .pl .mos{width:26px!important; height:26px!important; flex-basis:26px} }
+.m60-pl button:not(.on){color:var(--sec2)!important}
+@media (min-width:700px){.solo-tel{display:none}}

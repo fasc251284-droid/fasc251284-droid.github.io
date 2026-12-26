@@ -1178,7 +1178,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.6.0">
+<link rel="stylesheet" href="tema.css?v=3.7.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1408,7 +1408,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <!-- Ventana: copiar instrucción / pegar respuesta -->
 <div class="velo" id="vManual"><div class="ventana">
-  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button>
   <h3 id="mTit">Crear con Claude o ChatGPT</h3>
   <p class="nota" style="margin:2px 0 0">Sin la IA activada se hace en 2 pasos. <a href="#" onclick="cerrarVentanas(); pedirClave(); return false">Activarla gratis</a></p>
   <div class="paso"><span class="num">1</span><b>Envía la instrucción a Claude</b></div>
@@ -1429,7 +1429,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div></div>
 
 <!-- Ventana: pedir cambios -->
-<div class="velo" id="vRapida"><div class="ventana"><button class="btn-ico cerrar" data-cerrar>✕</button><h3 id="rpTit"></h3><div id="rpCuerpo"></div></div></div>
+<div class="velo" id="vRapida"><div class="ventana"><button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button><h3 id="rpTit"></h3><div id="rpCuerpo"></div></div></div>
 <div class="velo" id="vClave"><div class="ventana"><button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button><h3>Activar la IA gratis</h3>
   <p class="nota" style="margin:2px 0 10px">Google entrega una clave gratis, sin tarjeta. <span id="vcMsg"></span></p>
   <ol class="pasos"><li><span>Abre la página de Google y entra con tu cuenta de Gmail personal.<small>Los correos de colegio a veces no lo permiten.</small></span></li></ol>
@@ -1441,7 +1441,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 <div class="velo" id="vOAp"><div class="ventana"><button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button><h3 id="oapTit"></h3><p class="nota" style="margin:2px 0 8px">Uno por línea. Puedes pegarlos desde tu programa.</p><textarea class="inp" id="oapTxt" style="min-height:200px" placeholder="OA 1: …&#10;OA 2: …" aria-label="Mis OA"></textarea><button type="button" class="btn pri full" id="oapOk" style="margin-top:10px">Guardar</button></div></div>
 <div class="velo" id="vParte"><div class="ventana"><button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button><h3>Cambiar una parte</h3><div id="paCuerpo"></div></div></div>
 <div class="velo" id="vCambios"><div class="ventana">
-  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button>
   <h3>Pedir cambios</h3>
   <p class="nota" style="margin:2px 0 8px">Se aplica a todas las versiones. Para cambiar solo una pregunta o un texto, usa «Cambiar o agregar una parte».</p>
   <div class="chips" id="chipsCambios"></div>
@@ -1451,7 +1451,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 
 <!-- Ventana: descargar -->
 <div class="velo" id="vDescargar"><div class="ventana">
-  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button>
   <h3>Descargar</h3>
   <p class="nota" style="margin:2px 0 4px">Elige qué incluir. Cada versión queda en hojas aparte.</p>
   <div id="dRev"></div>
@@ -1468,10 +1468,10 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div></div>
 
 <div class="cargando" id="cargando"><div class="spin"></div><b id="cargandoTxt">Creando tu ficha…</b><span class="nota" id="cargandoSub">Esto toma unos segundos</span><div class="aviso ok" id="cargandoAviso" style="display:none; max-width:320px; margin-top:6px">Puedes salir de la app: la ficha se sigue creando y aparece al volver.</div></div>
-<div class="velo" id="vTray"><div class="ventana"><button class="btn-ico cerrar" data-cerrar>✕</button><div id="trCuerpo"></div></div></div>
+<div class="velo" id="vTray"><div class="ventana"><button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button><div id="trCuerpo"></div></div></div>
 <!-- Ventana: preparar quiz -->
 <div class="velo" id="vQuiz"><div class="ventana">
-  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button>
   <h3>▶️ Quiz en la pizarra</h3>
   <p class="nota" style="margin:2px 0 8px">Proyecta la pantalla. Los equipos responden en voz alta o con tarjetas y tú marcas quién acertó.</p>
   <div class="fila2">
@@ -1506,16 +1506,16 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <!-- Ventana: archivo listo -->
 <div class="velo" id="vOA"><div class="ventana oa-vent">
-  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button>
   <h3 id="oaTit">Objetivos de Aprendizaje</h3>
   <p class="nota" id="oaSub" style="margin:0 0 10px"></p>
-  <div class="fila2"><select class="inp" id="oaEje"></select><input class="inp" id="oaBus" type="search" placeholder="Buscar palabra…"></div>
+  <div class="fila2"><select class="inp" id="oaEje"></select><input class="inp" id="oaBus" type="search" placeholder="Buscar"></div>
   <div id="oaLista"></div>
   <div class="oa-pie"><span id="oaCuenta"></span><button class="btn pri" id="oaListo">Listo</button></div>
 </div></div>
 
 <div class="velo" id="vArchivo"><div class="ventana">
-  <button class="btn-ico cerrar" data-cerrar>✕</button>
+  <button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button>
   <h3>Archivo listo</h3>
   <div class="aviso ok" id="aTxt" style="margin-top:10px"></div>
   <button class="btn oro full" id="aCompartir">Compartir / Guardar</button>
@@ -1532,12 +1532,12 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.6.0"></script>
-<script src="omr.js?v=3.6.0"></script>
-<script src="simcemat.js?v=3.6.0"></script>
+<script src="caligrafia.js?v=3.7.0"></script>
+<script src="omr.js?v=3.7.0"></script>
+<script src="simcemat.js?v=3.7.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.6.0";
+const VERSION_APP = "3.7.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1842,7 +1842,7 @@ function pintarOAZona(){
     z.innerHTML = n ? sinProgHTML(asig, $("#selCurso").value) : (n ? "" : `<p class="nota" style="margin:0 0 10px">Los OA del programa están disponibles de 1° a 8° básico.</p>`);
     return;
   }
-  z.innerHTML = `<button class="btn sec full" id="btnOA" type="button">🎯 ${st.oas.length ? "Cambiar objetivos (OA)" : "Elegir objetivos del programa (OA)"}</button>${propios ? `<button class="btn sec full" type="button" style="margin-top:8px" data-oap="${esc(asig)}|${n}">Editar mis OA</button>` : ""}
+  z.innerHTML = `<button class="btn sec full" id="btnOA" type="button">🎯 ${st.oas.length ? "Cambiar objetivos (OA)" : "Elegir OA del programa"}</button>${propios ? `<button class="btn sec full" type="button" style="margin-top:8px" data-oap="${esc(asig)}|${n}">Editar mis OA</button>` : ""}
     ${st.oas.length ? `<div class="oa-elegidos">${st.oas.map((o,i)=>`<div class="oa-chip"><b>${esc(o.c)}</b><span>${o.motivo ? `<em class="oa-mot">${esc(o.motivo)}</em>` : ""}${esc(o.t.length > 110 ? o.t.slice(0,108) + "…" : o.t)}${o.total ? `<small class="oa-n">${o.elegidos ? `${o.i.length} de ${o.total} indicadores elegidos` : `Todos los indicadores (${o.total})`}${o.propios ? ` · ${o.propios} propio${o.propios===1?"":"s"}` : ""}</small>` : ""}</span><button type="button" data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}`;
   $("#btnOA").onclick = abrirOA;
   z.querySelectorAll("[data-q]").forEach(b=> b.onclick = ()=>{ st.oas.splice(+b.dataset.q, 1); pintarOAZona(); });
@@ -1876,7 +1876,7 @@ async function abrirOA(){
         ${L.length ? `<p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan todos.${o.i.length ? "" : " Estos indicadores son propios (no vienen del programa cargado)."}</p>` : `<p class="oa-ayuda">El programa cargado no trae indicadores para este OA. Puedes pedir que la IA los proponga o escribir los tuyos.</p>`}
         <div class="oa-inds">${L.map((x,k)=>`<label class="oa-ind ${el.has(x.t)?"on":""} ${x.propio?"propio":""}"><input type="checkbox" data-ind="${k}" ${el.has(x.t)?"checked":""}><span>${esc(x.t)}${x.propio ? `<em>Propio</em>` : ""}</span>${x.propio ? `<button type="button" class="oa-borrar" data-borrar="${x.id}" aria-label="Borrar indicador">✕</button>` : ""}</label>`).join("")}</div>
         ${o.i.length ? "" : `<button type="button" class="btn sec full" data-proponer style="margin:4px 0 8px">✨ Proponer indicadores con IA</button>`}
-        <div class="oa-nuevo"><input class="inp" data-nuevo placeholder="Escribe tu indicador…" enterkeyhint="done"><button type="button" class="btn sec" data-agregar>＋ Agregar</button></div>
+        <div class="oa-nuevo"><input class="inp" data-nuevo placeholder="Tu indicador" enterkeyhint="done"><button type="button" class="btn sec" data-agregar>＋ Agregar</button></div>
       </details></div>`; }).join("") : `<p class="nota">Ningún OA coincide con la búsqueda.</p>`;
     $("#oaCuenta").textContent = sel.size ? `${sel.size} elegido${sel.size===1?"":"s"}` : "Ninguno elegido";
     $$("#oaLista details").forEach(dt=> dt.addEventListener("toggle", ()=>{ const c = dt.closest(".oa-it").dataset.c; dt.open ? abiertos.add(c) : abiertos.delete(c); }));
@@ -3800,8 +3800,7 @@ function pintarLista(){
   if(!fichas.length){ $("#lista").innerHTML = `<div class="vacio"><i>${ico("folder-open")}</i><b style="display:block; font-size:17px; color:var(--marino); margin-bottom:4px">Aún no tienes fichas</b>Las fichas, pruebas y guías que crees quedarán guardadas aquí.<br><button class="btn pri" id="vacioCrear">${ico("sparkles")} Crear mi primera ficha</button></div>`; $("#vacioCrear").onclick = ()=> ir("crear"); return; }
   $("#lista").innerHTML = L.slice(0, MIS.ver).map(f=>{
     const pl = PLANTILLAS.find(p=>p.id===f.cfg.plantilla) || PLANTILLAS[0];
-    const pts = f.data.niveles.map(n=> (NIVELES.find(x=>x.id===n.nivel)||{}).pt).join(" ");
-    return `<div class="item" data-id="${f.id}" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}"><span class="mos" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}; --ct:${(COL_PL[pl.id]||COL_PL.ficha).t}">${ico(ICO_PL[pl.id]||"file-text")}</span><div class="t" data-abrir><b>${esc(f.data.titulo)}</b><small><em class="tipo-pl" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}; --ct:${(COL_PL[pl.id]||COL_PL.ficha).t}">${esc(pl.nom)}</em> ${esc(f.cfg.curso)} · ${esc(fechaTxt(f.actualizada))} · ${pts}</small></div>
+    return `<div class="item" data-id="${f.id}" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}"><span class="mos" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}; --ct:${(COL_PL[pl.id]||COL_PL.ficha).t}">${ico(ICO_PL[pl.id]||"file-text")}</span><div class="t" data-abrir><b>${esc(f.data.titulo)}</b><small><em class="tipo-pl" style="--c:${(COL_PL[pl.id]||COL_PL.ficha).c}; --ct:${(COL_PL[pl.id]||COL_PL.ficha).t}">${esc(pl.nom)}</em><span>${esc(f.cfg.curso)}</span><span>${esc(fechaTxt(f.actualizada))}</span>${f.data.niveles.length > 1 ? `<span>${f.data.niveles.length} versiones</span>` : ""}</small></div>
       <button class="btn-ico" data-dup aria-label="Duplicar">⧉</button><button class="btn-ico" data-borrar aria-label="Borrar" style="color:var(--mal)">🗑</button></div>`;
   }).join("") + (L.length > MIS.ver ? `<button class="btn sec full" id="misMas">Ver más (${L.length - MIS.ver})</button>` : "");
   if($("#misMas")) $("#misMas").onclick = ()=>{ MIS.ver += 60; pintarLista(); };
@@ -4297,7 +4296,7 @@ try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persis
 function pintarNube(){
   $$(".nube").forEach(z=>{ const pend = LS.get("kitPend", false), t = LS.get("kitSubido", 0), hay = conCuenta();
     z.className = "nube " + (!hay ? "local" : pend ? "pend" : "ok");
-    z.innerHTML = !hay ? `<span><b>Guardado solo en este equipo</b>Entra con tu cuenta en Ajustes para tenerlo también en la nube.</span>` : pend ? `<span><b>${navigator.onLine ? "Subiendo a la nube…" : "Sin conexión"}</b>${K.user || !navigator.onLine ? "Lo tuyo está guardado aquí y sube solo." : "Lo tuyo está guardado aquí. Si no sube, entra otra vez con tu cuenta en Ajustes."}</span>` : `<span><b>✓ Guardado en la nube</b>${t ? "Última vez: " + new Date(t).toLocaleString("es-CL", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : ""}</span>`; });
+    z.innerHTML = !hay ? `<span><b>Guardado solo en este equipo</b>Para tenerlo también en la nube, entra en Ajustes, «Mi cuenta».</span>` : pend ? `<span><b>${navigator.onLine ? "Subiendo a la nube…" : "Sin conexión"}</b>${K.user || !navigator.onLine ? "Lo tuyo está guardado aquí y sube solo." : "Lo tuyo está guardado aquí. Si no sube, entra otra vez con tu cuenta en Ajustes."}</span>` : `<span><b>✓ Guardado en la nube</b>${t ? "Última vez: " + new Date(t).toLocaleString("es-CL", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) : ""}</span>`; });
 }
 
 /* Las fichas también se respaldan en la nube cuando hay sesión */
@@ -4608,7 +4607,7 @@ HERR.escala = (c)=>{
     <label class="campo"><span>Puntaje total</span><input class="inp" id="eTot" inputmode="decimal" value="${st_.total}"></label>
     <label class="campo"><span>Exigencia (%)</span><input class="inp" id="eEx" inputmode="numeric" value="${st_.exig}"></label></div>
     <div class="fila2"><label class="campo"><span>Nota mínima</span><select class="inp" id="eMin"><option value="1">1,0</option><option value="2">2,0</option></select></label>
-    <label class="campo"><span>De a</span><select class="inp" id="ePaso"><option value="1">1 punto</option><option value="0.5">0,5 punto</option></select></label></div>
+    <label class="campo"><span>Avanza cada</span><select class="inp" id="ePaso"><option value="1">1 punto</option><option value="0.5">0,5 punto</option></select></label></div>
     <p class="nota" id="eRes" style="margin:0"></p></div>
     <div class="card"><div class="notas-grid" id="eGrid"></div></div>
     <button class="btn pri full" id="ePdf">👁️ Ver e imprimir</button>`;
@@ -4939,9 +4938,9 @@ HERR.plano = (c)=>{
     c.innerHTML = cursosHTML() + (al.length ? `<div class="card">
       <div class="fila2"><label class="campo"><span>Filas</span><select class="inp" id="plF">${[3,4,5,6,7,8].map(n=>`<option ${n===p.filas?"selected":""}>${n}</option>`).join("")}</select></label>
       <label class="campo"><span>Puestos por fila</span><select class="inp" id="plC">${[4,5,6,7,8].map(n=>`<option ${n===p.cols?"selected":""}>${n}</option>`).join("")}</select></label></div>
-      <div class="fila2"><button class="btn sec" id="plAzar">🔀 Al azar</button><button class="btn sec" id="plLista">🔤 Orden de lista</button></div>
-      <p class="nota">Toca dos puestos para cambiarlos de lugar.</p>
-      <div class="pizarra-et">PIZARRA</div><div class="plano" id="plGrid" style="grid-template-columns:repeat(${p.cols},1fr)">${p.puestos.map((n,i)=>{ const pz = String(n||"").trim().split(/\s+/); return `<div class="asiento ${n?"":"vacio"}" data-i="${i}">${n ? `<span>${esc(pz[0])}</span><span>${esc(pz.slice(1).join(" "))}</span>` : "—"}</div>`; }).join("")}</div>
+      <div class="fila2"><button class="btn sec" id="plAzar">🔀 Al azar</button><button class="btn sec" id="plLista">🔤 Por lista</button></div>
+      <p class="nota">Toca dos puestos para cambiarlos de lugar.${p.cols > 4 ? `<span class="solo-tel"> Desliza el plano hacia el lado para verlo completo.</span>` : ""}</p>
+      <div class="pizarra-et">PIZARRA</div><div class="plano-sc"><div class="plano" id="plGrid" style="grid-template-columns:repeat(${p.cols},minmax(74px,1fr))">${p.puestos.map((n,i)=>{ const pz = String(n||"").trim().split(/\s+/); return `<div class="asiento ${n?"":"vacio"}" data-i="${i}">${n ? `<span>${esc(pz[0])}</span><span>${esc(pz[pz.length > 2 ? 2 : 1] || "")}</span>` : "—"}</div>`; }).join("")}</div></div>
       ${sinPuesto.length ? `<div class="aviso" style="margin-top:10px">Sin puesto (agrega filas o puestos): ${sinPuesto.map(esc).join(", ")}</div>` : ""}</div>
       <button class="btn pri full" id="plPdf">👁️ Ver e imprimir</button>` : sinAlumnosHTML());
     activarCursos(pintar);
@@ -4976,7 +4975,7 @@ HERR.grupos = (c)=>{
     if(!necesitaNominas(c, pintar)) return;
     const al = nomina();
     c.innerHTML = cursosHTML() + (al.length ? `<div class="card">
-      <div class="seg" id="gModo"><button data-m="n" class="${s.modo==="n"?"on":""}">Cantidad de grupos</button><button data-m="t" class="${s.modo==="t"?"on":""}">Integrantes por grupo</button></div>
+      <div class="seg" id="gModo"><button data-m="n" class="${s.modo==="n"?"on":""}">N° de grupos</button><button data-m="t" class="${s.modo==="t"?"on":""}">Personas por grupo</button></div>
       <label class="campo" style="margin-top:10px"><span id="gEt">${s.modo==="n"?"Grupos":"Integrantes"}</span><select class="inp" id="gN">${Array.from({length:11},(_,i)=>i+2).map(n=>`<option ${n===s.n?"selected":""}>${n}</option>`).join("")}</select></label>
       ${asistenciaHTML()}</div>
       <div class="fila2"><button class="btn pri" id="gArmar">🧩 Armar grupos</button><button class="btn sec" id="gProy" ${res?"":"disabled"}>📺 Proyectar</button></div>
@@ -5105,7 +5104,7 @@ HERR.decimas = (c)=>{
     if(!necesitaNominas(c, pintar)) return;
     const al = nomina(); const d = K.kit.decimas[K.curso] = K.kit.decimas[K.curso] || {};
     const tot = (n)=> sumaDec(decLibres(K.curso, n)), T = tarjetaDecimas(pintar);
-    c.innerHTML = cursosHTML() + (al.length ? `<div class="card"><label class="campo"><span>Motivo (opcional)</span><input class="inp" id="dMot" placeholder="Ej: participación, trabajo en equipo"></label>
+    c.innerHTML = cursosHTML() + (al.length ? `<div class="card"><label class="campo"><span>Motivo (opcional)</span><input class="inp" id="dMot" placeholder="Ej: trabajo en equipo"></label>
       <p class="nota" style="margin-top:0">Toca +0,1 o +0,2 junto al nombre. Mantén presionado el total para deshacer el último.</p>
       ${al.map(n=>`<div class="dec-fila" data-n="${esc(n)}"><span class="nom">${esc(n)}</span><span class="tot" title="Deshacer">${tot(n) ? "+" + fmt1(tot(n)) : ""}</span><button data-v="0.1">+0,1</button><button data-v="0.2">+0,2</button></div>`).join("")}</div>
       <div class="fila2"><button class="btn pri" id="decPdf">🖨️ Ver e imprimir</button><button class="btn peligro" id="dCero">Reiniciar curso</button></div>${T.html}` : sinAlumnosHTML());
@@ -5529,7 +5528,7 @@ HERR.leccionario = (c)=>{
     ${rec.length ? `<div class="campo"><span>Material de la app que usaste</span><div class="chips sel" id="lcFichas">${rec.map(f=>`<button type="button" data-fid="${f.id}">${esc(sinEmoji(f.data.titulo || "Ficha"))}</button>`).join("")}</div></div>` : ""}
     <label class="campo"><span id="lcDet">Detalle (opcional)</span><textarea class="inp" id="rdAct" style="min-height:64px"></textarea></label>
     <details class="aj-det lc-mas"><summary>Más opciones</summary>
-      <label class="campo" id="lcObjW" style="margin-top:8px"><span>Escribir yo el objetivo</span><input class="inp" id="rdOA" placeholder="Vacío: se redacta con habilidad, conocimiento y actitud"></label>
+      <label class="campo" id="lcObjW" style="margin-top:8px"><span>Escribir yo el objetivo</span><input class="inp" id="rdOA" placeholder="Vacío: se redacta solo"></label>
       <label class="campo" id="lcFormW"><span>Formato</span><select class="inp" id="rdForm"><option>Inicio, desarrollo y cierre</option><option>Un párrafo breve</option></select></label>
       <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="lcCob" checked> Marcar el OA como trabajado en Cobertura</label></label></details>`; },
   prompt:()=>{
@@ -6075,7 +6074,7 @@ HERR.asistencia = (c)=>{
       <div class="asis-est ${reg?"ok":""}">${reg ? `✓ Registrada · ${al.length - aus.size} presentes, ${aus.size} ausente${aus.size===1?"":"s"}` : "Aún sin registrar"}</div>
       <p class="nota" style="margin:6px 0 0">Toca a quien esté ausente. Se guarda solo.</p>
       <div class="alumnos" id="asAl">${al.map(n=>`<button class="${aus.has(n)?"aus":""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>
-      ${reg ? `<button class="btn peligro full" id="asBorrar">Borrar el registro de este día</button>` : `<button class="btn pri full" id="asTodos">✅ Registrar: todos presentes</button>`}</div>
+      ${reg ? `<button class="btn peligro full" id="asBorrar">Borrar el registro de este día</button>` : `<button class="btn pri full" id="asTodos">Registrar: todos presentes</button>`}</div>
       <div class="card"><h2>Resumen</h2>
       <label class="campo"><span>Mes</span><select class="inp" id="asMes"><option value="">Todo el año</option>${meses.map(m=>`<option value="${m}" ${m===mes?"selected":""}>${MESES[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join("")}</select></label>
       <div class="seg" id="asVer"><button type="button" data-k="dia" class="${ver==="dia"?"on":""}">Por día</button><button type="button" data-k="est" class="${ver==="est"?"on":""}">Por estudiante</button></div>
@@ -6128,7 +6127,7 @@ HERR.marcador = (c)=>{
     c.innerHTML = `<div class="card"><div class="fila-eq"><span>Equipos</span><div class="seg" id="mN">${[2,3,4,5,6].map(n=>`<button data-n="${n}" class="${s.eq.length===n?"on":""}">${n}</button>`).join("")}</div></div>
       ${s.eq.map((e,i)=>`<div class="mar-fila" data-i="${i}"><span class="punto" style="background:${COL_G[i]}"></span><input aria-label="Nombre del equipo" class="inp" value="${esc(e.n)}" data-nom="${i}"><b>${e.p}</b><button data-v="-1">−1</button><button data-v="1">+1</button><button data-v="3">+3</button></div>`).join("")}</div>
       <button class="btn oro full" id="mProy">📺 Proyectar marcador</button>
-      <div class="fila2" style="margin-top:10px"><button class="btn sec" id="mDes">↶ Deshacer</button><button class="btn peligro" id="mCero">Puntos a cero</button></div>`;
+      <div class="fila2" style="margin-top:10px"><button class="btn sec" id="mDes">↺ Deshacer</button><button class="btn peligro" id="mCero">Puntos a cero</button></div>`;
     $("#mN").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const n = +b.dataset.n;
       while(s.eq.length < n) s.eq.push({n:"Equipo " + (s.eq.length+1), p:0}); s.eq.length = n; s.hist = s.hist.filter(h=>h.i < n); guardar(); pintar(); };
     c.querySelectorAll("[data-nom]").forEach(i=> i.oninput = ()=>{ s.eq[+i.dataset.nom].n = i.value; guardar(); });
@@ -6179,7 +6178,7 @@ HERR.ruido = (c)=>{
       <div class="fila2"><label class="campo"><span>Sonido</span><select class="inp" id="ruTipo">${Object.entries(SONIDOS_RU).map(([k,l])=>`<option value="${k}" ${k===s.tipo?"selected":""}>${l}</option>`).join("")}</select></label>
         <label class="campo"><span>Duración</span><select class="inp" id="ruDur">${[2,3,4,6,8].map(n=>`<option value="${n}" ${n===s.dur?"selected":""}>${n} segundos</option>`).join("")}</select></label></div>
       <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="ruRep" ${s.repetir?"checked":""}> Repetir mientras siga en rojo</label></label>
-      <button class="btn sec full" id="ruProbar">🔈 Probar sonido</button>
+      <button class="btn sec full" id="ruProbar">🔊 Probar sonido</button>
       <p class="nota" style="margin:6px 0 0">Para que se escuche en toda la sala o el gimnasio, conecta el teléfono a un parlante o al proyector.</p></div></div>
     <button class="btn pri full" id="ruIr">🔊 Iniciar y proyectar</button>`;
   $("#ruU").oninput = e=>{ s.umbral = +e.target.value; $("#ruV").textContent = s.umbral; LS.set("ruido", s); };
@@ -6252,7 +6251,7 @@ HERR.estaciones = (c)=>{
       <div class="seg" id="esTam"><button data-t="2" class="${s.tam===2?"on":""}">2 por hoja</button><button data-t="1" class="${s.tam===1?"on":""}">1 por hoja (grande)</button></div></div>
       ${s.lista.map((e,i)=>`<div class="card est" data-i="${i}"><div class="est-cab"><span class="est-n">${i+1}</span>${ef ? `<span class="est-pic">${svgPicto(e.dib, 46, "#0f3a52")}</span>` : `<span style="flex:1"></span>`}<button class="btn-ico" data-b aria-label="Quitar">✕</button></div>
         <label class="campo"><span>${ef ? "Ejercicio" : "Actividad"}</span><input class="inp" data-k="ej" value="${esc(e.ej)}"></label>
-        <label class="campo"><span>Indicaciones</span>${ef ? `<input class="inp" data-k="det" value="${esc(e.det)}">` : `<textarea class="inp" data-k="det" rows="3">${esc(e.det)}</textarea>`}</label>
+        <label class="campo"><span>Indicaciones</span><textarea class="inp" data-k="det" rows="${ef ? 2 : 3}">${esc(e.det)}</textarea></label>
         ${ef ? `<label class="campo"><span>Dibujo</span><select class="inp" data-k="dib">${Object.entries(NOM_PICTO).map(([k,v])=>`<option value="${k}" ${k===e.dib?"selected":""}>${v}</option>`).join("")}</select></label>` : ""}</div>`).join("")}
       <div class="fila2"><button class="btn sec" id="esMas">＋ Estación</button><button class="btn sec" id="esIA">✨ Sugerir con IA</button></div>
       <button class="btn pri full" id="esPdf" style="margin-top:10px">🖨️ Ver e imprimir tarjetas</button>`;
@@ -6706,7 +6705,7 @@ HERR.calendario = (c)=>{
       <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="caF" value="${hoy}"></label>
       <label class="campo"><span>Tipo</span><select class="inp" id="caT">${TIPOS_EV.map(t=>`<option>${t}</option>`).join("")}</select></label></div>
       <label class="campo"><span>Asignatura</span><select class="inp" id="caA">${ASIGNATURAS.map(a=>`<option ${a === ASIG_INI() ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></label>
-      <label class="campo"><span>Contenido o materiales (opcional)</span><input class="inp" id="caC" placeholder="${EJ("Ej: Test de Cooper. Traer buzo y agua.", "Ej: Contenidos de la unidad 2. Traer lápiz grafito y goma.")}"></label>
+      <label class="campo"><span>Contenido o materiales (opcional)</span><input class="inp" id="caC" placeholder="${EJ("Ej: Test de Cooper", "Ej: Contenidos de la unidad 2")}"></label>
       <button class="btn pri full" id="caMas">＋ Agregar</button></div>
       <div class="card"><h2>Próximas en ${esc(nombreCurso(K.curso))}</h2>${prox.length ? prox.map(fila).join("") : `<p class="nota">No hay evaluaciones próximas.</p>`}
       ${pas.length ? `<details style="margin-top:8px"><summary class="nota">Ver ${pas.length} anterior${pas.length===1?"":"es"}</summary>${pas.map(fila).join("")}</details>` : ""}</div>
@@ -6814,7 +6813,7 @@ HERR.informe = (c)=> panelRedaccion(c, {tit:"Nuevo informe", archivo:"Instrucci�
     <div class="campo"><span>A mejorar</span><div id="inMz">${chipsHTML("inM", frasesInf(a, "m"))}</div></div>
     <div class="fila2"><label class="campo"><span>Promedio (opcional)</span><input class="inp" id="inNota" inputmode="decimal" placeholder="Ej: 6,2"></label>
     <label class="campo"><span>Período</span><select class="inp" id="inPer"><option>Primer semestre</option><option selected>Segundo semestre</option><option>Anual</option></select></label></div>
-    <label class="campo"><span>Algo más (opcional)</span><input class="inp" id="inOtro" placeholder="Ej: fue seleccionado para el campeonato comunal"></label>
+    <label class="campo"><span>Algo más (opcional)</span><input class="inp" id="inOtro" placeholder="Ej: seleccionado comunal"></label>
     <p class="nota" id="inDatos" style="margin:0"></p>`; },
   despues:()=>{
     const activar = ()=> $$(".chips.sel").forEach(g=> g.onclick = e=>{ const b = e.target.closest("button"); if(b) b.classList.toggle("on"); });
@@ -6995,11 +6994,11 @@ HERR.transcribir = (c)=>{
   let fotos = [], doc = null; // doc: transcripción abierta
   const pintar = ()=>{
     const guardadas = lista().slice().sort((a,b)=>b.t-a.t);
-    c.innerHTML = `<div class="card"><h2>Foto a texto</h2><ol class="pasos"><li><span>Saca una foto del documento.<small>Apuntes a mano, una guía, una tarea o un acta.</small></span></li><li><span>Si tiene varias páginas, agrega una foto por página, en orden.</span></li><li><span>Elige cómo transcribirlo y toca «Transcribir».</span></li></ol>
+    c.innerHTML = `<div class="card"><h2>Foto a documento</h2><ol class="pasos"><li><span>Saca una foto del documento.<small>Apuntes a mano, una guía, una tarea o un acta.</small></span></li><li><span>Si tiene varias páginas, agrega una foto por página, en orden.</span></li><li><span>Elige cómo transcribirlo y toca «Transcribir».</span></li></ol>
       <div class="fila2"><button class="btn pri" id="tfCam">📷 Sacar foto</button><button class="btn sec" id="tfGal">🖼️ Galería</button></div>
       <input type="file" id="tfInCam" accept="image/*" capture="environment" style="display:none"><input type="file" id="tfInGal" accept="image/*" multiple style="display:none">
       ${fotos.length ? `<div class="tf-fotos">${fotos.map((f,i)=>`<div class="tf-f"><img src="${f.url}" alt="Página ${i+1}"><span>${i+1}</span><button data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}
-      <label class="campo" style="margin-top:10px"><span>¿Cómo transcribir?</span><select class="inp" id="tfModo"><option value="ordenado">Ordenado, con ortografía corregida</option><option value="exacto" ${LS.get("tfModo","")==="exacto"?"selected":""}>Tal cual: palabra por palabra</option></select></label>
+      <label class="campo" style="margin-top:10px"><span>¿Cómo transcribir?</span><select class="inp" id="tfModo"><option value="ordenado">Ordenado y sin faltas</option><option value="exacto" ${LS.get("tfModo","")==="exacto"?"selected":""}>Tal cual: palabra por palabra</option></select></label>
       <button class="btn oro full" id="tfIr" ${fotos.length ? "" : "disabled"}>✨ Transcribir ${fotos.length > 1 ? fotos.length + " páginas" : ""}</button></div>
       ${doc ? `<div class="card" id="tfDoc"><h2>Documento</h2>
         <label class="campo"><span>Título</span><input class="inp" id="tfTit" value="${esc(doc.tit)}" placeholder="Ej: Acta de reunión de apoderados"></label>
@@ -7136,10 +7135,10 @@ HERR.accidente = (c)=>{
       <label class="campo"><span>Estudiante</span>${selAl("acAl", al, e.al)}</label>
       <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acF" value="${e.fecha}"></label><label class="campo"><span>Hora</span><input class="inp" type="time" id="acH" value="${e.hora}"></label></div>
       <label class="campo"><span>Lugar</span><select class="inp" id="acL">${LUGARES.map(l=>`<option ${l===e.lugar?"selected":""}>${l}</option>`).join("")}</select></label>
-      <label class="campo"><span>¿Qué estaba haciendo?</span><input class="inp" id="acAct" value="${esc(e.act||"")}" placeholder="${EJ("Ej: juego de persecución en la clase de EF", "Ej: corría en el patio durante el recreo")}"></label>
+      <label class="campo"><span>¿Qué estaba haciendo?</span><input class="inp" id="acAct" value="${esc(e.act||"")}" placeholder="${EJ("Ej: juego de persecución", "Ej: corría en el patio")}"></label>
       <label class="campo"><span>¿Qué pasó?</span><textarea class="inp" id="acDesc" placeholder="Ej: al correr tropezó con otro compañero y cayó sobre la mano derecha">${esc(e.desc||"")}</textarea></label>
-      <label class="campo"><span>Lesión o zona afectada</span><input class="inp" id="acLes" value="${esc(e.les||"")}" placeholder="Ej: dolor e hinchazón en muñeca derecha"></label>
-      <label class="campo"><span>Atención entregada</span><input class="inp" id="acAt" value="${esc(e.at||"")}" placeholder="Ej: hielo, inmovilización, aviso a inspectoría"></label>
+      <label class="campo"><span>Lesión o zona afectada</span><input class="inp" id="acLes" value="${esc(e.les||"")}" placeholder="Ej: dolor en muñeca derecha"></label>
+      <label class="campo"><span>Atención entregada</span><input class="inp" id="acAt" value="${esc(e.at||"")}" placeholder="Ej: hielo y aviso a la casa"></label>
       <label class="campo"><span>Testigos</span><input class="inp" id="acTes" value="${esc(e.tes||"")}" placeholder="Nombres"></label>
       <div class="fila2"><label class="campo"><span>¿Se derivó?</span><select class="inp" id="acDer">${["No","Sí, a centro asistencial","Retirado por apoderado"].map(x=>`<option ${x===e.der?"selected":""}>${x}</option>`).join("")}</select></label>
       <label class="campo"><span>Aviso al apoderado</span><input class="inp" id="acAv" value="${esc(e.av||"")}" placeholder="Ej: 10:40, llamada a la madre"></label></div>
@@ -7186,11 +7185,11 @@ HERR.autorizaciones = (c)=>{
     if(a) return pintarUna(a);
     const mias = kitLista("autorizaciones").filter(x=>x.curso === K.curso).sort((x,y)=> (y.fecha||"").localeCompare(x.fecha||""));
     c.innerHTML = cursosHTML() + `<div class="card"><h2>Nueva autorización</h2>
-      <label class="campo"><span>Actividad</span><input class="inp" id="auA" placeholder="Ej: Campeonato comunal de atletismo"></label>
-      <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="auF" value="${sumarDias(hoyISO(), 7)}"></label><label class="campo"><span>Lugar</span><input class="inp" id="auL" placeholder="Ej: Estadio Municipal"></label></div>
+      <label class="campo"><span>Actividad</span><input class="inp" id="auA" placeholder="Ej: Campeonato comunal"></label>
+      <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="auF" value="${sumarDias(hoyISO(), 7)}"></label><label class="campo"><span>Lugar</span><input class="inp" id="auL" placeholder="Ej: Estadio"></label></div>
       <div class="fila2"><label class="campo"><span>Salida</span><input class="inp" type="time" id="auS" value="09:00"></label><label class="campo"><span>Regreso</span><input class="inp" type="time" id="auR" value="13:00"></label></div>
       <label class="campo"><span>Traslado</span><input class="inp" id="auT" placeholder="Ej: bus contratado por el colegio"></label>
-      <label class="campo"><span>Deben traer (opcional)</span><input class="inp" id="auM" placeholder="Ej: buzo del colegio, agua y colación saludable"></label>
+      <label class="campo"><span>Deben traer (opcional)</span><input class="inp" id="auM" placeholder="Ej: buzo, agua y colación"></label>
       <label class="campo"><span>Devolver la colilla hasta</span><input class="inp" type="date" id="auD" value="${sumarDias(hoyISO(), 4)}"></label>
       <button class="btn pri full" id="auCrear">Crear autorización</button></div>
       <div class="card"><h2>Autorizaciones de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>{ const tot = nomina(x.curso).length, dev = Object.values(x.est||{}).filter(Boolean).length;
@@ -7250,7 +7249,7 @@ HERR.salud = (c)=>{
     c.innerHTML = cursosHTML() + `<div class="card"><h2>Agregar</h2><p class="nota" style="margin-top:0">Anota solo lo necesario para la clase (qué puede y qué no puede hacer). No anotes diagnósticos.</p>
       <label class="campo"><span>Estudiante</span>${selAl("saAl", al)}</label>
       <label class="campo"><span>Tipo</span><select class="inp" id="saT"><option>Certificado médico</option><option>Restricción parcial</option><option>Eximición temporal</option><option>Indicación del apoderado</option></select></label>
-      <label class="campo"><span>Indicación para la clase</span><input class="inp" id="saI" placeholder="Ej: no saltar ni correr; puede hacer flexibilidad"></label>
+      <label class="campo"><span>Indicación para la clase</span><input class="inp" id="saI" placeholder="Ej: no saltar ni correr"></label>
       <label class="campo"><span>Hasta (vacío si no tiene término)</span><input class="inp" type="date" id="saH"></label>
       <button class="btn pri full" id="saMas">＋ Agregar</button></div>
       <div class="card"><h2>${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>{ const [t, cl] = estado(x); return `<div class="cal-fila ${cl==="venc"?"pasada":""}"><div class="cal-t"><b>${esc(x.al)}</b> · ${esc(x.tipo)}<br>${esc(x.ind)}<br><small class="sa-est ${cl}">${t}</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Quitar">✕</button></div>`; }).join("") : `<p class="nota">Nadie con indicaciones en este curso.</p>`}</div>`;
@@ -7270,12 +7269,12 @@ HERR.implementos = (c)=>{
     c.innerHTML = `<div class="card"><h2>Prestar</h2>
       ${inv.length ? `<label class="campo"><span>Implemento</span><select class="inp" id="imI">${inv.map(i=>`<option value="${i.id}">${esc(i.nom)} (${Math.max(0, i.cant - fuera(i.id))} disponibles)</option>`).join("")}</select></label>
       <div class="fila2"><label class="campo"><span>Cantidad</span><input class="inp" type="number" id="imC" value="1" min="1"></label><label class="campo"><span>Curso</span><select class="inp" id="imCu">${CURSOS_K.map(([id,l])=>`<option value="${id}" ${id===K.curso?"selected":""}>${l} básico</option>`).join("")}<option value="">Otro</option></select></label></div>
-      <label class="campo"><span>¿A quién?</span><input class="inp" id="imA" list="imLista" placeholder="Alumno, profesor o actividad"><datalist id="imLista">${nomina().map(n=>`<option value="${esc(n)}">`).join("")}</datalist></label>
+      <label class="campo"><span>¿A quién?</span><input class="inp" id="imA" list="imLista" placeholder="Nombre"><datalist id="imLista">${nomina().map(n=>`<option value="${esc(n)}">`).join("")}</datalist></label>
       <button class="btn pri full" id="imPrestar">Registrar préstamo</button>` : `<p class="nota">Primero agrega tus implementos al inventario.</p>`}</div>
       <div class="card"><h2>Sin devolver (${pend.length})</h2>${pend.length ? pend.sort((a,b)=>a.t-b.t).map(p=>{ const i = inv.find(x=>x.id === p.item) || {nom:"(borrado)"}, dias = -diasHasta(p.fecha);
         return `<div class="cal-fila"><div class="cal-t"><b>${p.cant} ${esc(i.nom)}</b> · ${esc(p.a)}${p.curso ? " (" + nombreCurso(p.curso) + ")" : ""}<br><small class="${dias > 2 ? "sa-est venc" : ""}">${dias === 0 ? "Hoy" : "Hace " + dias + " día" + (dias===1?"":"s")}</small></div><button class="btn sec" data-dev="${p.id}" style="min-height:40px">Devuelto</button></div>`; }).join("") : `<p class="nota">Todo devuelto ✓</p>`}</div>
       <div class="card"><h2>Inventario</h2>${inv.map(i=>`<div class="cal-fila"><div class="cal-t"><b>${esc(i.nom)}</b><br><small>${i.cant} en total · ${fuera(i.id)} prestados</small></div><input class="inp im-cant" type="number" aria-label="Cantidad total de ${esc(i.nom)}" data-cant="${i.id}" value="${i.cant}" min="0"><button class="btn-ico" data-b="${i.id}" aria-label="Quitar">✕</button></div>`).join("")}
-      <div class="fila2" style="margin-top:10px"><input class="inp" id="imNom" placeholder="${EJ("Ej: Balones de fútbol", "Ej: Proyector")}"><input class="inp" type="number" id="imNC" placeholder="Cantidad" min="1"></div>
+      <div class="fila2" style="margin-top:10px"><input class="inp" id="imNom" placeholder="${EJ("Ej: Conos", "Ej: Proyector")}"><input class="inp" type="number" id="imNC" placeholder="Cantidad" min="1"></div>
       <button class="btn sec full" id="imMas" style="margin-top:8px">＋ Agregar al inventario</button></div>`;
     if($("#imPrestar")) $("#imPrestar").onclick = ()=>{ const a = v_("imA"); if(!a){ toast("Indica a quién se le presta"); return; }
       pres.push({id:"pr" + uid(), t:Date.now(), item:v_("imI"), cant:Math.max(1, +v_("imC")||1), a, curso:v_("imCu"), fecha:hoyISO(), dev:""}); guardarKit(); toast("Préstamo registrado ✓"); pintar(); };
@@ -7303,8 +7302,8 @@ HERR.bitacora = (c)=>{
     const lista = todas.filter(x=> x.fecha.startsWith(mes) && x.curso === K.curso);
     c.innerHTML = cursosHTML() + `<div class="card"><h2>Registrar clase</h2>
       <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="biF" value="${bo.fecha}"></label><label class="campo"><span>OA</span><input class="inp" id="biOA" value="${esc(bo.oa)}" placeholder="Ej: OA 1"></label></div>
-      <label class="campo"><span>Objetivo o actividad</span><input class="inp" id="biObj" value="${esc(bo.obj)}" placeholder="${EJ("Ej: Circuito de habilidades motrices", "Ej: Lectura compartida y preguntas en parejas")}"></label>
-      <label class="campo"><span>Comentario (opcional)</span><input class="inp" id="biN" value="${esc(bo.nota)}" placeholder="Ej: buena participación; repetir estación 3"></label>
+      <label class="campo"><span>Objetivo o actividad</span><input class="inp" id="biObj" value="${esc(bo.obj)}" placeholder="${EJ("Ej: Circuito motriz", "Ej: Lectura compartida")}"></label>
+      <label class="campo"><span>Comentario (opcional)</span><input class="inp" id="biN" value="${esc(bo.nota)}" placeholder="Ej: repetir la estación 3"></label>
       <div class="fila2"><button class="btn sec" id="biCam">📷 Foto</button><button class="btn sec" id="biGal">🖼️ Galería</button></div>
       <input type="file" id="biInCam" accept="image/*" capture="environment" style="display:none"><input type="file" id="biInGal" accept="image/*" multiple style="display:none">
       ${nuevas.length ? `<div class="tf-fotos">${nuevas.map((u,i)=>`<div class="tf-f"><img src="${u}" alt=""><button data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}
@@ -7345,7 +7344,7 @@ HERR.acto = (c)=> panelRedaccion(c, {tit:"Nuevo libreto", archivo:"Instrucción 
   doc:()=>({titulo:"Libreto · " + (v_("acTema") || v_("acTipo")), asig:""}),
   campos:()=>`<label class="campo"><span>Tipo de acto</span><select class="inp" id="acTipo"><option>Acto cívico semanal</option><option>Efeméride</option><option>Día de la Actividad Física</option><option>Aniversario del colegio</option><option>Fiestas Patrias</option><option>Día del Profesor</option><option>Día del Alumno</option><option>Licenciatura</option><option>Otro</option></select></label>
     <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acFe" value="${hoyISO()}"></label><label class="campo"><span>Duración</span><select class="inp" id="acDur"><option>15 minutos</option><option selected>20 minutos</option><option>30 minutos</option><option>45 minutos</option></select></label></div>
-    <label class="campo"><span>Tema o efeméride</span><input class="inp" id="acTema" placeholder="Ej: Día Mundial de la Actividad Física"></label>
+    <label class="campo"><span>Tema o efeméride</span><input class="inp" id="acTema" placeholder="Ej: Fiestas Patrias"></label>
     <label class="campo"><span>Números del programa (uno por línea, opcional)</span><textarea class="inp" id="acNum" placeholder="Ej:&#10;Himno Nacional&#10;Baile del 4° básico&#10;Premiación del campeonato"></textarea></label>
     <label class="campo"><span>Presentadores (opcional)</span><input class="inp" id="acPres" placeholder="Ej: dos estudiantes del 8° básico"></label>`,
   prompt:()=>{ const tema = v_("acTema"), tipo = v_("acTipo");
@@ -7361,18 +7360,22 @@ HERR.exportar = (c)=>{
     const al = nomina(), pruebas = kitLista("corrector").filter(p=>p.curso === K.curso && Object.keys(p.res||{}).length);
     const fuentes = pruebas.map(p=>({id:p.id, nom:p.nom, val:(n)=>{ const r = p.res[n]; if(!r) return null; let no = notaR(p, r); if(no == null) return null; return no; }, nota:true}))
       .concat([{id:"decimas", nom:"Décimas sin usar", val:(n)=> decimas(n) || null, nota:false}, {id:"asis", nom:"Asistencia %", val:(n)=>{ const r = pctAsistencia(n); return r ? r.pct : null; }, nota:false}]);
-    function decimas(n){ return sumaDec(decLibres(K.curso, n)); } const T = tarjetaDecimas(pintar);
+    function decimas(n){ return sumaDec(decLibres(K.curso, n)); }
     const cols = fuentes.filter(f=>sel.has(f.id)), fmt = (v, f)=> v == null ? "" : f.id === "asis" ? String(v).replace(".",",") : fmt1(v);
     c.innerHTML = cursosHTML() + `<div class="card"><h2>¿Qué columnas?</h2><div class="opcs">${fuentes.map(f=>`<label><input type="checkbox" data-f="${f.id}" ${sel.has(f.id)?"checked":""}> ${esc(f.nota ? "Nota: " + f.nom : f.nom)}</label>`).join("")}</div>
       ${pruebas.length ? "" : `<p class="nota">Las notas salen de las pruebas del Corrector con cámara.</p>`}</div>
       <div class="card" style="overflow-x:auto"><table class="t-res t-exp"><tr><th>N°</th><th>Estudiante</th>${cols.map(f=>`<th>${esc(f.nom.length > 24 ? f.nom.slice(0,23) + "…" : f.nom)}</th>`).join("")}</tr>${al.map((n,i)=>`<tr><td>${i+1}</td><td>${esc(n)}</td>${cols.map(f=>`<td>${fmt(f.val(n), f)}</td>`).join("")}</tr>`).join("")}</table></div>
       <div class="fila2"><button class="btn pri" id="exCop">📋 Copiar tabla</button><button class="btn sec" id="exCsv">⬇️ Excel</button></div>
-      <p class="nota">“Copiar tabla” se pega directo en Excel, Google Sheets o la planilla del libro digital.</p>${T.html}`;
-    activarCursos(pintar); T.activar(c);
+      <p class="nota">“Copiar tabla” se pega directo en Excel, Google Sheets o la planilla del libro digital. Para sumar décimas a una prueba usa <a href="#" id="exDec">Registro de décimas</a>.</p>`;
+    activarCursos(pintar); $("#exDec").onclick = (e)=>{ e.preventDefault(); abrirHerramienta("decimas"); };
     c.querySelectorAll("[data-f]").forEach(i=> i.onchange = ()=>{ i.checked ? sel.add(i.dataset.f) : sel.delete(i.dataset.f); LS.set("exportarSel", Array.from(sel)); pintar(); });
     const filas = (sep)=> [["N°","Estudiante"].concat(cols.map(f=>f.nom))].concat(al.map((n,i)=>[String(i+1), n].concat(cols.map(f=>fmt(f.val(n), f))))).map(r=>r.join(sep)).join("\n");
     $("#exCop").onclick = async ()=> toast(await copiar(filas("\t")) ? "Tabla copiada: pégala en la planilla ✓" : "No se pudo copiar");
-    $("#exCsv").onclick = ()=> entregarArchivo(new Blob(["\ufeff" + filas(";")], {type:"text/csv"}), `Notas ${nombreCurso(K.curso)}.csv`);
+    $("#exCsv").onclick = async ()=>{ const nom = `Notas ${nombreCurso(K.curso)}`; cargando(true, "Armando el Excel…", "");
+      try{ await cargarScript("../lib/xlsx-0.18.5.js"); const H = XLSX.utils.aoa_to_sheet([["N°","Estudiante"].concat(cols.map(f=> f.nom))].concat(al.map((n,i)=> [i+1, n].concat(cols.map(f=>{ const v = f.val(n), x = v == null || v === "" ? "" : Math.round(v * 10) / 10; return x; })))));
+        H["!cols"] = [{wch:5},{wch:38}].concat(cols.map(f=> ({wch:Math.max(10, Math.min(30, f.nom.length + 2))}))); const B = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(B, H, nombreCurso(K.curso)); cargando(false);
+        entregarArchivo(new Blob([XLSX.write(B, {type:"array", bookType:"xlsx"})], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}), nom + ".xlsx"); }
+      catch(e){ cargando(false); entregarArchivo(new Blob(["\ufeff" + filas(";")], {type:"text/csv"}), nom + ".csv"); } };
   };
   pintar();
 };
@@ -7472,7 +7475,7 @@ function pintarCobertura(c){
         ${logroP != null ? `<div style="--c:${logroP < 60 ? "#c2410c" : "#1e8a5f"}"><b>${logroP}%</b>logro promedio</div>` : ""}</div></div>
 ` : ""}</div>
       ${oas.length ? `<div class="chips cob-fil">${[["","Todos " + oas.length],["pend","Pendientes " + cuenta.pend],["trab","Trabajados " + cuenta.trab],["eval","Evaluados " + cuenta.eval]].map(([k,t])=>`<button data-fil="${k}" class="${B.fil===k?"on":""}">${t}</button>`).join("")}</div>
-        <button class="btn ${modoV ? "pri" : "sec"} full" id="cbVarios" style="margin-bottom:12px">${modoV ? "✓ Listo, salir de elegir varios" : "☑︎ Elegir varios OA para un mismo material"}</button>
+        <button class="btn ${modoV ? "pri" : "sec"} full" id="cbVarios" style="margin-bottom:12px">${modoV ? "✓ Listo, salir de elegir varios" : "Elegir varios OA"}</button>
         ${ejes.map(e=>`<div class="card cob-eje">${e ? `<h2>${esc(e)}</h2>` : ""}${vis.filter(o=> (o.e||"") === e).map(fila).join("")}</div>`).join("") || `<p class="nota" style="text-align:center">No hay OA en este filtro.</p>`}
         <button class="btn pri full" id="cbPdf">🖨️ Informe de cobertura</button>
         ${modoV ? `<div class="cob-barra ${varios.size ? "on" : ""}"><b>${varios.size} OA elegido${varios.size===1?"":"s"}${varios.size ? ": " + oas.filter(o=> varios.has(o.c)).map(o=> o.c.replace("OA ","")).join(", ") : ""}</b><div><button data-vac="ficha">${ico("file-text")} Guía</button><button data-vac="prueba">${ico("clipboard-check")} Prueba</button><button data-vac="instrumento">${ico("grid-3x3")} Instrumento</button><button data-vac="actividad">${ico("lightbulb")} Actividad</button></div></div>` : ""}
@@ -8060,7 +8063,7 @@ function respuestaBanco(x){
 }
 const TIPOS_IA_BANCO = {seleccion:"Selección múltiple", vf:"Verdadero o falso", completar:"Completar", abierta:"Desarrollo"};
 HERR.banco = (c)=>{
-  const B = Object.assign({asig:ASIG_INI(), curso:"6° básico", oa:"", n:10, tipos:["seleccion","vf","completar","abierta"], hab:"", estT:"", est:""}, LS.get("bancoB", {}));
+  const B = Object.assign({asig:ASIG_INI(), curso:nombreCurso(K.curso), oa:"", n:10, tipos:["seleccion","vf","completar","abierta"], hab:"", estT:"", est:""}, LS.get("bancoB", {}));
   const F = {asig:"", curso:"", oa:"", tipo:"", q:""}, sel = new Map();
   let pest = "crear", recien = new Set();
   const guardarB = ()=> LS.set("bancoB", {asig:B.asig, curso:B.curso, oa:B.oa, n:B.n, tipos:B.tipos, hab:B.hab, estT:B.estT, est:B.est});
@@ -8080,10 +8083,10 @@ HERR.banco = (c)=>{
     $("#bcCuerpo").innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Elige el curso y el OA del programa oficial. Se crean preguntas con su respuesta correcta y una explicación de por qué es la correcta, para que sepas qué deben haber aprendido los estudiantes.</p>
       <div class="fila2"><label class="campo"><span>Asignatura</span><select class="inp" id="bkA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       <label class="campo"><span>Curso</span><select class="inp" id="bkC">${CURSOS.slice(0,8).map(x=>`<option ${x===B.curso?"selected":""}>${x}</option>`).join("")}</select></label></div>
-      <label class="campo"><span>Objetivo de aprendizaje (OA)</span><select class="inp" id="bkO"><option value="">— Elegir OA (${oas.length} en ${esc(B.curso)}) —</option>${oas.map(o=>{ const k = ya(o); return `<option value="${esc(o.c)}" ${o.c===B.oa?"selected":""}>${esc(o.c)}${k ? ` (${k} en tu banco)` : ""}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`; }).join("")}</select></label>
+      <label class="campo"><span>Objetivo de aprendizaje (OA)</span><select class="inp" id="bkO"><option value="">— Elegir OA (${oas.length}) —</option>${oas.map(o=>{ const k = ya(o); return `<option value="${esc(o.c)}" ${o.c===B.oa?"selected":""}>${esc(o.c)}${k ? ` (${k} en tu banco)` : ""}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`; }).join("")}</select></label>
       ${oas.length ? "" : sinProgHTML(B.asig, B.curso)}${oa ? `<div class="bc-oatxt"><b>${esc(oa.c)}</b> ${esc(oa.t)}${(oa.i||[]).length ? `<details><summary>Indicadores del programa (${oa.i.length})</summary><ul>${oa.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</div>` : ""}
       <div class="campo"><span>Habilidad que evalúan (como el SIMCE)</span><div class="chips bc-habs">${[""].concat(habsLista(B.asig)).map(h=>`<button type="button" data-bh="${esc(h)}" class="${h===B.hab?"on":""}">${h ? esc(h) : "Mezcladas"}</button>`).join("")}</div></div>
-      <details class="bc-est" ${B.est ? "open" : ""}><summary>📖 Texto o estímulo (opcional)<small>${B.est ? "✓ " + esc(B.estT || "con texto") : "las preguntas se basan en él"}</small></summary>
+      <details class="bc-est" ${B.est ? "open" : ""}><summary>Texto o estímulo (opcional)<small>${B.est ? "✓ " + esc(B.estT || "con texto") : "las preguntas se basan en él"}</small></summary>
         <label class="campo" style="margin-top:8px"><span>Título</span><input class="inp" id="bkET" value="${esc(B.estT)}" placeholder="Ej: La carta"></label>
         <label class="campo"><span>Texto, situación o datos</span><textarea class="inp" id="bkE" rows="6" placeholder="Pega aquí un cuento, una noticia, una tabla o una situación. Las preguntas se harán sobre este texto.">${esc(B.est)}</textarea></label>
         <button class="btn sec full" id="bkEIA" type="button">✨ Que la IA escriba un texto breve para el OA</button></details>
@@ -8166,7 +8169,7 @@ Responde SOLO con JSON con esta forma:
     $("#bcCuerpo").innerHTML = `<div class="card">
       <div class="fila2">${sopt("bcA","Asignatura",ASIGNATURAS,F.asig,(a)=>`${a} (${cuenta("asig",a)})`)}${sopt("bcC","Curso",CURSOS.slice(0,8),F.curso,(x)=>`${x} (${cuenta("curso",x)})`)}</div>
       <div class="fila2">${sopt("bcO","OA",oasOpc,F.oa)}${sopt("bcT","Tipo",Object.keys(TIPO_BANCO).filter(t=>todos.some(x=>x.tipo===t)),F.tipo,(t)=>TIPO_BANCO[t])}</div>
-      <input class="inp" type="search" id="bcQ" placeholder="Buscar palabra…" value="${esc(F.q)}"></div>
+      <input class="inp" type="search" id="bcQ" placeholder="Buscar" value="${esc(F.q)}"></div>
       <div class="bc-acc"><span>${lista.length} pregunta${lista.length===1?"":"s"}</span>${lista.length ? `<button class="btn sec" id="bcTodas">${lista.every(x=>sel.has(x.key)) ? "Quitar todas" : "Elegir todas"}</button>` : ""}</div>
       <div id="bcLista">${lista.map(x=>`<div class="bc-it ${sel.has(x.key)?"on":""} ${recien.has(x.key)?"nueva":""}" data-it="${esc(x.key)}"><input type="checkbox" data-k="${esc(x.key)}" ${sel.has(x.key)?"checked":""} aria-label="Elegir pregunta"><span>
           <small class="bc-tipo">${TIPO_BANCO[x.tipo]}</small>${x.oas.length ? `<small class="bc-oa">${esc(x.oas.join(", "))}</small>` : ""}${x.dato && x.dato.hab ? `<small class="bc-hab">${esc(x.dato.hab)}</small>` : ""}${recien.has(x.key) ? `<small class="bc-nueva">Nueva</small>` : ""}
@@ -8259,7 +8262,7 @@ function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justific
 const maxIns = (r)=>{ const T = tipoIns(r); return r.crit.length * T.pts[0]; };
 HERR.rubrica = (c)=>{
   let r = null; // instrumento en edición
-  const B = Object.assign({asig:ASIG_INI(), curso:"6° básico", oa:"", oas:[], tarea:"", tipo:"rubrica", n:4}, LS.get("insB", {}), {ind:new Set(), act:new Set()});
+  const B = Object.assign({asig:ASIG_INI(), curso:nombreCurso(K.curso), oa:"", oas:[], tarea:"", tipo:"rubrica", n:4}, LS.get("insB", {}), {ind:new Set(), act:new Set()});
   if(!(B.oas||[]).length && B.oa) B.oas = [B.oa];
   const guardarB = ()=> LS.set("insB", {asig:B.asig, curso:B.curso, tipo:B.tipo, n:B.n, oas:B.oas});
   const lista = ()=> kitLista("rubricas");
@@ -8280,7 +8283,7 @@ HERR.rubrica = (c)=>{
       <div class="campo"><span>OA que evalúa (puedes elegir varios)</span>${oasCur.length ? "" : sinProgHTML(B.asig, B.curso)}${oaChipsHTML(oasCur, B.oas, "ruO")}</div>
       ${oa ? `${inds.length ? `<div class="campo"><span>Indicadores a evaluar (se transforman en ${T.desc ? "criterios" : "ítems del instrumento"})</span><div class="oa-inds">${inds.map((x,k)=>`<label class="oa-ind ${B.ind.has(x)?"on":""} ${k >= oa.i.length ? "propio" : ""}"><input type="checkbox" data-ri="${k}" ${B.ind.has(x)?"checked":""}><span>${esc(x)}${k >= oa.i.length ? `<em>Propio</em>` : ""}</span></label>`).join("")}</div></div>` : `<p class="nota">Este OA no trae indicadores en el programa cargado; se crearán desde el OA.</p>`}` : ""}
       ${acts.length ? `<details class="ins-act" ${B.act.size ? "open" : ""}><summary>Actitudes del programa${B.act.size ? ` (${B.act.size} elegida${B.act.size===1?"":"s"})` : ""}</summary><p class="nota" style="margin:4px 0 6px">Las actitudes elegidas se evalúan con indicadores actitudinales observables, además de los de contenido.</p><div class="oa-inds">${acts.map((o,k)=>`<label class="oa-ind act ${B.act.has(o.c)?"on":""}"><input type="checkbox" data-ac="${k}" ${B.act.has(o.c)?"checked":""}><span><b>${esc(o.c.replace("OAA ","Actitud "))}</b> ${esc(o.t)}</span></label>`).join("")}</div></details>` : ""}
-      <label class="campo"><span>¿Qué van a hacer o entregar?</span><input class="inp" id="ruT" value="${esc(B.tarea)}" placeholder="Ej: presentación de una coreografía grupal"></label>
+      <label class="campo"><span>¿Qué van a hacer o entregar?</span><input class="inp" id="ruT" value="${esc(B.tarea)}" placeholder="Ej: una coreografía grupal"></label>
       ${T.cant.length > 1 ? `<label class="campo"><span>${T.desc ? "Cantidad de criterios" : "Cantidad de ítems"}</span><select class="inp" id="ruN">${T.cant.map(x=>`<option ${x===B.n?"selected":""}>${x}</option>`).join("")}</select></label>` : ""}
       <button class="btn pri full" id="ruIr" style="background:${T.c}">✨ Crear ${T.nom.toLowerCase()}</button></div>
       <div id="ruEd"></div>
@@ -8922,7 +8925,7 @@ HERR.promocion = (c)=>{
       <div class="pm-kpis"><button data-f="riesgo" class="${soloRiesgo?"on":""}"><b>${cuenta("riesgo")}</b>en riesgo</button><div><b>${cuenta("ok")}</b>sin riesgo</div><div><b>${cuenta("sd")}</b>faltan datos</div></div>
       <div class="card pm-lista">${L.map(e=>{ const p = planDe(K.curso, e.nom);
         return `<button class="pm-fila" data-al="${esc(e.nom)}"><span class="pm-dot ${e.estado.k}"></span><span class="pm-n"><b>${esc(e.nom)}</b><small>${e.asis != null ? `Asist. ${fmt1(e.asis)}%` : "Asist. —"} · ${e.prom != null ? `Prom. ${fmt1(e.prom)}` : "Prom. —"}${e.rep.length ? ` · ${e.rep.length} bajo 4,0` : ""}${p ? " · 📋 con plan" : ""}</small></span>${ico("chevron-right","flecha")}</button>`; }).join("") || `<p class="nota">Nadie en riesgo con los datos actuales.</p>`}</div>
-      ${cuenta("riesgo") ? `<button class="btn pri full" id="pmInf">🖨️ Informe del curso para el consejo (PDF)</button>` : ""}`;
+      ${cuenta("riesgo") ? `<button class="btn pri full" id="pmInf">🖨️ Informe para el consejo</button>` : ""}`;
     activarCursos(()=>{ sel = null; pintar(); });
     c.querySelector("[data-f]").onclick = ()=>{ soloRiesgo = !soloRiesgo; pintar(); };
     c.querySelectorAll(".pm-fila").forEach(b=> b.onclick = ()=>{ sel = b.dataset.al; pintar(); window.scrollTo({top:0}); });
@@ -9052,14 +9055,14 @@ HERR.apoyos = (c)=>{
       <div class="card"><details class="aj-det" ${(a.objetivos||[]).length ? "open" : ""}><summary>PACI: adecuaciones en los objetivos</summary>
         <div class="campo" style="margin-top:8px"><span>Criterios</span>${chipsHTML("apObj", OBJ_AP, a.objetivos)}</div>
         <div class="campo"><span>Asignaturas</span>${chipsHTML("apAsig", ASIGNATURAS, a.asigs)}</div>
-        <label class="campo"><span>OA que se adecúan</span><input class="inp apc" data-k="oa" value="${esc(a.oa)}" placeholder="Ej: EF OA 1 y OA 6; Matemática OA 3"></label>
+        <label class="campo"><span>OA que se adecúan</span><input class="inp apc" data-k="oa" value="${esc(a.oa)}" placeholder="Ej: EF OA 1 y OA 6"></label>
         <label class="campo"><span>Cómo se adecúan</span><textarea class="inp apc" data-k="descObj" placeholder="Ej: lanzar a un blanco más amplio y a menor distancia; problemas con números hasta 100">${esc(a.descObj)}</textarea></label>
         <label class="campo"><span>Fortalezas del estudiante</span><textarea class="inp apc" data-k="fort" style="min-height:60px">${esc(a.fort)}</textarea></label>
         <label class="campo"><span>Necesidades de apoyo y contexto</span><textarea class="inp apc" data-k="nec" style="min-height:60px">${esc(a.nec)}</textarea></label>
         <label class="campo"><span>Estrategias</span><textarea class="inp apc" data-k="estr" placeholder="Cómo se trabajará en clases">${esc(a.estr)}</textarea></label>
         <button class="btn sec full" id="apIA" type="button" style="margin-bottom:10px">✨ Proponer estrategias</button>
         <div class="fila2"><label class="campo"><span>Desde</span><input class="inp apc" data-k="desde" type="date" value="${esc(a.desde)}"></label><label class="campo"><span>Hasta</span><input class="inp apc" data-k="hasta" type="date" value="${esc(a.hasta)}"></label></div>
-        <label class="campo"><span>Responsables</span><input class="inp apc" data-k="resp" value="${esc(a.resp)}" placeholder="Ej: docente de asignatura y educadora diferencial"></label>
+        <label class="campo"><span>Responsables</span><input class="inp apc" data-k="resp" value="${esc(a.resp)}" placeholder="Ej: profesor y educadora"></label>
         <label class="campo"><span>Recursos</span><input class="inp apc" data-k="recursos" value="${esc(a.recursos)}"></label>
         <label class="campo"><span>Seguimiento</span><textarea class="inp apc" data-k="seg" style="min-height:60px" placeholder="Fechas de revisión y avances">${esc(a.seg)}</textarea></label>
         <label class="campo"><span>Evaluación y resultados</span><textarea class="inp apc" data-k="result" style="min-height:60px">${esc(a.result)}</textarea></label>
@@ -9233,7 +9236,7 @@ HERR.reflexion = (c)=>{
     c.innerHTML = `<div class="card"><h2>${edit && edit.id ? "Editar reflexión" : "Nueva reflexión"}</h2>
       <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="rfF" value="${e.fecha}"></label>
       <label class="campo"><span>Curso</span><select class="inp" id="rfC">${CURSOS_K.map(([id])=>`<option value="${id}" ${id===e.curso?"selected":""}>${nombreCurso(id)}</option>`).join("")}</select></label></div>
-      <label class="campo"><span>Clase u OA</span><input class="inp" id="rfCl" value="${esc(e.clase)}" placeholder="Ej: OA 1 · lanzamientos con precisión"></label>
+      <label class="campo"><span>Clase u OA</span><input class="inp" id="rfCl" value="${esc(e.clase)}" placeholder="Ej: OA 1, lanzamientos"></label>
       ${PREG_REF.map(([k, t, ph])=>`<label class="campo"><span>${t}</span><textarea class="inp" id="rf_${k}" style="min-height:60px" placeholder="${esc(ph)}">${esc(e[k])}</textarea></label>`).join("")}
       <details class="aj-det" ${(e.est||[]).length ? "open" : ""}><summary>Estándares del MBE que toca</summary>${MBE.map(([l, n, ests])=>`<div class="campo" style="margin-top:8px"><span>${l} · ${n}</span>${chipsHTML("rfE" + l, ests, e.est||[])}</div>`).join("")}</details>
       <button class="btn sec full" id="rfIA" type="button" style="margin-top:10px">✨ Redactar reflexión</button>
@@ -9294,7 +9297,7 @@ const CLAVES_H = {presenta:"powerpoint ppt pptx diapositivas laminas presentacio
 /* Los botones que empiezan con un emoji pasan a llevar su ícono dibujado */
 const EMOJI_ICO = {"🎯":"target","🖼️":"image","✨":"sparkles","✏️":"pencil","📷":"camera","💬":"message-square","⬇️":"download","👁️":"eye","👁":"eye","🖨️":"printer","📋":"copy","📤":"share","▶️":"play","⏸":"pause","↺":"rotate-ccw",
   "🔀":"shuffle","🔤":"arrow-down-a-z","🧩":"puzzle","📺":"monitor","🎡":"ferris-wheel","🏁":"flag","🏅":"award","➕":"plus","↻":"refresh-cw","👀":"eye","💻":"monitor","🔑":"key","🙈":"eye-off",
-  "🗑":"trash-2","⧉":"copy","🏆":"trophy","⏳":"hourglass","⏱️":"timer","🔁":"repeat","‹":"chevron-left","✕":"x","+":"plus","📄":"file-text"};
+  "🗑":"trash-2","⧉":"copy","🏆":"trophy","⏳":"hourglass","⏱️":"timer","🔁":"repeat","‹":"chevron-left","✕":"x","🔊":"volume-2","+":"plus","📄":"file-text"};
 const EMOJI_RE = new RegExp("^\\s*(" + Object.keys(EMOJI_ICO).sort((a,b)=>b.length-a.length).map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")\\uFE0F?\\s*");
 function iconizar(raiz){
   (raiz.querySelectorAll ? raiz : document).querySelectorAll("button, .card h2, #qRevelar, #qSig").forEach(b=>{
@@ -9323,7 +9326,7 @@ async function revisarVersion(){
     const r = await fetch("version.json", {cache:"no-store"}); if(!r.ok) return; // archivo mínimo: no gasta datos
     const v = (await r.json()).v;
     if(v && v !== VERSION_APP && !$("#avisoVersion")){
-      document.body.insertAdjacentHTML("beforeend", `<div id="avisoVersion" style="position:fixed; left:12px; right:12px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:75; background:#0f3a52; color:#fff; border-radius:16px; padding:12px 14px; display:flex; align-items:center; gap:10px; box-shadow:0 6px 20px rgba(0,0,0,.25)"><span style="flex:1; font-size:14.5px"><b>Hay una versión nueva</b><br><span style="opacity:.8">Versión ${esc(m[1])}</span></span><button class="btn oro" id="btnActualizar" style="min-height:44px; padding:8px 14px">${ico("refresh-cw")}Actualizar</button></div>`);
+      document.body.insertAdjacentHTML("beforeend", `<div id="avisoVersion" style="position:fixed; left:12px; right:12px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:75; background:#0f3a52; color:#fff; border-radius:16px; padding:12px 14px; display:flex; align-items:center; gap:10px; box-shadow:0 6px 20px rgba(0,0,0,.25)"><span style="flex:1; font-size:14.5px"><b>Hay una versión nueva</b><br><span style="opacity:.8">Versión ${esc(v)}</span></span><button class="btn oro" id="btnActualizar" style="min-height:44px; padding:8px 14px">${ico("refresh-cw")}Actualizar</button></div>`);
       $("#btnActualizar").onclick = async ()=>{
         try{ const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(x=>x.update())); }catch(e){}
         location.reload();
@@ -9335,6 +9338,6 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="clases.js?v=3.6.0"></script>
+<script src="clases.js?v=3.7.0"></script>
 </body>
 </html>
