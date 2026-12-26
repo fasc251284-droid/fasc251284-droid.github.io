@@ -107,13 +107,13 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 .btn.sec:not(.t-ia):not(.t-nav):not(.peligro):not(.t-wa){background:var(--suave)!important; border-color:color-mix(in oklab,var(--sec) 60%,#fff)!important}
 .seg{background:var(--campo)!important} .seg button:not(.on){color:var(--sec2)!important}
 #v-crear textarea.inp{min-height:104px}
-/* ORDEN: todo grupo de opciones va en columnas iguales; si sobra una, ocupa la fila completa */
+/* ORDEN: todas las opciones de un grupo miden lo mismo y van en las mismas columnas; la que sobra queda en su columna, nunca se estira */
 .chips,.chips.sel,.lc-mom .chips.sel,#lcFichas{display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px!important; align-items:stretch}
 .chips.prop-ch,.chips.grilla3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chips button,#lcFichas button{width:100%!important; min-width:0; min-height:48px!important; border-radius:14px!important; white-space:normal; line-height:1.2; font-weight:700!important; overflow-wrap:normal; word-break:normal; hyphens:none}
 .chips:not(.sel) button{justify-content:center; text-align:center; padding:8px 10px!important}
 .chips:not(.sel) button:not(.on){background:var(--campo)!important; color:var(--sec2)!important; border:1.5px solid color-mix(in oklab,var(--sec) 45%,#fff)!important}
-.chips:not(.grilla3):not(.prop-ch):not(.ca4) > button:last-child:nth-child(odd){grid-column:1 / -1}
+.chips:not(.sel):not(.ca4):has(> button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 .fila2:not(:has(.campo)):not(:has(.inp)){align-items:stretch!important}
 .ventana .btn{line-height:1.2}
 /* título largo de una ficha: máximo dos líneas */
@@ -125,7 +125,6 @@ html{background:#fff!important} body{min-height:100vh; min-height:100dvh; box-si
 .tipos button{background:var(--campo)!important; border-color:color-mix(in oklab,var(--sec) 45%,#fff)!important; color:var(--sec2)!important; font-weight:700!important; min-height:52px!important}
 .tipos button .ic{color:var(--sec)!important}
 .tipos button.on{background:var(--sec)!important; border-color:var(--sec)!important; color:#fff!important; box-shadow:none!important} .tipos button.on .ic{color:#fff!important}
-.tipos button:last-child:nth-child(odd),#plantillas .pl:last-child:nth-child(odd){grid-column:1 / -1}
 .chips.ca4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
 .chips.ca4 button{font-size:14px!important; padding:6px 2px!important}
 .ca-vista{background:#fff; border:1.5px solid color-mix(in oklab,var(--sec) 40%,#fff); border-radius:14px; padding:8px; overflow:hidden}
@@ -243,7 +242,7 @@ html{scroll-padding-top:calc(var(--alto-top,96px) + 10px)}
 .mp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important; max-width:none; padding:0 4px} .mp-eq{min-width:0; padding-block:calc(18px*var(--z,1))} .mp-n{overflow-wrap:break-word; font-size:calc(clamp(18px,3vw,36px)*var(--z,1))} .mp-p{font-size:calc(clamp(60px,14vw,190px)*var(--z,1))} .mp-b button{min-width:0; flex:1 1 0; max-width:90px}
 @media (min-width:700px){ .mp-grid{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))!important} }
 .mp-eq{container-type:inline-size} .mp-p{font-size:min(calc(clamp(60px,14vw,190px)*var(--z,1)),46cqw)}
-.q-centro{padding-inline:10px} .q-ops .q-op:last-child:nth-child(odd){grid-column:1/-1} .quiz.revelado .q-op.ok{transform:none!important; outline-offset:-1px}
+.q-centro{padding-inline:10px} .quiz.revelado .q-op.ok{transform:none!important; outline-offset:-1px}
 @media (max-width:640px){ .q-eqs{display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible!important} .q-eq{text-align:center; padding-inline:4px; font-size:12.5px; overflow:hidden; text-overflow:ellipsis}
   .quiz.revelado .q-marcar{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%} .q-marcar>span{grid-column:1/-1; text-align:center} .q-tm{min-width:0; overflow-wrap:anywhere} }
 @media (max-height:540px){ .q-fin .podio>div{min-height:64px!important} .q-fin h2{font-size:26px!important; margin:0 0 6px!important} }
