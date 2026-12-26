@@ -515,6 +515,9 @@ body:not(.editando) .hoja .sec[data-si]{cursor:pointer}
 .rf-dom button.on{border-color:var(--azul); background:var(--azul-claro)}
 .rf-dom b{display:block; color:var(--marino)} .rf-dom small{color:var(--soft)}
 .rf-dom i{display:block; height:5px; background:#eef2f5; border-radius:3px; margin:5px 0 3px; overflow:hidden} .rf-dom i i{background:var(--azul); margin:0; height:100%}
+.velo#vAyuda{z-index:210}
+.enl-priv{background:none; border:0; padding:8px 0; font:inherit; font-weight:700; color:var(--azul, #1f7fb0); text-decoration:underline; cursor:pointer}
+.ay-s{margin:0 0 12px; font-size:15px; line-height:1.5} .ay-s b{display:block; color:var(--marino); margin-bottom:2px}
 .aj-det > summary{cursor:pointer; font-weight:800; color:var(--marino); font-size:15px; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:30px}
 .aj-det > summary::-webkit-details-marker{display:none}
 .aj-det > summary::after{content:"›"; font-size:22px; color:var(--soft); transition:transform .15s; line-height:1}
@@ -1178,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.13.0">
+<link rel="stylesheet" href="tema.css?v=3.14.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1341,7 +1344,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
   <section class="vista" id="v-tool"><div id="toolBody"></div></section>
 
   <section class="vista" id="v-ajustes">
-    <div class="card" id="ajAyuda"><h2>Ayuda</h2><p class="nota" style="margin:0 0 10px">En cada pantalla, el botón ? de arriba explica cómo se usa.</p><div class="fila2"><button class="btn pri" type="button" data-ay="inicio">Primeros pasos</button><button class="btn sec" type="button" data-ay="">Ver todo</button></div></div>
+    <div class="card" id="ajAyuda"><h2>Ayuda</h2><p class="nota" style="margin:0 0 10px">En cada pantalla, el botón ? de arriba explica cómo se usa.</p><div class="fila2"><button class="btn pri" type="button" data-ay="inicio">Primeros pasos</button><button class="btn sec" type="button" data-ay="">Ver todo</button></div><button class="btn sec full" type="button" data-ay="privacidad" style="margin-top:8px">Privacidad y datos de estudiantes</button></div>
     <div class="card"><h2>Mi perfil</h2>
       <label class="campo"><span>Nombre y apellido</span><input class="inp" id="pfNom" autocomplete="name"></label>
       <label class="campo"><span>En los documentos dice</span><select class="inp" id="pfTrato"><option>Profesor</option><option>Profesora</option></select></label>
@@ -1538,13 +1541,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.13.0"></script>
-<script src="omr.js?v=3.13.0"></script>
-<script src="simcemat.js?v=3.13.0"></script>
-<script src="imagenes.js?v=3.13.0"></script>
+<script src="caligrafia.js?v=3.14.0"></script>
+<script src="omr.js?v=3.14.0"></script>
+<script src="simcemat.js?v=3.14.0"></script>
+<script src="imagenes.js?v=3.14.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.13.0";
+const VERSION_APP = "3.14.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2495,7 +2498,30 @@ ${ESQUEMA}`;
 const espera = (ms)=> new Promise(r=> setTimeout(r, ms));
 const aLaVista = ()=> new Promise(r=>{ const ok = ()=> !document.hidden && navigator.onLine; if(ok()){ r(); return; }
   const v = ()=>{ if(!ok()) return; document.removeEventListener("visibilitychange", v); window.removeEventListener("online", v); r(); }; document.addEventListener("visibilitychange", v); window.addEventListener("online", v); });
-async function llamarGemini(texto, foto, opts){
+/* Los nombres de estudiantes no salen del equipo: se cambian por un código ([[E1]]) antes de enviar el texto y se reponen en la respuesta.
+   Se reconoce a quien esté en alguna lista (dos palabras seguidas de su nombre) y a quien venga en opts.nombres. Con opts.nombres (anotación, entrevista, informe…) también basta el nombre solo de alguien del curso. Las fotos van tal cual. */
+function conCodigos(texto, extra){
+  const nor = (x)=> x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), nexo = /^(de|del|la|las|los|y)$/, partes = (n)=> String(n||"").split(/[^\p{L}]+/u).map(nor).filter(w=> w.length > 1 && !nexo.test(w));
+  const P = [], por = new Map(), yaN = new Set(); const suma = (n, sola)=>{ const k = nor(String(n||"").trim()); if(!k || yaN.has(k)) return; yaN.add(k); const w = partes(n); if(!w.length || (w.length < 2 && !sola)) return;
+    const x = {w:new Set(w), esta:!!sola}; P.push(x); w.forEach(q=>{ if(!por.has(q)) por.set(q, []); por.get(q).push(x); }); };
+  (extra||[]).forEach(n=> suma(n, true)); CURSOS_K.forEach(([id])=> nomina(id).forEach(n=> suma(n, !!extra && id === K.curso)));
+  if(!P.length) return {t:texto, repone:(r)=> r};
+  const fuera = []; [/Juan Pablo (Segundo|II)/gi].concat(nombreProf() ? [new RegExp(nombreProf().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")] : []).forEach(re=>{ for(const m of texto.matchAll(re)) fuera.push([m.index, m.index + m[0].length]); });
+  const T = []; for(const m of texto.matchAll(/\p{L}+/gu)){ const a = m.index, b = a + m[0].length; T.push({a, b, k:nor(m[0]), may:/^\p{Lu}/u.test(m[0]), no:fuera.some(f=> a >= f[0] && b <= f[1])}); }
+  const junto = (i, j)=> /^[ \t]+$/.test(texto.slice(T[i].b, T[j].a)), sig = (i)=>{ let j = i + 1; while(T[j] && nexo.test(T[j].k) && junto(j - 1, j)) j++; return T[j] && junto(j - 1, j) ? j : -1; }, de = (i)=> T[i].no || !T[i].may ? [] : por.get(T[i].k) || [];
+  T.forEach((x, i)=>{ const j = sig(i); if(j > 0 && de(i).length && T[i].k !== T[j].k) de(i).forEach(p=>{ if(de(j).includes(p)) p.esta = true; }); });
+  const cod = new Map(), rep = {}; let o = "", fin = 0, n = 0;
+  for(let i = 0; i < T.length; i++){ const L = de(i).filter(p=> p.esta); if(!L.length) continue;
+    let mejor = null, u = i; L.forEach(p=>{ let f = i, j; while((j = sig(f)) > 0 && de(j).includes(p)) f = j; if(!mejor || f > u){ mejor = p; u = f; } });
+    if(!mejor.n){ mejor.n = ++n; mejor.v = 0; } const s = texto.slice(T[i].a, T[u].b), k = mejor.n + "|" + s;
+    if(!cod.has(k)){ const c = "E" + mejor.n + (mejor.v++ ? "." + mejor.v : ""); cod.set(k, c); rep[c] = s === s.toUpperCase() ? s.toLowerCase().replace(/\p{L}+/gu, (w)=> nexo.test(w) ? w : w[0].toUpperCase() + w.slice(1)) : s; }
+    o += texto.slice(fin, T[i].a) + "[[" + cod.get(k) + "]]"; fin = T[u].b; i = u; }
+  if(!n) return {t:texto, repone:(r)=> r};
+  return {t:o + texto.slice(fin) + "\n\nLos códigos como [[E1]] reemplazan nombres de personas. Cópialos tal cual, con sus corchetes, donde vaya el nombre, y no inventes nombres. Si no se sabe si es hombre o mujer, usa una redacción que sirva para ambos.",
+    repone:(r)=> String(r).replace(/\[{1,2}\s*(E\d+)(\.\d+)?\s*\]{1,2}/g, (m, a, b)=> rep[a + (b||"")] || rep[a] || "estudiante")};
+}
+async function llamarGemini(texto, foto, opts){ const c = conCodigos(texto, opts && opts.nombres); return c.repone(await llamarGemini0(c.t, foto, opts)); }
+async function llamarGemini0(texto, foto, opts){
   if(!navigator.onLine){ avisoRed(); throw new Error(SIN_RED); }
   let salio = false; const v = ()=>{ if(document.hidden) salio = true; }; document.addEventListener("visibilitychange", v);
   const intento = ()=> llamarGemini_(texto, foto, opts).then(t=>({t}), e=>({e}));
@@ -3915,7 +3941,8 @@ function bienvenida(){
     <label class="campo"><span>Tu nombre y apellido</span><input class="inp" id="bvNom" autocomplete="name" placeholder="Ej: María González"></label>
     <label class="campo"><span>En tus documentos dirá</span><select class="inp" id="bvTrato"><option value="">Elige</option><option>Profesor</option><option>Profesora</option></select></label>
     <label class="campo"><span>Tu asignatura principal</span><select class="inp" id="bvAsig"><option value="">Elige tu asignatura</option>${OPC_ASIG().map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>
-    <button class="btn pri full" id="bvOk">Empezar</button><p class="nota" style="margin:10px 0 0">Todo queda guardado en este teléfono. Lo puedes cambiar después en Ajustes.</p></div>`;
+    <button class="btn pri full" id="bvOk">Empezar</button><p class="nota" style="margin:10px 0 0">Todo queda guardado en este equipo y lo puedes cambiar en Ajustes. Al usar la IA, lo que escribas se envía a Google. <button type="button" class="enl-priv" data-ay="privacidad">Cómo se cuidan los datos</button></p></div>`;
+  d.addEventListener("click", e=> e.target.closest("[data-ay]") && verAyuda("privacidad"));
   document.body.appendChild(d);
   $("#bvOk").onclick = ()=>{ const v = $("#bvNom").value.trim(); if(!v){ toast("Escribe tu nombre"); $("#bvNom").focus(); return; } if(!$("#bvTrato").value){ toast("Elige Profesor o Profesora"); $("#bvTrato").focus(); return; } if(!$("#bvAsig").value){ toast("Elige tu asignatura"); $("#bvAsig").focus(); return; }
     ajustes.enc4 = `${$("#bvTrato").value}: ${v}.`; ajustes.asig = $("#bvAsig").value; ajustes.perfilOk = true; LS.set("ajustes", ajustes);
@@ -5395,7 +5422,7 @@ function panelRedaccion(c, cfg){
       const p = cfg.prompt(); if(!p) return;
       if(ajustes.clave){
         cargando(true, "Redactando…", "");
-        try{ const t = await llamarGemini(p, null, {json:false}); $("#rdOut").style.display = "block"; $("#rdTxt").value = cfg.final ? cfg.final(t.trim()) : t.trim(); $("#rdOut").scrollIntoView({behavior:"smooth"}); }
+        try{ const t = await llamarGemini(p, null, {json:false, nombres:[v_("rdAl")]}); $("#rdOut").style.display = "block"; $("#rdTxt").value = cfg.final ? cfg.final(t.trim()) : t.trim(); $("#rdOut").scrollIntoView({behavior:"smooth"}); }
         catch(e){ toast(e.message, 4200); } finally{ cargando(false); }
       } else {
         const txt = p + "\n\nEntrega solo el texto final, listo para copiar, sin comentarios antes ni después.";
@@ -6851,7 +6878,7 @@ Acuerdos: ${d.acuerdos || "(no se registraron)"}
 Formato: un párrafo "Desarrollo:" (objetivo, en tercera persona, sin juicios ni diagnósticos, 50 a 110 palabras) y luego "Acuerdos:" como lista con guiones. No inventes nada que no esté en los apuntes. Español de Chile formal. Entrega solo el texto.`;
       if(!ajustes.clave){ $("#enActa").value = `Desarrollo: ${d.notas}\n\nAcuerdos:\n${(d.acuerdos||"").split(/\n|;/).map(x=>x.trim()).filter(Boolean).map(x=>"- " + x).join("\n")}`; toast("Sin clave de Gemini: se armó el acta con tus apuntes. Puedes editarla.", 4500); return; }
       cargando(true, "Redactando el acta…", "");
-      try{ $("#enActa").value = (await llamarGemini(p, null, {json:false})).trim(); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
+      try{ $("#enActa").value = (await llamarGemini(p, null, {json:false, nombres:[d.al, d.apod]})).trim(); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
     };
     $("#enLimpiar").onclick = ()=>{ edit = null; pintar(); };
     $("#enG").onclick = ()=>{ const d = leer(); if(!d.al && !d.notas){ toast("Elige el estudiante y escribe lo conversado"); return; }
@@ -7242,7 +7269,7 @@ HERR.accidente = (c)=>{
       if(!ajustes.clave){ pedirClave(); return; }
       cargando(true, "Redactando…", "");
       try{ $("#acDesc").value = (await llamarGemini(`Redacta en 50 a 90 palabras el relato formal de un accidente escolar para un registro del colegio (Chile). Tercera persona, objetivo, solo hechos observables, sin culpas ni diagnósticos médicos, sin inventar datos.
-Estudiante: ${d.al || "el estudiante"} (${nombreCurso(K.curso)}). Fecha y hora: ${fISO(d.fecha)} ${d.hora}. Lugar: ${d.lugar}. Actividad: ${d.act}. Lo que pasó: ${d.desc}. Lesión observada: ${d.les}. Atención entregada: ${d.at}. Entrega solo el texto.`, null, {json:false, temp:0.3})).trim(); }
+Estudiante: ${d.al || "el estudiante"} (${nombreCurso(K.curso)}). Fecha y hora: ${fISO(d.fecha)} ${d.hora}. Lugar: ${d.lugar}. Actividad: ${d.act}. Lo que pasó: ${d.desc}. Lesión observada: ${d.les}. Atención entregada: ${d.at}. Entrega solo el texto.`, null, {json:false, temp:0.3, nombres:[d.al]})).trim(); }
       catch(err){ toast(err.message, 4500); } finally{ cargando(false); } };
     $("#acLimpiar").onclick = ()=>{ edit = null; pintar(); };
     $("#acG").onclick = ()=>{ const d = leer(); if(!d.al || !d.desc){ toast("Indica el estudiante y qué pasó"); return; } d.t = Date.now();
@@ -9429,10 +9456,10 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.13.0"></script>
-<script src="clases.js?v=3.13.0"></script>
-<script src="fotos.js?v=3.13.0"></script>
-<script src="anual.js?v=3.13.0"></script>
-<script src="ayuda.js?v=3.13.0"></script>
+<script src="laminas.js?v=3.14.0"></script>
+<script src="clases.js?v=3.14.0"></script>
+<script src="fotos.js?v=3.14.0"></script>
+<script src="anual.js?v=3.14.0"></script>
+<script src="ayuda.js?v=3.14.0"></script>
 </body>
 </html>
