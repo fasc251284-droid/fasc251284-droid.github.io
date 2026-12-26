@@ -405,7 +405,8 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
   nav.tabs button::before, nav.tabs button::after{content:none!important}
   body > main{max-width:none!important; width:auto; margin:0 0 0 var(--lado)!important; padding:14px max(28px, calc((100vw - var(--lado) - 1240px)/2)) 40px!important}
   nav.tabs button svg{padding:0; width:24px; height:24px} nav.tabs button.on svg{background:none; color:inherit}
-  .top{padding-left:24px; padding-right:24px} .mover{left:var(--lado)}}
+  .top{padding-left:24px; padding-right:24px} .mover{left:var(--lado)}
+  @media (max-width:1240px){ :root{--lado:168px} }}
 </style>
 </head>
 <body>
@@ -588,7 +589,7 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
 </nav>
 
 <script>
-const VERSION_APP = "3.6.0";
+const VERSION_APP = "3.6.1";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
