@@ -92,6 +92,13 @@ input.inp[type=range]{height:auto; min-height:0; border:0; padding:0}
 .aviso{background:var(--oro-claro); border-radius:12px; padding:10px 12px; font-size:13.5px; line-height:1.4; margin-bottom:12px}
 .aviso.ok{background:var(--ok-claro)}
 .crear-pie{padding-top:4px}
+@media (max-width:899px){ .crear-pie{position:sticky; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:6; margin:0 -12px; padding:16px 12px 12px; background:linear-gradient(180deg, rgba(235,245,252,0), #ebf5fc 16px)} }
+#txtTema{min-height:104px; font-size:17px; line-height:1.4} .pide-et{display:block; margin:14px 0 7px; font-size:15px}
+.tipos button:last-child:nth-child(odd){grid-column:1/-1}
+.pide-ok{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px} .pide-ok span{padding:5px 11px; border-radius:99px; background:#dcf3e6; color:#14563a; font-size:13.5px; font-weight:700} .pide-ok i{flex:0 0 100%; font-style:normal; font-size:13.5px; color:var(--soft)}
+.pide-ej{display:grid; grid-template-columns:1fr; gap:7px; margin-top:10px} .pide-ej button{min-height:44px; padding:8px 13px; border:1.5px dashed #b6cfe0; border-radius:12px; background:#fff; color:#24485f; font:inherit; font-size:14.5px; text-align:left; line-height:1.3; cursor:pointer}
+@media (min-width:900px){ .pide-ej{grid-template-columns:1fr 1fr} }
+.dl-msg{margin:0 0 8px; padding:9px 13px; border-radius:14px 14px 4px 14px; background:#e4f0f8; font-size:14.5px; line-height:1.4} .dl-sug{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 10px} .dl-sug button{min-height:44px; border:1.5px solid #b6cfe0; border-radius:12px; background:#fff; color:#1b4a66; font:inherit; font-size:14.5px; font-weight:700; cursor:pointer}
 
 /* Barra inferior */
 .nav{position:fixed; left:0; right:0; bottom:0; z-index:30; background:rgba(255,255,255,.97); backdrop-filter:blur(10px);
@@ -1164,7 +1171,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.4.0">
+<link rel="stylesheet" href="tema.css?v=3.5.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1203,7 +1210,10 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
   <!-- CREAR -->
   <section class="vista on" id="v-crear">
     <div class="card">
-      <h2><span class="tit-ic" style="--c:#1f7fb0"><svg class="ic"><use href="#i-sparkles"/></svg></span>¿Cómo quieres partir?</h2>
+      <h2><span class="tit-ic" style="--c:#1f7fb0"><svg class="ic"><use href="#i-sparkles"/></svg></span><span id="temaEt">¿Qué necesitas?</span></h2>
+      <textarea class="inp" id="txtTema" aria-label="¿Qué necesitas?" rows="3"></textarea>
+      <div id="pideZona" aria-live="polite"></div>
+      <b class="pide-et">Crear a partir de</b>
       <div class="seg" id="segOrigen">
         <button data-v="cero" class="on">✏️ Desde cero</button>
         <button data-v="foto">📷 Foto</button>
@@ -1255,15 +1265,12 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
     </div>
 
     <div class="card">
-      <h2><span class="tit-ic" style="--c:#1e8a5f"><svg class="ic"><use href="#i-pencil"/></svg></span>Describe lo que quieres</h2>
+      <h2><span class="tit-ic" style="--c:#1e8a5f"><svg class="ic"><use href="#i-pencil"/></svg></span>Curso y objetivos</h2>
       <div class="fila2">
         <label class="campo"><span>Asignatura</span><select class="inp" id="selAsig"></select></label>
         <label class="campo"><span>Curso</span><select class="inp" id="selCurso"></select></label>
       </div>
       <div id="oaZona" class="oa-zona"></div>
-      <label class="campo"><span id="temaEt">Tema o idea</span>
-        <textarea class="inp" id="txtTema" placeholder="Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física."></textarea>
-      </label>
       <div class="campo obj-campo"><span>Objetivo de la clase <em>(opcional)</em></span>
         <textarea class="inp" id="txtObjetivo" rows="2" placeholder="Ej: Ejecutar pases y recepciones de balón en juegos reducidos, respetando las reglas y a los compañeros."></textarea>
         <div class="obj-pie"><small>Si lo dejas vacío, la app lo redacta con habilidad, conocimiento y actitud.</small><button class="btn sec" id="btnObjIA" type="button">✨ Proponer</button></div></div>
@@ -1518,12 +1525,12 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.4.0"></script>
-<script src="omr.js?v=3.4.0"></script>
-<script src="simcemat.js?v=3.4.0"></script>
+<script src="caligrafia.js?v=3.5.0"></script>
+<script src="omr.js?v=3.5.0"></script>
+<script src="simcemat.js?v=3.5.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.4.0";
+const VERSION_APP = "3.5.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1764,12 +1771,62 @@ const PH_TEMA = "Ej: Hábitos de vida saludable. Que identifiquen alimentos salu
 function pintarTema(){
   const con = (st.oas||[]).length > 0, t = $("#txtTema");
   const matOk = (planMat({asig:$("#selAsig").value, curso:$("#selCurso").value, plantilla:st.plantilla, origen:st.origen, simce:!!st.simce, tipos:CON_TIPOS.includes(st.plantilla) ? st.tipos : [], oas:[], tema:""})||{}).solo;
-  $("#temaEt").innerHTML = con || matOk ? `Tema o idea <small class="opc">(opcional)</small>` : "Tema o idea";
+  $("#temaEt").innerHTML = "¿Qué necesitas?" + (con || matOk || st.origen !== "cero" ? ` <small class="opc">(opcional)</small>` : "");
   const a = $("#selAsig").value, ef = a === "Educación Física y Salud", o = $("#txtObjetivo");
-  t.placeholder = con ? (ef ? "Ej: usar el circuito del gimnasio, solo pulso en reposo y después del ejercicio, textos cortos." : "Ej: relacionarlo con la vida en el campo, textos cortos.") : ef ? PH_TEMA : "Ej: " + ({"Lenguaje y Comunicación":"La noticia. Que reconozcan sus partes y distingan hechos de opiniones.","Matemática":"Fracciones. Que las representen y las comparen con dibujos.","Ciencias Naturales":"El ciclo del agua. Que expliquen sus etapas.","Historia, Geografía y Cs. Sociales":"Los pueblos originarios. Que comparen su forma de vida.","Inglés":"My family. Que nombren a los integrantes de la familia en inglés.","Artes Visuales":"El color. Que mezclen primarios y creen un paisaje.","Música":"El pulso y el ritmo. Que los reconozcan en canciones chilenas.","Tecnología":"Reciclaje. Que planifiquen y construyan un objeto útil.","Orientación":"Resolver conflictos. Que propongan acuerdos por medio del diálogo.","Religión":"La amistad en las parábolas. Que la relacionen con su vida."}[a] || "Describe el tema y qué quieres que logren.");
-  if(!con && matOk) t.placeholder = "Ej: geometría, o fracciones con problemas de compras. Si lo dejas vacío, la prueba incluye todos los ejes.";
+  t.placeholder = st.origen === "doc" ? "Qué quieres hacer con el documento. Ej: una prueba con los contenidos de la segunda parte." : st.origen === "foto" ? "Qué quieres cambiar o mejorar. Ej: hazla más entretenida y agrega una sopa de letras." : con ? "Ej: relacionarlo con la vida en el campo, textos cortos." : "Escríbelo como lo dirías. Ej: " + (ef ? "guía de hábitos saludables para 5°, con 10 preguntas" : ({"Lenguaje y Comunicación":"comprensión lectora sobre una noticia para 4°, con 8 preguntas","Matemática":"prueba de fracciones para 4°, con 20 preguntas y dibujos"}[a] || "guía del ciclo del agua para 5°, con verdadero o falso")) + ".";
+  if(!con && matOk) t.placeholder = "Ej: geometría, o fracciones con problemas de compras. Si lo dejas vacío, la prueba incluye todos los ejes."; pintarPide();
   if(o) o.placeholder = "Ej: " + (EJ_OBJ[a] || EJ_OBJ["Lenguaje y Comunicación"]);
 }
+/* ---------- «¿Qué necesitas?»: lee lo escrito y llena el mismo formulario, sin gastar IA ---------- */
+const ORDINAL = ["primero","segundo","tercero","cuarto","quinto","sexto","septimo","octavo"];
+const PIDE_ASIG = [["Educación Física y Salud", /educacion fisica|\bed\.? ?fisica|\befi\b|deporte|futbol|balonmano|basquetbol|condicion fisica|motric/], ["Lenguaje y Comunicación", /lenguaje|comprension lectora|ortografi|gramatic|\bsustantivo|\badjetivo|\bverbos?\b|\bcuentos?\b|\bfabulas?\b|\bnoticias?\b|\bpoemas?\b|leyenda|sinonimo|antonimo|\bafiche/], ["Matemática", /matematic|fraccion|multiplica|\bdivision|\bsumas?\b|\brestas?\b|geometri|perimetr|ecuacion|porcentaj|decimales|triangul|\bangulos?\b|pitagoras|algebra|volumen|probabilidad|tablas de multiplicar/], ["Ciencias Naturales", /ciencias naturales|fotosintesis|ciclo del agua|celula|ecosistema|cadena alimentaria|sistema solar|cuerpo humano|sistema digestivo|seres vivos|energia|estados de la materia|fuerza y movimiento/], ["Historia, Geografía y Cs. Sociales", /\bhistoria\b(?! de (un|una|la vida))|geografi|ciencias sociales|pueblos originarios|independencia|civilizacion|\bmapuche|conquista|colonia\b|\bcontinentes?\b|derechos del nino/], ["Inglés", /\bingles\b|vocabulary|present simple|verb to be/], ["Artes Visuales", /artes? visual|\bartes\b|pintura/], ["Música", /\bmusica|instrumentos musicales|ritmo musical/], ["Tecnología", /tecnologia/], ["Orientación", /\borientacion\b|bullying|convivencia escolar|autoestima|emociones/], ["Religión", /\breligion/]];
+const PIDE_PL = [["sopa", /sopa de letras/], ["diagnostica", /diagnostic/], ["ensayo", /\bensayo|\bsimce\b/], ["organizador", /organizador|mapa conceptual|linea de tiempo|cuadro comparativo/], ["evaluacion", /\bpruebas?\b|\bevaluacion\b(?! (docente|formativa de))|\bcontrol\b|\bexamen\b/], ["lectura", /comprension lectora|\blectura\b/], ["guia", /\bguias?\b/], ["ficha", /\bfichas?\b|hoja de trabajo|\btarea\b|\brepaso\b|ejercicios|actividades para/]];
+const PIDE_TIPOS = [["seleccion", /alternativas|seleccion multiple/], ["vf", /verdadero (o|y) falso|\bv\s?[\/y]\s?f\b/], ["desarrollo", /desarrollo|preguntas abiertas/], ["completar", /\bcompletar\b/], ["unir", /pareados/], ["comprension", /comprension lectora/]];
+/* Lo que se hace en una herramienta: el botón la abre */
+const PIDE_H1 = [["caligrafia", /caligrafi/], ["calculos", /calculos? mental/], ["rubrica", /rubrica|lista de cotejo|escala de apreciacion|autoevaluacion|coevaluacion/], ["leccionario", /leccionario|libro de clases/], ["planmes", /planificacion|planificar/], ["diplomas", /diploma/], ["autorizaciones", /autorizacion/], ["apoyos", /\bpaci\b|plan de adecuacion/], ["corrector", /corregir (la |una |las )?prueba/]];
+const PIDE_H2 = [["comunicacion", /comunicacion (a|para)|mensaje (a|para)|aviso (a|para)/], ["entrevistas", /entrevista (con|a) (el |la |los |un )?apoderad/], ["acto", /libreto|acto civico/], ["informe", /informe al hogar/], ["juegos", /pausas? activas?|60 minutos/], ["reloj", /temporizador|cronometro/], ["grupos", /(formar|hacer|armar) grupos/], ["ruleta", /\bruleta/], ["documento", /^\s*(?:por favor\s+)?(?:(?:escrib|redact)\w*\s+(?!sobre\b)\w|(?:(?:haz|hac|cre|necesit|quier)\w*\s+)?(?:un |una |el |la )?(?:cartas?|discurso|oficio|solicitud|correo|acta|protocolo|reglamento|bases (?:de|del|para)|informe|proyecto (?:de|del|para))\b)/]];
+function entenderPedido(t){
+  const x = planoT(t).replace(/[“”"«»]/g, " "), o = {}; if(x.trim().length < 3) return o; let m;
+  const med = /\b([1-4])\s*(?:°|º|ro|do|to|er)?\s*medio\b/.exec(x) || /\b(primero|segundo|tercero|cuarto) medio\b/.exec(x);
+  if(med) o.curso = (isNaN(+med[1]) ? ORDINAL.indexOf(med[1]) + 1 : +med[1]) + "° medio";
+  else if((m = /\b([1-8])\s*(?:°|º|ro|do|er|to|mo|vo)(?![a-z0-9])|\b([1-8])\s*basico/.exec(x))) o.curso = (m[1] || m[2]) + "° básico";
+  else if((m = new RegExp("\\b(" + ORDINAL.join("|") + ")\\s+basico|(?:para|de|en|del?) (?:el |los de |un )?(" + ORDINAL.slice(2).join("|") + ")\\b").exec(x))) o.curso = (ORDINAL.indexOf(m[1] || m[2]) + 1) + "° básico";
+  m = PIDE_H1.find(([, r_])=> r_.test(x)); if(m) o.herr = m[0]; const pl = /\bsimce\b/.test(x) ? ["ensayo"] : /sopa de letras/.test(x) ? ["sopa"] : /diagnostic/.test(x) && !/guia|ficha/.test(x) ? ["diagnostica"] : PIDE_PL.map(([k, r_])=> [k, x.search(r_)]).filter(z=> z[1] >= 0).sort((a, b)=> a[1] - b[1])[0];
+  const doc = PIDE_H2.find(([k, r_])=> k === "documento" && r_.test(x)); if(!o.herr && doc && !(pl && pl[1] < 40)) o.herr = "documento";
+  if(!o.herr && pl){ o.pl = pl[0]; if(/\brepaso\b/.test(x) && o.pl === "ficha") o.pp = "repaso"; if(/\btarea\b|para la casa/.test(x) && o.pl === "ficha") o.pp = "tarea"; if(/simce/.test(x)) o.simce = true; }
+  else if(!o.herr){ m = PIDE_H2.find(([, r_])=> r_.test(x)); if(m) o.herr = m[0]; }
+  m = PIDE_ASIG.find(([a])=> x.includes(planoT(a))) || PIDE_ASIG.find(([, r_])=> r_.test(x)); if(m) o.asig = m[0];
+  if((m = /\b(\d{1,2})\s+(?:preguntas|ejercicios|items|actividades|problemas)/.exec(x)) && +m[1] >= 3 && +m[1] <= 40) o.n = +m[1];
+  if((m = /\b(15|30|45|90) ?min/.exec(x))) o.tiempo = m[1] + " min";
+  if(o.pl){ const T = PIDE_TIPOS.filter(([, r_])=> r_.test(x)).map(z=> z[0]); if(T.length && CON_TIPOS.includes(o.pl)) o.tipos = T; }
+  if(/diferenciad|tres niveles|3 niveles|tres versiones|3 versiones/.test(x)) o.niv = NIVELES.map(n=> n.id);
+  const oa = [...x.matchAll(/\boa\s*0?(\d{1,2})\b/g)].map(z=> +z[1]); if(oa.length) o.oa = [...new Set(oa)];
+  return o; }
+const PIDE = {ant:{}, res:{}};
+/* Solo toca un campo cuando lo escrito sobre ese campo cambió: así se respeta lo que el profesor elige a mano */
+async function aplicarPedido(){
+  const o = st.origen === "cero" || st.origen === "foto" || st.origen === "doc" ? ($("#txtTema").value === PIDE.fijo ? {} : entenderPedido($("#txtTema").value)) : {}, A = PIDE.ant, nuevo = (k)=> o[k] !== undefined && JSON.stringify(o[k]) !== JSON.stringify(A[k]); PIDE.res = o; let re = false;
+  if(nuevo("asig") && ASIGNATURAS.includes(o.asig)){ $("#selAsig").value = o.asig; re = true; }
+  if(nuevo("curso") && CURSOS.includes(o.curso)){ $("#selCurso").value = o.curso; re = true; }
+  if(re){ $("#selCurso").dispatchEvent(new Event("change")); }
+  if(nuevo("pl")){ const antes = st.plantilla; st.plantilla = o.pl; if(esEval(o.pl) && !esEval(antes)) st.simce = true; }
+  if(nuevo("pp")) st.proposito = o.pp; if(nuevo("simce")) st.simce = true; if(nuevo("tipos")) st.tipos = o.tipos.slice(); else if(A.tipos && !o.tipos) st.tipos = [];
+  if(nuevo("tiempo")) $("#selTiempo").value = o.tiempo; if(nuevo("niv")){ st.niveles = o.niv.slice(); pintarNiveles(); }
+  const c = $("#selCant"), ex = c.querySelector("[data-ex]"); if(o.n && o.n !== A.n){ const q = ex || document.createElement("option"); q.dataset.ex = "1"; q.value = "n" + o.n; q.textContent = o.n + " preguntas"; if(!ex) c.appendChild(q); c.value = q.value; } else if(!o.n && A.n && ex){ const era = c.value === ex.value; ex.remove(); if(era) c.value = "normal"; }
+  PIDE.ant = JSON.parse(JSON.stringify(o));
+  if(re || nuevo("pl") || JSON.stringify(o) !== PIDE.jj){ pintarPlantillas(); if(nuevo("pl") && st.plantilla === "diagnostica") cargarDiagnostico(); }
+  PIDE.jj = JSON.stringify(o); 
+  if(o.oa && JSON.stringify([o.oa, o.asig, o.curso]) !== PIDE.oaA){ PIDE.oaA = JSON.stringify([o.oa, o.asig, o.curso]); try{ const d = await curriculo($("#selAsig").value), L = ((d && d.niveles[nivelDeCurso($("#selCurso").value)])||{}).oas || [], si = L.filter(q=> o.oa.includes(numOA(q.c))); if(si.length){ st.oas = si.map(q=> ({c:q.c, e:q.e, t:q.t, total:(q.i||[]).length, propios:0, elegidos:false, i:(q.i||[]).slice(0,10)})); pintarOAZona(); } }catch(e){} }
+  pintarPide(); }
+const nomHerr = (id)=> (MOMENTOS.flatMap(m=> m.h).find(h=> h[0] === id) || [,, ""])[2];
+function pintarPide(){
+  const z = $("#pideZona"); if(!z || !z.isConnected) return; const o = PIDE.res || {}, vacio = !$("#txtTema").value.trim(), b = $("#btnCrear"), pl = PLANTILLAS.find(p=> p.id === st.plantilla);
+  if(vacio){ const a = $("#selAsig").value, n = parseInt($("#selCurso").value, 10) || 4, E = a === "Matemática" ? [`Prueba de geometría para ${n}° con 20 preguntas`, "Carta a los apoderados por la reunión de marzo"] : a === "Educación Física y Salud" ? [`Guía de vida activa para ${n}° con 10 preguntas`, "Proyecto de corrida familiar del colegio"] : [`Guía de ${a.split(",")[0].toLowerCase()} para ${n}° con verdadero o falso`, "Carta a los apoderados por la reunión de marzo"];
+    z.innerHTML = st.origen === "cero" ? `<div class="pide-ej">${E.map(e=> `<button type="button">${esc(e)}</button>`).join("")}</div>` : ""; z.querySelectorAll("button").forEach(q=> q.onclick = ()=>{ $("#txtTema").value = q.textContent; aplicarPedido(); }); }
+  else if(o.herr) z.innerHTML = `<div class="pide-ok"><i>${o.herr === "documento" ? "Es un documento. La app lo escribe y después le pides cambios." : `Esto se hace en «${esc(nomHerr(o.herr))}».`}</i></div>`;
+  else { const L = [o.pl && pl && pl.nom, o.asig, o.curso, o.n && o.n + " preguntas", ...(o.tipos||[]).map(t=> TIPOS_ITEM.find(q=> q.id === t).nom), o.tiempo, o.niv && "3 versiones", ...(o.oa||[]).map(n=> "OA " + n)].filter(Boolean); z.innerHTML = L.length ? `<div class="pide-ok"><i>Entendí esto. Puedes cambiarlo más abajo:</i>${L.map(t=> `<span>${esc(t)}</span>`).join("")}</div>` : ""; }
+  const txt = o.herr && !vacio ? (o.herr === "documento" ? "Escribir documento" : "Abrir " + nomHerr(o.herr)) : "Crear " + ({evaluacion:"prueba", ensayo:"ensayo", guia:"guía", lectura:"comprensión lectora", diagnostica:"evaluación diagnóstica", pendiente:"prueba", organizador:"organizador", sopa:"sopa de letras", registro:"registro"}[st.plantilla] || "ficha"); if(b.dataset.t !== txt){ b.dataset.t = txt; b.innerHTML = `${ico("sparkles")} ${esc(txt)}`; } }
+$("#txtTema").addEventListener("input", ()=>{ clearTimeout(PIDE.id); PIDE.id = setTimeout(aplicarPedido, 350); });
 function pintarOAZona(){
   const z = $("#oaZona"), asig = $("#selAsig").value, n = nivelDeCurso($("#selCurso").value);
   pintarTema();
@@ -1944,14 +2001,15 @@ const SIN_TICKET = ["evaluacion","ticket","ensayo","diagnostica","pendiente","or
    Según los OA o el tema, la app agrega ejercicios de simcemat.js (dibujo y respuesta calculados). La IA crea solo lo que falta. */
 const planoT = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const EJE_PAL = [[/^geometri/, /^Geometr/], [/^medici/, /^Medici|^Geometr/], [/^dato|^estadist/, /^Datos|^Probab/], [/^numer|^operaci/, /^Números/], [/^patron|^algebr|^funcion/, /^Patrones|^Álgebra/]];
-const PAL_GEN = /^(simce|ensayos?|pruebas?|matematicas?|repas\w*|general\w*|tod[oa]s?|ejes?|contenidos?|preguntas?|ejercicios?|dibujos?|imagen\w*|figuras?|problemas?|resolver|resolucion|tipo|estilo|basico|curso|para|sobre|como|unidad\w*|ano|final|semestr\w*|quiero|haz|crea|crear)$/;
+const PAL_GEN = /^(alternativas?|seleccion|multiple|verdader[oa]s?|fals[oa]s?|desarrollo|completar|pareados|minutos?|diferenciad\w*|nivel\w*|facil\w*|dificil\w*|necesito|hacer|hazme|creame|estudiantes|alumnos|ninos|primero|segundo|tercero|cuarto|quinto|sexto|septimo|octavo|nota|evaluacion|control|simce|ensayos?|pruebas?|matematicas?|repas\w*|general\w*|tod[oa]s?|ejes?|contenidos?|preguntas?|ejercicios?|dibujos?|imagen\w*|figuras?|problemas?|resolver|resolucion|tipo|estilo|basico|curso|para|sobre|como|unidad\w*|ano|final|semestr\w*|quiero|haz|crea|crear)$/;
 const N_MAT = {ensayo:{pocas:10, normal:20, muchas:30}, evaluacion:{pocas:8, normal:12, muchas:20}, pendiente:{pocas:8, normal:12, muchas:20}};
+const cantN = (c)=>{ const m = /^n(\d+)$/.exec(String(c||"")); return m ? Math.max(3, Math.min(40, +m[1])) : 0; };
 function planMat(cfg){
-  const nivel = +nivelDeCurso(cfg.curso), N = (N_MAT[cfg.plantilla]||{})[cfg.cant || "normal"], tipos = cfg.tipos || [];
+  const nivel = +nivelDeCurso(cfg.curso), N = N_MAT[cfg.plantilla] ? cantN(cfg.cant) || N_MAT[cfg.plantilla][cfg.cant || "normal"] : 0, tipos = cfg.tipos || [];
   if(!window.SIMAT || cfg.asig !== "Matemática" || !N || !SIMAT.niveles.includes(nivel) || (cfg.origen && cfg.origen !== "cero")) return null;
   const sim = cfg.simce || cfg.plantilla === "ensayo"; if(!sim && tipos.length && !tipos.includes("seleccion")) return null;
   const G = SIMAT.G.filter(g=> g.oa[nivel]), otros = tipos.some(t=> t !== "seleccion"), soloAlt = !otros && (sim || tipos.length === 1), cods = (cfg.oas||[]).map(o=> o.c);
-  const W0 = planoT(cfg.tema).split(/[^a-z0-9ñ]+/).filter(w=> w.length > 3 && !PAL_GEN.test(w)), W = W0.some(w=> /^dato|^estadist/.test(w)) ? W0.filter(w=> !/^probabil/.test(w)) : W0, deEje = W.filter(w=> EJE_PAL.some(([a])=> a.test(w)));
+  const W0 = planoT(cfg.tema).replace(/\bcon (?:dibujos?|imagenes|figuras?|graficos?)(?:\s*(?:,|y|e)\s*(?:dibujos?|imagenes|figuras?|graficos?))*/g, " ").replace(/\boa\s*\d+/g, " ").split(/[^a-z0-9ñ]+/).filter(w=> w.length > 3 && !PAL_GEN.test(w)), W = W0.some(w=> /^dato|^estadist/.test(w)) ? W0.filter(w=> !/^probabil/.test(w)) : W0, deEje = W.filter(w=> EJE_PAL.some(([a])=> a.test(w)));
   let L = cods.length ? G.filter(g=> cods.includes(g.oa[nivel])) : [], solo = false;
   if(cods.length) solo = soloAlt && !W.length && cods.every(c=> L.some(g=> g.oa[nivel] === c)) && N <= L.length * 3;
   else if(!W.length){ if(!soloAlt) return null; L = G; solo = true; }
@@ -2029,7 +2087,6 @@ $("#segOrigen").addEventListener("click", e=>{
   st.origen = b.dataset.v; $$("#segOrigen button").forEach(x=>x.classList.toggle("on", x===b));
   $("#fotoZona").style.display = st.origen === "foto" ? "block" : "none";
   $("#docZona").style.display = st.origen === "doc" ? "block" : "none"; pintarTema();
-  $("#txtTema").placeholder = st.origen === "doc" ? "Opcional: qué quieres hacer con el documento (ej: crea una prueba con los contenidos de la segunda parte)." : st.origen === "foto" ? "Opcional: qué quieres cambiar o mejorar de la ficha (ej: hazla más entretenida y agrega una sopa de letras)." : "Ej: Hábitos de vida saludable. Que identifiquen alimentos saludables y los beneficios de la actividad física.";
 });
 $("#btnFoto").onclick = () => $("#inpFoto").click();
 $("#inpFoto").onchange = async (e)=>{
@@ -2249,7 +2306,7 @@ function construirPrompt(cfg){
     if(id==="esperado") return '- "esperado": actividades exactamente al nivel del objetivo del curso.';
     return '- "ampliacion": mayor desafío: aplicación a situaciones nuevas, análisis, justificación y creación (pensamiento de orden superior).';
   }).join("\n");
-  const cant = {pocas:"entre 6 y 8 ítems en total", normal:"entre 10 y 14 ítems en total", muchas:"entre 16 y 22 ítems en total"}[cfg.cant], cantM = cfg.mat && !cfg.mat.solo ? `exactamente ${cfg.mat.faltan} ítems en total` : "";
+  const cant = {pocas:"entre 6 y 8 ítems en total", normal:"entre 10 y 14 ítems en total", muchas:"entre 16 y 22 ítems en total"}[cfg.cant] || `exactamente ${cantN(cfg.cant) || 12} ítems en total, contando todas las secciones`, cantM = cfg.mat && !cfg.mat.solo ? `exactamente ${cfg.mat.faltan} ítems en total` : "";
   let t = `Eres un docente chileno experto en ${cfg.asig} y en diseño de material didáctico.
 Crea una guía o ficha para estudiantes de ${cfg.curso} de ${cfg.asig}, alineada a las Bases Curriculares y Programas de Estudio del Mineduc (Chile).
 
@@ -3049,10 +3106,12 @@ function leerCfg(){
     nivelOA: st.plantilla === "diagnostica" && st.nivelOA ? st.nivelOA : undefined, letra: st.plantilla === "diagnostica" ? 1.15 : undefined, focoHab: st.focoHab || "", simce: st.plantilla === "ensayo" || (esEval(st.plantilla) && !!st.simce), proposito: st.plantilla === "ficha" ? (st.proposito || "clase") : "", verInd: true, objetivo: $("#txtObjetivo").value.trim(), conTicket: !SIN_TICKET.includes(st.plantilla) && conTicketDe(st.plantilla)};
 }
 $("#btnCrear").onclick = async ()=>{
+  clearTimeout(PIDE.id); await aplicarPedido();
+  if(PIDE.res.herr && $("#txtTema").value.trim() && st.origen === "cero"){ const h = PIDE.res.herr, t = $("#txtTema").value.trim(); if(h === "documento") DOCL.pedido = t; abrirHerramienta(h); return; }
   const cfg = leerCfg();
   if(cfg.origen === "foto" && !st.foto){ toast("Primero elige la foto de la ficha"); return; }
   if(cfg.origen === "doc"){ if(!st.doc || !st.doc.texto){ toast(st.doc ? "Primero toca «Leer estas páginas»" : "Primero elige el PDF o Word"); return; } cfg._doc = st.doc.texto; }
-  if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length && !(planMat(cfg)||{}).solo){ toast("Escribe el tema o elige un OA del programa"); $("#txtTema").focus(); return; }
+  if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length && !(planMat(cfg)||{}).solo){ toast("Escribe qué necesitas o elige un OA del programa"); $("#txtTema").focus(); return; }
   LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:cfg.niveles, tipos:st.tipos, simce:!!st.simce}); st.focoHab = "";
   await crearFicha(cfg);
 };
@@ -4314,7 +4373,7 @@ async function cargarPdfmake(){ await cargarScript(LIB.pdfmake); await cargarScr
 /* La letra del PDF no trae emojis: se quitan para que no salgan cuadritos */
 const sinEmoji = (t)=> String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, "");
 async function cabPDF(asig, derecha){
-  if(!asig) asig = ASIG_PROF();
+  if(asig === "-") asig = ""; else if(!asig) asig = ASIG_PROF();
   let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
   const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, ajustes.enc4, asig ? asig.replace(/\.$/,"") + "." : ""].filter(x=>String(x||"").trim());
   const cols = [];
@@ -4483,7 +4542,7 @@ const MOMENTOS = [
   {n:"04", et:"Curso y familias", ico:"🤝", tit:"Acompaña a tu curso", des:"Comunicaciones, entrevistas, autorizaciones y cuidado de los estudiantes.", h:[
     ["comunicacion","✉️","Comunicaciones"],["entrevistas","🤝","Entrevistas con apoderados"],["apoyos","🧩","Inclusión: PACI y apoyos"],["informe","🏠","Informe al hogar"],["autorizaciones","📝","Autorizaciones con colilla"],["anotacion","🖊️","Anotaciones"],["salud","❤️","Indicaciones médicas"],["accidente","🚑","Accidente escolar"]]},
   {n:"05", et:"Registros", ico:"🗂️", tit:"Registra y documenta", des:"Leccionario, bitácora, documentos, actos, diplomas e implementos.", h:[
-    ["leccionario","📒","Leccionario"],["bitacora","📷","Bitácora con fotos"],["reflexion","💭","Reflexión de mi clase (MBE)"],["transcribir","📷","Foto a documento"],["acto","📣","Libreto de actos"],["diplomas","🏅","Diplomas"],["implementos","📦","Préstamo de implementos"]]}
+    ["documento","📄","Documento a pedido"],["leccionario","📒","Leccionario"],["bitacora","📷","Bitácora con fotos"],["reflexion","💭","Reflexión de mi clase (MBE)"],["transcribir","📷","Foto a documento"],["acto","📣","Libreto de actos"],["diplomas","🏅","Diplomas"],["implementos","📦","Préstamo de implementos"]]}
 ];
 /* Lo que se hace en Crear no se repite en la lista de Herramientas; el buscador igual lo encuentra y dice dónde está */
 const EN_CREAR = {et:"Crear", h:[["sopa","","Sopa de letras"],["banco","","Banco de preguntas"]]};
@@ -5574,7 +5633,7 @@ async function wordPlanMes(p, prof){
 const clasesPlan = (cid, asig)=> kitLista("planmes").filter(p=> p.curso === cid && (!asig || p.asig === asig || mismoNombre(p.asig, asig) || planoTxt(p.asig).includes(planoTxt(asig)))).flatMap(p=> p.sem.flatMap(s=> s.clases.map((k, n)=> Object.assign({n:n + 1, plan:p}, k)))).filter(k=> k.o || k.d).sort((a, b)=> a.f.localeCompare(b.f) || a.n - b.n);
 /* Lleva una clase planificada a Crear, con curso, asignatura, OA y tema ya puestos */
 async function materialDePlan(p, k){
-  ir("crear"); $('#segOrigen [data-v="cero"]').click(); $("#selAsig").value = p.asig; $("#selCurso").value = nombreCurso(p.curso); st.oas = []; $("#txtTema").value = [k.o, k.d ? "En la clase: " + k.d : ""].filter(Boolean).join(" ");
+  ir("crear"); $('#segOrigen [data-v="cero"]').click(); $("#selAsig").value = p.asig; $("#selCurso").value = nombreCurso(p.curso); st.oas = []; $("#txtTema").value = [k.o, k.d ? "En la clase: " + k.d : ""].filter(Boolean).join(" "); PIDE.fijo = $("#txtTema").value; PIDE.ant = {}; PIDE.res = {};
   try{ const d = await curriculo(p.asig), nv = d && d.niveles[p.curso.slice(1)], q = (k.oa && k.oa.length ? k.oa : p.oas.map(o=> o.c)).slice(0, 2);
     if(nv) st.oas = nv.oas.filter(o=> q.includes(o.c)).map(o=>{ const mi = (o.i||[]).filter(t=> (k.inds || []).includes(t)); return {c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:mi.length > 0, i:mi.length ? mi : (o.i||[]).slice(0,10)}; }); }catch(e){}
   pintarOAZona(); window.scrollTo({top:0}); toast("Curso, OA y tema listos: elige qué material crear", 4000); }
@@ -6823,7 +6882,7 @@ const trozosNegrita = (t)=> String(t).split(/(\*\*[^*]+\*\*)/).filter(Boolean).m
 async function documentoPDF(titulo, asig, txt, nombre){
   const norm = (t)=> String(t||"").replace(/\*\*|^#+\s*/g, "").trim().toLowerCase(), L = String(txt||"").split("\n"), p = L.findIndex(x=> x.trim());
   if(titulo && p >= 0 && norm(L[p]) === norm(titulo)) L.splice(0, p + 1); // no repite el título
-  const content = [await cabPDF(asig, ""), titulo ? tituloPDF(sinEmoji(titulo)) : ""].concat(nodosDeTexto(L.join("\n").replace(/^\n+/, "")));
+  const content = [await cabPDF(asig || "-", ""), titulo ? tituloPDF(sinEmoji(titulo)) : ""].concat(nodosDeTexto(L.join("\n").replace(/^\n+/, "")));
   await hacerPDF({defaultStyle:{font:"Roboto", fontSize:11, lineHeight:1.3}, content}, nombre || titulo || "Documento");
 }
 async function documentoWord(titulo, asig, txt, nombre){
@@ -6877,6 +6936,48 @@ function botonFoto(id, destino, cfg={}){
     }catch(e){ toast(e.message, 4500); } finally{ cargando(false); }
   };
 }
+/* ---------- Documento a pedido: se escribe, se corrige conversando y sale en Word o PDF con el encabezado del colegio ---------- */
+const DOCL = {pedido:"", doc:null, antes:[]};
+const FMT_DOC = `Formato del texto: "# " al inicio de cada título de sección, "- " en viñetas, celdas separadas con | para tablas (primera fila = encabezados) y **negrita** solo cuando haga falta. No pongas el título general dentro del texto ni uses otros símbolos.`;
+HERR.documento = (c)=>{
+  const lista = ()=> kitLista("transcripciones"), prof = String(ajustes.enc4||"").replace(/^profesora?r?:\s*/i, "").replace(/\.$/, "");
+  const reglas = `Reglas: español de Chile, claro y correcto, sin relleno. Usa solo los datos que entrega el profesor. Lo que falte (nombres, fechas, horas, montos, lugares) déjalo como "________" y no lo inventes. No cites leyes, decretos, estudios ni cifras de los que no estés seguro. Colegio: ${String(ajustes.enc1||"").replace(/\.$/, "")}${ajustes.enc2 ? ", " + String(ajustes.enc2).replace(/\.$/, "") : ""}.${prof ? " Profesor(a) que firma, si el documento lleva firma: " + prof + "." : ""} Hoy es ${new Date().toLocaleDateString("es-CL", {day:"numeric", month:"long", year:"numeric"})}. El encabezado con el escudo se agrega solo: no lo escribas.
+${FMT_DOC}
+Responde SOLO con JSON: {"titulo":"título breve","texto":"documento completo, con \\n entre líneas"}`;
+  const pedir = async (prompt, msg, alListo)=>{ const listo = (t)=>{ const j = extraerJSON(t), x = Array.isArray(j.texto) ? j.texto.join("\n") : String(j.texto||"").trim(); if(!x) throw new Error("No llegó el texto. Intenta de nuevo."); alListo(String(j.titulo||"").trim(), x); };
+    if(!ajustes.clave){ abrirManual(prompt, false, "Escribir con Claude o ChatGPT", listo); return; } cargando(true, msg, ""); try{ listo(await llamarGemini(prompt)); }catch(e){ toast(e.message, 4500); } finally{ cargando(false); } };
+  const crearD = (q)=> pedir(`Eres un docente chileno que redacta muy bien. Escribe el documento que pide el profesor.
+PEDIDO: ${q}
+${reglas}`, "Escribiendo…", (tit, txt)=>{ const d = {id:"tr" + uid(), t:Date.now(), tit, asig:"", txt, ped:[q]}; lista().push(d); guardarKit(); DOCL.doc = d; DOCL.antes = []; DOCL.pedido = ""; pintar(); window.scrollTo({top:0}); toast("Listo. Revísalo y pide los cambios que quieras.", 3500); });
+  const cambiar = (q)=>{ const d = DOCL.doc; guardar(); pedir(`Este es un documento de un profesor chileno. Aplica SOLO el cambio pedido y conserva lo demás, incluidas las correcciones que hizo el profesor.
+TÍTULO: ${d.tit}
+DOCUMENTO:
+"""${d.txt}"""
+CAMBIO PEDIDO: ${q}
+${reglas}`, "Haciendo el cambio…", (tit, txt)=>{ DOCL.antes.push([d.tit, d.txt]); if(DOCL.antes.length > 15) DOCL.antes.shift(); d.tit = tit || d.tit; d.txt = txt; d.ped = (d.ped||[]).concat(q).slice(-8); d.t = Date.now(); guardarKit(); pintar(); toast("Cambio hecho ✓"); }); };
+  const guardar = ()=>{ const d = DOCL.doc; if(!d || !$("#dlTxt")) return; d.tit = $("#dlTit").value.trim(); d.asig = $("#dlAsig").value; d.txt = $("#dlTxt").value; d.t = Date.now(); guardarKit(); };
+  const pintar = ()=>{ const d = DOCL.doc, G = lista().slice().sort((a,b)=> b.t - a.t).slice(0, 12);
+    c.innerHTML = d ? `<div class="card"><h2>${esc(d.tit || "Documento")}</h2>${(d.ped||[]).length ? `<p class="dl-msg">${esc(d.ped[d.ped.length-1])}</p>` : ""}
+        <label class="campo"><span>Título</span><input class="inp" id="dlTit" value="${esc(d.tit)}"></label>
+        <label class="campo"><span>Texto (puedes corregirlo aquí)</span><textarea class="inp" id="dlTxt" style="min-height:320px; font-size:15.5px; line-height:1.5">${esc(d.txt)}</textarea></label>
+        ${/_{4,}/.test(d.txt) ? `<div class="aviso">Completa los espacios marcados con ________ antes de entregarlo.</div>` : ""}
+        <label class="campo"><span>Asignatura del encabezado</span><select class="inp" id="dlAsig"><option value="" ${d.asig ? "" : "selected"}>Sin asignatura</option>${ASIGNATURAS.map(a=>`<option ${a===d.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+        <div class="fila2"><button class="btn pri" id="dlWord">${ico("file-text")} Word</button><button class="btn pri" id="dlPdf">${ico("printer")} PDF</button></div>
+        <div class="fila2" style="margin-top:8px"><button class="btn sec" id="dlCop">${ico("copy")} Copiar</button><button class="btn sec" id="dlDes" ${DOCL.antes.length ? "" : "disabled"}>${ico("rotate-ccw")} Deshacer</button></div></div>
+      <div class="card"><h2>Pide un cambio</h2><div class="dl-sug">${["Más corto","Más formal","Más cercano","Más claro y ordenado"].map(t=> `<button type="button" data-c="${t}">${t}</button>`).join("")}</div>
+        <textarea class="inp" id="dlCam" rows="2" placeholder="Ej: agrega que deben traer colación y agua"></textarea><button class="btn oro full" id="dlIr" style="margin-top:8px">${ico("sparkles")} Cambiar así</button></div>
+      <button class="btn sec full" id="dlNuevo">${ico("plus")} Otro documento</button>`
+    : `<div class="card"><h2>¿Qué documento necesitas?</h2><textarea class="inp" id="dlPed" rows="4" placeholder="Ej: carta al director para pedir balones y conos, explicando que los actuales están gastados">${esc(DOCL.pedido)}</textarea>
+        <p class="nota" style="margin:8px 0">Cuenta para quién es y qué debe decir. No escribas nombres ni datos personales de estudiantes: agrégalos al final, en el texto.</p><button class="btn pri full" id="dlCrear">${ico("sparkles")} Escribir documento</button></div>
+      ${G.length ? `<div class="card"><h2>Documentos guardados</h2>${G.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${new Date(x.t).getDate()}</b>${MESES[new Date(x.t).getMonth()].slice(0,3)}</div><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit || "Sin título")}</b><br><small>${esc(x.txt.slice(0,70))}…</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`).join("")}</div>` : ""}`;
+    if(d){ ["#dlTit","#dlTxt"].forEach(q=> $(q).addEventListener("input", guardar)); $("#dlAsig").onchange = guardar;
+      $("#dlWord").onclick = ()=>{ guardar(); documentoWord(d.tit, d.asig, d.txt); }; $("#dlPdf").onclick = ()=>{ guardar(); documentoPDF(d.tit, d.asig, d.txt); }; $("#dlCop").onclick = async ()=> toast(await copiar($("#dlTxt").value.replace(/\*\*/g, "").replace(/^# /gm, "")) ? "Texto copiado ✓" : "No se pudo copiar");
+      $("#dlDes").onclick = ()=>{ const a = DOCL.antes.pop(); if(!a) return; [d.tit, d.txt] = a; d.t = Date.now(); guardarKit(); pintar(); toast("Quedó como estaba antes"); };
+      c.querySelectorAll("[data-c]").forEach(b=> b.onclick = ()=> cambiar("Hazlo " + b.dataset.c.toLowerCase() + ".")); $("#dlIr").onclick = ()=>{ const q = $("#dlCam").value.trim(); if(!q){ toast("Escribe qué quieres cambiar"); $("#dlCam").focus(); return; } cambiar(q); };
+      $("#dlNuevo").onclick = ()=>{ guardar(); DOCL.doc = null; DOCL.antes = []; pintar(); window.scrollTo({top:0}); }; }
+    else { $("#dlCrear").onclick = ()=>{ const q = $("#dlPed").value.trim(); if(q.length < 8){ toast("Cuenta qué documento necesitas"); $("#dlPed").focus(); return; } DOCL.pedido = q; crearD(q); };
+      c.querySelectorAll("[data-ab]").forEach(x=> x.onclick = ()=>{ DOCL.doc = lista().find(y=> y.id === x.dataset.ab); DOCL.antes = []; pintar(); window.scrollTo({top:0}); }); c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar este documento?")){ borrarDelKit("transcripciones", b.dataset.b); pintar(); } }); } };
+  if(DOCL.pedido) DOCL.doc = null; pintar(); if(DOCL.pedido) crearD(DOCL.pedido); };
 HERR.transcribir = (c)=>{
   const lista = ()=> (K.kit.transcripciones = K.kit.transcripciones || []);
   let fotos = [], doc = null; // doc: transcripción abierta
@@ -8714,7 +8815,7 @@ const profTxt = ()=> String(ajustes.enc4||"").replace(/^Profesora?:\s*/i,"").rep
 /* Documentos de estas herramientas: encabezado del colegio en todas las hojas, como las guías y pruebas */
 async function pdfDoc(asig, derecha, def, nombre){
   let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
-  const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, ajustes.enc4, (asig || ASIG_PROF()).replace(/\.$/,"") + "."].filter(x=> String(x||"").trim());
+  const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, ajustes.enc4, asig === "-" ? "" : (asig || ASIG_PROF()).replace(/\.$/,"") + "."].filter(x=> String(x||"").trim());
   def.pageMargins = [40,92,40,46];
   def.header = (pag, total, tam)=>{ const w = (tam && tam.width) || 612, cols = [];
     if(escudo) cols.push({image:escudo, width:47, height:56});
@@ -9164,13 +9265,13 @@ Reglas: un párrafo de 90 a 140 palabras; describe, analiza (por qué pasó) y p
   pintar();
 };
 
-const ICO_H = {planmes:"calendar-days", caligrafia:"pen-line", fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
+const ICO_H = {documento:"file-text", planmes:"calendar-days", caligrafia:"pen-line", fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
   autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"timer", sopa:"type", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb", promocion:"target", apoyos:"puzzle", reflexion:"message-square"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"messages-square"}, {c:"#0f6b78", ct:"#dcf0f2", i:"notebook-pen"}];
 /* palabras para el buscador de herramientas */
-const CLAVES_H = {planmes:"planificacion mensual planificar mes formato colegio word utp unidad semana", caligrafia:"caligrafia escritura letra ligada manuscrita imprenta trazar repasar abecedario silabas nombres lectoescritura", promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
+const CLAVES_H = {documento:"carta discurso proyecto oficio solicitud correo acta informe resumen reglamento escribir redactar texto word pdf documento", planmes:"planificacion mensual planificar mes formato colegio word utp unidad semana", caligrafia:"caligrafia escritura letra ligada manuscrita imprenta trazar repasar abecedario silabas nombres lectoescritura", promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
   plano:"sala puestos ubicacion", marcador:"puntos equipos competencia", ruido:"volumen silencio microfono", juegos:"60 minutos ley 21778 actividad fisica diaria pausa activa recreo activo inicio activo juegos banco educacion fisica movimiento lluvia sala mesa tablero kinder prekinder parvularia proyectar pausa registro informe minutos bingo memorice cartas dado naipe domino", actividades:"ideas actividad inicio cierre juego de aula dinamica cooperativo lenguaje matematica ciencias historia ingles artes musica tecnologia", estaciones:"circuito tarjetas",
   corrector:"prueba hoja respuestas foto camara nota notas corregir", rubrica:"rubrica rúbrica lista de cotejo escala de apreciación autoevaluación coevaluación instrumento criterios niveles pauta", banco:"preguntas prueba armar", planillas:"lista cotejo nomina curso notas registro", decimas:"participacion puntos extra notas",
   escala:"notas tabla exigencia", promedios:"notas promedio calcular", exportar:"notas excel libro digital", calendario:"fechas pruebas evaluaciones",
