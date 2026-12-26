@@ -1,7 +1,7 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-3.8.0";
-const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=3.8.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=3.8.0", "./omr.js?v=3.8.0", "./simcemat.js?v=3.8.0", "./laminas.js?v=3.8.0", "./clases.js?v=3.8.0", "./jszip.min.js?v=3.8.0", "./act60.json?v=3.8.0", "./dibujos60.js?v=3.8.0", "./plantillas/planificacion-mensual.docx?v=3.8.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const CACHE = "fichas-jp2-3.9.0";
+const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=3.9.0", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=3.9.0", "./omr.js?v=3.9.0", "./simcemat.js?v=3.9.0", "./laminas.js?v=3.9.0", "./clases.js?v=3.9.0", "./jszip.min.js?v=3.9.0", "./act60.json?v=3.9.0", "./dibujos60.js?v=3.9.0", "./plantillas/planificacion-mensual.docx?v=3.9.0", "./letra-ligada.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASICOS.map((u) => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));
@@ -22,6 +22,12 @@ self.addEventListener("fetch", (e) => {
 
   /* Librerías de PDF, Word y cuenta: llevan la versión en el nombre, así que primero la copia guardada */
   if (/\/lib\/[^/]+\.js$/.test(url.pathname)) {
+    e.respondWith(caches.open("jp2-lib").then((c) => c.match(req).then((r) => r || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
+    return;
+  }
+
+  /* Ilustraciones 3D: nunca cambian, se guardan una vez para todas las versiones */
+  if (/\/3d\/[^/]+\.webp$/.test(url.pathname)) {
     e.respondWith(caches.open("jp2-lib").then((c) => c.match(req).then((r) => r || fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
