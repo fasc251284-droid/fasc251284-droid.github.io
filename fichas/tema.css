@@ -336,3 +336,9 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 .tj-l{display:grid; gap:10px} .tj-f{display:grid; grid-template-columns:56px minmax(0,1fr); gap:8px; align-items:center} .tj-l .tj-f{grid-template-columns:56px minmax(0,1fr) 44px} .tj-i{width:56px; height:56px; padding:4px; border:1.5px solid var(--line); border-radius:14px; background:#fff; display:grid; place-items:center} .tj-i img{width:100%; height:100%; object-fit:contain} .tj-f .inp{margin:0} .tj-ia{margin-top:12px}
 @media (max-width:350px){ .tj-g.cuatro button{font-size:11px} .tj-g button{font-size:12.5px} }
 @media (min-width:900px){ .tj-g.tres{grid-template-columns:repeat(6,minmax(0,1fr))} .tj-g.cuatro{grid-template-columns:repeat(8,minmax(0,1fr))} .tj-l{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 20px} }
+
+/* Unidades y clases que se arrastran para cambiar el orden */
+.un-c summary:has(.asa){grid-template-columns:22px minmax(0,1fr) auto; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:pan-y} .un-c summary:has(.asa) span{grid-column:2 / -1}
+.asa{grid-row:1 / span 2; align-self:stretch; display:grid; place-items:center; margin:-14px -6px -14px -14px; padding:0 4px 0 8px; cursor:grab; touch-action:none; border-radius:12px} .asa svg{width:15px; height:23px; fill:#8aa39b} .asa:focus-visible{outline:3px solid var(--sec); outline-offset:-3px}
+.ord-n{margin:4px 6px 10px} .en-mano{position:relative; z-index:20; box-shadow:0 14px 34px rgba(8,40,60,.32)!important; cursor:grabbing} .en-mano .asa svg{fill:var(--sec)} .cede{transition:transform .18s ease} body.moviendo{cursor:grabbing; -webkit-user-select:none; user-select:none} body.moviendo .un-c{will-change:transform}
+@media (prefers-reduced-motion:reduce){ .cede{transition:none} }
