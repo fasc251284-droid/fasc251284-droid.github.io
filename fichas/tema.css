@@ -379,3 +379,4 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 .ej-modo{margin-bottom:12px} .ej-cam{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px} .ej-cam .ej-an{grid-column:1 / -1} #rdOut:has(#ejOri) #rdTxt{min-height:300px!important} .ej-sel select{background-color:var(--suave); border-color:color-mix(in oklab,var(--sec) 45%,#fff); font-weight:700}
 @media (min-width:1000px){ .ej-cam .ej-an{grid-column:auto} }
 .tj-et{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px} .tj-et .campo{margin-bottom:0} .tj-et .inp{padding-left:9px; padding-right:6px} @media (max-width:600px){ .tj-et{grid-template-columns:1fr} }
+.acc > summary{font-weight:800; font-size:16px; cursor:pointer; min-height:28px} .pauta-formas ul{margin:4px 0 0; padding-left:20px} .pauta-formas li{margin:2px 0}

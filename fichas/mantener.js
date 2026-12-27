@@ -6,7 +6,7 @@ Arregla solo lo que tenga un problema real:
 - Ortografía, puntuación, concordancia y redacción confusa o con doble sentido.
 - Datos falsos y errores de cálculo.
 - Alternativas: más de una correcta, ninguna correcta, repetidas, absurdas, o una que se delata por ser mucho más larga. Cambia "todas las anteriores" y "ninguna de las anteriores".
-- Preguntas en negativo sin destacar (escribe **NO**) y enunciados que entregan la respuesta de otra pregunta.
+- Preguntas en negativo sin destacar (escribe NO en mayúsculas) y enunciados que entregan la respuesta de otra pregunta.
 - Lenguaje que no corresponde a la edad del curso, e instrucciones incompletas.
 Cada ítem que cambies lleva además:
   "cambio": qué arreglaste y por qué, en máximo 18 palabras, por ejemplo "Había dos alternativas correctas: cambié la C".
@@ -39,6 +39,7 @@ Además completa estos datos, sin tocar las preguntas:
 - "titulo": el del documento. Si no tiene, uno breve sobre el tema.
 - "objetivo": ${cfg.objetivo ? "copia textual: " + cfg.objetivo : "el del documento. Si no lo trae, redáctalo en una oración que empiece con un verbo en infinitivo, según lo que evalúan las preguntas"}.
 - "habilidades": de 1 a 3, solo de esta lista: ${habs}.
+- "formas": de 2 a 3 maneras distintas en que un estudiante podría demostrar esos mismos indicadores con la misma exigencia (oral, dibujo explicado, material concreto, en la práctica). Una oración de máximo 22 palabras cada una, para el docente. Si se evalúa escribir, no propongas responder oralmente.
 - "indicadores": de 2 a 6 indicadores de evaluación que miden estas preguntas, en presente y tercera persona plural ("Identifican…").
 - En cada ítem de "seleccion", "vf", "completar" y "abierta": "hab" (exactamente una de: ${habs}) e "ind" (texto exacto de uno de los indicadores)${ev ? ' y "oa" (código del OA que mide)' : ""}.
 - "oa": ${(cfg.oas||[]).length ? "escribe exactamente " + cfg.oas.map(o=> o.c).join(", ") : L.length ? "elige de la lista los que de verdad miden las preguntas (máximo 4)" : "el código que corresponda, o vacío"}.

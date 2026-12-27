@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.26.0">
+<link rel="stylesheet" href="tema.css?v=3.27.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1327,7 +1327,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
     <div class="barra-f" id="barraF"></div>
     <div class="prueba-fila" id="pruebaFila"></div>
     <div id="deshZona"></div>
-    <div id="mantZona"></div><div id="revZona"></div>
+    <div id="mantZona"></div><div id="revZona"></div><div id="accZona"></div>
     <div class="hoja-marco" id="marco"><div id="medida" style="overflow:hidden"><div class="hoja-escala" id="escala"></div></div></div>
   </section>
 
@@ -1553,13 +1553,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.26.0"></script>
-<script src="omr.js?v=3.26.0"></script>
-<script src="simcemat.js?v=3.26.0"></script>
-<script src="imagenes.js?v=3.26.0"></script>
+<script src="caligrafia.js?v=3.27.0"></script>
+<script src="omr.js?v=3.27.0"></script>
+<script src="simcemat.js?v=3.27.0"></script>
+<script src="imagenes.js?v=3.27.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.26.0";
+const VERSION_APP = "3.27.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2482,6 +2482,10 @@ Habilidades (como las evalúa el SIMCE): ${habsLista(cfg.asig).join(", ")}. Escr
 Para no repetir: la verificación del aprendizaje y la autoevaluación van SOLO en el ticket de salida. Dentro de la ficha no agregues preguntas de autoevaluación ("¿cómo me sentí?", "¿qué me costó?") ni un ticket.${cfg.plantilla === "guia" ? " El Cierre de la guía es una síntesis breve del contenido (por ejemplo completar un organizador o una idea clave), no una autoevaluación." : ""}
 Ticket de salida: agrega en el JSON raíz "ticket": {"items":[{"q":"pregunta breve","ops":["alternativa","alternativa","alternativa"],"resp":"respuesta correcta"},{"q":"pregunta breve de respuesta corta","resp":"respuesta esperada"},{"q":"...","resp":"..."}]} con exactamente 3 preguntas breves que verifiquen si se logró el objetivo de la clase (alineadas a sus indicadores). Al menos una de alternativas (con "ops", 3 alternativas) y al menos una de respuesta corta (sin "ops"). Que se respondan en 3 a 5 minutos. El ticket se recorta y se responde aparte, sin la ficha a la vista: cada pregunta se entiende sola y no menciona "el texto", "la lectura" ni "la ficha". Preguntas de máximo 16 palabras y alternativas de máximo 8.
 `;
+  t += SIN_FORMAS.includes(cfg.plantilla) ? `
+Redacción de los ítems:
+${REGLA_ITEM}
+` : REGLA_ACC;
   if(notaDiag) t += notaDiag + "\n";
   if(cfg.objetivo) t += `
 Objetivo de la clase escrito por el profesor (cópialo textual en "objetivo" y alinea TODAS las actividades a él): ${cfg.objetivo}
@@ -2696,6 +2700,7 @@ function normalizar(d, nivelesPedidos){
   const out = {titulo: String(d.titulo||"Ficha de trabajo"), objetivo: String(d.objetivo||""), oa: String(d.oa||""), niveles: []};
   if(d.ticket && Array.isArray(d.ticket.items)){ const its = d.ticket.items.map(it=>({q:String(it.q||it.pregunta||"").trim(), ops:opcionesDe(it.ops||it.opciones).filter(Boolean).slice(0,4), resp:String(it.resp||it.respuesta||"").trim()})).filter(it=>it.q).slice(0,4); if(its.length) out.ticket = {items:its}; }
   if(d.imagen && typeof d.imagen === "object") out._img = {titulo:String(d.imagen.titulo||"").slice(0, 90), descripcion:String(d.imagen.descripcion||"")};
+  { const F = limpiaFormas(d.formas); if(F.length) out.formas = F; }
   if(Array.isArray(d.arreglos)) out._arr = d.arreglos.map(x=> String(x||"").trim()).filter(Boolean).slice(0, 8);
   if(Array.isArray(d.habilidades)) out.habilidades = d.habilidades.map(x=>String(x||"").trim()).filter(Boolean).slice(0, 4);
   if(Array.isArray(d.indicadores)) out.indicadores = d.indicadores.map(x=>String(x||"").trim()).filter(indValido).slice(0, 8);
@@ -2713,8 +2718,11 @@ function normalizar(d, nivelesPedidos){
   return out;
 }
 const TIPO_SEC = [[/^(texto|lectura|informacion|contenido)/, "texto"], [/seleccion|alternativa|opcion|multiple/, "seleccion"], [/^vf$|verdadero|v o f|v\/f/, "vf"], [/complet/, "completar"], [/unir|pareado|relacion|empareja/, "unir"], [/orden|secuencia/, "ordenar"], [/sopa/, "sopa"], [/tabla|registro|cuadro/, "tabla"], [/dibuj/, "dibujo"], [/abierta|desarrollo|pregunta|respuesta|reflexion|comprension|cierre|inicio/, "abierta"]];
+/* Las preguntas se imprimen sin formato: la negrita se quita y el «no» destacado queda en mayúsculas */
+const sinMarcas = (v)=> typeof v === "string" ? v.replace(/\*\*\s*no\s*\*\*/gi, "NO").replace(/\*\*([^*\n]+)\*\*/g, "$1") : Array.isArray(v) ? v.map(sinMarcas) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x])=> [k, k === "fig" || k === "figOps" ? x : sinMarcas(x)])) : v;
 function normSec(s){
   if(!s || typeof s !== "object") return null;
+  s = Object.assign({}, s); ["items","preguntas","pares","banco"].forEach(k=>{ if(s[k]) s[k] = sinMarcas(s[k]); });
   let tipo = String(s.tipo||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/_/g, " ").trim();
   const lista = (x)=> Array.isArray(x) ? x : typeof x === "string" ? x.split(/[,;\n]/).map(y=> y.trim()).filter(Boolean) : [], arr = (x)=> Array.isArray(x) ? x : [], tx = (...a)=>{ const v = a.find(x=> x != null && x !== ""); return v == null ? "" : Array.isArray(v) ? v.join(", ") : String(v); };
   const its = arr(s.items).length ? arr(s.items) : arr(s.preguntas), p0 = its[0] || {};
@@ -2992,6 +3000,7 @@ function pautaHTML(opts={}){
     if(esPruebaF(f, nv) && q.some(x=>x.ind || x.hab)) h += `<div class="blk"><div class="pauta-te">Tabla de especificaciones</div><table class="tabla te"><tr><th>N°</th><th>Respuesta</th>${q.some(x=>x.oa) ? "<th>OA</th>" : ""}${conHab ? "<th>Habilidad</th>" : ""}${q.some(x=>x.cog) ? "<th>Nivel</th>" : ""}<th>Indicador que evalúa</th>${q.some(x=>x.err) ? "<th>Error que revela cada alternativa / pauta</th>" : ""}</tr>${q.map(x=>`<tr><td>${x.num}</td><td>${esc(x.resp)}</td>${q.some(y=>y.oa) ? `<td>${esc(x.oa || "—")}</td>` : ""}${conHab ? `<td>${esc(x.hab || "—")}</td>` : ""}${q.some(y=>y.cog) ? `<td>${esc(x.cog || "—")}</td>` : ""}<td>${esc(x.ind || "—")}</td>${q.some(y=>y.err) ? `<td>${esc(x.err || "—")}</td>` : ""}</tr>`).join("")}</table></div>`;
   });
   if(((d.ticket||{}).items||[]).length) h += `<div class="pauta-n blk">🎟️ Ticket de salida</div>` + d.ticket.items.map((it,k)=>`<div class="it blk">${k+1}) <span class="resp">${E(`ticket.items.${k}.resp`, it.resp || "Respuesta personal")}</span></div>`).join("");
+  if(formasDe(f).length) h += `<div class="blk pauta-formas"><div class="pauta-te">${TIT_FORMAS}</div><ul>${formasDe(f).map((x, k)=> `<li>${(d.formas||[]).length ? E(`formas.${k}`, x) : esc(x)}</li>`).join("")}</ul></div>`;
   return h + `</div>`;
 }
 
@@ -3014,7 +3023,7 @@ function pintarHoja(){
   $("#escala").innerHTML = st.tab === "pauta" ? pautaHTML() : st.tab === "ticket" ? ticketHTML() : hojaHTML(st.tab);
   $$("#escala .ed").forEach(e=> e.contentEditable = document.body.classList.contains("editando") ? "true" : "false");
   ajustarEscala();
-  pintarMant(); pintarRevision(); pintarDeshacer(); pintarBarra();
+  pintarMant(); pintarRevision(); pintarAcc(); pintarDeshacer(); pintarBarra();
   $("#topTit").textContent = st.ficha.data.titulo;
   $("#topSub").textContent = st.ficha.cfg.asig + " · " + st.ficha.cfg.curso;
   const f_ = st.ficha; prepFicha(f_).then(n=>{ if(n && st.ficha === f_ && !document.body.classList.contains("editando")) pintarHoja(); }).catch(()=>{});
@@ -3389,7 +3398,7 @@ function aplicarCambios(f, txt, pedido){
   if(n.titulo === "Ficha de trabajo") n.titulo = a.titulo; if(!n.objetivo.trim()) n.objetivo = a.objetivo; if(!n.oa.trim()) n.oa = a.oa;
   const cods = (x)=> Array.from(String(x||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> m[1]).sort().join();
   if(cods(n.oa) === cods(a.oa)) ["oaTxt","ejes"].forEach(k=>{ if(a[k]) n[k] = a[k]; });
-  ["habilidades","indicadores"].forEach(k=>{ if(!n[k] && a[k]) n[k] = a[k]; }); if(a.habs && JSON.stringify(n.habilidades) === JSON.stringify(a.habilidades)) n.habs = a.habs;
+  ["habilidades","indicadores","formas"].forEach(k=>{ if(!n[k] && a[k]) n[k] = a[k]; }); if(a.habs && JSON.stringify(n.habilidades) === JSON.stringify(a.habilidades)) n.habs = a.habs;
   if(!n.ticket && a.ticket && !(quita && /ticket/i.test(pedido))) n.ticket = a.ticket;
   if(!(quita && /versi|nivel|refuerzo|ampliaci|esperado/i.test(pedido))) a.niveles.forEach(v=>{ if(!n.niveles.some(x=> x.nivel === v.nivel && x.secciones.length)){ n.niveles = n.niveles.filter(x=> x.nivel !== v.nivel).concat(v); } });
   n.niveles.sort((x, y)=> NIVELES.findIndex(q=> q.id === x.nivel) - NIVELES.findIndex(q=> q.id === y.nivel));
@@ -3429,7 +3438,9 @@ ${ap && tipo !== "texto" ? `\nTEXTO QUE LEE EL ESTUDIANTE (las respuestas deben 
 ${o.ac === "agregar" ? "" : `PARTE ACTUAL: ${JSON.stringify(s)}\n`}
 QUÉ HACER: ${pide}
 
-Reglas: español de Chile, lenguaje adecuado a ${f.cfg.curso}, contenido correcto. En "seleccion" hay 4 alternativas parecidas en largo, una sola correcta, y "correcta" es su índice desde 0.${o.ac === "agregar" ? "" : " Conserva el comienzo del título si dice Inicio, Desarrollo o Cierre."}${ev && ["seleccion","vf","completar","abierta"].includes(tipo) ? ` En cada ítem agrega "hab" (exactamente una de: ${habsLista(f.cfg.asig).join(", ")})${(f.data.indicadores||[]).length ? ` e "ind" (textual, uno de: ${f.data.indicadores.join(" | ")})` : ""}.` : ""}
+Reglas: español de Chile, lenguaje adecuado a ${f.cfg.curso}, contenido correcto. En "seleccion" hay 4 alternativas parecidas en largo, una sola correcta, y "correcta" es su índice desde 0.
+${REGLA_ITEM}
+${o.ac === "agregar" ? "" : " Conserva el comienzo del título si dice Inicio, Desarrollo o Cierre."}${ev && ["seleccion","vf","completar","abierta"].includes(tipo) ? ` En cada ítem agrega "hab" (exactamente una de: ${habsLista(f.cfg.asig).join(", ")})${(f.data.indicadores||[]).length ? ` e "ind" (textual, uno de: ${f.data.indicadores.join(" | ")})` : ""}.` : ""}
 
 ${tipo === "seleccion" || tipo === "texto" ? catFig(f.cfg.asig, ev, true) : ""}
 Responde SOLO con JSON, con esta forma: {"seccion": ${forma}} Puede llevar además "consigna" (indicación breve).`;
@@ -3752,6 +3763,7 @@ async function crearPDF(partes){
           return {table:{headerRows:1, dontBreakRows:true, widths:w, body:[[th("N°"), th("Respuesta")].concat(cOA ? [th("OA")] : [], conHab ? [th("Habilidad")] : [], cCog ? [th("Nivel")] : [], [th("Indicador que evalúa")], cErr ? [th("Error que revela / pauta")] : [])].concat(q.map(x=>[String(x.num), String(x.resp)].concat(cOA ? [x.oa || "—"] : [], conHab ? [x.hab || "—"] : [], cCog ? [x.cog || "—"] : [], [x.ind || "—"], cErr ? [x.err || "—"] : [])))}, layout:bordeGris, fontSize: cErr ? 8 : 9}; })()]});
     });
     if(((d.ticket||{}).items||[]).length) out.push({stack:[{text:"Ticket de salida", bold:true, fontSize:13, color:AZUL, margin:[0,12,0,4]}].concat(d.ticket.items.map((it,k)=>({text:`${k+1}) ${it.resp || "Respuesta personal"}`, color:"#1e6b49", margin:[14,0,0,2]})))});
+    if(formasDe(f).length) out.push({stack:[{text:TIT_FORMAS, bold:true, color:AZUL, margin:[0,10,0,4]}, {ul:formasDe(f).map(x=> ({text:sinEmoji(x), margin:[0,0,0,2]})), fontSize:10}], unbreakable:true});
     return out;
   }
   const planTk = partes.includes("ticket") ? await planTickets(f) : null, ticketPDF = ()=> [tablaTickets(f, planTk)];
@@ -3914,6 +3926,7 @@ async function crearWord(partes){
       if(esPruebaF(f, nv) && q.some(x=>x.ind || x.hab)){ out.push(P(T("Tabla de especificaciones", {bold:true, color:AZUL}), {spacing:{before:200, after:80}})); const cOA = q.some(x=>x.oa), cCog = q.some(x=>x.cog), cErr = q.some(x=>x.err); out.push(tablaSimple([["N°","Respuesta"].concat(cOA ? ["OA"] : [], conHab ? ["Habilidad"] : [], cCog ? ["Nivel"] : [], ["Indicador que evalúa"], cErr ? ["Error que revela / pauta"] : [])].concat(q.map(x=>[String(x.num), String(x.resp)].concat(cOA ? [x.oa || "—"] : [], conHab ? [x.hab || "—"] : [], cCog ? [x.cog || "—"] : [], [x.ind || "—"], cErr ? [x.err || "—"] : []))), true)); }
     });
     if(((d.ticket||{}).items||[]).length){ out.push(P(T("Ticket de salida", {bold:true, size:26, color:AZUL}), {spacing:{before:240, after:80}})); d.ticket.items.forEach((it,k)=> out.push(P(T(`${k+1}) ${it.resp || "Respuesta personal"}`, {color:"1E6B49"}), {indent:{left:300}, spacing:{after:40}}))); }
+    if(formasDe(f).length){ out.push(P(T(TIT_FORMAS, {bold:true, color:AZUL}), {spacing:{before:200, after:80}, keepNext:true})); formasDe(f).forEach(x=> out.push(P(T("•  " + sinEmoji(x)), {indent:{left:300}, spacing:{after:40}}))); }
     return out;
   }
   const planTkW = partes.includes("ticket") ? await planTickets(f) : null;
@@ -6264,8 +6277,8 @@ async function fichaDesdeRespuestas(cfg, textos){
   else {
     const res = textos.map((t, i)=>{ const nv = cfg.niveles[i]; const d = normalizar(extraerJSON(t, true), [nv]); cortada = cortada || extraerJSON.cortada; const v = d.niveles[0]; v.nivel = nv; return {d, v}; });
     const base = (res[cfg.niveles.indexOf("esperado")] || res[0]).d;
-    data = {titulo:base.titulo, objetivo:base.objetivo, oa:base.oa, habilidades:base.habilidades, indicadores:base.indicadores, ticket:(base.ticket || (res.find(x=>x.d.ticket)||{d:{}}).d.ticket), niveles:res.map(x=>x.v)};
-    if(!data.ticket) delete data.ticket;
+    data = {titulo:base.titulo, objetivo:base.objetivo, oa:base.oa, habilidades:base.habilidades, indicadores:base.indicadores, formas:base.formas, ticket:(base.ticket || (res.find(x=>x.d.ticket)||{d:{}}).d.ticket), niveles:res.map(x=>x.v)};
+    if(!data.ticket) delete data.ticket; if(!data.formas) delete data.formas;
   }
   if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
   await integrarMat(data, cfg); completarPrueba(data, cfg); asegurarMomentos(data, cfg); await asegurarApoyo(data, cfg);
@@ -8422,6 +8435,7 @@ Requisitos:
 - Cada pregunta evalúa el OA y alguno de sus indicadores, con contenidos que se enseñan en ${B.curso} según el programa.
 - Lenguaje claro y adecuado a la edad. Nada de contenidos de otros niveles.
 - Una sola respuesta correcta, sin ambigüedad. En selección múltiple, 4 alternativas plausibles.
+${REGLA_ITEM}
 - "explicacion": 1 o 2 oraciones para el profesor que digan por qué esa es la respuesta correcta, con el contenido que el estudiante debió aprender en clases.
 - En Educación Física: pregunta por conceptos, reglas, seguridad, efectos del ejercicio en el cuerpo y descripción de la técnica, no por ejecutar movimientos.
 - En "completar" usa ____ donde va la palabra que falta.
@@ -8552,6 +8566,9 @@ function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justific
   if(!filas.length) return "";
   return {table:{widths:[92,"*"], body:filas}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(row,node,col)=> col === 0 ? "#f1f6fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:9, margin:[0,0,0,10]};
 }
+/* Los instrumentos que completa el docente llevan otras formas de demostrar lo evaluado; los del estudiante, no */
+const esInsDoc = (r)=> !["auto","coev"].includes(r.tipo), formasIns = (r)=> Array.isArray(r.formas) ? r.formas : FORMAS_BASE(r.asig);
+const formasPDF = (r)=>{ const L = esInsDoc(r) && !r.forNo ? formasIns(r) : []; return L.length ? {unbreakable:true, margin:[0,10,0,0], fontSize:8.5, stack:[{text:TIT_FORMAS, bold:true, color:"#0f3a52", margin:[0,0,0,2]}, {ul:L.map(x=> ({text:sinEmoji(x), alignment:"justify"}))}]} : ""; };
 const maxIns = (r)=>{ const T = tipoIns(r); return r.crit.length * T.pts[0]; };
 HERR.rubrica = (c)=>{
   let r = null; // instrumento en edición
@@ -8621,11 +8638,13 @@ Responde solo JSON: {"titulo":"...","objetivo_evaluacion":"...","criterios":[{"n
           const t = await llamarGemini(`Eres profesor de ${B.asig} en Chile. Crea ${pide}
 Curso: ${B.curso}${B.tarea ? ". Para evaluar: " + B.tarea : ""}. Lenguaje que entienda un estudiante de ${B.curso}.
 ${contexto}
-${OBJ_EV_REGLA}`, null, {temp:0.4});
+${OBJ_EV_REGLA}
+Cada ${T.desc ? "criterio" : "ítem"} observa el aprendizaje del indicador y no otra cosa: no castigues la letra, la rapidez, la personalidad ni la fuerza si no son lo evaluado.
+Agrega en el JSON raíz "formas": de 2 a 3 maneras distintas en que un estudiante podría demostrar estos mismos ${T.desc ? "criterios" : "ítems"} con la misma exigencia, cada una en una oración de máximo 22 palabras, concreta para lo que se evalúa.`, null, {temp:0.4});
           const j = extraerJSON(t);
           const pl = planoTxt;
           base.indEv = elegidos.length ? elegidos : oa.i.filter(x=> (Array.isArray(j.indicadores) ? j.indicadores : []).some(y=> pl(y) === pl(x)));
-          r = Object.assign(base, {tit: String(j.titulo || base.tit), objEv: String(j.objetivo_evaluacion || "").trim() || objEvBase(base), crit:(j.criterios||[]).map(x=>Object.assign({n:String(x.nombre||"").trim(), d: T.desc ? (x.niveles||[]).slice(0,4).map(String).concat(["","","",""]).slice(0,4) : []}, x.actitud === true || x.actitud === "true" ? {a:true} : {})).filter(x=>x.n)});
+          r = Object.assign(base, limpiaFormas(j.formas).length ? {formas:limpiaFormas(j.formas)} : {}, {tit: String(j.titulo || base.tit), objEv: String(j.objetivo_evaluacion || "").trim() || objEvBase(base), crit:(j.criterios||[]).map(x=>Object.assign({n:String(x.nombre||"").trim(), d: T.desc ? (x.niveles||[]).slice(0,4).map(String).concat(["","","",""]).slice(0,4) : []}, x.actitud === true || x.actitud === "true" ? {a:true} : {})).filter(x=>x.n)});
           r.crit.sort((a,b)=> (a.a ? 1 : 0) - (b.a ? 1 : 0));
           if(!r.crit.length) throw new Error("La respuesta no traía ítems. Intenta de nuevo.");
           if(B.tipo === "holistica") r.crit = [Object.assign(r.crit[0], {n:"Desempeño global"})];
@@ -8649,6 +8668,7 @@ ${OBJ_EV_REGLA}`, null, {temp:0.4});
         ${T.niv.map((nv,k)=>`<label class="ru-niv n${k}"><small>${nv} · ${T.pts[k]} pts</small><textarea class="inp" data-d="${k}" rows="${r.tipo === "holistica" ? 4 : 2}">${esc(cr.d[k]||"")}</textarea></label>`).join("")}</div>`).join("")
         : `<div class="ins-items">${r.crit.map((cr,i)=>`<div class="ru-crit ins-it ${cr.a ? "es-act" : ""}" data-i="${i}">${cr.a ? `<em class="tag-act">Actitud</em>` : ""}<div class="ru-cab"><span>${i+1}</span><textarea class="inp" data-n rows="${Math.max(2, Math.ceil(cr.n.length / 24))}">${esc(cr.n)}</textarea><button class="btn-ico" data-q aria-label="Quitar ítem">✕</button></div></div>`).join("")}</div>`}
       ${r.tipo === "holistica" ? "" : `<div class="fila2"><button class="btn sec" id="reMas">＋ ${T.desc ? "Criterio" : "Ítem"}</button><button class="btn sec" id="reMasA">＋ Actitud</button></div>`}
+      ${esInsDoc(r) ? `<details class="ins-act" id="reFor"><summary>${TIT_FORMAS}</summary><p class="nota" style="margin:4px 0 8px">Para que cada estudiante muestre lo que sabe con la misma exigencia. Una por línea.</p><textarea class="inp" id="reFoT" rows="6">${esc(formasIns(r).join("\n"))}</textarea><label class="oa-ind ${r.forNo ? "" : "on"}" style="margin-top:8px"><input type="checkbox" id="reFoP" ${r.forNo ? "" : "checked"}><span>Imprimirlas al final del instrumento</span></label></details>` : ""}
       <div class="fila2" style="margin-top:10px"><button class="btn pri" id="rePdf">🖨️ ${r.tipo === "auto" || r.tipo === "coev" ? "Para los estudiantes" : "Instrumento"}</button><button class="btn pri" id="reLista">🖨️ Con la nómina</button></div>
       <p class="nota">«Con la nómina» trae a tus estudiantes con una columna por ${T.desc ? "criterio" : "ítem"} para registrar.</p>
       ${paraEvalEF(r) ? `<button class="btn sec full" id="reEF">📤 ${r.efT ? "Enviar de nuevo a Evaluaciones EF" : "Enviar a Evaluaciones EF"}</button><div id="reEFcaja">${r.efT ? avisoEF(r) : `<p class="nota" style="margin-bottom:0">Para evaluar al ${esc(r.curso)} en esa app, con nota automática.</p>`}</div>` : ""}</div>`;
@@ -8694,6 +8714,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
       const q = div.querySelector("[data-q]"); if(q) q.onclick = ()=>{ if(r.crit.length <= 1) return; r.crit.splice(+div.dataset.i, 1); guardar(); editor(); }; });
     if($("#reMas")) $("#reMas").onclick = ()=>{ const k = r.crit.findIndex(x=> x.a); r.crit.splice(k < 0 ? r.crit.length : k, 0, {n: T.desc ? "Nuevo criterio" : "Nueva conducta observable", d: T.desc ? ["","","",""] : []}); guardar(); editor(); };
     if($("#reMasA")) $("#reMasA").onclick = ()=>{ r.crit.push({n: T.desc ? "Nueva actitud" : "Nueva conducta actitudinal observable", a:true, d: T.desc ? ["","","",""] : []}); guardar(); editor(); };
+    if($("#reFoT")){ $("#reFoT").oninput = e=>{ r.formas = e.target.value.split("\n").map(x=> x.trim()).filter(Boolean); guardar(); }; $("#reFoP").onchange = e=>{ r.forNo = !e.target.checked; e.target.closest("label").classList.toggle("on", e.target.checked); guardar(); }; }
     $("#rePdf").onclick = async ()=>{
       const NAVY = "#0f3a52", colN = ["#e5f4ec","#eef6e2","#fdf3dc","#fbe9e7"], cab = await cabPDF(r.asig, r.curso);
       const titulo = {stack:[{text:T.nom, fontSize:9.5, bold:true, color:T.c, alignment:"center"}, {text:titIns(r), fontSize:16, bold:true, color:T.c, alignment:"center"}], margin:[0,0,0,8]};
@@ -8708,7 +8729,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
         await hacerPDF({pageOrientation:"landscape", pageMargins:[30,28,30,28], content:[cab, titulo, oaL,
           {text:"Nombre del estudiante: ______________________________________________________   Fecha: ______________", fontSize:10, margin:[0,2,0,8]},
           {table:{headerRows:1, widths:[r.tipo === "holistica" ? 90 : 120,"*","*","*","*"], body}, layout:Object.assign({}, lineas, {fillColor:(row,node,col)=> row === 0 && col === 0 ? T.t : null}), fontSize:9.5},
-          {columns:[{text:`Puntaje máximo: ${nq(tot, "punto", "puntos")}`, bold:true, fontSize:10}, {text:"Puntaje obtenido: ______   Nota: ______", fontSize:10, alignment:"right"}], margin:[0,10,0,0]}]}, T.nom + " " + titIns(r));
+          {columns:[{text:`Puntaje máximo: ${nq(tot, "punto", "puntos")}`, bold:true, fontSize:10}, {text:"Puntaje obtenido: ______   Nota: ______", fontSize:10, alignment:"right"}], margin:[0,10,0,0]}, formasPDF(r)]}, T.nom + " " + titIns(r));
       } else {
         const ident = r.tipo === "auto" ? "Mi nombre: ____________________________________   Fecha: __________"
           : r.tipo === "coev" ? "Mi nombre: ______________________________   Evalúo a: ______________________________"
@@ -8719,7 +8740,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
           {text: r.tipo === "auto" ? "Marca con una X lo que mejor te describe. Sé honesto: esto te ayuda a mejorar." : r.tipo === "coev" ? "Marca con una X lo que observaste en tu compañero/a. Sé respetuoso y justo." : "Marca con una X el nivel observado en cada indicador.", fontSize:9.5, italics:true, color:"#444", alignment:"justify", margin:[0,0,0,6]},
           {table:{headerRows:1, widths:[18,"*"].concat(T.niv.map(()=> T.niv.length > 3 ? 66 : 60)), body}, layout:lineas, fontSize:10},
           {columns:[{text:`Puntaje máximo: ${tot} (${T.niv.map((x,k)=>`${x} = ${T.pts[k]}`).join(", ")})`, fontSize:9, color:"#555"}, {text:"Puntaje: ______   Nota: ______", fontSize:10, alignment:"right", bold:true}], margin:[0,10,0,0]},
-          r.tipo === "auto" ? {text:"Lo que más me costó y cómo lo puedo mejorar: _____________________________________________________________________________", fontSize:10, margin:[0,14,0,0], lineHeight:1.8} : ""]}, T.nom + " " + titIns(r));
+          r.tipo === "auto" ? {text:"Lo que más me costó y cómo lo puedo mejorar: _____________________________________________________________________________", fontSize:10, margin:[0,14,0,0], lineHeight:1.8} : formasPDF(r)]}, T.nom + " " + titIns(r));
       }
     };
     $("#reLista").onclick = async ()=>{
@@ -9645,13 +9666,14 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.26.0"></script>
-<script src="clases.js?v=3.26.0"></script>
-<script src="fotos.js?v=3.26.0"></script>
-<script src="ejemplos.js?v=3.26.0"></script>
-<script src="mantener.js?v=3.26.0"></script>
-<script src="anual.js?v=3.26.0"></script>
-<script src="tarjetas.js?v=3.26.0"></script>
-<script src="ayuda.js?v=3.26.0"></script>
+<script src="laminas.js?v=3.27.0"></script>
+<script src="clases.js?v=3.27.0"></script>
+<script src="fotos.js?v=3.27.0"></script>
+<script src="ejemplos.js?v=3.27.0"></script>
+<script src="mantener.js?v=3.27.0"></script>
+<script src="accesible.js?v=3.27.0"></script>
+<script src="anual.js?v=3.27.0"></script>
+<script src="tarjetas.js?v=3.27.0"></script>
+<script src="ayuda.js?v=3.27.0"></script>
 </body>
 </html>
