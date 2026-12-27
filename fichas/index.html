@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.23.3">
+<link rel="stylesheet" href="tema.css?v=3.23.4">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1552,13 +1552,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.23.3"></script>
-<script src="omr.js?v=3.23.3"></script>
-<script src="simcemat.js?v=3.23.3"></script>
-<script src="imagenes.js?v=3.23.3"></script>
+<script src="caligrafia.js?v=3.23.4"></script>
+<script src="omr.js?v=3.23.4"></script>
+<script src="simcemat.js?v=3.23.4"></script>
+<script src="imagenes.js?v=3.23.4"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.23.3";
+const VERSION_APP = "3.23.4";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1950,7 +1950,7 @@ Reglas: cada indicador es una conducta observable, en presente y tercera persona
       const nuevos = String(t).split(/\n+/).map(x=> x.replace(/^[\s\-•*\d.)]+/, "").trim()).filter(indValido).filter(x=> !todos(o).some(y=> norm(y.t) === norm(x))).slice(0, 6);
       if(!nuevos.length) throw new Error("La IA no devolvió indicadores válidos. Intenta de nuevo.");
       nuevos.forEach(txt=> K.kit.indPropios.push({id:"ip" + uid(), t:Date.now(), key:clave(c), txt})); guardarKit();
-      abiertos.add(c); toast(`${nuevos.length} indicadores propuestos ✓ Revísalos y marca los que uses`, 3500); repintar();
+      abiertos.add(c); toast(`${nq(nuevos.length, "indicador propuesto", "indicadores propuestos")} ✓ Revísalos y marca los que uses`, 3500); repintar();
     }catch(e){ toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudieron proponer"), 4500); b.disabled = false; b.textContent = "✨ Proponer indicadores con IA"; }
   };
   $("#oaEje").onchange = pintar; $("#oaBus").oninput = pintar;
@@ -3159,7 +3159,7 @@ function pruebaAlCorrector(f){
     else if(!conRes) L[L.indexOf(ya)] = pr; else { pr.id = "pr" + uid(); ya.fid = ""; L.push(pr); } }
   else L.push(pr);
   guardarKit(); K.curso = ya ? ya.curso : cid; abrirHerramienta("corrector"); setTimeout(()=>{ const b = document.querySelector(`#herrBody [data-p="${pr.id}"], [data-p="${pr.id}"]`); if(b) b.click(); }, 150);
-  toast(esc_ ? `Pauta lista. Las preguntas escritas valen ${fmtP(esc_)} puntos: los anotas tú por estudiante y se suman a la nota.` : "Pauta lista en el Corrector: fotografía las hojas de respuestas", esc_ ? 6000 : 3500);
+  toast(esc_ ? `Pauta lista. Las preguntas escritas valen ${nq(fmtP(esc_), "punto", "puntos")}: los anotas tú por estudiante y se suman a la nota.` : "Pauta lista en el Corrector: fotografía las hojas de respuestas", esc_ ? 6000 : 3500);
 }
 $("#segLetra").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b || !st.ficha) return;
   st.ficha.cfg.letra = +b.dataset.k; guardarFicha(); pintarHoja(); });
@@ -3223,7 +3223,7 @@ function pintarRevision(){
   if(!r){ const F = X.map(x=>({x, m:fallasForma(x)})).filter(q=> q.m);
     z.innerHTML = `${F.length ? `<div class="rev mal"><b>Hay ${F.length === 1 ? "una pregunta" : F.length + " preguntas"} con error</b>${F.slice(0, 5).map(q=>`<p>${esc(nomRev(f, q.x))}: ${esc(q.m)}</p>`).join("")}</div>` : ""}<button type="button" class="btn sec full" id="revIr" style="margin-bottom:10px">${ico("circle-check")} ${f.rev ? "Cambiaste algo: revisar de nuevo" : "Revisar respuestas antes de imprimir"}</button>`;
     $("#revIr").onclick = lanzarRevision; return; }
-  if(!pend.length){ z.innerHTML = `<div class="rev bien"><b>✓ Respuestas revisadas</b><p>${r.n === r.tot ? `Las ${r.n} preguntas` : `${r.n} de ${r.tot} preguntas`} se resolvieron aparte${r.difs.length ? " y ya decidiste las diferencias" : " y coinciden con la pauta"}. Dale igual una mirada tuya.</p></div>`; return; }
+  if(!pend.length){ z.innerHTML = `<div class="rev bien"><b>✓ Respuestas revisadas</b><p>${r.n === r.tot ? (r.n === 1 ? "La pregunta" : `Las ${r.n} preguntas`) : `${r.n} de ${nq(r.tot, "pregunta", "preguntas")}`} se ${r.n === 1 ? "resolvió" : "resolvieron"} aparte${r.difs.length ? " y ya decidiste las diferencias" : r.n === 1 ? " y coincide con la pauta" : " y coinciden con la pauta"}. Dale igual una mirada tuya.</p></div>`; return; }
   z.innerHTML = `<div class="rev mal"><b>${pend.length === 1 ? "Mira esta pregunta" : `Mira estas ${pend.length} preguntas`} antes de imprimir</b>${pend.map(d=>{ const s = f.data.niveles[d.ni].secciones[d.si], it = s.items[d.i], x = X.find(q=> q.ni === d.ni && q.si === d.si && q.i === d.i), k = r.difs.indexOf(d), op = (l)=> x.tipo === "seleccion" ? `${l}) ${(it.opciones||[])["ABCDEFGH".indexOf(l)] || ""}` : l === "V" ? "Verdadero" : l === "F" ? "Falso" : l;
     return `<div class="rev-it"><small>${esc(nomRev(f, x))}</small><p><b>${esc(it.pregunta || it.afirmacion || it.texto)}</b></p>${d.otra ? `<p>La pauta dice: <b>${esc(op(d.mia))}</b></p><p>La revisión respondió: <b>${esc(op(d.otra))}</b></p>` : ""}${d.por && d.otra ? `<p>${esc(d.por)}</p>` : ""}${d.prob || d.forma ? `<p>${esc([d.forma, d.prob].filter(Boolean).join(" "))}</p>` : ""}
       <div class="fila2">${d.otra && (x.tipo !== "seleccion" || d.k >= 0) ? `<button type="button" class="btn pri" data-rv="${k}" data-q="usar">Cambiar la pauta</button>` : `<button type="button" class="btn pri" data-rv="${k}" data-q="editar">Editar la ficha</button>`}<button type="button" class="btn sec" data-rv="${k}" data-q="dejar">Está bien así</button></div></div>`; }).join("")}</div>`;
@@ -3934,7 +3934,7 @@ function filtrarMis(){
   $("#misTipo").innerHTML = `<option value="">Todo el material</option>` + tipos.map(p=>`<option value="${p.id}" ${p.id === MIS.tipo ? "selected" : ""}>${esc(p.nom)}</option>`).join("");
   const w = llanoB(MIS.q).split(/\s+/).filter(Boolean);
   const L = fichas.filter(f=> (!MIS.curso || f.cfg.curso === MIS.curso) && (!MIS.tipo || pl(f) === MIS.tipo) && (!w.length || (t=> w.every(x=> t.includes(x)))(llanoB([f.data.titulo, f.cfg.asig, f.cfg.curso, f.cfg.tema, f.data.oa, f.data.objetivo].join(" ")))));
-  $("#misN").textContent = w.length || MIS.curso || MIS.tipo ? (L.length ? `${L.length} de ${fichas.length}` : "No hay fichas con esa búsqueda") : `${fichas.length} fichas`;
+  $("#misN").textContent = w.length || MIS.curso || MIS.tipo ? (L.length ? `${L.length} de ${fichas.length}` : "No hay fichas con esa búsqueda") : `${nq(fichas.length, "ficha", "fichas")}`;
   return L; }
 $("#misQ").oninput = e=>{ MIS.q = e.target.value; MIS.ver = 40; pintarLista(); };
 $("#misCurso").onchange = e=>{ MIS.curso = e.target.value; MIS.ver = 40; pintarLista(); };
@@ -4117,7 +4117,7 @@ function pintarEquiposCfg(){
 }
 function resumenQuiz(){
   const ni = +$("#qNivel").value, ps = armarPreguntas(ni), n = ps.filter(p=>p.tipo!=="lectura").length;
-  $("#qResumen").textContent = n ? `${n} preguntas${ps.some(p=>p.tipo==="lectura") ? " + la lectura al inicio" : ""}.` : "Esta versión no tiene preguntas para el quiz (solo tablas, dibujos o sopa de letras).";
+  $("#qResumen").textContent = n ? `${nq(n, "pregunta", "preguntas")}${ps.some(p=>p.tipo==="lectura") ? " + la lectura al inicio" : ""}.` : "Esta versión no tiene preguntas para el quiz (solo tablas, dibujos o sopa de letras).";
   $("#qEmpezar").disabled = !n;
 }
 function abrirQuizCfg(){
@@ -4497,13 +4497,13 @@ function sinAlumnosHTML(){ return `<div class="aviso">El ${esc(nombreCurso(K.cur
 function editorLista(cont, cid, alGuardar){
   const q = (x)=> cont.querySelector(x);
   const desdeCuenta = (K.rosters[cid]||[]).length > 0, L = (rostersLocales()[cid] || []);
-  if(desdeCuenta){ cont.innerHTML = `<p class="nota">La lista del ${esc(nombreCurso(cid))} viene de tu cuenta de Evaluaciones EF (${K.rosters[cid].length} estudiantes).</p>`; return; }
+  if(desdeCuenta){ cont.innerHTML = `<p class="nota">La lista del ${esc(nombreCurso(cid))} viene de tu cuenta de Evaluaciones EF (${nq(K.rosters[cid].length, "estudiante", "estudiantes")}).</p>`; return; }
   cont.innerHTML = `<label class="campo"><span>Estudiantes del ${esc(nombreCurso(cid))} · uno por línea, en el orden del libro</span><textarea class="inp" id="elTxt" rows="7" placeholder="Pega aquí la lista. Ej:&#10;Ana Rojas Pérez&#10;Benjamín Soto Díaz">${esc(L.join("\n"))}</textarea></label>
-    <p class="nota" id="elCta" style="margin:-4px 0 8px">${L.length} estudiantes</p>
+    <p class="nota" id="elCta" style="margin:-4px 0 8px">${nq(L.length, "estudiante", "estudiantes")}</p>
     <div class="fila2"><button class="btn sec" id="elFoto" type="button">📷 Desde una foto</button><button class="btn pri" id="elOk" type="button">Guardar lista</button></div>
     <input type="file" id="elInp" accept="image/*" style="display:none">`;
   const limpiar = (t)=> t.split(/\n+/).map(x=> x.replace(/^\s*\d+[\.\)\-\s]+/, "").replace(/\s+/g, " ").trim()).filter(Boolean);
-  q("#elTxt").oninput = e=> q("#elCta").textContent = `${limpiar(e.target.value).length} estudiantes`;
+  q("#elTxt").oninput = e=> q("#elCta").textContent = `${nq(limpiar(e.target.value).length, "estudiante", "estudiantes")}`;
   q("#elOk").onclick = ()=>{ const v = limpiar(q("#elTxt").value); if(!v.length && !(rostersLocales()[cid] || []).length){ toast("Escribe o pega al menos un nombre"); return; } if(!v.length && !confirm("La lista está vacía. ¿Borrar la lista del " + nombreCurso(cid) + "?")) return; rostersLocales()[cid] = v; guardarKit(); toast(v.length ? `Lista del ${nombreCurso(cid)} guardada: ${v.length} estudiante${v.length===1?"":"s"} ✓` : `Lista del ${nombreCurso(cid)} borrada`, 3000); if(alGuardar) alGuardar(); };
   q("#elFoto").onclick = ()=>{ if(!ajustes.clave){ pedirClave(); return; } q("#elInp").click(); };
   q("#elInp").onchange = async e=>{ const f = e.target.files[0]; e.target.value = ""; if(!f) return;
@@ -4513,7 +4513,7 @@ function editorLista(cont, cid, alGuardar){
 Responde solo JSON: {"estudiantes":["..."]}`, foto, {temp:0});
       const arr = (extraerJSON(t).estudiantes || []).map(String).map(x=> x.trim()).filter(Boolean);
       if(!arr.length) throw new Error("No se encontraron nombres en la foto.");
-      q("#elTxt").value = arr.join("\n"); q("#elCta").textContent = `${arr.length} estudiantes · revisa y toca «Guardar lista»`; toast("Lista leída. Revisa los nombres marcados con [?]", 4000);
+      q("#elTxt").value = arr.join("\n"); q("#elCta").textContent = `${nq(arr.length, "estudiante", "estudiantes")} · revisa y toca «Guardar lista»`; toast("Lista leída. Revisa los nombres marcados con [?]", 4000);
     }catch(err){ toast(esErrorRed(err) ? SIN_RED : (err.message || "No se pudo leer la foto"), 4500); } finally{ cargando(false); } };
 }
 function abrirListas(cid){ if(cid) K.curso = cid; ir("ajustes"); setTimeout(()=>{ const c = $("#misListas"); if(c){ c.scrollIntoView({behavior:"smooth"}); pintarMisListas(); } }, 200); }
@@ -5002,7 +5002,7 @@ HERR.caligrafia = (c)=>{
   const pintar = ()=>{ if(s.modo === "nivel") return pintarNivel(); const P = PRACT_CAL[s.tipo], nom = s.tipo === "nombres";
     if(nom && !necesitaNominas(c, pintar)){ s.tipo = "letras"; return; }
     c.innerHTML = modos() + `<div class="card"><h2>¿Qué van a practicar?</h2><div class="chips grilla3" id="caTipo">${Object.entries(PRACT_CAL).map(([k, x])=>`<button type="button" data-k="${k}" class="${k === s.tipo ? "on" : ""}">${x.n}</button>`).join("")}</div>
-      ${nom ? `<label class="campo" style="margin-top:14px"><span>Curso</span><select class="inp" id="caCurso">${CURSOS_K.filter(([id])=> nomina(id).length).map(([id])=>`<option value="${id}" ${id === K.curso ? "selected" : ""}>${nombreCurso(id)} · ${nomina(id).length} estudiantes</option>`).join("")}</select></label><p class="nota" style="margin:0">Sale una hoja por estudiante, con su nombre para repasar.</p>`
+      ${nom ? `<label class="campo" style="margin-top:14px"><span>Curso</span><select class="inp" id="caCurso">${CURSOS_K.filter(([id])=> nomina(id).length).map(([id])=>`<option value="${id}" ${id === K.curso ? "selected" : ""}>${nombreCurso(id)} · ${nq(nomina(id).length, "estudiante", "estudiantes")}</option>`).join("")}</select></label><p class="nota" style="margin:0">Sale una hoja por estudiante, con su nombre para repasar.</p>`
         : `<label class="campo" style="margin-top:14px"><span>Texto para practicar</span><textarea class="inp" id="caTxt" style="min-height:92px">${esc(texto())}</textarea><small class="nota">${P.ay}</small></label>
       <div class="chips" id="caRap">${P.rap.map(([n], i)=>`<button type="button" data-i="${i}">${n}</button>`).join("")}</div>`}</div>
       ${comoSeVe(true)}`; enlaza();
@@ -5142,7 +5142,7 @@ HERR.grupos = (c)=>{
       res = Array.from({length:ng}, ()=>[]); pres.forEach((n,i)=> res[i % ng].push(n)); pintar();
     };
     if(res){
-      $("#gProy").onclick = ()=> abrirProy(`<div class="reloj-et">${esc(nombreCurso(K.curso))} · ${res.length} grupos</div><div class="grupos">${gruposHTML(res)}</div>`);
+      $("#gProy").onclick = ()=> abrirProy(`<div class="reloj-et">${esc(nombreCurso(K.curso))} · ${nq(res.length, "grupo", "grupos")}</div><div class="grupos">${gruposHTML(res)}</div>`);
       $("#gCopiar").onclick = async ()=> toast(await copiar(res.map((g,i)=>`Grupo ${i+1}: ${g.join(", ")}`).join("\n")) ? "Grupos copiados ✓" : "No se pudo copiar");
       $("#gPdf").onclick = async ()=> hacerPDF({content:[await cabPDF("", nombreCurso(K.curso)), {text:`Grupos · ${nombreCurso(K.curso)}`, fontSize:16, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,10]},
         {columns:[0,1].map(k=>({width:"*", stack: res.filter((_,i)=>i%2===k).map((g)=>{ const i = res.indexOf(g); return {stack:[{text:`Grupo ${i+1}`, bold:true, color:COL_G[i%COL_G.length], fontSize:13}, {ul:g, margin:[0,2,0,10]}], unbreakable:true}; })})), columnGap:20}]}, `Grupos ${nombreCurso(K.curso)}`);
@@ -5364,7 +5364,7 @@ HERR.planillas = (c)=>{
       <label class="campo"><span>Hoja</span><select class="inp" id="plaH"><option value="1">Horizontal</option><option value="0">Vertical</option></select></label></div>
       <div class="fila2"><label class="campo"><span>Alto de las filas</span><select class="inp" id="plaAl"><option value="compacto">Compacto</option><option value="normal">Normal</option><option value="amplio">Amplio (para escribir)</option></select></label>
       <label class="campo"><span>Filas en blanco al final</span><select class="inp" id="plaX">${[0,2,4,6].map(n=>`<option ${n===s.extraF?"selected":""}>${n}</option>`).join("")}</select></label></div>
-      <p class="nota" style="margin:0">${nomina().length} alumnos del ${esc(nombreCurso(K.curso))}. Las filas en blanco sirven para alumnos nuevos.</p></div>
+      <p class="nota" style="margin:0">${nq(nomina().length, "alumno", "alumnos")} del ${esc(nombreCurso(K.curso))}. Las filas en blanco sirven para alumnos nuevos.</p></div>
       <button class="btn pri full" id="plaPdf">👁️ Ver e imprimir</button>`;
     $("#plaH").value = s.horiz ? "1" : "0"; $("#plaAl").value = s.alto; $("#plaM").value = s.mes;
     const pintaF = ()=>{ if(!$("#plaD")) return; const D = diasSel(), propio = !!s.diasC[clave()], hay = LS.get("horarioCache", null); $$("#plaD button").forEach(b=> b.classList.toggle("on", D.includes(+b.dataset.d)));
@@ -5889,7 +5889,7 @@ HERR.planmes = (c)=>{
     /* temas de cada OA elegido: locomoción, fuerza, fracciones… */
     const TM = indL.map(([o, L])=>{ const T = temasOA(F.asig, o), k = temasCon(T, L); F.temas[o.c] = (F.temas[o.c] || []).filter(x=> k.includes(x)); return {o, T, k:k.length > 1 ? k : []}; }), pasa = (o, t)=>{ const m = TM.find(x=> x.o === o), h = F.temas[o.c]; return !h.length || temasT(m.T, t).some(k=> h.includes(k)); };
     F.inds = F.inds.filter(t=> indL.some(([o, L])=> L.includes(t) && pasa(o, t)));
-    c.innerHTML = cursosHTML() + `${mias.length ? `<div class="card"><h2>Tus planificaciones de ${esc(nombreCurso(cid))}</h2><div class="pm-lista">${mias.map(p=>`<button class="pm-fila" data-ab="${p.id}"><span class="pm-n"><b>${esc(mesNom(p.mes))}</b><small>${esc(p.asig)} · ${p.sem.reduce((n, s)=> n + s.clases.length, 0)} clases</small></span>${ico("chevron-right","flecha")}</button>`).join("")}</div></div>` : ""}
+    c.innerHTML = cursosHTML() + `${mias.length ? `<div class="card"><h2>Tus planificaciones de ${esc(nombreCurso(cid))}</h2><div class="pm-lista">${mias.map(p=>`<button class="pm-fila" data-ab="${p.id}"><span class="pm-n"><b>${esc(mesNom(p.mes))}</b><small>${esc(p.asig)} · ${nq(p.sem.reduce((n, s)=> n + s.clases.length, 0), "clase", "clases")}</small></span>${ico("chevron-right","flecha")}</button>`).join("")}</div></div>` : ""}
       <div class="card"><h2>Nueva planificación mensual</h2>
       <div class="fila2"><label class="campo"><span>Mes</span><select class="inp" id="pmMes">${M.map(m=>`<option value="${m}" ${m === F.mes ? "selected" : ""}>${mesNom(m)}</option>`).join("")}</select></label>
       <label class="campo"><span>Asignatura</span><select class="inp" id="pmAsig">${ASIGNATURAS.map(a=>`<option ${a === F.asig ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></label></div>
@@ -5928,7 +5928,7 @@ HERR.planmes = (c)=>{
   /* Con muchas horas semanales el mes se pide por partes (semanas completas), para que ninguna respuesta llegue cortada */
   async function llenarPlan(p, x){
     const G = []; p.sem.forEach((s, i)=>{ const L = s.clases.map((k, n)=>({k, s:i + 1, n:n + 1})).filter(y=> !y.k.d); if(!L.length) return; const u = G[G.length - 1]; if(u && u.length + L.length <= 14) u.push(...L); else G.push(L); });
-    const nT = G.flat().length; let nH = 0; x.avance = (n)=>{ if(x.W && nH + n) x.W.va(`${Math.min(nT, nH + n)} de ${nT} clases listas`); };
+    const nT = G.flat().length; let nH = 0; x.avance = (n)=>{ if(x.W && nH + n) x.W.va(`${Math.min(nT, nH + n)} de ${nq(nT, "clase lista", "clases listas")}`); };
     for(let g=0; g<G.length && !(x.W && x.W.no()); g++){
       try{ await llenarTramo(p, x, G[g], g, G.length); nH += G[g].length; }catch(e){ if(!p.sem.some(s=> s.clases.some(k=> k.d))) throw e; p.corto = esErrorRed(e) ? SIN_RED : (e.message || ""); break; } } }
   /* Datos que necesita la IA para seguir con una planificación ya guardada */
@@ -6074,7 +6074,7 @@ HERR.diplomas = (c)=>{
 /* ---------- Cuenta en Ajustes ---------- */
 function pintarCuenta(){
   const el = $("#cuentaK"); if(!el) return;
-  if(K.user){ el.innerHTML = `<p class="nota" style="margin-top:0">✓ Conectado como <b>${esc(K.user.email)}</b>. ${Object.keys(K.rosters).length} cursos cargados. Tus fichas se respaldan en la nube.</p><div class="fila2"><button class="btn sec" id="kSync">↻ Actualizar cursos</button><button class="btn peligro" id="kSalir">Cerrar sesión</button></div>`;
+  if(K.user){ el.innerHTML = `<p class="nota" style="margin-top:0">✓ Conectado como <b>${esc(K.user.email)}</b>. ${nq(Object.keys(K.rosters).length, "curso cargado", "cursos cargados")}. Tus fichas se respaldan en la nube.</p><div class="fila2"><button class="btn sec" id="kSync">↻ Actualizar cursos</button><button class="btn peligro" id="kSalir">Cerrar sesión</button></div>`;
     $("#kSync").onclick = async ()=>{ cargando(true, "Actualizando…", ""); try{ await sincronizar(); toast("Cursos actualizados ✓"); }catch(e){ toast(e.message); } finally{ cargando(false); pintarCuenta(); } };
     $("#kSalir").onclick = async ()=>{ await salirCuenta(); pintarCuenta(); };
   } else { el.innerHTML = loginHTML(); activarLogin(pintarCuenta); }
@@ -6313,7 +6313,7 @@ HERR.asistencia = (c)=>{
     const meses = Array.from(new Set(Object.keys(asisCurso()).map(f=>f.slice(0,7)).concat([hoyISO().slice(0,7)]))).sort().reverse();
     c.innerHTML = cursosHTML() + (al.length ? `<div class="card">
       <label class="campo"><span>Fecha</span><input class="inp" type="date" id="asF" value="${fecha}"></label>
-      <div class="asis-est ${reg?"ok":""}">${reg ? `✓ Registrada · ${al.length - aus.size} presentes, ${aus.size} ausente${aus.size===1?"":"s"}` : "Aún sin registrar"}</div>
+      <div class="asis-est ${reg?"ok":""}">${reg ? `✓ Registrada · ${nq(al.length - aus.size, "presente", "presentes")}, ${aus.size} ausente${aus.size===1?"":"s"}` : "Aún sin registrar"}</div>
       <p class="nota" style="margin:6px 0 0">Toca a quien esté ausente. Se guarda solo.</p>
       <div class="alumnos" id="asAl">${al.map(n=>`<button class="${aus.has(n)?"aus":""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>
       ${reg ? `<button class="btn peligro full" id="asBorrar">Borrar el registro de este día</button>` : `<button class="btn pri full" id="asTodos">Registrar: todos presentes</button>`}</div>
@@ -6334,7 +6334,7 @@ HERR.asistencia = (c)=>{
       const filas = al.map(n=>({n, r:pctAsistencia(n, K.curso, mes)})), fechas = Object.keys(asisCurso()).filter(f=> !mes || f.startsWith(mes)).sort(), dias = fechas.length, R = $("#asRes");
       if(!dias) R.innerHTML = `<p class="nota">Sin días registrados${mes?" este mes":""}.</p>`;
       else if(ver === "dia") R.innerHTML = `<p class="nota" style="margin-top:0">${dias} día${dias===1?"":"s"} registrado${dias===1?"":"s"}. Toca un día para abrirlo.</p><div class="as-dias">${fechas.slice().reverse().map(f=>{ const a = al.filter(n=> falto(f, n)), p = Math.round((al.length - a.length) * 1000 / al.length) / 10;
-        return `<button type="button" class="as-dia ${f === fecha ? "on" : ""}" data-f="${f}"><span class="as-fe"><small>${diaSem(f)}</small><b>${f.slice(8)}</b><small>${MESES[+f.slice(5,7)-1].slice(0,3)}</small></span><span class="as-de"><b>${al.length - a.length} presentes · ${a.length} ausente${a.length===1?"":"s"}</b><small>${a.length ? esc(a.join(", ")) : "Vinieron todos"}</small></span><em class="${p < 85 ? "bajo" : ""}">${pctT(p)}</em></button>`; }).join("")}</div>`;
+        return `<button type="button" class="as-dia ${f === fecha ? "on" : ""}" data-f="${f}"><span class="as-fe"><small>${diaSem(f)}</small><b>${f.slice(8)}</b><small>${MESES[+f.slice(5,7)-1].slice(0,3)}</small></span><span class="as-de"><b>${nq(al.length - a.length, "presente", "presentes")} · ${a.length} ausente${a.length===1?"":"s"}</b><small>${a.length ? esc(a.join(", ")) : "Vinieron todos"}</small></span><em class="${p < 85 ? "bajo" : ""}">${pctT(p)}</em></button>`; }).join("")}</div>`;
       else R.innerHTML = `<p class="nota" style="margin-top:0">${dias} día${dias===1?"":"s"} registrado${dias===1?"":"s"}. ✓ presente, ✗ ausente. En rojo, bajo 85%.</p><div class="as-plan"><table><thead><tr><th>Estudiante</th>${fechas.map(f=>`<th><small>${diaSem(f)}</small>${f.slice(8)}${mes ? "" : `<small>${MESES[+f.slice(5,7)-1].slice(0,3)}</small>`}</th>`).join("")}<th>Aus.</th><th>%</th></tr></thead><tbody>${filas.map(({n,r})=>`<tr class="${r.pct < 85 ? "bajo" : ""}"><td>${esc(n)}</td>${fechas.map(f=> falto(f, n) ? `<td class="no">✗</td>` : `<td class="si">✓</td>`).join("")}<td>${r.aus}</td><td><b>${pctT(r.pct)}</b></td></tr>`).join("")}</tbody></table></div>`;
       return {filas, dias, fechas};
     };
@@ -6608,7 +6608,7 @@ Responde solo JSON: {"actividades":[{"nombre":"...","minutos":10,"objetivo":"qu�
       if(!arr.length) throw new Error("La respuesta no traía actividades. Intenta de nuevo.");
       const nuevas = arr.map(a=>({id:"ac" + uid(), t:Date.now(), asig:B.asig, curso:B.curso, oa: oa.map(o=> o.c).join(", "), mom:B.mom, n:String(a.nombre), min: Math.max(3, Math.min(90, parseInt(a.minutos,10) || 10)), obj:String(a.objetivo||""), mat:String(a.materiales||""), org:String(a.organizacion||""),
         pasos:(Array.isArray(a.pasos) ? a.pasos : [a.pasos]).map(String).filter(Boolean), fac:String(a.mas_facil||""), dif:String(a.mas_dificil||""), eval:String(a.evaluar||"")}));
-      lista().push(...nuevas); guardarKit(); nuevas.forEach(x=> abiertos.add(x.id)); cargando(false); toast(`${nuevas.length} actividades nuevas ✓`); pintar();
+      lista().push(...nuevas); guardarKit(); nuevas.forEach(x=> abiertos.add(x.id)); cargando(false); toast(`${nq(nuevas.length, "actividad nueva", "actividades nuevas")} ✓`); pintar();
     }catch(e){ cargando(false); toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudieron crear"), 4500); }
   };
   async function planAct(xs, una){
@@ -6637,6 +6637,8 @@ function ampliarFoto(u){
   d.querySelector("button").onclick = fin; document.addEventListener("keydown", tec); document.body.appendChild(d); poner(.5, .4); d.querySelector("button").focus({preventScroll:true}); }
 const LETRAS_A = "ABCDE", INSTR_OMR = "Rellena completo el círculo de tu respuesta con lápiz grafito. Si te equivocas, borra bien y marca de nuevo. No rayes ni dobles los cuadrados negros.";
 /* Letras de cada pregunta (V/F o alternativas) y su número en la prueba */
+/* Cantidad con su palabra: 1 pregunta, 2 preguntas */
+function nq(n, uno, varios){ return n + " " + (+n === 1 ? uno : varios); }
 const letrasPr = (pr, i)=> (pr.let && pr.let[i]) || (/^[VF]$/.test(pr.pauta[i]||"") ? "VF" : LETRAS_A.slice(0, pr.alt)), todasLetras = (pr)=> Array.from({length:pr.n}, (_, i)=> letrasPr(pr, i)), numPr = (pr, i)=> (pr.nums && pr.nums[i]) || i + 1, codPr = (pr)=> pr.cod ?? OMR.codPrueba(pr.id);
 const ptsPr = (pr)=> Array.from({length:pr.n}, (_,i)=> +((pr.pts||[])[i]) || 1);
 /* Nota mínima: la escala del colegio va de 2,0 a 7,0; se puede cambiar en cada prueba */
@@ -6686,7 +6688,7 @@ HERR.corrector = (c)=>{
     if(pr) return pintarPrueba(pr);
     const mias = lista().filter(x=>x.curso === K.curso).sort((a,b)=>b.t-a.t);
     c.innerHTML = cursosHTML() + `<div class="card"><h2>Cómo funciona</h2><ol class="pasos"><li><span>Crea la prueba y marca su pauta.</span></li><li><span>Imprime las hojas de respuesta.</span></li><li><span>Fotografía cada hoja.<small>La app lee las marcas sola, sin internet. Las hojas dudosas te las muestra para revisarlas.</small></span></li></ol>
-      ${mias.length ? mias.map(x=>`<button class="herr" data-p="${x.id}"><span class="mos" style="--c:#c98a06;--ct:#fbeed2">${ico("scan-line")}</span><span>${esc(x.nom)}<br><small style="background:none;padding:0;color:var(--soft)">${x.n} preguntas · ${Object.keys(x.res||{}).length} corregidas</small></span>${ico("chevron-right","flecha")}</button>`).join("") : `<p class="nota">Aún no hay pruebas en ${esc(nombreCurso(K.curso))}.</p>`}</div>
+      ${mias.length ? mias.map(x=>`<button class="herr" data-p="${x.id}"><span class="mos" style="--c:#c98a06;--ct:#fbeed2">${ico("scan-line")}</span><span>${esc(x.nom)}<br><small style="background:none;padding:0;color:var(--soft)">${nq(x.n, "pregunta", "preguntas")} · ${nq(Object.keys(x.res||{}).length, "corregida", "corregidas")}</small></span>${ico("chevron-right","flecha")}</button>`).join("") : `<p class="nota">Aún no hay pruebas en ${esc(nombreCurso(K.curso))}.</p>`}</div>
       <div class="card"><h2>Nueva prueba</h2><label class="campo"><span>Nombre</span><input class="inp" id="coN" placeholder="Ej: Prueba de vida saludable"></label>
       <div class="fila2"><label class="campo"><span>Preguntas</span><input class="inp" id="coQ" type="number" min="3" max="45" value="15"></label>
       <label class="campo"><span>Alternativas</span><select class="inp" id="coA"><option value="4">A – D</option><option value="5">A – E</option><option value="3">A – C</option></select></label></div>
@@ -6719,7 +6721,7 @@ HERR.corrector = (c)=>{
     const lh = logroHab(pr, filas), menor = lh.slice().sort((a,b)=> a.pct - b.pct)[0], li = logroInd(pr, filas);
     const col = (p)=> p < 50 ? "#c0392b" : p < 70 ? "#d9940a" : "#2f9e6a";
     return `<div class="card an-hab"><h2>Logro por habilidad</h2>
-      ${lh.map(x=>`<div class="an-f ${x === menor && lh.length > 1 ? "baja" : ""}"><div class="an-t"><b>${esc(x.h)}</b><span>${x.pct}%</span></div><div class="an-b"><i style="width:${x.pct}%; background:${col(x.pct)}"></i></div><small>Preguntas ${x.qs.map(i=> numPr(pr, i)).join(", ")}${x.bajos.length ? ` · ${x.bajos.length} estudiante${x.bajos.length===1?"":"s"} bajo 50%` : ""}</small></div>`).join("")}
+      ${lh.map(x=>`<div class="an-f ${x === menor && lh.length > 1 ? "baja" : ""}"><div class="an-t"><b>${esc(x.h)}</b><span>${x.pct}%</span></div><div class="an-b"><i style="width:${x.pct}%; background:${col(x.pct)}"></i></div><small>${x.qs.length === 1 ? "Pregunta" : "Preguntas"} ${x.qs.map(i=> numPr(pr, i)).join(", ")}${x.bajos.length ? ` · ${x.bajos.length} estudiante${x.bajos.length===1?"":"s"} bajo 50%` : ""}</small></div>`).join("")}
       ${lh.length > 1 ? `<div class="an-foco"><b>Habilidad más descendida: ${esc(menor.h)} (${menor.pct}%)</b>${menor.bajos.length ? `<br><small>Bajo 50% en esta habilidad: ${esc(menor.bajos.join(", "))}</small>` : ""}</div>
       <button class="btn pri full" id="coRefuerzo">✨ Crear ficha de refuerzo de «${esc(menor.h)}»</button>` : ""}
       ${li.length ? `<details class="an-ind"><summary>Logro por indicador</summary>${li.map(x=>`<div class="an-i"><span>${esc(x.t)}</span><b style="color:${col(x.pct)}">${x.pct}%</b></div>`).join("")}</details>` : ""}</div>`;
@@ -6735,7 +6737,7 @@ HERR.corrector = (c)=>{
     const col = (p)=> p < 50 ? "#c0392b" : p < 70 ? "#d9940a" : "#2f9e6a";
     return `<div class="card an-preg"><div class="an-pcab"><h2>Análisis por pregunta</h2><button class="btn-mini" id="coOrden" type="button">${ordenDif ? "Orden 1, 2, 3…" : "Más difíciles primero"}</button></div>
       ${L.map(q=>`<div class="an-q ${q.pct < 50 ? "baja" : ""}"><div class="an-qc"><b>${numPr(pr, q.i)}</b><span class="an-qb"><i style="width:${q.pct}%; background:${col(q.pct)}"></i></span><strong style="color:${col(q.pct)}">${q.pct}%</strong></div>
-        <small>${q.ok} de ${q.tot} correctas · clave ${esc(pr.pauta[q.i] || "—")}${q.hab ? ` · ${esc(q.hab)}` : ""}${q.tema ? ` · ${esc(q.tema)}` : ""}</small>
+        <small>${nq(q.ok, "correcta", "correctas")} de ${q.tot} · clave ${esc(pr.pauta[q.i] || "—")}${q.hab ? ` · ${esc(q.hab)}` : ""}${q.tema ? ` · ${esc(q.tema)}` : ""}</small>
         ${q.err && q.err.pct >= 25 ? `<small class="an-err">Error frecuente: ${q.err.n} marcaron ${esc(q.err.l)} (${q.err.pct}%). Revisa qué los confundió.</small>` : ""}${q.blancos ? `<small>${q.blancos} sin responder</small>` : ""}</div>`).join("")}</div>`;
   };
   const habPDF = (pr, filas)=>{
@@ -6777,11 +6779,11 @@ HERR.corrector = (c)=>{
     $("#chTabla").onclick = async ()=>{ const body = [["N°","Clave","Puntaje","OA","Habilidad","Tema"].map(t=>({text:t, bold:true}))].concat(pr.pauta.map((c_,i)=> [String(numPr(pr, i)), c_ || "—", fmtP(pr.pts[i]), (pr.oaq||[])[i] || (numsOA(pr.oa).length === 1 ? pr.oa : ""), pr.habs[i] || "—", {text:pr.temas[i] || "", fontSize:8.5}]));
       const H2 = Array.from(new Set(pr.habs.filter(Boolean))), res = H2.map(h=>{ const qs = pr.habs.map((x,i)=> x === h ? i : -1).filter(i=> i >= 0); return [h, qs.map(i=> numPr(pr, i)).join(", "), fmtP(qs.reduce((a,i)=> a + pr.pts[i], 0))]; });
       await hacerPDF({content:[await cabPDF(pr.asig, nombreCurso(pr.curso)), tituloPDF(`Tabla de especificaciones · ${sinEmoji(pr.nom)}`),
-        {text:`${pr.n} preguntas${+pr.esc ? " con alternativas y preguntas escritas" : ""} · ${fmtP(maxT(pr))} puntos${pr.oa ? " · " + pr.oa : ""}`, fontSize:9.5, color:"#444", margin:[0,0,0,8]}, tablaPDF(body, [24, 36, 44, 50, 110, "*"]),
+        {text:`${nq(pr.n, "pregunta", "preguntas")}${+pr.esc ? " con alternativas y preguntas escritas" : ""} · ${nq(fmtP(maxT(pr)), "punto", "puntos")}${pr.oa ? " · " + pr.oa : ""}`, fontSize:9.5, color:"#444", margin:[0,0,0,8]}, tablaPDF(body, [24, 36, 44, 50, 110, "*"]),
         res.length ? {text:"Resumen por habilidad", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]} : "", res.length ? tablaPDF([["Habilidad","Preguntas","Puntos"].map(t=>({text:t, bold:true}))].concat(res), ["*", 150, 50]) : ""]}, "Tabla de especificaciones " + pr.nom); };
     $("#chIA").onclick = ()=>{ if(!ajustes.clave){ pedirClave(); return; } $("#chInp").click(); };
     $("#chInp").onchange = async e=>{ const fs = Array.from(e.target.files || []).slice(0, 6); e.target.value = ""; if(!fs.length) return;
-      cargando(true, "Analizando la prueba…", `${fs.length} foto${fs.length===1?"":"s"} · ${pr.n} preguntas`);
+      cargando(true, "Analizando la prueba…", `${fs.length} foto${fs.length===1?"":"s"} · ${nq(pr.n, "pregunta", "preguntas")}`);
       try{ const fotos = []; for(const f of fs) fotos.push(await reducirImagen(f, 1600));
         const t = await llamarGemini(`Eres experto en evaluación educativa en Chile (Agencia de Calidad de la Educación, SIMCE). Las fotos muestran una prueba de ${pr.asig} de ${nombreCurso(pr.curso)}, en orden de páginas.
 Analiza las preguntas de selección múltiple numeradas del 1 al ${pr.n}. Para cada una indica la habilidad que evalúa, usando SOLO una de estas: ${H.join(", ")}.
@@ -6820,7 +6822,7 @@ Responde solo JSON: {"preguntas":[{"n":1,"habilidad":"...","oa":"OA 1","tema":".
       ${retroHTML(pr, lista_)}
       ${lista_.length ? `<button class="btn ${(pr.habs||[]).some(Boolean) ? "sec" : "pri"} full" id="coPdf">🖨️ Ver e imprimir resultados</button><button class="btn sec full" id="coCopia" style="margin-top:10px">${ico("copy")} Copiar notas en orden de lista</button>` : ""}
       <button class="btn peligro full" id="coBorrar" style="margin-top:10px">Borrar esta prueba</button>`;
-    $("#coVolver").onclick = ()=>{ if(colaCo.length && !confirm(`Quedan ${colaCo.length} hojas por revisar. ¿Salir sin revisarlas?`)) return; pautaAb = false; colaCo = []; colaTot = 0; fallasCo = []; abierta = null; habAbierto = false; pintar(); };
+    $("#coVolver").onclick = ()=>{ if(colaCo.length && !confirm(`${colaCo.length === 1 ? "Queda 1 hoja" : `Quedan ${colaCo.length} hojas`} por revisar. ¿Salir sin revisar?`)) return; pautaAb = false; colaCo = []; colaTot = 0; fallasCo = []; abierta = null; habAbierto = false; pintar(); };
     const bo = $("#coOrden"); if(bo) bo.onclick = ()=>{ ordenDif = !ordenDif; const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); };
     tarjetaHabs(pr);
     activarRetro(pr, lista_, ()=>{ const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); });
@@ -6882,7 +6884,7 @@ Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente $
     const revisar = (leido, urlFoto)=>{
       let fila = pr.b && leido.fila === "B" ? "B" : "A"; let punE = leido.e ?? null; const resp = leido.respuestas.slice(), duda = (leido.duda||[]).slice(), DU = {doble:"con dos marcas", suave:"con marca muy suave", blanco:"en blanco"}; let alumno = al.includes(leido.nombre) ? leido.nombre : emparejarNombre(leido.nombre, al);
       const dib = ()=>{
-        const V = fila === "B" ? vistaB(pr) : pr, totRev = ()=>{ const R_ = {r:resp, e:punE, dec:(pr.res[alumno]||{}).dec}, no = notaR(V, R_); return no == null ? `${fmtP(puntosR(V, R_))} puntos · falta lo escrito` : `${fmtP(puntosR(V, R_))}/${fmtP(maxT(pr))} puntos · Nota <b>${fmt1(no)}</b>`; };
+        const V = fila === "B" ? vistaB(pr) : pr, totRev = ()=>{ const R_ = {r:resp, e:punE, dec:(pr.res[alumno]||{}).dec}, no = notaR(V, R_); return no == null ? `${nq(fmtP(puntosR(V, R_)), "punto", "puntos")} · falta lo escrito` : `${fmtP(puntosR(V, R_))}/${nq(fmtP(maxT(pr)), "punto", "puntos")} · Nota <b>${fmt1(no)}</b>`; };
         $("#coRev").innerHTML = `<div class="card rev" style="margin-top:12px"><h2>Revisar hoja${colaTot > 1 ? ` ${colaTot - colaCo.length} de ${colaTot}` : ""}</h2>
           ${leido.otra ? `<div class="aviso" style="margin-bottom:8px"><b>Esta hoja parece de otra prueba.</b> Compruébalo antes de guardar.</div>` : ""}
           ${urlFoto ? `<button type="button" class="rev-lupa" id="revLupa" aria-label="Ampliar la foto"><img src="${urlFoto}" class="rev-foto" alt="Foto de la hoja"><span>Toca para ampliar</span></button>` : ""}
@@ -6925,7 +6927,7 @@ Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente $
       const pct = Array.from({length:pr.n}, (_,i)=> Math.round(filas.filter(([,r])=> r.r[i] === pr.pauta[i]).length * 100 / filas.length));
       const notas = filas.map(([,r])=> notaR(pr, r)).filter(x=> x != null), prom = notas.length ? notas.reduce((a,b)=>a+b,0) / notas.length : null;
       await pdfDoc("", nombreCurso(pr.curso), {content:[tituloPDF(`Resultados · ${sinEmoji(pr.nom)}`),
-        {text:`${pr.n} preguntas${+pr.esc ? " con alternativas y preguntas escritas" : ""} · ${fmtP(maxT(pr))} puntos · exigencia ${pr.exig}% · promedio del curso ${fmt1(prom)} · aprobados ${notas.filter(n=>n>=4).length} de ${notas.length}`, fontSize:9.5, color:"#444", margin:[0,0,0,8]},
+        {text:`${nq(pr.n, "pregunta", "preguntas")}${+pr.esc ? " con alternativas y preguntas escritas" : ""} · ${nq(fmtP(maxT(pr)), "punto", "puntos")} · exigencia ${pr.exig}% · promedio del curso ${fmt1(prom)} · aprobados ${notas.filter(n=>n>=4).length} de ${notas.length}`, fontSize:9.5, color:"#444", margin:[0,0,0,8]},
         tablaPDF(body, [22,"*",60,50]),
         {text:"Análisis por pregunta", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
         tablaPDF([["N°","Clave","Correctas","Logro","Error más frecuente","Habilidad"].map(t=>({text:t, bold:true}))].concat(statsPreg(pr, filas).map(q=> [String(numPr(pr, q.i)), pr.pauta[q.i] || "—", `${q.ok}/${q.tot}`, {text:q.pct + "%", bold:true, color: q.pct < 50 ? "#b3261e" : "#222"}, q.err ? `${q.err.l} (${q.err.pct}%)` : "—", q.hab || "—"])), [24, 36, 52, 40, 90, "*"]),
@@ -7063,7 +7065,7 @@ HERR.informe = (c)=> panelRedaccion(c, {tit:"Nuevo informe", archivo:"Instrucci�
     const esEF = ()=> asigInf() === "Educación Física y Salud";
     const datos = ()=>{ const a = v_("rdAl"); if(!a || !esEF()){ $("#inDatos").textContent = ""; return; }
       const r = pctAsistencia(a), dec = ((K.kit.decimas[K.curso]||{})[a]||[]).reduce((s,x)=>s+x.v,0);
-      $("#inDatos").textContent = [r ? `Asistencia a EF: ${String(r.pct).replace(".",",")}% (${r.dias} clases registradas)` : "", dec ? `Décimas acumuladas: +${fmt1(dec)}` : ""].filter(Boolean).join(" · ") || "Sin asistencia ni décimas registradas para este estudiante."; };
+      $("#inDatos").textContent = [r ? `Asistencia a EF: ${String(r.pct).replace(".",",")}% (${nq(r.dias, "clase registrada", "clases registradas")})` : "", dec ? `Décimas acumuladas: +${fmt1(dec)}` : ""].filter(Boolean).join(" · ") || "Sin asistencia ni décimas registradas para este estudiante."; };
     $("#inAsig").onchange = e=>{ const a = e.target.value; LS.set("inAsig", a);
       const f = chipsSel("inF"), m = chipsSel("inM"); // se conservan las frases comunes ya marcadas
       $("#inFz").innerHTML = chipsHTML("inF", frasesInf(a, "f"), f); $("#inMz").innerHTML = chipsHTML("inM", frasesInf(a, "m"), m); activar(); datos(); };
@@ -7510,7 +7512,7 @@ HERR.implementos = (c)=>{
     const inv = kitLista("inventario"), pres = kitLista("prestamos"), pend = pres.filter(p=>!p.dev);
     const fuera = (id)=> pend.filter(p=>p.item === id).reduce((s,p)=>s + (+p.cant||0), 0);
     c.innerHTML = `<div class="card"><h2>Prestar</h2>
-      ${inv.length ? `<label class="campo"><span>Implemento</span><select class="inp" id="imI">${inv.map(i=>`<option value="${i.id}">${esc(i.nom)} (${Math.max(0, i.cant - fuera(i.id))} disponibles)</option>`).join("")}</select></label>
+      ${inv.length ? `<label class="campo"><span>Implemento</span><select class="inp" id="imI">${inv.map(i=>`<option value="${i.id}">${esc(i.nom)} (${nq(Math.max(0, i.cant - fuera(i.id)), "disponible", "disponibles")})</option>`).join("")}</select></label>
       <div class="fila2"><label class="campo"><span>Cantidad</span><input class="inp" type="number" id="imC" value="1" min="1"></label><label class="campo"><span>Curso</span><select class="inp" id="imCu">${CURSOS_K.map(([id,l])=>`<option value="${id}" ${id===K.curso?"selected":""}>${l} básico</option>`).join("")}<option value="">Otro</option></select></label></div>
       <label class="campo"><span>¿A quién?</span><input class="inp" id="imA" list="imLista" placeholder="Nombre"><datalist id="imLista">${nomina().map(n=>`<option value="${esc(n)}">`).join("")}</datalist></label>
       <button class="btn pri full" id="imPrestar">Registrar préstamo</button>` : `<p class="nota">Primero agrega tus implementos al inventario.</p>`}</div>
@@ -7679,7 +7681,7 @@ function evidenciasCob(asig, nivel){
   (K.kit.actividades||[]).forEach(a=>{ if(!mismo(a.asig, a.curso)) return; numsOA(a.oa).forEach(nu=> add(nu, {k:"actividad", t:a.n, f:a.t})); });
   (K.kit.corrector||[]).forEach(pr=>{ if(pr.asig !== asig || nivelDeCurso(nombreCurso(pr.curso)) !== nivel) return;
     const filas = Object.values(pr.res||{}).filter(r=> r && r.r);
-    oasPrueba(pr).forEach(n=> add(n, {k:"corregida", t:pr.nom + (filas.length ? ` · ${filas.length} hojas` : ""), f:pr.t, ev:filas.length > 0, logro:logroOA(pr, filas, n)})); });
+    oasPrueba(pr).forEach(n=> add(n, {k:"corregida", t:pr.nom + (filas.length ? ` · ${nq(filas.length, "hoja", "hojas")}` : ""), f:pr.t, ev:filas.length > 0, logro:logroOA(pr, filas, n)})); });
   if(asig === ASIG_PROF()) (K.kit.bitacora||[]).forEach(b=>{ if(nivelDeCurso(nombreCurso(b.curso)) !== nivel) return; new Set(numsOA(b.oa)).forEach(n=> add(n, {k:"clase", t:"Clase del " + fISO(b.fecha).slice(0,5) + (b.obj ? " · " + b.obj : ""), f:new Date(b.fecha + "T12:00").getTime()})); });
   claseLecc(asig, nivel).forEach(x=>{ if(x.oa) add(numOA(x.oa), {k:"clase", t:"Clase del " + fISO(x.f).slice(0, 5) + " · " + x.tx.split("\n")[0].replace(/^(objetivo( de la clase)?|actividad( central)?)\s*:\s*/i, ""), f:new Date(x.f + "T12:00").getTime()}); });
   (K.kit.cobertura||[]).forEach(m=>{ if(m.asig !== asig || m.nivel !== nivel) return; add(numOA(m.c), {k:"marca", t: m.est === "eval" ? "Marcado como evaluado" : "Marcado como trabajado", f:m.t, ev:m.est === "eval", manual:m.est}); });
@@ -7714,7 +7716,7 @@ function pintarCobertura(c){
           <div class="cob-man">${man ? `${man.manual === "trab" ? `<button data-man="eval">✓ Lo evalué</button>` : ""}<button data-man="">Quitar mi marca</button>` : `<button data-man="trab">✓ Lo trabajé</button><button data-man="eval">✓ Lo evalué</button>`}</div></div>` : ""}</div>`; };
     c.innerHTML = segCurriculo("cob") + `<div class="cursos" id="cbC">${CURSOS.slice(0,8).map(x=>`<button data-cc="${x}" class="${x===B.curso?"on":""}">${x.split(" ")[0]}</button>`).join("")}</div><div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="cbA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       ${oas.length ? `<div class="cob-res"><div class="anillo" style="--v:${pct}"><b>${pct}%</b><small>cubierto</small></div><div class="cob-num">
-        <div style="--c:${EST_COB.eval.c}"><b>${cuenta.eval}</b>evaluados</div><div style="--c:${EST_COB.trab.c}"><b>${cuenta.trab}</b>solo trabajados</div><div style="--c:${EST_COB.pend.c}"><b>${cuenta.pend}</b>pendientes</div>
+        <div style="--c:${EST_COB.eval.c}"><b>${cuenta.eval}</b>${cuenta.eval === 1 ? "evaluado" : "evaluados"}</div><div style="--c:${EST_COB.trab.c}"><b>${cuenta.trab}</b>${cuenta.trab === 1 ? "solo trabajado" : "solo trabajados"}</div><div style="--c:${EST_COB.pend.c}"><b>${cuenta.pend}</b>${cuenta.pend === 1 ? "pendiente" : "pendientes"}</div>
         ${logroP != null ? `<div style="--c:${logroP < 60 ? "#c2410c" : "#1e8a5f"}"><b>${logroP}%</b>logro promedio</div>` : ""}</div></div>
 ` : ""}</div>
       ${oas.length ? `<div class="chips cob-fil">${[["","Todos " + oas.length],["pend","Pendientes " + cuenta.pend],["trab","Trabajados " + cuenta.trab],["eval","Evaluados " + cuenta.eval]].map(([k,t])=>`<button data-fil="${k}" class="${B.fil===k?"on":""}">${t}</button>`).join("")}</div>
@@ -7749,7 +7751,7 @@ function pintarCobertura(c){
       await hacerPDF({pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9.5}, content:[await cabPDF(B.asig, B.curso),
         {text:"Informe de cobertura curricular", fontSize:15, bold:true, color:NAVY, alignment:"center", margin:[0,0,0,2]},
         {text:`${B.curso} · ${new Date().toLocaleDateString("es-CL")}`, alignment:"center", color:"#666", fontSize:10, margin:[0,0,0,8]},
-        {text:`${pct}% de los OA cubiertos: ${cuenta.eval} evaluados, ${cuenta.trab} solo trabajados y ${cuenta.pend} pendientes${logroP != null ? `. Logro promedio en pruebas corregidas: ${logroP}%` : ""}.`, alignment:"justify", margin:[0,0,0,8]},
+        {text:`${pct}% de los OA cubiertos: ${nq(cuenta.eval, "evaluado", "evaluados")}, ${nq(cuenta.trab, "solo trabajado", "solo trabajados")} y ${nq(cuenta.pend, "pendiente", "pendientes")}${logroP != null ? `. Logro promedio en pruebas corregidas: ${logroP}%` : ""}.`, alignment:"justify", margin:[0,0,0,8]},
         {table:{headerRows:1, widths:[34, "*", 58, 110, 34], body}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4}}]}, `Cobertura ${B.asig} ${B.curso}`);
     };
   };
@@ -7800,7 +7802,7 @@ function pintarResultados(c){
     const trP = pares.map(x=> x.cu + "|" + x.as), trC = F.foco && trP.includes(F.foco) ? F.foco : trP.includes(F.tray) ? F.tray : trP.slice().sort((a,b)=> todas.filter(x=> x.curso + "|" + x.asig === b).length - todas.filter(x=> x.curso + "|" + x.asig === a).length)[0], trD = datosTray(todas, trC), verTray = ()=>{ const v = $("#trCard"); if(v) v.outerHTML = trayHTML(datosTray(todas, F.trV), trP, F.trV); activarTray(todas, trP, F.trV, (k)=>{ F.trV = k; F.tray = k; LS.set("resB", F); verTray(); }); }; F.trV = trC;
     c.innerHTML = cab + `
       <div class="card rs-hero"><div class="rs-big"><small>Logro general${filtro ? ` · ${esc(filtro[0])} · ${esc(filtro[1])}` : ""}</small><b style="color:${colLogro(general)}">${general}%</b><i class="rs-barra"><i style="width:${general}%; background:${colLogro(general)}"></i></i></div>
-        <div class="rs-kpis"><div><b style="color:${bajos.length ? "#c2410c" : "#1e8a5f"}">${Math.round(bajos.length * 100 / alumnos.length)}%</b>por reforzar<small>${bajos.length} de ${alumnos.length} estudiantes</small></div><div><b>${pruebas.size}</b>pruebas<small>${filas.length} hojas corregidas</small></div></div>
+        <div class="rs-kpis"><div><b style="color:${bajos.length ? "#c2410c" : "#1e8a5f"}">${Math.round(bajos.length * 100 / alumnos.length)}%</b>por reforzar<small>${bajos.length} de ${alumnos.length} estudiantes</small></div><div><b>${pruebas.size}</b>${pruebas.size === 1 ? "prueba" : "pruebas"}<small>${nq(filas.length, "hoja corregida", "hojas corregidas")}</small></div></div>
         ${filtro ? `<button class="btn sec full" id="rsTodo" style="margin-top:10px">Ver todos los cursos</button>` : ""}${nivelesHTML(alumnos.map(a=> a.p), "Estudiantes por nivel de logro")}</div>
       ${(()=>{ const acc = []; const habL = Object.entries(hab).map(([h,v])=>({h, p:prom_(v)})).sort((a,b)=> a.p - b.p);
         if(oaL[0] && oaL[0].p < 75) acc.push(`<b>Prioriza OA ${oaL[0].n}</b> en ${esc(oaL[0].curso)} · ${esc(abrevAsig(oaL[0].asig))}: logro ${oaL[0].p}%.`);
@@ -7815,7 +7817,7 @@ function pintarResultados(c){
       ${trD ? trayHTML(trD, trP, trC) : ""}
       ${meses.length > 1 ? evoCursosHTML(filas, meses) : ""}
       ${meses.length > 1 && false ? `<div class="card"><h2>Evolución</h2><div class="rs-evo">${meses.map(k=>{ const v = prom_(filas.filter(x=> x.f.getFullYear() * 12 + x.m === k).map(x=> x.logro)); return `<div><span style="height:${Math.max(6, v)}%; background:${colLogro(v)}"><em>${v}%</em></span><small>${MESES_C[k % 12]}</small></div>`; }).join("")}</div></div>` : ""}
-      ${Object.keys(hab).length ? `<div class="card"><h2>Logro por habilidad</h2>${Object.entries(hab).map(([h,v])=>({h, p:prom_(v), n:v.length})).sort((a,b)=> a.p - b.p).map(x=>`<div class="rs-hab"><div><b>${esc(x.h)}</b><span style="color:${colLogro(x.p)}">${x.p}%</span></div><i><i style="width:${x.p}%; background:${colLogro(x.p)}"></i></i><small>${x.n} respuestas</small></div>`).join("")}</div>` : ""}
+      ${Object.keys(hab).length ? `<div class="card"><h2>Logro por habilidad</h2>${Object.entries(hab).map(([h,v])=>({h, p:prom_(v), n:v.length})).sort((a,b)=> a.p - b.p).map(x=>`<div class="rs-hab"><div><b>${esc(x.h)}</b><span style="color:${colLogro(x.p)}">${x.p}%</span></div><i><i style="width:${x.p}%; background:${colLogro(x.p)}"></i></i><small>${nq(x.n, "respuesta", "respuestas")}</small></div>`).join("")}</div>` : ""}
       ${oaL.length ? `<div class="card"><h2>OA que más necesitan apoyo</h2>${oaL.slice(0, 5).map((o,k)=>{ const ob = oaObj(o); return `<div class="rs-oa" style="--c:${colLogro(o.p)}"><div class="rs-oa-c"><b>OA ${o.n}</b><small>${esc(o.curso)} · ${esc(abrevAsig(o.asig))}</small><span>${o.p}%</span></div>${ob ? `<p>${esc(ob.t)}</p>` : ""}${o.p < 75 && ob ? `<button class="rs-refb" data-ref="${k}">✨ Guía de refuerzo</button>` : ""}</div>`; }).join("")}</div>` : ""}
       <div class="card"><h2>Estudiantes por reforzar</h2>${bajos.length ? `<p class="nota" style="margin-top:0">Promedio de logro bajo 60% en las pruebas corregidas.</p>${cursos.filter(cu=> bajos.some(a=> a.curso === cu)).map((cu,k)=>`<details class="rs-al" ${k === 0 ? "open" : ""}><summary>${esc(cu)} <small>${bajos.filter(a=> a.curso === cu).length}</small></summary>${bajos.filter(a=> a.curso === cu).map(a=>`<div><span>${esc(a.al)}</span><small>${a.v.length} prueba${a.v.length===1?"":"s"}</small><b style="color:${colLogro(a.p)}">${a.p}%</b></div>`).join("")}</details>`).join("")}` : `<p class="nota" style="margin:0">Nadie bajo 60%. 👏</p>`}</div>
       <div class="card"><h2>Currículum evaluado</h2><p class="nota" style="margin-top:0">Cada punto es un OA del programa. Con color, los que ya tienen resultados.</p>${curEv.map(x=>`<div class="rs-cur"><div><b>${esc(x.cu)} · ${esc(abrevAsig(x.as))}</b><small>${Object.keys(x.ev).length} de ${x.prog.length} OA</small></div><div class="rs-dots">${x.prog.map(o=>{ const v = x.ev[numOA(o.c)]; return `<i title="${esc(o.c)}${v != null ? " · " + v + "%" : ""}" style="${v != null ? `background:${colLogro(v)}; border-color:${colLogro(v)}` : ""}"></i>`; }).join("")}</div></div>`).join("")}</div>
@@ -7829,7 +7831,7 @@ function pintarResultados(c){
       const lin = {hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4};
       const content = [await cabPDF(F.asig || "Todas las asignaturas", ""), {text:"Informe de resultados de aprendizaje", fontSize:16, bold:true, color:NAVY, alignment:"center"},
         {text:`${F.per ? F.per + "° semestre" : "Año completo"}${F.asig ? " · " + F.asig : ""}${filtro ? " · " + filtro.join(" · ") : ""} · ${new Date().toLocaleDateString("es-CL")}`, alignment:"center", color:"#666", fontSize:10, margin:[0,2,0,8]},
-        {text:`Logro general ${general}%. ${bajos.length} de ${alumnos.length} estudiantes (${Math.round(bajos.length*100/alumnos.length)}%) tienen un logro promedio bajo 60% y requieren refuerzo. Datos de ${pruebas.size} pruebas y ${filas.length} hojas corregidas.`, alignment:"justify"},
+        {text:`Logro general ${general}%. ${bajos.length} de ${alumnos.length} estudiantes (${Math.round(bajos.length*100/alumnos.length)}%) ${bajos.length === 1 ? "tiene" : "tienen"} un logro promedio bajo 60% y ${bajos.length === 1 ? "requiere" : "requieren"} refuerzo. Datos de ${nq(pruebas.size, "prueba", "pruebas")} y ${nq(filas.length, "hoja corregida", "hojas corregidas")}.`, alignment:"justify"},
         T("Logro por curso y asignatura"), {table:{headerRows:1, widths:[60].concat(asigs.map(()=> "*")), body:[[{text:"Curso", bold:true}].concat(asigs.map(a=>({text:abrevAsig(a), bold:true, alignment:"center"})))].concat(cursos.map(cu=> [cu].concat(asigs.map(as=>{ const v = celda(cu, as); return {text: v == null ? "—" : v + "%", alignment:"center", bold:v != null, color:colLogro(v)}; }))))}, layout:lin}];
       if(Object.keys(hab).length) content.push(T("Logro por habilidad"), {table:{headerRows:1, widths:["*", 60, 70], body:[[{text:"Habilidad", bold:true}, {text:"Logro", bold:true}, {text:"Respuestas", bold:true}]].concat(Object.entries(hab).map(([h,v])=> [h, {text:prom_(v) + "%", bold:true, color:colLogro(prom_(v))}, String(v.length)]))}, layout:lin});
       if(oaL.length) content.push(T("OA con menor logro"), {table:{headerRows:1, widths:[40, 70, "*", 40], body:[[{text:"OA", bold:true}, {text:"Curso", bold:true}, {text:"Objetivo", bold:true}, {text:"Logro", bold:true}]].concat(oaL.slice(0, 8).map(o=>{ const ob = oaObj(o); return ["OA " + o.n, `${o.curso}\n${abrevAsig(o.asig)}`, {text: ob ? sinEmoji(ob.t) : "", alignment:"justify", fontSize:8.5}, {text:o.p + "%", bold:true, color:colLogro(o.p)}]; }))}, layout:lin});
@@ -7867,7 +7869,7 @@ function graficoTr(x){ const W = 340, H = 190, L = 34, R_ = 16, T = 14, B = 26, 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${bn(0,45,"#fbe6e2")}${bn(45,70,"#fdf1d6")}${bn(70,100,"#def2e6")}${[0,45,70,100].map(v=> `<text x="${L - 5}" y="${ys(v) + 3.5}" text-anchor="end" font-size="10" fill="#5b7383" ${F}>${v}%</text>`).join("")}${n > 1 ? `<polyline fill="none" stroke="#0f3a52" stroke-width="2.4" points="${x.ms.map((m, i)=> xs(i) + "," + ys(m.v)).join(" ")}"/>` : ""}${x.ms.map((m, i)=> `<circle cx="${xs(i)}" cy="${ys(m.v)}" r="4.5" fill="#0f3a52"/><text x="${xs(i)}" y="${m.v > 90 ? ys(m.v) + 18 : ys(m.v) - 9}" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f3a52" ${F}>${m.v}%</text><text x="${xs(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#40566a" ${F}>${mesTr(m.k)}</text>`).join("")}</svg>`; }
 const habsTr = (x)=>{ const h = {}; x.v.forEach(q=> (q.pr.habs||[]).forEach((k, i)=>{ if(k) (h[k] = h[k] || []).push(q.ok[i] ? 100 : 0); })); return Object.entries(h).map(([k, v])=> ({k, p:prom_(v)})).sort((a,b)=> a.p - b.p); };
 const fechaTr = (f)=> String(f.getDate()).padStart(2,"0") + "/" + String(f.getMonth()+1).padStart(2,"0");
-function fraseTr(x){ const H = habsTr(x), t = x.d == null ? `Tiene resultados de un solo mes, con ${x.z}% de logro (nivel ${nivelRef(x.z).t}).` : x.d > 0 ? `Subió ${x.d} puntos entre ${mesTr(x.ms[0].k)} y ${mesTr(x.ms[x.ms.length-1].k)}, y hoy está en nivel ${nivelRef(x.z).t}.` : x.d < 0 ? `Bajó ${-x.d} puntos entre ${mesTr(x.ms[0].k)} y ${mesTr(x.ms[x.ms.length-1].k)}, y hoy está en nivel ${nivelRef(x.z).t}.` : `Se mantiene en ${x.z}% de logro, nivel ${nivelRef(x.z).t}.`; return t + (H.length > 1 && H[0].p < 70 && H[H.length-1].p - H[0].p >= 5 ? ` La habilidad que más necesita reforzar es «${H[0].k}» (${H[0].p}%).` : ""); }
+function fraseTr(x){ const H = habsTr(x), t = x.d == null ? `Tiene resultados de un solo mes, con ${x.z}% de logro (nivel ${nivelRef(x.z).t}).` : x.d > 0 ? `Subió ${nq(x.d, "punto", "puntos")} entre ${mesTr(x.ms[0].k)} y ${mesTr(x.ms[x.ms.length-1].k)}, y hoy está en nivel ${nivelRef(x.z).t}.` : x.d < 0 ? `Bajó ${nq(-x.d, "punto", "puntos")} entre ${mesTr(x.ms[0].k)} y ${mesTr(x.ms[x.ms.length-1].k)}, y hoy está en nivel ${nivelRef(x.z).t}.` : `Se mantiene en ${x.z}% de logro, nivel ${nivelRef(x.z).t}.`; return t + (H.length > 1 && H[0].p < 70 && H[H.length-1].p - H[0].p >= 5 ? ` La habilidad que más necesita reforzar es «${H[0].k}» (${H[0].p}%).` : ""); }
 function abrirTray(D, n){ const x = D.al.find(y=> y.n === n); if(!x) return; const H = habsTr(x);
   $("#trCuerpo").innerHTML = `<h3 style="padding-right:52px">${esc(x.n)}</h3><p class="nota" style="margin:2px 0 0">${esc(D.curso)} · ${esc(D.asig)} · ${D.anio}</p>
     <div class="tr-k"><div><b>${x.a}%</b>${x.d == null ? "único mes" : "primer mes"}</div><div><b>${x.z}%</b>${nivelRef(x.z).t}</div><div><b style="color:${x.d > 0 ? "#14663f" : x.d < 0 ? "#9c2417" : "#0f3a52"}">${x.d == null ? "—" : firmaPts(x.d)}</b>${x.d < 0 ? "puntos de baja" : "puntos de avance"}</div></div>
@@ -8030,7 +8032,7 @@ function bloqueGuia(b, p){
     case "check": { const s = new Set(p.checks[b.id]||[]); return `<div class="g-check" data-ck="${b.id}"><div class="g-check-cab">${ico("list-checks")} Lista de revisión <span>${s.size} de ${b.x.length}</span></div>${b.x.map((x,i)=>`<label class="${s.has(i)?"on":""}"><input type="checkbox" data-i="${i}" ${s.has(i)?"checked":""}><span>${marcar(x)}</span></label>`).join("")}</div>`; }
     case "frases": return `<div class="g-frases">${b.x.map(([no,si])=>`<div class="g-par"><div class="no"><span>En vez de</span>${marcar(no)}</div><div class="si"><span>Prueba con</span>${marcar(si)}</div></div>`).join("")}</div>`;
     case "mitos": { const r0 = p.mitos || {}, km = (m)=> m[0].slice(0,40), r = b.x.map(m=> r0[km(m)]), ok = b.x.filter((m,i)=> r[i] && r[i] === m[1]).length, resp = b.x.filter((m,i)=> r[i]).length;
-      return `<div class="g-mitos">${resp ? `<div class="g-mitos-tot">Llevas ${ok} de ${resp} correctas${resp === b.x.length ? " · ¡completaste el desafío!" : ""}</div>` : ""}${b.x.map(([a,v,e],i)=>`<div class="g-mito ${r[i] ? (r[i]===v ? "bien" : "mal") : ""}" data-m="${esc(a.slice(0,40))}"><p>${marcar(a)}</p>
+      return `<div class="g-mitos">${resp ? `<div class="g-mitos-tot">Llevas ${nq(ok, "correcta", "correctas")} de ${resp}${resp === b.x.length ? " · ¡completaste el desafío!" : ""}</div>` : ""}${b.x.map(([a,v,e],i)=>`<div class="g-mito ${r[i] ? (r[i]===v ? "bien" : "mal") : ""}" data-m="${esc(a.slice(0,40))}"><p>${marcar(a)}</p>
         ${r[i] ? `<div class="g-mito-r"><b>${v === "mito" ? "Mito" : "Evidencia"}</b>${r[i] === v ? " · acertaste" : " · tu respuesta: " + (r[i] === "mito" ? "mito" : "evidencia")}<br>${marcar(e)}</div>`
           : `<div class="g-mito-b"><button data-r="mito">Mito</button><button data-r="evidencia">Evidencia</button></div>`}</div>`).join("")}${resp ? `<button class="btn sec" data-mreset style="margin-top:6px">↻ Volver a intentar</button>` : ""}</div>`; }
     case "pasos": return `<ol class="g-pasos">${b.x.map(([t,x],i)=>`<li><span class="g-pn">${i+1}</span><div><b>${marcar(t)}</b>${x ? `<p>${marcar(x)}</p>` : ""}</div></li>`).join("")}</ol>`;
@@ -8039,7 +8041,7 @@ function bloqueGuia(b, p){
     case "ef": return `<div class="g-efb"><div class="g-tag">${ico("heart-pulse")} En Educación Física</div><p>${marcar(b.x)}</p></div>`;
     case "fuentes": return `<ul class="g-fuentes">${b.x.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
     case "quiz": { const r = p.quiz || {}, hechas = b.x.filter(q=> r[q.id] !== undefined), ok = hechas.filter(q=> r[q.id] === q.ok).length;
-      return `<div class="g-quiz">${hechas.length ? `<div class="g-mitos-tot">Llevas ${ok} de ${hechas.length} correctas${hechas.length === b.x.length ? (ok === b.x.length ? " · ¡todas correctas!" : " · revisa las explicaciones") : ""}</div>` : ""}
+      return `<div class="g-quiz">${hechas.length ? `<div class="g-mitos-tot">Llevas ${nq(ok, "correcta", "correctas")} de ${hechas.length}${hechas.length === b.x.length ? (ok === b.x.length ? " · ¡todas correctas!" : " · revisa las explicaciones") : ""}</div>` : ""}
         ${b.x.map((q,n)=>{ const elegida = r[q.id];
           return `<div class="g-q" data-q="${q.id}"><p><b>${n+1}.</b> ${marcar(q.q)}</p><div class="g-q-ops">${q.o.map((o,i)=>`<button data-o="${i}" class="${elegida === undefined ? "" : i === q.ok ? "ok" : i === elegida ? "mal" : "off"}" ${elegida === undefined ? "" : "disabled"}>${marcar(o)}</button>`).join("")}</div>
             ${elegida === undefined ? "" : `<div class="g-q-r ${elegida === q.ok ? "bien" : "mal"}"><b>${elegida === q.ok ? "Correcto." : "No es la correcta."}</b> ${marcar(q.e)}</div>`}</div>`; }).join("")}
@@ -8057,7 +8059,7 @@ async function abrirGuia(id, mantener){
   const leidas = new Set(p.leidas), n = g.sec.length;
   c.innerHTML = `<button class="btn sec" id="gVolver" style="margin-bottom:12px">‹ Guías</button>
     <div class="g-portada" style="--c:${C.c};--ct:${C.ct}"><span class="g-ico grande">${ico(g.ico)}</span><span class="g-cat">${esc(C.n)}</span><h1>${esc(g.tit)}</h1><p class="g-sub">${esc(g.sub)}</p>
-      <p class="g-res">${esc(g.resumen)}</p>${(g.esencial||[]).length ? `<div class="g-esencial"><b>${ico("target")} Lo esencial en un minuto</b><ul>${g.esencial.map(x=>`<li>${marcar(x)}</li>`).join("")}</ul></div>` : ""}<div class="g-meta">${g.min} min de lectura · ${n} secciones${(g.anx||[]).length ? ` · ${g.anx.length} anexos para imprimir` : ""}</div>
+      <p class="g-res">${esc(g.resumen)}</p>${(g.esencial||[]).length ? `<div class="g-esencial"><b>${ico("target")} Lo esencial en un minuto</b><ul>${g.esencial.map(x=>`<li>${marcar(x)}</li>`).join("")}</ul></div>` : ""}<div class="g-meta">${g.min} min de lectura · ${n} secciones${(g.anx||[]).length ? ` · ${nq(g.anx.length, "anexo para imprimir", "anexos para imprimir")}` : ""}</div>
       <div class="g-prog"><i class="g-barra"><i style="width:${Math.round(leidas.size*100/n)}%"></i></i><span>${leidas.size} de ${n} leídas</span></div>
       <div class="g-acc"><button class="btn sec" id="gFav">${p.fav ? "★ Favorita" : "☆ Favorita"}</button><button class="btn sec" id="gPdf">🖨️ PDF</button></div>
       <button class="btn oro full" id="gAdaptarIr" style="margin-top:8px">✨ Adaptar a mi curso</button></div>
@@ -8393,7 +8395,7 @@ Responde SOLO con JSON con esta forma:
       kitLista("bancoPreg").push(...nuevas); guardarKit();
       recien = new Set(nuevas.map(x=>"b|" + x.id));
       Object.assign(F, {asig:B.asig, curso:B.curso, oa:oa.c, tipo:"", q:""}); pest = "banco";
-      cargando(false); toast(`${nuevas.length} preguntas nuevas en tu banco ✓`, 3000); pintar();
+      cargando(false); toast(`${nq(nuevas.length, "pregunta nueva", "preguntas nuevas")} en tu banco ✓`, 3000); pintar();
     }catch(e){ cargando(false); toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudieron crear las preguntas"), 5000); }
   };
 
@@ -8453,7 +8455,7 @@ Responde SOLO con JSON con esta forma:
     const cfg = {origen:"cero", plantilla:"evaluacion", tipos:[], asig, curso, tema:tit, cant:"normal", tiempo:"45 min", niveles:["esperado"], pauta:true, oas:[]};
     const data = {titulo:tit.trim() || "Prueba", objetivo:"Evaluar los aprendizajes trabajados en la unidad.", oa:oas.join(", "), niveles:[{nivel:"esperado", instrucciones:"Lee con atención cada pregunta antes de responder.", secciones:secs}]};
     const f = {id:"f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada:Date.now(), actualizada:Date.now(), cfg, data};
-    st.ficha = f; guardarFicha(); abrirFicha(f); toast(`Prueba armada con ${elegidas.length} preguntas ✓`, 3000);
+    st.ficha = f; guardarFicha(); abrirFicha(f); toast(`Prueba armada con ${nq(elegidas.length, "pregunta", "preguntas")} ✓`, 3000);
   };
   pintar();
 };
@@ -8658,7 +8660,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
         await hacerPDF({pageOrientation:"landscape", pageMargins:[30,28,30,28], content:[cab, titulo, oaL,
           {text:"Nombre del estudiante: ______________________________________________________   Fecha: ______________", fontSize:10, margin:[0,2,0,8]},
           {table:{headerRows:1, widths:[r.tipo === "holistica" ? 90 : 120,"*","*","*","*"], body}, layout:Object.assign({}, lineas, {fillColor:(row,node,col)=> row === 0 && col === 0 ? T.t : null}), fontSize:9.5},
-          {columns:[{text:`Puntaje máximo: ${tot} puntos`, bold:true, fontSize:10}, {text:"Puntaje obtenido: ______   Nota: ______", fontSize:10, alignment:"right"}], margin:[0,10,0,0]}]}, T.nom + " " + titIns(r));
+          {columns:[{text:`Puntaje máximo: ${nq(tot, "punto", "puntos")}`, bold:true, fontSize:10}, {text:"Puntaje obtenido: ______   Nota: ______", fontSize:10, alignment:"right"}], margin:[0,10,0,0]}]}, T.nom + " " + titIns(r));
       } else {
         const ident = r.tipo === "auto" ? "Mi nombre: ____________________________________   Fecha: __________"
           : r.tipo === "coev" ? "Mi nombre: ______________________________   Evalúo a: ______________________________"
@@ -9406,22 +9408,26 @@ function nivelesHTML(pcts, titulo){
 }
 
 /* ---------- Retroalimentación por estudiante (Decreto 67: evaluación formativa) ---------- */
+/* Preguntas con error, con el número que el estudiante ve en su propia hoja (la fila B viene en otro orden) */
+function numMalas(pr, r){ const deB = r.f === "B" && pr.b && pr.b.m; return pr.pauta.map((p, i)=> r.r[i] === p ? null : numPr(pr, deB ? pr.b.m.findIndex(([a])=> a === i) : i)).filter(x=> x != null).sort((a, b)=> a - b); }
+/* Textos guardados antes: "las preguntas 5" pasa a "la pregunta 5" */
+const unaPreg = (t)=> String(t||"").replace(/\b([Ll])as preguntas (\d+)(?=\s*(?:[.:;)]|$))/g, "$1a pregunta $2");
 function retroAuto(pr, r){
   const ok = pr.pauta.map((p,i)=> r.r[i] === p);
   const grupos = (arr)=>{ const g = {}; (arr||[]).forEach((k,i)=>{ if(k && i < pr.n) (g[k] = g[k] || []).push(i); }); return Object.entries(g).map(([k, qs])=>({k, qs, pct: Math.round(qs.filter(i=> ok[i]).length * 100 / qs.length)})); };
   let G = grupos(pr.inds); if(G.length < 2) G = grupos(pr.habs); if(G.length < 2) G = grupos(pr.temas);
-  const malas = ok.map((x,i)=> x ? -1 : i + 1).filter(i=> i > 0), logro = conEsc(pr, r) ? pctR(pr, r) : Math.round(puntajePrueba(pr, r.r) * 100 / maxPr(pr));
+  const malas = numMalas(pr, r), nOk = ok.filter(Boolean).length, logro = conEsc(pr, r) ? pctR(pr, r) : Math.round(puntajePrueba(pr, r.r) * 100 / maxPr(pr));
   const fuertes = G.filter(g=> g.pct >= 70).sort((a,b)=> b.pct - a.pct).slice(0, 2), debiles = G.filter(g=> g.pct < 60).sort((a,b)=> a.pct - b.pct).slice(0, 2);
   const minus = (t)=> t.charAt(0).toLowerCase() + t.slice(1);
   const yy = (arr)=> arr.length > 1 ? arr.slice(0, -1).join(", ") + " y " + arr[arr.length - 1] : arr.join("");
-  const logras = fuertes.length ? ": " + fuertes.map(g=> minus(g.k)).join("; ") : logro >= 70 ? " responder correctamente la mayoría de las preguntas" : logro >= 40 ? ` responder bien ${ok.filter(Boolean).length} de ${pr.n} preguntas` : " enfrentar la prueba completa";
-  const falta = debiles.length ? ": " + debiles.map(g=> minus(g.k)).join("; ") : malas.length ? ` las preguntas ${yy(malas.slice(0, 5))}` : "";
-  const paso = !malas.length ? "Desafíate explicándole a un compañero cómo resolviste las preguntas más difíciles." : malas.length <= 3 ? `Revisa ${malas.length === 1 ? "la pregunta" : "las preguntas"} ${yy(malas)}: busca por qué la alternativa correcta es la correcta y anótalo con tus palabras.` : `Elige dos de las preguntas ${yy(malas.slice(0, 6))}, vuelve a resolverlas y pide ayuda en la que no entiendas.`;
-  return {logras: "Logras" + logras + ".", falta: falta ? "Te falta reforzar" + falta + "." : "No tienes errores: ¡muy bien!", paso: "Próximo paso: " + paso};
+  const logras = fuertes.length ? ": " + fuertes.map(g=> minus(g.k)).join("; ") : !malas.length ? " responder correctamente todas las preguntas" + (+pr.esc ? " de alternativas" : "") : logro >= 70 ? " responder correctamente la mayoría de las preguntas" : logro >= 40 && nOk ? ` responder bien ${nOk} de ${nq(pr.n, "pregunta", "preguntas")}` : " enfrentar la prueba completa";
+  const falta = debiles.length ? ": " + debiles.map(g=> minus(g.k)).join("; ") : malas.length === 1 ? ` la pregunta ${malas[0]}` : malas.length > 5 ? ` las preguntas ${yy(malas.slice(0, 5))}, entre otras` : malas.length ? ` las preguntas ${yy(malas)}` : "";
+  const paso = !malas.length ? "Desafíate explicándole a un compañero cómo resolviste las preguntas más difíciles." : malas.length <= 3 ? `Revisa ${malas.length === 1 ? "la pregunta" : "las preguntas"} ${yy(malas)}: ${malas.length === 1 ? "" : "en cada una, "}busca por qué la alternativa correcta es la correcta y anótalo con tus palabras.` : `Elige dos de las preguntas ${yy(malas.slice(0, 6))}, vuelve a resolverlas y pide ayuda en la que no entiendas.`;
+  return {logras: "Logras" + logras + ".", falta: falta ? "Te falta reforzar" + falta + "." : +pr.esc ? "No tienes errores en las alternativas: ¡muy bien!" : "No tienes errores: ¡muy bien!", paso: "Próximo paso: " + paso};
 }
 function retroHTML(pr, filas){
   if(!filas.length || !pr.pauta.every(Boolean)) return "";
-  const fb = pr.fb || {}, hay = filas.some(([n])=> fb[n]);
+  const fb = pr.fb || {}, hay = filas.some(([n])=> fb[n]); Object.values(fb).forEach(x=>{ x.logras = unaPreg(x.logras); x.falta = unaPreg(x.falta); x.paso = unaPreg(x.paso); });
   return `<div class="card"><h2>Retroalimentación para cada estudiante</h2>
     <p class="nota" style="margin-top:0">Qué logra, qué le falta y su próximo paso, según sus respuestas${(pr.inds||[]).some(Boolean) ? " y los indicadores" : (pr.habs||[]).some(Boolean) ? " y las habilidades" : ""} de cada pregunta.</p>
     ${hay ? filas.map(([n])=>{ const x = fb[n]; if(!x) return ""; return `<details class="rt-al"><summary>${esc(n)}</summary><textarea class="inp rt-t" data-al="${esc(n)}">${esc([x.logras, x.falta, x.paso].join("\n"))}</textarea></details>`; }).join("") : ""}
@@ -9433,14 +9439,14 @@ function activarRetro(pr, filas, repintar){
   g.onclick = ()=>{ pr.fb = {}; filas.forEach(([n, r])=>{ pr.fb[n] = retroAuto(pr, r); }); pr.t = Date.now(); guardarKit(); repintar(); toast("Retroalimentación lista: revísala o edítala"); };
   $$(".rt-t").forEach(t=> t.addEventListener("input", ()=>{ const [l, f, p] = t.value.split("\n"); pr.fb[t.dataset.al] = {logras:l||"", falta:f||"", paso:(p||"") + (t.value.split("\n").slice(3).length ? "\n" + t.value.split("\n").slice(3).join("\n") : "")}; pr.t = Date.now(); guardarKit(); }));
   const ia = $("#rtIA"); if(ia) ia.onclick = async ()=>{
-    const ids = filas.filter(([n])=> pr.fb[n]).map(([n, r], k)=>({id:"e" + (k+1), n, malas: pr.pauta.map((p,i)=> r.r[i] === p ? 0 : i + 1).filter(Boolean)}));
+    const ids = filas.filter(([n])=> pr.fb[n]).map(([n, r], k)=>({id:"e" + (k+1), n, malas: pr.pauta.map((p,i)=> r.r[i] === p ? 0 : i + 1).filter(Boolean), imp: numMalas(pr, r)}));
     const preg = Array.from({length:pr.n}, (_,i)=> `${i+1}: ${[(pr.habs||[])[i], (pr.inds||[])[i], (pr.temas||[])[i]].filter(Boolean).join(" · ") || "sin datos"}`).join("\n");
     const p = `Eres profesor/a de ${pr.asig || ASIG_PROF()} en ${nombreCurso(pr.curso)} (Chile). Escribe retroalimentación formativa breve para cada estudiante según las preguntas que respondió mal en la prueba "${pr.nom}".
 Preguntas (número: habilidad · indicador · tema):
 ${preg}
 Estudiantes (id: preguntas incorrectas):
-${ids.map(x=> `${x.id}: ${x.malas.join(", ") || "ninguna"}`).join("\n")}
-Reglas: tutea, lenguaje simple para un niño de ${nombreCurso(pr.curso)}, positivo y concreto, sin notas ni puntajes. "logras" empieza con "Logras", "falta" con "Te falta" y "paso" con "Próximo paso:". Máximo 22 palabras cada uno.
+${ids.map(x=> `${x.id}: ${x.malas.length ? `${nq(x.malas.length, "error", "errores")}, en ${x.malas.length === 1 ? "la pregunta" : "las preguntas"} ${x.malas.join(", ")} (en su hoja: ${x.imp.join(", ")})` : "ninguna"}`).join("\n")}
+Reglas: tutea, lenguaje simple para un niño de ${nombreCurso(pr.curso)}, positivo y concreto, sin notas ni puntajes. Nombra lo que debe reforzar (la habilidad o el tema); si mencionas una pregunta, usa el número de su hoja. Cuida el singular y el plural: con un solo error escribe "la pregunta", nunca "las preguntas". "logras" empieza con "Logras", "falta" con "Te falta" y "paso" con "Próximo paso:". Máximo 22 palabras cada uno.
 Responde solo JSON: {"retro":[{"id":"e1","logras":"","falta":"","paso":""}]}`;
     cargando(true, "Mejorando la retroalimentación…", "");
     try{ const j = extraerJSON(await llamarGemini(p, null, {json:true})) || {};
@@ -9585,11 +9591,11 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.23.3"></script>
-<script src="clases.js?v=3.23.3"></script>
-<script src="fotos.js?v=3.23.3"></script>
-<script src="anual.js?v=3.23.3"></script>
-<script src="tarjetas.js?v=3.23.3"></script>
-<script src="ayuda.js?v=3.23.3"></script>
+<script src="laminas.js?v=3.23.4"></script>
+<script src="clases.js?v=3.23.4"></script>
+<script src="fotos.js?v=3.23.4"></script>
+<script src="anual.js?v=3.23.4"></script>
+<script src="tarjetas.js?v=3.23.4"></script>
+<script src="ayuda.js?v=3.23.4"></script>
 </body>
 </html>
