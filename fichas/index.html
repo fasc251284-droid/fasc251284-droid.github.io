@@ -144,7 +144,7 @@ body.editando .editando-bar{display:flex}
 .an-t{display:flex; justify-content:space-between; font-size:15px} .an-t span{font-weight:800}
 .an-b{height:10px; border-radius:99px; background:#e8eef3; margin:5px 0 3px; overflow:hidden} .an-b i{display:block; height:100%; border-radius:99px}
 .an-f small{color:var(--soft); font-size:12.5px} .an-f.baja .an-t b{color:#c0392b}
-.an-foco{background:#fdf0ee; border:1.5px solid #f1c4bf; border-radius:12px; padding:10px 12px; margin:10px 0; color:#8a2318; font-size:14px} .an-foco small{color:#8a2318}
+.an-foco{background:#fdf0ee; border:1.5px solid #f1c4bf; border-radius:12px; padding:10px 12px; margin:10px 0; color:#8a2318; font-size:14px} .an-foco small{color:#8a2318} .an-foco.bien{background:#e6f6ee; border-color:#b5dfc8; color:#14603f}
 .an-ind{margin-top:10px} .an-ind summary{color:var(--azul); font-weight:700; cursor:pointer; padding:4px 0} .an-i{display:flex; gap:10px; justify-content:space-between; font-size:13.5px; padding:6px 0; border-bottom:1px solid var(--line)} .an-i b{flex:0 0 auto}
 .h-eh{display:flex; flex-wrap:wrap; gap:2px 18px; font-size:.9em; margin:-2px 0 8px}
 .h-obj{background:#eef5fa; border-left:4px solid #1f7fb0; padding:7px 10px; font-size:.9em; margin-bottom:8px; border-radius:0 6px 6px 0}
@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.23.4">
+<link rel="stylesheet" href="tema.css?v=3.23.5">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1552,13 +1552,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.23.4"></script>
-<script src="omr.js?v=3.23.4"></script>
-<script src="simcemat.js?v=3.23.4"></script>
-<script src="imagenes.js?v=3.23.4"></script>
+<script src="caligrafia.js?v=3.23.5"></script>
+<script src="omr.js?v=3.23.5"></script>
+<script src="simcemat.js?v=3.23.5"></script>
+<script src="imagenes.js?v=3.23.5"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.23.4";
+const VERSION_APP = "3.23.5";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5869,7 +5869,7 @@ function delAnual(cid, asig, ym, soloU){
   U.forEach(u=>{ const pend = u.oas.filter(c=> !otras.some(p=> +p.mes.slice(5) >= u.a && p.oas.some(o=> o.c === c))), quedan = Math.max(1, u.b - m + 1), base = pend.length ? pend : u.oas, van = u.oas.length <= 3 || quedan === 1 ? base : base.slice(0, Math.max(2, Math.ceil(base.length / quedan)));
     van.forEach(c=> oas.includes(c) || oas.push(c)); u.oas.forEach(c=> todos.includes(c) || todos.push(c)); if(quedan > 1) base.filter(c=> !van.includes(c)).forEach(c=> luego.includes(c) || luego.push(c)); });
   return {A, U, oas, todos, luego, tit:U.map(u=> u.n + (u.t ? ": " + u.t : "")).join(" / "), clave:[A.id, asig, ym, soloU || "", U.map(u=> iniU(u, A.y) + finU(u, A.y) + u.t + u.oas.join("")).join()].join("|")}; }
-const yLista = (L)=> L.length < 2 ? L.join("") : L.slice(0, -1).join(", ") + " y " + L[L.length - 1];
+const yLista = (L)=> L.length < 2 ? L.join("") : L.slice(0, -1).join(", ") + (/^\s*(i|í|hi(?!e))/i.test(L[L.length - 1]) ? " e " : " y ") + L[L.length - 1];
 let leccDe = null; // clase con la que se abre el leccionario desde Mi día
 HERR.planmes = (c)=>{
   let abierta = null; const lista = ()=> kitLista("planmes"), conf = (cid)=>{ const T = LS.get("planmesF", {}); return [T, T[cid] = T[cid] || {asig:ASIG_INI(), mes:"", oas:[], inds:[], unidad:"", co:"", ideas:"", dias:null}]; };
@@ -6716,14 +6716,20 @@ HERR.corrector = (c)=>{
     return L.map(t=>{ const qs = inds.map((x,i)=> x === t ? i : -1).filter(i=> i >= 0), tot = filas.length * qs.length;
       return {t, pct: tot ? Math.round(filas.reduce((s,[,r])=> s + qs.filter(i=> r.r[i] === pr.pauta[i]).length, 0) * 100 / tot) : 0}; }).sort((a,b)=> a.pct - b.pct);
   };
+  /* Qué habilidad salió más baja, sin inventar una cuando todas empatan, y avisando si se midió con muy pocas preguntas */
+  const fraseMenor = (lh)=>{ const m = Math.min(...lh.map(x=> x.pct)), L = lh.filter(x=> x.pct === m), q = Math.max(...L.map(x=> x.qs.length));
+    const nota = m < 100 && L.length < lh.length && q < 3 ? `Se midió con solo ${nq(q, "pregunta", "preguntas")}: tómalo como referencia.` : "";
+    if(m === 100) return {tit:"Todas las habilidades están logradas al 100%", nota:"", ref:false};
+    if(L.length === lh.length) return {tit:`Todas las habilidades tienen el mismo logro (${m}%)`, nota:"", ref:true};
+    return {tit:`${L.length === 1 ? "Habilidad más descendida" : "Habilidades más descendidas"}: ${yLista(L.map(x=> x.h))} (${m}%)`, nota, ref:true}; };
   const analisisHTML = (pr, filas)=>{
     if(!filas.length || !(pr.habs||[]).some(Boolean)) return "";
-    const lh = logroHab(pr, filas), menor = lh.slice().sort((a,b)=> a.pct - b.pct)[0], li = logroInd(pr, filas);
+    const lh = logroHab(pr, filas), menor = lh.slice().sort((a,b)=> a.pct - b.pct)[0], li = logroInd(pr, filas), fm = fraseMenor(lh);
     const col = (p)=> p < 50 ? "#c0392b" : p < 70 ? "#d9940a" : "#2f9e6a";
     return `<div class="card an-hab"><h2>Logro por habilidad</h2>
-      ${lh.map(x=>`<div class="an-f ${x === menor && lh.length > 1 ? "baja" : ""}"><div class="an-t"><b>${esc(x.h)}</b><span>${x.pct}%</span></div><div class="an-b"><i style="width:${x.pct}%; background:${col(x.pct)}"></i></div><small>${x.qs.length === 1 ? "Pregunta" : "Preguntas"} ${x.qs.map(i=> numPr(pr, i)).join(", ")}${x.bajos.length ? ` · ${x.bajos.length} estudiante${x.bajos.length===1?"":"s"} bajo 50%` : ""}</small></div>`).join("")}
-      ${lh.length > 1 ? `<div class="an-foco"><b>Habilidad más descendida: ${esc(menor.h)} (${menor.pct}%)</b>${menor.bajos.length ? `<br><small>Bajo 50% en esta habilidad: ${esc(menor.bajos.join(", "))}</small>` : ""}</div>
-      <button class="btn pri full" id="coRefuerzo">✨ Crear ficha de refuerzo de «${esc(menor.h)}»</button>` : ""}
+      ${lh.map(x=>`<div class="an-f ${x.pct === menor.pct && lh.some(y=> y.pct !== x.pct) ? "baja" : ""}"><div class="an-t"><b>${esc(x.h)}</b><span>${x.pct}%</span></div><div class="an-b"><i style="width:${x.pct}%; background:${col(x.pct)}"></i></div><small>${x.qs.length === 1 ? "Pregunta" : "Preguntas"} ${x.qs.map(i=> numPr(pr, i)).join(", ")}${x.bajos.length ? ` · ${x.bajos.length} estudiante${x.bajos.length===1?"":"s"} bajo 50%` : ""}</small></div>`).join("")}
+      ${lh.length > 1 ? `<div class="an-foco${fm.ref ? "" : " bien"}"><b>${esc(fm.tit)}</b>${fm.nota ? `<br><small>${fm.nota}</small>` : ""}${menor.bajos.length ? `<br><small>Bajo 50% en ${esc(menor.h)}: ${esc(menor.bajos.join(", "))}</small>` : ""}</div>
+      ${fm.ref ? `<button class="btn pri full" id="coRefuerzo">✨ Crear ficha de refuerzo de «${esc(menor.h)}»</button>` : ""}` : ""}
       ${li.length ? `<details class="an-ind"><summary>Logro por indicador</summary>${li.map(x=>`<div class="an-i"><span>${esc(x.t)}</span><b style="color:${col(x.pct)}">${x.pct}%</b></div>`).join("")}</details>` : ""}</div>`;
   };
   let ordenDif = false;
@@ -6738,15 +6744,15 @@ HERR.corrector = (c)=>{
     return `<div class="card an-preg"><div class="an-pcab"><h2>Análisis por pregunta</h2><button class="btn-mini" id="coOrden" type="button">${ordenDif ? "Orden 1, 2, 3…" : "Más difíciles primero"}</button></div>
       ${L.map(q=>`<div class="an-q ${q.pct < 50 ? "baja" : ""}"><div class="an-qc"><b>${numPr(pr, q.i)}</b><span class="an-qb"><i style="width:${q.pct}%; background:${col(q.pct)}"></i></span><strong style="color:${col(q.pct)}">${q.pct}%</strong></div>
         <small>${nq(q.ok, "correcta", "correctas")} de ${q.tot} · clave ${esc(pr.pauta[q.i] || "—")}${q.hab ? ` · ${esc(q.hab)}` : ""}${q.tema ? ` · ${esc(q.tema)}` : ""}</small>
-        ${q.err && q.err.pct >= 25 ? `<small class="an-err">Error frecuente: ${q.err.n} marcaron ${esc(q.err.l)} (${q.err.pct}%). Revisa qué los confundió.</small>` : ""}${q.blancos ? `<small>${q.blancos} sin responder</small>` : ""}</div>`).join("")}</div>`;
+        ${q.err && q.err.pct >= 25 ? `<small class="an-err">${q.err.n === 1 ? `Un estudiante marcó ${esc(q.err.l)}.` : `Error frecuente: ${q.err.n} marcaron ${esc(q.err.l)} (${q.err.pct}%). Revisa qué los confundió.`}</small>` : ""}${q.blancos ? `<small>${q.blancos} sin responder</small>` : ""}</div>`).join("")}</div>`;
   };
   const habPDF = (pr, filas)=>{
     if(!(pr.habs||[]).some(Boolean)) return [];
-    const lh = logroHab(pr, filas), menor = lh.slice().sort((a,b)=> a.pct - b.pct)[0];
+    const lh = logroHab(pr, filas), fm = fraseMenor(lh);
     const porEst = filas.map(([n,r],i)=> [String(i+1), n].concat(lh.map(x=>{ const v = Math.round(x.qs.filter(q=> r.r[q] === pr.pauta[q]).length * 100 / x.qs.length); return {text:v + "%", color: v < 50 ? "#b3261e" : "#222", alignment:"center"}; })));
     return [{text:"Logro por habilidad", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
       tablaPDF([["Habilidad","Preguntas","Logro del curso"].map(t=>({text:t, bold:true}))].concat(lh.map(x=>[x.h, x.qs.map(i=> numPr(pr, i)).join(", "), {text:x.pct + "%", bold:true, color: x.pct < 50 ? "#b3261e" : "#222"}])), ["*", 120, 80]),
-      lh.length > 1 ? {text:`Habilidad más descendida: ${menor.h} (${menor.pct}%). Conviene reforzarla antes de la siguiente evaluación.`, fontSize:9.5, bold:true, color:"#b3261e", margin:[0,6,0,0]} : "",
+      lh.length > 1 ? {text:`${fm.tit}. ${fm.nota || (/^Todas/.test(fm.tit) ? "" : `Conviene ${/^Habilidades/.test(fm.tit) ? "reforzarlas" : "reforzarla"} antes de la siguiente evaluación.`)}`.trim(), fontSize:9.5, bold:true, color: fm.ref ? "#b3261e" : "#1e6b49", margin:[0,6,0,0]} : "",
       {text:"Logro por estudiante y habilidad", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
       tablaPDF([["N°","Estudiante"].concat(lh.map(x=>x.h)).map(t=>({text:t, bold:true}))].concat(porEst), [22, "*"].concat(lh.map(()=>70)))];
   };
@@ -9591,11 +9597,11 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.23.4"></script>
-<script src="clases.js?v=3.23.4"></script>
-<script src="fotos.js?v=3.23.4"></script>
-<script src="anual.js?v=3.23.4"></script>
-<script src="tarjetas.js?v=3.23.4"></script>
-<script src="ayuda.js?v=3.23.4"></script>
+<script src="laminas.js?v=3.23.5"></script>
+<script src="clases.js?v=3.23.5"></script>
+<script src="fotos.js?v=3.23.5"></script>
+<script src="anual.js?v=3.23.5"></script>
+<script src="tarjetas.js?v=3.23.5"></script>
+<script src="ayuda.js?v=3.23.5"></script>
 </body>
 </html>
