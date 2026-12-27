@@ -41,4 +41,12 @@ Se leyeron los 43 Programas de Estudio en PDF de curriculumnacional.cl de los cu
 - 1° a 4° de Inglés: enunciados de 1°, 3° y 4° corregidos (la fuente repetía el de 2°) y OA 15 de 3° y 4° agregado.
 - Indicadores que la fuente dejó bajo otro OA se movieron al que corresponde; se agregaron los que faltaban.
 - Matemática 7°: el programa rotula "OA 3" en págs. 65 y 97 a los OA 4 (porcentaje) y OA 2 (fracciones); se asignaron según su enunciado.
-Pendientes de cotejar con el PDF: los demás cursos y Educación Física.
+
+## Segunda revisión: los 80 programas de 1° a 8° (26 dic 2026)
+Cotejados los 37 programas restantes, incluida Educación Física 1° a 8°. Criterio:
+- Manda la tabla de cada unidad (OA | indicadores). En 7° y 8° los cuadros "EJEMPLO" y "SUGERENCIA" juntan indicadores de varios OA:
+  lo que la tabla de unidad asigna a otro OA se quitó; lo que solo aparece en el cuadro se dejó, sin repetir redacciones casi iguales.
+- Ciencias 7° y 8°: los indicadores de habilidades de investigación quedaron solo en su OAH, y los de contenido solo en su OA.
+- Historia 8°: los dos cuadros comunes (OA 1-2-3 y OA 5-6-7) se repartieron según el enunciado de cada OA.
+- Rótulos errados en el programa, asignados por su enunciado: Matemática 1° pág. 77 (dice OA 12, es OA 14) y Lengua 7° pág. 277 (dice OA 19, es OA 18).
+- Matemática 4° OA 11: el programa imprime 3/100 = 0,01 y 3/2 = 0,5; se corrigió a 3/100 = 0,03 y 1/2 = 0,5.

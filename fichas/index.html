@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.15.0">
+<link rel="stylesheet" href="tema.css?v=3.16.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1546,13 +1546,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.15.0"></script>
-<script src="omr.js?v=3.15.0"></script>
-<script src="simcemat.js?v=3.15.0"></script>
-<script src="imagenes.js?v=3.15.0"></script>
+<script src="caligrafia.js?v=3.16.0"></script>
+<script src="omr.js?v=3.16.0"></script>
+<script src="simcemat.js?v=3.16.0"></script>
+<script src="imagenes.js?v=3.16.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.15.0";
+const VERSION_APP = "3.16.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5481,12 +5481,12 @@ Reglas: redacción objetiva y en tercera persona, describe solo conductas observ
 const leccSel = ()=>{ const T = LS.get("leccSel", {}); return T[K.curso] = T[K.curso] || {asig:ASIG_INI(), oa:"", inds:[], mom:{i:["Saludo y objetivo"], d:[], c:["Retroalimentación"]}}, T; };
 let LECC_OA = [], leccAlInd = null;
 /* Habilidades motrices: una clase trabaja locomoción, otra manipulación y otra estabilidad */
-const HAB_M = {loc:["Locomoción", /carrera|\bcorr(en|er|iendo)|salt|desplaz|camin|rept|trep|zancada|locomo/i], man:["Manipulación", /\blanz|recib|atrap|golpe|\bpate|\bbot(e|a)|conduc|manipula|balón/i], est:["Estabilidad", /equilibri|estabilid|\bgir(an|o|os|ar)\b|ruedan en|volte|cuelg|suspensi|invertida|\bviga|sobre una línea|control (del|de su) cuerpo|superficies/i]};
+const HAB_M = {loc:["Locomoción", /carrera|\bcorr(en|er|iendo)|salt|desplaz|camin|rept|trep|zancada|locomo/i], man:["Manipulación", /\blanz|recib|atrap|golpe|\bpate|\bbot(e|a)|conduc|manipula|balón/i], est:["Estabilidad", /equilibri|estabilid|\bgir(an|o|os|ar)\b|\bruedan (en|hacia|sobre)|volte|cuelg|suspen|invertid[ao]|\bviga|sobre una línea|control (del|de su) cuerpo|superficies/i]};
 /* Cada OA de Educación Física se divide en lo que de verdad se trabaja en una clase. [pregunta, rótulo, excluye lo no elegido, temas]; con B, 7° y 8° */
-const F_RES = ["Resistencia", /resistencia|prolongad|continu|intermitente|mediana a larga|circuito|cardiovascular/i], F_FUE = ["Fuerza", /^(?!.*(estiramient|elongaci|pasivos)).*grupos musculares|fuerza|\bpeso\b|cuelg|tracción|empuje|cuclillas|ponen de pie|sobrecarga|arrastre/i], F_VEL = ["Velocidad", /velocid|velocidades|más rápido|menor tiempo|corta duración/i], F_FLE = ["Flexibilidad", /flexib|estira|elongac|movilidad|amplitud/i];
+const F_RES = ["Resistencia", /resistencia|prolongad|continu|intermitente|mediana a larga|circuito|cardiovascular/i], F_FUE = ["Fuerza", /^(?!.*(estiramient|elongaci|pasivos)).*grupos musculares|fuerza|\bpeso\b|cuelg|tracción|empuje|cuclillas|ponen de pie|sobrecarga|arrastre/i], F_VEL = ["Velocidad", /velocid|velocidades|más rápido|menor tiempo|corta duración|carreras cortas/i], F_FLE = ["Flexibilidad", /flexib|estira|elongac|movilidad|amplitud/i];
 const TEMAS_EF = {
   1:["¿Qué habilidad trabajaste?", "Habilidad motriz", true, HAB_M],
-  2:["¿Qué trabajaste?", "Contenido", false, {esp:["Espacio y tiempo", /espaci|tiempo|temporal|posición|nociones|ordenan|adentro/i], pro:["Resolver problemas", /resuelv|problema|solucion|creativ|sumas|tareas/i], est:["Estrategias de juego", /estrategi|juego/i], mov:["Control del movimiento", /secuencia|representacion|patrones|ajustan|desempeño|ejecución motora/i]}],
+  2:["¿Qué trabajaste?", "Contenido", false, {esp:["Espacio y tiempo", /espaci|direcciones|tiempo|temporal|posición|nociones|ordenan|adentro/i], pro:["Resolver problemas", /resuelv|problema|solucion|creativ|sumas|tareas/i], est:["Estrategias de juego", /estrategi|juego/i], mov:["Control del movimiento", /secuencia|representacion|patrones|ajustan|desempeño|ejecución motora/i]}],
   3:["¿Qué trabajaste?", "Contenido", false, {jue:["Juegos y deportes", /(ejecutan|participan).*(jueg|deport|actividades)|deportes? (de carácter|individual)|desplazan/i], reg:["Reglas", /regla/i], tac:["Ataque y defensa", /ataque|defens|ofens|estrateg|principios/i], tec:["Técnica", /habilidades|secuencias|estabilidad|fundamentos/i], val:["Valor del juego", /diversión|aprendizaje|relación|función|compañero/i]}],
   4:["¿Qué trabajaste?", "Contenido", false, {ent:["Aire libre", /natural|aire libre|entorno|parque|plaza|patio/i], hab:["Habilidades motrices", /habilidades|salto|trepar|circuito|actividades físicas/i], mat:["Material alternativo", /material/i], cui:["Cuidado del lugar", /limp|conserv|medio ?ambiente/i]}],
   5:["¿Qué trabajaste?", "Contenido", false, {dan:["Danza", /danza|coreog/i], rit:["Ritmo y música", /ritm|rítmic|músic|melod|sonido/i], exp:["Expresión corporal", /expres|sentim|sensacion|gesto|vida cotidiana/i], sec:["Secuencias", /secuencia|combinacion/i]}],
@@ -9461,10 +9461,10 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.15.0"></script>
-<script src="clases.js?v=3.15.0"></script>
-<script src="fotos.js?v=3.15.0"></script>
-<script src="anual.js?v=3.15.0"></script>
-<script src="ayuda.js?v=3.15.0"></script>
+<script src="laminas.js?v=3.16.0"></script>
+<script src="clases.js?v=3.16.0"></script>
+<script src="fotos.js?v=3.16.0"></script>
+<script src="anual.js?v=3.16.0"></script>
+<script src="ayuda.js?v=3.16.0"></script>
 </body>
 </html>
