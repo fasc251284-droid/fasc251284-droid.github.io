@@ -342,11 +342,11 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 #cOpc > div{margin-top:0!important} #cOpc > div + div{margin-top:14px!important}
 #cOpc:not(:has(> div:not([style*="display:none"]):not([style*="display: none"]))){display:none!important}
 @media (min-width:1000px){
-  /* franja de arriba baja; el escudo pasa a la barra lateral */
-  .top{left:var(--lado)!important; min-height:58px!important; height:58px; padding:0 20px 0 32px!important; z-index:20}
+  /* franja de arriba baja y de lado a lado; el escudo va debajo, en la barra lateral */
+  .top{left:0!important; min-height:58px!important; height:58px; padding:0 20px 0 calc(var(--lado) + 32px)!important; z-index:20}
   .top .tit{display:flex; align-items:baseline; gap:12px} .top .tit b{font-size:21px!important; -webkit-line-clamp:1; flex:0 1 auto; min-width:0} .top .tit span{font-size:14px!important; flex:0 1 auto; min-width:0} .top .btn-ico{width:40px!important; height:40px!important; min-width:40px!important; min-height:40px!important}
-  .top img{display:block!important; position:fixed; left:calc((var(--lado) - 116px) / 2); top:10px; width:116px!important; height:122px!important; margin:0!important; z-index:21}
-  .nav{padding-top:144px!important}
+  .top img{display:block!important; position:fixed; left:calc((var(--lado) - 116px) / 2); top:72px; width:116px!important; height:122px!important; margin:0!important; z-index:21}
+  .nav{padding-top:210px!important}
   /* dos columnas que terminan a la misma altura */
   #v-crear.on{grid-template-rows:auto auto 1fr auto auto auto; align-items:stretch}
   #cNec{grid-area:1 / 1} #cPla{grid-area:2 / 1 / span 2} #cCur{grid-area:1 / 2 / span 2} #cOpc, #v-crear > .crear-pie, #v-crear > .nota{grid-column:1 / -1}
@@ -357,3 +357,4 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
   #cOpc{grid-row:4} #v-crear > .crear-pie{grid-row:5} #v-crear > .nota{grid-row:6}
   #cOpc.card{column-gap:20px} #cOpc:has(> #tiposZona){display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start} #cOpc > h2, #cOpc > #tiposZona{grid-column:1 / -1} #cOpc > div + div{margin-top:0!important} #cOpc > #tiposZona{margin-top:14px!important} #cOpc .tipos{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+@media (min-width:1000px) and (max-width:1240px){ #v-ajustes .cursos{display:grid!important; grid-template-columns:repeat(8,minmax(0,1fr))!important; gap:4px!important} #v-ajustes .cursos button{width:100%!important; height:auto!important; min-width:0!important; padding:0!important; font-size:14px!important} }
