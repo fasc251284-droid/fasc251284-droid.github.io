@@ -9,7 +9,9 @@ const lisJ = (v)=> (Array.isArray(v) ? v : typeof v === "string" ? v.split("\n")
 /* Pide un JSON a la IA; sin clave, abre la ventana para hacerlo con otro chat */
 /* IA en vivo: entrega el texto a medida que se escribe. Si un modelo no contesta en 9 segundos parte otro, y sigue el primero que escriba.
    Nunca queda esperando sin fin: devuelve null y anota la causa en geminiVivo.causa */
-async function geminiVivo(prompt, alTexto, corte){
+/* Igual que llamarGemini: los nombres de estudiantes salen como códigos y vuelven en la respuesta */
+async function geminiVivo(prompt, alTexto, corte, nombres){ const c = conCodigos(prompt, nombres), t = await geminiVivo0(c.t, (x)=> alTexto(c.repone(c.n ? x.replace(/\[{1,2}(E[\d.]*\]?)?$/, "") : x)), corte); return t && c.repone(t); }
+async function geminiVivo0(prompt, alTexto, corte){
   const clave = String(ajustes.clave||"").trim(), disp = await Promise.race([modelosGemini(clave, "fichasjp2_modelos"), espera(8000).then(()=> RESPALDO_GEMINI)]), T0 = Date.now(); geminiVivo.causa = "";
   const cola = [...new Set([ajustes.modelo, disp[0], "gemini-flash-lite-latest", ...disp.slice(1)].filter(Boolean))].slice(0, 5), vivos = new Map(); let gana = null, fin = false;
   return new Promise(ok=>{
@@ -31,17 +33,17 @@ async function geminiVivo(prompt, alTexto, corte){
     sigue(); }); }
 /* Pide un JSON a la IA; sin clave, abre la ventana para hacerlo con otro chat. "parcial" recibe lo que ya llegó.
    Muestra los segundos, se puede cancelar y tiene un tope: 110 s en vivo y 50 s en el segundo intento */
-async function pedirJ(prompt, msg, listo_, parcial){
+async function pedirJ(prompt, msg, listo_, parcial, nombres){
   const listo = (t)=> listo_(extraerJSON(t));
-  if(!ajustes.clave){ abrirManual(prompt, false, "Crear con Claude o ChatGPT", listo); return; }
+  if(!ajustes.clave){ abrirManual(prompt, false, "Crear con Claude o ChatGPT", listo, nombres); return; }
   if(!navigator.onLine){ avisoRed(); toast(SIN_RED, 4500); return false; }
   const t0 = Date.now(), CZ = $("#cargando"); let visto = false, no = false, alCancelar; const cancel = new Promise(r=> alCancelar = r), segs = ()=> Math.round((Date.now() - t0) / 1000);
   cargando(true, msg, "Conectando con la IA de Google…"); $("#cjNo")?.remove(); CZ.insertAdjacentHTML("beforeend", `<button type="button" class="btn sec" id="cjNo" style="min-width:180px; margin-top:8px">Cancelar</button>`);
   const cancelar = ()=>{ no = true; alCancelar(null); }; $("#cjNo").onclick = cancelar; pedirJ.cancelar = cancelar;
   const reloj = setInterval(()=>{ const s = segs(); $("#cargandoSub").textContent = s < 12 ? `Van ${s} segundos` : `Van ${s} segundos. Google está lento: pruebo con otro modelo.`; }, 1000);
-  try{ let j = null; const t = await Promise.race([cancel, geminiVivo(prompt, (x)=>{ if(no || !parcial) return; let p; try{ p = extraerJSON(x, true); }catch(e){ return; } try{ if(parcial(p) && !visto){ visto = true; CZ.classList.remove("on"); } }catch(e){} }, ()=> no)]);
+  try{ let j = null; const t = await Promise.race([cancel, geminiVivo(prompt, (x)=>{ if(no || !parcial) return; let p; try{ p = extraerJSON(x, true); }catch(e){ return; } try{ if(parcial(p) && !visto){ visto = true; CZ.classList.remove("on"); } }catch(e){} }, ()=> no, nombres)]);
     if(!no && t) try{ j = extraerJSON(t); }catch(e){ geminiVivo.causa = "la respuesta llegó incompleta"; }
-    if(!no && !j && !/^\S+: (429|400|401|403|no contestó)/.test(geminiVivo.causa)){ const u = await Promise.race([cancel, llamarGemini(prompt, null, {tope:25000}), espera(50000).then(()=>{ throw new Error("tope"); })]); if(!no && u) j = extraerJSON(u); }
+    if(!no && !j && !/^\S+: (429|400|401|403|no contestó)/.test(geminiVivo.causa)){ const u = await Promise.race([cancel, llamarGemini(prompt, null, {tope:25000, nombres}), espera(50000).then(()=>{ throw new Error("tope"); })]); if(!no && u) j = extraerJSON(u); }
     if(no) return false; if(!j) throw new Error("tope"); await listo_(j); return true; }
   catch(e){ if(!no) avisoIA(e, geminiVivo.causa, segs()); return false; } finally{ clearInterval(reloj); $("#cjNo")?.remove(); cargando(false); } }
 /* Explica qué pasó y qué hacer; queda en pantalla hasta cerrarlo */
@@ -313,7 +315,7 @@ Reglas:
 - Tono tranquilo y respetuoso. Nada de amenazas, castigos, "debo" ni "siempre" o "nunca". No menciones diagnósticos.
 - Lenguaje literal, sin metáforas. Español de Chile.
 - "img": una o dos palabras concretas para buscar un pictograma de ese cuadro (ej: "esperar", "respirar", "levantar la mano").
-Responde SOLO con JSON: {"titulo":"...","cuadros":[{"t":"...","img":"..."}]}`, "Escribiendo la historia…", async (j)=>{ const Q = (j.cuadros || []).filter(x=> x && x.t).slice(0, 12).map(x=> ({t:txJ(x.t), q:txJ(x.img), pic:0})); if(!Q.length) throw new Error("No llegó la historia. Intenta de nuevo."); await ponerPics(Q); await abre({id:"vi" + uid(), t:Date.now(), tipo:"historia", tit:txJ(j.titulo) || "Mi historia", col:2, cuadros:Q}); }); };
+Responde SOLO con JSON: {"titulo":"...","cuadros":[{"t":"...","img":"..."}]}`, "Escribiendo la historia…", async (j)=>{ const Q = (j.cuadros || []).filter(x=> x && x.t).slice(0, 12).map(x=> ({t:txJ(x.t), q:txJ(x.img), pic:0})); if(!Q.length) throw new Error("No llegó la historia. Intenta de nuevo."); await ponerPics(Q); await abre({id:"vi" + uid(), t:Date.now(), tipo:"historia", tit:txJ(j.titulo) || "Mi historia", col:2, cuadros:Q}); }, null, []); };
     c.querySelectorAll("[data-ab]").forEach(x=> x.onclick = ()=>{ VIS.doc = lista().find(y=> y.id === x.dataset.ab); pintar(); window.scrollTo({top:0}); }); c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Borrar este material?")){ borrarDelKit("visuales", b.dataset.b); pintar(); } }); };
   pintar(); };
 async function pdfVis(V){ if(!V.cuadros.length){ toast("Agrega al menos un cuadro"); return; } cargando(true, "Preparando las imágenes…", ""); let D; try{ D = await Promise.all(V.cuadros.map(x=> picData(x.pic))); } finally{ cargando(false); } if(V.cuadros.some((x, i)=> x.pic && !D[i])) toast("Algunas imágenes no se pudieron descargar. Revisa tu conexión.", 4500);

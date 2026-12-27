@@ -11,7 +11,7 @@ const AYUDA = {
     ["Dónde se guarda","Tus fichas, listas y registros quedan en este equipo. Si entras con tu cuenta, también se guardan en ella para verlos en tus otros equipos. La base de datos la administra el profesor que mantiene la app."],
     ["Las fotos de la bitácora","Quedan solo en este equipo. No se suben a tu cuenta."],
     ["Qué recibe la IA","Google recibe lo que escribes y las fotos que adjuntas. Con la clave gratis puede usarlo para mejorar sus productos, y personas de Google pueden revisarlo."],
-    ["Los nombres","En los textos, los nombres de tus listas se cambian por un código antes de enviarlos y vuelven a aparecer en la respuesta. Un nombre que no esté en tus listas se envía tal cual, igual que las fotos: si no quieres enviar una nómina, pégala en vez de fotografiarla."],
+    ["Los nombres","En los textos y en las presentaciones, los nombres de tus listas se cambian por un código antes de enviarlos y vuelven a aparecer en la respuesta. Lo mismo pasa al copiar la instrucción para Claude o ChatGPT: los nombres vuelven cuando pegas la respuesta en la app. Un nombre que no esté en tus listas se envía tal cual, igual que las fotos: si no quieres enviar una nómina, pégala en vez de fotografiarla."],
     ["Qué no debes escribir en un pedido a la IA","Diagnósticos, RUT, direcciones, teléfonos ni situaciones familiares."],
     ["El respaldo","El archivo incluye los nombres de tus cursos. Guárdalo en un lugar seguro y no lo compartas."],
     ["Cómo borrar","En Ajustes, en «Respaldo», puedes quitar tus datos de este equipo. Hazlo siempre en un computador compartido."]]},
