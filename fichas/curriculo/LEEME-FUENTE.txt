@@ -50,3 +50,4 @@ Cotejados los 37 programas restantes, incluida Educación Física 1° a 8°. Cri
 - Historia 8°: los dos cuadros comunes (OA 1-2-3 y OA 5-6-7) se repartieron según el enunciado de cada OA.
 - Rótulos errados en el programa, asignados por su enunciado: Matemática 1° pág. 77 (dice OA 12, es OA 14) y Lengua 7° pág. 277 (dice OA 19, es OA 18).
 - Matemática 4° OA 11: el programa imprime 3/100 = 0,01 y 3/2 = 0,5; se corrigió a 3/100 = 0,03 y 1/2 = 0,5.
+- Matemática 7° y 8°, OAH i: el sitio del Ministerio trae la fórmula con símbolos rotos ("$$", "&gt;", "P N"). Se escribió legible: ax + b >, <, = c, con a, b, c en N.

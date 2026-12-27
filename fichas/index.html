@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.18.1">
+<link rel="stylesheet" href="tema.css?v=3.19.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1547,13 +1547,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.18.1"></script>
-<script src="omr.js?v=3.18.1"></script>
-<script src="simcemat.js?v=3.18.1"></script>
-<script src="imagenes.js?v=3.18.1"></script>
+<script src="caligrafia.js?v=3.19.0"></script>
+<script src="omr.js?v=3.19.0"></script>
+<script src="simcemat.js?v=3.19.0"></script>
+<script src="imagenes.js?v=3.19.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.18.1";
+const VERSION_APP = "3.19.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4547,17 +4547,20 @@ function copiaPDF(n, k=1){
     else o[c] = v && typeof v === "object" ? copiaPDF(v, k) : v; });
   return o; }
 /* Filas de título dentro de un cuadro ("Unidad 3: …", a todo el ancho): nunca quedan solas al final de la hoja.
-   Se arma una vez, se ve en qué hoja cayó cada título y la fila que le sigue y, si no son la misma, el cuadro continúa en la hoja siguiente */
+   Se arma una vez, se ve en qué hoja cayó cada título y la fila que le sigue y, si no son la misma, el cuadro continúa en la hoja siguiente.
+   En los cuadros con sigue:true, si un grupo pasa a otra hoja, su título se repite como «(continuación)» */
 const filaTitulo = (f, n)=> Array.isArray(f) && f[0] && typeof f[0] === "object" && !f[0].table && n > 1 && f[0].colSpan >= n && !(f[0].rowSpan > 1);
 function tablasDe(n, L=[]){ if(!n || typeof n !== "object") return L; if(Array.isArray(n)){ n.forEach((x, i)=>{ if(x && x.table && x.table.body) L.push([n, i]); tablasDe(x, L); }); return L; } ["stack","columns","content"].forEach(k=> n[k] && tablasDe(n[k], L)); return L; }
 async function armarPDF(def, k){
   def = Object.assign({}, def, {content:copiaPDF(def.content)}); // se trabaja sobre una copia: los cortes de un intento no pasan al siguiente
-  for(let v=0; v<12; v++){ const T = tablasDe(def.content), M = []; T.forEach(([P, i], t)=>{ const B = P[i].table.body, h = P[i].table.headerRows || 0, n = (B[0] || []).length; for(let q=h; q<B.length - 1; q++){ if(!filaTitulo(B[q], n)) continue; let z = q + 1; while(z < B.length - 1 && filaTitulo(B[z], n)) z++;
-        [[q, "a"], [z, "b"]].forEach(([x, e])=>{ const c = B[x][0]; if(c === "" || c == null || typeof c !== "object") B[x][0] = {text:String(c == null ? "" : c)}; else if(c.table || c._span) return; B[x][0] = Object.assign({}, B[x][0], {id:`ft${t}_${x}`}); }); M.push([t, q, z]); } });
-    const R = await armarHojas(def, k); if(!M.length) return R; const mal = M.find(([t, q, z])=> R.ids[`ft${t}_${q}`] && R.ids[`ft${t}_${z}`] && R.ids[`ft${t}_${q}`] !== R.ids[`ft${t}_${z}`]); if(!mal) return R;
+  for(let v=0; v<24; v++){ const T = tablasDe(def.content), M = [], S = []; T.forEach(([P, i], t)=>{ const B = P[i].table.body, h = P[i].table.headerRows || 0, n = (B[0] || []).length; for(let q=h; q<B.length - 1; q++){ if(!filaTitulo(B[q], n)) continue; let z = q + 1; while(z < B.length - 1 && filaTitulo(B[z], n)) z++;
+        [[q, "a"], [z, "b"]].forEach(([x, e])=>{ const c = B[x][0]; if(c === "" || c == null || typeof c !== "object") B[x][0] = {text:String(c == null ? "" : c)}; else if(c.table || c._span) return; B[x][0] = Object.assign({}, B[x][0], {id:`ft${t}_${x}`}); }); M.push([t, q, z]); }
+      if(P[i].sigue) for(let q=h, g=-1; q<B.length; q++){ if(filaTitulo(B[q], n)){ g = q; continue; } const c = B[q][0]; if(c && typeof c === "object" && !c._span) B[q][0] = Object.assign({}, c, {id:`ft${t}_${q}`}); if(g >= 0 && q - 1 > g) S.push([t, q, q - 1, g]); } });
+    const R = await armarHojas(def, k); if(!M.length) return R; const mal = M.concat(S).filter(([t, q, z])=> R.ids[`ft${t}_${q}`] && R.ids[`ft${t}_${z}`] && R.ids[`ft${t}_${q}`] !== R.ids[`ft${t}_${z}`]).sort((a, b)=> a[0] - b[0] || a[1] - b[1])[0]; if(!mal) return R;
     const [P, i] = T[mal[0]], t = P[i], h = t.table.headerRows || 0, B = t.table.body; if(mal[1] <= h) return R;
+    let otra = []; if(mal.length > 3){ const f = copiaPDF(B[mal[3]]); delete f[0].id; if(!f[0].cont) f[0] = Object.assign({}, f[0], {cont:true, text:[].concat(f[0].text, " (continuación)")}); otra = [f]; }
     const hs = Array.isArray(t.table.heights) ? t.table.heights : null, parte = (b, mas, hh)=> Object.assign({}, t, mas, {table:Object.assign({}, t.table, {body:b}, hh ? {heights:hh} : {})}), m = t.margin;
-    P.splice(i, 1, parte(B.slice(0, mal[1]), {}, hs && hs.slice(0, mal[1])), parte(B.slice(0, h).map(f=> copiaPDF(f)).concat(B.slice(mal[1])), {pageBreak:"before", margin:Array.isArray(m) && m.length === 4 ? [m[0], 0, m[2], m[3]] : [0, 0, 0, 0]}, hs && hs.slice(0, h).concat(hs.slice(mal[1])))); }
+    P.splice(i, 1, parte(B.slice(0, mal[1]), {}, hs && hs.slice(0, mal[1])), parte(B.slice(0, h).map(f=> copiaPDF(f)).concat(otra, B.slice(mal[1])), {pageBreak:"before", margin:Array.isArray(m) && m.length === 4 ? [m[0], 0, m[2], m[3]] : [0, 0, 0, 0]}, hs && hs.slice(0, h).concat(otra.map(()=> "auto"), hs.slice(mal[1])))); }
   return armarHojas(def, k); }
 function armarHojas(def, k){ // arma el PDF, evita títulos solos al final y cuenta cuánto se ocupó de cada hoja
   const d = copiaPDF(def, k), enc = def.header, ids = {}; let hojas = 1, uso = {}, ult = 0;
@@ -5850,7 +5853,7 @@ function delAnual(cid, asig, ym, soloU){
   const otras = kitLista("planmes").filter(p=> p.curso === cid && p.asig === asig && p.mes < ym && p.mes.slice(0, 4) === ym.slice(0, 4)), oas = [], todos = [], luego = [];
   U.forEach(u=>{ const pend = u.oas.filter(c=> !otras.some(p=> +p.mes.slice(5) >= u.a && p.oas.some(o=> o.c === c))), quedan = Math.max(1, u.b - m + 1), base = pend.length ? pend : u.oas, van = u.oas.length <= 3 || quedan === 1 ? base : base.slice(0, Math.max(2, Math.ceil(base.length / quedan)));
     van.forEach(c=> oas.includes(c) || oas.push(c)); u.oas.forEach(c=> todos.includes(c) || todos.push(c)); if(quedan > 1) base.filter(c=> !van.includes(c)).forEach(c=> luego.includes(c) || luego.push(c)); });
-  return {A, U, oas, todos, luego, tit:U.map(u=> u.n + (u.t ? ": " + u.t : "")).join(" / "), clave:[A.id, asig, ym, soloU || ""].join("|")}; }
+  return {A, U, oas, todos, luego, tit:U.map(u=> u.n + (u.t ? ": " + u.t : "")).join(" / "), clave:[A.id, asig, ym, soloU || "", U.map(u=> iniU(u, A.y) + finU(u, A.y)).join()].join("|")}; }
 const yLista = (L)=> L.length < 2 ? L.join("") : L.slice(0, -1).join(", ") + " y " + L[L.length - 1];
 let leccDe = null; // clase con la que se abre el leccionario desde Mi día
 HERR.planmes = (c)=>{
@@ -5866,7 +5869,7 @@ HERR.planmes = (c)=>{
     if(AN && !AN.U.length && F.anu){ F.oas = []; F.inds = []; F.temas = {}; F.unidad = ""; F.anu = ""; salva(); }
     const fueraA = AN && AN.U.length ? F.oas.filter(x=> !AN.todos.includes(x)) : [], difA = AN && AN.U.length && (F.anu !== AN.clave || F.unidad !== AN.tit || F.oas.slice().sort().join() !== AN.oas.slice().sort().join());
     const avisoA = !oas.length ? "" : !AN ? `<div class="aviso">No hay planificación anual de ${esc(F.asig)} para ${esc(nombreCurso(cid))} en ${F.mes.slice(0, 4)}. Con ella, la unidad y los OA de cada mes se marcan solos. <button type="button" class="enl-priv" id="pmAnu">Crearla</button></div>` : !AN.U.length ? `<div class="aviso">${esc(mesNom(F.mes))} no tiene unidad en tu planificación anual.${AN.antes ? ` Si aún tienes clases, puedes seguir con la anterior.<br><button type="button" class="enl-priv" id="pmSigA">Seguir con ${esc(AN.antes.n)}</button> · ` : " "}<button type="button" class="enl-priv" id="pmAnu">Ver la anual</button></div>`
-      : `<div class="aviso ${fueraA.length ? "" : "bien"}"><b>Según tu planificación anual</b><br>${esc(AN.tit)} (${esc(AN.U.map(periodoU).join(" / ").toLowerCase())}). ${AN.oas.length === 1 ? "Este mes toca" : "Este mes tocan"} ${esc(yLista(AN.oas))}.${AN.luego.length ? ` ${AN.luego.length === 1 ? "Queda" : "Quedan"} para después ${esc(yLista(AN.luego))}.` : ""}${fueraA.length ? `<br>${esc(yLista(fueraA))} ${fueraA.length === 1 ? "no está" : "no están"} en esa unidad de la anual.` : ""}<br>${difA ? `<button type="button" class="enl-priv" id="pmUsaA">Usar lo de la anual</button> · ` : ""}<button type="button" class="enl-priv" id="pmAnu">Ver la anual</button></div>`;
+      : `<div class="aviso ${fueraA.length ? "" : "bien"}"><b>Según tu planificación anual</b><br>${esc(AN.tit)} (${esc(AN.U.map(u=> periodoU(u, AN.A.y)).join(" / ").toLowerCase())}). ${AN.oas.length === 1 ? "Este mes toca" : "Este mes tocan"} ${esc(yLista(AN.oas))}.${AN.luego.length ? ` ${AN.luego.length === 1 ? "Queda" : "Quedan"} para después ${esc(yLista(AN.luego))}.` : ""}${fueraA.length ? `<br>${esc(yLista(fueraA))} ${fueraA.length === 1 ? "no está" : "no están"} en esa unidad de la anual.` : ""}<br>${difA ? `<button type="button" class="enl-priv" id="pmUsaA">Usar lo de la anual</button> · ` : ""}<button type="button" class="enl-priv" id="pmAnu">Ver la anual</button></div>`;
     F.fuera = F.fuera || {}; const fechasM = Array.from(new Set(semanasMes(F.mes, F.hd, false).flatMap(z=> z.f.map(y=> y.f)))); const S = semanasMes(F.mes, F.hd, F.porHora, F.fuera), nC = S.reduce((n, s)=> n + s.f.length, 0), indL = oas.filter(o=> F.oas.includes(o.c)).map(o=> [o, indsDeOA(F.asig, cid.slice(1), o)]); F.temas = F.temas || {};
     /* temas de cada OA elegido: locomoción, fuerza, fracciones… */
     const TM = indL.map(([o, L])=>{ const T = temasOA(F.asig, o), k = temasCon(T, L); F.temas[o.c] = (F.temas[o.c] || []).filter(x=> k.includes(x)); return {o, T, k:k.length > 1 ? k : []}; }), pasa = (o, t)=>{ const m = TM.find(x=> x.o === o), h = F.temas[o.c]; return !h.length || temasT(m.T, t).some(k=> h.includes(k)); };
@@ -5900,7 +5903,7 @@ HERR.planmes = (c)=>{
     [["pmUni","unidad"],["pmCo","co"],["pmIdeas","ideas"]].forEach(([id, k])=> $("#" + id).oninput = e=>{ F[k] = e.target.value; salva(); }); $("#pmCond").oninput = e=> LS.set("planmesCond", e.target.value);
     const base = ()=>{ if(!hSem){ toast("Indica cuántas horas tienes cada día"); return null; } if(!nC){ toast("Ese mes no tiene clases en los días elegidos"); return null; } if(oas.length && !F.oas.length){ toast("Elige al menos un OA"); return null; }
       const pie = apoyosDelCurso(cid).map(a=>({n:a.al, d:(a.tipos||[]).join(", "), a:(a.acceso||[]).join("; ")}));
-      return {id:"pm" + uid(), t:Date.now(), curso:cid, asig:F.asig, mes:F.mes, ideas:F.ideas.trim(), anual:AN && AN.U.length ? AN.U.filter(u=> u.oas.some(x=> F.oas.includes(x))).map(u=>({n:u.n, t:u.t, p:u.p, e:u.b === +F.mes.slice(5) ? u.e : "", b:u.b})) : [], unidad:F.unidad.trim(), co:F.co.trim(), oas:oas.filter(o=> F.oas.includes(o.c)).map(o=>({c:o.c, t:o.t})), inds:F.inds.slice(), sel:F.inds.length > 0, temas:Object.fromEntries(F.oas.map(k=> [k, (F.temas[k] || []).slice()])), habs:[], acts:[], sem:S.map(s=>({clases:s.f.map(x=>({f:x.f, h:x.h, o:"", i:"", d:"", c:""})), motivo: s.f.length ? "" : Array.from(new Set(s.no.map(x=> x[1]).filter(Boolean))).join(", "), rec:"", ev:""})), pie, ref:{l:"", d:"", a:""}}; };
+      return {id:"pm" + uid(), t:Date.now(), curso:cid, asig:F.asig, mes:F.mes, ideas:F.ideas.trim(), anual:AN && AN.U.length ? AN.U.filter(u=> u.oas.some(x=> F.oas.includes(x))).map(u=>({n:u.n, t:u.t, p:u.p, e:u.b === +F.mes.slice(5) ? u.e : "", b:u.b, fi:u.da && u.a === +F.mes.slice(5) ? fechaL(u.da) : "", ff:u.db && u.b === +F.mes.slice(5) ? fechaL(u.db) : ""})) : [], unidad:F.unidad.trim(), co:F.co.trim(), oas:oas.filter(o=> F.oas.includes(o.c)).map(o=>({c:o.c, t:o.t})), inds:F.inds.slice(), sel:F.inds.length > 0, temas:Object.fromEntries(F.oas.map(k=> [k, (F.temas[k] || []).slice()])), habs:[], acts:[], sem:S.map(s=>({clases:s.f.map(x=>({f:x.f, h:x.h, o:"", i:"", d:"", c:""})), motivo: s.f.length ? "" : Array.from(new Set(s.no.map(x=> x[1]).filter(Boolean))).join(", "), rec:"", ev:""})), pie, ref:{l:"", d:"", a:""}}; };
     const abre = (p)=>{ const ya = lista().find(x=> x.curso === cid && x.mes === p.mes && x.asig === p.asig); if(ya) p.ref = ya.ref || p.ref; if(ya) borrarDelKit("planmes", ya.id); lista().push(p); guardarKit(); abierta = p.id; editar(); window.scrollTo({top:0}); };
     const conf_ = ()=> !lista().some(x=> x.curso === cid && x.mes === F.mes && x.asig === F.asig) || confirm(`Ya tienes una planificación de ${mesNom(F.mes)}. ¿Reemplazarla?`);
     $("#pmVacia").onclick = ()=>{ const p = base(); if(p && conf_()) abre(p); };
@@ -5925,7 +5928,7 @@ ${p.oas.map(o=> `${o.c}: ${o.t}`).join("\n") || "(no indicado)"}
 ${foco.length ? `Dentro de cada OA, el docente trabajará SOLO esto (no planifiques otros contenidos de esos OA):\n${foco.map(z=> `${z.o.c}: ${z.h.map(k=> z.T[3][k][0].toLowerCase()).join(", ")}`).join("\n")}\n` : ""}${I.length ? `Indicadores ${suyos ? "que trabaja esta clase" : elegidos ? "elegidos por el docente" : "oficiales"} (número: texto):\n${I.map(([o, t], n)=> `${n + 1}: (${o}) ${t}`).join("\n")}` : ""}
 ${x.acts.length ? `Actitudes oficiales (número: texto):\n${x.acts.map((t, n)=> `${n + 1}: ${t}`).join("\n")}` : ""}
 Clases del mes, en orden: ${C.map((k, n)=> `${n + 1} (semana ${k.s}, ${fechaCorta(k.k.f)}${k.k.h ? `, ${k.k.h * 45} minutos` : ""})`).join("; ")}.${total > 1 || hechas.length ? `\n${total > 1 ? `Esta es la parte ${g + 1} de ${total} del mes.` : ""}${otra ? ` Propón una clase distinta a esta, que no le sirvió al docente: ${C[0].k.d || C[0].k.o}.` : ""}${hechas.length ? ` Ya se planificó, no lo repitas y continúa la progresión: ${hechas.map(k=> k.o).join(" / ")}` : ""}` : ""}
-${(p.anual || []).length ? `Unidad de la planificación anual (las clases del mes deben avanzar hacia su propósito):\n${p.anual.map(u=> `${u.n}${u.t ? ": " + u.t : ""}.${u.p ? " Propósito: " + u.p : ""}${u.e ? " Este mes termina la unidad; evaluación prevista: " + u.e : ""}`).join("\n")}\n` : ""}Lo que el docente quiere trabajar: ${x.ideas.trim() || "(sin indicación)"}
+${(p.anual || []).length ? `Unidad de la planificación anual (las clases del mes deben avanzar hacia su propósito):\n${p.anual.map(u=> `${u.n}${u.t ? ": " + u.t : ""}.${u.p ? " Propósito: " + u.p : ""}${u.fi ? ` Parte el ${u.fi}.` : ""}${u.ff ? ` Termina el ${u.ff}.` : ""}${u.e ? " Este mes termina la unidad; evaluación prevista: " + u.e : ""}`).join("\n")}\n` : ""}Lo que el docente quiere trabajar: ${x.ideas.trim() || "(sin indicación)"}
 Espacio y materiales: ${x.cond.trim() || "(sin indicación: usa materiales comunes de un colegio)"}
 Reglas:
 - Hay progresión de lo simple a lo complejo durante el mes, sin repetir la misma actividad. Reparte todos los OA.
@@ -9557,10 +9560,10 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.18.1"></script>
-<script src="clases.js?v=3.18.1"></script>
-<script src="fotos.js?v=3.18.1"></script>
-<script src="anual.js?v=3.18.1"></script>
-<script src="ayuda.js?v=3.18.1"></script>
+<script src="laminas.js?v=3.19.0"></script>
+<script src="clases.js?v=3.19.0"></script>
+<script src="fotos.js?v=3.19.0"></script>
+<script src="anual.js?v=3.19.0"></script>
+<script src="ayuda.js?v=3.19.0"></script>
 </body>
 </html>
