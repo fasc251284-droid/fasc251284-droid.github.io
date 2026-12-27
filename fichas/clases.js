@@ -176,7 +176,7 @@ Crea exactamente ${B.n} láminas, en este orden:
 portada, objetivo, activacion, contenido, tarjetas, ${B.n >= 12 ? "dato, contenido, vf, " + (B.n >= 15 ? "ejemplo, contenido, ordena, " : "") + "clasifica" : "dato o ejemplo, y una entre vf, clasifica u ordena (la que mejor calce)"}, pregunta${B.n >= 15 ? ", pregunta" : ""}, actividad, cierre.
 Qué lleva cada tipo:
 - "portada": título con gancho (pregunta, desafío o misión) que deje claro de qué trata la clase y en "puntos" una frase corta que dé ganas de empezar.
-- "objetivo": en "puntos" ${B.obj ? "copia exactamente el objetivo escrito por el profesor" : "una sola oración para los estudiantes, que integra habilidad, conocimiento y actitud, y nombra lo concreto que harán hoy según los indicadores"}.
+- "objetivo": en "puntos" ${B.obj ? "copia exactamente el objetivo escrito por el profesor" : "una sola oración para los estudiantes, que integra habilidad (verbo en infinitivo), conocimiento (contenido específico) y actitud, y nombra lo concreto que harán hoy según los indicadores. " + TRI_NO}.
 - "activacion": un reto, misterio o situación actual y cercana a su edad en Chile, con 1 o 2 preguntas para conversar.
 - "contenido" y "ejemplo": una idea por lámina, 2 a 4 "puntos" de máximo 11 palabras, con ejemplos de su vida diaria.
 - "dato": "g" es un número o palabra que sorprenda (máximo 9 letras) y "puntos" una oración que lo explica. Solo datos que sepas con certeza.

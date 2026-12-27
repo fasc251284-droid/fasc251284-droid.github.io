@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.28.1">
+<link rel="stylesheet" href="tema.css?v=3.28.2">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1553,13 +1553,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.28.1"></script>
-<script src="omr.js?v=3.28.1"></script>
-<script src="simcemat.js?v=3.28.1"></script>
-<script src="imagenes.js?v=3.28.1"></script>
+<script src="caligrafia.js?v=3.28.2"></script>
+<script src="omr.js?v=3.28.2"></script>
+<script src="simcemat.js?v=3.28.2"></script>
+<script src="imagenes.js?v=3.28.2"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.28.1";
+const VERSION_APP = "3.28.2";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1813,11 +1813,21 @@ const planoTxt = (x)=> String(x||"").toLowerCase().normalize("NFD").replace(/[\u
 const indsLinea = (L)=> L.map((x, i)=> (L.length > 1 ? (i + 1) + ") " : "") + String(x).trim().replace(/[.;\s]+$/, "") + ".").join(" ");
 /* Objetivo de la clase tridimensional: habilidad + conocimiento + actitud (la actitud sale del programa del curso) */
 const actitudesDe = async (asig, nivel)=>{ try{ const d = await curriculo(asig), nv = d && d.niveles[nivel]; return nv ? nv.oas.filter(o=> o.k === "actitud").map(o=> o.t) : []; }catch(e){ return []; } };
+const TRI_NO = `La actitud es una disposición de la persona hacia los demás, el esfuerzo, el cuidado o el trabajo (respetar, colaborar, perseverar, cuidarse, mostrar interés). No es una actitud «valorando» un ejercicio, un material o una parte de la clase, como "valorando el calentamiento". El lugar (hall, patio, gimnasio, sala), los materiales y los minutos no van en el objetivo.`;
+/* Revisa un objetivo ya escrito: devuelve qué dimensión le falta. Funciona sin internet */
+const RE_ACT = /respet|colabor|cooper|ayud(a|ando)|apoy(ando|o mutuo)|esfuerz|esforz|persever|responsab|cuid|segur(a|idad)\b|compromi|comprometid|honest|solidar|autonom|interes|curios|particip|en equipo|juego limpio|confianza|toler|empat|escuch|inclu(yendo|sion)|creativ|rigur|orden\b|ordenad|positiv|critic|entusias|alegr|motiva|disposicion|iniciativa|pacien|concentra|disciplin|flexib|aceptando|superacion|supera(r|ndo)se|amabl|cordial|gratitud|dialog|precaucion|prudencia/;
+const RE_VAL = /\b(?:valorando|apreciando|reconociendo)\b.*\b(?:companer|otros|demas|diversidad|diferenc|esfuerzo|aporte|logros?|opinion|trabajo|propi|salud|vida (?:activa|sana|saludable)|beneficio|efectos positivos|patrimonio|cultura|naturaleza|medio ?ambiente|identidad)/;
+function faltaTri(o){ const t = planoTxt(o), F = []; if(!t) return F; if(!/^\S+(?:ar|er|ir)(?:se)?\b/.test(t)) F.push("habilidad"); if(t.split(" ").length < 6) F.push("conocimiento");
+  const m = t.search(/\b(?:valorando|apreciando|reconociendo)\b/), resto = m >= 0 ? t.slice(0, m) + t.slice(m).replace(/\bsegur[ao]s?\b/g, "") : t; if(!RE_ACT.test(resto) && !RE_VAL.test(t)) F.push("actitud");
+  if(/\ben (?:el|la|un|una|nuestro) (?:hall|patio|gimnasio|cancha|multicancha|sala|pasillo)\b/.test(t)) F.push("lugar"); return F; }
+/* Une las tres partes en una oración, así ninguna puede faltar */
+function unirTri(x){ if(!x || typeof x !== "object") return {o:String(x || "").replace(/\*\*/g, "").trim()}; const l = (v)=> String(v || "").replace(/\*\*/g, "").trim().replace(/^[,;:\s]+|[.,;:\s]+$/g, ""), min = (v)=> /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(v) ? v[0].toLowerCase() + v.slice(1) : v, h = l(x.h || x.habilidad), a = min(l(x.a || x.actitud)); let k = min(l(x.k || x.c || x.conocimiento)); if(h && planoTxt(k).startsWith(planoTxt(h) + " ")) k = k.slice(h.length).trim();
+  const o = [h, k].filter(Boolean).join(" ") + (a ? ", " + a : ""); return {o:o ? o[0].toUpperCase() + o.slice(1) + "." : "", tri:h && k && a ? {h, k, a} : null}; }
 const objTri = (acts, curso)=> `El objetivo de la clase es TRIDIMENSIONAL: integra en una sola oración fluida las tres dimensiones del currículum chileno:
 1) Habilidad: un verbo en infinitivo observable, tomado del OA y sus indicadores.
 2) Conocimiento: el contenido específico que se trabaja en esta clase.
 3) Actitud: la disposición con que se trabaja${(acts||[]).length ? `. Elige la más pertinente de estas actitudes oficiales del programa y exprésala en pocas palabras: ${acts.join(" | ")}` : `, pertinente a la actividad y coherente con las Bases Curriculares`}.
-Ejemplo: "Ejecutar pases y recepciones de balón en juegos reducidos, respetando las reglas y a los compañeros" (habilidad: ejecutar; conocimiento: pases y recepciones; actitud: respeto). No escribas los nombres de las dimensiones ni agregues una segunda oración. Debe tener menos de 35 palabras, poder lograrse en una clase y ser comprensible para un estudiante${curso ? " de " + curso : ""}.`;
+Ejemplo: "Ejecutar pases y recepciones de balón en juegos reducidos, respetando las reglas y a los compañeros" (habilidad: ejecutar; conocimiento: pases y recepciones; actitud: respeto). ${TRI_NO} No escribas los nombres de las dimensiones ni agregues una segunda oración. Debe tener menos de 35 palabras, poder lograrse en una clase y ser comprensible para un estudiante${curso ? " de " + curso : ""}.`;
 const nivelDeCurso = (c)=>{ const m = String(c||"").match(/^(\d)° básico/); return m ? m[1] : null; };
 const maxOA = ()=> ["evaluacion","ensayo","diagnostica","pendiente"].includes(st.plantilla) ? 8 : 3;
 /* Con OA elegido el tema pasa a ser opcional: sirve para aterrizar el OA al curso */
@@ -5975,6 +5985,23 @@ HERR.planmes = (c)=>{
   /* Datos que necesita la IA para seguir con una planificación ya guardada */
   async function contexto(p){ let nv = null; try{ const d = await curriculo(p.asig); nv = d && d.niveles[p.curso.slice(1)]; }catch(e){} const O = nv ? nv.oas.filter(o=> p.oas.some(y=> y.c === o.c)) : [];
     return {acts:nv ? nv.oas.filter(o=> o.k === "actitud").map(o=> o.t) : [], indL:O.map(o=> [o, indsDeOA(p.asig, p.curso.slice(1), o)]), ideas:p.ideas || "", cond:LS.get("planmesCond", "")}; }
+  const REGLA_OTRI = (acts)=> `- "o" (objetivo de la clase, TRIDIMENSIONAL) va en tres partes que la app une en una sola oración «h k, a»:
+  "h" habilidad: un solo verbo en infinitivo, observable, tomado del OA y sus indicadores.
+  "k" conocimiento: el contenido específico de esa clase, en 4 a 12 palabras.
+  "a" actitud: de 3 a 9 palabras, parte con un gerundio (respetando, colaborando, perseverando, cuidando…)${acts.length ? ", expresa una de las actitudes oficiales y calza con la actividad" : " y calza con la actividad"}. Varíala entre las clases.
+  Ejemplo: {"h":"Ejecutar","k":"desplazamientos en zigzag con cambios de dirección","a":"respetando el espacio de sus compañeros"}.
+  ${TRI_NO}`;
+  /* Rehace solo los objetivos a los que les falta una dimensión; las actividades no se tocan. Devuelve cuántos arregló */
+  const flojos = (p)=> p.sem.flatMap(s=> s.clases).filter(k=> k.o && faltaTri(k.o).length);
+  async function mejorarObj(p, x, L){ const M = L.filter(k=> k.o && faltaTri(k.o).length); if(!M.length) return 0; let n = 0;
+    const j = extraerJSON(await llamarGemini(`Eres profesor/a de ${p.asig} de ${nombreCurso(p.curso)} en Chile. Reescribe el objetivo de estas clases para que sea tridimensional. No cambies de qué trata la clase.
+OA: ${p.oas.map(o=> `${o.c}: ${o.t}`).join(" ") || "(no indicado)"}
+${x.acts.length ? `Actitudes oficiales del programa: ${x.acts.join(" | ")}\n` : ""}CLASES:
+${M.map((k, i)=> `${i + 1}. Objetivo actual: ${k.o}${(k.inds || []).length ? ` Indicadores: ${k.inds.join(" ")}` : ""} Desarrollo: ${k.d || "(sin escribir)"}`).join("\n")}
+Reglas:
+${REGLA_OTRI(x.acts)}
+Responde solo JSON: {"clases":[{"n":1,"o":{"h":"…","k":"…","a":"…"}}]}`, null, {json:true, temp:0.4}));
+    (Array.isArray(j) ? j : j.clases || []).forEach((y, i)=>{ const k = M[(+y.n || i + 1) - 1], u = k && unirTri(y.o || y); if(u && u.tri && !faltaTri(u.o).length){ Object.assign(k, u); n++; } }); return n; }
   async function llenarTramo(p, x, C, g, total, otra){
     const hechas = p.sem.flatMap(s=> s.clases).filter(k=> k.o && (!otra || k !== C[0].k)), TE = x.indL.map(([o, L])=>{ const T = temasOA(p.asig, o), h = ((p.temas || {})[o.c] || []).filter(k=> T && T[3][k]); return {o, L, T, h}; }),
       T0 = TE.flatMap(({o, L, T, h})=> L.filter(t=> !h.length || temasT(T, t).some(k=> h.includes(k))).map(t=> [o.c, t])), suyos = otra && (C[0].k.inds || []).length ? C[0].k.inds : null, elegidos = p.sel && p.inds.length,
@@ -5991,7 +6018,7 @@ ${(p.anual || []).length ? `Unidad de la planificación anual (las clases del me
 Espacio y materiales: ${x.cond.trim() || "(sin indicación: usa materiales comunes de un colegio)"}
 Reglas:
 - Hay progresión de lo simple a lo complejo durante el mes, sin repetir la misma actividad. Reparte todos los OA.
-- "o" (objetivo de la clase): tridimensional, integra habilidad (verbo en infinitivo), conocimiento y actitud en una sola oración de máximo 20 palabras, sin nombrar las dimensiones.
+${REGLA_OTRI(x.acts)}
 - El objetivo es ESPECÍFICO de esa clase: nombra el contenido trabajado y las acciones concretas que piden sus indicadores${/Física/.test(p.asig) ? " (qué hacen los estudiantes con su cuerpo o con el implemento)" : ""}, con palabras propias. No uses la redacción general del OA y no repitas el objetivo de otra clase.
 - Cada clase se centra en un solo contenido (máximo dos).${foco.length ? " Reparte los contenidos elegidos entre las clases." : ""}${I.length ? ` "ind": números de 1 o 2 indicadores que trabaja esa clase; el desarrollo debe permitir observarlos.` : ""}
 - "oa": códigos de los OA del mes que trabaja esa clase (1 o 2).
@@ -6000,9 +6027,10 @@ Reglas:
 - Respeta el espacio y los materiales indicados. Actividades seguras y adecuadas a la edad. Español de Chile, formal y claro.
 - "rec": 2 a 5 recursos de esa semana. "ev": evaluación de la semana en máximo 15 palabras; formativa e indicando el instrumento, salvo la última semana, que puede ser sumativa si corresponde (Decreto 67).
 - "habs": 3 a 5 habilidades que se desarrollan, tomadas de los OA, de máximo 10 palabras cada una. "acts": números de 2 o 3 actitudes oficiales pertinentes.
-Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"ind":[1],"o":"…","i":"…","d":"…","c":"…"}],"semanas":[{"s":1,"rec":["…"],"ev":"…"}]} con las ${C.length} clases y todas las semanas que tienen clases.`, null, {json:true, parcial, corte:()=> !!(x.W && x.W.no())})); }catch(e){ if(!va || va.clases.length < 2 || otra) throw e; va.clases.pop(); j = va; p.corto = e.message || ""; }
+Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"ind":[1],"o":{"h":"…","k":"…","a":"…"},"i":"…","d":"…","c":"…"}],"semanas":[{"s":1,"rec":["…"],"ev":"…"}]} con las ${C.length} clases y todas las semanas que tienen clases.`, null, {json:true, parcial, corte:()=> !!(x.W && x.W.no())})); }catch(e){ if(!va || va.clases.length < 2 || otra) throw e; va.clases.pop(); j = va; p.corto = e.message || ""; }
     const L = (j && Array.isArray(j.clases) ? j.clases : []), tx = (v)=> String(v == null ? "" : v).replace(/\*\*/g, "").trim(); if(!L.length) throw new Error("La respuesta llegó incompleta. Intenta de nuevo.");
-    const orden = L.every(y=> +y.n > 0); C.forEach((k, n)=>{ const y = orden ? L.find(z=> +z.n === n + 1) : L[n]; if(!y) return; const ki = suyos ? suyos.slice() : Array.from(new Set([].concat(y.ind == null ? [] : y.ind).map(z=> parseInt(z)).filter(z=> z > 0).map(z=> (I[z - 1] || [])[1]).filter(Boolean))).slice(0, 3), ko = (Array.isArray(y.oa) ? y.oa : [y.oa]).map(tx).filter(z=> p.oas.some(o=> o.c === z)); Object.assign(k.k, {inds:ki, oa:ko.length ? ko : Array.from(new Set(I.filter(z=> ki.includes(z[1])).map(z=> z[0]).filter(Boolean))), o:tx(y.o), i:tx(y.i), d:tx(y.d), c:tx(y.c)}); });
+    const orden = L.every(y=> +y.n > 0); C.forEach((k, n)=>{ const y = orden ? L.find(z=> +z.n === n + 1) : L[n]; if(!y) return; const ki = suyos ? suyos.slice() : Array.from(new Set([].concat(y.ind == null ? [] : y.ind).map(z=> parseInt(z)).filter(z=> z > 0).map(z=> (I[z - 1] || [])[1]).filter(Boolean))).slice(0, 3), ko = (Array.isArray(y.oa) ? y.oa : [y.oa]).map(tx).filter(z=> p.oas.some(o=> o.c === z)); Object.assign(k.k, {inds:ki, oa:ko.length ? ko : Array.from(new Set(I.filter(z=> ki.includes(z[1])).map(z=> z[0]).filter(Boolean))), i:tx(y.i), d:tx(y.d), c:tx(y.c)}, unirTri(y.o)); });
+    await mejorarObj(p, x, C.map(k=> k.k)).catch(()=> 0);
     (Array.isArray(j.semanas) ? j.semanas : []).forEach((y, n)=>{ const s = p.sem[(+y.s || (C[n] || C[0]).s) - 1]; if(!s || !s.clases.length) return; if(s.rec || s.ev) return; s.rec = (Array.isArray(y.rec) ? y.rec : String(y.rec||"").split(/[,;\n]/)).map(tx).filter(Boolean).map(r=> "- " + r.replace(/^[-•]\s*/, "")).join("\n"); s.ev = tx(y.ev); });
     /* indicadores y actitudes: siempre el texto oficial, nunca el que escriba la IA */
     const num = (v)=> (Array.isArray(v) ? v : []).map(z=> parseInt(z)).filter(z=> z > 0); if(!p.habs.length){ p.habs = (Array.isArray(j.habs) ? j.habs : []).map(tx).filter(Boolean).slice(0, 6); p.acts = Array.from(new Set(num(j.acts))).map(n=> x.acts[n - 1]).filter(Boolean).slice(0, 4);
@@ -6016,9 +6044,9 @@ Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"i
     const ta = (ruta, v, et, alto=64, ph="")=>`<label class="campo"><span>${et}</span><textarea class="inp" data-r="${ruta}" style="min-height:${alto}px" placeholder="${ph}">${esc(v)}</textarea></label>`;
     c.innerHTML = `<button class="btn sec" id="pmVol" style="margin-bottom:10px">‹ Planificaciones</button>
       <div class="card"><h2>${esc(mesNom(p.mes))}</h2><p class="nota" style="margin-top:0">${esc(nombreCurso(p.curso))} · ${esc(p.asig)}. Toca un texto para corregirlo; se guarda solo.</p>
-        <div class="fila2"><button class="btn pri" id="pmPdfV">${ico("file-text")} Ver y PDF</button><button class="btn sec" id="pmWord">${ico("download")} Word</button></div><p class="nota" style="margin:8px 0 0">El PDF muestra cada hoja antes de imprimir. El Word es el formato del colegio, para editarlo.</p>${ajustes.clave && p.sem.some(s=> s.clases.some(k=> !k.d)) ? `<button class="btn sec full" id="pmSigue" style="margin-top:10px">✨ Completar lo que falta (${p.sem.flatMap(s=> s.clases).filter(k=> !k.d).length})</button>` : ""}</div>
+        <div class="fila2"><button class="btn pri" id="pmPdfV">${ico("file-text")} Ver y PDF</button><button class="btn sec" id="pmWord">${ico("download")} Word</button></div><p class="nota" style="margin:8px 0 0">El PDF muestra cada hoja antes de imprimir. El Word es el formato del colegio, para editarlo.</p>${ajustes.clave && p.sem.some(s=> s.clases.some(k=> !k.d)) ? `<button class="btn sec full" id="pmSigue" style="margin-top:10px">✨ Completar lo que falta (${p.sem.flatMap(s=> s.clases).filter(k=> !k.d).length})</button>` : ""}${flojos(p).length ? `<button class="btn sec full" id="pmTri" style="margin-top:10px">✨ Corregir ${nq(flojos(p).length, "objetivo", "objetivos")}</button><p class="nota" style="margin:6px 0 0">No ${flojos(p).length === 1 ? "es tridimensional" : "son tridimensionales"} (habilidad, conocimiento y actitud) o ${flojos(p).length === 1 ? "nombra" : "nombran"} el lugar. Las actividades no cambian.</p>` : ""}</div>
       <details class="card co-habs"><summary><b>Información curricular</b><small>${p.oas.map(o=> esc(o.c)).join(", ")}</small></summary><div style="margin-top:8px">${ta("unidad", p.unidad, "Unidad", 48)}${ta("co", p.co, "Co docente PIE", 48)}${ta("inds", p.inds.join("\n"), "Indicadores (uno por línea)", 110)}${ta("habs", p.habs.join("\n"), "Habilidades (una por línea)", 90)}${ta("acts", p.acts.join("\n"), "Actitudes (una por línea)", 90)}</div></details>
-      ${p.sem.map((s, i)=> s.clases.length ? `<details class="card co-habs" ${i === p.sem.findIndex(x=> x.clases.length) ? "open" : ""}><summary><b>Semana ${i + 1}</b><small>${s.clases.length} ${s.clases.length === 1 ? "clase" : "clases"}</small></summary><div style="margin-top:8px">${s.clases.map((k, n)=> `<p class="pm-clase">Clase ${n + 1} · ${fechaCorta(k.f)}${horasTx(k)}</p>${ta(`sem.${i}.clases.${n}.o`, k.o, "Objetivo de la clase")}<details class="lc-dd" data-ci="${i}.${n}" style="margin-bottom:12px"><summary><span><b>Indicadores de esta clase</b><small>${(k.inds || []).length ? esc(k.inds.map(cortoInd).join(" · ")) : "Sin elegir"}</small></span></summary><div class="lc-ops"><p class="nota">Cargando…</p></div></details>${ta(`sem.${i}.clases.${n}.i`, k.i, "Inicio")}${ta(`sem.${i}.clases.${n}.d`, k.d, "Desarrollo", 110)}${ta(`sem.${i}.clases.${n}.c`, k.c, "Cierre")}<div class="fila2" style="margin-bottom:8px"><button type="button" class="btn sec" data-otra="${i}.${n}">↻ Otra idea</button><button type="button" class="btn sec" data-quita="${i}.${n}">Quitar clase</button></div><button type="button" class="btn sec full" data-mat="${i}.${n}" style="margin-bottom:6px">✨ Crear material para esta clase</button>`).join("")}${ta(`sem.${i}.rec`, s.rec, "Recursos de la semana (uno por línea)", 80)}${ta(`sem.${i}.ev`, s.ev, "Evaluación de la semana")}</div></details>` : `<div class="card"><p class="nota" style="margin:0"><b>Semana ${i + 1}:</b> sin clases${s.motivo ? ` (${esc(s.motivo)})` : ""}.</p></div>`).join("")}
+      ${p.sem.map((s, i)=> s.clases.length ? `<details class="card co-habs" ${i === p.sem.findIndex(x=> x.clases.length) ? "open" : ""}><summary><b>Semana ${i + 1}</b><small>${s.clases.length} ${s.clases.length === 1 ? "clase" : "clases"}</small></summary><div style="margin-top:8px">${s.clases.map((k, n)=> `<p class="pm-clase">Clase ${n + 1} · ${fechaCorta(k.f)}${horasTx(k)}</p>${ta(`sem.${i}.clases.${n}.o`, k.o, "Objetivo de la clase")}${k.tri && unirTri(k.tri).o === k.o ? `<p class="nota pm-tri"><b>Habilidad:</b> ${esc(k.tri.h)}<br><b>Conocimiento:</b> ${esc(k.tri.k)}<br><b>Actitud:</b> ${esc(k.tri.a)}</p>` : ""}<details class="lc-dd" data-ci="${i}.${n}" style="margin-bottom:12px"><summary><span><b>Indicadores de esta clase</b><small>${(k.inds || []).length ? esc(k.inds.map(cortoInd).join(" · ")) : "Sin elegir"}</small></span></summary><div class="lc-ops"><p class="nota">Cargando…</p></div></details>${ta(`sem.${i}.clases.${n}.i`, k.i, "Inicio")}${ta(`sem.${i}.clases.${n}.d`, k.d, "Desarrollo", 110)}${ta(`sem.${i}.clases.${n}.c`, k.c, "Cierre")}<div class="fila2" style="margin-bottom:8px"><button type="button" class="btn sec" data-otra="${i}.${n}">↻ Otra idea</button><button type="button" class="btn sec" data-quita="${i}.${n}">Quitar clase</button></div><button type="button" class="btn sec full" data-mat="${i}.${n}" style="margin-bottom:6px">✨ Crear material para esta clase</button>`).join("")}${ta(`sem.${i}.rec`, s.rec, "Recursos de la semana (uno por línea)", 80)}${ta(`sem.${i}.ev`, s.ev, "Evaluación de la semana")}</div></details>` : `<div class="card"><p class="nota" style="margin:0"><b>Semana ${i + 1}:</b> sin clases${s.motivo ? ` (${esc(s.motivo)})` : ""}.</p></div>`).join("")}
       <details class="card co-habs"><summary><b>Registro PIE y apoyos</b><small>${p.pie.length}</small></summary><p class="nota">Lo que escribes aquí no se envía a la IA.</p>${p.pie.map((x, i)=> `<div class="pm-pie">${ta(`pie.${i}.n`, x.n, "Estudiante", 48)}${ta(`pie.${i}.d`, x.d, "Diagnóstico o NEE", 48)}${ta(`pie.${i}.a`, x.a, "Adecuaciones")}<button class="btn sec full" data-qp="${i}">Quitar</button></div>`).join("")}<button class="btn sec full" id="pmMasP">${ico("plus")} Agregar estudiante</button></details>
       <details class="card co-habs"><summary><b>Reflexión del mes</b><small>Al terminar el mes</small></summary><div style="margin-top:8px">${ta("ref.l", p.ref.l, "Logros observados")}${ta("ref.d", p.ref.d, "Dificultades detectadas")}${ta("ref.a", p.ref.a, "Ajustes para el mes siguiente")}</div></details>
       <button class="btn peligro full" id="pmBorra">Borrar esta planificación</button>`;
@@ -6031,11 +6059,12 @@ Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"i
       if(d.open) pintaCI(); d.addEventListener("toggle", ()=>{ if(d.open) pintaCI(); }); });
     /* cada cuadro crece con su texto; los plegados se miden al abrirlos */
     const alto = (t)=>{ if(!t.offsetParent) return; t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; }; $$("#toolBody textarea[data-r]").forEach(t=>{ t.style.overflow = "hidden"; alto(t); }); $$("#toolBody details").forEach(d=> d.ontoggle = ()=> d.querySelectorAll("textarea[data-r]").forEach(alto));
-    c.oninput = e=>{ if(e.target.dataset.r && herrActual === "planmes") alto(e.target); const r = e.target.dataset.r; if(!r || !abierta || herrActual !== "planmes") return; const k = r.split("."), u = k.pop(), o = k.reduce((a, b)=> a[b], p); o[u] = ["inds","habs","acts"].includes(r) ? e.target.value.split("\n").map(x=> x.trim()).filter(Boolean) : e.target.value; guarda(p); };
+    c.oninput = e=>{ if(e.target.dataset.r && herrActual === "planmes"){ alto(e.target); if(/\.o$/.test(e.target.dataset.r)){ const z = e.target.closest("label").nextElementSibling; if(z && z.classList.contains("pm-tri")) z.remove(); } } const r = e.target.dataset.r; if(!r || !abierta || herrActual !== "planmes") return; const k = r.split("."), u = k.pop(), o = k.reduce((a, b)=> a[b], p); o[u] = ["inds","habs","acts"].includes(r) ? e.target.value.split("\n").map(x=> x.trim()).filter(Boolean) : e.target.value; guarda(p); };
     const re = ()=>{ const y = window.scrollY, ab = $$("#toolBody details").map(d=> d.open); editar(); $$("#toolBody details").forEach((d, i)=> d.open = ab[i]); window.scrollTo({top:y}); };
     $("#pmVol").onclick = ()=>{ clearTimeout(guarda._t); guardarKit(); abierta = null; nueva(); window.scrollTo({top:0}); };
     $("#pmMasP").onclick = ()=>{ p.pie.push({n:"", d:"", a:""}); guarda(p); re(); }; $$("#toolBody [data-qp]").forEach(b=> b.onclick = ()=>{ p.pie.splice(+b.dataset.qp, 1); guarda(p); re(); });
     const conIA = async (tit, f)=>{ if(!ajustes.clave){ pedirClave(); return; } clearTimeout(guarda._t); const W = esperaIA(tit); try{ await f(Object.assign(await contexto(p), {W})); p.t = Date.now(); guardarKit(); if(abierta === p.id && herrActual === "planmes") re(); }catch(e){ if(!W.no()) avisoIA(e, "", W.seg()); } finally{ W.fin(); } };
+    if($("#pmTri")) $("#pmTri").onclick = ()=> conIA("Corrigiendo los objetivos…", async x=>{ const L = flojos(p), n = await mejorarObj(p, x, L); toast(n === L.length ? "Objetivos corregidos ✓ Léelos antes de descargar." : n ? `Corregí ${n} de ${L.length}. Toca de nuevo para el resto.` : "No se pudieron corregir. Intenta de nuevo.", 4500); });
     if($("#pmSigue")) $("#pmSigue").onclick = ()=> conIA("Completando la planificación…", async x=>{ await llenarPlan(p, x); const m = p.corto; delete p.corto; if(m) toast(m, 5000); });
     $$("#toolBody [data-otra]").forEach(b=> b.onclick = ()=>{ const [i, n] = b.dataset.otra.split(".").map(Number), k = p.sem[i].clases[n]; if((k.o || k.d) && !confirm("¿Cambiar esta clase por otra propuesta? Se reemplaza su texto.")) return; conIA("Buscando otra propuesta…", x=> llenarTramo(p, x, [{k, s:i + 1, n:n + 1}], 0, 1, true)); });
     $$("#toolBody [data-quita]").forEach(b=> b.onclick = ()=>{ const [i, n] = b.dataset.quita.split(".").map(Number), s = p.sem[i]; if(!confirm(`¿Quitar la clase del ${fechaCorta(s.clases[n].f)}? Se borra de esta planificación.`)) return; s.clases.splice(n, 1); guarda(p); re(); });
@@ -9681,15 +9710,15 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.28.1"></script>
-<script src="clases.js?v=3.28.1"></script>
-<script src="fotos.js?v=3.28.1"></script>
-<script src="ejemplos.js?v=3.28.1"></script>
-<script src="mantener.js?v=3.28.1"></script>
-<script src="accesible.js?v=3.28.1"></script>
-<script src="sinimagen.js?v=3.28.1"></script>
-<script src="anual.js?v=3.28.1"></script>
-<script src="tarjetas.js?v=3.28.1"></script>
-<script src="ayuda.js?v=3.28.1"></script>
+<script src="laminas.js?v=3.28.2"></script>
+<script src="clases.js?v=3.28.2"></script>
+<script src="fotos.js?v=3.28.2"></script>
+<script src="ejemplos.js?v=3.28.2"></script>
+<script src="mantener.js?v=3.28.2"></script>
+<script src="accesible.js?v=3.28.2"></script>
+<script src="sinimagen.js?v=3.28.2"></script>
+<script src="anual.js?v=3.28.2"></script>
+<script src="tarjetas.js?v=3.28.2"></script>
+<script src="ayuda.js?v=3.28.2"></script>
 </body>
 </html>
