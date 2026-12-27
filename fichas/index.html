@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.17.0">
+<link rel="stylesheet" href="tema.css?v=3.18.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1547,13 +1547,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.17.0"></script>
-<script src="omr.js?v=3.17.0"></script>
-<script src="simcemat.js?v=3.17.0"></script>
-<script src="imagenes.js?v=3.17.0"></script>
+<script src="caligrafia.js?v=3.18.0"></script>
+<script src="omr.js?v=3.18.0"></script>
+<script src="simcemat.js?v=3.18.0"></script>
+<script src="imagenes.js?v=3.18.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.17.0";
+const VERSION_APP = "3.18.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4492,7 +4492,7 @@ function pintarMisListas(){
 /* ---------- Archivos: PDF con el encabezado oficial ---------- */
 async function cargarPdfmake(){ await cargarScript(LIB.pdfmake); await cargarScript(LIB.pdffonts); }
 /* La letra del PDF no trae emojis: se quitan para que no salgan cuadritos */
-const sinEmoji = (t)=> String(t||"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, "");
+const sinEmoji = (t)=> String(t||"").normalize("NFC").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, "");
 async function cabPDF(asig, derecha){
   if(asig === "-") asig = ""; else if(!asig) asig = ASIG_PROF();
   let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
@@ -4550,7 +4550,7 @@ function armarPDF(def, k){ // arma el PDF, evita títulos solos al final y cuent
   const d = copiaPDF(def, k), enc = def.header; let hojas = 1, uso = {}, ult = 0;
   d.header = (p, tot, tam)=>{ hojas = tot; return typeof enc === "function" ? enc(p, tot, tam) : enc ? copiaPDF(enc) : ""; };
   d.pageBreakBefore = (n, sig)=>{ const q = n.startPosition || {}, p = q.pageNumber || 1; if(p < ult) uso = {}; ult = p; uso[p] = Math.max(uso[p] || 0, q.verticalRatio || 0);
-    return n.headlineLevel === 1 && q.verticalRatio > .05 && (sig.length === 0 || (1 - q.verticalRatio) * (q.pageInnerHeight || 700) < 78); };
+    return n.headlineLevel >= 1 && q.verticalRatio > .05 && (sig.length === 0 || (1 - q.verticalRatio) * (q.pageInnerHeight || 700) < Math.max(78, n.headlineLevel)); };
   return new Promise((ok, no)=>{ try{ pdfMake.createPdf(d).getBlob(b=> ok({b, hojas, corta:Array.from({length:hojas}, (_, i)=> i + 1).some(p=> p > 1 && !(uso[p] >= .28))})); }catch(e){ no(e); } }); }
 /* Si el documento se pasa por poco a otra hoja, se juntan los espacios hasta que quepa */
 async function mejorPDF(def){
@@ -5732,6 +5732,51 @@ function semanasMes(ym, hd, porHora, fuera={}){
   return S.slice(0, 5); }
 const horasTx = (k)=> k.h ? ` (${k.h} ${k.h === 1 ? "hora" : "horas"})` : "";
 const fechaCorta = (iso)=> `${DIAS_N[new Date(iso + "T12:00").getDay()]} ${iso.slice(8)}-${iso.slice(5, 7)}`;
+/* OA del mes, cada uno con sus indicadores. Los indicadores escritos a mano van con el primero */
+async function filasOA(p){
+  let nv = null; try{ const d = await curriculo(p.asig); nv = d && d.niveles[p.curso.slice(1)]; }catch(e){}
+  const G = p.oas.map(o=>{ const q = nv && nv.oas.find(x=> x.c === o.c); return {c:o.c, t:o.t, L:q ? indsDeOA(p.asig, p.curso.slice(1), q) : [], inds:[]}; });
+  (p.inds || []).filter(Boolean).forEach(t=>{ const g = G.find(x=> x.L.includes(t)) || G[0]; if(g) g.inds.push(t); });
+  /* un OA más largo que una hoja sigue en otra fila, con su código */
+  return G.flatMap(g=>{ const T = trozosPM(g.t, 131, 26), I = [[]]; let n = 0; g.inds.forEach(t=>{ const l = lineasPM("• " + t, 138); if(n && n + l > 28){ I.push([]); n = 0; } I[I.length - 1].push(t); n += l; });
+    return Array.from({length:Math.max(T.length, I.length)}, (_, i)=> ({c:g.c + (i ? " (continuación)" : ""), t:T[i] || "", inds:I[i] || []})); }); }
+/* Corta un texto en partes de tantas líneas, sin partir palabras */
+function trozosPM(t, ancho, max){ t = String(t || "").trim(); const L = Math.floor(max * ancho / 5.6), o = []; while(t.length > L){ let k = t.lastIndexOf(". ", L) + 1; if(k < L * .6) k = t.lastIndexOf(" ", L); if(k < 1) k = L; o.push(t.slice(0, k).trim()); t = t.slice(k).trim(); } o.push(t); return o; }
+/* Partes de una clase: casi siempre una; si no cabe en una hoja, sigue en otra fila con su rótulo */
+function partesClase(k, n){ const F = [{r:`Clase ${n + 1}: `, L:[]}]; let u = 1; [["I: ", k.i], ["D: ", k.d], ["C: ", k.c]].forEach(([e, t])=>{ t = String(t || ""); let l = lineasPM(e + t, 349);
+    if(u + l <= 28){ F[F.length - 1].L.push([e, t]); u += l; return; } if(l <= 27 && u > 14){ F.push({r:`Clase ${n + 1} (continuación): `, L:[[e, t]]}); u = 1 + l; return; }
+    const libre = Math.max(6, 28 - u), a = trozosPM(t.replace(/\s*\n\s*/g, " "), 340, libre), resto = a.length > 1 ? trozosPM(a.slice(1).join(" "), 340, 26) : []; F[F.length - 1].L.push([e, a[0]]); u += libre; resto.forEach(x=>{ F.push({r:`Clase ${n + 1} (continuación): `, L:[["", x]]}); u = 1 + lineasPM(x, 340); }); });
+  return F; }
+const lineasPM = (t, ancho)=> String(t || "").split("\n").reduce((a, x)=> a + Math.max(1, Math.ceil(x.length * 5.6 / ancho)), 0), altoOA = (g)=> 12.7 * Math.max(lineasPM(g.c + ": " + g.t, 132), g.inds.reduce((a, t)=> a + lineasPM("• " + t, 139), 0)) + 8;
+/* La misma planificación en PDF, con la letra, los colores y el orden del formato del colegio */
+async function letraPlanilla(){ await cargarPdfmake(); if(pdfMake.vfs["planilla-bold.ttf"]) return;
+  for(const w of ["regular", "bold"]){ const r = await fetch(`fuentes/planilla-${w}.ttf`); if(!r.ok) throw new Error("No se pudo cargar la letra del formato. Revisa tu conexión."); const b = new Uint8Array(await r.arrayBuffer()); let s = ""; for(let i=0; i<b.length; i+=8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); pdfMake.vfs[`planilla-${w}.ttf`] = btoa(s); }
+  pdfMake.fonts = Object.assign({Roboto:{normal:"Roboto-Regular.ttf", bold:"Roboto-Medium.ttf", italics:"Roboto-Italic.ttf", bolditalics:"Roboto-MediumItalic.ttf"}}, pdfMake.fonts || {}, {Planilla:{normal:"planilla-regular.ttf", bold:"planilla-bold.ttf", italics:"planilla-regular.ttf", bolditalics:"planilla-bold.ttf"}}); }
+async function pdfPlanMes(p, prof){
+  await letraPlanilla(); const esc_ = ajustes.escudo ? await escudoDataURL().catch(()=> null) : null, G = await filasOA(p), W = 692, AZ = "#dbe5f1", lim = (t)=> sinEmoji(String(t || "").trim());
+  const cab = (t)=>({text:t, bold:true, fontSize:12, fillColor:AZ}), tx = (t)=>({text:lim(t)}), par = (a, b)=>({text:[{text:a, bold:true}, lim(b)]});
+  const cuadro = (widths, body, mas={})=>({table:Object.assign({widths, body}, mas), layout:{hLineWidth:()=> .6, vLineWidth:()=> .6, hLineColor:()=> "#000", vLineColor:()=> "#000", paddingLeft:()=> 5.4, paddingRight:()=> 5.4, paddingTop:()=> 2, paddingBottom:()=> 2}});
+  const reparte = (L)=>{ const libre = W - L.length * 10.8 - (L.length + 1) * .6, t = L.reduce((a, b)=> a + b, 0); return L.map(x=> Math.floor(libre * x / t * 10) / 10); };
+  /* el número dice cuánto espacio necesita el título para no quedar solo al final de la hoja */
+  const tit = (n, t, alto)=>({text:`${n}.     ${t}`, bold:true, fontSize:12, margin:[16, 16, 0, 9], headlineLevel:Math.round(Math.min(330, Math.max(80, alto)))});
+  const A1 = reparte([1204, 2835, 2977, 2977, 3544]), hab = {stack:p.habs.filter(Boolean).map(x=> tx("• " + x))}, act = {stack:p.acts.filter(Boolean).map(x=> tx("• " + x))}, alto1 = G.map(altoOA), cabe = alto1.reduce((a, b)=> a + b, 0) < 335;
+  const F1 = (G.length ? G : [{c:"", t:"", inds:p.inds || []}]).map((g, i, L)=> [tx(p.unidad), g.c ? par(g.c + ": ", g.t) : "", {stack:g.inds.map(x=> tx("• " + x))}, ...[hab, act].map(x=> !cabe ? copiaPDF(x) : i ? "" : Object.assign({rowSpan:L.length}, x))]);
+  const A2 = reparte([1321, 1969, 7200, 1560, 1701]), F2 = [], alto2 = [];
+  for(let i=0; i<5; i++){ const s = p.sem[i], sm = cab(`Semana ${i + 1}`); if(!s){ F2.push([sm, "", "", "", ""]); continue; } if(!s.clases.length){ F2.push([sm, "", tx("Sin clases" + (s.motivo ? ": " + s.motivo : "") + "."), "", ""]); continue; }
+    s.clases.forEach((k, n)=> partesClase(k, n).forEach((P, q)=>{ F2.push([Object.assign({}, sm), q ? par(P.r.replace(/: $/, ""), "") : par(P.r, k.o), {stack:[par(P.r, q ? "" : fechaCorta(k.f) + horasTx(k)), ...P.L.map(([e, t])=> par(e, t))]}, tx(s.rec), tx(s.ev)]); alto2.push(12.7 * Math.max(q ? 1 : lineasPM(P.r + k.o, A2[1]), 1 + P.L.reduce((a, [e, t])=> a + lineasPM(e + t, A2[2]), 0)) + 6); })); }
+  const pie = (p.pie || []).filter(x=> x.n || x.d || x.a), F3 = pie.map(x=> [tx(x.n), tx(x.d), tx(x.a)]); while(F3.length < 4) F3.push([" ", " ", " "]); const R = p.ref || {};
+  const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, "Unidad Técnico Pedagógica"].filter(x=> String(x || "").trim());
+  await hacerPDF({pageOrientation:"landscape", pageMargins:[50, 86, 50, 40], defaultStyle:{font:"Planilla", fontSize:11, lineHeight:1},
+    header:()=>({columns:[...(esc_ ? [{image:esc_, width:47, height:56}] : []), {width:"*", margin:[4, 5, 0, 0], stack:lineas.map(l=>({text:l, fontSize:8.5, lineHeight:1.15}))}], columnGap:6, margin:[50, 20, 50, 0]}),
+    footer:(a, b)=> b > 1 ? {text:`${a} / ${b}`, alignment:"right", fontSize:8, color:"#667", margin:[50, 12, 50, 0]} : null,
+    content:[{text:"PLANIFICACIÓN MENSUAL DOCENTE", bold:true, fontSize:12, alignment:"center", margin:[0, 0, 0, 10]},
+      cuadro(reparte([2333, 4518, 1460, 5226]), [[cab("Docente"), tx(prof), cab("Asignatura"), tx(p.asig)], [cab("Co docente PIE"), tx(p.co), cab("Curso"), tx(nombreCurso(p.curso))], [cab("Fecha"), Object.assign({colSpan:3}, tx(mesNom(p.mes))), "", ""]]),
+      tit("I", "INFORMACIÓN CURRICULAR:", 60 + (alto1[0] || 20)), cuadro(A1, [["Unidad", "OA", "Indicadores", "Habilidades", "Actitudes"].map(cab), ...F1], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
+      tit("II", "PLANIFICACIÓN MENSUAL", 60 + (alto2[0] || 20)), cuadro(A2, [["Semana", "Objetivo de la clase", "Actividades", "Recursos", "Evaluación"].map(cab), ...F2], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
+      tit("III", "REGISTRO PIE Y APOYOS", 100), cuadro(reparte([3215, 3238, 5978]), [["Nombre estudiante", "Diagnóstico/NEE", "Adecuaciones"].map(cab), ...F3], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
+      {unbreakable:true, stack:[Object.assign(tit("IV", "REFLEXIÓN PEDAGÓGICA MENSUAL", 0), {headlineLevel:undefined}), cuadro(reparte([3721, 9191]), [["Logros observados:", R.l], ["Dificultades detectadas:", R.d], ["Ajustes para el mes siguiente:", R.a]].map(([a, b])=> [cab(a), tx(b)])),
+        {text:"Normativa de referencia: Decreto 67/2018, Decreto 83/2015, Decreto 170/2009, Bases Curriculares vigentes y orientaciones MINEDUC.", fontSize:10, margin:[0, 14, 0, 0]}]}]}, nombrePM(p)); }
+const nombrePM = (p)=> `Planificación mensual ${mesNom(p.mes)} ${nombreCurso(p.curso).replace("°", "")}`;
 /* Escribe en el Word del colegio */
 const W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 async function wordPlanMes(p, prof){
@@ -5744,19 +5789,36 @@ async function wordPlanMes(p, prof){
     hijos(q, "b").concat(hijos(q, "bCs")).forEach(b=> q.removeChild(b)); if(negrita){ const f = hijos(q, "rFonts")[0]; q.insertBefore(el("b"), f.nextSibling); q.insertBefore(el("bCs"), hijos(q, "b")[0].nextSibling); } return q; };
   /* lineas: cada una es una lista de [texto, negrita] */
   const poner = (tc, lineas)=>{ const P = hijos(tc, "p"), ppr = hijos(P[0], "pPr")[0], rpr = ppr ? hijos(ppr, "rPr")[0] : null; if(!lineas.length) return;
-    lineas.forEach(L=>{ const q = el("p"); if(ppr) q.appendChild(ppr.cloneNode(true)); L.forEach(([t, b])=>{ t = String(t == null ? "" : t).replace(/[\u0000-\u0008\u000b-\u001f]/g, " "); if(!t) return; const x = el("r"), y = el("t"); x.appendChild(letra(rpr, b)); y.setAttribute("xml:space", "preserve"); y.textContent = t; x.appendChild(y); q.appendChild(x); }); tc.insertBefore(q, P[0]); });
+    lineas.forEach(L=>{ const q = el("p"); if(ppr) q.appendChild(ppr.cloneNode(true)); L.forEach(([t, b])=>{ t = String(t == null ? "" : t).normalize("NFC").replace(/[\u0000-\u0008\u000b-\u001f]/g, " "); if(!t) return; const x = el("r"), y = el("t"); x.appendChild(letra(rpr, b)); y.setAttribute("xml:space", "preserve"); y.textContent = t; x.appendChild(y); q.appendChild(x); }); tc.insertBefore(q, P[0]); });
     P.forEach(x=> tc.removeChild(x)); };
+  const vaciar = (tc)=>{ const P = hijos(tc, "p"); P.slice(1).forEach(x=> tc.removeChild(x)); Array.from(P[0].childNodes).forEach(x=>{ if(x.localName !== "pPr") P[0].removeChild(x); }); };
   const lin = (t)=> String(t||"").split("\n").map(x=> x.trim()).filter(Boolean).map(x=> [[x, false]]);
   poner(celda(T[0], 0, 1), lin(prof)); poner(celda(T[0], 0, 3), lin(p.asig)); poner(celda(T[0], 1, 1), lin(p.co)); poner(celda(T[0], 1, 3), lin(nombreCurso(p.curso))); poner(celda(T[0], 2, 1), lin(mesNom(p.mes)));
   poner(celda(T[1], 1, 0), lin(p.unidad)); poner(celda(T[1], 1, 1), p.oas.map(o=> [[o.c + ": ", true], [o.t, false]])); [["inds", 2], ["habs", 3], ["acts", 4]].forEach(([k, c])=> poner(celda(T[1], 1, c), (p[k]||[]).filter(Boolean).map(x=> [["• " + x, false]])));
-  p.sem.forEach((s, i)=>{ if(i > 4) return; const f = i + 1, varias = s.clases.length > 0;
+  /* Reglas de hoja: el encabezado de cada cuadro se repite en la hoja siguiente y ninguna clase se parte por la mitad */
+  const regla = (tr, cual)=>{ let q = hijos(tr, "trPr")[0]; if(!q){ q = el("trPr"); const x = hijos(tr, "tblPrEx")[0]; tr.insertBefore(q, x ? x.nextSibling : tr.firstChild); } if(!hijos(q, cual).length) q.appendChild(el(cual)); };
+  const junto = (e)=> Array.from(e.getElementsByTagNameNS(W_NS, "p")).concat(e.localName === "p" ? [e] : []).forEach(x=>{ let q = hijos(x, "pPr")[0]; if(!q){ q = el("pPr"); x.insertBefore(q, x.firstChild); } if(!hijos(q, "keepNext").length){ const st = hijos(q, "pStyle")[0]; q.insertBefore(el("keepNext"), st ? st.nextSibling : q.firstChild); } });
+  const unir = (tc, valor)=>{ const q = hijos(tc, "tcPr")[0], v = el("vMerge"); if(valor) v.setAttributeNS(W_NS, "w:val", valor); const sh = hijos(q, "shd")[0]; sh ? q.insertBefore(v, sh) : q.appendChild(v); };
+  /* cada OA en su fila, al lado de sus indicadores; habilidades y actitudes quedan en un solo cuadro */
+  const GO = await filasOA(p), molde1 = filas(T[1])[1], cabe = GO.reduce((a, g)=> a + altoOA(g), 0) < 270; if(GO.length > 1){ GO.forEach((g, i)=>{ if(i) molde1.parentNode.appendChild(filas(T[1])[1].cloneNode(true)); });
+    GO.forEach((g, i)=>{ poner(celda(T[1], i + 1, 0), lin(p.unidad)); poner(celda(T[1], i + 1, 1), [[[g.c + ": ", true], [g.t, false]]]); vaciar(celda(T[1], i + 1, 2)); poner(celda(T[1], i + 1, 2), g.inds.map(x=> [["• " + x, false]])); if(cabe) [3, 4].forEach(c=>{ const z = celda(T[1], i + 1, c); if(i) vaciar(z); unir(z, i ? "" : "restart"); }); regla(filas(T[1])[i + 1], "cantSplit"); }); }
+  let mas = 0; /* filas que se suman a las cinco semanas del formato */
+  p.sem.forEach((s, i)=>{ if(i > 4) return; const f = i + 1 + mas, varias = s.clases.length > 0;
     if(!varias){ poner(celda(T[2], f, 2), [[["Sin clases" + (s.motivo ? ": " + s.motivo : "") + ".", false]]]); return; }
-    poner(celda(T[2], f, 1), s.clases.map((k, n)=> [[`Clase ${n + 1}: `, true], [k.o, false]]));
-    poner(celda(T[2], f, 2), s.clases.flatMap((k, n)=> [[[`Clase ${n + 1}: `, true], [fechaCorta(k.f) + horasTx(k), false]], [["I: ", true], [k.i, false]], [["D: ", true], [k.d, false]], [["C: ", true], [k.c, false]]]));
-    poner(celda(T[2], f, 3), lin(s.rec)); poner(celda(T[2], f, 4), lin(s.ev)); });
+    /* una fila por clase, siempre con su semana, recursos y evaluación: así la hoja siguiente nunca queda sin rótulos */
+    const M = filas(T[2])[f], Q = s.clases.flatMap((k, n)=> partesClase(k, n).map((P, q)=> [k, P, q])); for(let n=1; n<Q.length; n++) M.parentNode.insertBefore(M.cloneNode(true), M.nextSibling); mas += Q.length - 1;
+    Q.forEach(([k, P, q], n)=>{ const x = f + n; vaciar(celda(T[2], x, 2)); poner(celda(T[2], x, 1), [q ? [[P.r.replace(/: $/, ""), true]] : [[P.r, true], [k.o, false]]]); poner(celda(T[2], x, 2), [[[P.r, true], [q ? "" : fechaCorta(k.f) + horasTx(k), false]], ...P.L.map(([e, t])=> [[e, true], [t, false]])]);
+      poner(celda(T[2], x, 3), lin(s.rec)); poner(celda(T[2], x, 4), lin(s.ev)); }); });
+  [1, 2].forEach(t=> filas(T[t]).forEach((tr, i)=>{ if(!i){ regla(tr, "cantSplit"); regla(tr, "tblHeader"); junto(tr); } else if(t > 1) regla(tr, "cantSplit"); }));
+  filas(T[4]).forEach((tr, i, L)=>{ regla(tr, "cantSplit"); if(i < L.length - 1) junto(tr); });
+  /* cada título va junto a su cuadro, y se quitan las líneas vacías del final que dejaban una hoja casi en blanco */
+  T.slice(1).forEach(t=>{ let x = t.previousSibling; while(x && x.localName === "p"){ junto(x); if(x.textContent.trim()) break; x = x.previousSibling; } });
+  { let x = T[4].nextSibling, v = []; while(x && x.localName === "p"){ if(!x.textContent.trim()) v.push(x); x = x.nextSibling; } v.slice(1).forEach(y=> cuerpo.removeChild(y)); }
   const pie = (p.pie||[]).filter(x=> x.n || x.d || x.a); while(filas(T[3]).length - 1 < pie.length){ const u = filas(T[3]); T[3].appendChild(u[u.length - 1].cloneNode(true)); }
   pie.forEach((x, i)=> [x.n, x.d, x.a].forEach((t, c)=> poner(celda(T[3], i + 1, c), lin(t))));
   ["l","d","a"].forEach((k, i)=> poner(celda(T[4], i, 1), lin((p.ref||{})[k])));
+  if(pie.length <= 6) filas(T[3]).slice(0, -1).forEach(junto);
+  filas(T[3]).forEach((tr, i)=>{ regla(tr, "cantSplit"); if(!i){ regla(tr, "tblHeader"); junto(tr); } });
   let xml = new XMLSerializer().serializeToString(X); if(!/^<\?xml/.test(xml)) xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + xml;
   z.file("word/document.xml", xml, {createFolders:false}); return z.generateAsync({type:"blob", compression:"DEFLATE", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}); }
 /* Clases ya planificadas de un curso y asignatura, en orden de fecha */
@@ -5767,6 +5829,16 @@ async function materialDePlan(p, k){
   try{ const d = await curriculo(p.asig), nv = d && d.niveles[p.curso.slice(1)], q = (k.oa && k.oa.length ? k.oa : p.oas.map(o=> o.c)).slice(0, 2);
     if(nv) st.oas = nv.oas.filter(o=> q.includes(o.c)).map(o=>{ const mi = (o.i||[]).filter(t=> (k.inds || []).includes(t)); return {c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:mi.length > 0, i:mi.length ? mi : (o.i||[]).slice(0,10)}; }); }catch(e){}
   pintarOAZona(); window.scrollTo({top:0}); toast("Curso, OA y tema listos: elige qué material crear", 4000); }
+/* Lo que la planificación anual fija para un curso, asignatura y mes: su unidad (o unidades) y los OA que tocan.
+   Si la unidad dura varios meses y tiene muchos OA, se reparten: primero los que aún no están en otra mensual */
+function delAnual(cid, asig, ym, soloU){
+  const m = +ym.slice(5), A = kitLista("anuales").filter(a=> String(nivelDeCurso(a.curso)) === cid.slice(1) && a.asig === asig && a.y === +ym.slice(0, 4)).sort((a, b)=> b.t - a.t)[0]; if(!A) return null;
+  let U = A.uni.filter(u=> m >= u.a && m <= u.b); if(soloU && U.some(u=> u.n === soloU)) U = U.filter(u=> u.n === soloU); if(!U.length) return {A, U:[], oas:[], todos:[], luego:[]};
+  const otras = kitLista("planmes").filter(p=> p.curso === cid && p.asig === asig && p.mes < ym && p.mes.slice(0, 4) === ym.slice(0, 4)), oas = [], todos = [], luego = [];
+  U.forEach(u=>{ const pend = u.oas.filter(c=> !otras.some(p=> +p.mes.slice(5) >= u.a && p.oas.some(o=> o.c === c))), quedan = u.b - m + 1, base = pend.length ? pend : u.oas, van = u.oas.length <= 3 || quedan === 1 ? base : base.slice(0, Math.max(2, Math.ceil(base.length / quedan)));
+    van.forEach(c=> oas.includes(c) || oas.push(c)); u.oas.forEach(c=> todos.includes(c) || todos.push(c)); if(quedan > 1) base.filter(c=> !van.includes(c)).forEach(c=> luego.includes(c) || luego.push(c)); });
+  return {A, U, oas, todos, luego, tit:U.map(u=> u.n + (u.t ? ": " + u.t : "")).join(" / "), clave:[A.id, asig, ym, soloU || ""].join("|")}; }
+const yLista = (L)=> L.length < 2 ? L.join("") : L.slice(0, -1).join(", ") + " y " + L[L.length - 1];
 let leccDe = null; // clase con la que se abre el leccionario desde Mi día
 HERR.planmes = (c)=>{
   let abierta = null; const lista = ()=> kitLista("planmes"), conf = (cid)=>{ const T = LS.get("planmesF", {}); return [T, T[cid] = T[cid] || {asig:ASIG_INI(), mes:"", oas:[], inds:[], unidad:"", co:"", ideas:"", dias:null}]; };
@@ -5776,6 +5848,11 @@ HERR.planmes = (c)=>{
     const mias = lista().filter(p=> p.curso === cid).sort((a, b)=> b.mes.localeCompare(a.mes));
     let nv = null; try{ const d = await curriculo(F.asig); nv = d && d.niveles[cid.slice(1)]; }catch(e){} if(herrActual !== "planmes" || K.curso !== cid || abierta) return;
     const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], acts = nv ? nv.oas.filter(o=> o.k === "actitud").map(o=> o.t) : []; F.oas = F.oas.filter(x=> oas.some(o=> o.c === x));
+    /* la unidad y los OA salen de la planificación anual; si el profesor los cambia, se respeta lo suyo */
+    const AN = delAnual(cid, F.asig, F.mes, F.anuU), usarAnual = ()=>{ F.oas = AN.oas.filter(x=> oas.some(o=> o.c === x)); F.inds = []; F.temas = {}; F.unidad = AN.tit; F.anu = AN.clave; }; if(AN && AN.U.length && F.anu !== AN.clave && (F.anu || !F.oas.length)){ usarAnual(); salva(); }
+    const fueraA = AN && AN.U.length ? F.oas.filter(x=> !AN.todos.includes(x)) : [], difA = AN && AN.U.length && (F.anu !== AN.clave || F.unidad !== AN.tit || F.oas.slice().sort().join() !== AN.oas.slice().sort().join());
+    const avisoA = !oas.length ? "" : !AN ? `<div class="aviso">No hay planificación anual de ${esc(F.asig)} para ${esc(nombreCurso(cid))} en ${F.mes.slice(0, 4)}. Con ella, la unidad y los OA de cada mes se marcan solos. <button type="button" class="enl-priv" id="pmAnu">Crearla</button></div>` : !AN.U.length ? `<div class="aviso">Tu planificación anual no tiene una unidad para ${esc(mesNom(F.mes).toLowerCase())}. <button type="button" class="enl-priv" id="pmAnu">Ver la anual</button></div>`
+      : `<div class="aviso ${fueraA.length ? "" : "bien"}"><b>Según tu planificación anual</b><br>${esc(AN.tit)} (${esc(AN.U.map(periodoU).join(" / ").toLowerCase())}). ${AN.oas.length === 1 ? "Este mes toca" : "Este mes tocan"} ${esc(yLista(AN.oas))}.${AN.luego.length ? ` ${AN.luego.length === 1 ? "Queda" : "Quedan"} para después ${esc(yLista(AN.luego))}.` : ""}${fueraA.length ? `<br>${esc(yLista(fueraA))} ${fueraA.length === 1 ? "no está" : "no están"} en esa unidad de la anual.` : ""}<br>${difA ? `<button type="button" class="enl-priv" id="pmUsaA">Usar lo de la anual</button> · ` : ""}<button type="button" class="enl-priv" id="pmAnu">Ver la anual</button></div>`;
     F.fuera = F.fuera || {}; const fechasM = Array.from(new Set(semanasMes(F.mes, F.hd, false).flatMap(z=> z.f.map(y=> y.f)))); const S = semanasMes(F.mes, F.hd, F.porHora, F.fuera), nC = S.reduce((n, s)=> n + s.f.length, 0), indL = oas.filter(o=> F.oas.includes(o.c)).map(o=> [o, indsDeOA(F.asig, cid.slice(1), o)]); F.temas = F.temas || {};
     /* temas de cada OA elegido: locomoción, fuerza, fracciones… */
     const TM = indL.map(([o, L])=>{ const T = temasOA(F.asig, o), k = temasCon(T, L); F.temas[o.c] = (F.temas[o.c] || []).filter(x=> k.includes(x)); return {o, T, k:k.length > 1 ? k : []}; }), pasa = (o, t)=>{ const m = TM.find(x=> x.o === o), h = F.temas[o.c]; return !h.length || temasT(m.T, t).some(k=> h.includes(k)); };
@@ -5787,7 +5864,7 @@ HERR.planmes = (c)=>{
       <div class="campo"><span>Horas de clase por día con este curso</span><div class="pm-dias" id="pmDias">${[1,2,3,4,5].map(d=>`<button type="button" data-d="${d}" aria-label="${DIAS_N[d]}: ${F.hd[d] || 0} horas" class="${F.hd[d] ? "on" : ""}">${DIAS_L[d]}<small>${F.hd[d] ? F.hd[d] + " h" : "–"}</small></button>`).join("")}</div><p class="nota" style="margin:6px 0 0">${hSem ? `<b>${hSem} ${hSem === 1 ? "hora" : "horas"} a la semana.</b> ${mesNom(F.mes)}: ${nC} ${nC === 1 ? "clase" : "clases"}, sin feriados ni vacaciones.` : "Toca un día para sumar horas."}</p>
         ${Object.values(F.hd).some(h=> h > 1) ? `<div class="seg" id="pmPor" style="margin-top:10px"><button type="button" data-k="" class="${F.porHora ? "" : "on"}">Horas juntas</button><button type="button" data-k="1" class="${F.porHora ? "on" : ""}">Cada hora aparte</button></div>` : ""}
         ${fechasM.length ? `<details class="aj-det lc-mas"><summary>${((q)=> q ? `Fechas de clase (${q} sin clases)` : "¿Algún día no habrá clases?")(fechasM.filter(f=> F.fuera[f]).length)}</summary><p class="nota" style="margin:6px 0 8px">Toca las fechas que el colegio suspende: interferiados, actos o salidas.</p><div class="pm-fechas" id="pmFec">${fechasM.map(f=>`<button type="button" data-f="${f}" class="${F.fuera[f] ? "no" : ""}" aria-pressed="${!!F.fuera[f]}">${DIAS_L[new Date(f + "T12:00").getDay()]} ${f.slice(8)}-${f.slice(5, 7)}</button>`).join("")}</div></details>` : ""}</div>
-      <div class="campo"><span>OA del mes</span>${oas.length ? oaChipsHTML(oas, F.oas, "pmOA") : sinProgHTML(F.asig, nombreCurso(K.curso)) || `<p class="nota" style="margin:0">No hay programa cargado para esta asignatura.</p>`}</div>
+      ${avisoA}<div class="campo"><span>OA del mes</span>${oas.length ? oaChipsHTML(oas, F.oas, "pmOA") : sinProgHTML(F.asig, nombreCurso(K.curso)) || `<p class="nota" style="margin:0">No hay programa cargado para esta asignatura.</p>`}</div>
       ${TM.some(x=> x.k.length) ? `<div class="campo"><span>¿Qué trabajarás este mes?</span><p class="nota" style="margin:0 0 8px">Cada clase se centrará en uno de estos contenidos. Si no eliges, se reparten todos.</p>${TM.filter(x=> x.k.length).map(x=>`<div class="pm-tema"><p class="pm-oa">${esc(x.o.c)}</p><div class="lc-hab" data-tmo="${esc(x.o.c)}">${x.k.map(k=>`<button type="button" data-h="${esc(k)}" class="${F.temas[x.o.c].includes(k) ? "on" : ""}" aria-pressed="${F.temas[x.o.c].includes(k)}">${esc(x.T[3][k][0])}</button>`).join("")}</div></div>`).join("")}</div>` : ""}
       ${indL.some(([, L])=> L.length) ? `<details class="aj-det lc-mas" ${F.inds.length ? "open" : ""}><summary>Indicadores (opcional)</summary><p class="nota" style="margin-top:6px">Si no marcas ninguno, cada clase toma los que calzan con lo que elegiste.</p>${indL.map(([o, L])=> `<p class="pm-oa">${esc(o.c)}</p>` + L.filter(t=> pasa(o, t)).map(t=>`<label class="lc-ind"><input type="checkbox" data-ind="${esc(t)}" ${F.inds.includes(t) ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")).join("")}</details>` : ""}
       <div class="fila2"><label class="campo"><span>Unidad</span><input class="inp" id="pmUni" value="${esc(F.unidad)}" placeholder="Ej: Unidad 1"></label><label class="campo"><span>Co docente PIE</span><input class="inp" id="pmCo" value="${esc(F.co)}" placeholder="Opcional"></label></div>
@@ -5797,8 +5874,9 @@ HERR.planmes = (c)=>{
     activarCursos(nueva);
     const re = ()=>{ const y = window.scrollY, ab = $$("#toolBody details[open] summary").map(x=> x.textContent.slice(0, 8)); salva(); nueva().then(()=>{ $$("#toolBody details").forEach(d=>{ if(ab.some(t=> d.querySelector("summary").textContent.slice(0, 8) === t || (/^(¿Algún|Fechas)/.test(t) && d.querySelector("#pmFec")))) d.open = true; }); window.scrollTo({top:y}); }); };
     $$("#toolBody [data-ab]").forEach(b=> b.onclick = ()=>{ abierta = b.dataset.ab; editar(); window.scrollTo({top:0}); });
-    $("#pmMes").onchange = e=>{ F.mes = e.target.value; re(); }; $("#pmAsig").onchange = e=>{ F.asig = e.target.value; F.oas = []; F.inds = []; F.temas = {}; F.hd = horasDeHorario(cid, F.asig); re(); };
+    $("#pmMes").onchange = e=>{ F.mes = e.target.value; F.anuU = ""; if(!F.anu && F.unidad) F.anu = "x"; re(); }; $("#pmAsig").onchange = e=>{ F.asig = e.target.value; F.oas = []; F.inds = []; F.temas = {}; F.anuU = ""; F.unidad = ""; F.anu = ""; F.hd = horasDeHorario(cid, F.asig); re(); };
     $("#pmDias").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const d = b.dataset.d, h = ((F.hd[d] || 0) + 1) % 5; if(h) F.hd[d] = h; else delete F.hd[d]; re(); }; // 0, 1, 2, 3, 4 y vuelve a 0
+    if($("#pmUsaA")) $("#pmUsaA").onclick = ()=>{ usarAnual(); re(); }; if($("#pmAnu")) $("#pmAnu").onclick = ()=>{ salva(); LS.set("anuB", Object.assign(LS.get("anuB", {}), {asig:F.asig, curso:nombreCurso(cid), y:+F.mes.slice(0, 4)})); ANU.doc = AN ? AN.A : null; if(AN) ANU.ver = true; abrirHerramienta("anual", "planmes"); window.scrollTo({top:0}); };
     if($("#pmFec")) $("#pmFec").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const f = b.dataset.f; if(F.fuera[f]) delete F.fuera[f]; else F.fuera[f] = 1; re(); };
     if($("#pmPor")) $("#pmPor").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; F.porHora = !!b.dataset.k; re(); };
     if($("#pmOA")) $("#pmOA").onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; F.oas = togOA(F.oas, b.dataset.moa, oas); re(); };
@@ -5807,12 +5885,12 @@ HERR.planmes = (c)=>{
     [["pmUni","unidad"],["pmCo","co"],["pmIdeas","ideas"]].forEach(([id, k])=> $("#" + id).oninput = e=>{ F[k] = e.target.value; salva(); }); $("#pmCond").oninput = e=> LS.set("planmesCond", e.target.value);
     const base = ()=>{ if(!hSem){ toast("Indica cuántas horas tienes cada día"); return null; } if(!nC){ toast("Ese mes no tiene clases en los días elegidos"); return null; } if(oas.length && !F.oas.length){ toast("Elige al menos un OA"); return null; }
       const pie = apoyosDelCurso(cid).map(a=>({n:a.al, d:(a.tipos||[]).join(", "), a:(a.acceso||[]).join("; ")}));
-      return {id:"pm" + uid(), t:Date.now(), curso:cid, asig:F.asig, mes:F.mes, ideas:F.ideas.trim(), unidad:F.unidad.trim(), co:F.co.trim(), oas:oas.filter(o=> F.oas.includes(o.c)).map(o=>({c:o.c, t:o.t})), inds:F.inds.slice(), sel:F.inds.length > 0, temas:Object.fromEntries(F.oas.map(k=> [k, (F.temas[k] || []).slice()])), habs:[], acts:[], sem:S.map(s=>({clases:s.f.map(x=>({f:x.f, h:x.h, o:"", i:"", d:"", c:""})), motivo: s.f.length ? "" : Array.from(new Set(s.no.map(x=> x[1]).filter(Boolean))).join(", "), rec:"", ev:""})), pie, ref:{l:"", d:"", a:""}}; };
+      return {id:"pm" + uid(), t:Date.now(), curso:cid, asig:F.asig, mes:F.mes, ideas:F.ideas.trim(), anual:AN && AN.U.length ? AN.U.filter(u=> u.oas.some(x=> F.oas.includes(x))).map(u=>({n:u.n, t:u.t, p:u.p, e:u.b === +F.mes.slice(5) ? u.e : "", b:u.b})) : [], unidad:F.unidad.trim(), co:F.co.trim(), oas:oas.filter(o=> F.oas.includes(o.c)).map(o=>({c:o.c, t:o.t})), inds:F.inds.slice(), sel:F.inds.length > 0, temas:Object.fromEntries(F.oas.map(k=> [k, (F.temas[k] || []).slice()])), habs:[], acts:[], sem:S.map(s=>({clases:s.f.map(x=>({f:x.f, h:x.h, o:"", i:"", d:"", c:""})), motivo: s.f.length ? "" : Array.from(new Set(s.no.map(x=> x[1]).filter(Boolean))).join(", "), rec:"", ev:""})), pie, ref:{l:"", d:"", a:""}}; };
     const abre = (p)=>{ const ya = lista().find(x=> x.curso === cid && x.mes === p.mes && x.asig === p.asig); if(ya) p.ref = ya.ref || p.ref; if(ya) borrarDelKit("planmes", ya.id); lista().push(p); guardarKit(); abierta = p.id; editar(); window.scrollTo({top:0}); };
     const conf_ = ()=> !lista().some(x=> x.curso === cid && x.mes === F.mes && x.asig === F.asig) || confirm(`Ya tienes una planificación de ${mesNom(F.mes)}. ¿Reemplazarla?`);
     $("#pmVacia").onclick = ()=>{ const p = base(); if(p && conf_()) abre(p); };
     $("#pmIr").onclick = async ()=>{ const p = base(); if(!p) return; if(!ajustes.clave){ pedirClave("También puedes cerrar esto y crear la planificación en blanco."); return; } if(!conf_()) return;
-      cargando(true, "Planificando el mes…", ""); try{ await llenarPlan(p, {acts, indL, ideas:F.ideas, cond:LS.get("planmesCond", "")}); const f_ = p.sem.flatMap(z=> z.clases).filter(k=> !k.d).length, m_ = p.corto; delete p.corto; abre(p); toast(f_ ? `Se guardó lo avanzado: ${f_ === 1 ? "falta 1 clase" : `faltan ${f_} clases`}. ${/incompleta/.test(m_ || "") ? "" : m_ || ""} Toca «Completar lo que falta».` : "Planificación lista: revísala y descarga el Word", f_ ? 6500 : 4000); }catch(err){ toast(esErrorRed(err) ? SIN_RED : (err.message || "No se pudo crear"), 5000); } finally{ cargando(false); } };
+      cargando(true, "Planificando el mes…", ""); try{ await llenarPlan(p, {acts, indL, ideas:F.ideas, cond:LS.get("planmesCond", "")}); const f_ = p.sem.flatMap(z=> z.clases).filter(k=> !k.d).length, m_ = p.corto; delete p.corto; abre(p); toast(f_ ? `Se guardó lo avanzado: ${f_ === 1 ? "falta 1 clase" : `faltan ${f_} clases`}. ${/incompleta/.test(m_ || "") ? "" : m_ || ""} Toca «Completar lo que falta».` : "Planificación lista: revísala y descárgala en PDF o Word", f_ ? 6500 : 4000); }catch(err){ toast(esErrorRed(err) ? SIN_RED : (err.message || "No se pudo crear"), 5000); } finally{ cargando(false); } };
   };
   /* Con muchas horas semanales el mes se pide por partes (semanas completas), para que ninguna respuesta llegue cortada */
   async function llenarPlan(p, x){
@@ -5832,7 +5910,7 @@ ${p.oas.map(o=> `${o.c}: ${o.t}`).join("\n") || "(no indicado)"}
 ${foco.length ? `Dentro de cada OA, el docente trabajará SOLO esto (no planifiques otros contenidos de esos OA):\n${foco.map(z=> `${z.o.c}: ${z.h.map(k=> z.T[3][k][0].toLowerCase()).join(", ")}`).join("\n")}\n` : ""}${I.length ? `Indicadores ${suyos ? "que trabaja esta clase" : elegidos ? "elegidos por el docente" : "oficiales"} (número: texto):\n${I.map(([o, t], n)=> `${n + 1}: (${o}) ${t}`).join("\n")}` : ""}
 ${x.acts.length ? `Actitudes oficiales (número: texto):\n${x.acts.map((t, n)=> `${n + 1}: ${t}`).join("\n")}` : ""}
 Clases del mes, en orden: ${C.map((k, n)=> `${n + 1} (semana ${k.s}, ${fechaCorta(k.k.f)}${k.k.h ? `, ${k.k.h * 45} minutos` : ""})`).join("; ")}.${total > 1 || hechas.length ? `\n${total > 1 ? `Esta es la parte ${g + 1} de ${total} del mes.` : ""}${otra ? ` Propón una clase distinta a esta, que no le sirvió al docente: ${C[0].k.d || C[0].k.o}.` : ""}${hechas.length ? ` Ya se planificó, no lo repitas y continúa la progresión: ${hechas.map(k=> k.o).join(" / ")}` : ""}` : ""}
-Lo que el docente quiere trabajar: ${x.ideas.trim() || "(sin indicación)"}
+${(p.anual || []).length ? `Unidad de la planificación anual (las clases del mes deben avanzar hacia su propósito):\n${p.anual.map(u=> `${u.n}${u.t ? ": " + u.t : ""}.${u.p ? " Propósito: " + u.p : ""}${u.e ? " Este mes termina la unidad; evaluación prevista: " + u.e : ""}`).join("\n")}\n` : ""}Lo que el docente quiere trabajar: ${x.ideas.trim() || "(sin indicación)"}
 Espacio y materiales: ${x.cond.trim() || "(sin indicación: usa materiales comunes de un colegio)"}
 Reglas:
 - Hay progresión de lo simple a lo complejo durante el mes, sin repetir la misma actividad. Reparte todos los OA.
@@ -5853,7 +5931,7 @@ Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"i
     const num = (v)=> (Array.isArray(v) ? v : []).map(z=> parseInt(z)).filter(z=> z > 0); if(!p.habs.length){ p.habs = (Array.isArray(j.habs) ? j.habs : []).map(tx).filter(Boolean).slice(0, 6); p.acts = Array.from(new Set(num(j.acts))).map(n=> x.acts[n - 1]).filter(Boolean).slice(0, 4);
     }
     /* la columna de indicadores del Word junta los de cada clase */
-    if(!p.sel) C.forEach(k=> (k.k.inds || []).forEach(t=>{ if(!p.inds.includes(t) && p.inds.length < 12) p.inds.push(t); }));
+    if(!p.sel) C.forEach(k=> (k.k.inds || []).forEach(t=>{ const o = (I.find(z=> z[1] === t) || [])[0]; if(!p.inds.includes(t) && p.inds.length < 12 && p.inds.filter(y=> (I.find(z=> z[1] === y) || [])[0] === o).length < 3) p.inds.push(t); }));
     if(!p.inds.length && !otra) p.oas.forEach(o=>{ const z = I.find(q=> q[0] === o.c); if(z) p.inds.push(z[1]); });   // si la IA no los indicó, al menos uno por OA
   }
   const editar = ()=>{
@@ -5861,7 +5939,7 @@ Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"i
     const ta = (ruta, v, et, alto=64, ph="")=>`<label class="campo"><span>${et}</span><textarea class="inp" data-r="${ruta}" style="min-height:${alto}px" placeholder="${ph}">${esc(v)}</textarea></label>`;
     c.innerHTML = `<button class="btn sec" id="pmVol" style="margin-bottom:10px">‹ Planificaciones</button>
       <div class="card"><h2>${esc(mesNom(p.mes))}</h2><p class="nota" style="margin-top:0">${esc(nombreCurso(p.curso))} · ${esc(p.asig)}. Toca un texto para corregirlo; se guarda solo.</p>
-        <button class="btn pri full" id="pmWord">${ico("download")} Descargar Word del colegio</button>${ajustes.clave && p.sem.some(s=> s.clases.some(k=> !k.d)) ? `<button class="btn sec full" id="pmSigue" style="margin-top:10px">✨ Completar lo que falta (${p.sem.flatMap(s=> s.clases).filter(k=> !k.d).length})</button>` : ""}</div>
+        <div class="fila2"><button class="btn pri" id="pmPdfV">${ico("file-text")} Ver y PDF</button><button class="btn sec" id="pmWord">${ico("download")} Word</button></div><p class="nota" style="margin:8px 0 0">El PDF muestra cada hoja antes de imprimir. El Word es el formato del colegio, para editarlo.</p>${ajustes.clave && p.sem.some(s=> s.clases.some(k=> !k.d)) ? `<button class="btn sec full" id="pmSigue" style="margin-top:10px">✨ Completar lo que falta (${p.sem.flatMap(s=> s.clases).filter(k=> !k.d).length})</button>` : ""}</div>
       <details class="card co-habs"><summary><b>Información curricular</b><small>${p.oas.map(o=> esc(o.c)).join(", ")}</small></summary><div style="margin-top:8px">${ta("unidad", p.unidad, "Unidad", 48)}${ta("co", p.co, "Co docente PIE", 48)}${ta("inds", p.inds.join("\n"), "Indicadores (uno por línea)", 110)}${ta("habs", p.habs.join("\n"), "Habilidades (una por línea)", 90)}${ta("acts", p.acts.join("\n"), "Actitudes (una por línea)", 90)}</div></details>
       ${p.sem.map((s, i)=> s.clases.length ? `<details class="card co-habs" ${i === p.sem.findIndex(x=> x.clases.length) ? "open" : ""}><summary><b>Semana ${i + 1}</b><small>${s.clases.length} ${s.clases.length === 1 ? "clase" : "clases"}</small></summary><div style="margin-top:8px">${s.clases.map((k, n)=> `<p class="pm-clase">Clase ${n + 1} · ${fechaCorta(k.f)}${horasTx(k)}</p>${ta(`sem.${i}.clases.${n}.o`, k.o, "Objetivo de la clase")}<details class="lc-dd" data-ci="${i}.${n}" style="margin-bottom:12px"><summary><span><b>Indicadores de esta clase</b><small>${(k.inds || []).length ? esc(k.inds.map(cortoInd).join(" · ")) : "Sin elegir"}</small></span></summary><div class="lc-ops"><p class="nota">Cargando…</p></div></details>${ta(`sem.${i}.clases.${n}.i`, k.i, "Inicio")}${ta(`sem.${i}.clases.${n}.d`, k.d, "Desarrollo", 110)}${ta(`sem.${i}.clases.${n}.c`, k.c, "Cierre")}<div class="fila2" style="margin-bottom:8px"><button type="button" class="btn sec" data-otra="${i}.${n}">↻ Otra idea</button><button type="button" class="btn sec" data-quita="${i}.${n}">Quitar clase</button></div><button type="button" class="btn sec full" data-mat="${i}.${n}" style="margin-bottom:6px">✨ Crear material para esta clase</button>`).join("")}${ta(`sem.${i}.rec`, s.rec, "Recursos de la semana (uno por línea)", 80)}${ta(`sem.${i}.ev`, s.ev, "Evaluación de la semana")}</div></details>` : `<div class="card"><p class="nota" style="margin:0"><b>Semana ${i + 1}:</b> sin clases${s.motivo ? ` (${esc(s.motivo)})` : ""}.</p></div>`).join("")}
       <details class="card co-habs"><summary><b>Registro PIE y apoyos</b><small>${p.pie.length}</small></summary><p class="nota">Lo que escribes aquí no se envía a la IA.</p>${p.pie.map((x, i)=> `<div class="pm-pie">${ta(`pie.${i}.n`, x.n, "Estudiante", 48)}${ta(`pie.${i}.d`, x.d, "Diagnóstico o NEE", 48)}${ta(`pie.${i}.a`, x.a, "Adecuaciones")}<button class="btn sec full" data-qp="${i}">Quitar</button></div>`).join("")}<button class="btn sec full" id="pmMasP">${ico("plus")} Agregar estudiante</button></details>
@@ -5886,7 +5964,8 @@ Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"i
     $$("#toolBody [data-quita]").forEach(b=> b.onclick = ()=>{ const [i, n] = b.dataset.quita.split(".").map(Number), s = p.sem[i]; if(!confirm(`¿Quitar la clase del ${fechaCorta(s.clases[n].f)}? Se borra de esta planificación.`)) return; s.clases.splice(n, 1); guarda(p); re(); });
     $$("#toolBody [data-mat]").forEach(b=> b.onclick = ()=>{ const [i, n] = b.dataset.mat.split("."), k = p.sem[i].clases[n]; if(!k.o && !k.d){ toast("Escribe primero el objetivo o el desarrollo"); return; } clearTimeout(guarda._t); guardarKit(); materialDePlan(p, k); });
     $("#pmBorra").onclick = ()=>{ if(!confirm(`¿Borrar la planificación de ${mesNom(p.mes)}?`)) return; clearTimeout(guarda._t); borrarDelKit("planmes", p.id); abierta = null; nueva(); };
-    $("#pmWord").onclick = async ()=>{ if(!nombreProf()) toast("Tu nombre no está en Ajustes: el Word saldrá sin docente", 4500); cargando(true, "Llenando el formato del colegio…", ""); try{ entregarArchivo(await wordPlanMes(p, nombreProf()), `Planificación mensual ${mesNom(p.mes)} ${nombreCurso(p.curso).replace("°", "")}.docx`); }catch(e){ toast(e.message || "No se pudo crear el Word", 4500); } finally{ cargando(false); } };
+    $("#pmPdfV").onclick = async ()=>{ if(!nombreProf()) toast("Tu nombre no está en Ajustes: saldrá sin docente", 4500); cargando(true, "Armando las hojas…", ""); try{ await pdfPlanMes(p, nombreProf()); }catch(e){ toast(e.message || "No se pudo crear el PDF", 4500); } finally{ cargando(false); } };
+    $("#pmWord").onclick = async ()=>{ if(!nombreProf()) toast("Tu nombre no está en Ajustes: el Word saldrá sin docente", 4500); cargando(true, "Llenando el formato del colegio…", ""); try{ entregarArchivo(await wordPlanMes(p, nombreProf()), nombrePM(p) + ".docx"); }catch(e){ toast(e.message || "No se pudo crear el Word", 4500); } finally{ cargando(false); } };
   };
   nueva();
 };
@@ -9463,10 +9542,10 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.17.0"></script>
-<script src="clases.js?v=3.17.0"></script>
-<script src="fotos.js?v=3.17.0"></script>
-<script src="anual.js?v=3.17.0"></script>
-<script src="ayuda.js?v=3.17.0"></script>
+<script src="laminas.js?v=3.18.0"></script>
+<script src="clases.js?v=3.18.0"></script>
+<script src="fotos.js?v=3.18.0"></script>
+<script src="anual.js?v=3.18.0"></script>
+<script src="ayuda.js?v=3.18.0"></script>
 </body>
 </html>
