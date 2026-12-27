@@ -34,3 +34,11 @@ published *Bases Curriculares* as authoritative.
 
 ## Limpieza aplicada en Fichas JP2 (dic 2026)
 Se quitaron de los indicadores los fragmentos del enunciado del OA que el scraper dejó como indicadores (en gerundio, infinitivo, en minúscula, con encabezados o con códigos de OA). Los OA que quedaron sin indicadores aparecen como "sin indicadores oficiales".
+
+## Indicadores completados desde los programas oficiales (26 dic 2026)
+Se leyeron los 43 Programas de Estudio en PDF de curriculumnacional.cl de los cursos que tenían vacíos:
+- 171 OA que no traían indicadores ahora tienen los del programa.
+- 1° a 4° de Inglés: enunciados de 1°, 3° y 4° corregidos (la fuente repetía el de 2°) y OA 15 de 3° y 4° agregado.
+- Indicadores que la fuente dejó bajo otro OA se movieron al que corresponde; se agregaron los que faltaban.
+- Matemática 7°: el programa rotula "OA 3" en págs. 65 y 97 a los OA 4 (porcentaje) y OA 2 (fracciones); se asignaron según su enunciado.
+Pendientes de cotejar con el PDF: los demás cursos y Educación Física.
