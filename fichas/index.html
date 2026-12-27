@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.22.3">
+<link rel="stylesheet" href="tema.css?v=3.23.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1547,13 +1547,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.22.3"></script>
-<script src="omr.js?v=3.22.3"></script>
-<script src="simcemat.js?v=3.22.3"></script>
-<script src="imagenes.js?v=3.22.3"></script>
+<script src="caligrafia.js?v=3.23.0"></script>
+<script src="omr.js?v=3.23.0"></script>
+<script src="simcemat.js?v=3.23.0"></script>
+<script src="imagenes.js?v=3.23.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.22.3";
+const VERSION_APP = "3.23.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1607,7 +1607,7 @@ function motivoGemini(E) {
   return "Tu clave no tiene acceso a la IA de Google. Crea una nueva en aistudio.google.com/apikey y cámbiala en Ajustes.";
 }
 async function modelosGemini(clave, guardarEn) {
-  const no = vetoGemini.leer(guardarEn, clave), junta = (l) => [...new Set(l.filter((m) => !geminiViejo(m)).concat(RESPALDO_GEMINI))].filter((m) => !no.includes(m));
+  const no = vetoGemini.leer(guardarEn, clave), junta = (l) => { const T = [...new Set(l.filter((m) => !geminiViejo(m)).concat(RESPALDO_GEMINI))], q = T.filter((m) => !no.includes(m)); return q.length ? q : T; };
   try { const g = JSON.parse(localStorage.getItem(guardarEn) || "null"); if (g && Date.now() - g.t < 86400000 && g.lista && g.lista.length) return junta(g.lista); } catch {}
   let lista = [];
   try {
@@ -1745,8 +1745,8 @@ function preguntasNum(f, nv){
         err: Array.isArray(it.errores) ? it.errores.map((e,k)=> e && k !== it.correcta ? `${(esSimce(f) ? LETM : LET)[k]}: ${e}` : "").filter(Boolean).join(" · ") : (it.pauta3 ? "Pauta: " + it.pauta3 : "")}); }); });
   return out;
 }
-async function svgPNG(svg, w, h, k=4){ const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); await im.decode();
-  const c = document.createElement("canvas"); c.width = w*k; c.height = h*k; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); return (await new Promise(ok=> c.toBlob(ok, "image/png"))).arrayBuffer(); }
+async function svgPNG(svg, w, h, k=4, limpio){ const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); await im.decode();
+  const c = document.createElement("canvas"); c.width = w*k; c.height = h*k; const x = c.getContext("2d"); if(!limpio){ x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); } x.drawImage(im, 0, 0, c.width, c.height); return (await new Promise(ok=> c.toBlob(ok, "image/png"))).arrayBuffer(); }
 const letrasPreg = (x)=> x.tipo === "vf" ? "VF" : LETM.slice(0, Math.max(2, Math.min(5, x.ops)));
 const conHojaResp = (f, nv)=> esSimce(f) && preguntasNum(f, nv).some(q=> q.tipo === "seleccion" || q.tipo === "vf");
 function textoSimce(f, nv){
@@ -2546,7 +2546,7 @@ function conCodigos(texto, extra){
   return {n, t:o + texto.slice(fin) + "\n\nLos códigos como [[E1]] reemplazan nombres de personas. Cópialos tal cual, con sus corchetes, donde vaya el nombre, y no inventes nombres. Si no se sabe si es hombre o mujer, usa una redacción que sirva para ambos.",
     repone:(r)=> String(r).replace(/\[{1,2}\s*(E\d+)(\.\d+)?\s*\]{1,2}/g, (m, a, b)=> rep[a + (b||"")] || rep[a] || "estudiante")};
 }
-async function llamarGemini(texto, foto, opts){ const c = conCodigos(texto, opts && opts.nombres); return c.repone(await llamarGemini0(c.t, foto, opts)); }
+async function llamarGemini(texto, foto, opts){ const c = conCodigos(texto, opts && opts.nombres), ap = opts && opts.parcial; if(ap) opts = Object.assign({}, opts, {parcial:(x)=> ap(c.repone(c.n ? x.replace(/\[{1,2}(E[\d.]*\]?)?$/, "") : x))}); return c.repone(await llamarGemini0(c.t, foto, opts)); }
 async function llamarGemini0(texto, foto, opts){
   if(!navigator.onLine){ avisoRed(); throw new Error(SIN_RED); }
   let salio = false; const v = ()=>{ if(document.hidden) salio = true; }; document.addEventListener("visibilitychange", v);
@@ -2557,12 +2557,22 @@ async function llamarGemini0(texto, foto, opts){
       // si volvió y el pedido anterior quedó pegado, a los 25 segundos parte otro y sirve el primero que responda
       const r = await Promise.race([p, (async ()=>{ while(!salio) await espera(400); await aLaVista(); await espera(25000); return null; })()]) || await Promise.race([p.then(x=> x.t ? x : new Promise(()=>{})), intento()]);
       if(r.t) return r.t;
-      if(!(salio && n < 4 && (r.e.message === SIN_RED || esErrorRed(r.e)))) throw r.e;
+      if(opts && opts.corte && opts.corte()) throw r.e; if(!(salio && n < 4 && (r.e.message === SIN_RED || r.e.cortada || esErrorRed(r.e)))) throw r.e;
       await aLaVista(); await espera(700);
     }
   } finally { document.removeEventListener("visibilitychange", v); salio = true; }
 }
-async function llamarGemini_(texto, foto, opts={json:true}){
+/* Sin foto se usa la IA en vivo: si un modelo se demora parte otro, y nunca queda esperando sin fin */
+async function geminiTexto(texto, opts){
+  if(!navigator.onLine){ avisoRed(); throw new Error(SIN_RED); }
+  const E = [], inf = {}, t = await geminiVivo0(texto, opts.parcial || (()=>{}), opts.corte, {json:opts.json, temp:opts.temp, max:32000, E, inf}); if(t) return t;
+  const k = E.find(x=> x[0] === 401 || (x[0] === 400 && /api key/i.test(x[2]))); if(k) throw new Error("La clave de Gemini no funcionó. Revisa que esté completa o crea una nueva, y cámbiala en Ajustes.");
+  if(E.some(x=> x[0] === 403)) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
+  const c = inf.causa || ""; if(!E.length && !c) throw new Error(motivoGemini([])); if(/failed to fetch|load failed|networkerror|network error/i.test(c)) throw new Error(SIN_RED);
+  if(/se cortó/.test(c)) throw Object.assign(new Error("La respuesta se cortó antes de terminar. Intenta de nuevo."), {cortada:true});
+  if(E.length && !/no contestó|no terminó/.test(c)) throw new Error(motivoGemini(E)); throw new Error("Google está muy lento en este momento. Intenta de nuevo en unos minutos."); }
+async function llamarGemini_(texto, foto, opts){
+  opts = opts || {json:true}; if(!foto && typeof geminiVivo0 === "function") return geminiTexto(texto, opts);
   const parts = [{text:texto}];
   if(foto) (Array.isArray(foto) ? foto : [foto]).forEach(f=> parts.push({inline_data:{mime_type:f.mime, data:f.data}}));
   /* Rapidez: se le pide a Gemini que "piense" lo mínimo. Los Gemini 3 usan thinkingLevel y los 2.5 thinkingBudget;
@@ -5908,13 +5918,14 @@ HERR.planmes = (c)=>{
     const conf_ = ()=> !lista().some(x=> x.curso === cid && x.mes === F.mes && x.asig === F.asig) || confirm(`Ya tienes una planificación de ${mesNom(F.mes)}. ¿Reemplazarla?`);
     $("#pmVacia").onclick = ()=>{ const p = base(); if(p && conf_()) abre(p); };
     $("#pmIr").onclick = async ()=>{ const p = base(); if(!p) return; if(!ajustes.clave){ pedirClave("También puedes cerrar esto y crear la planificación en blanco."); return; } if(!conf_()) return;
-      cargando(true, "Planificando el mes…", ""); try{ await llenarPlan(p, {acts, indL, ideas:F.ideas, cond:LS.get("planmesCond", "")}); const f_ = p.sem.flatMap(z=> z.clases).filter(k=> !k.d).length, m_ = p.corto; delete p.corto; abre(p); toast(f_ ? `Se guardó lo avanzado: ${f_ === 1 ? "falta 1 clase" : `faltan ${f_} clases`}. ${/incompleta/.test(m_ || "") ? "" : m_ || ""} Toca «Completar lo que falta».` : "Planificación lista: revísala y descárgala en PDF o Word", f_ ? 6500 : 4000); }catch(err){ toast(esErrorRed(err) ? SIN_RED : (err.message || "No se pudo crear"), 5000); } finally{ cargando(false); } };
+      const W = esperaIA("Planificando el mes…"); try{ await llenarPlan(p, {acts, indL, ideas:F.ideas, cond:LS.get("planmesCond", ""), W}); if(W.no() && !p.sem.some(z=> z.clases.some(k=> k.d))) return; const f_ = p.sem.flatMap(z=> z.clases).filter(k=> !k.d).length, m_ = p.corto; delete p.corto; abre(p); toast(f_ ? `Se guardó lo que alcanzó a llegar: ${f_ === 1 ? "falta 1 clase" : `faltan ${f_} clases`}. ${/incompleta/.test(m_ || "") ? "" : m_ || ""} Toca «Completar lo que falta».` : "Planificación lista: revísala y descárgala en PDF o Word", f_ ? 6500 : 4000); }catch(err){ if(!W.no()) avisoIA(err, "", W.seg()); } finally{ W.fin(); } };
   };
   /* Con muchas horas semanales el mes se pide por partes (semanas completas), para que ninguna respuesta llegue cortada */
   async function llenarPlan(p, x){
     const G = []; p.sem.forEach((s, i)=>{ const L = s.clases.map((k, n)=>({k, s:i + 1, n:n + 1})).filter(y=> !y.k.d); if(!L.length) return; const u = G[G.length - 1]; if(u && u.length + L.length <= 14) u.push(...L); else G.push(L); });
-    for(let g=0; g<G.length; g++){ if(G.length > 1) cargando(true, `Planificando el mes… parte ${g + 1} de ${G.length}`, "");
-      try{ await llenarTramo(p, x, G[g], g, G.length); }catch(e){ if(!p.sem.some(s=> s.clases.some(k=> k.d))) throw e; p.corto = esErrorRed(e) ? SIN_RED : (e.message || ""); break; } } }
+    const nT = G.flat().length; let nH = 0; x.avance = (n)=>{ if(x.W && nH + n) x.W.va(`${Math.min(nT, nH + n)} de ${nT} clases listas`); };
+    for(let g=0; g<G.length && !(x.W && x.W.no()); g++){
+      try{ await llenarTramo(p, x, G[g], g, G.length); nH += G[g].length; }catch(e){ if(!p.sem.some(s=> s.clases.some(k=> k.d))) throw e; p.corto = esErrorRed(e) ? SIN_RED : (e.message || ""); break; } } }
   /* Datos que necesita la IA para seguir con una planificación ya guardada */
   async function contexto(p){ let nv = null; try{ const d = await curriculo(p.asig); nv = d && d.niveles[p.curso.slice(1)]; }catch(e){} const O = nv ? nv.oas.filter(o=> p.oas.some(y=> y.c === o.c)) : [];
     return {acts:nv ? nv.oas.filter(o=> o.k === "actitud").map(o=> o.t) : [], indL:O.map(o=> [o, indsDeOA(p.asig, p.curso.slice(1), o)]), ideas:p.ideas || "", cond:LS.get("planmesCond", "")}; }
@@ -5922,7 +5933,9 @@ HERR.planmes = (c)=>{
     const hechas = p.sem.flatMap(s=> s.clases).filter(k=> k.o && (!otra || k !== C[0].k)), TE = x.indL.map(([o, L])=>{ const T = temasOA(p.asig, o), h = ((p.temas || {})[o.c] || []).filter(k=> T && T[3][k]); return {o, L, T, h}; }),
       T0 = TE.flatMap(({o, L, T, h})=> L.filter(t=> !h.length || temasT(T, t).some(k=> h.includes(k))).map(t=> [o.c, t])), suyos = otra && (C[0].k.inds || []).length ? C[0].k.inds : null, elegidos = p.sel && p.inds.length,
       I = suyos ? suyos.map(t=> [((x.indL.find(([, L])=> L.includes(t)) || [{}])[0].c) || "", t]) : elegidos ? p.inds.map(t=> [((x.indL.find(([, L])=> L.includes(t)) || [{}])[0].c) || "", t]) : T0, foco = TE.filter(z=> z.h.length);
-    const j = extraerJSON(await llamarGemini(`Eres profesor/a de ${p.asig} de ${nombreCurso(p.curso)} en un colegio chileno. Completa la planificación mensual de ${mesNom(p.mes)}${p.unidad ? ` (${p.unidad})` : ""}.
+    /* lo que va llegando: si se corta o se cancela, quedan las clases completas */
+    let va = null; const parcial = (z)=>{ try{ const q = extraerJSON(z, true); if(q && Array.isArray(q.clases) && q.clases.length > (va ? va.clases.length : 0)){ va = {habs:q.habs, acts:q.acts, clases:q.clases.slice()}; if(x.avance) x.avance(va.clases.length - 1); } }catch(e){} };
+    let j; try{ j = extraerJSON(await llamarGemini(`Eres profesor/a de ${p.asig} de ${nombreCurso(p.curso)} en un colegio chileno. Completa la planificación mensual de ${mesNom(p.mes)}${p.unidad ? ` (${p.unidad})` : ""}.
 OA del mes:
 ${p.oas.map(o=> `${o.c}: ${o.t}`).join("\n") || "(no indicado)"}
 ${foco.length ? `Dentro de cada OA, el docente trabajará SOLO esto (no planifiques otros contenidos de esos OA):\n${foco.map(z=> `${z.o.c}: ${z.h.map(k=> z.T[3][k][0].toLowerCase()).join(", ")}`).join("\n")}\n` : ""}${I.length ? `Indicadores ${suyos ? "que trabaja esta clase" : elegidos ? "elegidos por el docente" : "oficiales"} (número: texto):\n${I.map(([o, t], n)=> `${n + 1}: (${o}) ${t}`).join("\n")}` : ""}
@@ -5941,7 +5954,7 @@ Reglas:
 - Respeta el espacio y los materiales indicados. Actividades seguras y adecuadas a la edad. Español de Chile, formal y claro.
 - "rec": 2 a 5 recursos de esa semana. "ev": evaluación de la semana en máximo 15 palabras; formativa e indicando el instrumento, salvo la última semana, que puede ser sumativa si corresponde (Decreto 67).
 - "habs": 3 a 5 habilidades que se desarrollan, tomadas de los OA, de máximo 10 palabras cada una. "acts": números de 2 o 3 actitudes oficiales pertinentes.
-Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"ind":[1],"o":"…","i":"…","d":"…","c":"…"}],"semanas":[{"s":1,"rec":["…"],"ev":"…"}]} con las ${C.length} clases y todas las semanas que tienen clases.`, null, {json:true}));
+Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"ind":[1],"o":"…","i":"…","d":"…","c":"…"}],"semanas":[{"s":1,"rec":["…"],"ev":"…"}]} con las ${C.length} clases y todas las semanas que tienen clases.`, null, {json:true, parcial, corte:()=> !!(x.W && x.W.no())})); }catch(e){ if(!va || va.clases.length < 2 || otra) throw e; va.clases.pop(); j = va; p.corto = e.message || ""; }
     const L = (j && Array.isArray(j.clases) ? j.clases : []), tx = (v)=> String(v == null ? "" : v).replace(/\*\*/g, "").trim(); if(!L.length) throw new Error("La respuesta llegó incompleta. Intenta de nuevo.");
     const orden = L.every(y=> +y.n > 0); C.forEach((k, n)=>{ const y = orden ? L.find(z=> +z.n === n + 1) : L[n]; if(!y) return; const ki = suyos ? suyos.slice() : Array.from(new Set([].concat(y.ind == null ? [] : y.ind).map(z=> parseInt(z)).filter(z=> z > 0).map(z=> (I[z - 1] || [])[1]).filter(Boolean))).slice(0, 3), ko = (Array.isArray(y.oa) ? y.oa : [y.oa]).map(tx).filter(z=> p.oas.some(o=> o.c === z)); Object.assign(k.k, {inds:ki, oa:ko.length ? ko : Array.from(new Set(I.filter(z=> ki.includes(z[1])).map(z=> z[0]).filter(Boolean))), o:tx(y.o), i:tx(y.i), d:tx(y.d), c:tx(y.c)}); });
     (Array.isArray(j.semanas) ? j.semanas : []).forEach((y, n)=>{ const s = p.sem[(+y.s || (C[n] || C[0]).s) - 1]; if(!s || !s.clases.length) return; if(s.rec || s.ev) return; s.rec = (Array.isArray(y.rec) ? y.rec : String(y.rec||"").split(/[,;\n]/)).map(tx).filter(Boolean).map(r=> "- " + r.replace(/^[-•]\s*/, "")).join("\n"); s.ev = tx(y.ev); });
@@ -5976,7 +5989,7 @@ Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"i
     const re = ()=>{ const y = window.scrollY, ab = $$("#toolBody details").map(d=> d.open); editar(); $$("#toolBody details").forEach((d, i)=> d.open = ab[i]); window.scrollTo({top:y}); };
     $("#pmVol").onclick = ()=>{ clearTimeout(guarda._t); guardarKit(); abierta = null; nueva(); window.scrollTo({top:0}); };
     $("#pmMasP").onclick = ()=>{ p.pie.push({n:"", d:"", a:""}); guarda(p); re(); }; $$("#toolBody [data-qp]").forEach(b=> b.onclick = ()=>{ p.pie.splice(+b.dataset.qp, 1); guarda(p); re(); });
-    const conIA = async (tit, f)=>{ if(!ajustes.clave){ pedirClave(); return; } clearTimeout(guarda._t); cargando(true, tit, ""); try{ await f(await contexto(p)); p.t = Date.now(); guardarKit(); if(abierta === p.id && herrActual === "planmes") re(); }catch(e){ toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudo completar"), 5000); } finally{ cargando(false); } };
+    const conIA = async (tit, f)=>{ if(!ajustes.clave){ pedirClave(); return; } clearTimeout(guarda._t); const W = esperaIA(tit); try{ await f(Object.assign(await contexto(p), {W})); p.t = Date.now(); guardarKit(); if(abierta === p.id && herrActual === "planmes") re(); }catch(e){ if(!W.no()) avisoIA(e, "", W.seg()); } finally{ W.fin(); } };
     if($("#pmSigue")) $("#pmSigue").onclick = ()=> conIA("Completando la planificación…", async x=>{ await llenarPlan(p, x); const m = p.corto; delete p.corto; if(m) toast(m, 5000); });
     $$("#toolBody [data-otra]").forEach(b=> b.onclick = ()=>{ const [i, n] = b.dataset.otra.split(".").map(Number), k = p.sem[i].clases[n]; if((k.o || k.d) && !confirm("¿Cambiar esta clase por otra propuesta? Se reemplaza su texto.")) return; conIA("Buscando otra propuesta…", x=> llenarTramo(p, x, [{k, s:i + 1, n:n + 1}], 0, 1, true)); });
     $$("#toolBody [data-quita]").forEach(b=> b.onclick = ()=>{ const [i, n] = b.dataset.quita.split(".").map(Number), s = p.sem[i]; if(!confirm(`¿Quitar la clase del ${fechaCorta(s.clases[n].f)}? Se borra de esta planificación.`)) return; s.clases.splice(n, 1); guarda(p); re(); });
@@ -9563,11 +9576,11 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.22.3"></script>
-<script src="clases.js?v=3.22.3"></script>
-<script src="fotos.js?v=3.22.3"></script>
-<script src="anual.js?v=3.22.3"></script>
-<script src="tarjetas.js?v=3.22.3"></script>
-<script src="ayuda.js?v=3.22.3"></script>
+<script src="laminas.js?v=3.23.0"></script>
+<script src="clases.js?v=3.23.0"></script>
+<script src="fotos.js?v=3.23.0"></script>
+<script src="anual.js?v=3.23.0"></script>
+<script src="tarjetas.js?v=3.23.0"></script>
+<script src="ayuda.js?v=3.23.0"></script>
 </body>
 </html>

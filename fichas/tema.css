@@ -342,3 +342,6 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 .asa{grid-row:1 / span 2; align-self:stretch; display:grid; place-items:center; margin:-14px -6px -14px -14px; padding:0 4px 0 8px; cursor:grab; touch-action:none; border-radius:12px} .asa svg{width:15px; height:23px; fill:#8aa39b} .asa:focus-visible{outline:3px solid var(--sec); outline-offset:-3px}
 .ord-n{margin:4px 6px 10px} .en-mano{position:relative; z-index:20; box-shadow:0 14px 34px rgba(8,40,60,.32)!important; cursor:grabbing} .en-mano .asa svg{fill:var(--sec)} .cede{transition:transform .18s ease} body.moviendo{cursor:grabbing; -webkit-user-select:none; user-select:none} body.moviendo .un-c{will-change:transform}
 @media (prefers-reduced-motion:reduce){ .cede{transition:none} }
+
+/* Presentaciones: objetivo e indicadores de la clase */
+.tra-i{border-top:1px solid var(--line); padding:9px 0} .tra-i p{margin:0 0 3px; font-size:14.5px; line-height:1.38} .tra-i small{font-weight:800; color:var(--sec)}
