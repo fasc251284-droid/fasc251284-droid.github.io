@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.20.0">
+<link rel="stylesheet" href="tema.css?v=3.21.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1547,13 +1547,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.20.0"></script>
-<script src="omr.js?v=3.20.0"></script>
-<script src="simcemat.js?v=3.20.0"></script>
-<script src="imagenes.js?v=3.20.0"></script>
+<script src="caligrafia.js?v=3.21.0"></script>
+<script src="omr.js?v=3.21.0"></script>
+<script src="simcemat.js?v=3.21.0"></script>
+<script src="imagenes.js?v=3.21.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.20.0";
+const VERSION_APP = "3.21.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4318,7 +4318,7 @@ async function sincronizar(){
 /* ---------- Guardado en la nube sin pisar lo de otro equipo ----------
    Cada cosa que cambia lleva la hora del cambio (_m, o K.kit.mt para décimas, planos y listas). Antes de subir se mira si otro
    equipo guardó algo; si es así, primero se junta y después se sube. La subida solo se acepta si nadie guardó entremedio. */
-const LISTAS_KIT = ["anuales","laminas","unidades","visuales","leccHist","indTrab","min60","zonas60","cont60","planmes","oaPropios","corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades","cobertura","apoyos","episodios","acompana","reflexiones"];
+const LISTAS_KIT = ["anuales","tarjetas","laminas","unidades","visuales","leccHist","indTrab","min60","zonas60","cont60","planmes","oaPropios","corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","bancoPreg","actividades","cobertura","apoyos","episodios","acompana","reflexiones"];
 const MAPAS_KIT = ["planos","rostersLocal","promoMan"];
 let huellaKit = null;
 function partesKit(){ // todo lo que puede cambiar, con su clave
@@ -5021,28 +5021,6 @@ HERR.calculos = (c)=>{
       {text:"Nombre: ________________________________________   Curso: __________   Fecha: __________", fontSize:9.5, margin:[0,0,0,12]}, tres(false)];
     if($("#cPauta").checked) content.push({stack:[cab, {text:"Cálculos mentales · Respuestas", fontSize:15, bold:true, color:"#0f3a52", alignment:"center", margin:[0,0,0,12]}, tres(true)], pageBreak:"before"});
     await hacerPDF({content}, "Cálculos mentales");
-  };
-};
-
-/* Duplicador de tickets */
-HERR.tickets = (c)=>{
-  const s = LS.get("ticket", {tit:"Vale", txt:"Vale por 5 minutos de juego libre.\n\nFirma del profesor: ____________", por:4});
-  c.innerHTML = `<div class="card"><h2>Tu tarjeta</h2><label class="campo"><span>Título</span><input class="inp" id="tTit" value="${esc(s.tit)}"></label>
-    <label class="campo"><span>Contenido</span><textarea class="inp" id="tTxt" style="min-height:150px">${esc(s.txt)}</textarea></label>
-    <label class="campo"><span>Copias por hoja</span><div class="seg" id="tPor">${[2,4,6,8].map(n=>`<button data-n="${n}" class="${n===s.por?"on":""}">${n}</button>`).join("")}</div></label>
-    <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="tNom" checked> Línea para nombre y curso</label></label></div>
-    <button class="btn pri full" id="tPdf">👁️ Ver e imprimir</button>`;
-  $("#tPor").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; s.por = +b.dataset.n; $$("#tPor button").forEach(x=>x.classList.toggle("on", x===b)); };
-  $("#tPdf").onclick = async ()=>{
-    s.tit = $("#tTit").value; s.txt = $("#tTxt").value; LS.set("ticket", s);
-    const filas = s.por/2, alto = (altoPapel() - 34 - 30 - 4) / filas - 12, nom = $("#tNom").checked;
-    let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
-    const t = {stack:[{columns:[escudo ? {image:escudo, width:17, height:20} : {text:"", width:0}, {text:sinEmoji(s.tit), bold:true, fontSize:s.por>4?11:13, color:"#0f3a52", margin:[4,3,0,0]}]},
-      nom ? {text:"Nombre: ___________________________  Curso: ______", fontSize:8, margin:[0,5,0,5]} : {text:"", margin:[0,4,0,0]},
-      {text:sinEmoji(s.txt), fontSize: s.por>4 ? 9.5 : 11}], margin:[4,4,4,4]};
-    const body = []; for(let f=0; f<filas; f++) body.push([JSON.parse(JSON.stringify(t)), JSON.parse(JSON.stringify(t))]);
-    await hacerPDF({pageMargins:[30,34,30,30], content:[{table:{widths:["*","*"], heights:alto, body, dontBreakRows:true},
-      layout:{hLineWidth:()=>0.8, vLineWidth:()=>0.8, hLineColor:()=>"#888", vLineColor:()=>"#888", hLineStyle:()=>({dash:{length:4, space:3}}), vLineStyle:()=>({dash:{length:4, space:3}}), paddingLeft:()=>6, paddingRight:()=>6, paddingTop:()=>6, paddingBottom:()=>6}}]}, s.tit + " x" + s.por);
   };
 };
 
@@ -9515,7 +9493,7 @@ const CLAVES_H = {anual:"planificacion anual carta gantt cronograma año unidade
   comunicacion:"apoderados mensaje familia", entrevistas:"apoderados acta reunion", informe:"familia apoderados comentario", autorizaciones:"salida permiso colilla apoderados",
   anotacion:"conducta hoja de vida registro", salud:"certificado medico restriccion exento", accidente:"seguro escolar lesion golpe",
   leccionario:"libro de clases actividades registro", bitacora:"evidencias fotos portafolio", transcribir:"foto texto escanear word documento", acto:"acto civico efemeride libreto",
-  diplomas:"reconocimiento premio certificado", implementos:"material balones prestamo inventario", calculos:"matematica calculo mental", papel:"cuadriculado milimetrado hoja", tickets:"vales recortar tarjetas duplicar fichas cortas"};
+  diplomas:"reconocimiento premio certificado", implementos:"material balones prestamo inventario", calculos:"matematica calculo mental", papel:"cuadriculado milimetrado hoja", tickets:"vales premios felicitaciones desafios preguntas memorice aviso recortar tarjetas duplicar fichas cortas tickets"};
 /* Los botones que empiezan con un emoji pasan a llevar su ícono dibujado */
 const EMOJI_ICO = {"🎯":"target","🖼️":"image","✨":"sparkles","✏️":"pencil","📷":"camera","💬":"message-square","⬇️":"download","👁️":"eye","👁":"eye","🖨️":"printer","📋":"copy","📤":"share","▶️":"play","⏸":"pause","↺":"rotate-ccw",
   "🔀":"shuffle","🔤":"arrow-down-a-z","🧩":"puzzle","📺":"monitor","🎡":"ferris-wheel","🏁":"flag","🏅":"award","➕":"plus","↻":"refresh-cw","👀":"eye","💻":"monitor","🔑":"key","🙈":"eye-off",
@@ -9560,10 +9538,11 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.20.0"></script>
-<script src="clases.js?v=3.20.0"></script>
-<script src="fotos.js?v=3.20.0"></script>
-<script src="anual.js?v=3.20.0"></script>
-<script src="ayuda.js?v=3.20.0"></script>
+<script src="laminas.js?v=3.21.0"></script>
+<script src="clases.js?v=3.21.0"></script>
+<script src="fotos.js?v=3.21.0"></script>
+<script src="anual.js?v=3.21.0"></script>
+<script src="tarjetas.js?v=3.21.0"></script>
+<script src="ayuda.js?v=3.21.0"></script>
 </body>
 </html>
