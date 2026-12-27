@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.24.0">
+<link rel="stylesheet" href="tema.css?v=3.24.1">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1243,7 +1243,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
           <div class="foto-bt"><button class="btn sec" id="btnFoto">Elegir o sacar foto</button><button class="btn sec" id="btnRecorte" type="button" hidden>Recortar</button></div>
         </div>
         <div id="fotoUso" hidden><b class="pide-et">¿Qué hago con la foto?</b>
-          <div class="foto-us"><button type="button" data-u="img" class="on"><b>Sacar preguntas de la imagen</b><small>La imagen va impresa y las preguntas se responden mirándola</small></button><button type="button" data-u="ficha"><b>Renovar una ficha antigua</b><small>Leo la foto y la convierto en una ficha nueva</small></button><button type="button" data-u="mant"><b>Mantener mis preguntas</b><small>Las copio tal cual y solo cambia el formato</small></button></div></div>
+          <div class="foto-us"><button type="button" data-u="img" class="on"><b>Sacar preguntas de la imagen</b><small>La imagen va impresa y las preguntas se responden mirándola</small></button><button type="button" data-u="ficha"><b>Renovar una ficha antigua</b><small>Leo la foto y la convierto en una ficha nueva</small></button><button type="button" data-u="mant"><b>Mantener mis preguntas</b><small>Las copio tal cual y solo cambia el formato</small></button><button type="button" data-u="arr"><b>Arreglar mi prueba o guía</b><small>Corrijo errores y redacción, y te muestro cada cambio</small></button></div></div>
         <input type="file" id="inpFoto" accept="image/*" hidden>
       </div>
       <div id="docZona" style="display:none">
@@ -1260,7 +1260,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
           <button class="btn sec full" id="docLeer" type="button">Leer estas páginas</button>
         </div>
         <div id="docUso" hidden><b class="pide-et">¿Qué hago con el documento?</b>
-          <div class="foto-us"><button type="button" data-u="nuevo" class="on"><b>Crear material nuevo</b><small>Lo uso como base y redacto otras preguntas</small></button><button type="button" data-u="mant"><b>Mantener mis preguntas</b><small>Las copio tal cual y solo cambia el formato, por ejemplo a SIMCE</small></button></div></div>
+          <div class="foto-us"><button type="button" data-u="nuevo" class="on"><b>Crear material nuevo</b><small>Lo uso como base y redacto otras preguntas</small></button><button type="button" data-u="mant"><b>Mantener mis preguntas</b><small>Las copio tal cual y solo cambia el formato, por ejemplo a SIMCE</small></button><button type="button" data-u="arr"><b>Arreglar mi prueba o guía</b><small>Corrijo errores y redacción, y te muestro cada cambio</small></button></div></div>
         <p class="nota doc-nota">Se usa el texto, no las imágenes. No subas archivos con nombres o datos de tus estudiantes.</p>
         <input type="file" id="inpDoc" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
       </div>
@@ -1554,13 +1554,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.24.0"></script>
-<script src="omr.js?v=3.24.0"></script>
-<script src="simcemat.js?v=3.24.0"></script>
-<script src="imagenes.js?v=3.24.0"></script>
+<script src="caligrafia.js?v=3.24.1"></script>
+<script src="omr.js?v=3.24.1"></script>
+<script src="simcemat.js?v=3.24.1"></script>
+<script src="imagenes.js?v=3.24.1"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.24.0";
+const VERSION_APP = "3.24.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1828,7 +1828,7 @@ function pintarTema(){
   const matOk = (planMat({asig:$("#selAsig").value, curso:$("#selCurso").value, plantilla:st.plantilla, origen:st.origen, simce:!!st.simce, tipos:CON_TIPOS.includes(st.plantilla) ? st.tipos : [], oas:[], tema:""})||{}).solo;
   $("#temaEt").innerHTML = "¿Qué necesitas?" + (con || matOk || st.origen !== "cero" ? ` <small class="opc">(opcional)</small>` : "");
   const a = $("#selAsig").value, ef = a === "Educación Física y Salud", o = $("#txtObjetivo");
-  t.placeholder = quiereMant() ? "Si quieres cambiar algo, escríbelo. Ej: solo las primeras 10 preguntas." : st.origen === "doc" ? "Qué quieres hacer con el documento. Ej: una prueba con los contenidos de la segunda parte." : st.origen === "foto" ? "Qué quieres que pregunte, cambie o mejore. Ej: hazla más entretenida y agrega una sopa de letras." : con ? "Ej: relacionarlo con la vida en el campo, textos cortos." : "Escríbelo como lo dirías. Ej: " + (ef ? "guía de hábitos saludables para 5°, con 10 preguntas" : ({"Lenguaje y Comunicación":"comprensión lectora sobre una noticia para 4°, con 8 preguntas","Matemática":"prueba de fracciones para 4°, con 20 preguntas y dibujos"}[a] || "guía del ciclo del agua para 5°, con verdadero o falso")) + ".";
+  t.placeholder = usoSubido() === "arr" ? "Si quieres algo en especial, escríbelo. Ej: que las alternativas sean más parecidas." : quiereMant() ? "Si quieres cambiar algo, escríbelo. Ej: solo las primeras 10 preguntas." : st.origen === "doc" ? "Qué quieres hacer con el documento. Ej: una prueba con los contenidos de la segunda parte." : st.origen === "foto" ? "Qué quieres que pregunte, cambie o mejore. Ej: hazla más entretenida y agrega una sopa de letras." : con ? "Ej: relacionarlo con la vida en el campo, textos cortos." : "Escríbelo como lo dirías. Ej: " + (ef ? "guía de hábitos saludables para 5°, con 10 preguntas" : ({"Lenguaje y Comunicación":"comprensión lectora sobre una noticia para 4°, con 8 preguntas","Matemática":"prueba de fracciones para 4°, con 20 preguntas y dibujos"}[a] || "guía del ciclo del agua para 5°, con verdadero o falso")) + ".";
   if(!con && matOk) t.placeholder = "Ej: geometría, o fracciones con problemas de compras. Si lo dejas vacío, la prueba incluye todos los ejes."; pintarPide();
   if(o) o.placeholder = "Ej: " + (EJ_OBJ[a] || EJ_OBJ["Lenguaje y Comunicación"]);
 }
@@ -2169,7 +2169,7 @@ $("#inpFoto").onchange = async (e)=>{
 };
 /* Partir desde un PDF o Word: el texto se saca en el mismo equipo. Las páginas escaneadas, que no traen texto, las transcribe la IA */
 /* El profesor pidió conservar sus propias preguntas */
-const quiereMant = ()=> (st.origen === "doc" && st.docUso === "mant" && !!(st.doc && st.doc.texto)) || (st.origen === "foto" && st.fotoUso === "mant" && !!st.foto);
+const usoSubido = ()=> st.origen === "doc" ? (st.doc && st.doc.texto ? st.docUso : "") : st.origen === "foto" && st.foto ? st.fotoUso : "", quiereMant = ()=> usoSubido() === "mant" || usoSubido() === "arr";
 const DOC_MAX = 24000, DOC_ESC = 6; // letras que caben en la instrucción y páginas escaneadas por vez
 const limpiarDoc = (t)=> String(t||"").replace(/[\u0000-\u0008\u000b-\u001f\u00ad]/g, "").replace(/[ \t\u00a0]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 $("#btnDoc").onclick = ()=> $("#inpDoc").click();
@@ -2691,12 +2691,13 @@ function opcionesDe(v){
   let o = (Array.isArray(v) ? v : v && typeof v === "object" ? Object.keys(v).sort().map(k=> v[k]) : []).map(x=> x && typeof x === "object" ? String(x.texto ?? x.text ?? x.opcion ?? x.alternativa ?? "") : String(x ?? "")).map(x=> x.trim());
   if(o.length > 1 && o.every((x, i)=> new RegExp("^\\(?" + "abcde"[i] + "\\s*[).:\\-]\\s", "i").test(x))) o = o.map(sinLetraOp); // la hoja ya pone la letra
   return o; }
-const extrasItem = (it)=> Object.assign({}, it.falta_img || it.fi ? {fi:true} : {}, it.oa ? {oa:String(it.oa)} : {}, it.cog ? {cog:String(it.cog)} : {}, Array.isArray(it.errores) ? {errores:it.errores.map(x=> String(x||""))} : {}, it.pauta3 ? {pauta3:String(it.pauta3)} : {}, figSVG(it.fig) ? {fig:it.fig} : {}, Array.isArray(it.figOps) && it.figOps.length > 1 && it.figOps.every(figSVG) ? {figOps:it.figOps} : {}, it.gen ? {gen:String(it.gen)} : {}, it.eje ? {eje:String(it.eje)} : {});
+const extrasItem = (it)=> Object.assign({}, it.falta_img || it.fi ? {fi:true} : {}, it.cambio || it.antes ? {_arr:{m:String(it.cambio||""), p:String(it.antes||""), o:Array.isArray(it.antes_opciones) ? opcionesDe(it.antes_opciones) : null}} : {}, it.oa ? {oa:String(it.oa)} : {}, it.cog ? {cog:String(it.cog)} : {}, Array.isArray(it.errores) ? {errores:it.errores.map(x=> String(x||""))} : {}, it.pauta3 ? {pauta3:String(it.pauta3)} : {}, figSVG(it.fig) ? {fig:it.fig} : {}, Array.isArray(it.figOps) && it.figOps.length > 1 && it.figOps.every(figSVG) ? {figOps:it.figOps} : {}, it.gen ? {gen:String(it.gen)} : {}, it.eje ? {eje:String(it.eje)} : {});
 function normalizar(d, nivelesPedidos){
   if(Array.isArray(d)) d = d.some(x=> x && x.secciones) ? {niveles:d} : {secciones:d};
   const out = {titulo: String(d.titulo||"Ficha de trabajo"), objetivo: String(d.objetivo||""), oa: String(d.oa||""), niveles: []};
   if(d.ticket && Array.isArray(d.ticket.items)){ const its = d.ticket.items.map(it=>({q:String(it.q||it.pregunta||"").trim(), ops:opcionesDe(it.ops||it.opciones).filter(Boolean).slice(0,4), resp:String(it.resp||it.respuesta||"").trim()})).filter(it=>it.q).slice(0,4); if(its.length) out.ticket = {items:its}; }
   if(d.imagen && typeof d.imagen === "object") out._img = {titulo:String(d.imagen.titulo||"").slice(0, 90), descripcion:String(d.imagen.descripcion||"")};
+  if(Array.isArray(d.arreglos)) out._arr = d.arreglos.map(x=> String(x||"").trim()).filter(Boolean).slice(0, 8);
   if(Array.isArray(d.habilidades)) out.habilidades = d.habilidades.map(x=>String(x||"").trim()).filter(Boolean).slice(0, 4);
   if(Array.isArray(d.indicadores)) out.indicadores = d.indicadores.map(x=>String(x||"").trim()).filter(indValido).slice(0, 8);
   let nv = Array.isArray(d.niveles) ? d.niveles : (Array.isArray(d.secciones) ? [{nivel:"esperado", secciones:d.secciones, instrucciones:d.instrucciones}] : []);
@@ -3265,8 +3266,8 @@ $("#btnCrear").onclick = async ()=>{
   if(cfg.origen === "foto" && !st.foto){ toast("Primero elige la foto"); return; }
   if(cfg.origen === "foto" && st.fotoUso === "img"){ const id = "im" + uid(), d = `data:${st.foto.mime};base64,${st.foto.data}`, im = new Image(); im.src = d; try{ await im.decode(); await fotoGuardar(id, d); }catch(e){ toast("No pude guardar la imagen en este equipo. Intenta con otra."); return; } SIMAT.fotos.set(id, d); cfg.imgEn = true; cfg.img = {id, w:im.naturalWidth, h:im.naturalHeight}; }
   if(cfg.origen === "doc"){ if(!st.doc || !st.doc.texto){ toast(st.doc ? "Primero toca «Leer estas páginas»" : "Primero elige el PDF o Word"); return; } cfg._doc = st.doc.texto; }
-  if(quiereMant()){ if(!MANT_PL.includes(cfg.plantilla)){ toast("Para mantener tus preguntas elige Prueba, Ensayo SIMCE, Guía, Ficha o Comprensión lectora", 4500); return; }
-    Object.assign(cfg, {mant:true, niveles:["esperado"], tipos:[], conTicket:false}); }
+  if(quiereMant()){ if(!MANT_PL.includes(cfg.plantilla)){ toast("Para usar tus propias preguntas elige Prueba, Ensayo SIMCE, Guía, Ficha o Comprensión lectora", 4500); return; }
+    Object.assign(cfg, {mant:true, arr:usoSubido() === "arr", niveles:["esperado"], tipos:[], conTicket:false}); }
   if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length && !(planMat(cfg)||{}).solo){ toast("Escribe qué necesitas o elige un OA del programa"); $("#txtTema").focus(); return; }
   PIDE.mano = false; LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:st.niveles.slice(), tipos:st.tipos, simce:!!st.simce}); st.focoHab = "";
   await crearFicha(cfg);
@@ -9605,12 +9606,12 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.24.0"></script>
-<script src="clases.js?v=3.24.0"></script>
-<script src="fotos.js?v=3.24.0"></script>
-<script src="mantener.js?v=3.24.0"></script>
-<script src="anual.js?v=3.24.0"></script>
-<script src="tarjetas.js?v=3.24.0"></script>
-<script src="ayuda.js?v=3.24.0"></script>
+<script src="laminas.js?v=3.24.1"></script>
+<script src="clases.js?v=3.24.1"></script>
+<script src="fotos.js?v=3.24.1"></script>
+<script src="mantener.js?v=3.24.1"></script>
+<script src="anual.js?v=3.24.1"></script>
+<script src="tarjetas.js?v=3.24.1"></script>
+<script src="ayuda.js?v=3.24.1"></script>
 </body>
 </html>

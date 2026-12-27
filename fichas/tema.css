@@ -371,3 +371,4 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
   #fotoZona:not([style*="none"]), #docZona:not([style*="none"]){flex:1} #fotoZona .foto-box, #docZona .foto-box{flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center} .foto-box .btn{width:auto}
 }
 @media (min-width:1240px){ #v-crear:not(:has(#segOrigen [data-v=cero].on)) #plantillas{grid-template-columns:repeat(5,minmax(0,1fr))!important} }
+.mant .rev-it .btn{margin-top:10px}
