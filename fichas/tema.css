@@ -46,16 +46,9 @@ body{background:var(--secl)!important}
   body{background:var(--secl)!important}
   .vista.on{max-width:1240px!important}
   #v-crear.on{display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 20px; align-items:start; max-width:1160px!important}
-  #v-crear > *{grid-column:2}
-  #v-crear > .card:nth-of-type(1){grid-column:1; grid-row:1}
-  #v-crear > .card:nth-of-type(2){grid-column:1; grid-row:2 / span 6}
   #plantillas .pl{min-height:88px!important; padding:12px 14px!important} #plantillas .pl small{display:block!important}
 }
 @media (min-width:1000px){
-  #v-crear.on{grid-template-rows:auto 1fr auto auto auto}
-  #v-crear > .card:nth-of-type(2){grid-row:2 / span 4!important}
-  #v-crear > .card:nth-of-type(3){grid-row:1 / span 2}
-  #v-crear > .card:nth-of-type(4){grid-row:3} #v-crear > .crear-pie{grid-row:4} #v-crear > .nota{grid-row:5}
   .cursos{display:flex!important; gap:10px!important} .cursos button{flex:0 0 52px!important; width:52px!important; height:52px!important}
   .cob-fil{grid-template-columns:repeat(4,1fr)!important}
   .cob-num{grid-template-columns:repeat(4,1fr)!important} .cob-num div{padding:14px!important} .cob-num b{font-size:26px!important}
@@ -89,7 +82,6 @@ body:has(.nav button.on[data-v=ajustes]){--campo:#e3dafd; --suave:#cbbcfa; --sec
 .btn.peligro,.btn.sec.peligro{background:#fdecea!important; color:#b8392e!important; border-color:#f5cdc8!important}
 .btn.t-wa{background:#1b8a48!important; color:#fff!important; border:0!important}
 .chips.sel button.on:not([style]){background:var(--secl)!important; color:var(--sec2)!important; border-color:var(--sec)!important}
-@media (min-width:1000px){ #v-crear.on{grid-template-rows:auto auto auto auto 1fr!important} }
 @media (max-width:999px){
   .top .tit b{white-space:normal!important; font-size:22px!important; line-height:1.12!important; overflow:visible}
 }
@@ -345,3 +337,23 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 
 /* Presentaciones: objetivo e indicadores de la clase */
 .tra-i{border-top:1px solid var(--line); padding:9px 0} .tra-i p{margin:0 0 3px; font-size:14.5px; line-height:1.38} .tra-i small{font-weight:800; color:var(--sec)}
+
+/* Crear: los detalles van en su propia tarjeta, que desaparece si la plantilla no tiene ninguno */
+#cOpc > div{margin-top:0!important} #cOpc > div + div{margin-top:14px!important}
+#cOpc:not(:has(> div:not([style*="display:none"]):not([style*="display: none"]))){display:none!important}
+@media (min-width:1000px){
+  /* franja de arriba baja; el escudo pasa a la barra lateral */
+  .top{left:var(--lado)!important; min-height:58px!important; height:58px; padding:0 20px 0 32px!important; z-index:20}
+  .top .tit{display:flex; align-items:baseline; gap:12px} .top .tit b{font-size:21px!important; -webkit-line-clamp:1; flex:0 1 auto; min-width:0} .top .tit span{font-size:14px!important; flex:0 1 auto; min-width:0} .top .btn-ico{width:40px!important; height:40px!important; min-width:40px!important; min-height:40px!important}
+  .top img{display:block!important; position:fixed; left:calc((var(--lado) - 116px) / 2); top:10px; width:116px!important; height:122px!important; margin:0!important; z-index:21}
+  .nav{padding-top:144px!important}
+  /* dos columnas que terminan a la misma altura */
+  #v-crear.on{grid-template-rows:auto auto 1fr auto auto auto; align-items:stretch}
+  #cNec{grid-area:1 / 1} #cPla{grid-area:2 / 1 / span 2} #cCur{grid-area:1 / 2 / span 2} #cOpc, #v-crear > .crear-pie, #v-crear > .nota{grid-column:1 / -1}
+  #cDif{grid-area:3 / 2; display:flex; flex-direction:column} #niveles{flex:1; display:flex; flex-direction:column} #niveles > *{flex:1 0 auto; max-height:112px}
+  #cPla{display:flex; flex-direction:column} #plantillas{flex:1; grid-auto-rows:1fr}
+  /* con varios OA elegidos la columna derecha crece: los detalles bajan a la izquierda */
+  #v-crear:has(.oa-chip:nth-child(4)) #cOpc{grid-column:1} #v-crear:has(.oa-chip:nth-child(4)) #cDif{grid-row:3 / span 2} #v-crear:has(.oa-chip:nth-child(4)) #cOpc .tipos{grid-template-columns:repeat(2,minmax(0,1fr))!important} #v-crear:has(.oa-chip:nth-child(4)) #cOpc > div{grid-column:1 / -1} #v-crear:has(.oa-chip:nth-child(4)) #cOpc > div + div{margin-top:14px!important}
+  #cOpc{grid-row:4} #v-crear > .crear-pie{grid-row:5} #v-crear > .nota{grid-row:6}
+  #cOpc.card{column-gap:20px} #cOpc:has(> #tiposZona){display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start} #cOpc > h2, #cOpc > #tiposZona{grid-column:1 / -1} #cOpc > div + div{margin-top:0!important} #cOpc > #tiposZona{margin-top:14px!important} #cOpc .tipos{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
