@@ -1,7 +1,7 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-3.22.2";
-const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=3.22.2", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=3.22.2", "./omr.js?v=3.22.2", "./simcemat.js?v=3.22.2", "./imagenes.js?v=3.22.2", "./fotos.js?v=3.22.2", "./anual.js?v=3.22.2", "./tarjetas.js?v=3.22.2", "./ayuda.js?v=3.22.2", "./laminas.js?v=3.22.2", "./clases.js?v=3.22.2", "./jszip.min.js?v=3.22.2", "./act60.json?v=3.22.2", "./dibujos60.js?v=3.22.2", "./plantillas/planificacion-mensual.docx?v=3.22.2", "./letra-ligada.ttf", "./fuentes/planilla-regular.ttf", "./fuentes/planilla-bold.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const CACHE = "fichas-jp2-3.22.3";
+const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=3.22.3", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=3.22.3", "./omr.js?v=3.22.3", "./simcemat.js?v=3.22.3", "./imagenes.js?v=3.22.3", "./fotos.js?v=3.22.3", "./anual.js?v=3.22.3", "./tarjetas.js?v=3.22.3", "./ayuda.js?v=3.22.3", "./laminas.js?v=3.22.3", "./clases.js?v=3.22.3", "./jszip.min.js?v=3.22.3", "./act60.json?v=3.22.3", "./dibujos60.js?v=3.22.3", "./plantillas/planificacion-mensual.docx?v=3.22.3", "./letra-ligada.ttf", "./fuentes/planilla-regular.ttf", "./fuentes/planilla-bold.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASICOS.map((u) => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));

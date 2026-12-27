@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.22.2">
+<link rel="stylesheet" href="tema.css?v=3.22.3">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script>
 /* Pantalla quieta: al llegar arriba o abajo la app no rebota ni se corre. Lo que tiene su propio deslizamiento (ventanas, listas, tablas) sigue igual. */
@@ -1547,13 +1547,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.22.2"></script>
-<script src="omr.js?v=3.22.2"></script>
-<script src="simcemat.js?v=3.22.2"></script>
-<script src="imagenes.js?v=3.22.2"></script>
+<script src="caligrafia.js?v=3.22.3"></script>
+<script src="omr.js?v=3.22.3"></script>
+<script src="simcemat.js?v=3.22.3"></script>
+<script src="imagenes.js?v=3.22.3"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.22.2";
+const VERSION_APP = "3.22.3";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1581,27 +1581,47 @@ const NIVELES = [
 /* Google retira modelos seguido (ya pasó con 2.0 y 2.5): en vez de depender de
    una lista fija, se le pregunta a Gemini qué modelos Flash hay y se usa el más
    nuevo. La lista se guarda un día; si un modelo falla, se vuelve a preguntar. */
-const RESPALDO_GEMINI = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash"];
+const RESPALDO_GEMINI = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-flash-latest", "gemini-3.6-flash", "gemini-3.1-flash-lite"];
+/* Los 1.x y 2.x ya no se entregan a claves nuevas: no se piden nunca. */
+const geminiViejo = (m) => /^gemini-[12](\.|-|$)/.test(m);
+/* Solo modelos con cupo gratis: Flash, Hydrogen, Helium y Flash-Lite. Cada uno tiene su propio cupo, así que se alternan familias. */
+function ordenGemini(nombres) {
+  const ver = (n) => { const m = n.match(/^gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+  const N = nombres.filter((n) => /^gemini-/.test(n) && !geminiViejo(n) && !/(image|tts|audio|live|embed|thinking|exp|8b|computer|robotics|customtools|omni|transcribe|translate|latest)/.test(n))
+    .sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || ver(b) - ver(a) || a.length - b.length);
+  const F = N.filter((n) => /flash/.test(n) && !/lite/.test(n)), L = N.filter((n) => /flash-lite/.test(n)), H = N.find((n) => /hydrogen/.test(n)), X = N.find((n) => /helium/.test(n));
+  /* Familias que Google agregue más adelante: quedan al final, de respaldo */
+  const O = N.filter((n) => !/flash|hydrogen|helium|pro|carbon|argon|neon|ultra/.test(n)).slice(0, 2);
+  return [F[0], H, L[0], F[1], L[1], X, F[2], ...O].filter(Boolean);
+}
+/* Modelos que esta clave no puede usar (404): se recuerdan tres días para no volver a pedirlos. */
+const vetoGemini = {
+  leer(k, clave) { try { const v = JSON.parse(localStorage.getItem(k + ":no") || "null"); return v && v.k === clave.slice(-6) && Date.now() - v.t < 3 * 86400000 ? v.L : []; } catch { return []; } },
+  sumar(k, clave, m) { try { const L = vetoGemini.leer(k, clave); if (!L.includes(m)) localStorage.setItem(k + ":no", JSON.stringify({ k: clave.slice(-6), t: Date.now(), L: L.concat(m) })); } catch {} }
+};
+/* Por qué no respondió ningún modelo, en palabras simples. E: [estado, si es el cupo del día] de cada intento */
+function motivoGemini(E) {
+  if (E.some((x) => x[0] >= 500)) return "Google está saturado en este momento. Intenta de nuevo en unos minutos.";
+  const c = E.filter((x) => x[0] === 429);
+  if (c.length) return c.every((x) => x[1]) ? "Se acabó el límite gratis de hoy en Google. Se renueva cada madrugada." : "Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.";
+  return "Tu clave no tiene acceso a la IA de Google. Crea una nueva en aistudio.google.com/apikey y cámbiala en Ajustes.";
+}
 async function modelosGemini(clave, guardarEn) {
-  try { const g = JSON.parse(localStorage.getItem(guardarEn) || "null"); if (g && Date.now() - g.t < 86400000 && g.lista && g.lista.length) return g.lista.concat(RESPALDO_GEMINI.filter((m) => !g.lista.includes(m))); } catch {}
+  const no = vetoGemini.leer(guardarEn, clave), junta = (l) => [...new Set(l.filter((m) => !geminiViejo(m)).concat(RESPALDO_GEMINI))].filter((m) => !no.includes(m));
+  try { const g = JSON.parse(localStorage.getItem(guardarEn) || "null"); if (g && Date.now() - g.t < 86400000 && g.lista && g.lista.length) return junta(g.lista); } catch {}
   let lista = [];
   try {
     const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", { headers: { "x-goog-api-key": clave }, signal: (()=>{ const k = new AbortController(); setTimeout(()=> k.abort(), 8000); return k.signal; })() });
     if (r.ok) {
       const j = await r.json();
-      const ver = (n) => { const m = n.match(/^gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
-      lista = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
-        .map((m) => String(m.name || "").replace(/^models\//, ""))
-        .filter((n) => /^gemini-[\d.]+-flash/.test(n) && !/(lite|image|tts|audio|live|embed|thinking|exp|8b|computer|robotics)/.test(n))
-        .sort((a, b) => ver(b) - ver(a) || (/preview/.test(a) - /preview/.test(b)) || a.length - b.length)
-        .slice(0, 4);
+      lista = ordenGemini((j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => String(m.name || "").replace(/^models\//, "")));
       if (lista.length) localStorage.setItem(guardarEn, JSON.stringify({ t: Date.now(), lista }));
     }
   } catch {}
-  return lista.concat(RESPALDO_GEMINI.filter((m) => !lista.includes(m)));
+  return junta(lista);
 }
 /* Cuando Google avisa que un modelo ya no está, suele nombrar el que lo reemplaza. */
-const modelosSugeridos = (msg) => [...String(msg).matchAll(/models\/(gemini-[\w.-]+?)(?=[\s,;)]|\.\s|\.?$)/g)].map((m) => m[1]);
+const modelosSugeridos = (msg) => [...String(msg).matchAll(/models\/(gemini-[\w.-]+?)(?=[\s,;)]|\.\s|\.?$)/g)].map((m) => m[1]).filter((m) => !geminiViejo(m));
 const modeloNoSirve = (status, msg) => status === 404 || status === 429 || status >= 500 ||
   /not found|not supported|no longer available|deprecated|retired|overloaded|quota/i.test(msg);
 
@@ -2558,10 +2578,11 @@ async function llamarGemini_(texto, foto, opts={json:true}){
   let disponibles;
   try{ disponibles = await modelosGemini(String(ajustes.clave||"").trim(), "fichasjp2_modelos"); }
   catch(e){ if(esErrorRed(e)){ avisoRed(); throw new Error(SIN_RED); } throw e; }
+  if(geminiViejo(ajustes.modelo||"")) ajustes.modelo = "";
   const cola = ajustes.modelo ? [ajustes.modelo].concat(disponibles.filter(m=>m!==ajustes.modelo)) : disponibles;
   const probados = new Set();
-  let ultimoError = "", ultimoEstado = 0, lentos = 0;
-  while(cola.length && probados.size < 7){
+  let ultimoError = "", lentos = 0, vuelta = 0, intentos = 0; const E = [], caidos = [];
+  while(cola.length && intentos++ < 14){
     const m = cola.shift();
     if(probados.has(m)) continue;
     probados.add(m);
@@ -2582,22 +2603,23 @@ async function llamarGemini_(texto, foto, opts={json:true}){
       if(ajustes.modelo !== m){ ajustes.modelo = m; LS.set("ajustes", ajustes); }
       return txt;
     }
-    clearTimeout(zz); let msg = ""; try{ msg = (await r.json()).error?.message || ""; }catch(e){}
+    clearTimeout(zz); let msg = "", dia = false; try{ const cu = await r.json(); msg = cu.error?.message || ""; dia = /PerDay/i.test(JSON.stringify(cu)); }catch(e){}
     if((r.status === 400 && /api key/i.test(msg)) || r.status === 401) throw new Error("La clave de Gemini no funcionó. Revisa que esté completa o crea una nueva, y cámbiala en Ajustes.");
     if(r.status === 403) throw new Error("La clave no tiene permiso. Crea una nueva en aistudio.google.com/apikey.");
-    ultimoError = msg || ("Error " + r.status); ultimoEstado = r.status;
+    ultimoError = msg || ("Error " + r.status);
     /* Modelo retirado, sin cupo gratis o caído: se prueba el siguiente. */
     if(modeloNoSirve(r.status, msg)){
       if(ajustes.modelo === m){ ajustes.modelo = ""; LS.set("ajustes", ajustes); }
       localStorage.removeItem("fichasjp2_modelos");
-      cola.unshift(...modelosSugeridos(msg).filter(x=>!probados.has(x)));
+      cola.unshift(...modelosSugeridos(msg).filter(x=>!probados.has(x))); E.push([r.status, dia]); if(r.status === 404) vetoGemini.sumar("fichasjp2_modelos", String(ajustes.clave||"").trim(), m); if(r.status >= 500) caidos.push(m);
+      /* Google saturado: se espera un poco y se prueba una vez más */
+      if(!cola.some(x=> !probados.has(x)) && caidos.length && !vuelta){ vuelta = 1; await espera(4000); caidos.slice(0, 2).forEach(x=>{ probados.delete(x); cola.push(x); }); }
       continue;
     }
     throw new Error(ultimoError);
   }
   if(lentos >= 2) throw new Error("Google está muy lento en este momento. Intenta de nuevo en unos minutos.");
-  if(ultimoEstado === 429) throw new Error("Se alcanzó el límite gratis por ahora. Espera un minuto y vuelve a intentar.");
-  throw new Error("No se pudo crear: Google no tiene un modelo disponible para esta clave en este momento. Intenta de nuevo más tarde. (" + ultimoError + ")");
+  throw new Error(motivoGemini(E));
 }
 
 /* ---------- Lectura y limpieza del JSON ---------- */
@@ -3988,9 +4010,9 @@ const limpiaClave = (t)=>{ t = String(t||""); const m = t.match(/AIza[\w-]{20,}|
 async function probarClave(k){
   const antes = {clave:ajustes.clave, modelo:ajustes.modelo}, guarda = ()=>{ LS.set("ajustes", ajustes); notaModo(); };
   if(/\s/.test(k) || k.length < 20) return "Eso no parece una clave. Empieza con AQ. o AIza y no lleva espacios.";
-  localStorage.removeItem("fichasjp2_modelos"); ajustes.clave = k; ajustes.modelo = ""; cargando(true, "Probando la clave…", "");
+  localStorage.removeItem("fichasjp2_modelos"); localStorage.removeItem("fichasjp2_modelos:no"); ajustes.clave = k; ajustes.modelo = ""; cargando(true, "Probando la clave…", "");
   try{ await llamarGemini('Responde solo este JSON: {"ok":true}'); guarda(); return ""; }
-  catch(e){ if(/límite gratis/.test(e.message)){ guarda(); return ""; } Object.assign(ajustes, antes); localStorage.removeItem("fichasjp2_modelos"); guarda(); return e.message; }
+  catch(e){ if(/límite gratis|saturado/.test(e.message)){ guarda(); return ""; } Object.assign(ajustes, antes); localStorage.removeItem("fichasjp2_modelos"); guarda(); return e.message; }
   finally{ cargando(false); }
 }
 /* Se abre donde la persona pidió algo con IA, sin mandarla a Ajustes */
@@ -9541,11 +9563,11 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.22.2"></script>
-<script src="clases.js?v=3.22.2"></script>
-<script src="fotos.js?v=3.22.2"></script>
-<script src="anual.js?v=3.22.2"></script>
-<script src="tarjetas.js?v=3.22.2"></script>
-<script src="ayuda.js?v=3.22.2"></script>
+<script src="laminas.js?v=3.22.3"></script>
+<script src="clases.js?v=3.22.3"></script>
+<script src="fotos.js?v=3.22.3"></script>
+<script src="anual.js?v=3.22.3"></script>
+<script src="tarjetas.js?v=3.22.3"></script>
+<script src="ayuda.js?v=3.22.3"></script>
 </body>
 </html>
