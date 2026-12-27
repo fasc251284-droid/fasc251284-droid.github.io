@@ -79,7 +79,7 @@ input.inp[type=range]{height:auto; min-height:0; border:0; padding:0}
 .nivel.on .chk{background:var(--azul); border-color:var(--azul)}
 .nivel .pt{font-size:13px; color:var(--azul-oscuro); letter-spacing:1px; flex:0 0 auto}
 .foto-box{border:2px dashed var(--line); border-radius:14px; padding:14px; text-align:center; color:var(--soft); margin-top:10px; background:var(--surface-2)}
-.foto-bt{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px} .foto-bt [hidden],#fotoUso[hidden]{display:none!important} #fotoUso{margin-top:14px} .foto-us{display:grid; gap:8px; margin-top:6px} .foto-us button{padding:11px 13px; border:1.5px solid var(--line); border-radius:14px; background:#fff; text-align:left; font:inherit; color:inherit} .foto-us button.on{border-color:var(--sec); background:var(--secl)} .foto-us b{display:block; font-size:15.5px} .foto-us small{font-size:13.5px; color:var(--soft); line-height:1.35}
+.foto-bt{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px} .foto-bt [hidden],#fotoUso[hidden],#docUso[hidden]{display:none!important} #fotoUso,#docUso{margin-top:14px} .foto-us{display:grid; gap:8px; margin-top:6px} .foto-us button{padding:11px 13px; border:1.5px solid var(--line); border-radius:14px; background:#fff; text-align:left; font:inherit; color:inherit} .foto-us button.on{border-color:var(--sec); background:var(--secl)} .foto-us b{display:block; font-size:15.5px} .foto-us small{font-size:13.5px; color:var(--soft); line-height:1.35}
 .rec{position:relative; margin:10px auto 0; width:max-content; max-width:100%; touch-action:none; user-select:none; overflow:hidden; border-radius:8px} .rec img{display:block; max-width:100%; max-height:56vh} .rec-c{position:absolute; box-sizing:border-box; border:2.5px solid #fff; box-shadow:0 0 0 2000px rgba(10,25,35,.55); cursor:move} .rec-c i{position:absolute; width:44px; height:44px; background:radial-gradient(circle,#ffc83d 0 11px,#132430 11px 13px,transparent 13.5px)} .rec-c [data-e=nw]{left:-22px; top:-22px} .rec-c [data-e=ne]{right:-22px; top:-22px} .rec-c [data-e=sw]{left:-22px; bottom:-22px} .rec-c [data-e=se]{right:-22px; bottom:-22px}
 .foto-box img{max-width:100%; max-height:240px; border-radius:10px; display:block; margin:0 auto 8px}
 .btn{border:0; border-radius:14px; padding:13px 16px; font-weight:700; font-size:16px; min-height:50px; display:inline-flex; align-items:center; justify-content:center; gap:8px}
@@ -1181,7 +1181,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.23.5">
+<link rel="stylesheet" href="tema.css?v=3.24.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1243,13 +1243,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
           <div class="foto-bt"><button class="btn sec" id="btnFoto">Elegir o sacar foto</button><button class="btn sec" id="btnRecorte" type="button" hidden>Recortar</button></div>
         </div>
         <div id="fotoUso" hidden><b class="pide-et">¿Qué hago con la foto?</b>
-          <div class="foto-us"><button type="button" data-u="img" class="on"><b>Sacar preguntas de la imagen</b><small>La imagen va impresa y las preguntas se responden mirándola</small></button><button type="button" data-u="ficha"><b>Renovar una ficha antigua</b><small>Leo la foto y la convierto en una ficha nueva</small></button></div></div>
+          <div class="foto-us"><button type="button" data-u="img" class="on"><b>Sacar preguntas de la imagen</b><small>La imagen va impresa y las preguntas se responden mirándola</small></button><button type="button" data-u="ficha"><b>Renovar una ficha antigua</b><small>Leo la foto y la convierto en una ficha nueva</small></button><button type="button" data-u="mant"><b>Mantener mis preguntas</b><small>Las copio tal cual y solo cambia el formato</small></button></div></div>
         <input type="file" id="inpFoto" accept="image/*" hidden>
       </div>
       <div id="docZona" style="display:none">
         <div class="foto-box">
           <b class="doc-nom" id="docNom"></b>
-          <div id="docTxt">Sube una prueba, guía, texto o planificación y creo material nuevo a partir de ella.</div>
+          <div id="docTxt">Sube una prueba, guía, texto o planificación.</div>
           <div style="margin-top:10px"><button class="btn sec" id="btnDoc" type="button">Elegir archivo</button></div>
         </div>
         <div id="docPags" style="display:none">
@@ -1259,6 +1259,8 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
           </div>
           <button class="btn sec full" id="docLeer" type="button">Leer estas páginas</button>
         </div>
+        <div id="docUso" hidden><b class="pide-et">¿Qué hago con el documento?</b>
+          <div class="foto-us"><button type="button" data-u="nuevo" class="on"><b>Crear material nuevo</b><small>Lo uso como base y redacto otras preguntas</small></button><button type="button" data-u="mant"><b>Mantener mis preguntas</b><small>Las copio tal cual y solo cambia el formato, por ejemplo a SIMCE</small></button></div></div>
         <p class="nota doc-nota">Se usa el texto, no las imágenes. No subas archivos con nombres o datos de tus estudiantes.</p>
         <input type="file" id="inpDoc" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
       </div>
@@ -1326,7 +1328,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
     <div class="letra-fila"><span>Letra</span><div class="seg" id="segLetra"><button data-k="1">Normal</button><button data-k="1.15">Grande</button><button data-k="1.3">Muy grande</button></div></div>
     <button type="button" class="btn sec full" id="btnPartes" style="margin-bottom:10px"></button>
     <div id="deshZona"></div>
-    <div id="revZona"></div>
+    <div id="mantZona"></div><div id="revZona"></div>
     <div class="hoja-marco" id="marco"><div id="medida" style="overflow:hidden"><div class="hoja-escala" id="escala"></div></div></div>
   </section>
 
@@ -1552,13 +1554,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.23.5"></script>
-<script src="omr.js?v=3.23.5"></script>
-<script src="simcemat.js?v=3.23.5"></script>
-<script src="imagenes.js?v=3.23.5"></script>
+<script src="caligrafia.js?v=3.24.0"></script>
+<script src="omr.js?v=3.24.0"></script>
+<script src="simcemat.js?v=3.24.0"></script>
+<script src="imagenes.js?v=3.24.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.23.5";
+const VERSION_APP = "3.24.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1826,7 +1828,7 @@ function pintarTema(){
   const matOk = (planMat({asig:$("#selAsig").value, curso:$("#selCurso").value, plantilla:st.plantilla, origen:st.origen, simce:!!st.simce, tipos:CON_TIPOS.includes(st.plantilla) ? st.tipos : [], oas:[], tema:""})||{}).solo;
   $("#temaEt").innerHTML = "¿Qué necesitas?" + (con || matOk || st.origen !== "cero" ? ` <small class="opc">(opcional)</small>` : "");
   const a = $("#selAsig").value, ef = a === "Educación Física y Salud", o = $("#txtObjetivo");
-  t.placeholder = st.origen === "doc" ? "Qué quieres hacer con el documento. Ej: una prueba con los contenidos de la segunda parte." : st.origen === "foto" ? "Qué quieres que pregunte, cambie o mejore. Ej: hazla más entretenida y agrega una sopa de letras." : con ? "Ej: relacionarlo con la vida en el campo, textos cortos." : "Escríbelo como lo dirías. Ej: " + (ef ? "guía de hábitos saludables para 5°, con 10 preguntas" : ({"Lenguaje y Comunicación":"comprensión lectora sobre una noticia para 4°, con 8 preguntas","Matemática":"prueba de fracciones para 4°, con 20 preguntas y dibujos"}[a] || "guía del ciclo del agua para 5°, con verdadero o falso")) + ".";
+  t.placeholder = quiereMant() ? "Si quieres cambiar algo, escríbelo. Ej: solo las primeras 10 preguntas." : st.origen === "doc" ? "Qué quieres hacer con el documento. Ej: una prueba con los contenidos de la segunda parte." : st.origen === "foto" ? "Qué quieres que pregunte, cambie o mejore. Ej: hazla más entretenida y agrega una sopa de letras." : con ? "Ej: relacionarlo con la vida en el campo, textos cortos." : "Escríbelo como lo dirías. Ej: " + (ef ? "guía de hábitos saludables para 5°, con 10 preguntas" : ({"Lenguaje y Comunicación":"comprensión lectora sobre una noticia para 4°, con 8 preguntas","Matemática":"prueba de fracciones para 4°, con 20 preguntas y dibujos"}[a] || "guía del ciclo del agua para 5°, con verdadero o falso")) + ".";
   if(!con && matOk) t.placeholder = "Ej: geometría, o fracciones con problemas de compras. Si lo dejas vacío, la prueba incluye todos los ejes."; pintarPide();
   if(o) o.placeholder = "Ej: " + (EJ_OBJ[a] || EJ_OBJ["Lenguaje y Comunicación"]);
 }
@@ -2145,7 +2147,7 @@ $("#segOrigen").addEventListener("click", e=>{
 });
 $("#btnFoto").onclick = () => $("#inpFoto").click();
 st.fotoUso = "img";
-$("#fotoUso").addEventListener("click", e=>{ const b = e.target.closest("[data-u]"); if(!b) return; st.fotoUso = b.dataset.u; $$("#fotoUso [data-u]").forEach(x=> x.classList.toggle("on", x === b)); });
+$("#fotoUso").addEventListener("click", e=>{ const b = e.target.closest("[data-u]"); if(!b) return; st.fotoUso = b.dataset.u; $$("#fotoUso [data-u]").forEach(x=> x.classList.toggle("on", x === b)); pintarTema(); });
 function verFotoIni(){ $("#fotoPrev").innerHTML = `<img src="data:${st.foto.mime};base64,${st.foto.data}" alt="">`; $("#fotoTxt").textContent = "Foto lista ✓"; $("#btnFoto").textContent = "Cambiar foto"; $("#btnRecorte").hidden = false; $("#fotoUso").hidden = false; }
 const fotoImg = async (f)=>{ const im = new Image(); im.src = `data:${f.mime};base64,${f.data}`; await im.decode(); return im; };
 function trozoFoto(im, x, y, w, h){ const c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h); c.getContext("2d").drawImage(im, x, y, w, h, 0, 0, c.width, c.height); return {mime:"image/jpeg", data:c.toDataURL("image/jpeg", .88).split(",")[1]}; }
@@ -2166,6 +2168,8 @@ $("#inpFoto").onchange = async (e)=>{
   e.target.value = "";
 };
 /* Partir desde un PDF o Word: el texto se saca en el mismo equipo. Las páginas escaneadas, que no traen texto, las transcribe la IA */
+/* El profesor pidió conservar sus propias preguntas */
+const quiereMant = ()=> (st.origen === "doc" && st.docUso === "mant" && !!(st.doc && st.doc.texto)) || (st.origen === "foto" && st.fotoUso === "mant" && !!st.foto);
 const DOC_MAX = 24000, DOC_ESC = 6; // letras que caben en la instrucción y páginas escaneadas por vez
 const limpiarDoc = (t)=> String(t||"").replace(/[\u0000-\u0008\u000b-\u001f\u00ad]/g, "").replace(/[ \t\u00a0]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
 $("#btnDoc").onclick = ()=> $("#inpDoc").click();
@@ -2227,7 +2231,7 @@ function pintarDoc(){
   const D = st.doc; if(!D) return; const rango = D.pdf && (D.desde === D.hasta ? `la página ${D.desde}` : `las páginas ${D.desde} a ${D.hasta}`);
   $("#docNom").textContent = D.nom;
   $("#docTxt").textContent = !D.texto ? "Falta leer el documento." : !D.pdf ? (D.corte ? "Listo ✓ Es largo: usaré la primera parte." : "Documento listo ✓") : `Listo ✓ Usaré ${D.n === 1 ? "la página" : `${rango} de ${D.n}`}.${D.corte ? " Es lo que cabe por vez: puedes elegir otras." : ""}`;
-  $("#btnDoc").textContent = "Cambiar archivo";
+  $("#btnDoc").textContent = "Cambiar archivo"; $("#docUso").hidden = !D.texto;
   $("#docPags").style.display = D.pdf && (D.n > 1 || !D.texto) ? "block" : "none"; if(D.pdf){ $("#docDesde").value = D.desde; $("#docHasta").value = D.hasta; }
 }
 /* Texto de un Word en orden: párrafos y tablas con las celdas separadas por | */
@@ -2361,7 +2365,7 @@ const largoTxt = (s)=> s.tipo === "texto" ? String(s.contenido||"").trim().split
 /* La guía siempre tiene Inicio, Desarrollo y Cierre: ordena lo que llegó y completa lo que falte, sin gastar otra consulta */
 const ES_INI = /^\W*(\d\W*)?inicio\b/i, ES_DES = /^\W*(\d\W*)?desarrollo\b/i, ES_CIE = /^\W*(\d\W*)?cierre\b/i;
 function asegurarMomentos(data, cfg){
-  if(cfg.plantilla !== "guia") return data;
+  if(cfg.plantilla !== "guia" || cfg.mant) return data;
   data.niveles.forEach(nv=>{
     let L = nv.secciones; if(!L.length) return; const pon = (s, m)=>{ s.titulo = m + ": " + (String(s.titulo||"").trim() || (m === "Inicio" ? "¿Qué sabes del tema?" : m === "Cierre" ? "Lo que aprendí" : tituloPorTipo(s.tipo))); };
     if(!L.some(s=> ES_INI.test(s.titulo))){ const a = L[0], k = L.findIndex(s=> s.tipo === "texto");
@@ -2379,7 +2383,7 @@ function asegurarMomentos(data, cfg){
 }
 /* Asegura el texto: si viene más abajo, sube; si no vino, se pide aparte a partir de las preguntas ya creadas */
 async function asegurarApoyo(data, cfg){
-  if(cfg.imgEn || !CON_APOYO.includes(cfg.plantilla)) return data;
+  if(cfg.imgEn || cfg.mant || !CON_APOYO.includes(cfg.plantilla)) return data;
   const guia = cfg.plantilla === "guia", lugar = (nv)=>{ if(!guia) return 0; let k = 0; while(k < nv.secciones.length && /^\W*(\d\W*)?inicio/i.test(nv.secciones[k].titulo||"")) k++; return k; };
   const faltan = data.niveles.filter(nv=>{ const k = lugar(nv), i = nv.secciones.findIndex((s, n)=> n >= k && largoTxt(s) >= 25); if(i > k) nv.secciones.splice(k, 0, nv.secciones.splice(i, 1)[0]); return i < 0; });
   if(!faltan.length || !ajustes.clave) return data;
@@ -2397,6 +2401,7 @@ Responde SOLO con JSON: {"titulo":"título del texto","contenido":"párrafos sep
   return data;
 }
 function construirPrompt(cfg){
+  if(cfg.mant) return promptMantener(cfg);
   let pl = PLANTILLAS.find(p=>p.id===cfg.plantilla);
   const notaDiag = cfg.plantilla === "diagnostica" && cfg.oas && cfg.oas.length ? `\nIMPORTANTE (diagnóstico): los OA indicados son del curso anterior (${cfg.nivelOA ? cfg.nivelOA + "° básico" : "año anterior"}), los imprescindibles para empezar ${cfg.curso}. ${cfg.oas.some(o=> o.motivo) ? "Motivo de cada uno: " + cfg.oas.filter(o=> o.motivo).map(o=> o.c + " (" + o.motivo + ")").join("; ") + ". Da más peso a los que tuvieron logro bajo." : ""} Usa esos códigos en "oa".` : "";
   if(cfg.plantilla === "ficha" && (cfg.proposito === "repaso" || cfg.proposito === "tarea")) pl = PLANTILLAS.find(p=> p.id === cfg.proposito);
@@ -2686,7 +2691,7 @@ function opcionesDe(v){
   let o = (Array.isArray(v) ? v : v && typeof v === "object" ? Object.keys(v).sort().map(k=> v[k]) : []).map(x=> x && typeof x === "object" ? String(x.texto ?? x.text ?? x.opcion ?? x.alternativa ?? "") : String(x ?? "")).map(x=> x.trim());
   if(o.length > 1 && o.every((x, i)=> new RegExp("^\\(?" + "abcde"[i] + "\\s*[).:\\-]\\s", "i").test(x))) o = o.map(sinLetraOp); // la hoja ya pone la letra
   return o; }
-const extrasItem = (it)=> Object.assign({}, it.oa ? {oa:String(it.oa)} : {}, it.cog ? {cog:String(it.cog)} : {}, Array.isArray(it.errores) ? {errores:it.errores.map(x=> String(x||""))} : {}, it.pauta3 ? {pauta3:String(it.pauta3)} : {}, figSVG(it.fig) ? {fig:it.fig} : {}, Array.isArray(it.figOps) && it.figOps.length > 1 && it.figOps.every(figSVG) ? {figOps:it.figOps} : {}, it.gen ? {gen:String(it.gen)} : {}, it.eje ? {eje:String(it.eje)} : {});
+const extrasItem = (it)=> Object.assign({}, it.falta_img || it.fi ? {fi:true} : {}, it.oa ? {oa:String(it.oa)} : {}, it.cog ? {cog:String(it.cog)} : {}, Array.isArray(it.errores) ? {errores:it.errores.map(x=> String(x||""))} : {}, it.pauta3 ? {pauta3:String(it.pauta3)} : {}, figSVG(it.fig) ? {fig:it.fig} : {}, Array.isArray(it.figOps) && it.figOps.length > 1 && it.figOps.every(figSVG) ? {figOps:it.figOps} : {}, it.gen ? {gen:String(it.gen)} : {}, it.eje ? {eje:String(it.eje)} : {});
 function normalizar(d, nivelesPedidos){
   if(Array.isArray(d)) d = d.some(x=> x && x.secciones) ? {niveles:d} : {secciones:d};
   const out = {titulo: String(d.titulo||"Ficha de trabajo"), objetivo: String(d.objetivo||""), oa: String(d.oa||""), niveles: []};
@@ -2716,7 +2721,7 @@ function normSec(s){
   if(!["texto","seleccion","vf","completar","unir","ordenar","abierta","sopa","tabla","dibujo"].includes(tipo)){ const h = TIPO_SEC.find(([r])=> r.test(tipo)); tipo = h ? h[1] : "";
     if(!tipo || (tipo === "abierta" && (p0.opciones || p0.afirmacion))) tipo = p0.opciones ? "seleccion" : p0.afirmacion ? "vf" : its.length ? "abierta" : s.contenido || s.texto ? "texto" : ""; if(!tipo) return null; }
   const base = {tipo, titulo:String(s.titulo||""), consigna:String(s.consigna||s.instruccion||"").replace(/\s*\n+\s*/g, " ").trim()};
-  if(s.puntaje != null && !isNaN(+s.puntaje)) base.puntaje = +s.puntaje;
+  if(s.puntaje != null && !isNaN(+s.puntaje)) base.puntaje = +s.puntaje; if(tipo === "texto" && (s.falta_img || s.fi)) base.fi = true;
   const mas = (o, it)=> Object.assign(o, it.ind ? {ind:String(it.ind)} : {}, it.hab ? {hab:String(it.hab)} : {}, extrasItem(it)), con = (L, k, v)=> L.length ? Object.assign(base, {[k]:L}, v) : null; // sin contenido no se muestra
   switch(tipo){
     case "texto": { const g_ = s.fig && figSVG(s.fig); if(g_){ const pl = SIMAT.esTexto(s.fig) ? SIMAT.texto(s.fig) : "", ya = String(typeof s.contenido === "string" ? s.contenido : "").trim(), solo = !!pl || !ya || !!s.soloFig; return Object.assign(base, {fig:s.fig, contenido: pl || (s.soloFig || !solo ? ya : "") || g_.desc}, solo ? {soloFig:true} : {}); } const c = s.contenido || s.texto || s.parrafos || "", t = Array.isArray(c) ? c.map(x=> x && typeof x === "object" ? tx(x.texto, x.contenido) : String(x)).join("\n") : String(c); return t.trim() ? Object.assign(base, {contenido:t}) : null; }
@@ -3011,7 +3016,7 @@ function pintarHoja(){
   $("#escala").innerHTML = st.tab === "pauta" ? pautaHTML() : st.tab === "ticket" ? ticketHTML() : hojaHTML(st.tab);
   $$("#escala .ed").forEach(e=> e.contentEditable = document.body.classList.contains("editando") ? "true" : "false");
   ajustarEscala();
-  pintarRevision(); pintarDeshacer();
+  pintarMant(); pintarRevision(); pintarDeshacer();
   $("#topTit").textContent = st.ficha.data.titulo;
   $("#topSub").textContent = st.ficha.cfg.asig + " · " + st.ficha.cfg.curso;
   const f_ = st.ficha; prepFicha(f_).then(n=>{ if(n && st.ficha === f_ && !document.body.classList.contains("editando")) pintarHoja(); }).catch(()=>{});
@@ -3260,8 +3265,10 @@ $("#btnCrear").onclick = async ()=>{
   if(cfg.origen === "foto" && !st.foto){ toast("Primero elige la foto"); return; }
   if(cfg.origen === "foto" && st.fotoUso === "img"){ const id = "im" + uid(), d = `data:${st.foto.mime};base64,${st.foto.data}`, im = new Image(); im.src = d; try{ await im.decode(); await fotoGuardar(id, d); }catch(e){ toast("No pude guardar la imagen en este equipo. Intenta con otra."); return; } SIMAT.fotos.set(id, d); cfg.imgEn = true; cfg.img = {id, w:im.naturalWidth, h:im.naturalHeight}; }
   if(cfg.origen === "doc"){ if(!st.doc || !st.doc.texto){ toast(st.doc ? "Primero toca «Leer estas páginas»" : "Primero elige el PDF o Word"); return; } cfg._doc = st.doc.texto; }
+  if(quiereMant()){ if(!MANT_PL.includes(cfg.plantilla)){ toast("Para mantener tus preguntas elige Prueba, Ensayo SIMCE, Guía, Ficha o Comprensión lectora", 4500); return; }
+    Object.assign(cfg, {mant:true, niveles:["esperado"], tipos:[], conTicket:false}); }
   if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length && !(planMat(cfg)||{}).solo){ toast("Escribe qué necesitas o elige un OA del programa"); $("#txtTema").focus(); return; }
-  PIDE.mano = false; LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:cfg.niveles, tipos:st.tipos, simce:!!st.simce}); st.focoHab = "";
+  PIDE.mano = false; LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:st.niveles.slice(), tipos:st.tipos, simce:!!st.simce}); st.focoHab = "";
   await crearFicha(cfg);
 };
 /* volver: a qué pantalla regresa la flecha cuando se creó desde fuera de Crear */
@@ -3272,14 +3279,15 @@ async function crearFicha(cfg, volver){
     if(nv){ cfg._acts = nv.oas.filter(o=> o.k === "actitud").map(o=> o.t); cfg._habs = nv.oas.filter(o=> o.k === "habilidad").map(o=>({c:o.c, e:o.e, t:o.t}));
       if(!cfg.oas.length){ cfg._lista = nv.oas.filter(o=> o.k === "conocimiento").map(o=>({c:o.c, t:o.t, i:(o.i||[]).slice(0, 8)})); cfg.oaLista = true; } } }catch(e){}
   /* El servidor acepta 60.000 letras por pedido: si el programa del curso es muy extenso, se acorta el documento y no la instrucción */
+  if(cfg.mant && cfg._lista && construirPrompt(cfg).length > 57000) cfg._lista = cfg._lista.map(o=>({c:o.c, t:o.t})); if(cfg.mant && cfg._doc) cfg._ref = cfg._doc;
   if(cfg._doc){ const sobra = construirPrompt(cfg).length - 57000; if(sobra > 0){ cfg._doc = cfg._doc.slice(0, Math.max(4000, cfg._doc.length - sobra)); toast("El documento es largo: usé la primera parte. Si eliges los OA, cabe más.", 5000); } }
   const prompt = construirPrompt(cfg);
   const recibir = async (txt)=>{
-    const data = asegurarMomentos(normalizar(extraerJSON(txt), cfg.niveles), cfg); asegurarApoyo(data, cfg); // sin clave solo ordena
+    const ref = cfg._ref; delete cfg._ref; const data = asegurarMomentos(normalizar(extraerJSON(txt), cfg.niveles), cfg); asegurarApoyo(data, cfg); // sin clave solo ordena
     if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
     completarPrueba(data, cfg);
     await integrarMat(data, cfg);
-    const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
+    const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref);
     st.ficha = f; guardarFicha(); abrirFicha(f); st.volverA = volver || "";
     toast("¡Ficha lista!");
   };
@@ -6235,7 +6243,7 @@ function completarPrueba(data, cfg){
   return data;
 }
 async function fichaDesdeRespuestas(cfg, textos){
-  let data, cortada = false;
+  let data, cortada = false; const ref = cfg._ref; delete cfg._ref;
   if(textos.length === 1) { data = normalizar(extraerJSON(textos[0], true), cfg.niveles); cortada = extraerJSON.cortada; }
   else {
     const res = textos.map((t, i)=>{ const nv = cfg.niveles[i]; const d = normalizar(extraerJSON(t, true), [nv]); cortada = cortada || extraerJSON.cortada; const v = d.niveles[0]; v.nivel = nv; return {d, v}; });
@@ -6245,7 +6253,7 @@ async function fichaDesdeRespuestas(cfg, textos){
   }
   if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
   await integrarMat(data, cfg); completarPrueba(data, cfg); asegurarMomentos(data, cfg); await asegurarApoyo(data, cfg);
-  const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data};
+  const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref);
   st.ficha = f; guardarFicha(); abrirFicha(f);
   const dudas = data.niveles.flatMap(n=> n.secciones).filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(x=> x.correcta < 0).length;
   toast(cortada ? "La respuesta de la IA llegó cortada: puede faltar el final. Revísala o créala de nuevo." : dudas ? `Ficha lista. En ${dudas === 1 ? "una pregunta" : dudas + " preguntas"} la IA no indicó la correcta: sale "?" en la pauta. Usa «Revisar respuestas».` : "¡Ficha lista!", cortada || dudas ? 7000 : 2400);
@@ -9597,11 +9605,12 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.23.5"></script>
-<script src="clases.js?v=3.23.5"></script>
-<script src="fotos.js?v=3.23.5"></script>
-<script src="anual.js?v=3.23.5"></script>
-<script src="tarjetas.js?v=3.23.5"></script>
-<script src="ayuda.js?v=3.23.5"></script>
+<script src="laminas.js?v=3.24.0"></script>
+<script src="clases.js?v=3.24.0"></script>
+<script src="fotos.js?v=3.24.0"></script>
+<script src="mantener.js?v=3.24.0"></script>
+<script src="anual.js?v=3.24.0"></script>
+<script src="tarjetas.js?v=3.24.0"></script>
+<script src="ayuda.js?v=3.24.0"></script>
 </body>
 </html>

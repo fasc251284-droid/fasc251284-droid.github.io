@@ -358,3 +358,16 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
   #cOpc.card{column-gap:20px} #cOpc:has(> #tiposZona){display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start} #cOpc > h2, #cOpc > #tiposZona{grid-column:1 / -1} #cOpc > div + div{margin-top:0!important} #cOpc > #tiposZona{margin-top:14px!important} #cOpc .tipos{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 @media (min-width:1000px) and (max-width:1240px){ #v-ajustes .cursos{display:grid!important; grid-template-columns:repeat(8,minmax(0,1fr))!important; gap:4px!important} #v-ajustes .cursos button{width:100%!important; height:auto!important; min-width:0!important; padding:0!important; font-size:14px!important} }
+/* Con foto o documento la primera tarjeta crece: a la derecha van curso y versiones, y debajo, de lado a lado, las plantillas y los detalles */
+@media (min-width:1000px){
+  #v-crear.on:not(:has(#segOrigen [data-v=cero].on)){grid-template-rows:auto 1fr auto auto auto auto}
+  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cNec{grid-area:1 / 1 / span 2}
+  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cCur{grid-area:1 / 2}
+  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cDif{grid-area:2 / 2!important}
+  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cPla{grid-area:3 / 1 / auto / -1}
+  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cOpc{grid-area:4 / 1 / auto / -1!important}
+  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #niveles > *{max-height:150px}
+  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cNec, #fotoZona:not([style*="none"]), #docZona:not([style*="none"]){display:flex!important; flex-direction:column}
+  #fotoZona:not([style*="none"]), #docZona:not([style*="none"]){flex:1} #fotoZona .foto-box, #docZona .foto-box{flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center} .foto-box .btn{width:auto}
+}
+@media (min-width:1240px){ #v-crear:not(:has(#segOrigen [data-v=cero].on)) #plantillas{grid-template-columns:repeat(5,minmax(0,1fr))!important} }
