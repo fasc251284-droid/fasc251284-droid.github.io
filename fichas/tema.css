@@ -327,7 +327,7 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 #tjCa{display:grid; grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:8px} .tj-ver{text-align:center} #tjV{display:grid; place-items:center; min-height:200px} #tjV canvas{max-width:100%; height:auto; filter:drop-shadow(0 6px 14px rgba(10,40,60,.25))} #tjP{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:12px; min-height:44px}
 .tj-l{display:grid; gap:10px} .tj-f{display:grid; grid-template-columns:56px minmax(0,1fr); gap:8px; align-items:center} .tj-l .tj-f{grid-template-columns:56px minmax(0,1fr) 44px} .tj-i{width:56px; height:56px; padding:4px; border:1.5px solid var(--line); border-radius:14px; background:#fff; display:grid; place-items:center} .tj-i img{width:100%; height:100%; object-fit:contain} .tj-f .inp{margin:0} .tj-ia{margin-top:12px}
 @media (max-width:350px){ .tj-g.cuatro button{font-size:11px} .tj-g button{font-size:12.5px} }
-@media (min-width:900px){ .tj-g.tres{grid-template-columns:repeat(6,minmax(0,1fr))} .tj-g.cuatro{grid-template-columns:repeat(8,minmax(0,1fr))} .tj-l{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 20px} }
+@media (min-width:900px){ .tj-g.tres{grid-template-columns:repeat(9,minmax(0,1fr))} .tj-g.cuatro{grid-template-columns:repeat(8,minmax(0,1fr))} .tj-l{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 20px} }
 
 /* Unidades y clases que se arrastran para cambiar el orden */
 .un-c summary:has(.asa){grid-template-columns:22px minmax(0,1fr) auto; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:pan-y} .un-c summary:has(.asa) span{grid-column:2 / -1}
@@ -378,3 +378,4 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 /* Ejemplos listos */
 .ej-modo{margin-bottom:12px} .ej-cam{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px} .ej-cam .ej-an{grid-column:1 / -1} #rdOut:has(#ejOri) #rdTxt{min-height:300px!important} .ej-sel select{background-color:var(--suave); border-color:color-mix(in oklab,var(--sec) 45%,#fff); font-weight:700}
 @media (min-width:1000px){ .ej-cam .ej-an{grid-column:auto} }
+.tj-et{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px} .tj-et .campo{margin-bottom:0} .tj-et .inp{padding-left:9px; padding-right:6px} @media (max-width:600px){ .tj-et{grid-template-columns:1fr} }
