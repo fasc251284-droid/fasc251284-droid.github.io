@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.27.0">
+<link rel="stylesheet" href="tema.css?v=3.27.1">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1553,13 +1553,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.27.0"></script>
-<script src="omr.js?v=3.27.0"></script>
-<script src="simcemat.js?v=3.27.0"></script>
-<script src="imagenes.js?v=3.27.0"></script>
+<script src="caligrafia.js?v=3.27.1"></script>
+<script src="omr.js?v=3.27.1"></script>
+<script src="simcemat.js?v=3.27.1"></script>
+<script src="imagenes.js?v=3.27.1"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.27.0";
+const VERSION_APP = "3.27.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -8568,7 +8568,7 @@ function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justific
 }
 /* Los instrumentos que completa el docente llevan otras formas de demostrar lo evaluado; los del estudiante, no */
 const esInsDoc = (r)=> !["auto","coev"].includes(r.tipo), formasIns = (r)=> Array.isArray(r.formas) ? r.formas : FORMAS_BASE(r.asig);
-const formasPDF = (r)=>{ const L = esInsDoc(r) && !r.forNo ? formasIns(r) : []; return L.length ? {unbreakable:true, margin:[0,10,0,0], fontSize:8.5, stack:[{text:TIT_FORMAS, bold:true, color:"#0f3a52", margin:[0,0,0,2]}, {ul:L.map(x=> ({text:sinEmoji(x), alignment:"justify"}))}]} : ""; };
+const formasPDF = (r)=>{ const L = esInsDoc(r) && r.forSi ? formasIns(r) : []; return L.length ? {unbreakable:true, margin:[0,10,0,0], fontSize:8.5, stack:[{text:TIT_FORMAS, bold:true, color:"#0f3a52", margin:[0,0,0,2]}, {ul:L.map(x=> ({text:sinEmoji(x), alignment:"justify"}))}]} : ""; };
 const maxIns = (r)=>{ const T = tipoIns(r); return r.crit.length * T.pts[0]; };
 HERR.rubrica = (c)=>{
   let r = null; // instrumento en edición
@@ -8668,7 +8668,7 @@ Agrega en el JSON raíz "formas": de 2 a 3 maneras distintas en que un estudiant
         ${T.niv.map((nv,k)=>`<label class="ru-niv n${k}"><small>${nv} · ${T.pts[k]} pts</small><textarea class="inp" data-d="${k}" rows="${r.tipo === "holistica" ? 4 : 2}">${esc(cr.d[k]||"")}</textarea></label>`).join("")}</div>`).join("")
         : `<div class="ins-items">${r.crit.map((cr,i)=>`<div class="ru-crit ins-it ${cr.a ? "es-act" : ""}" data-i="${i}">${cr.a ? `<em class="tag-act">Actitud</em>` : ""}<div class="ru-cab"><span>${i+1}</span><textarea class="inp" data-n rows="${Math.max(2, Math.ceil(cr.n.length / 24))}">${esc(cr.n)}</textarea><button class="btn-ico" data-q aria-label="Quitar ítem">✕</button></div></div>`).join("")}</div>`}
       ${r.tipo === "holistica" ? "" : `<div class="fila2"><button class="btn sec" id="reMas">＋ ${T.desc ? "Criterio" : "Ítem"}</button><button class="btn sec" id="reMasA">＋ Actitud</button></div>`}
-      ${esInsDoc(r) ? `<details class="ins-act" id="reFor"><summary>${TIT_FORMAS}</summary><p class="nota" style="margin:4px 0 8px">Para que cada estudiante muestre lo que sabe con la misma exigencia. Una por línea.</p><textarea class="inp" id="reFoT" rows="6">${esc(formasIns(r).join("\n"))}</textarea><label class="oa-ind ${r.forNo ? "" : "on"}" style="margin-top:8px"><input type="checkbox" id="reFoP" ${r.forNo ? "" : "checked"}><span>Imprimirlas al final del instrumento</span></label></details>` : ""}
+      ${esInsDoc(r) ? `<details class="ins-act" id="reFor"><summary>${TIT_FORMAS}</summary><p class="nota" style="margin:4px 0 8px">Para que cada estudiante muestre lo que sabe con la misma exigencia. Una por línea.</p><textarea class="inp" id="reFoT" rows="6">${esc(formasIns(r).join("\n"))}</textarea><label class="oa-ind ${r.forSi ? "on" : ""}" style="margin-top:8px"><input type="checkbox" id="reFoP" ${r.forSi ? "checked" : ""}><span>Imprimirlas al final del instrumento</span></label></details>` : ""}
       <div class="fila2" style="margin-top:10px"><button class="btn pri" id="rePdf">🖨️ ${r.tipo === "auto" || r.tipo === "coev" ? "Para los estudiantes" : "Instrumento"}</button><button class="btn pri" id="reLista">🖨️ Con la nómina</button></div>
       <p class="nota">«Con la nómina» trae a tus estudiantes con una columna por ${T.desc ? "criterio" : "ítem"} para registrar.</p>
       ${paraEvalEF(r) ? `<button class="btn sec full" id="reEF">📤 ${r.efT ? "Enviar de nuevo a Evaluaciones EF" : "Enviar a Evaluaciones EF"}</button><div id="reEFcaja">${r.efT ? avisoEF(r) : `<p class="nota" style="margin-bottom:0">Para evaluar al ${esc(r.curso)} en esa app, con nota automática.</p>`}</div>` : ""}</div>`;
@@ -8714,7 +8714,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
       const q = div.querySelector("[data-q]"); if(q) q.onclick = ()=>{ if(r.crit.length <= 1) return; r.crit.splice(+div.dataset.i, 1); guardar(); editor(); }; });
     if($("#reMas")) $("#reMas").onclick = ()=>{ const k = r.crit.findIndex(x=> x.a); r.crit.splice(k < 0 ? r.crit.length : k, 0, {n: T.desc ? "Nuevo criterio" : "Nueva conducta observable", d: T.desc ? ["","","",""] : []}); guardar(); editor(); };
     if($("#reMasA")) $("#reMasA").onclick = ()=>{ r.crit.push({n: T.desc ? "Nueva actitud" : "Nueva conducta actitudinal observable", a:true, d: T.desc ? ["","","",""] : []}); guardar(); editor(); };
-    if($("#reFoT")){ $("#reFoT").oninput = e=>{ r.formas = e.target.value.split("\n").map(x=> x.trim()).filter(Boolean); guardar(); }; $("#reFoP").onchange = e=>{ r.forNo = !e.target.checked; e.target.closest("label").classList.toggle("on", e.target.checked); guardar(); }; }
+    if($("#reFoT")){ $("#reFoT").oninput = e=>{ r.formas = e.target.value.split("\n").map(x=> x.trim()).filter(Boolean); guardar(); }; $("#reFoP").onchange = e=>{ r.forSi = e.target.checked; e.target.closest("label").classList.toggle("on", e.target.checked); guardar(); }; }
     $("#rePdf").onclick = async ()=>{
       const NAVY = "#0f3a52", colN = ["#e5f4ec","#eef6e2","#fdf3dc","#fbe9e7"], cab = await cabPDF(r.asig, r.curso);
       const titulo = {stack:[{text:T.nom, fontSize:9.5, bold:true, color:T.c, alignment:"center"}, {text:titIns(r), fontSize:16, bold:true, color:T.c, alignment:"center"}], margin:[0,0,0,8]};
@@ -9666,14 +9666,14 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.27.0"></script>
-<script src="clases.js?v=3.27.0"></script>
-<script src="fotos.js?v=3.27.0"></script>
-<script src="ejemplos.js?v=3.27.0"></script>
-<script src="mantener.js?v=3.27.0"></script>
-<script src="accesible.js?v=3.27.0"></script>
-<script src="anual.js?v=3.27.0"></script>
-<script src="tarjetas.js?v=3.27.0"></script>
-<script src="ayuda.js?v=3.27.0"></script>
+<script src="laminas.js?v=3.27.1"></script>
+<script src="clases.js?v=3.27.1"></script>
+<script src="fotos.js?v=3.27.1"></script>
+<script src="ejemplos.js?v=3.27.1"></script>
+<script src="mantener.js?v=3.27.1"></script>
+<script src="accesible.js?v=3.27.1"></script>
+<script src="anual.js?v=3.27.1"></script>
+<script src="tarjetas.js?v=3.27.1"></script>
+<script src="ayuda.js?v=3.27.1"></script>
 </body>
 </html>
