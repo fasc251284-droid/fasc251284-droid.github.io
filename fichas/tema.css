@@ -375,3 +375,6 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 /* Hoja en el computador: los botones en una sola fila y los ajustes más bajos, para ver la hoja de inmediato */
 @media (min-width:1000px){ .barra-f,.barra-f.n4{grid-template-columns:repeat(auto-fit,minmax(0,1fr)); grid-auto-flow:column; grid-auto-columns:minmax(0,1fr)} .barra-f button{min-height:60px} .barra-f.n4 button{flex-direction:column; gap:4px} .barra-f{grid-template-columns:none!important}
   #v-ficha .pf-op{min-height:44px; padding:6px 14px} #v-ficha .pf-op span{display:flex; align-items:baseline; gap:10px; min-width:0} }
+/* Ejemplos listos */
+.ej-modo{margin-bottom:12px} .ej-cam{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px} .ej-cam .ej-an{grid-column:1 / -1} #rdOut:has(#ejOri) #rdTxt{min-height:300px!important} .ej-sel select{background-color:var(--suave); border-color:color-mix(in oklab,var(--sec) 45%,#fff); font-weight:700}
+@media (min-width:1000px){ .ej-cam .ej-an{grid-column:auto} }

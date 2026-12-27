@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.24.2">
+<link rel="stylesheet" href="tema.css?v=3.25.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1553,13 +1553,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.24.2"></script>
-<script src="omr.js?v=3.24.2"></script>
-<script src="simcemat.js?v=3.24.2"></script>
-<script src="imagenes.js?v=3.24.2"></script>
+<script src="caligrafia.js?v=3.25.0"></script>
+<script src="omr.js?v=3.25.0"></script>
+<script src="simcemat.js?v=3.25.0"></script>
+<script src="imagenes.js?v=3.25.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.24.2";
+const VERSION_APP = "3.25.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5463,16 +5463,21 @@ HERR.promedios = (c)=>{
    04 · DESPUÉS DE CLASES
    ===================================================================== */
 /* Redacción con IA: Gemini si hay clave; si no, se envía la instrucción a Claude */
+/* La hoja ya trae la línea de firma con el nombre: se quita el que viene al final del texto para que no salga dos veces */
+function sinFirmaTx(t){ const L = String(t||"").trim().split("\n"), n = planoTxt(nombreProf()), g = planoTxt(cargoProf()); if(!n) return L.join("\n");
+  while(L.length > 1){ const u = planoTxt(L[L.length - 1]); if(!u || u === n || u === g || u === (n + " " + g).trim()) L.pop(); else break; } return L.join("\n"); }
 function panelRedaccion(c, cfg){
   const pintar = ()=>{
-    const nom = nomina();
-    c.innerHTML = (cfg.conCurso ? cursosHTML() : "") + `<div class="card">${cfg.tit ? `<h2>${cfg.tit}</h2>` : ""}${cfg.campos(nom)}${cfg.foto ? `<button class="btn sec full" id="rdFoto" style="margin-top:4px">📷 Llenar desde una foto</button>` : ""}</div>
-      <button class="btn pri full" id="rdIr">✨ Redactar</button>
-      <div class="card" id="rdOut" style="display:none; margin-top:12px"><h2>Texto</h2><textarea class="inp" id="rdTxt" style="min-height:220px"></textarea>
-      <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button><button class="btn sec" id="rdOtra">↻ Otra versión</button></div>${cfg.pdf ? `<button class="btn oro full" id="rdPdf" style="margin-top:8px">🖨️ Ver e imprimir</button>` : ""}${cfg.doc ? `<div class="fila2" style="margin-top:8px"><button class="btn oro" id="rdWord">📄 Word</button><button class="btn oro" id="rdDocPdf">🖨️ PDF</button></div>` : ""}</div>`;
+    const nom = nomina(), ej = !!cfg.ej && modoEj(cfg.ej) === "ej";
+    c.innerHTML = (cfg.conCurso ? cursosHTML() : "") + (cfg.ej ? segEj(cfg.ej) : "") + `<div class="card">${cfg.tit ? `<h2>${cfg.tit}</h2>` : ""}${ej ? camposEj(cfg.ej, nom) : cfg.campos(nom)}${cfg.foto && !ej ? `<button class="btn sec full" id="rdFoto" style="margin-top:4px">📷 Llenar desde una foto</button>` : ""}</div>
+      ${ej ? "" : `<button class="btn pri full" id="rdIr">✨ Redactar</button>`}
+      <div class="card" id="rdOut" style="display:none; margin-top:12px"><h2>Texto</h2>${ej ? `<p class="nota" style="margin-top:0">${NOTA_EJ}</p>` : ""}<textarea class="inp" id="rdTxt" style="min-height:220px"></textarea>
+      <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button>${ej ? `<button class="btn sec" id="ejOri">↺ Original</button>` : `<button class="btn sec" id="rdOtra">↻ Otra versión</button>`}</div>${cfg.pdf ? `<button class="btn oro full" id="rdPdf" style="margin-top:8px">🖨️ Ver e imprimir</button>` : ""}${cfg.doc ? `<div class="fila2" style="margin-top:8px"><button class="btn oro" id="rdWord">📄 Word</button><button class="btn oro" id="rdDocPdf">🖨️ PDF</button></div>` : ""}</div>`;
     if(cfg.conCurso) activarCursos(pintar);
-    if(cfg.despues) cfg.despues();
-    if(cfg.foto) botonFoto("rdFoto", cfg.foto);
+    if(cfg.ej) activarSegEj(cfg.ej, pintar);
+    if(ej) activarEj(cfg.ej, pintar);
+    if(cfg.despues && !ej) cfg.despues();
+    if(cfg.foto && !ej) botonFoto("rdFoto", cfg.foto);
     const pedir = async ()=>{
       const p = cfg.prompt(); if(!p) return;
       if(ajustes.clave){
@@ -5487,14 +5492,15 @@ function panelRedaccion(c, cfg){
         toast(await copiar(txt) ? "Instrucción copiada: pégala en Claude y trae aquí la respuesta. Con la IA activada se redacta aquí mismo." : "No se pudo copiar", 5000);
       }
     };
-    $("#rdIr").onclick = pedir; $("#rdOtra").onclick = pedir;
-    $("#rdCop").onclick = async ()=> toast(await copiar($("#rdTxt").value) ? "Texto copiado ✓" : "No se pudo copiar");
+    if(!ej){ $("#rdIr").onclick = pedir; $("#rdOtra").onclick = pedir; }
+    $("#rdCop").onclick = async ()=> (!ej || listoEj($("#rdTxt").value)) && toast(await copiar($("#rdTxt").value) ? "Texto copiado ✓" : "No se pudo copiar");
     if(cfg.doc){ $("#rdWord").onclick = ()=>{ const d = cfg.doc(); documentoWord(d.titulo, d.asig, $("#rdTxt").value); };
       $("#rdDocPdf").onclick = ()=>{ const d = cfg.doc(); documentoPDF(d.titulo, d.asig, $("#rdTxt").value); }; }
     if(cfg.pdf) $("#rdPdf").onclick = async ()=>{
+      if(ej && !listoEj($("#rdTxt").value)) return;
       const d = cfg.pdf(), firma = nombreProf();
       await hacerPDF({content:[await cabPDF(ASIG_PROF(), nombreCurso(K.curso)), tituloPDF(d.titulo), d.sub ? {text:d.sub, fontSize:10.5, color:"#444", alignment:"center", margin:[0,-4,0,14]} : "",
-        ...textoConFirma($("#rdTxt").value, {fontSize:11.5, lineHeight:1.4, alignment:"justify"}, {stack:[{canvas:[{type:"line", x1:0, y1:0, x2:190, y2:0, lineWidth:0.8}]}, {text:firma, fontSize:10, margin:[0,4,0,0]}, {text:cargoProf(), fontSize:9, color:"#555"}], width:200, margin:[300,60,0,0]})]}, d.nombre || d.titulo);
+        ...textoConFirma(sinFirmaTx($("#rdTxt").value), {fontSize:11.5, lineHeight:1.4, alignment:"justify"}, {stack:[{canvas:[{type:"line", x1:0, y1:0, x2:190, y2:0, lineWidth:0.8}]}, {text:firma, fontSize:10, margin:[0,4,0,0]}, {text:cargoProf(), fontSize:9, color:"#555"}], width:200, margin:[300,60,0,0]})]}, d.nombre || d.titulo);
     };
   };
   if(cfg.conCurso && !Object.keys(K.rosters).length){ conectar().catch(()=>{}); }
@@ -5504,7 +5510,7 @@ const selAlumno = (nom)=> nom.length ? `<label class="campo"><span>Estudiante</s
   : `<label class="campo"><span>Estudiante</span><input class="inp" id="rdAl" placeholder="Nombre del estudiante"></label>`;
 const v_ = (id)=> ($("#"+id)?.value || "").trim();
 
-HERR.comunicacion = (c)=> panelRedaccion(c, {tit:"Nueva comunicación", archivo:"Instrucción comunicación", conCurso:true, foto:"rdMot",
+HERR.comunicacion = (c)=> panelRedaccion(c, {ej:"comunicacion", tit:"Nueva comunicación", archivo:"Instrucción comunicación", conCurso:true, foto:"rdMot",
   pdf:()=>({titulo:"Comunicación", sub:`${v_("rdPara")} · ${nombreCurso(K.curso)} · ${hoyTxt()}`, nombre:"Comunicación " + nombreCurso(K.curso)}),
   campos:()=>`<label class="campo"><span>Para</span><select class="inp" id="rdPara"><option>Apoderados del curso</option><option>Apoderado de un estudiante</option><option>Dirección / UTP</option><option>Colegas</option></select></label>
     <label class="campo"><span>¿Qué quieres comunicar?</span><textarea class="inp" id="rdMot" placeholder="Ej: El jueves 11 hay salida a la biblioteca municipal, traer cuaderno, agua y colación saludable. Salimos 9:00 y volvemos 12:30."></textarea></label>
@@ -5515,7 +5521,7 @@ Contenido a comunicar: ${m}
 Tono: ${v_("rdTono")}. Español de Chile, claro, respetuoso y sin errores. Incluye saludo, el mensaje ordenado (con fecha, hora, lugar o materiales si corresponde), una despedida y la firma "${[nombreProf(), cargoProf()].filter(Boolean).join(", ")}". Máximo 180 palabras. No inventes datos que no estén en el contenido.`; }});
 
 const MEDIDAS_F = ["Sin medida aún","Diálogo formativo con el estudiante","Acción de reparación del daño","Trabajo pedagógico o servicio formativo","Citación al apoderado","Derivación a Convivencia Escolar"];
-HERR.anotacion = (c)=> panelRedaccion(c, {tit:"Nueva anotación", archivo:"Instrucción anotación", conCurso:true, foto:"rdHecho",
+HERR.anotacion = (c)=> panelRedaccion(c, {ej:"anotacion", tit:"Nueva anotación", archivo:"Instrucción anotación", conCurso:true, foto:"rdHecho",
   campos:(nom)=> selAlumno(nom) + `<label class="campo"><span>Tipo</span><select class="inp" id="rdTipo" onchange="document.getElementById('rdConv').style.display = this.value === 'Negativa' ? 'block' : 'none'"><option>Positiva</option><option>Negativa</option><option>Observación</option></select></label>
     <label class="campo"><span>¿Qué pasó?</span><textarea class="inp" id="rdHecho" placeholder="Ej: ayudó a un compañero que se lesionó y avisó de inmediato al profesor."></textarea></label>
     <div id="rdConv" style="display:none"><label class="campo"><span>Medida formativa</span><select class="inp" id="rdMed">${MEDIDAS_F.map(m=>`<option>${m}</option>`).join("")}</select></label>
@@ -7003,15 +7009,18 @@ HERR.entrevistas = (c)=>{
     const al = nomina(), e = edit || {fecha:hoyISO(), motivo:"Rendimiento", al:"", apod:"", notas:"", acuerdos:"", acta:""};
     const mias = lista().filter(x=>x.curso === K.curso).sort((a,b)=> b.fecha.localeCompare(a.fecha));
     c.innerHTML = cursosHTML() + `<div class="card"><h2>${edit && edit.id ? "Editar entrevista" : "Nueva entrevista"}</h2>
+      ${selEj("enEj", EJ_ENT, "Ejemplo de entrevista")}
+      <label class="campo"><span>Estudiante</span>${al.length ? `<select class="inp" id="enAl"><option value="">— Elegir —</option>${al.map(n=>`<option ${n===e.al?"selected":""}>${esc(n)}</option>`).join("")}</select>` : `<input class="inp" id="enAl" value="${esc(e.al)}">`}</label>
+      <label class="campo"><span>Apoderado/a que asiste</span><input class="inp" id="enAp" value="${esc(e.apod)}" placeholder="Ej: María Soto, madre"></label>
       <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="enF" value="${e.fecha}"></label>
       <label class="campo"><span>Motivo</span><select class="inp" id="enM">${["Rendimiento","Conducta","Asistencia","Felicitación","Seguimiento","Otro"].map(m=>`<option ${m===e.motivo?"selected":""}>${m}</option>`).join("")}</select></label></div>
-      <label class="campo"><span>Estudiante</span>${al.length ? `<select class="inp" id="enAl"><option value="">— Elegir —</option>${al.map(n=>`<option ${n===e.al?"selected":""}>${esc(n)}</option>`).join("")}</select>` : `<input class="inp" id="enAl" value="${esc(e.al)}">`}</label>
-      <label class="campo"><span>Apoderado/a que asiste</span><input class="inp" id="enAp" value="${esc(e.apod)}" placeholder="Nombre y parentesco"></label>
-      <button class="btn sec full" id="enFoto" style="margin-bottom:10px">📷 Apuntes desde una foto</button>
+      <label class="campo"><span>Acta (puedes editarla)</span><textarea class="inp" id="enActa" style="min-height:240px" placeholder="Elige un ejemplo y aquí aparece el acta completa.">${esc(e.acta)}</textarea></label>
+      <p class="nota" style="margin:-2px 0 12px">Si usas un ejemplo, deja en el acta solo lo que de verdad se conversó y se acordó antes de firmar.</p>
+      <details class="aj-det" style="margin-bottom:12px"><summary>Redactar desde mis apuntes con IA</summary>
+      <button class="btn sec full" id="enFoto" style="margin:10px 0">📷 Apuntes desde una foto</button>
       <label class="campo"><span>Lo conversado (tus apuntes)</span><textarea class="inp" id="enN" placeholder="${EJ("Ej: le cuesta participar en juegos colectivos, en casa practica fútbol, la mamá comenta que está más motivado", "Ej: le cuesta terminar las tareas, en casa estudia con su hermana, la mamá comenta que está más motivado")}">${esc(e.notas)}</textarea></label>
       <label class="campo"><span>Acuerdos</span><textarea class="inp" id="enAc" style="min-height:70px" placeholder="Ej: traer buzo los martes y jueves; revisar avances en un mes">${esc(e.acuerdos)}</textarea></label>
-      <button class="btn sec full" id="enIA">✨ Redactar acta</button>
-      <label class="campo" style="margin-top:10px"><span>Acta (puedes editarla)</span><textarea class="inp" id="enActa" style="min-height:160px" placeholder="Aquí queda el texto formal de la entrevista.">${esc(e.acta)}</textarea></label>
+      <button class="btn sec full" id="enIA">✨ Redactar acta</button></details>
       <div class="fila2"><button class="btn sec" id="enLimpiar">${edit && edit.id ? "Cancelar" : "Limpiar"}</button><button class="btn pri" id="enG">Guardar</button></div></div>
       <div class="card"><h2>Entrevistas de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${diaSem(x.fecha)}</b>${fISO(x.fecha).slice(0,5)}</div><div class="cal-t" data-ed="${x.id}"><b>${esc(x.al || "Sin estudiante")}</b> · ${esc(x.motivo)}<br><small>${esc(x.apod)}</small></div><button class="btn-ico" data-pdf="${x.id}" aria-label="PDF">🖨️</button><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`).join("") : `<p class="nota">Aún no hay entrevistas registradas.</p>`}</div>`;
     activarCursos(()=>{ edit = null; pintar(); });
@@ -7031,8 +7040,16 @@ Formato: un párrafo "Desarrollo:" (objetivo, en tercera persona, sin juicios ni
       cargando(true, "Redactando el acta…", "");
       try{ $("#enActa").value = (await llamarGemini(p, null, {json:false, nombres:[d.al, d.apod]})).trim(); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
     };
+    /* El nombre del estudiante y del apoderado se cambian solos dentro del acta */
+    const V = {est:$("#enAl").value, apod:$("#enAp").value}, A = $("#enActa"); let base = "", hecha = "";
+    const ponActa = ()=>{ A.value = hecha = armarEj(base, V); };
+    $("#enEj").onchange = ev=>{ const x = EJ_ENT[ev.target.value]; if(!x) return; if(A.value.trim() && A.value !== hecha && !confirm("Se reemplazará el acta escrita. ¿Continuar?")){ ev.target.value = ""; return; }
+      base = `Desarrollo: ${x.d}\n\nAcuerdos:\n${x.a.map(t=> "- " + t).join("\n")}`; $("#enM").value = x.g; ponActa(); };
+    [["enAl","est"],["enAp","apod"]].forEach(([id, k])=>{ const el = $("#" + id);
+      el.addEventListener("input", ()=>{ if(base && A.value === hecha){ V[k] = el.value; ponActa(); } });
+      el.addEventListener("change", ()=>{ const antes = valEj(k, V); V[k] = el.value; if(base && A.value === hecha) ponActa(); else A.value = cambiarEj(A.value, antes, valEj(k, V)); }); });
     $("#enLimpiar").onclick = ()=>{ edit = null; pintar(); };
-    $("#enG").onclick = ()=>{ const d = leer(); if(!d.al && !d.notas){ toast("Elige el estudiante y escribe lo conversado"); return; }
+    $("#enG").onclick = ()=>{ const d = leer(); if(!d.al || (!d.notas && !d.acta)){ toast("Elige el estudiante y un ejemplo, o escribe lo conversado"); return; } if(!listoEj(d.acta)) return;
       d.curso = K.curso; d.t = Date.now();
       if(d.id){ const i = lista().findIndex(x=>x.id === d.id); if(i >= 0) lista()[i] = d; } else { d.id = "en" + uid(); lista().push(d); }
       guardarKit(); edit = null; toast("Entrevista guardada ✓"); pintar(); };
@@ -7045,7 +7062,7 @@ Formato: un párrafo "Desarrollo:" (objetivo, en tercera persona, sin juicios ni
       await hacerPDF({content:[await cabPDF(ASIG_PROF(), nombreCurso(x.curso)), tituloPDF("Registro de entrevista con apoderado/a"),
         {table:{widths:[110,"*"], body:[dato("Fecha", `${diaSem(x.fecha)} ${fISO(x.fecha)}`), dato("Estudiante", `${x.al} · ${nombreCurso(x.curso)}`), dato("Apoderado/a", x.apod), dato("Motivo", x.motivo), dato("Profesor", nombreProf())]},
           layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r,n,ci)=> ci===0 ? "#eef5fa" : null, paddingTop:()=>5, paddingBottom:()=>5}, fontSize:10.5, margin:[0,0,0,14]},
-        ...textoConFirma(x.acta || `Desarrollo: ${x.notas}\n\nAcuerdos: ${x.acuerdos}`, {fontSize:11, lineHeight:1.35}, {columns:[firma("Firma profesor/a"), firma("Firma apoderado/a")], margin:[0,60,0,0]})]}, `Entrevista ${x.al} ${fISO(x.fecha)}`);
+        ...textoConFirma(x.acta || `Desarrollo: ${x.notas}\n\nAcuerdos: ${x.acuerdos}`, {fontSize:11, lineHeight:1.35, alignment:"justify"}, {columns:[firma("Firma profesor/a"), firma("Firma apoderado/a")], margin:[0,60,0,0]})]}, `Entrevista ${x.al} ${fISO(x.fecha)}`);
     });
   };
   pintar();
@@ -7073,7 +7090,7 @@ const frasesInf = (asig, k)=> FRASES_INF.comun[k].concat((FRASES_INF[asig]||{})[
 const chipsHTML = (id, arr, on=[])=> `<div class="chips sel" id="${id}">${arr.map(t=>`<button type="button" class="${on.includes(t)?"on":""}">${esc(t)}</button>`).join("")}</div>`;
 const chipsSel = (id)=> $$("#" + id + " button.on").map(b=>b.textContent);
 const asigInf = ()=> v_("inAsig") || LS.get("inAsig", ASIG_PROF() === "Profesor/a jefe" ? JEFE_INF : ASIG_PROF());
-HERR.informe = (c)=> panelRedaccion(c, {tit:"Nuevo informe", archivo:"Instrucción informe al hogar", conCurso:true,
+HERR.informe = (c)=> panelRedaccion(c, {ej:"informe", tit:"Nuevo informe", archivo:"Instrucción informe al hogar", conCurso:true,
   campos:(nom)=>{ const a = LS.get("inAsig", ASIG_PROF() === "Profesor/a jefe" ? JEFE_INF : ASIG_PROF());
     return `<label class="campo"><span>Asignatura</span><select class="inp" id="inAsig">${ASIGNATURAS.concat(JEFE_INF).map(x=>`<option ${x===a?"selected":""}>${esc(x)}</option>`).join("")}</select></label>` +
     selAlumno(nom) + `<label class="campo"><span>Desempeño general</span><select class="inp" id="inDes"><option>Destacado</option><option selected>Adecuado</option><option>En desarrollo</option><option>Requiere apoyo</option></select></label>
@@ -7401,6 +7418,7 @@ HERR.accidente = (c)=>{
     const al = nomina(), e = edit || {fecha:hoyISO(), hora:new Date().toTimeString().slice(0,5), lugar:"Gimnasio", al:""};
     const mias = kitLista("accidentes").filter(x=>x.curso === K.curso).sort((a,b)=> b.fecha.localeCompare(a.fecha));
     c.innerHTML = cursosHTML() + `<div class="card"><h2>${edit && edit.id ? "Editar registro" : "Registrar accidente"}</h2>
+      ${selEj("acEj", EJ_ACC)}
       <label class="campo"><span>Estudiante</span>${selAl("acAl", al, e.al)}</label>
       <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acF" value="${e.fecha}"></label><label class="campo"><span>Hora</span><input class="inp" type="time" id="acH" value="${e.hora}"></label></div>
       <label class="campo"><span>Lugar</span><select class="inp" id="acL">${LUGARES.map(l=>`<option ${l===e.lugar?"selected":""}>${l}</option>`).join("")}</select></label>
@@ -7416,6 +7434,8 @@ HERR.accidente = (c)=>{
       <div class="card"><h2>Accidentes de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${diaSem(x.fecha)}</b>${fISO(x.fecha).slice(0,5)}</div><div class="cal-t" data-ed="${x.id}"><b>${esc(x.al)}</b> · ${esc(x.lugar)}<br><small>${esc((x.les||x.desc||"").slice(0,60))}</small></div><button class="btn-ico" data-wa="${x.id}" aria-label="Aviso">💬</button><button class="btn-ico" data-pdf="${x.id}" aria-label="PDF">🖨️</button></div>`).join("") : `<p class="nota">Sin accidentes registrados.</p>`}</div>`;
     activarCursos(()=>{ edit = null; pintar(); });
     const leer = ()=>({id:(edit && edit.id)||"", curso:K.curso, al:v_("acAl"), fecha:v_("acF"), hora:v_("acH"), lugar:v_("acL"), act:v_("acAct"), desc:v_("acDesc"), les:v_("acLes"), at:v_("acAt"), tes:v_("acTes"), der:v_("acDer"), av:v_("acAv")});
+    $("#acEj").onchange = ev=>{ const x = EJ_ACC[ev.target.value]; if(!x) return; if($("#acDesc").value.trim() && !EJ_ACC.some(y=> y.desc === $("#acDesc").value.trim()) && !confirm("Se reemplazará lo que escribiste. ¿Continuar?")){ ev.target.value = ""; return; }
+      [["acL","lugar"],["acAct","act"],["acDesc","desc"],["acLes","les"],["acAt","at"],["acDer","der"],["acAv","av"]].forEach(([id, k])=> $("#" + id).value = x[k]); toast("Corrige lo que no calce con lo que pasó", 3500); };
     $("#acIA").onclick = async ()=>{ const d = leer(); if(!d.desc){ toast("Describe qué pasó"); return; }
       if(!ajustes.clave){ pedirClave(); return; }
       cargando(true, "Redactando…", "");
@@ -7454,6 +7474,7 @@ HERR.autorizaciones = (c)=>{
     if(a) return pintarUna(a);
     const mias = kitLista("autorizaciones").filter(x=>x.curso === K.curso).sort((x,y)=> (y.fecha||"").localeCompare(x.fecha||""));
     c.innerHTML = cursosHTML() + `<div class="card"><h2>Nueva autorización</h2>
+      ${selEj("auEj", EJ_AUT)}
       <label class="campo"><span>Actividad</span><input class="inp" id="auA" placeholder="Ej: Campeonato comunal"></label>
       <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="auF" value="${sumarDias(hoyISO(), 7)}"></label><label class="campo"><span>Lugar</span><input class="inp" id="auL" placeholder="Ej: Estadio"></label></div>
       <div class="fila2"><label class="campo"><span>Salida</span><input class="inp" type="time" id="auS" value="09:00"></label><label class="campo"><span>Regreso</span><input class="inp" type="time" id="auR" value="13:00"></label></div>
@@ -7465,6 +7486,7 @@ HERR.autorizaciones = (c)=>{
         return `<button class="herr" data-a="${x.id}"><span class="mos" style="--c:#7a4fc0;--ct:#ece6f8">${ico("file-pen-line")}</span><span>${esc(x.act)}<br><small style="background:none;padding:0;color:var(--soft)">${fISO(x.fecha)} · ${dev}/${tot} devueltas</small></span>${ico("chevron-right","flecha")}</button>`; }).join("") : `<p class="nota">Aún no hay autorizaciones.</p>`}</div>`;
     activarCursos(pintar);
     c.querySelectorAll("[data-a]").forEach(b=> b.onclick = ()=>{ abierta = b.dataset.a; pintar(); });
+    $("#auEj").onchange = e=>{ const x = EJ_AUT[e.target.value]; if(!x) return; [["auA","act"],["auL","lugar"],["auS","s"],["auR","r"],["auT","tras"],["auM","mat"]].forEach(([id, k])=> $("#" + id).value = x[k]); toast("Revisa la fecha y el lugar"); };
     $("#auCrear").onclick = ()=>{ const act = v_("auA"); if(!act){ toast("Escribe la actividad"); return; }
       const x = {id:"au" + uid(), t:Date.now(), curso:K.curso, act, fecha:v_("auF"), lugar:v_("auL"), sal:v_("auS"), reg:v_("auR"), tras:v_("auT"), mat:v_("auM"), limite:v_("auD"), est:{}};
       kitLista("autorizaciones").push(x); guardarKit(); abierta = x.id; pintar(); };
@@ -7518,11 +7540,13 @@ HERR.salud = (c)=>{
     c.innerHTML = cursosHTML() + `<div class="card"><h2>Agregar</h2><p class="nota" style="margin-top:0">Anota solo lo necesario para la clase (qué puede y qué no puede hacer). No anotes diagnósticos.</p>
       <label class="campo"><span>Estudiante</span>${selAl("saAl", al)}</label>
       <label class="campo"><span>Tipo</span><select class="inp" id="saT"><option>Certificado médico</option><option>Restricción parcial</option><option>Eximición temporal</option><option>Indicación del apoderado</option></select></label>
+      <label class="campo ej-sel"><span>Ejemplos</span><select class="inp" id="saEj">${opcEj(EJ_SAL.map(([g, n])=> ({g, n})), "")}</select></label>
       <label class="campo"><span>Indicación para la clase</span><input class="inp" id="saI" placeholder="Ej: no saltar ni correr"></label>
       <label class="campo"><span>Hasta (vacío si no tiene término)</span><input class="inp" type="date" id="saH"></label>
       <button class="btn pri full" id="saMas">＋ Agregar</button></div>
       <div class="card"><h2>${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>{ const [t, cl] = estado(x); return `<div class="cal-fila ${cl==="venc"?"pasada":""}"><div class="cal-t"><b>${esc(x.al)}</b> · ${esc(x.tipo)}<br>${esc(x.ind)}<br><small class="sa-est ${cl}">${t}</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Quitar">✕</button></div>`; }).join("") : `<p class="nota">Nadie con indicaciones en este curso.</p>`}</div>`;
     activarCursos(pintar);
+    $("#saEj").onchange = e=>{ const x = EJ_SAL[e.target.value]; if(x){ $("#saT").value = x[0]; $("#saI").value = x[1]; } };
     $("#saMas").onclick = ()=>{ const a = v_("saAl"), i = v_("saI"); if(!a || !i){ toast("Indica el estudiante y la indicación"); return; }
       kitLista("salud").push({id:"sa" + uid(), t:Date.now(), curso:K.curso, al:a, tipo:v_("saT"), ind:i, hasta:v_("saH")}); guardarKit(); toast("Agregado ✓"); pintar(); };
     c.querySelectorAll("[data-b]").forEach(b=> b.onclick = ()=>{ if(confirm("¿Quitar esta indicación?")){ borrarDelKit("salud", b.dataset.b); pintar(); } });
@@ -9322,6 +9346,7 @@ HERR.apoyos = (c)=>{
       <div class="card"><h2>Adecuaciones de acceso</h2><p class="nota" style="margin-top:0">No bajan la exigencia del OA. Las que se pueden imprimir (letra más grande, nombre) se aplican solas al descargar una ficha para este estudiante.</p>
         ${ACCESO_AP.map(([g, ops], k)=>`<div class="campo"><span>${g}</span>${chipsHTML("apAcc" + k, ops, a.acceso)}</div>`).join("")}</div>
       <div class="card"><details class="aj-det" ${(a.objetivos||[]).length ? "open" : ""}><summary>PACI: adecuaciones en los objetivos</summary>
+        <div style="margin-top:8px">${selEj("apEj", EJ_PACI)}</div>
         <div class="campo" style="margin-top:8px"><span>Criterios</span>${chipsHTML("apObj", OBJ_AP, a.objetivos)}</div>
         <div class="campo"><span>Asignaturas</span>${chipsHTML("apAsig", ASIGNATURAS, a.asigs)}</div>
         <label class="campo"><span>OA que se adecúan</span><input class="inp apc" data-k="oa" value="${esc(a.oa)}" placeholder="Ej: EF OA 1 y OA 6"></label>
@@ -9338,10 +9363,11 @@ HERR.apoyos = (c)=>{
         <button class="btn pri full" id="apPaci" type="button">🖨️ PACI (PDF)</button></details></div>
       <div class="card"><details class="aj-det" ${conTEA ? "open" : ""}><summary>Plan de apoyo emocional y conductual</summary>
         <p class="nota" style="margin:8px 0">Para anticipar y acompañar una desregulación (Ley 21.545). Se entrega a quienes trabajan con el estudiante.</p>
+        ${selEj("apEjT", EJ_TEA)}
         ${TEA_CAMPOS.map(([k, t, ph])=>`<label class="campo"><span>${t}</span><textarea class="inp apt" data-k="${k}" style="min-height:56px" placeholder="${esc(ph)}">${esc((a.tea||{})[k] || "")}</textarea></label>`).join("")}
         <button class="btn pri full" id="apPlan" type="button">🖨️ Plan de apoyo (PDF)</button></details></div>
       <div class="card"><h2>Registro de episodios</h2>
-        ${nuevoEp ? `<div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="epF" value="${hoyISO()}"></label><label class="campo"><span>Hora</span><input class="inp" type="time" id="epH" value="${new Date().toTimeString().slice(0,5)}"></label></div>
+        ${nuevoEp ? `${selEj("epEj", EJ_EPI)}<div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="epF" value="${hoyISO()}"></label><label class="campo"><span>Hora</span><input class="inp" type="time" id="epH" value="${new Date().toTimeString().slice(0,5)}"></label></div>
           <label class="campo"><span>Antes del episodio (contexto)</span><textarea class="inp" id="epA" style="min-height:56px" placeholder="Ej: cambio de sala sin aviso, clase con mucho ruido"></textarea></label>
           <label class="campo"><span>Qué pasó (conductas observables)</span><textarea class="inp" id="epC" style="min-height:56px"></textarea></label>
           <label class="campo"><span>Qué se hizo</span><textarea class="inp" id="epAc" style="min-height:56px" placeholder="Ej: se acompañó al espacio de calma; volvió a la clase a los 10 minutos"></textarea></label>
@@ -9387,6 +9413,10 @@ Reglas: entre 4 y 6 estrategias breves, una por línea comenzando con "- ", apli
         tablaDatosPDF([["Estudiante", nom], ["Curso", nombreCurso(K.curso)], ["Actualizado", fISO(hoyISO())]]),
         tablaDatosPDF(TEA_CAMPOS.map(([k, t])=> [t, sinEmoji((a.tea||{})[k] || "")]), 160)]}, `Plan de apoyo ${nom}`);
     };
+    const ejPon = (id, L, hay, pon)=>{ const s = $("#" + id); if(s) s.onchange = ()=>{ const x = L[s.value]; if(!x) return; if(hay() && !confirm("Se reemplazará lo que ya está escrito aquí. ¿Continuar?")){ s.value = ""; return; } pon(x); }; }, CP = ["oa","descObj","fort","nec","estr","recursos","seg","result"];
+    ejPon("apEj", EJ_PACI, ()=> CP.some(k=> String(a[k]||"").trim()), x=>{ CP.forEach(k=>{ a[k] = x[k]; c.querySelector(`.apc[data-k="${k}"]`).value = x[k]; }); if(!a.resp){ a.resp = "Docente de asignatura y educadora diferencial"; c.querySelector('.apc[data-k="resp"]').value = a.resp; } guardar(); toast("Ejemplo cargado: ajústalo a este estudiante", 3500); });
+    ejPon("apEjT", EJ_TEA, ()=> Object.keys(EJ_TEA[0].v).some(k=> String((a.tea||{})[k]||"").trim()), x=>{ a.tea = Object.assign({}, a.tea, x.v); Object.entries(x.v).forEach(([k, v])=> c.querySelector(`.apt[data-k="${k}"]`).value = v); guardar(); toast("Ejemplo cargado: ajústalo a este estudiante", 3500); });
+    ejPon("epEj", EJ_EPI, ()=> false, x=>{ [["epA","a"],["epC","c"],["epAc","h"],["epD","d"]].forEach(([id, k])=> $("#" + id).value = x[k]); toast("Corrige lo que no calce con lo que pasó", 3500); });
     const en = $("#epNuevo"); if(en) en.onclick = ()=>{ nuevoEp = true; pintarAlumno(nom); };
     const ec = $("#epCancel"); if(ec) ec.onclick = ()=>{ nuevoEp = false; pintarAlumno(nom); };
     const eg = $("#epG"); if(eg) eg.onclick = ()=>{ const conducta = $("#epC").value.trim(); if(!conducta){ toast("Describe lo que pasó"); return; }
@@ -9615,12 +9645,13 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.24.2"></script>
-<script src="clases.js?v=3.24.2"></script>
-<script src="fotos.js?v=3.24.2"></script>
-<script src="mantener.js?v=3.24.2"></script>
-<script src="anual.js?v=3.24.2"></script>
-<script src="tarjetas.js?v=3.24.2"></script>
-<script src="ayuda.js?v=3.24.2"></script>
+<script src="laminas.js?v=3.25.0"></script>
+<script src="clases.js?v=3.25.0"></script>
+<script src="fotos.js?v=3.25.0"></script>
+<script src="ejemplos.js?v=3.25.0"></script>
+<script src="mantener.js?v=3.25.0"></script>
+<script src="anual.js?v=3.25.0"></script>
+<script src="tarjetas.js?v=3.25.0"></script>
+<script src="ayuda.js?v=3.25.0"></script>
 </body>
 </html>
