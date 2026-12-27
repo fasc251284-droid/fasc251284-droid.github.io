@@ -434,7 +434,7 @@ body:not(.editando) .hoja .sec[data-si]{cursor:pointer}
 .oa-multi{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; margin-top:4px}
 .oa-multi button{min-height:42px; border-radius:11px; border:1.5px solid var(--line); background:#fff; font-weight:800; font-size:13.5px; color:var(--marino); padding:0 2px}
 .oa-multi button.on{background:var(--marino); border-color:var(--marino); color:#fff}
-.oa-multi-t{list-style:none; margin:8px 0 6px; padding:0; display:grid; gap:6px} .oa-multi-t li{font-size:13px; line-height:1.4; color:#33454f; background:var(--surface-2); border-radius:10px; padding:7px 10px; text-align:justify} .oa-multi-t b{color:var(--marino)}
+.oa-multi-t{list-style:none; margin:8px 0 6px; padding:0; display:grid; gap:6px} .oa-multi-t li{font-size:13px; line-height:1.4; color:#33454f; background:var(--surface-2); border-radius:10px; padding:7px 10px; text-align:justify} .oa-multi-t b{color:var(--marino)} .oa-multi-t li{display:flex; gap:8px; align-items:flex-start; padding-right:4px} .oa-multi-t li > span{flex:1; min-width:0; align-self:center} .oa-multi-t li > button{flex:0 0 auto; width:44px; height:44px; margin:-4px 0; border:0; background:none; border-radius:50%; color:#a3372b; display:grid; place-items:center} .oa-multi-t li > button svg{width:20px; height:20px}
 .cur-seg button{font-size:13.5px; padding:0 4px}
 .rs-hero .rs-big small{display:block; font-size:13px; font-weight:700; color:var(--soft)} .rs-big b{display:block; font-size:52px; font-weight:900; letter-spacing:-2px; line-height:1.05}
 .rs-barra{display:block; height:10px; border-radius:10px; background:#e3e9ee; overflow:hidden; margin:6px 0 12px} .rs-barra > i{display:block; height:100%; border-radius:10px}
@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.28.0">
+<link rel="stylesheet" href="tema.css?v=3.28.1">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1553,13 +1553,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.28.0"></script>
-<script src="omr.js?v=3.28.0"></script>
-<script src="simcemat.js?v=3.28.0"></script>
-<script src="imagenes.js?v=3.28.0"></script>
+<script src="caligrafia.js?v=3.28.1"></script>
+<script src="omr.js?v=3.28.1"></script>
+<script src="simcemat.js?v=3.28.1"></script>
+<script src="imagenes.js?v=3.28.1"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.28.0";
+const VERSION_APP = "3.28.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -7709,7 +7709,9 @@ const numsOA = (t)=> Array.from(String(t||"").matchAll(new RegExp(RE_OA.source, 
 const EST_COB = {pend:{n:"Pendiente", c:"#9aa9b4"}, trab:{n:"Trabajado", c:"#1f7fb0"}, eval:{n:"Evaluado", c:"#1e8a5f"}};
 /* Selector de varios OA (los OA suelen ser transversales) */
 const oaChipsHTML = (lista, elegidos, id)=> `<div class="oa-multi" id="${id}">${lista.map(o=>`<button type="button" data-moa="${esc(o.c)}" class="${elegidos.includes(o.c)?"on":""}" title="${esc(o.t)}">${esc(o.c.replace(/^OA\s*/,"OA "))}</button>`).join("")}</div>
-  ${elegidos.length ? `<ul class="oa-multi-t">${lista.filter(o=> elegidos.includes(o.c)).map(o=>`<li><b>${esc(o.c)}</b> ${esc(o.t)}</li>`).join("")}</ul>` : ""}`;
+  ${elegidos.length ? `<ul class="oa-multi-t">${lista.filter(o=> elegidos.includes(o.c)).map(o=>`<li><span><b>${esc(o.c)}</b> ${esc(o.t)}</span><button type="button" data-xoa="${esc(o.c)}" aria-label="Quitar ${esc(o.c)}">${ico("x")}</button></li>`).join("")}</ul>` : ""}`;
+/* La ✕ de un OA elegido hace lo mismo que volver a tocar su botón, en todas las herramientas */
+document.addEventListener("click", e=>{ const x = e.target.closest("[data-xoa]"); if(!x) return; e.preventDefault(); const g = x.closest("ul").previousElementSibling, b = g && Array.from(g.querySelectorAll("[data-moa]")).find(y=> y.dataset.moa === x.dataset.xoa); if(b) b.click(); });
 const togOA = (arr, c, lista)=>{ const s = new Set(arr); s.has(c) ? s.delete(c) : s.add(c); return lista.map(o=> o.c).filter(x=> s.has(x)); };
 const nrmInd = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 function evidenciasInd(asig, nivel){ // clave nrmInd(texto) -> [{k, ev, logro}]
@@ -8609,7 +8611,7 @@ HERR.rubrica = (c)=>{
     $("#ruC").onchange = e=>{ B.curso = e.target.value; B.oas = []; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
     c.querySelectorAll("[data-ac]").forEach(cb=> cb.onchange = ()=>{ const o = acts[+cb.dataset.ac]; cb.checked ? B.act.add(o.c) : B.act.delete(o.c); cb.closest("label").classList.toggle("on", cb.checked);
       const sm = c.querySelector(".ins-act summary"); if(sm) sm.textContent = "Actitudes del programa" + (B.act.size ? ` (${B.act.size} elegida${B.act.size===1?"":"s"})` : ""); });
-    $("#ruO").onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; B.oas = togOA(B.oas, b.dataset.moa, oasCur); B.ind.clear(); guardarB(); pintar(); };
+    $("#ruO").onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; B.oas = togOA(B.oas, b.dataset.moa, oasCur); const quedan = new Set(oasCur.filter(o=> B.oas.includes(o.c)).flatMap(o=> indsDeOA(B.asig, n, o))); B.ind = new Set(Array.from(B.ind).filter(x=> quedan.has(x))); guardarB(); const y = window.scrollY; pintar().then(()=> window.scrollTo({top:y})); };
     $("#ruT").oninput = e=> B.tarea = e.target.value; if($("#ruN")) $("#ruN").onchange = e=>{ B.n = +e.target.value; guardarB(); };
     c.querySelectorAll("[data-ri]").forEach(cb=> cb.onchange = ()=>{ const x = inds[+cb.dataset.ri]; cb.checked ? B.ind.add(x) : B.ind.delete(x); cb.closest("label").classList.toggle("on", cb.checked); });
     c.querySelectorAll("[data-ab]").forEach(x=> x.onclick = ()=>{ r = lista().find(y=>y.id === x.dataset.ab); editor(); $("#ruEd").scrollIntoView({behavior:"smooth"}); });
@@ -8617,6 +8619,7 @@ HERR.rubrica = (c)=>{
     $("#ruIr").onclick = async ()=>{
       const actsSel = acts.filter(o=> B.act.has(o.c));
       if(!oa){ toast("Elige al menos un OA que evalúa el instrumento"); $("#ruO").scrollIntoView({behavior:"smooth", block:"center"}); return; }
+      const oaDe = (c)=>{ const k = numOA(c), o = k != null && oasSel.find(z=> numOA(z.c) === k); return o ? {o:o.c} : {}; };
       const elegidos = Array.from(B.ind), base = {id:"ru" + uid(), t:Date.now(), tipo:B.tipo, asig:B.asig, curso:B.curso, oa: oa ? oa.c : "", oas: oasSel.map(o=>({c:o.c, t:o.t})), inds:elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []), oaTxt: oa ? oa.t : "", acts: actsSel.map(o=>({c:o.c, t:o.t})), tarea:B.tarea.trim(), tit: (B.tarea.trim() || (oa ? oa.c : T.nom)).replace(/^./, x=>x.toUpperCase())};
       if(!ajustes.clave){
         const fuente = elegidos.length ? elegidos : (oa ? oa.i.slice(0, B.n) : []);
@@ -8624,7 +8627,7 @@ HERR.rubrica = (c)=>{
           r = Object.assign(base, {objEv: objEvBase(base), crit: actsSel.map(o=>({n:o.t, a:true, d: T.desc ? ["Lo demuestra siempre, sin que se lo recuerden.","Lo demuestra la mayoría de las veces.","Lo demuestra solo a veces o con recordatorios.","Aún no lo demuestra."] : []}))});
           lista().push(r); guardarKit(); editor(); toast("Instrumento armado con las actitudes elegidas. Puedes editarlo.", 4500); return; }
         if(!fuente.length || B.tipo === "holistica"){ pedirClave(B.tipo === "holistica" ? "" : "También puedes armarlo sin IA: elige los indicadores del OA."); return; }
-        r = Object.assign(base, {indEv: fuente.slice(0, 12), objEv: objEvBase(base), crit: fuente.slice(0, 12).map(x=>({n: T.desc && x.length > 60 ? x.slice(0,58) + "…" : x, d: T.desc ? [`Lo hace de forma completa y autónoma: ${x.charAt(0).toLowerCase() + x.slice(1)}`, `Lo hace con errores menores o apoyo ocasional.`, `Lo hace parcialmente y necesita apoyo constante.`, `Aún no lo logra, incluso con apoyo.`] : []}))
+        r = Object.assign(base, {indEv: fuente.slice(0, 12), objEv: objEvBase(base), crit: fuente.slice(0, 12).map(x=>Object.assign(oaDe((oasSel.find(o=> indsDeOA(B.asig, n, o).includes(x)) || {}).c), {n: T.desc && x.length > 60 ? x.slice(0,58) + "…" : x, d: T.desc ? [`Lo hace de forma completa y autónoma: ${x.charAt(0).toLowerCase() + x.slice(1)}`, `Lo hace con errores menores o apoyo ocasional.`, `Lo hace parcialmente y necesita apoyo constante.`, `Aún no lo logra, incluso con apoyo.`] : []}))
           .concat(actsSel.map(o=>({n:o.t, a:true, d: T.desc ? ["Lo demuestra siempre, sin que se lo recuerden.","Lo demuestra la mayoría de las veces.","Lo demuestra solo a veces o con recordatorios.","Aún no lo demuestra."] : []})))});
         toast("Instrumento armado con tus indicadores. Puedes editarlo.", 4500);
       } else {
@@ -8646,11 +8649,11 @@ Curso: ${B.curso}${B.tarea ? ". Para evaluar: " + B.tarea : ""}. Lenguaje que en
 ${contexto}
 ${OBJ_EV_REGLA}
 Cada ${T.desc ? "criterio" : "ítem"} observa el aprendizaje del indicador y no otra cosa: no castigues la letra, la rapidez, la personalidad ni la fuerza si no son lo evaluado.
-Agrega en el JSON raíz "formas": de 2 a 3 maneras distintas en que un estudiante podría demostrar estos mismos ${T.desc ? "criterios" : "ítems"} con la misma exigencia, cada una en una oración de máximo 22 palabras, concreta para lo que se evalúa.`, null, {temp:0.4});
+${oasSel.length > 1 && B.tipo !== "holistica" ? `En cada elemento de "criterios" agrega "oa": el código del OA que evalúa (${oasSel.map(o=> o.c).join(" o ")}). Todos los OA deben tener al menos uno.\n` : ""}Agrega en el JSON raíz "formas": de 2 a 3 maneras distintas en que un estudiante podría demostrar estos mismos ${T.desc ? "criterios" : "ítems"} con la misma exigencia, cada una en una oración de máximo 22 palabras, concreta para lo que se evalúa.`, null, {temp:0.4});
           const j = extraerJSON(t);
           const pl = planoTxt;
           base.indEv = elegidos.length ? elegidos : oa.i.filter(x=> (Array.isArray(j.indicadores) ? j.indicadores : []).some(y=> pl(y) === pl(x)));
-          r = Object.assign(base, limpiaFormas(j.formas).length ? {formas:limpiaFormas(j.formas)} : {}, {tit: String(j.titulo || base.tit), objEv: String(j.objetivo_evaluacion || "").trim() || objEvBase(base), crit:(j.criterios||[]).map(x=>Object.assign({n:String(x.nombre||"").trim(), d: T.desc ? (x.niveles||[]).slice(0,4).map(String).concat(["","","",""]).slice(0,4) : []}, x.actitud === true || x.actitud === "true" ? {a:true} : {})).filter(x=>x.n)});
+          r = Object.assign(base, limpiaFormas(j.formas).length ? {formas:limpiaFormas(j.formas)} : {}, {tit: String(j.titulo || base.tit), objEv: String(j.objetivo_evaluacion || "").trim() || objEvBase(base), crit:(j.criterios||[]).map(x=>Object.assign({n:String(x.nombre||"").trim(), d: T.desc ? (x.niveles||[]).slice(0,4).map(String).concat(["","","",""]).slice(0,4) : []}, x.actitud === true || x.actitud === "true" ? {a:true} : {}, oaDe(x.oa))).filter(x=>x.n)});
           r.crit.sort((a,b)=> (a.a ? 1 : 0) - (b.a ? 1 : 0));
           if(!r.crit.length) throw new Error("La respuesta no traía ítems. Intenta de nuevo.");
           if(B.tipo === "holistica") r.crit = [Object.assign(r.crit[0], {n:"Desempeño global"})];
@@ -8692,8 +8695,14 @@ Agrega en el JSON raíz "formas": de 2 a 3 maneras distintas en que un estudiant
       const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], cont = $("#reOA"); if(!cont) return;
       if(!(r.oas||[]).length && r.oa) r.oas = numsOA(r.oa).map(nu=> oas.find(o=> numOA(o.c) === nu) || {c:"OA " + nu, t:r.oaTxt}).filter(Boolean);
       const pintaOA = ()=>{ cont.innerHTML = oaChipsHTML(oas, (r.oas||[]).map(o=>o.c), "reOAc");
-        $("#reOAc").onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; const cods = togOA((r.oas||[]).map(o=>o.c), b.dataset.moa, oas);
-          r.oas = oas.filter(o=> cods.includes(o.c)).map(o=>({c:o.c, t:o.t})); r.oa = r.oas.map(o=>o.c).join(", "); r.oaTxt = r.oas.length === 1 ? r.oas[0].t : r.oas.map(o=> o.c + ": " + o.t).join(" "); r.indEv = (r.indEv||[]).filter(x=> delProg().includes(x)); guardar(); pintaOA(); }; pintaInd(); };
+        $("#reOAc").onclick = e=>{ const b = e.target.closest("[data-moa]"); if(!b) return; const sale = b.dataset.moa, quita = (r.oas||[]).some(o=> o.c === sale), cods = togOA((r.oas||[]).map(o=>o.c), sale, oas);
+          if(quita && !cods.length){ toast("El instrumento necesita al menos un OA. Elige otro antes de quitar este.", 4000); return; }
+          const oaA = r.oa, objA = objEvBase(r), rehace = ()=>{ if(r.tit === oaA) r.tit = r.oa; if(r.objEv && r.objEv === objA) r.objEv = objEvBase(r); guardar(); const y = window.scrollY; editor(); window.scrollTo({top:y}); }; // el título y el objetivo armados solos siguen a los OA
+          r.oas = oas.filter(o=> cods.includes(o.c)).map(o=>({c:o.c, t:o.t})); r.oa = r.oas.map(o=>o.c).join(", "); r.oaTxt = r.oas.length === 1 ? r.oas[0].t : r.oas.map(o=> o.c + ": " + o.t).join(" "); r.indEv = (r.indEv||[]).filter(x=> delProg().includes(x)); guardar();
+          if(!quita || r.tipo === "holistica"){ rehace(); if(quita) toast(`${sale} quitado. Revisa los descriptores y el objetivo de evaluación.`, 4500); return; }
+          const suyos = r.crit.filter(x=> x.o === sale), pal = tipoIns(r).desc ? ["criterio","criterios"] : ["ítem","ítems"];
+          if(suyos.length && suyos.length < r.crit.length && confirm(`¿Quitar también ${suyos.length === 1 ? `el ${pal[0]}` : `los ${suyos.length} ${pal[1]}`} de ${sale}?`)){ r.crit = r.crit.filter(x=> x.o !== sale); rehace(); toast(`${sale} quitado con ${suyos.length === 1 ? `su ${pal[0]}` : `sus ${pal[1]}`}. Revisa el objetivo de evaluación.`, 4500); return; }
+          rehace(); toast(`${sale} quitado. Si quedó algún ${pal[0]} de ese OA, quítalo con la ✕.`, 4500); }; pintaInd(); };
       const delProg = ()=> oas.filter(o=> (r.oas||[]).some(x=> x.c === o.c)).flatMap(o=> indsDeOA(r.asig, nivelDeCurso(r.curso), o));
       const pintaInd = ()=>{ const L = Array.from(new Set((r.indEv||[]).concat(delProg()))), w = $("#reIndW"); if(!w) return; w.style.display = L.length ? "" : "none";
         const cuenta = ()=> w.querySelector("summary").textContent = `Indicadores evaluados (${(r.indEv||[]).length ? (r.indEv||[]).length + " elegido" + (r.indEv.length === 1 ? "" : "s") : "toca para elegir"})`; cuenta();
@@ -9672,15 +9681,15 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.28.0"></script>
-<script src="clases.js?v=3.28.0"></script>
-<script src="fotos.js?v=3.28.0"></script>
-<script src="ejemplos.js?v=3.28.0"></script>
-<script src="mantener.js?v=3.28.0"></script>
-<script src="accesible.js?v=3.28.0"></script>
-<script src="sinimagen.js?v=3.28.0"></script>
-<script src="anual.js?v=3.28.0"></script>
-<script src="tarjetas.js?v=3.28.0"></script>
-<script src="ayuda.js?v=3.28.0"></script>
+<script src="laminas.js?v=3.28.1"></script>
+<script src="clases.js?v=3.28.1"></script>
+<script src="fotos.js?v=3.28.1"></script>
+<script src="ejemplos.js?v=3.28.1"></script>
+<script src="mantener.js?v=3.28.1"></script>
+<script src="accesible.js?v=3.28.1"></script>
+<script src="sinimagen.js?v=3.28.1"></script>
+<script src="anual.js?v=3.28.1"></script>
+<script src="tarjetas.js?v=3.28.1"></script>
+<script src="ayuda.js?v=3.28.1"></script>
 </body>
 </html>
