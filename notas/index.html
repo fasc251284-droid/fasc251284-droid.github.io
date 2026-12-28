@@ -484,7 +484,7 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.18.2";
+const VERSION_APP = "2.18.3";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -2886,7 +2886,7 @@ function paginasDocumento(tipo) {
 /* Formato único de impresión del colegio (igual en todas las apps): escudo, líneas del colegio y línea divisoria en TODAS las hojas; número de hoja abajo a la derecha */
 const cabJP2 = (escudo, lineas, ancho, m) => ({ margin: [m, 18, m, 0], stack: [
   { columns: [...(escudo ? [{ image: "escudo", width: 47, height: 56 }] : []),
-    { width: "*", margin: [escudo ? 4 : 0, 1, 0, 0], stack: lineas.map((l) => ({ text: l, fontSize: 8, lineHeight: 1.08 })) },
+    { width: "*", margin: [escudo ? 4 : 0, escudo ? Math.max(0, (56 - lineas.length * 10.13) / 2) : 1, 0, 0], stack: lineas.map((l) => ({ text: l, fontSize: 8, lineHeight: 1.08 })) },
     { text: fechaHoy(), fontSize: 8, color: "#555", width: 70, alignment: "right" }], columnGap: 6 },
   { canvas: [{ type: "line", x1: 0, y1: 0, x2: ancho - 2 * m, y2: 0, lineWidth: 0.6, lineColor: "#c9d6df" }], margin: [0, 6, 0, 0] }] });
 async function crearPDF(tipo) {
