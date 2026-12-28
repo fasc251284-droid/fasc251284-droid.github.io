@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.30.1">
+<link rel="stylesheet" href="tema.css?v=3.31.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1553,13 +1553,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.30.1"></script>
-<script src="omr.js?v=3.30.1"></script>
-<script src="simcemat.js?v=3.30.1"></script>
-<script src="imagenes.js?v=3.30.1"></script>
+<script src="caligrafia.js?v=3.31.0"></script>
+<script src="omr.js?v=3.31.0"></script>
+<script src="simcemat.js?v=3.31.0"></script>
+<script src="imagenes.js?v=3.31.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.30.1";
+const VERSION_APP = "3.31.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5523,7 +5523,7 @@ function panelRedaccion(c, cfg){
     const nom = nomina(), ej = !!cfg.ej && modoEj(cfg.ej) === "ej";
     c.innerHTML = (cfg.conCurso ? cursosHTML() : "") + (cfg.ej ? segEj(cfg.ej) : "") + `<div class="card">${cfg.tit ? `<h2>${cfg.tit}</h2>` : ""}${ej ? camposEj(cfg.ej, nom) : cfg.campos(nom)}${cfg.foto && !ej ? `<button class="btn sec full" id="rdFoto" style="margin-top:4px">📷 Llenar desde una foto</button>` : ""}</div>
       ${ej ? "" : `<button class="btn pri full" id="rdIr">✨ Redactar</button>`}
-      <div class="card" id="rdOut" style="display:none; margin-top:12px"><h2>Texto</h2>${ej ? `<p class="nota" style="margin-top:0">${NOTA_EJ}</p>` : ""}<textarea class="inp" id="rdTxt" style="min-height:220px"></textarea>
+      <div class="card" id="rdOut" style="display:none; margin-top:12px"><h2>Texto</h2>${ej ? `<p class="nota" style="margin-top:0">${NOTA_EJ}</p>` : ""}<textarea class="inp" id="rdTxt" style="min-height:360px"></textarea>
       <div class="fila2" style="margin-top:8px"><button class="btn pri" id="rdCop">📋 Copiar</button>${ej ? `<button class="btn sec" id="ejOri">↺ Original</button>` : `<button class="btn sec" id="rdOtra">↻ Otra versión</button>`}</div>${cfg.pdf ? `<button class="btn oro full" id="rdPdf" style="margin-top:8px">🖨️ Ver e imprimir</button>` : ""}${cfg.doc ? `<div class="fila2" style="margin-top:8px"><button class="btn oro" id="rdWord">📄 Word</button><button class="btn oro" id="rdDocPdf">🖨️ PDF</button></div>` : ""}</div>`;
     if(cfg.conCurso) activarCursos(pintar);
     if(cfg.ej) activarSegEj(cfg.ej, pintar);
@@ -5570,7 +5570,9 @@ HERR.comunicacion = (c)=> panelRedaccion(c, {ej:"comunicacion", tit:"Nueva comun
   prompt:()=>{ const m = v_("rdMot"); if(!m){ toast("Escribe qué quieres comunicar"); return null; }
     return `Eres ${nombreProf() || "un profesor"}, ${cargoProf().toLowerCase()} del Colegio Juan Pablo Segundo (Los Lagos, Chile). Redacta una comunicación escrita para: ${v_("rdPara")} del ${nombreCurso(K.curso)}.
 Contenido a comunicar: ${m}
-Tono: ${v_("rdTono")}. Español de Chile, claro, respetuoso y sin errores. Incluye saludo, el mensaje ordenado (con fecha, hora, lugar o materiales si corresponde), una despedida y la firma "${[nombreProf(), cargoProf()].filter(Boolean).join(", ")}". Máximo 180 palabras. No inventes datos que no estén en el contenido.`; }});
+Tono: ${v_("rdTono")}. Español de Chile, claro, respetuoso y sin errores. Incluye saludo, el mensaje ordenado (con fecha, hora, lugar o materiales si corresponde), una despedida y la firma "${[nombreProf(), cargoProf()].filter(Boolean).join(", ")}".
+${v_("rdTono") === "Breve y directo" ? "Extensión: entre 90 y 130 palabras." : `Extensión: entre 230 y 320 palabras, en 4 a 6 párrafos cortos. Desarrolla así: 1) saludo y motivo; 2) la información completa, con una lista de viñetas si hay varios datos o materiales; 3) por qué es importante para el aprendizaje o el bienestar de los estudiantes; 4) qué se pide a la familia o al destinatario y cómo puede apoyar, con sugerencias concretas; 5) cómo comunicarse si hay dudas; 6) despedida. Que sea completa sin repetir ideas ni usar relleno.`}
+No inventes fechas, horas, lugares, montos ni hechos que no estén en el contenido: si falta un dato importante, déjalo entre corchetes, por ejemplo [hora].`; }});
 
 const MEDIDAS_F = ["Sin medida aún","Diálogo formativo con el estudiante","Acción de reparación del daño","Trabajo pedagógico o servicio formativo","Citación al apoderado","Derivación a Convivencia Escolar"];
 HERR.anotacion = (c)=> panelRedaccion(c, {ej:"anotacion", tit:"Nueva anotación", archivo:"Instrucción anotación", conCurso:true, foto:"rdHecho",
@@ -7187,12 +7189,13 @@ HERR.informe = (c)=> panelRedaccion(c, {ej:"informe", tit:"Nuevo informe", archi
   prompt:()=>{ const a = v_("rdAl"); if(!a){ toast("Elige el estudiante"); return null; }
     const asig = asigInf(), jefe = asig === JEFE_INF, ef = asig === "Educación Física y Salud";
     const r = ef ? pctAsistencia(a) : null, dec = ef ? ((K.kit.decimas[K.curso]||{})[a]||[]).reduce((s,x)=>s+x.v,0) : 0;
-    return `Redacta un informe breve para la familia (informe al hogar) del estudiante ${a} del ${nombreCurso(K.curso)}, ${jefe ? "de parte del profesor jefe (informe general del curso, no de una asignatura)" : "asignatura " + asig}, Colegio Juan Pablo Segundo (Chile), período ${v_("inPer")}.
+    return `Redacta un informe completo para la familia (informe al hogar) del estudiante ${a} del ${nombreCurso(K.curso)}, ${jefe ? "de parte del profesor jefe (informe general del curso, no de una asignatura)" : "asignatura " + asig}, Colegio Juan Pablo Segundo (Chile), período ${v_("inPer")}.
 Desempeño general: ${v_("inDes")}.
 Fortalezas observadas: ${chipsSel("inF").join("; ") || "(no indicadas)"}.
 Aspectos a mejorar: ${chipsSel("inM").join("; ") || "(ninguno indicado)"}.
 ${v_("inNota") ? "Promedio: " + v_("inNota") + "." : ""} ${r ? `Asistencia a las clases de EF: ${r.pct}%.` : ""} ${dec ? `Décimas por participación: +${fmt1(dec)}.` : ""} ${v_("inOtro") ? "Además: " + v_("inOtro") + "." : ""}
-Reglas: dirigido a la familia, tono cercano y respetuoso, en tercera persona, comienza destacando lo positivo, menciona lo que debe mejorar con una o dos sugerencias concretas para apoyar desde la casa (propias de ${jefe ? "los hábitos de estudio, la asistencia y la convivencia" : asig}), sin diagnósticos ni comparaciones con compañeros, no inventes datos. Entre 70 y 120 palabras, un solo párrafo, español de Chile. Entrega solo el texto.`; }});
+Reglas: dirigido a la familia, tono cercano y respetuoso, en tercera persona, comienza destacando lo positivo, menciona lo que debe mejorar con tres o cuatro sugerencias concretas para apoyar desde la casa (propias de ${jefe ? "los hábitos de estudio, la asistencia y la convivencia" : asig}), sin diagnósticos ni comparaciones con compañeros, no inventes datos ni situaciones que no estén arriba.
+Extensión: entre 200 y 280 palabras, en 4 párrafos separados por una línea en blanco: 1) fortalezas y avances, explicados con lo que se observa en clases; 2) actitud, participación y convivencia; 3) lo que está en proceso y cómo se le apoyará en el colegio; 4) sugerencias para el hogar y un cierre motivador. Desarrolla cada punto indicado sin repetir ideas. Español de Chile, sin títulos ni viñetas. Entrega solo el texto.`; }});
 
 /* ---------- Foto a documento: transcribe fotos (apuntes, guías, tareas, actas) ---------- */
 const PROMPT_TRANSCRIBIR = (modo, pag, total)=> `Transcribe el texto de esta foto${total > 1 ? ` (página ${pag} de ${total})` : ""}. Puede ser un documento impreso, una guía, una tarea, una prueba o apuntes escritos a mano, en español de Chile.
@@ -7704,17 +7707,29 @@ HERR.bitacora = (c)=>{
 };
 
 /* ---------- Libreto de actos y efemérides ---------- */
+const temaActo = ()=>{ const x = EFEM[+v_("acEf")]; return v_("acEf") !== "" && x ? x.n : v_("acTema"); };
 HERR.acto = (c)=> panelRedaccion(c, {tit:"Nuevo libreto", archivo:"Instrucción libreto de acto", conCurso:true,
-  doc:()=>({titulo:"Libreto · " + (v_("acTema") || v_("acTipo")), asig:""}),
-  campos:()=>`<label class="campo"><span>Tipo de acto</span><select class="inp" id="acTipo"><option>Acto cívico semanal</option><option>Efeméride</option><option>Día de la Actividad Física</option><option>Aniversario del colegio</option><option>Fiestas Patrias</option><option>Día del Profesor</option><option>Día del Alumno</option><option>Licenciatura</option><option>Otro</option></select></label>
-    <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acFe" value="${hoyISO()}"></label><label class="campo"><span>Duración</span><select class="inp" id="acDur"><option>15 minutos</option><option selected>20 minutos</option><option>30 minutos</option><option>45 minutos</option></select></label></div>
-    <label class="campo"><span>Tema o efeméride</span><input class="inp" id="acTema" placeholder="Ej: Fiestas Patrias"></label>
-    <label class="campo"><span>Números del programa (uno por línea, opcional)</span><textarea class="inp" id="acNum" placeholder="Ej:&#10;Himno Nacional&#10;Baile del 4° básico&#10;Premiación del campeonato"></textarea></label>
+  doc:()=>({titulo:"Libreto · " + (temaActo() || v_("acTipo")), asig:""}),
+  campos:()=>`<label class="campo"><span>Efeméride</span><select class="inp" id="acEf"><option value="">— Otra: la escribo yo —</option>${EFEM.map((x, i)=> `<option value="${i}">${esc(x.n)} (${esc(x.f)})</option>`).join("")}</select></label>
+    <div id="acOtra"><label class="campo"><span>Tipo de acto</span><select class="inp" id="acTipo"><option>Acto cívico semanal</option><option>Efeméride</option><option>Aniversario del colegio</option><option>Día del Alumno</option><option>Licenciatura</option><option>Premiación</option><option>Otro</option></select></label>
+    <label class="campo"><span>Tema</span><input class="inp" id="acTema" placeholder="Ej: Día de la Convivencia Escolar"></label></div>
+    <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acFe" value="${hoyISO()}"></label><label class="campo"><span>Duración</span><select class="inp" id="acDur"><option>15 minutos</option><option>20 minutos</option><option selected>30 minutos</option><option>45 minutos</option></select></label></div>
+    <label class="campo"><span>Números del programa (uno por línea, opcional)</span><textarea class="inp" id="acNum" placeholder="Ej:&#10;Baile del 4° básico&#10;Premiación del campeonato"></textarea></label>
     <label class="campo"><span>Presentadores (opcional)</span><input class="inp" id="acPres" placeholder="Ej: dos estudiantes del 8° básico"></label>`,
-  prompt:()=>{ const tema = v_("acTema"), tipo = v_("acTipo");
-    return `Escribe el libreto completo para un ${tipo}${tema ? " sobre: " + tema : ""} en el Colegio Juan Pablo Segundo de Los Lagos (Chile), a cargo del ${nombreCurso(K.curso)}, el ${fISO(v_("acFe"))}. Duración: ${v_("acDur")}. Presentadores: ${v_("acPres") || "dos estudiantes"}.
-Números del programa: ${v_("acNum") ? v_("acNum").split("\n").filter(Boolean).join("; ") : "propón un programa breve y realista (himno, reseña, número artístico o deportivo, palabras finales)"}.
-Formato: líneas que empiezan con "# " para cada parte (Bienvenida, Himno, Reseña, cada número, Cierre); dentro, los textos que leen los presentadores con "Presentador 1:" y "Presentador 2:", y las indicaciones de escena entre corchetes. Incluye una reseña breve y correcta de la efeméride (si no estás seguro de un dato, no lo inventes). Lenguaje claro para estudiantes de básica, tono solemne pero cercano, español de Chile. Entrega solo el libreto.`; }});
+  despues:()=>{ $("#rdIr").insertAdjacentHTML("afterend", `<button type="button" class="btn sec full" id="acListo" style="margin-top:8px">Libreto listo, sin IA</button><p class="nota" id="acNota" style="margin-top:8px"></p>`);
+    const ver = ()=>{ const x = v_("acEf") !== ""; $("#acOtra").style.display = x ? "none" : ""; $("#acListo").style.display = x ? "" : "none"; $("#acNota").textContent = x ? "La reseña viene completa y con datos revisados. La IA la usa como base y la adapta al curso." : "Si la efeméride no está en la lista, revisa las fechas y los nombres que escriba la IA antes de leerlos en el acto."; };
+    $("#acEf").onchange = ver; ver();
+    $("#acListo").onclick = ()=>{ const x = EFEM[+v_("acEf")]; $("#rdTxt").value = libretoListo(x, {curso:nombreCurso(K.curso), num:v_("acNum").split("\n").map(z=> z.trim()).filter(Boolean)}); $("#rdOut").style.display = "block"; $("#rdOut").scrollIntoView({behavior:"smooth"}); }; },
+  prompt:()=>{ const tema = temaActo(), x = v_("acEf") !== "" ? EFEM[+v_("acEf")] : null, min = parseInt(v_("acDur")) || 30, pal = {15:["700","900"], 20:["900","1.200"], 30:["1.200","1.500"], 45:["1.600","2.000"]}[min] || ["1.200","1.500"], res = min < 20 ? "250 a 320" : min < 45 ? "350 a 450" : "450 a 600";
+    if(!tema && /Efeméride|Otro/.test(v_("acTipo"))){ toast("Elige la efeméride o escribe el tema"); return null; }
+    return `Escribe el libreto completo para un ${x ? "acto de conmemoración" : v_("acTipo")}${tema ? " sobre: " + tema : ""} en el Colegio Juan Pablo Segundo de Los Lagos (Chile), a cargo del ${nombreCurso(K.curso)}, el ${fISO(v_("acFe"))}. Duración del acto: ${v_("acDur")}. Presentadores: ${v_("acPres") || "dos estudiantes"}.
+Números del programa: ${v_("acNum") ? v_("acNum").split("\n").filter(Boolean).join("; ") : "propón un programa realista para un colegio" + (x ? ` (ideas: ${x.a.join("; ")})` : " (himno, reseña, uno o dos números artísticos o deportivos, palabras finales)")}.
+${x ? `Reseña con datos ya revisados. Es la base de tu texto: incluye todas sus ideas, puedes explicarlas mejor y adaptarlas a la edad, pero NO cambies ni agregues fechas, cifras, nombres ni citas:
+${x.r.join("\n")}
+Idea para la reflexión final: ${x.c}
+` : ""}Extensión: el libreto completo tiene entre ${pal[0]} y ${pal[1]} palabras. La reseña es la parte principal y tiene entre ${res} palabras, repartidas en 6 a 10 intervenciones de los presentadores, de 2 a 4 oraciones cada una. La reseña explica: qué se conmemora y cuándo; cómo era la época o el contexto; qué ocurrió y quiénes participaron; un ejemplo o detalle que interese a los estudiantes; qué cambió desde entonces; y por qué importa hoy en nuestra vida, en el colegio y en la comuna de Los Lagos.
+Formato: líneas que empiezan con "# " para cada parte (Bienvenida, Himno Nacional, Reseña, cada número, Reflexión final, Cierre); dentro, los textos que leen los presentadores con "Presentador 1:" y "Presentador 2:", y las indicaciones de escena entre corchetes. La bienvenida saluda a directivos, docentes, asistentes de la educación, estudiantes y familias. Cada número lleva una presentación de 2 o 3 oraciones que lo relaciona con el tema y un agradecimiento al terminar.
+Si no estás seguro de una fecha, una cifra o un nombre, no lo escribas: explica la idea sin ese dato. No inventes citas. Lenguaje claro para estudiantes de básica, fácil de leer en voz alta, tono solemne pero cercano, español de Chile. Entrega solo el libreto.`; }});
 
 /* ---------- Exportar notas al libro digital ---------- */
 HERR.exportar = (c)=>{
@@ -9736,15 +9751,16 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.30.1"></script>
-<script src="clases.js?v=3.30.1"></script>
-<script src="fotos.js?v=3.30.1"></script>
-<script src="ejemplos.js?v=3.30.1"></script>
-<script src="mantener.js?v=3.30.1"></script>
-<script src="accesible.js?v=3.30.1"></script>
-<script src="sinimagen.js?v=3.30.1"></script>
-<script src="anual.js?v=3.30.1"></script>
-<script src="tarjetas.js?v=3.30.1"></script>
-<script src="ayuda.js?v=3.30.1"></script>
+<script src="laminas.js?v=3.31.0"></script>
+<script src="clases.js?v=3.31.0"></script>
+<script src="fotos.js?v=3.31.0"></script>
+<script src="actos.js?v=3.31.0"></script>
+<script src="ejemplos.js?v=3.31.0"></script>
+<script src="mantener.js?v=3.31.0"></script>
+<script src="accesible.js?v=3.31.0"></script>
+<script src="sinimagen.js?v=3.31.0"></script>
+<script src="anual.js?v=3.31.0"></script>
+<script src="tarjetas.js?v=3.31.0"></script>
+<script src="ayuda.js?v=3.31.0"></script>
 </body>
 </html>
