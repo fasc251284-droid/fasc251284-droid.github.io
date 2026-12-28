@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.33.1">
+<link rel="stylesheet" href="tema.css?v=3.34.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1556,13 +1556,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.33.1"></script>
-<script src="omr.js?v=3.33.1"></script>
-<script src="simcemat.js?v=3.33.1"></script>
-<script src="imagenes.js?v=3.33.1"></script>
+<script src="caligrafia.js?v=3.34.0"></script>
+<script src="omr.js?v=3.34.0"></script>
+<script src="simcemat.js?v=3.34.0"></script>
+<script src="imagenes.js?v=3.34.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.33.1";
+const VERSION_APP = "3.34.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4800,7 +4800,7 @@ const MOMENTOS = [
   {n:"02", et:"En clases", ico:"👥", tit:"Dirige la clase", des:"Pasa lista, organiza grupos y maneja los tiempos.", h:[
     ["asistencia","✅","Asistencia"],["instrucciones","","Instrucciones en pantalla"],["conversar","","Pensar, conversar y compartir"],["pasillo","","Atrasos y permisos de baño"],["reloj","⏱️","Temporizador e intervalos"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["plano","🪑","Plano de sala"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
   {n:"03", et:"Evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige, crea instrumentos y calcula notas.", h:[
-    ["corrector","📷","Corrector con cámara"],["pendientes","","Pruebas pendientes"],["rubrica","📐","Instrumentos de evaluación"],["planillas","🗒️","Planillas con la nómina"],["decimas","➕","Registro de décimas"],["escala","📏","Escala de notas"],["promedios","🧮","Calculadora de promedios"],["exportar","📊","Exportar notas al libro"],["calendario","📅","Calendario de evaluaciones"],["promocion","📈","Promoción y acompañamiento"]]},
+    ["notas","","Notas y promedios del curso"],["corrector","📷","Corrector con cámara"],["pendientes","","Pruebas pendientes"],["rubrica","📐","Instrumentos de evaluación"],["planillas","🗒️","Planillas con la nómina"],["decimas","➕","Registro de décimas"],["escala","📏","Escala de notas"],["promedios","🧮","Calculadora de promedios"],["exportar","📊","Exportar notas al libro"],["calendario","📅","Calendario de evaluaciones"],["promocion","📈","Promoción y acompañamiento"]]},
   {n:"04", et:"Curso y familias", ico:"🤝", tit:"Acompaña a tu curso", des:"Comunicaciones, entrevistas, autorizaciones y cuidado de los estudiantes.", h:[
     ["comunicacion","✉️","Comunicaciones"],["entrevistas","🤝","Entrevistas con apoderados"],["reunion","","Reunión de apoderados"],["apoyos","🧩","Inclusión: PACI y apoyos"],["visuales","","Historias y apoyos visuales"],["informe","🏠","Informe al hogar"],["autorizaciones","📝","Autorizaciones con colilla"],["anotacion","🖊️","Anotaciones"],["salud","❤️","Indicaciones médicas"],["accidente","🚑","Accidente escolar"]]},
   {n:"05", et:"Registros", ico:"🗂️", tit:"Registra y documenta", des:"Leccionario, bitácora, documentos, actos, diplomas e implementos.", h:[
@@ -4834,6 +4834,7 @@ function abrirHerramienta(id, de){
   if(id === "fichas"){ ir("crear"); return; }
   if(id === "sopa"){ ir("crear"); st.plantilla = "sopa"; pintarPlantillas(); window.scrollTo({top:0}); return; }
   if(id === "registro"){ window.open(URL_EVALEF, "_blank"); toast("Abre Consolidado en Evaluaciones EF para ver los promedios"); return; }
+  if(id === "notas"){ contarUsoH(id); window.open(`../notas/?c=${K.curso}`, "_blank"); toast("Notas JP2 se abre aparte. Entra con tu misma cuenta para ver tus notas.", 5000); return; }
   if(id === "quiz"){ if(!fichas.length){ toast("Primero crea una ficha: el quiz usa sus preguntas"); ir("crear"); return; } ir("mis"); toast("Abre una ficha y toca “Quiz en la pizarra”", 3500); return; }
   if(HERR[id] && id !== "midia") contarUsoH(id);
   /* Al entrar se parte en blanco: lo anterior queda guardado en su lista. Si algo terminó de crearse mientras se estaba en otra pantalla, se muestra una vez */
@@ -5500,7 +5501,7 @@ HERR.promedios = (c)=>{
       <div class="prom-fila" style="margin-bottom:4px; grid-template-columns:32px 1fr 1fr 44px"><span></span><span class="nota">Nota</span><span class="nota">Ponderación %</span><span></span></div>
       <div id="prFilas">${filas.map((f,i)=>`<div class="prom-fila" style="grid-template-columns:32px 1fr 1fr 44px"><span class="n-et">N${i+1}</span><input class="inp" data-i="${i}" data-k="n" inputmode="decimal" placeholder="Ej: 5,8" value="${esc(f.n)}"><input class="inp" data-i="${i}" data-k="p" inputmode="decimal" placeholder="—" value="${esc(f.p)}"><button class="btn-ico" data-x="${i}" aria-label="Quitar nota ${i+1}">✕</button></div>`).join("")}</div>
       <button class="btn sec full" id="prMas">+ Agregar nota</button></div>
-    <button class="btn sec full" id="prLimpiar">Limpiar</button>`;
+    <button class="btn sec full" id="prLimpiar">Limpiar</button><p class="nota" style="text-align:center">Calcula un promedio suelto y no lo guarda. Para todo el curso usa <a href="#" id="prNot">Notas y promedios del curso</a>.</p>`; $("#prNot").onclick = e=>{ e.preventDefault(); abrirHerramienta("notas"); };
     const pintaRes = (r, txt)=>{ const an = $("#prAn"), est = $("#prEst");
       if(r == null){ $("#prRes").textContent = "—"; an.style.setProperty("--v", 0); an.style.removeProperty("--c"); est.className = "estado"; est.textContent = "Sin notas"; $("#prDet").textContent = txt; return; }
       const col = r < 4 ? "var(--mal)" : "var(--ok)"; $("#prRes").textContent = fmt1(r); an.style.setProperty("--v", Math.max(0, (r - 1) / 6 * 100)); an.style.setProperty("--c", col);
@@ -9707,13 +9708,13 @@ Reglas: un párrafo de 90 a 140 palabras; describe, analiza (por qué pasó) y p
   pintar();
 };
 
-const ICO_H = {anual:"calendar-range", presenta:"presentation", unidad:"clipboard-list", visuales:"image", documento:"file-text", planmes:"calendar-days", caligrafia:"pen-line", fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
+const ICO_H = {notas:"book-open", anual:"calendar-range", presenta:"presentation", unidad:"clipboard-list", visuales:"image", documento:"file-text", planmes:"calendar-days", caligrafia:"pen-line", fichas:"file-text", escala:"ruler", papel:"grid-3x3", calculos:"calculator", tickets:"layout-grid", plano:"armchair", grupos:"users", ruleta:"ferris-wheel",
   reloj:"timer", quiz:"presentation", registro:"chart-column", decimas:"circle-plus", planillas:"clipboard-list", promedios:"sigma", comunicacion:"mail", anotacion:"pen-line", leccionario:"notebook-pen", diplomas:"award",
   estaciones:"flag", asistencia:"user-check", marcador:"trophy", ruido:"volume-2", corrector:"scan-line", calendario:"calendar-days", entrevistas:"messages-square", informe:"house", transcribir:"scan-text",
   autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"timer", sopa:"type", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb", pendientes:"hourglass", instrucciones:"monitor", conversar:"messages-square", pasillo:"arrow-right-left", etiquetas:"ticket", reunion:"users", promocion:"target", apoyos:"puzzle", reflexion:"message-square"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"messages-square"}, {c:"#0f6b78", ct:"#dcf0f2", i:"notebook-pen"}];
 /* palabras para el buscador de herramientas */
-const CLAVES_H = {pendientes:"pruebas atrasadas recuperativas ausentes falto rendir evaluacion certificado trabajos no entregados", instrucciones:"proyectar pizarra consigna pasos actividad pagina materiales reloj", conversar:"think pair share 1-2-4 todos parejas dialogo discusion pregunta pensar compartir oral", pasillo:"tarde puntualidad bano permiso salida pase control", etiquetas:"nombres cuadernos rotulos stickers casillero percha puesto credencial gafete salida pedagogica identificacion", reunion:"pauta acta temas firmas asistencia apoderados citacion acuerdos", anual:"planificacion anual carta gantt cronograma año unidades cobertura oa meses utp semestre planner", presenta:"powerpoint ppt pptx diapositivas laminas presentacion proyectar slides pizarra imagenes", unidad:"planificacion unidad clase a clase planificar anual word oa indicadores utp dua", visuales:"historia social pictogramas pictograma arasaac tea autismo pie nee rutina agenda visual anticipacion tablero comunicacion vocabulario imagenes", documento:"carta discurso proyecto oficio solicitud correo acta informe resumen reglamento escribir redactar texto word pdf documento", planmes:"planificacion mensual planificar mes formato colegio word utp unidad semana", caligrafia:"caligrafia escritura letra ligada manuscrita imprenta trazar repasar abecedario silabas nombres lectoescritura", promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
+const CLAVES_H = {notas:"notas jp2 promedio promedios calificaciones registro libro semestre poner agregar nota anual asignatura", pendientes:"pruebas atrasadas recuperativas ausentes falto rendir evaluacion certificado trabajos no entregados", instrucciones:"proyectar pizarra consigna pasos actividad pagina materiales reloj", conversar:"think pair share 1-2-4 todos parejas dialogo discusion pregunta pensar compartir oral", pasillo:"tarde puntualidad bano permiso salida pase control", etiquetas:"nombres cuadernos rotulos stickers casillero percha puesto credencial gafete salida pedagogica identificacion", reunion:"pauta acta temas firmas asistencia apoderados citacion acuerdos", anual:"planificacion anual carta gantt cronograma año unidades cobertura oa meses utp semestre planner", presenta:"powerpoint ppt pptx diapositivas laminas presentacion proyectar slides pizarra imagenes", unidad:"planificacion unidad clase a clase planificar anual word oa indicadores utp dua", visuales:"historia social pictogramas pictograma arasaac tea autismo pie nee rutina agenda visual anticipacion tablero comunicacion vocabulario imagenes", documento:"carta discurso proyecto oficio solicitud correo acta informe resumen reglamento escribir redactar texto word pdf documento", planmes:"planificacion mensual planificar mes formato colegio word utp unidad semana", caligrafia:"caligrafia escritura letra ligada manuscrita imprenta trazar repasar abecedario silabas nombres lectoescritura", promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
   plano:"sala puestos ubicacion", marcador:"puntos equipos competencia", ruido:"volumen silencio microfono", juegos:"60 minutos ley 21778 actividad fisica diaria pausa activa recreo activo inicio activo juegos banco educacion fisica movimiento lluvia sala mesa tablero kinder prekinder parvularia proyectar pausa registro informe minutos bingo memorice cartas dado naipe domino", actividades:"ideas actividad inicio cierre juego de aula dinamica cooperativo lenguaje matematica ciencias historia ingles artes musica tecnologia", estaciones:"circuito tarjetas",
   corrector:"prueba hoja respuestas foto camara nota notas corregir", rubrica:"rubrica rúbrica lista de cotejo escala de apreciación autoevaluación coevaluación instrumento criterios niveles pauta", banco:"preguntas prueba armar", planillas:"lista cotejo nomina curso notas registro", decimas:"participacion puntos extra notas",
   escala:"notas tabla exigencia", promedios:"notas promedio calcular", exportar:"notas excel libro digital", calendario:"fechas pruebas evaluaciones",
@@ -9770,18 +9771,18 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.33.1"></script>
-<script src="clases.js?v=3.33.1"></script>
-<script src="fotos.js?v=3.33.1"></script>
-<script src="lecturas.js?v=3.33.1"></script>
-<script src="actos.js?v=3.33.1"></script>
-<script src="aula.js?v=3.33.1"></script>
-<script src="ejemplos.js?v=3.33.1"></script>
-<script src="mantener.js?v=3.33.1"></script>
-<script src="accesible.js?v=3.33.1"></script>
-<script src="sinimagen.js?v=3.33.1"></script>
-<script src="anual.js?v=3.33.1"></script>
-<script src="tarjetas.js?v=3.33.1"></script>
-<script src="ayuda.js?v=3.33.1"></script>
+<script src="laminas.js?v=3.34.0"></script>
+<script src="clases.js?v=3.34.0"></script>
+<script src="fotos.js?v=3.34.0"></script>
+<script src="lecturas.js?v=3.34.0"></script>
+<script src="actos.js?v=3.34.0"></script>
+<script src="aula.js?v=3.34.0"></script>
+<script src="ejemplos.js?v=3.34.0"></script>
+<script src="mantener.js?v=3.34.0"></script>
+<script src="accesible.js?v=3.34.0"></script>
+<script src="sinimagen.js?v=3.34.0"></script>
+<script src="anual.js?v=3.34.0"></script>
+<script src="tarjetas.js?v=3.34.0"></script>
+<script src="ayuda.js?v=3.34.0"></script>
 </body>
 </html>

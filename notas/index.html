@@ -484,7 +484,7 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.18.3";
+const VERSION_APP = "2.18.4";
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -684,7 +684,7 @@ const claveDe = (cursoId) => (S.anio === 2026 ? cursoId : S.anio + "-" + cursoId
 
 /* ---------- Estado ---------- */
 const S = {
-  cursoId: lsGet(PRE + "curso", "c1"),
+  cursoId: (/[?&]c=(c[1-8])(?:&|$)/.exec(location.search) || [])[1] || lsGet(PRE + "curso", "c1"), // Fichas JP2 abre directo en el curso
   anio: lsGet(PRE + "anio", null) || anioEscolar(),
   datos: null,
   vista: "asignaturas",   // asignaturas | asignatura | resumen
@@ -694,6 +694,7 @@ const S = {
   sync: "ok",             // ok | guardando | pendiente | local
   error: ""
 };
+if (/[?&]c=c[1-8](&|$)/.test(location.search)) { lsSet(PRE + "curso", S.cursoId); try { history.replaceState(null, "", location.pathname); } catch (e) {} }
 const LECTURA = { fotos: [], leyendo: false, resultado: null };
 let deshacer = null;
 
