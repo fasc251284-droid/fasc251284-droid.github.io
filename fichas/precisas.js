@@ -53,6 +53,8 @@ const LAMP = {
   mapa_chile_regiones:{r:.2157, h:470, g:1, n:"Regiones de Chile", nota:"Mapa sin islas oceánicas ni Antártica Chilena.", tema:"regiones de chile|division politica|regiones?", p:{
     arica:[69,3.2,"Arica y Parinacota","arica(?: y parinacota)?"], tarapaca:[72,8,"Tarapacá","tarapaca"], antofagasta:[78,16.2,"Antofagasta","antofagasta"], atacama:[65.5,26,"Atacama","region de atacama|atacama"], coquimbo:[54,34.3,"Coquimbo","coquimbo"], valparaiso:[55,39.4,"Valparaíso","valparaiso"], metropolitana:[58,41.8,"Metropolitana","metropolitana"], ohiggins:[53,43.9,"O’Higgins","o.?higgins"], maule:[49,47,"Maule","maule"], nuble:[45,49.5,"Ñuble","nuble"], biobio:[42,51.7,"Biobío","bio.?bio"], araucania:[43,54.6,"La Araucanía","araucania"], los_rios:[38.5,58.1,"Los Ríos","los rios"], los_lagos:[41.9,62,"Los Lagos","los lagos"], aysen:[42,74.5,"Aysén","aysen"], magallanes:[38,87,"Magallanes","magallanes"]}}
 };
+/* Crédito que exige la licencia de cada ilustración, en letra chica bajo la lámina */
+const LAMP_CR = (k)=> ["digestivo","respiratorio","excretor","corazon","musculos","cerebro","ojo","oido","piel","diente","celula_animal"].includes(k) ? "Ilustración adaptada de Servier Medical Art, CC BY 3.0." : k === "celula_vegetal" ? "Ilustración adaptada de D. Burhade y N. Patel, CC BY 4.0." : k === "flor" ? "Ilustración adaptada de F. Bouché, CC BY 4.0." : "";
 const LAMP_ASIG = (a)=>{ const k = Object.keys(LAMP), nat = k.filter(x=> !LAMP[x].g); return /Ciencias (?:Nat|para)|Biolog|Orientaci/i.test(a||"") ? nat : /Historia|Geograf/i.test(a||"") ? k.filter(x=> LAMP[x].g) : /F[ií]sica/i.test(a||"") ? ["esqueleto","musculos","corazon","respiratorio"] : []; };
 const sinTil = (t)=> String(t ?? "").replace(/\*\*/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9’']+/g, " ").trim(), claveL = (t)=> sinTil(t).replace(/[’' ]+/g, "_");
 Object.values(LAMP).forEach(L=> Object.entries(L.p).forEach(([k, v])=>{ v.re = new RegExp(`(?:^| )(?:${v[3].replace(/[^a-z0-9’'?:()|\[\]\\.* ]+/g, " ")})(?= |$)`); }));
@@ -82,6 +84,7 @@ TODO.lamina = (f)=>{ const k = lamK(f.k, f.t), L = LAMP[k]; if(!L) throw 0; let 
     const al = Math.max(h, alto(D.i), alto(D.d)), wi = D.i.length ? Math.max(...D.i.map(e=> e.w)) + 26 : 0, wd = D.d.length ? Math.max(...D.d.map(e=> e.w)) + 26 : 0, tw = Math.max(wi + w + wd, 200), tt = tit(f.t, tw); W = tw; X0 = (tw - (wi + w + wd)) / 2 + wi; Y0 = tt[1] + (al - h) / 2; g = tt[0] + dib(X0, Y0);
     ["i", "d"].forEach(q=> reparte(D[q].map(e=> ({e, t:e.y + (al - h) / 2, a:e.a})), al, 5).forEach(({e, c})=>{ const cx = q === "i" ? X0 - 26 - e.w / 2 : X0 + w + 26 + e.w / 2, cy = tt[1] + c; hl += hilo(cx + (q === "i" ? e.w / 2 : -e.w / 2), cy, X0 + e.x, Y0 + e.y); cj += caja(e, cx, cy); })); H = tt[1] + al; }
   if(nota){ const N = corta(nota, W, 10.5); cj += N.map((t, i)=> T(W / 2, H + 14 + i * 13, t, {s:10.5, c:"#4a5f6c"})).join(""); H += 6 + N.length * 13; }
+  const cr = img && LAMP_CR(k); if(cr){ const N = corta(cr, W, 9); cj += N.map((t, i)=> T(W / 2, H + 13 + i * 11, t, {s:9, c:"#5b6f7b"})).join(""); H += 6 + N.length * 11; }
   return [g + hl + cj, W, H + 2, `Lámina: ${L.n}.${E.length ? " Señala " + E.map(e=> sinTil(e.n) === sinTil(e.d[2]) ? e.n : `${e.n}: ${e.d[2]}`).join(", ") : ""}`]; };
 })();
 
