@@ -1,7 +1,7 @@
 /* Caché propia de Fichas. Solo borra sus propias versiones viejas,
    para no tocar las cachés de las otras apps del mismo dominio. */
-const CACHE = "fichas-jp2-3.29.2";
-const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=3.29.2", "./nunito.woff2", "./escudo.png", "./caligrafia.js?v=3.29.2", "./omr.js?v=3.29.2", "./simcemat.js?v=3.29.2", "./imagenes.js?v=3.29.2", "./fotos.js?v=3.29.2", "./ejemplos.js?v=3.29.2", "./mantener.js?v=3.29.2", "./accesible.js?v=3.29.2", "./sinimagen.js?v=3.29.2", "./anual.js?v=3.29.2", "./tarjetas.js?v=3.29.2", "./ayuda.js?v=3.29.2", "./laminas.js?v=3.29.2", "./clases.js?v=3.29.2", "./jszip.min.js?v=3.29.2", "./act60.json?v=3.29.2", "./dibujos60.js?v=3.29.2", "./plantillas/planificacion-mensual.docx?v=3.29.2", "./letra-ligada.ttf", "./fuentes/planilla-regular.ttf", "./fuentes/planilla-bold.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const CACHE = "fichas-jp2-3.30.0";
+const BASICOS = ["./", "./index.html", "./manifest.json", "./tema.css?v=3.30.0", "./nunito.woff2", "./figtree.woff2", "./escudo.png", "./caligrafia.js?v=3.30.0", "./omr.js?v=3.30.0", "./simcemat.js?v=3.30.0", "./imagenes.js?v=3.30.0", "./fotos.js?v=3.30.0", "./ejemplos.js?v=3.30.0", "./mantener.js?v=3.30.0", "./accesible.js?v=3.30.0", "./sinimagen.js?v=3.30.0", "./anual.js?v=3.30.0", "./tarjetas.js?v=3.30.0", "./ayuda.js?v=3.30.0", "./laminas.js?v=3.30.0", "./clases.js?v=3.30.0", "./jszip.min.js?v=3.30.0", "./act60.json?v=3.30.0", "./dibujos60.js?v=3.30.0", "./plantillas/planificacion-mensual.docx?v=3.30.0", "./letra-ligada.ttf", "./fuentes/planilla-regular.ttf", "./fuentes/planilla-bold.ttf", "./letra-imprenta.ttf", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASICOS.map((u) => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting()));

@@ -1,6 +1,9 @@
 /* Diseño de la app: azul, azul marino y dorado. Todo el tema vive en este archivo. */
 @font-face{font-family:Nun; src:url(nunito.woff2) format("woff2"); font-weight:200 1000; font-display:swap}
-body,button,input,select,textarea{font-family:Nun,sans-serif!important}
+/* letra de la app; el tope de 700 evita la negrita demasiado gruesa. Las diapositivas y tarjetas de los niños siguen con Nun */
+@font-face{font-family:Fig; src:url(figtree.woff2) format("woff2"); font-weight:300 700; font-display:swap}
+body,button,input,select,textarea{font-family:Fig,sans-serif!important}
+.lam,.lam *,.lam-pr,.lam-pr *{font-family:Nun,sans-serif!important}
 :root{--sec:#1f7fb0; --secl:#e3f1f9}
 body{background:var(--secl)!important}
 .top{background:var(--sec)!important; box-shadow:none!important; padding-bottom:18px!important; border-radius:0 0 26px 26px}
@@ -381,3 +384,56 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
 .tj-et{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px} .tj-et .campo{margin-bottom:0} .tj-et .inp{padding-left:9px; padding-right:6px} @media (max-width:600px){ .tj-et{grid-template-columns:1fr} }
 .acc > summary{font-weight:800; font-size:16px; cursor:pointer; min-height:28px} .pauta-formas ul{margin:4px 0 0; padding-left:20px} .pauta-formas li{margin:2px 0}
 .pm-tri{margin:-6px 0 12px; line-height:1.5}
+
+/* ===== Diseño 3.30: una sola forma, campos blancos y el color solo donde ayuda ===== */
+:root{--r:11px; --bor:#c9d3da; --tin:#14293a; --fon:#f4f7f8}
+body{background:var(--fon)!important}
+.top{border-radius:0!important}
+.top .tit b{letter-spacing:-.2px!important} .top .tit span{font-weight:500!important}
+.card,.mom,.midia,.g-card,.fav-h{border-radius:16px!important}
+.card,.fav-h,.mom{border:1px solid #e1e7eb!important; box-shadow:none!important}
+.btn,.inp,.seg,.pl,#plantillas .pl,.pl-banco,.chips button,.tipos button,#lcFichas button,.lc-mom .chips.sel button,.fav-grid button,.ins-tipos button,.lc-form button,.pm-dias button,.pm-fechas button,.pla-g5 button,.an-ms button,.as-dia,.lam-te button,.tj-g button,.ay-g button,.alumnos button,.tabs button,.g-chips button,.btn-mini,.rs-refb,.cursos button,#btnAyuda,.cob-num div,.cob-oa,.nube,.rp-oa,.lc-plan,.pla-fe,.rev,.rev-it,.ef-ok,.nav button .pastilla{border-radius:var(--r)!important}
+.seg button{border-radius:8px!important; font-weight:600!important}
+.seg{background:#e8edf0!important}
+.btn{font-weight:700!important}
+.card h2,.mom h2,.fav-h h2,.card > h2,.card > summary{font-size:18px!important; font-weight:700!important; color:var(--tin)!important}
+.tit-ic{border-radius:9px!important}
+.campo > span,.campo > span *{font-weight:600!important; color:#33454f!important}
+.inp{background-color:#fff!important; border:1.5px solid var(--bor)!important; font-weight:500!important; color:var(--tin)!important}
+.inp:focus{border-color:var(--sec)!important}
+.inp::placeholder{color:#64747f!important; font-weight:400!important}
+.chips button,.tipos button,.lc-form button,.pm-dias button,.pm-fechas button,.pla-g5 button{font-weight:600!important}
+.chips:not(.sel) button:not(.on),.tipos button:not(.on){background:#fff!important; border:1.5px solid var(--bor)!important; color:#22333f!important}
+.lc-form button:not(.on),.pm-dias button:not(.on),.pla-g5 button:not(.on),.as-dia:not(.on),.pm-fechas button:not(.no){border-color:var(--bor)}
+.btn.sec:not(.t-ia):not(.t-nav):not(.peligro):not(.t-wa){background:#fff!important; border:1.5px solid var(--sec)!important; color:var(--sec2)!important}
+.btn.t-add:not(.pri){border-style:dashed!important}
+.btn.sec.t-ia{border-color:transparent!important}
+#plantillas .pl{background:#fff!important; border:1.5px solid #d3dce1!important}
+#plantillas .pl b{color:var(--tin)!important; font-weight:600!important; letter-spacing:0!important}
+#plantillas .pl.on{background:var(--pc)!important; border-color:var(--pc)!important} #plantillas .pl.on b,#plantillas .pl.on small{color:#fff!important}
+#plantillas .pl small{font-weight:500!important}
+@media (max-width:999px){ #plantillas .pl.on{padding-right:28px!important} }
+.fav-grid button{background:#fff!important; border:1.5px solid #d3dce1!important; font-weight:600!important; color:var(--tin)!important}
+.pl-banco{background:#fff!important; border-color:#d3dce1!important; color:var(--tin)!important} .pl-banco b{font-weight:600}
+.midia{background:#ffe08a!important; border:0!important}
+.nav button{font-weight:600!important}
+.ins-tipos button{border:1.5px solid #d3dce1!important; background:#fff!important} .ins-tipos button b{font-weight:600!important; color:var(--tin)!important}
+.ins-tipos button.on{border-color:var(--sec)!important; background:var(--secl)!important; box-shadow:inset 0 0 0 1px var(--sec)!important}
+/* todo lo que antes era azul fijo toma el color de su sección (las hojas impresas y las diapositivas no cambian) */
+body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
+.hoja,.hoja-marco,.hoja-escala,.lam,.lam-pr{--azul:#1f7fb0; --azul-oscuro:#175f85; --azul-claro:#e4f0f8}
+.lc-dd{background:#fff!important; border-color:var(--bor)!important; border-radius:var(--r)!important}
+.aviso .pla-lk{min-height:0; padding:8px 0; margin:-8px 0; line-height:inherit}
+@media (max-width:699px){ .fila2:has(#pCab) > .campo:not(:last-child){margin-bottom:14px} }
+.vi-t button{border:1.5px solid #d3dce1!important; border-radius:var(--r)!important; background:#fff!important} .vi-t button b{font-weight:600} .vi-t button.on{border-color:var(--sec)!important; background:var(--secl)!important; box-shadow:inset 0 0 0 1px var(--sec)!important}
+.lc-dd > summary{background:#fff!important} .lc-dd > summary small{color:var(--sec2)!important}
+.lc-dd > summary{background:#fff!important}
+.barra-f button{border-radius:var(--r)} .barra-f button:not(.oro):not(.bien):not(.ojo){background:#fff; border-color:var(--bor); color:var(--tin)} .barra-f button:not(.oro):not(.bien):not(.ojo) .ic{color:var(--sec)} .barra-f b{font-weight:600}
+.herr .mos,.mom .cab-m .mos{border-radius:var(--r)!important}
+.herr{font-weight:600!important}
+.cursos button{aspect-ratio:auto!important; min-height:44px!important}
+#tabs button[data-t=pauta]:not(.on){color:#7d4a00!important}
+.m60-t:not(.falta){color:#0f6345!important}
+@media (max-width:400px){ #plantillas .pl b{font-size:13.5px!important} #plantillas .pl.on{padding-right:24px!important} }
+@media (max-width:360px){ body.en-ficha .top .tit b{font-size:17px!important} #topSub{font-size:12.5px!important} #oaEje{padding-left:9px; padding-right:24px; letter-spacing:-.02em; font-size:16px} }
+@media (max-width:350px){ #plantillas .pl{gap:6px!important; padding:8px 5px!important} #plantillas .pl b{font-size:12.5px!important; letter-spacing:-.01em!important} }
