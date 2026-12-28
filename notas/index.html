@@ -14,6 +14,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/notas/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/notas/icon-192.png">
 <style>
+/* Bordes seguros del teléfono; dentro de Fichas JP2 los pone Fichas */
+:root{--sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom)} html.dentro{--sat:0px; --sab:0px}
 :root{
   --azul:#1f7fb0; --azul-oscuro:#175f85; --azul-claro:#e4f0f8; --oro:#e0980f; --oro-claro:#fdf3df;
   --fondo:#eef3f6; --surface:#fff; --surface-2:#f4f8fa; --ink:#102b38; --soft:#536a7a; --line:#d5e0e7;
@@ -31,7 +33,7 @@ a{color:var(--azul)}
 
 /* Cabecera */
 .cab{position:sticky; top:0; z-index:20; background:linear-gradient(135deg,var(--azul-oscuro),var(--azul)); color:#fff;
-  padding:calc(env(safe-area-inset-top) + 8px) 14px 10px; border-bottom:3px solid var(--oro); display:flex; align-items:center; gap:10px}
+  padding:calc(var(--sat) + 8px) 14px 10px; border-bottom:3px solid var(--oro); display:flex; align-items:center; gap:10px}
 .cab img{width:40px; height:40px; border-radius:50%; background:#fff; flex:0 0 auto}
 .cab select{flex:1; min-width:0; appearance:none; -webkit-appearance:none; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14);
   color:#fff; border-radius:999px; padding:9px 34px 9px 16px; font-weight:700; font-size:18px;
@@ -42,7 +44,7 @@ a{color:var(--azul)}
 .cab .estado b{display:block; font-size:13px}
 .btn-ajustes{border:0; background:rgba(255,255,255,.14); color:#fff; width:44px; height:44px; border-radius:50%; font-size:20px; flex:0 0 auto}
 
-main{padding:14px 14px calc(env(safe-area-inset-bottom) + 96px); max-width:900px; margin:0 auto}
+main{padding:14px 14px calc(var(--sab) + 96px); max-width:900px; margin:0 auto}
 .tarjeta{background:var(--surface); border-radius:var(--r); padding:16px; box-shadow:0 1px 3px rgba(16,43,56,.08); margin-bottom:14px}
 h1{font-size:22px; margin:0 0 4px}
 h2{font-size:19px; margin:0 0 4px}
@@ -115,7 +117,7 @@ tr.retirado td.izq input, tr.retirado .nombre-r{color:#6b7280}
 
 /* Barra inferior */
 .barra{position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--surface); border-top:1px solid var(--line);
-  display:flex; padding:6px 8px calc(env(safe-area-inset-bottom) + 6px)}
+  display:flex; padding:6px 8px calc(var(--sab) + 6px)}
 .barra button{flex:1; border:0; background:none; color:var(--soft); padding:8px 4px; font-size:13px; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:52px}
 .barra button span{font-size:22px}
 .barra button.on{color:var(--azul)}
@@ -123,7 +125,7 @@ tr.retirado td.izq input, tr.retirado .nombre-r{color:#6b7280}
 /* Modal */
 .velo{position:fixed; inset:0; background:rgba(16,43,56,.45); z-index:50; display:flex; align-items:flex-end; justify-content:center}
 .modal{background:var(--surface); width:100%; max-width:560px; max-height:92vh; overflow:auto; border-radius:22px 22px 0 0;
-  padding:20px 18px calc(env(safe-area-inset-bottom) + 18px)}
+  padding:20px 18px calc(var(--sab) + 18px)}
 @media (min-width:700px){ .velo{align-items:center} .modal{border-radius:22px} }
 .modal h3{margin:0 0 4px; font-size:20px}
 .campo{width:100%; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); margin-top:8px}
@@ -141,11 +143,11 @@ label.lbl{display:block; font-size:14px; font-weight:700; color:var(--soft); mar
 .interruptor input{width:24px; height:24px}
 
 /* Ingreso */
-.ingreso{max-width:420px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 40px) 20px 30px; text-align:center}
+.ingreso{max-width:420px; margin:0 auto; padding:calc(var(--sat) + 40px) 20px 30px; text-align:center}
 .ingreso img{width:96px; height:96px; border-radius:50%}
 .ingreso .tarjeta{text-align:left; margin-top:18px}
 
-.toast{position:fixed; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 32px); bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:60; background:#102b38; color:#fff;
+.toast{position:fixed; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 32px); bottom:calc(var(--sab) + 84px); z-index:60; background:#102b38; color:#fff;
   padding:12px 16px; border-radius:12px; font-size:15px; max-width:92vw; box-shadow:0 6px 20px rgba(0,0,0,.25); display:flex; gap:12px; align-items:center}
 .toast button{border:1px solid rgba(255,255,255,.4); background:none; color:#fff; border-radius:8px; padding:6px 10px; font-weight:700}
 td.sem,th.sem{background:var(--oro-claro)}
@@ -186,7 +188,7 @@ input.celda::placeholder{color:#8aa0ad; font-weight:600}
 .h-nota{font-size:10px; color:#555; margin:8px 0 0}
 .previa-ayuda{margin:0; padding:6px 16px 0; text-align:center; font-size:13px; color:var(--soft); background:var(--surface)}
 .previa-caja{cursor:zoom-in}
-.previa-pie{padding:12px 16px calc(env(safe-area-inset-bottom) + 12px); border-top:1px solid var(--line); background:var(--surface)}
+.previa-pie{padding:12px 16px calc(var(--sab) + 12px); border-top:1px solid var(--line); background:var(--surface)}
 .version{color:var(--soft); font-size:12px; text-align:center; margin-top:18px}
 
 /* ===== Diseño 2.5: colores por asignatura ===== */
@@ -262,20 +264,20 @@ body{background-image:none}
 .leyenda .nota-ley{grid-column:1/-1; border-left:0; min-height:0; background:none; box-shadow:none; padding:2px 4px; font-size:12px}
 @media (min-width:700px){ .leyenda{grid-template-columns:repeat(4, minmax(0,1fr))} }
 
-.barra{left:12px; right:12px; bottom:calc(env(safe-area-inset-bottom) + 10px); border:0; border-radius:24px; padding:6px;
+.barra{left:12px; right:12px; bottom:calc(var(--sab) + 10px); border:0; border-radius:24px; padding:6px;
   background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4);
   box-shadow:0 10px 30px rgba(12,53,80,.22); max-width:520px; margin:0 auto}
 .barra button{flex-direction:row; justify-content:center; gap:8px; font-size:15px; border-radius:18px; min-height:50px}
 .barra button span{font-size:20px}
 .barra button.on{background:linear-gradient(135deg,#0c3550,#1f7fb0); color:#fff; box-shadow:0 6px 14px -6px #0c3550}
-main{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
-.toast{bottom:calc(env(safe-area-inset-bottom) + 84px)}
+main{padding-bottom:calc(var(--sab) + 110px)}
+.toast{bottom:calc(var(--sab) + 84px)}
 
 /* iOS 26 dibuja su propio velo borroso sobre los ~40 pt de arriba de la app instalada
    (no se puede apagar). La cabecera baja su contenido bajo ese velo: arriba solo queda azul liso. */
 /* Solo cuando la página corre bajo la hora (instalación antigua): si la hora tiene su propia franja, no se agrega nada. */
-html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 8px + min(32px, env(safe-area-inset-top) * 100))}
-@media (orientation:landscape){ html.ios-app .cab{padding-top:calc(env(safe-area-inset-top) + 8px)} }
+html.ios-app .cab{padding-top:calc(var(--sat) + 8px + min(32px, var(--sat) * 100))}
+@media (orientation:landscape){ html.ios-app .cab{padding-top:calc(var(--sat) + 8px)} }
 
 /* Nada se mueve solo: sin rebote al tirar la pantalla ni al deslizar la tabla de lado. */
 html, body{overscroll-behavior:none}
@@ -473,7 +475,7 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
 </style>
 </head>
 <body>
-<script>if (window.navigator.standalone === true) document.documentElement.classList.add("ios-app");</script>
+<script>if (window.self !== window.top) document.documentElement.classList.add("dentro"); else if (window.navigator.standalone === true) document.documentElement.classList.add("ios-app");</script>
 <div id="app"></div>
 <div id="capa"></div>
 <!-- Selector de fotos fijo en la página: en el iPhone, uno creado al vuelo a veces no avisa cuando se elige la foto. -->
@@ -484,7 +486,8 @@ body,button,input,select,textarea{font-family:Nun,sans-serif!important}
    Un curso, sus asignaturas, la foto de cada página de notas del libro
    y el promedio de cada asignatura y el promedio general.
    ========================================================= */
-const VERSION_APP = "2.18.4";
+const VERSION_APP = "2.19.0";
+const DENTRO = document.documentElement.classList.contains("dentro"); // abierta dentro de Fichas JP2
 const SUPABASE_URL = "https://oktinlfoxjdohjukhwqw.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xcSV6janC_6H0PqWcMvrAg_lyCU6cj1";
 /* Misma tabla que Evaluaciones EF, en filas propias ("notas-c6"): Evaluaciones
@@ -706,7 +709,9 @@ async function iniciarServidor() {
       new Promise((_, r) => setTimeout(() => r(new Error("tardó demasiado")), 8000))]);
     /* Misma llave de sesión que Evaluaciones EF: en Safari, si ya entraste
        allá, aquí entras directo. */
-    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "sb-evalef-auth" } });
+    /* Dentro de Fichas JP2 se usa la cuenta que ya está abierta allá: es la misma, no hay que entrar de nuevo */
+    const llaveSesion = DENTRO && localStorage.getItem("sb-kitjp2-auth") ? "sb-kitjp2-auth" : "sb-evalef-auth";
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: llaveSesion } });
     /* Al abrir el enlace del correo de recuperación, se pide la contraseña nueva. */
     sb.auth.onAuthStateChange((evento) => { if (evento === "PASSWORD_RECOVERY") setTimeout(pedirClaveNueva, 800); });
   } catch { sb = null; }
@@ -3341,7 +3346,7 @@ document.addEventListener("click", async (evt) => {
       <label class="lbl" for="sel-anio">Año escolar</label>
       <select class="campo" id="sel-anio" style="margin-bottom:10px">${aniosDisponibles().map((y) => `<option${y === S.anio ? " selected" : ""}>${y}</option>`).join("")}</select>
       <button class="btn ancho" data-a="clave">🔑 ${claveGemini() ? "Cambiar" : "Poner"} la clave de Gemini</button>
-      ${S.sesion ? `<button class="btn ancho" style="margin-top:8px" data-a="salir">Cerrar sesión</button>` : `<button class="btn ancho" style="margin-top:8px" data-a="ir-ingreso">Entrar con mi cuenta</button>`}
+      ${S.sesion && DENTRO ? `<p class="nota" style="margin-top:8px">Estás dentro de Fichas JP2. La sesión se cierra en los Ajustes de esa app.</p>` : S.sesion ? `<button class="btn ancho" style="margin-top:8px" data-a="salir">Cerrar sesión</button>` : `<button class="btn ancho" style="margin-top:8px" data-a="ir-ingreso">Entrar con mi cuenta</button>`}
       <button class="btn ancho" style="margin-top:8px" data-a="cerrar">Listo</button>
       <p class="version">Versión ${VERSION_APP}</p>`);
     return;

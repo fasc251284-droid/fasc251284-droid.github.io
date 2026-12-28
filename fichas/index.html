@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.34.0">
+<link rel="stylesheet" href="tema.css?v=3.34.1">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1556,13 +1556,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.34.0"></script>
-<script src="omr.js?v=3.34.0"></script>
-<script src="simcemat.js?v=3.34.0"></script>
-<script src="imagenes.js?v=3.34.0"></script>
+<script src="caligrafia.js?v=3.34.1"></script>
+<script src="omr.js?v=3.34.1"></script>
+<script src="simcemat.js?v=3.34.1"></script>
+<script src="imagenes.js?v=3.34.1"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.34.0";
+const VERSION_APP = "3.34.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4384,12 +4384,12 @@ async function ingresar(correo, clave){
     ajustes.enc4 = ""; ajustes.asig = ""; ajustes.perfilOk = false; ajustes.clave = ""; ajustes.modelo = ""; ajustes.pexels = ""; Object.keys(localStorage).filter(k=> k.startsWith("fichasjp2_")).forEach(k=> localStorage.removeItem(k)); LS.set("ajustes", ajustes); notaModo(); setTimeout(bienvenida, 900); // el nombre y la clave tampoco pasan de una persona a otra
     fichas = []; st.ficha = null; K.kit = {decimas:{}, planos:{}}; K.rosters = {}; K.visto = null; guardarFichas(); LS.set("kit", K.kit); LS.set("kitPend", false); tomarHuella();
   }
-  K.user = data.user; LS.set("correoK", correo); LS.set("conCta", true); LS.set("kitDe", data.user.id);
+  soltarNotas(); K.user = data.user; LS.set("correoK", correo); LS.set("conCta", true); LS.set("kitDe", data.user.id);
   await sincronizar();
 }
 /* Deja este equipo como nuevo: para computadores que usan varios profesores */
-async function quitarDeEsteEquipo(){
-  const cta = !!K.user;
+async function quitarDeEsteEquipo(){ soltarNotas();
+  const cta = !!K.user, uidN = K.user && K.user.id;
   if(cta){ cargando(true, "Guardando en tu cuenta…", ""); try{ marcarCambios(); await subirKit(); }catch(e){} cargando(false); }
   const falta = !cta || LS.get("kitPend", false);
   if(!confirm(falta ? (cta ? "Una parte todavía no se sube a tu cuenta. Si sigues, eso se pierde.\n\n¿Quitar tus datos de este equipo?" : "No has entrado con una cuenta: lo que hay aquí no está guardado en otra parte. Haz antes un respaldo con «Respaldar».\n\n¿Quitar todo igual?") : "Tu trabajo ya está en tu cuenta. Se quitarán de este equipo tus fichas, cursos, nombre y clave de IA.\n\n¿Seguir?")) return;
@@ -4398,10 +4398,11 @@ async function quitarDeEsteEquipo(){
   try{ if(cta) await K.sb.auth.signOut(); }catch(e){}
   try{ [BF.db, FOTOS_DB.db].forEach(d=> d && d.close()); }catch(e){}
   await Promise.all(["fichasjp2-fichas","fichasjp2-fotos"].map(n=> new Promise(r=>{ try{ const q = indexedDB.deleteDatabase(n); q.onsuccess = q.onerror = q.onblocked = ()=> r(); }catch(e){ r(); } setTimeout(r, 3000); })));
+  quitarNotasDe(uidN);
   Object.keys(localStorage).filter(k=> k.startsWith("fichasjp2")).forEach(k=> localStorage.removeItem(k));
   location.reload();
 }
-async function salirCuenta(){ try{ await conectar(); if(LS.get("kitPend", false)) await subirKit(); await K.sb.auth.signOut(); }catch(e){} K.user = null; LS.set("conCta", false); pintarNube(); }
+async function salirCuenta(){ soltarNotas(); try{ await conectar(); if(LS.get("kitPend", false)) await subirKit(); await K.sb.auth.signOut(); }catch(e){} K.user = null; LS.set("conCta", false); pintarNube(); }
 
 /* Nóminas de los 8 cursos (solo lectura) + fila del kit */
 async function sincronizar(){
@@ -4834,7 +4835,7 @@ function abrirHerramienta(id, de){
   if(id === "fichas"){ ir("crear"); return; }
   if(id === "sopa"){ ir("crear"); st.plantilla = "sopa"; pintarPlantillas(); window.scrollTo({top:0}); return; }
   if(id === "registro"){ window.open(URL_EVALEF, "_blank"); toast("Abre Consolidado en Evaluaciones EF para ver los promedios"); return; }
-  if(id === "notas"){ contarUsoH(id); window.open(`../notas/?c=${K.curso}`, "_blank"); toast("Notas JP2 se abre aparte. Entra con tu misma cuenta para ver tus notas.", 5000); return; }
+  if(id === "notas"){ contarUsoH(id); abrirNotas(); return; }
   if(id === "quiz"){ if(!fichas.length){ toast("Primero crea una ficha: el quiz usa sus preguntas"); ir("crear"); return; } ir("mis"); toast("Abre una ficha y toca “Quiz en la pizarra”", 3500); return; }
   if(HERR[id] && id !== "midia") contarUsoH(id);
   /* Al entrar se parte en blanco: lo anterior queda guardado en su lista. Si algo terminó de crearse mientras se estaba en otra pantalla, se muestra una vez */
@@ -9771,18 +9772,18 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.34.0"></script>
-<script src="clases.js?v=3.34.0"></script>
-<script src="fotos.js?v=3.34.0"></script>
-<script src="lecturas.js?v=3.34.0"></script>
-<script src="actos.js?v=3.34.0"></script>
-<script src="aula.js?v=3.34.0"></script>
-<script src="ejemplos.js?v=3.34.0"></script>
-<script src="mantener.js?v=3.34.0"></script>
-<script src="accesible.js?v=3.34.0"></script>
-<script src="sinimagen.js?v=3.34.0"></script>
-<script src="anual.js?v=3.34.0"></script>
-<script src="tarjetas.js?v=3.34.0"></script>
-<script src="ayuda.js?v=3.34.0"></script>
+<script src="laminas.js?v=3.34.1"></script>
+<script src="clases.js?v=3.34.1"></script>
+<script src="fotos.js?v=3.34.1"></script>
+<script src="lecturas.js?v=3.34.1"></script>
+<script src="actos.js?v=3.34.1"></script>
+<script src="aula.js?v=3.34.1"></script>
+<script src="ejemplos.js?v=3.34.1"></script>
+<script src="mantener.js?v=3.34.1"></script>
+<script src="accesible.js?v=3.34.1"></script>
+<script src="sinimagen.js?v=3.34.1"></script>
+<script src="anual.js?v=3.34.1"></script>
+<script src="tarjetas.js?v=3.34.1"></script>
+<script src="ayuda.js?v=3.34.1"></script>
 </body>
 </html>

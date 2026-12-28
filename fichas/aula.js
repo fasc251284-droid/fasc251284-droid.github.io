@@ -299,3 +299,16 @@ function coevActiva(r, guardar){ const c = $("#coCaja"); if(!c) return; const T 
     if($("#coP")) $("#coP").onclick = async ()=>{ const I = r.crit.map(x=>{ const V = r.hojas.filter(h=> h.v[x.k] != null); return [x.n, V.length ? Math.round(V.reduce((t, h)=> t + T.pts[h.v[x.k]], 0) / V.length / max * 100) + " %" : "—"]; });
       await pdfDoc(r.asig, r.curso, {content:[tituloPDF(`Resultados de ${T.nom.toLowerCase()}`), {text:sinEmoji(titIns(r)), alignment:"center", bold:true, margin:[0,-4,0,8]}].concat(r.oa ? [{text:[{text:sinEmoji(r.oa) + ": ", bold:true}, sinEmoji(r.oaTxt || "")], alignment:"justify", fontSize:10, margin:[0,0,0,4]}] : [], r.objEv ? [{text:[{text:"Objetivo de evaluación: ", bold:true}, sinEmoji(r.objEv)], alignment:"justify", fontSize:10, margin:[0,0,0,10]}] : [], [tablaPDF([["Estudiante", "Hojas", "Logro"].concat(ver ? ["Nota"] : [], ["Aspecto por reforzar"]).map(t=> ({text:t, bold:true}))].concat(R.map(x=> [x.n, String(x.k), x.p + " %"].concat(ver ? [fmt1(x.nota)] : [], [x.baja || "—"]))), ["*", 40, 44].concat(ver ? [36] : [], ["*"])), {text:"Logro del curso por ítem", bold:true, fontSize:12, color:"#0f3a52", margin:[0,16,0,6]}, tablaPDF([["Ítem", "Logro"].map(t=> ({text:t, bold:true}))].concat(I), ["*", 60])])}, `Resultados ${T.nom.toLowerCase()} ${r.curso}`); }; };
   pintar(); }
+
+/* ---------- Notas JP2 dentro de esta app ---------- */
+/* El iPhone no deja que una app instalada abra otra: se muestra aquí mismo. Al volver queda viva, para que termine de guardar */
+async function abrirNotas(){ let V = $("#notasV");
+  if(!navigator.onLine && !(await caches.match(new URL("../notas/index.html", location.href).href).catch(()=> 0))){ toast("La primera vez necesitas internet para abrir tus notas.", 4500); return; }
+  if(!V){ document.body.insertAdjacentHTML("beforeend", `<div class="notas-v" id="notasV" role="dialog" aria-label="Notas y promedios del curso"><div class="nv-top"><button type="button" id="nvX">${ico("chevron-left")} Volver</button><b>Notas y promedios</b></div><div class="nv-c"><p>Abriendo tus notas…</p><iframe title="Notas y promedios del curso" allow="camera; clipboard-read; clipboard-write; web-share; fullscreen"></iframe></div></div>`); V = $("#notasV"); $("#nvX").onclick = cerrarNotas; }
+  if(V.dataset.c !== K.curso){ V.dataset.c = K.curso; V.querySelector("iframe").src = `../notas/?c=${K.curso}`; }
+  V.classList.add("on"); document.documentElement.classList.add("con-notas"); }
+function cerrarNotas(){ const V = $("#notasV"); if(!V) return; try{ V.querySelector("iframe").contentDocument.activeElement.blur(); }catch(e){} V.classList.remove("on"); document.documentElement.classList.remove("con-notas"); }
+/* Al cambiar de cuenta, la próxima vez se abre de nuevo con la que corresponde */
+function soltarNotas(){ cerrarNotas(); const V = $("#notasV"); if(V) V.remove(); }
+/* Al quitar los datos de este equipo, también se van las notas que ya están en la cuenta. Las que falten por subir se conservan */
+function quitarNotasDe(uid){ const P = "notasjp2:", L = Object.keys(localStorage).filter(k=> k.startsWith(P)); if(!uid || localStorage.getItem(P + "dueno") !== JSON.stringify(uid) || L.some(k=> k.startsWith(P + "pend:") && localStorage.getItem(k) === "true")) return; L.filter(k=> !k.startsWith(P + "guardado:")).forEach(k=> localStorage.removeItem(k)); }
