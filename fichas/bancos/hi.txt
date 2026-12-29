@@ -1,0 +1,407 @@
+@1:1|los días, los meses y el calendario|dato|Nombran y secuencian los días de la semana y los meses del año.
+? ¿Qué día viene después del martes? | Miércoles | Lunes | Jueves | Domingo
+? ¿Cuántos meses tiene un año? | 12 | 7 | 10 | 30
+? ¿Qué mes viene justo antes de septiembre? | Agosto | Octubre | Julio | Enero
+? ¿Cuántos días tiene una semana? | 7 | 5 | 10 | 12
+? Hoy es viernes. ¿Qué día será mañana? | Sábado | Jueves | Domingo | Lunes
+@1:2|la secuencia temporal|momento|Secuencian actividades usando antes, después, ayer, hoy y mañana.
+? ¿Qué haces antes de ponerte los zapatos? | Ponerte los calcetines | Llegar al colegio | Almorzar | Acostarte
+? Ayer fue lunes. ¿Qué día es hoy? | Martes | Domingo | Miércoles | Lunes
+? ¿Qué actividad se hace normalmente en la noche? | Dormir | Tener recreo | Ir a la escuela | Almorzar
+? Pedro tomó desayuno, fue a la escuela y luego volvió a su casa. ¿Qué hizo primero? | Tomar desayuno | Ir a la escuela | Volver a su casa | Dormir
+@1:5|los símbolos de Chile|símbolo|Reconocen los símbolos representativos de Chile.
+la bandera | tiene una estrella blanca y los colores azul, blanco y rojo | Se iza en las casas para Fiestas Patrias.
+el escudo nacional | muestra un huemul y un cóndor | Bajo ellos se lee «Por la razón o la fuerza».
+el himno nacional | se canta en los actos cívicos | Todos se ponen de pie y lo entonan juntos.
+el copihue | es la flor nacional | Crece como enredadera en los bosques del sur.
+@1:6,2:5|las tradiciones y el patrimonio cultural de Chile|expresión|Reconocen expresiones del patrimonio cultural de Chile.
+la cueca | es el baile nacional de Chile | Una pareja baila con pañuelos en la mano.
+la minga chilota | reúne a los vecinos para trasladar una casa | Los bueyes tiran una vivienda completa en Chiloé.
+la Fiesta de La Tirana | reúne a bailes religiosos en el norte cada julio | Hay diabladas y trajes de colores en Tarapacá.
+el curanto | es una comida que se cocina en un hoyo con piedras calientes | Mariscos, carne y papas se tapan con hojas de nalca.
+el rodeo | es una actividad campesina con jinetes y novillos | Dos huasos a caballo entran a la medialuna.
+@1:7|personas que han aportado a Chile|persona|Conocen a hombres y mujeres que han contribuido a la sociedad chilena.
+Gabriela Mistral | fue profesora y poeta y ganó el Premio Nobel en 1945 | Escribió rondas para niños.
+Pablo Neruda | fue poeta y ganó el Premio Nobel en 1971 | Escribió odas a cosas simples, como la cebolla.
+Violeta Parra | fue folclorista y artista | Recopiló canciones campesinas y bordó arpilleras.
+Arturo Prat | fue marino y murió en el Combate Naval de Iquique | Se le recuerda cada 21 de mayo.
+@1:8,2:6|los mapas y planos|representación|Reconocen y leen mapas y planos simples.
+el plano | muestra desde arriba un lugar pequeño, como una sala o un barrio | Antonia dibuja su sala como si la mirara desde el techo.
+el mapa | muestra una superficie grande, como un país | En él se ve la forma larga y angosta de Chile.
+el globo terráqueo | muestra la Tierra con su forma redonda | Se puede girar para ver todos los continentes.
+la simbología | explica qué significa cada dibujo o color | Un triángulo indica un volcán y una línea azul, un río.
+@1:10,2:8|los paisajes de Chile|paisaje|Caracterizan paisajes de Chile según su zona.
+el desierto | es muy seco y está en el norte | Hay grandes extensiones de tierra casi sin plantas.
+la cordillera | es una cadena de montañas altas | En invierno se cubre de nieve y se ve al este de las ciudades.
+la costa | es el lugar donde la tierra se encuentra con el mar | Hay playas, caletas y botes de pesca.
+el bosque del sur | es húmedo y tiene muchos árboles nativos | Crecen coigües, helechos y canelos, y llueve gran parte del año.
+el valle central | es un terreno plano entre dos cordilleras donde se cultiva | Hay viñas, frutales y muchas ciudades.
+@1:11|los trabajos y sus aportes|trabajo|Reconocen los trabajos de su localidad y su aporte.
+la agricultora | cultiva verduras y frutas | Gracias a su trabajo llegan papas y lechugas a la feria.
+el pescador | saca peces y mariscos del mar | Sale en bote muy temprano y vuelve a la caleta.
+la enfermera | cuida a las personas enfermas | Pone vacunas en el consultorio.
+el recolector de basura | retira los residuos de las casas | Pasa en un camión por la calle durante la semana.
+la profesora | enseña a los estudiantes | Prepara clases y corrige trabajos.
+@1:13,1:14,2:12,2:14,3:12|la convivencia y las normas|actitud|Reconocen acciones y normas que favorecen la convivencia y la seguridad.
+? ¿Qué debes hacer para cruzar la calle con seguridad? | Mirar a ambos lados y usar el paso de cebra | Correr sin mirar | Cruzar entre autos detenidos | Mirar el celular
+? Un compañero nuevo está solo en el recreo. ¿Qué acción muestra empatía? | Invitarlo a jugar | Mirarlo de lejos | Reírse de él | Ignorarlo
+? ¿Para qué sirven las normas de la sala? | Para convivir y aprender mejor | Para castigar a los niños | Para que nadie hable nunca | Para terminar antes
+? ¿Qué muestra respeto cuando otro habla? | Escuchar y esperar el turno | Interrumpir | Hablar más fuerte | Darse vuelta
+? Dos amigas quieren el mismo libro. ¿Cuál es la mejor solución? | Turnarse para leerlo | Quitárselo a la otra | Romperlo | Dejar de ser amigas
+@1:15,2:15,3:15|las instituciones y su labor|institución|Identifican la labor de instituciones que ayudan a la comunidad.
+la municipalidad | administra la comuna y la dirige un alcalde o alcaldesa | Se encarga de las plazas y del retiro de la basura.
+el hospital | atiende a personas enfermas o accidentadas | Una ambulancia lleva a un paciente que necesita cirugía.
+Carabineros de Chile | cuida el orden y la seguridad | Dirige el tránsito cuando no funciona el semáforo.
+Bomberos de Chile | apaga incendios y rescata personas de forma voluntaria | Sus integrantes no reciben sueldo.
+la biblioteca pública | presta libros y ofrece un lugar para leer | Cualquier vecino puede pedir una novela.
+@2:1,2:11|los pueblos originarios de Chile|pueblo|Describen modos de vida de los pueblos originarios de Chile.
+el pueblo mapuche | habita la zona sur y vivía en rucas | Celebra el We Tripantu y habla mapudungun.
+el pueblo aimara | habita el altiplano y cría llamas y alpacas | Celebra el Machaq Mara y teje con lana de alpaca.
+el pueblo rapa nui | habita una isla de la Polinesia y talló los moái | Celebra la Tapati en medio del océano Pacífico.
+el pueblo chango | recorría la costa del norte en balsas de cuero de lobo marino | Vivía de la pesca en el litoral desértico.
+el pueblo kawésqar | navegaba en canoas por los canales australes | Mantenía el fuego encendido dentro de su embarcación.
+@2:1|la vida nómada y sedentaria|modo de vida|Distinguen la vida nómada de la sedentaria.
+? ¿Qué significa que un pueblo sea nómada? | Que se traslada para buscar alimento | Que vive siempre en el mismo lugar | Que solo cultiva la tierra | Que construye grandes ciudades
+? ¿Qué actividad permitió a los pueblos ser sedentarios? | La agricultura | La caza de animales que migran | La recolección de frutos lejanos | La navegación constante
+? Un pueblo sembraba papas y quínoa y guardaba la cosecha. ¿Qué modo de vida tenía? | Sedentario | Nómada | Marinero | Cazador
+? ¿Por qué los kawésqar se trasladaban en canoa? | Porque buscaban peces, mariscos y lobos marinos | Porque vendían trigo | Porque construían ciudades | Porque criaban llamas
+@2:3|los aportes de pueblos originarios y españoles|aporte|Distinguen aportes de los pueblos originarios y de los españoles.
+? ¿Cuál es un aporte de los pueblos originarios? | El cultivo de la papa | El idioma español | El trigo | El caballo
+? ¿Cuál es un aporte de los españoles? | El idioma castellano | La palabra «guagua» | El maíz | La palabra «choclo»
+? ¿Qué palabra que usamos viene del quechua? | Cancha | Mesa | Libro | Ventana
+? ¿Qué alimento trajeron los españoles? | El trigo | El maíz | La papa | El poroto
+? ¿Por qué se dice que la sociedad chilena es mestiza? | Porque surgió de la mezcla de pueblos originarios y españoles | Porque todos hablan inglés | Porque nadie llegó de otro país | Porque solo hay una cultura
+@2:4|los aportes de los inmigrantes|grupo|Reconocen aportes de inmigrantes a la sociedad chilena.
+la inmigración alemana | aportó el kuchen y la arquitectura de Valdivia y Llanquihue | Muchas familias llegaron al sur desde 1850.
+la inmigración china | aportó comidas como el arroz chaufa y la celebración de su Año Nuevo | Muchos llegaron al norte en el siglo XIX.
+la inmigración palestina | aportó comidas como las hojas de parra rellenas y un club de fútbol | Muchos se dedicaron al comercio y las telas.
+la inmigración croata | aportó costumbres y arquitectura en Punta Arenas y Antofagasta | Muchos apellidos terminan en -ic.
+@2:7,1:9|Chile y sus países vecinos|país|Ubican Chile y los países de América del Sur en mapas.|mapa_america_sur
+Chile | es largo y angosto y está al lado del Pacífico | | chile
+Argentina | limita con Chile al este en casi toda su extensión | | argentina
+Perú | limita con Chile al norte | | peru
+Bolivia | limita con Chile al noreste y no tiene costa | | bolivia
+Brasil | es el país más grande de América del Sur | | brasil
+Paraguay | no limita con Chile y no tiene costa | | paraguay
+@2:9|el patrimonio natural de Chile|lugar|Reconocen expresiones del patrimonio natural de Chile.
+Torres del Paine | está en Magallanes y tiene grandes macizos de granito | Hay guanacos, lagos turquesa y tres torres de roca.
+el Parque Nacional Lauca | está en el altiplano y tiene el lago Chungará | Hay vicuñas y volcanes nevados cerca de Arica.
+el Parque Nacional Conguillío | protege araucarias junto al volcán Llaima | Está en La Araucanía.
+el Parque Nacional Rapa Nui | protege los moái | Está en una isla a miles de kilómetros del continente.
+el Archipiélago de Juan Fernández | es una reserva con plantas únicas y el picaflor rojo | Se relaciona con la historia de Robinson Crusoe.
+@3:1|la civilización griega|concepto|Reconocen aspectos de la vida y el legado de la civilización griega.
+la polis | era la ciudad-estado de los griegos | Atenas y Esparta son ejemplos.
+la democracia | nació en Atenas y permitía a los ciudadanos decidir | Los ciudadanos votaban las leyes en una asamblea.
+los Juegos Olímpicos | se realizaban en honor a Zeus cada cuatro años | Hoy atletas de todo el mundo siguen esa tradición.
+el ágora | era la plaza donde se compraba y se conversaba | Los griegos se reunían allí a discutir y comerciar.
+el teatro griego | presentaba tragedias y comedias al aire libre | Los actores usaban máscaras frente a gradas de piedra.
+@3:2|la civilización romana|concepto|Reconocen aspectos de la vida y el legado de la civilización romana.
+el acueducto | llevaba agua a la ciudad | Son grandes arcos de piedra que todavía existen en Segovia.
+el Coliseo | era un anfiteatro para espectáculos | Allí luchaban gladiadores ante miles de personas.
+el latín | era el idioma de los romanos y dio origen al español | De él vienen el francés, el italiano y el portugués.
+la calzada | era un camino de piedra que unía el territorio | Por ella marchaban las legiones.
+el Senado | era una asamblea que aconsejaba y tomaba decisiones de gobierno | Hoy varios países tienen una institución con ese nombre.
+? # {"dib":"tabla","t":"Dioses","c":["Función","Grecia","Roma"],"f":[["Rey de los dioses","Zeus","Júpiter"],["Dios del mar","Poseidón","Neptuno"],["Diosa de la sabiduría","Atenea","Minerva"]]} ¿Qué muestra la tabla? | Que los romanos tomaron dioses griegos con otro nombre | Que los griegos no tenían dioses | Que Neptuno era rey de los dioses | Que Roma existió antes que Zeus
+@3:6|la ubicación en una cuadrícula|punto cardinal|Ubican lugares usando puntos cardinales y cuadrículas.
+? ¿Por dónde aparece el Sol cada mañana? | Por el este | Por el oeste | Por el norte | Por el sur
+? Si miras hacia el norte, ¿qué punto cardinal queda a tu espalda? | El sur | El este | El oeste | El noreste
+? Si miras hacia el norte, ¿qué queda a tu derecha? | El este | El oeste | El sur | El centro
+? En Chile, ¿hacia qué punto cardinal está el océano Pacífico? | El oeste | El este | El norte | El centro
+@3:7|los continentes y océanos|lugar|Distinguen continentes y océanos en mapas.|mapa_continentes
+América del Sur | es el continente donde está Chile | | america_del_sur
+África | es el continente donde está el desierto del Sahara | | africa
+Europa | es el continente donde están Grecia e Italia | | europa
+Asia | es el continente más grande | | asia
+Oceanía | es el continente donde está Australia | | oceania
+el océano Pacífico | es el océano más grande y baña la costa de Chile | | oceano_pacifico
+el océano Atlántico | es el océano que separa América de Europa y África | | oceano_atlantico
+@3:7,4:6|las líneas de referencia de la Tierra|línea|Distinguen paralelos, meridianos y hemisferios.|mapa_lineas
+la línea del ecuador | divide la Tierra en hemisferio norte y hemisferio sur | | ecuador
+el meridiano de Greenwich | divide la Tierra en hemisferio este y hemisferio oeste | | greenwich
+el trópico de Cáncer | está al norte del ecuador y limita la zona cálida | | tropico_cancer
+el trópico de Capricornio | está al sur del ecuador y pasa por el norte de Chile | | tropico_capricornio
+el círculo polar antártico | rodea la zona fría del sur | | circulo_antartico
+@4:6|las coordenadas geográficas|concepto|Ubican lugares usando coordenadas geográficas.
+? ¿Qué líneas imaginarias son horizontales y miden la latitud? | Los paralelos | Los meridianos | Las fronteras | Las corrientes
+? ¿Qué líneas van de polo a polo y miden la longitud? | Los meridianos | Los paralelos | Los trópicos | Los ríos
+? ¿Cuál es la latitud del ecuador? | 0° | 90° N | 45° S | 180°
+? Un lugar está a 40° S. ¿Qué significa? | Que está al sur del ecuador | Que está al norte del ecuador | Que está en el polo | Que está en Greenwich
+@3:8|las zonas climáticas del mundo|zona|Caracterizan las zonas climáticas del mundo.
++ la zona volcánica
+la zona cálida | está entre los trópicos y recibe más calor del Sol | Hay selvas, sabanas y calor casi todo el año.
+la zona templada | está entre los trópicos y los círculos polares y tiene cuatro estaciones | La mayor parte de Chile está en esta zona.
+la zona fría | está cerca de los polos y tiene temperaturas muy bajas | Las personas usan ropa gruesa y hay hielo permanente.
+@3:9,3:10|el entorno geográfico de griegos y romanos|concepto|Relacionan el entorno geográfico con el desarrollo de Grecia y Roma.
+? ¿Por qué los griegos fueron grandes navegantes? | Porque tenían mucha costa, islas y poca tierra para cultivar | Porque vivían en el desierto | Porque no conocían el mar | Porque su tierra era plana y enorme
+? ¿Qué mar rodeaba a griegos y romanos? | El Mediterráneo | El Pacífico | El Caribe | El Ártico
+? ¿En qué península se desarrolló Roma? | La península itálica | La península de Yucatán | La península ibérica | La península arábiga
+? ¿Qué cultivos eran comunes en Grecia y Roma? | Olivo, vid y trigo | Papa, maíz y quínoa | Arroz, té y cacao | Café, banana y piña
+@3:14,4:12|los derechos de los niños y niñas|derecho|Reconocen los derechos de los niños en situaciones cotidianas.
+el derecho a la educación | permite aprender en una escuela | Ana, que vive en el campo, tiene una escuela a la que asistir.
+el derecho a la salud | permite recibir atención médica | Llevan a Leo al consultorio para vacunarlo.
+el derecho al juego y al descanso | permite tener tiempo para jugar | Sofía no trabaja y tiene la tarde para divertirse.
+el derecho a la identidad | permite tener un nombre y una nacionalidad | Inscriben a la guagua en el Registro Civil.
+el derecho a la protección | impide el maltrato y el trabajo infantil | Una vecina denuncia que a un niño lo golpean.
+@4:1|la civilización maya|concepto|Describen aspectos de la civilización maya.
+? ¿Dónde se desarrolló la civilización maya? | En el sur de México y Centroamérica | En los Andes del Perú | En la isla de un lago en el centro de México | En la zona central de Chile
+? ¿Qué avance destaca a los mayas? | El uso del cero y calendarios muy precisos | La fabricación de armas de hierro | El uso de la rueda para carretas | La navegación a vapor
+? ¿Cómo se organizaban políticamente los mayas? | En ciudades-estado independientes | En un solo imperio con un inca | En una república con presidente | En tribus sin ciudades
+? ¿Cuál era el alimento principal de los mayas? | El maíz | El trigo | El arroz | La cebada
+@4:2|la civilización azteca|concepto|Describen aspectos de la civilización azteca.
+Tenochtitlán | era la capital azteca, construida sobre un lago | Tenía canales y calzadas; hoy allí está Ciudad de México.
+la chinampa | era una isla artificial para cultivar | Sobre el agua crecían flores, maíz y verduras.
+el Templo Mayor | era el edificio religioso principal | Allí se hacían ceremonias y sacrificios.
+el tributo | era el pago que entregaban los pueblos sometidos | Cada año llegaban cacao, plumas y mantas al emperador.
+@4:3,7:14|la civilización inca|concepto|Describen aspectos de la civilización inca.
+el Cusco | era la capital del Imperio inca | La ciudad está en los Andes del Perú.
+el Sapa Inca | era el gobernante, considerado hijo del Sol | Todos debían obedecerlo y viajaba en andas.
+el Qhapaq Ñan | era la red de caminos que unía el imperio | Cruzaba montañas y quebradas de norte a sur.
+el chasqui | era el mensajero que corría por relevos | Entregaba el mensaje en la siguiente posta.
+el quipu | era un sistema de cuerdas y nudos para registrar información | Con él se contaban cosechas y habitantes.
+la terraza de cultivo | permitía sembrar en las laderas de los cerros | Parecen grandes escalones verdes en la montaña.
+@4:4,7:13,7:15|las civilizaciones maya, azteca e inca|civilización|Comparan las civilizaciones maya, azteca e inca.
++ la civilización griega
+la civilización maya | se organizó en ciudades-estado como Tikal y Palenque | Creó una escritura de glifos y usó el cero.
+la civilización azteca | tuvo su capital en una isla de un lago | Cultivó en chinampas.
+la civilización inca | tuvo una gran red de caminos en los Andes | Usó quipus y terrazas de cultivo.
+? # {"dib":"tabla","t":"Civilizaciones americanas","c":["Civilización","Lugar","Cultivo"],"f":[["Maya","Yucatán y Centroamérica","Roza y quema"],["Azteca","Valle de México","Chinampas"],["Inca","Andes","Terrazas"]]} ¿Qué relación muestra la tabla? | Cada pueblo adaptó su cultivo al lugar donde vivía | Todos cultivaban igual | Los incas vivían en un lago | Los aztecas no cultivaban
+@4:7,5:10|los recursos naturales|recurso|Distinguen recursos renovables y no renovables.
+? ¿Cuál es un recurso natural no renovable? | El cobre | El viento | Un bosque bien manejado | La luz solar
+? ¿Cuál es un recurso renovable? | El agua | El petróleo | El carbón | El oro
+? ¿Por qué un recurso renovable también se puede agotar? | Porque se puede usar más rápido de lo que se recupera | Porque no existe en Chile | Porque es un mineral | Porque nadie lo usa
+? ¿Qué mineral extrae más Chile? | El cobre | El oro | El carbón | La plata
+? # {"dib":"circular","t":"Recursos que nombró un curso","c":["Cobre","Madera","Peces","Fruta"],"v":[40,30,20,10]} Entre los recursos nombrados, ¿qué parte es no renovable? | El 40 % | El 60 % | El 30 % | El 10 %
+@4:8|los paisajes de América|paisaje|Describen paisajes del continente americano.
+la selva amazónica | es muy lluviosa y tiene la mayor diversidad de especies | La cruza el río más caudaloso del mundo, en Brasil y otros países.
+la pampa | es una gran llanura con pastos en Argentina | Allí se crían vacunos en campos muy planos.
+el desierto de Atacama | es uno de los lugares más secos del mundo | Pasan años sin llover en el norte de Chile.
+la cordillera de los Andes | recorre Sudamérica de norte a sur | En ella está el Aconcagua, la cumbre más alta de América.
+las Montañas Rocosas | están en el oeste de Norteamérica | Cruzan Canadá y Estados Unidos.
+@4:11,6:15|la organización política de Chile|autoridad|Distinguen autoridades y poderes del Estado.
+el Presidente de la República | gobierna el país y dirige el Poder Ejecutivo | Nombra a sus ministros.
+el senador | integra la Cámara Alta y dura ocho años en su cargo | Discute las leyes en el Senado.
+el diputado | integra la Cámara Baja y dura cuatro años en su cargo | Discute las leyes y fiscaliza al gobierno.
+el alcalde | dirige una municipalidad | Es la autoridad de la comuna elegida por los vecinos.
+el juez | aplica las leyes en los tribunales | Dicta una sentencia después de un juicio.
+@4:15,4:16,5:17|la participación y la resolución de conflictos|acción|Reconocen formas de participar y de resolver conflictos.
+? ¿Cuál es el primer paso para resolver un conflicto? | Identificar la causa del problema | Buscar un culpable | Dejar de hablarse | Votar sin conversar
+? ¿Qué hace el tesorero o la tesorera del curso? | Administra el dinero | Dirige las reuniones | Toma acta | Cuida la biblioteca
+? En una elección de curso, ¿por qué el voto es secreto? | Para que cada uno elija libremente | Para que nadie sepa quién ganó | Para demorar más | Para que vote el profesor
+? El curso no se pone de acuerdo sobre el paseo. ¿Qué es más democrático? | Escuchar propuestas y votar | Que decida el más fuerte | Que decida solo el presidente del curso | No hacer nada
+@5:1|los viajes de descubrimiento|explorador|Explican los viajes de descubrimiento.
+Cristóbal Colón | llegó a América en 1492 buscando una ruta a Asia | Viajó con tres naves apoyado por los Reyes Católicos.
+Hernando de Magallanes | cruzó en 1520 el estrecho que hoy lleva su nombre | Su expedición navegó entre el Atlántico y el Pacífico por el sur de Chile.
+Sebastián Elcano | completó la primera vuelta al mundo en 1522 | Terminó el viaje después de la muerte de su capitán.
+Vasco da Gama | llegó a la India rodeando África en 1498 | Navegó para el rey de Portugal.
+? ¿Qué instrumento ayudaba a los navegantes a orientarse siempre? | La brújula | El pluviómetro | El telégrafo | El reloj digital
+? ¿Qué nave usaban los exploradores por ser rápida y resistente? | La carabela | El barco a vapor | La góndola | La balsa de totora
+@5:2|la conquista de América y de Chile|personaje|Describen el proceso de conquista y sus protagonistas.
+Pedro de Valdivia | fundó Santiago en 1541 | Murió en Tucapel en 1553.
+Diego de Almagro | llegó primero al territorio de Chile, en 1536 | Volvió al Perú sin encontrar las riquezas que buscaba.
+Hernán Cortés | conquistó el Imperio azteca | Se enfrentó a Moctezuma y a Cuauhtémoc.
+Francisco Pizarro | conquistó el Imperio inca | Capturó a Atahualpa en Cajamarca.
+Lautaro | dirigió a los mapuche contra los españoles | Había sido paje de Valdivia y conocía sus tácticas.
+Inés de Suárez | participó en la defensa de Santiago en 1541 | Fue la española que acompañó la expedición a Chile.
+@5:3,8:7|las consecuencias de la conquista|consecuencia|Analizan el impacto de la conquista en América y Europa.
+? ¿Cuál fue la principal causa de la muerte de población indígena en la conquista? | Las enfermedades traídas de Europa | El frío | Los terremotos | La falta de agua
+? ¿Qué producto americano cambió la alimentación de Europa? | La papa | El trigo | La uva | El arroz
+? ¿Qué animal trajeron los españoles a América? | El caballo | La llama | El cóndor | El guanaco
+? ¿Qué es el mestizaje? | La mezcla entre personas y culturas de distinto origen | El viaje de regreso a Europa | El pago de un impuesto | La construcción de caminos
+@5:5,5:6,8:11|la Colonia en Chile|concepto|Describen dimensiones de la vida colonial en Chile.
+la encomienda | obligaba a los indígenas a trabajar o pagar tributo a un español | A cambio, el español debía evangelizarlos.
+la hacienda | era una gran propiedad agrícola con inquilinos | El patrón mandaba y las familias trabajaban su tierra.
+el gobernador | era la máxima autoridad de Chile en nombre del rey | Vivía en Santiago y dirigía el ejército.
+el cabildo | era la institución que administraba la ciudad | Los vecinos trataban allí los problemas locales.
+la Iglesia católica | tenía a su cargo gran parte de la educación y la evangelización | Fundó misiones, escuelas y hospitales.
+? # {"dib":"tabla","t":"Sociedad colonial","c":["Grupo","Situación"],"f":[["Españoles peninsulares","Cargos más altos"],["Criollos","Tierras y comercio"],["Mestizos","Oficios y trabajo rural"],["Indígenas","Trabajo obligatorio"]]} Según la tabla, ¿qué grupo tenía más poder político? | Los españoles peninsulares | Los criollos | Los mestizos | Los indígenas
+@5:7,8:12|la relación entre españoles y mapuche|concepto|Explican las formas de relación entre españoles y mapuche.
+la Guerra de Arauco | fue el conflicto prolongado entre españoles y mapuche | Tuvo períodos de batallas y otros de calma.
+el parlamento | era una reunión para acordar la paz | En Quilín, en 1641, se negociaron acuerdos.
+el malón | era un ataque sorpresivo mapuche para obtener animales y bienes | Llegaban a caballo a una estancia y se retiraban rápido.
+el comercio fronterizo | era el intercambio de ponchos, ganado y otros productos | Se realizaba cerca del río Biobío.
+@5:9|las zonas naturales de Chile|zona|Caracterizan las grandes zonas de Chile.|mapa_chile_zonas
+el Norte Grande | tiene clima desértico y grandes minas de cobre | Allí están Arica, Iquique, Antofagasta y Calama.| norte_grande
+el Norte Chico | tiene valles transversales y cielos despejados para observatorios | Allí están La Serena, el valle del Elqui y el desierto florido.| norte_chico
+la Zona Central | tiene clima mediterráneo y concentra la mayor población | Allí están Santiago, Valparaíso y Concepción.| zona_central
+la Zona Sur | tiene lluvias abundantes, bosques, lagos y volcanes | Allí están Temuco, Valdivia y Puerto Montt.| zona_sur
+la Zona Austral | tiene mucho frío y viento, canales, fiordos y glaciares | Allí están Coyhaique y Punta Arenas.| zona_austral
+@5:12,6:14|los riesgos y desastres naturales|riesgo|Describen los riesgos naturales que afectan a Chile.
+? ¿Por qué ocurren tantos sismos en Chile? | Porque está sobre el límite de placas que chocan | Porque es un país largo | Porque tiene muchos ríos | Porque hace frío en el sur
+? ¿Cuál fue el sismo más fuerte registrado con instrumentos? | El de Valdivia en 1960 | El de Santiago en 1985 | El de Chillán en 1939 | El de Iquique en 2014
+? ¿Qué medida reduce el daño de los sismos? | Construir con normas antisísmicas | Vivir en la orilla del río | Cerrar los colegios | Cortar los bosques
+? ¿Qué zona debe evacuar primero ante una alerta de tsunami? | La costa | La cordillera | El valle interior | El desierto alto
+@5:13,5:14,6:17,6:18|los derechos y deberes|concepto|Reconocen que los derechos generan deberes.
+? ¿Qué deber se relaciona con el derecho a la educación? | Asistir a clases y respetar a los demás | Pagar los sueldos | Votar a los 10 años | Dirigir la escuela
+? ¿Quiénes tienen derechos? | Todas las personas | Solo los adultos | Solo quienes trabajan | Solo los nacidos en Santiago
+? A una niña no la dejan inscribirse en un taller por ser extranjera. ¿Qué derecho se vulnera? | El derecho a no ser discriminada | El derecho a votar | El derecho a la propiedad | El derecho a viajar
+? ¿Qué debe hacer el Estado con los derechos de las personas? | Respetarlos y protegerlos | Venderlos | Darlos solo a algunos | Cambiarlos cada año
+@6:1|los antecedentes de la independencia|antecedente|Explican los antecedentes de la independencia americana.
+la independencia de Estados Unidos | fue un ejemplo de colonia que se separó de su metrópoli en 1776 | Trece colonias inglesas declararon su libertad.
+la Revolución francesa | difundió ideas de libertad e igualdad desde 1789 | El pueblo tomó la Bastilla.
+la prisión del rey Fernando VII | dejó sin rey a España en 1808 | Napoleón invadió España y capturó al monarca.
+el descontento de los criollos | se debía a que no podían acceder a los cargos más altos | Los descendientes de españoles nacidos en América querían gobernar.
+@6:2|la independencia de Chile|hecho|Explican el proceso de independencia de Chile.
+la Primera Junta de Gobierno | se formó el 18 de septiembre de 1810 | Mateo de Toro y Zambrano la presidió en un cabildo abierto.
+la Batalla de Rancagua | terminó con la derrota patriota en 1814 | Después comenzó la Reconquista y muchos cruzaron a Mendoza.
+la Batalla de Chacabuco | fue el triunfo del Ejército Libertador en febrero de 1817 | Ocurrió después de cruzar los Andes.
+la Batalla de Maipú | aseguró la independencia en abril de 1818 | San Martín y O’Higgins se abrazaron después del combate.
+? # {"dib":"tiempo","t":"Independencia de Chile","h":[["1810","Primera Junta"],["1814","Batalla de Rancagua"],["1817","Batalla de Chacabuco"],["1818","Batalla de Maipú"]]} ¿Qué ocurrió entre la Batalla de Rancagua y la de Chacabuco? | La Reconquista española | La Patria Nueva | La Conquista | La Guerra del Pacífico
+? # {"dib":"tiempo","t":"Independencia de Chile","h":[["1810","Primera Junta"],["1814","Batalla de Rancagua"],["1817","Batalla de Chacabuco"],["1818","Batalla de Maipú"]]} ¿Cuántos años pasaron entre la Primera Junta y la Batalla de Maipú? | 8 años | 4 años | 18 años | 1 año
+@6:2|los protagonistas de la independencia|personaje|Reconocen a hombres y mujeres de la independencia de Chile.
+Bernardo O’Higgins | fue Director Supremo desde 1817 | Se le llama Padre de la Patria.
+José Miguel Carrera | gobernó en la Patria Vieja y creó los primeros símbolos patrios | Durante su gobierno se imprimió la Aurora de Chile.
+Javiera Carrera | apoyó la causa patriota y bordó la primera bandera, según la tradición | Era hermana de un gobernante de la Patria Vieja.
+Manuel Rodríguez | fue guerrillero durante la Reconquista | Se disfrazaba para burlar a los realistas.
+José de San Martín | dirigió el Ejército Libertador de los Andes | Era argentino y organizó las tropas en Mendoza.
+@6:3|la organización de la república|hecho|Describen hitos de la organización de la república.
+? ¿Qué Constitución dio estabilidad y un presidente con mucho poder? | La de 1833 | La de 1980 | La de 1925 | La de 1812
+? ¿Qué ministro influyó en el orden político de la década de 1830? | Diego Portales | Arturo Prat | Andrés Bello | José Manuel Balmaceda
+? ¿Por qué hubo muchos ensayos constitucionales entre 1823 y 1830? | Porque se buscaba cómo organizar el nuevo país | Porque mandaba el rey | Porque Chile no tenía habitantes | Porque había una guerra mundial
+@6:4|la cultura en el siglo XIX|persona|Reconocen aportes culturales e intelectuales del siglo XIX.
+Andrés Bello | fue el primer rector de la Universidad de Chile | Escribió una gramática y el Código Civil.
+Claudio Gay | estudió la naturaleza y la historia de Chile | Era un naturalista francés contratado por el gobierno.
+Ignacio Domeyko | impulsó la minería y la educación científica | Era un científico polaco y fue rector de la universidad.
+José Victorino Lastarria | promovió la literatura nacional y las ideas liberales | Encabezó la Sociedad Literaria de 1842.
+@6:5|la conformación del territorio en el siglo XIX|hecho|Describen cómo se conformó el territorio de Chile.
+la toma de posesión del estrecho de Magallanes | ocurrió en 1843 con la goleta Ancud | Se construyó el Fuerte Bulnes.
+la colonización alemana | pobló Valdivia y Llanquihue desde 1850 | Vicente Pérez Rosales la organizó.
+la Guerra del Pacífico | enfrentó a Chile con Perú y Bolivia desde 1879 | Chile incorporó Antofagasta y Tarapacá.
+la incorporación de Rapa Nui | ocurrió en 1888 con un acuerdo firmado por Policarpo Toro | Se trata de una isla de la Polinesia.
+la ocupación de La Araucanía | incorporó por la fuerza el territorio mapuche entre 1861 y 1883 | Se fundaron fuertes y se redujeron las tierras de las comunidades.
+@6:6|la época del salitre|concepto|Caracterizan el período de riqueza del salitre.
+la oficina salitrera | era el lugar donde vivían y trabajaban los obreros | Humberstone conserva sus casas, teatro y pulpería.
+la ficha | reemplazaba al dinero y solo servía en la pulpería | Con ella le pagaban al obrero en vez de pesos.
+la cuestión social | fue el conjunto de malas condiciones de vida de los trabajadores | Había hacinamiento, enfermedades y jornadas muy largas.
+la huelga | fue una forma de protesta para pedir mejores condiciones | En 1907 miles de obreros llegaron a Iquique.
+? ¿Para qué se usaba el salitre? | Como fertilizante y para explosivos | Como alimento | Para construir casas | Como moneda
+@6:7|la democratización en el siglo XX|hito|Explican la progresiva democratización de la sociedad en el siglo XX.
+? ¿En qué año se promulgó el voto femenino para elecciones presidenciales y parlamentarias en Chile? | 1949 | 1810 | 1879 | 1989
+? ¿Quién fue una líder del movimiento por el voto femenino en Chile? | Elena Caffarena | Javiera Carrera | Inés de Suárez | Violeta Parra
+? # {"dib":"tiempo","t":"El voto en Chile","h":[["1934","Voto femenino municipal"],["1949","Voto femenino presidencial"],["1970","Votan los analfabetos y mayores de 18"]]} ¿Qué cambio muestra la línea de tiempo? | Cada vez más personas pudieron votar | Cada vez menos personas pudieron votar | Solo votaron los hombres | Se eliminaron las elecciones
+? ¿Qué ley de 1920 aumentó el acceso a la educación? | La Ley de Instrucción Primaria Obligatoria | La Ley Seca | La Constitución de 1833 | La Ley de la Silla
+@6:10|la localización y el territorio tricontinental de Chile|territorio|Identifican elementos del territorio nacional.
++ la Zona Central
+Chile continental | está en el borde occidental de América del Sur | Va desde Arica hasta el extremo austral.
+Chile insular | está en Oceanía e incluye Rapa Nui | Se llega en avión cruzando el Pacífico.
+el Territorio Chileno Antártico | está en el continente helado del sur | Hay bases científicas como la Profesor Julio Escudero.
+? ¿Por qué se dice que Chile es tricontinental? | Porque tiene territorio en América, Oceanía y la Antártica | Porque limita con tres países | Porque tiene tres océanos | Porque tiene tres zonas
+@6:11|las regiones de Chile|región|Caracterizan las regiones del país.|mapa_chile_regiones
+Antofagasta | es una región minera del norte donde está Chuquicamata | | antofagasta
+Coquimbo | es la región del valle del Elqui y de La Serena | | coquimbo
+Valparaíso | es la región del principal puerto de la zona central y de Rapa Nui | | valparaiso
+Los Ríos | es la región cuya capital es Valdivia | | los_rios
+Los Lagos | es la región donde están Puerto Montt y Chiloé | | los_lagos
+Magallanes | es la región más austral, con capital en Punta Arenas | | magallanes
+@6:12|los ambientes naturales de Chile|ambiente|Comparan ambientes naturales de Chile.
+el ambiente desértico | tiene muy pocas lluvias y gran diferencia entre el día y la noche | Las personas aprovechan los minerales y el sol.
+el ambiente altiplánico | está sobre los 4.000 metros, con salares y bofedales | Se crían llamas y falta el oxígeno al caminar.
+el ambiente mediterráneo | tiene veranos secos e inviernos lluviosos | Es bueno para viñas y frutales.
+el ambiente patagónico | es frío, con viento intenso y estepa | Se crían ovejas en grandes estancias.
+el ambiente polar | está cubierto de hielo casi todo el año | Solo viven allí científicos y militares por temporadas.
+@6:16|la Constitución Política|concepto|Reconocen la función de la Constitución.
+? ¿Qué es la Constitución? | La ley más importante, que organiza el país y garantiza derechos | Un libro de historia | Una lista de presidentes | El reglamento de una escuela
+? ¿Quiénes deben respetar la Constitución? | Todas las personas y autoridades | Solo los jueces | Solo los niños | Solo los extranjeros
+? ¿Cómo se eligen en Chile el Presidente y los parlamentarios? | Por votación popular | Por herencia | Por sorteo | Los nombra un rey
+@7:1|la hominización|especie|Reconocen etapas de la evolución humana.
+el Australopithecus | caminaba en dos pies y tenía un cerebro pequeño | A este género pertenece el fósil llamado Lucy.
+el Homo habilis | fabricó las primeras herramientas de piedra conocidas de su género | Su nombre significa hombre hábil.
+el Homo erectus | usó el fuego y salió de África | Se han encontrado sus restos en Asia.
+el Homo neanderthalensis | vivió en Europa en climas fríos y enterraba a sus muertos | Convivió con nuestra especie antes de extinguirse.
+el Homo sapiens | creó pinturas en cuevas y pobló todos los continentes | Es la especie a la que pertenecemos.
+@7:2|la revolución neolítica|concepto|Explican el surgimiento de la agricultura y la vida sedentaria.
+? ¿Qué cambio marcó el Neolítico? | El paso de la recolección a la agricultura | La invención de la escritura | El descubrimiento de América | La caída de Roma
+? ¿Qué permitió el excedente de alimentos? | Que algunas personas se dedicaran a otros oficios | Que todos dejaran de comer | Que volviera el nomadismo | Que desaparecieran las aldeas
+? ¿Qué significa domesticar una especie? | Criarla o cultivarla para el uso humano | Cazarla hasta que desaparezca | Llevarla a otro planeta | Dibujarla en una cueva
+@7:3,7:4|las primeras civilizaciones|civilización|Caracterizan las primeras civilizaciones.
+la civilización sumeria | creó la escritura cuneiforme en Mesopotamia | Se desarrolló entre los ríos Tigris y Éufrates.
+la civilización egipcia | construyó pirámides junto al río Nilo | Su gobernante era el faraón.
+la civilización china | se desarrolló junto al río Amarillo | Inventó más tarde el papel y la seda fue su secreto.
+la civilización fenicia | navegó y comerció por el Mediterráneo y difundió un alfabeto | Vendía tela teñida de púrpura desde Tiro y Sidón.
+la civilización olmeca | talló cabezas colosales de piedra en Mesoamérica | Vivió cerca del golfo de México.
+@7:6|la democracia ateniense|concepto|Analizan la democracia en Atenas.
+la Ecclesía | era la asamblea donde votaban los ciudadanos | Se reunían miles de atenienses para decidir la guerra o la paz.
+la Bulé | era el consejo de quinientos que preparaba las leyes | Sus miembros se elegían por sorteo.
+el ostracismo | permitía desterrar por diez años a un político peligroso | Se escribía un nombre en un trozo de cerámica.
+la oligarquía | es el gobierno de unos pocos | Esparta se acercaba a esta forma de gobierno.
+? ¿Quiénes quedaban fuera de la ciudadanía en Atenas? | Mujeres, esclavos y extranjeros | Los hombres adultos atenienses | Los soldados | Los campesinos ricos
+@7:7|la civilización romana y su imperio|concepto|Relacionan características de Roma con la extensión de su imperio.
+el derecho romano | reguló la vida de las personas con leyes escritas | La Ley de las Doce Tablas es un ejemplo.
+la legión | era la unidad principal del ejército | Sus soldados avanzaban en formación y construían campamentos.
+la romanización | extendió la lengua y las costumbres de Roma a otros pueblos | En Hispania se comenzó a hablar latín.
+la esclavitud | entregaba mano de obra sin libertad ni pago | Muchos prisioneros de guerra trabajaban en minas y casas.
+@7:9,7:10|la sociedad medieval|concepto|Caracterizan la sociedad medieval.
+el feudo | era la tierra que un señor entregaba a un vasallo | A cambio, el vasallo le juraba fidelidad y ayuda militar.
+el siervo | era el campesino que trabajaba la tierra del señor sin poder dejarla | Entregaba parte de la cosecha.
+el vasallo | era el noble que juraba fidelidad a un señor | En una ceremonia ponía sus manos entre las de su superior.
+el clero | era el estamento dedicado a la religión | Lo formaban obispos, sacerdotes y monjes.
+el castillo | era la residencia fortificada del señor | Tenía muros, torres y un foso.
+@7:11|el Islam y Bizancio|concepto|Analizan relaciones entre el mundo europeo, el bizantino y el islámico.
+? ¿Qué ciudad fue la capital del Imperio bizantino? | Constantinopla | Roma | Córdoba | París
+? ¿Qué libro es sagrado para el Islam? | El Corán | La Torá | La Ilíada | El Código de Justiniano
+? ¿Qué fueron las Cruzadas? | Expediciones militares cristianas hacia Tierra Santa | Viajes a América | Ferias medievales | Guerras entre griegos
+? ¿Qué aporte difundieron los musulmanes en Europa? | El sistema de numeración arábigo | La imprenta | La máquina a vapor | El cultivo de la papa
+@7:12|la Baja Edad Media|concepto|Analizan las transformaciones de Europa desde el siglo XII.
+el burgo | era la ciudad que creció con comerciantes y artesanos | Sus habitantes se llamaron burgueses.
+el gremio | era la asociación de artesanos de un mismo oficio | Reunía a maestros, oficiales y aprendices zapateros.
+la feria | era un gran mercado que se realizaba en ciertas fechas | Llegaban mercaderes de Flandes e Italia.
+la peste negra | fue la epidemia que mató a gran parte de la población en el siglo XIV | La transmitían pulgas de las ratas.
+la universidad | fue la institución que reunió a maestros y estudiantes | Bolonia y París tuvieron las primeras.
+@7:21,7:22,7:23|la relación entre las personas y el medio|concepto|Reconocen impactos de la acción humana en el medio.
+? ¿Qué causa principalmente el calentamiento global actual? | La emisión de gases de efecto invernadero | La inclinación de la Luna | La salinidad del mar | Los eclipses
+? ¿Qué ejemplo muestra una adaptación al medio? | Construir palafitos sobre el agua | Botar basura al río | Comprar por internet | Ver televisión
+? ¿Qué ejemplo muestra una transformación del medio? | Construir un embalse | Abrigarse en invierno | Caminar por la playa | Mirar el paisaje
+? ¿Qué medida reduce el impacto en el ambiente? | Usar transporte público | Dejar el auto encendido | Quemar basura | Regar a mediodía
+@8:1|el Humanismo y el Renacimiento|persona|Reconocen expresiones del Humanismo y del Renacimiento.
+Leonardo da Vinci | pintó La Gioconda y diseñó máquinas | Estudió anatomía, pintura e ingeniería.
+Miguel Ángel | esculpió el David y pintó la Capilla Sixtina | Trabajó años mirando hacia el techo.
+Johannes Gutenberg | perfeccionó la imprenta de tipos móviles en Europa | Gracias a su invento se difundieron muchos libros.
+Nicolás Copérnico | propuso que la Tierra gira alrededor del Sol | Su idea se llama heliocentrismo.
+Erasmo de Rotterdam | fue un humanista que escribió Elogio de la locura | Criticó costumbres de su época con ironía.
+@8:2|la Reforma y la sociedad moderna|concepto|Comparan la sociedad medieval y la moderna.
+? ¿Quién inició la Reforma protestante en 1517? | Martín Lutero | Carlos V | Cristóbal Colón | Galileo Galilei
+? ¿Qué fue la Contrarreforma? | La respuesta de la Iglesia católica a la Reforma | Una guerra en América | Un tratado comercial | Un estilo de vestir
+? ¿Qué instrumento usó Galileo para observar el cielo? | El telescopio | El microscopio | El astrolabio de Colón | La imprenta
+@8:3,8:4|el Estado moderno y el mercantilismo|concepto|Caracterizan el Estado moderno y la economía mercantilista.
+el absolutismo | concentra todo el poder en el rey | Luis XIV es el ejemplo más conocido.
+la burocracia | es el conjunto de funcionarios que administra el Estado | Recaudadores, jueces y secretarios trabajaban para el rey.
+el mercantilismo | busca acumular oro y plata y vender más de lo que se compra | El Estado protegía el comercio con impuestos a lo extranjero.
+el ejército permanente | es una fuerza militar pagada por el rey todo el tiempo | Ya no dependía de los soldados que prestaban los nobles.
+@8:5,8:6,8:17|la conquista de América y su debate|concepto|Analizan la conquista de América y el debate que provocó.
+? ¿Qué factor ayudó a los españoles a conquistar grandes imperios? | Las alianzas con pueblos sometidos por ellos | La superioridad numérica | El apoyo de los ingleses | El uso de aviones
+? ¿Quién defendió a los indígenas ante la Corona? | Bartolomé de las Casas | Juan Ginés de Sepúlveda | Hernán Cortés | Diego de Almagro
+? ¿Qué documento leían los conquistadores para exigir obediencia? | El Requerimiento | La Constitución | El Corán | La Aurora de Chile
+? ¿Qué tema se discutió en la Junta de Valladolid? | Si era legítimo conquistar y someter a los indígenas | Dónde construir caminos | El precio del oro | La ruta hacia la India
+@8:8,8:10|la administración colonial|institución|Analizan la administración y el comercio colonial.
+el Consejo de Indias | elaboraba leyes para América desde España | Asesoraba al rey en los asuntos americanos.
+la Casa de Contratación | controlaba el comercio y los viajes a América | Funcionaba en Sevilla.
+el virreinato | era un gran territorio gobernado en nombre del rey | Perú y Nueva España fueron los primeros.
+la Real Audiencia | era el principal tribunal de justicia | Juzgaba los casos más importantes en la colonia.
+el monopolio comercial | permitía comerciar solo con España | Un criollo no podía comprar telas a los ingleses de forma legal.
+@8:9|el barroco colonial|expresión|Caracterizan el barroco en la sociedad colonial.
+? ¿Qué característica tiene el arte barroco? | Mucha decoración y movimiento | Líneas simples y sin adornos | Figuras geométricas abstractas | Uso de computadores
+? ¿Qué temas predominaban en el arte barroco colonial? | Los religiosos | Los deportivos | Los industriales | Los espaciales
+? ¿Qué escuela de pintura mezcló elementos europeos e indígenas? | La escuela cuzqueña | La escuela impresionista | La escuela cubista | La escuela romántica
+@8:13|la hacienda en Chile|concepto|Analizan el rol de la hacienda en el Chile colonial.
+el inquilino | vivía en la hacienda y pagaba con su trabajo | Recibía un pedazo de tierra donde sembrar.
+el patrón | era el dueño de la tierra | Tomaba las decisiones y vivía en la casa principal.
+el peón | trabajaba por temporadas y se movía de un lugar a otro | No tenía casa fija en la hacienda.
+el trigo | fue un producto que se exportó al Perú | Aumentó su cultivo después del terremoto de Lima de 1687.
+@8:14|la Ilustración|pensador|Caracterizan la Ilustración y a sus pensadores.
+Montesquieu | propuso la separación de los poderes del Estado | Escribió El espíritu de las leyes.
+Rousseau | propuso que la soberanía reside en el pueblo | Escribió El contrato social.
+Voltaire | defendió la tolerancia y la libertad de expresión | Criticó el fanatismo religioso.
+Diderot | dirigió la Enciclopedia | Reunió el conocimiento de su época en muchos tomos.
+@8:15,8:16,8:18|las revoluciones y las independencias|hecho|Analizan las ideas ilustradas en los procesos revolucionarios.
+la independencia de Estados Unidos | separó a trece colonias de Inglaterra en 1776 | Thomas Jefferson redactó la declaración.
+la Revolución francesa | terminó con la monarquía absoluta en Francia desde 1789 | Se proclamaron los Derechos del Hombre y del Ciudadano.
+la independencia de Haití | nació de una rebelión de personas esclavizadas | Toussaint Louverture fue uno de sus líderes.
+la independencia de Chile | se declaró en 1818 | O’Higgins era Director Supremo.
+@8:19|la república en Chile|concepto|Evalúan las transformaciones que generó la independencia de Chile.
+? ¿Qué cambió en Chile con la independencia? | La autoridad dejó de venir del rey y pasó a los representantes | Se eliminaron las haciendas | Todas las personas pudieron votar | Terminó la agricultura
+? ¿Qué se mantuvo después de la independencia? | La sociedad rural y el poder de la élite | El gobierno del rey | El monopolio español | La Real Audiencia
+? ¿Qué se abolió en Chile en 1823? | La esclavitud | La escuela | El voto | El ejército
+@8:20,8:21,8:22|la región y el desarrollo|concepto|Explican los criterios que definen una región y su desarrollo.
+? ¿Qué mide el índice de desarrollo humano? | Salud, educación e ingresos | Solo la cantidad de habitantes | La altura de los edificios | El clima
+? ¿Qué criterio físico puede definir una región? | El clima | El idioma | La religión | La historia
+? ¿Qué criterio cultural puede definir una región? | Las tradiciones y la lengua | El relieve | La lluvia | El tipo de suelo
+? ¿Qué problema tienen las localidades aisladas? | Menos acceso a servicios y transporte | Exceso de hospitales | Demasiado tránsito | Falta de naturaleza

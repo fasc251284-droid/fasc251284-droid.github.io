@@ -1,0 +1,43 @@
+@1:2,2:2,3:2,3:4|los colores|grupo de colores|Reconocen los colores y sus relaciones.
+el grupo de los colores primarios | no se obtiene mezclando otros colores | Son el amarillo, el rojo y el azul.
+el grupo de los colores secundarios | se obtiene al mezclar dos primarios | Son el verde, el naranjo y el morado.
+el grupo de los colores cálidos | recuerda al fuego y al Sol | Un atardecer con rojos, naranjos y amarillos.
+el grupo de los colores fríos | recuerda al agua y al hielo | Un paisaje de invierno con azules, verdes y violetas.
+? ¿Qué color resulta al mezclar amarillo y azul? | Verde | Naranjo | Morado | Café
+? ¿Qué color resulta al mezclar rojo y amarillo? | Naranjo | Verde | Morado | Celeste
+? ¿Qué color resulta al mezclar rojo y azul? | Morado | Verde | Naranjo | Rosado
+@1:2,2:2,4:2,4:4|los elementos del lenguaje visual|elemento|Identifican elementos del lenguaje visual.
+la línea | puede ser recta, curva, gruesa o delgada | El artista marca el contorno de un cerro con un solo trazo.
+la textura | muestra cómo se siente o parece una superficie | El dibujo de una oveja parece suave y lanudo.
+la forma | es el contorno de una figura | En la obra se reconocen círculos y triángulos.
+el tono | es lo claro u oscuro de un color | Pintó el cielo desde celeste muy claro hasta azul oscuro.
+@5:2,5:4,6:2,6:4|el color, la luz y el volumen|concepto|Aplican elementos del lenguaje visual en el análisis de obras.
+el color complementario | es el opuesto en el círculo cromático y produce gran contraste | Rojo junto a verde, o azul junto a naranjo.
+la gama | es el conjunto de tonos de un mismo color o de colores cercanos | La pintura usa solo azules, del más claro al más oscuro.
+el claroscuro | usa el contraste entre luz y sombra para dar volumen | Una vela ilumina la mitad de un rostro.
+el vacío | es el espacio sin materia dentro o alrededor de una escultura | El hueco de una escultura también es parte de la obra.
+@1:3,2:3,3:3,4:3,5:3,6:3|las técnicas artísticas|técnica|Reconocen técnicas y materiales artísticos.
+el collage | une papeles y materiales pegados sobre una superficie | Usó recortes de revista, tela y cartón.
+el grabado | imprime una imagen desde una matriz | Talló una plancha, le puso tinta y la presionó sobre el papel.
+la escultura | crea una obra en tres dimensiones | Modeló una figura de greda que se puede mirar por todos lados.
+la acuarela | usa pintura muy diluida en agua | Los colores quedaron transparentes sobre el papel.
+el mosaico | forma una imagen con piezas pequeñas | Pegó trocitos de cerámica en la pared.
+@4:4,5:4,6:4,7:4,8:4|el arte y sus géneros|género|Describen e interpretan obras de arte.
+el retrato | representa a una persona | La obra muestra el rostro de una mujer mirando de frente.
+el paisaje | representa un lugar natural o urbano | La obra muestra un lago con volcanes al fondo.
+la naturaleza muerta | representa objetos inanimados, como frutas o jarros | La obra muestra manzanas y una botella sobre una mesa.
+el arte abstracto | usa formas y colores sin representar algo reconocible | La obra tiene manchas y líneas sin figuras.
+@6:4,7:4,8:4|los artistas chilenos|artista|Reconocen artistas y sus aportes.
+Roberto Matta | pintó mundos imaginarios cercanos al surrealismo | Sus obras parecen universos en movimiento.
+Violeta Parra | bordó arpilleras con escenas populares | Expuso sus tejidos en el Louvre en 1964.
+Marta Colvin | hizo esculturas en piedra y madera inspiradas en América | Nació en Chillán y ganó el Premio Nacional de Arte en 1970.
+Pedro Lira | pintó La fundación de Santiago | Su cuadro muestra a Valdivia en el cerro Huelén.
+@7:4,8:4,7:6,8:6|las manifestaciones contemporáneas y sus espacios|manifestación|Caracterizan manifestaciones visuales y sus espacios de difusión.
+la instalación | transforma un espacio completo que el público recorre | Al entrar, los visitantes caminan entre telas y luces.
+el mural | se pinta sobre un muro de un espacio público | Una población cubre su pared con su propia historia.
+la performance | usa el cuerpo del artista y ocurre en un momento | La acción dura una hora y no se repite igual.
+el videoarte | usa la imagen en movimiento como obra | En la sala oscura se proyecta una grabación sin contar una historia.
+? ¿Qué profesional decide qué obras se muestran y cómo se ordenan en una exposición? | El curador o curadora | El guardia | El boletero | El coleccionista
+@1:5,2:5,3:5,4:5,5:5,6:5|la opinión sobre los trabajos de arte|criterio|Explican preferencias y aspectos a mejorar con fundamentos.
+? ¿Qué comentario ayuda más a mejorar un trabajo? | «El contraste de colores destaca la figura; faltaría cuidar los bordes» | «Me gusta» | «Está feo» | «Hazlo de nuevo»
+? ¿Qué opinión usa elementos del lenguaje visual? | «Los tonos fríos dan una sensación de calma» | «Es lindo porque sí» | «Mi hermano dibuja mejor» | «Es muy grande»

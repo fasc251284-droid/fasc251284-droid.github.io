@@ -1,0 +1,158 @@
+@1:14,1:7,2:14|colours, animals and objects|word|Identifican vocabulario de colores, animales y objetos.|q
+cat | gato
+dog | perro
+red | rojo
+house | casa
+pencil | lápiz
+door | puerta
+hand | mano
+@1:14,3:7|numbers|number|Expresan cantidades en inglés.|q
+three | tres
+seven | siete
+eleven | once
+twelve | doce
+fifteen | quince
+twenty | veinte
+thirty | treinta
+@2:14,2:7,4:7,4:14|occupations|word|Identifican ocupaciones y lugares de trabajo.|q
+teacher | profesor o profesora
+nurse | enfermero o enfermera
+farmer | agricultor o agricultora
+firefighter | bombero o bombera
+driver | conductor o conductora
+cook | cocinero o cocinera
+? Mr Soto works at a school. He is a ___. | teacher | farmer | nurse | driver
+? She helps sick people at the hospital. She is a ___. | nurse | cook | driver | singer
+@2:7,2:14|parts of the house|word|Identifican partes y objetos de la casa.|q
+kitchen | cocina
+bedroom | dormitorio
+bathroom | baño
+living room | sala de estar
+garden | jardín
+? Where do you sleep? | In the bedroom | In the kitchen | In the garden | In the bathroom
+? The milk is in the ___. | fridge | bed | shower | sofa
+@3:7,3:14|clothes and hours|word|Identifican la vestimenta y expresan la hora.|q
+shirt | camisa
+shoes | zapatos
+hat | sombrero
+jacket | chaqueta
+trousers | pantalones
+? # {"dib":"reloj","hh":3,"mm":0} What time is it? | It's three o'clock | It's twelve o'clock | It's four o'clock | It's six o'clock
+? # {"dib":"reloj","hh":8,"mm":0} What time is it? | It's eight o'clock | It's twelve o'clock | It's seven o'clock | It's nine o'clock
+? It's cold today. Put on your ___. | jacket | sandals | swimsuit | sunglasses
+@3:7,3:14,5:15|likes and abilities|expression|Expresan gustos y habilidades en inglés.
+? ___ you swim? Yes, I can. | Can | Do | Are | Is
+? I ___ apples. They are delicious! | like | don't like | am | can
+? What does «I can't dance» mean? | No sé bailar | Me gusta bailar | Estoy bailando | Quiero bailar
+? Choose the correct sentence. | She likes music. | She like music. | She liking music. | She are like music.
+@4:7,4:14|health and advice|word|Se refieren a estados de salud y dan consejos.|q
+headache | dolor de cabeza
+stomachache | dolor de estómago
+cough | tos
+fever | fiebre
+toothache | dolor de muelas
+? I have a toothache. You should go to the ___. | dentist | baker | pilot | teacher
+? You ___ eat vegetables. They are good for you. | should | shouldn't | aren't | can't
+@4:7,4:14,5:13|places and directions|word|Dan información sobre la ubicación de lugares.|q
+library | biblioteca
+supermarket | supermercado
+park | parque
+bakery | panadería
+? Where can you buy bread? | At the bakery | At the library | At the bank | At the museum
+? The ball is ___ the table. (debajo de) | under | on | next to | between
+@4:14,5:15,5:13|daily routines|expression|Describen rutinas y hábitos en inglés.
+? What do you do in the morning? | I have breakfast | I go to bed | I have dinner | I say good night
+? What is the correct order? | wake up – have breakfast – go to school | go to school – wake up – have breakfast | have breakfast – go to bed – wake up | go to bed – go to school – wake up
+? He ___ to school every day. | goes | go | going | gone
+? What does «always» mean? | siempre | nunca | a veces | ayer
+? What does «never» mean? | nunca | siempre | hoy | muchas veces
+@5:13,6:13|food and drinks|word|Demuestran conocimiento del vocabulario temático.|q
+bread | pan
+cheese | queso
+chicken | pollo
+strawberry | frutilla
+soup | sopa
+juice | jugo
+? Which one is a vegetable? | carrot | milk | bread | fish
+? Would you like some water? | Yes, please | It's Monday | I'm ten | At home
+@5:13,6:13|the weather|word|Demuestran conocimiento del vocabulario temático.|q
+sunny | soleado
+rainy | lluvioso
+cloudy | nublado
+windy | ventoso
+snowy | nevado
+? It's rainy. What do you need? | An umbrella | Sunglasses | A swimsuit | Sun cream
+@6:15,6:13|positions and the city|preposition|Indican posición de lugares y objetos.
+? The bank is in the middle: school – bank – cinema. The bank is ___ the school and the cinema. | between | behind | under | on
+? What does «in front of» mean? | delante de | detrás de | debajo de | dentro de
+? What does «next to» mean? | al lado de | encima de | lejos de | entre
+? What does «behind» mean? | detrás de | delante de | sobre | cerca de
+@6:15,7:16|the past|verb form|Expresan acciones pasadas.
+? Yesterday I ___ to the beach. | went | go | goes | going
+? She ___ a film last night. | watched | watch | watches | watching
+? What is the past of «eat»? | ate | eated | eaten | eating
+? What is the past of «play»? | played | plaid | plays | playing
+? ___ you visit your grandma last weekend? | Did | Do | Are | Does
+@7:16|quantities, rules and obligations|expression|Expresan cantidades, obligación y prohibición.
+? There ___ many people at the concert. | are | is | am | be
+? There isn't ___ water in the bottle. | much | many | a | few
+? You ___ ride without a helmet. It's dangerous. | mustn't | must | can | should
+? I ___ practise every day to win. | must | mustn't | am | has
+? ___ shoes over there are mine. | Those | This | That | It
+@8:16|comparisons and future|expression|Comparan y expresan opiniones y planes.
+? My brother is ___ than me. | taller | tall | tallest | more tall
+? This is ___ film of the year. | the best | better | good | the better
+? This phone is ___ expensive than that one. | more | most | much | many
+? If it rains, we ___ at home. | will stay | stayed | staying | would stayed
+? I ___ mind playing the piano. | don't | am not | isn't | not
+@8:15,7:15|connectors|connector|Usan conectores para unir ideas.
+the word «because» | introduces a reason | I stayed at home ___ I was sick.
+the word «but» | introduces a contrast | I like football, ___ I don't like tennis.
+the word «so» | introduces a result | It was late, ___ we went home.
+the word «then» | shows the next action | First, wash the fruit. ___ cut it.
+@T5:6,6:6|la comprensión de textos en inglés|text|Leen comprensivamente textos breves en inglés.
+T Come to my party!
+Hi, Tom!
+It's my birthday on Saturday, 12th May. I am eleven! Please come to my party at 4 o'clock. My house is in Green Street, next to the library.
+We can play football in the garden and eat pizza and chocolate cake. Bring your swimsuit because there is a small pool.
+Please call me before Friday.
+Love,
+Sara
+---
+?L When is the party? | On Saturday | On Friday | On Monday | On Sunday
+?L Where is Sara's house? | Next to the library | Next to the school | In front of the park | Behind the cinema
+?L What does Tom need to bring? | A swimsuit | A pizza | A ball | A cake
+?P What type of text is this? | An invitation | A recipe | A poem | A news report
+?I Why is there a party? | Because it is Sara's birthday | Because it is Christmas | Because Tom won a match | Because school finished
+?I What will they do in the garden? | Play football | Read books | Sleep | Study
+@T6:7,7:11|la comprensión de cuentos en inglés|text|Leen comprensivamente textos literarios en inglés.
+T The lost dog
+Last Monday, Ben found a small brown dog in the park. It was hungry and it was raining, so Ben took it home and gave it some food.
+His mother looked at the dog's collar. «There is a phone number here», she said. Ben was sad because he wanted to keep the dog, but he called the number.
+Ten minutes later, an old woman arrived. When the dog saw her, it jumped and barked happily.
+«Thank you!», she said. «Coco is my best friend. You can visit us every Sunday».
+Ben smiled. Now he had two new friends.
+---
+?L Where did Ben find the dog? | In the park | At school | At the beach | In his garden
+?L What was on the dog's collar? | A phone number | A photo | A key | A map
+?I Why was Ben sad? | Because he wanted to keep the dog | Because he was hungry | Because the dog was bad | Because he lost his phone
+?I Who are Ben's two new friends? | Coco and the old woman | His mother and Coco | The dog and the park | Two boys
+?S What happened after Ben called the number? | An old woman arrived | It started to rain | Ben found the dog | His mother left
+?V What does «hungry» mean in the text? | con hambre | con sueño | enojado | perdido
+?R What can we say about Ben? | He is kind and honest | He is lazy | He is selfish | He is rude
+@T7:10,8:10|la comprensión de textos no literarios en inglés|text|Demuestran comprensión de textos no literarios en inglés.
+T Why do we need sleep?
+Teenagers need between eight and ten hours of sleep every night, but many of them sleep less than seven. Phones are one of the main reasons.
+When you sleep, your brain organises what you learned during the day. Your body also repairs muscles and grows. If you don't sleep enough, you can feel tired, sad or angry, and it is more difficult to concentrate at school.
+Here are some tips:
+1. Go to bed at the same time every day.
+2. Turn off your phone one hour before bedtime.
+3. Don't drink cola or coffee in the evening.
+4. Keep your room dark and quiet.
+---
+?L How many hours should teenagers sleep? | Between eight and ten | Less than seven | Five | Twelve
+?L What should you do one hour before bedtime? | Turn off your phone | Drink coffee | Do exercise | Turn on the TV
+?I What happens if you don't sleep enough? | It is harder to concentrate | You grow faster | You learn more | Your brain is more organised
+?P What is the purpose of the text? | To inform and give advice | To tell a story | To sell phones | To invite people
+?V What does «tips» mean in the text? | consejos | propinas | puntas | preguntas
+?I What is one of the main reasons teenagers sleep less? | Phones | School buses | Pets | Food

@@ -1,0 +1,307 @@
+@1:3|las sílabas y los sonidos|palabra|Reconocen sonidos y sílabas de las palabras.
+? ¿Con qué letra comienza la palabra «mesa»? | m | s | a | e
+? ¿Cuántas sílabas tiene «pelota»? | 3 | 2 | 4 | 6
+? ¿Qué palabra rima con «gato»? | pato | perro | luna | mesa
+? ¿Qué palabra termina igual que «botón»? | ratón | bote | boca | taza
+? ¿Qué palabra comienza con el mismo sonido que «luna»? | lápiz | mano | nube | sol
+@2:19,3:20|los sustantivos, adjetivos y artículos|clase de palabra|Comprenden la función de artículos, sustantivos y adjetivos.
+el sustantivo | nombra personas, animales, lugares o cosas | En «La niña corre», es la palabra «niña».
+el adjetivo | dice cómo es algo o alguien | En «El auto rojo frenó», es la palabra «rojo».
+el artículo | va antes del sustantivo e indica su género y número | En «Las flores brillan», es la palabra «Las».
+el sustantivo propio | es el nombre particular de una persona o lugar y se escribe con mayúscula | En «Vivo en Paillaco», es la palabra «Paillaco».
+? ¿Qué adjetivo completa mejor la oración «El café está ___, espera un poco»? | caliente | redondo | triste | veloz
+? ¿Qué palabra es un sustantivo? | montaña | correr | bonito | rápidamente
+@2:20|el género y el número|concordancia|Aseguran la concordancia de género y número.
+? ¿Qué oración está bien escrita? | Las niñas cansadas descansan. | Las niñas cansada descansan. | Los niñas cansadas descansan. | La niñas cansadas descansan.
+? ¿Cuál es el plural de «el ratón blanco»? | los ratones blancos | los ratón blancos | el ratones blancos | los ratones blanco
+? ¿Qué palabra completa «Mi abuela es muy ___»? | cariñosa | cariñoso | cariñosos | cariñosas
+? ¿Cuál es el femenino de «el actor»? | la actriz | la actora | la actor | el actriz
+@2:21,3:22|la ortografía inicial|palabra|Aplican reglas ortográficas en la escritura.
+? ¿Qué palabra está bien escrita? | guitarra | gitarra | gutarra | güitarra
+? ¿Qué palabra está bien escrita? | pingüino | pinguino | pinjuino | pingino
+? ¿Qué oración usa bien las mayúsculas y el punto? | Mi perro se llama Toby. | mi perro se llama toby. | Mi perro se llama toby | mi Perro se llama Toby
+? ¿Qué palabra completa «La señora barre con la ___»? | escoba | hescoba | escova | ezcoba
+? ¿Cuál es el plural de «pez»? | peces | pezes | pezs | pesez
+? ¿Qué oración tiene bien puestas las comas? | Compré pan, leche, queso y fruta. | Compré, pan leche queso y fruta. | Compré pan leche, queso y, fruta. | Compré pan leche queso, y fruta,
+? ¿Cómo se pregunta por escrito la hora? | ¿Qué hora es? | Qué hora es. | ¡Qué hora es | Qué, hora es
+@3:10,4:10|los prefijos y sufijos|parte de la palabra|Determinan el significado de palabras usando raíces, prefijos y sufijos.
+el prefijo des- | indica lo contrario | Está en «desordenar» y «desatar».
+el prefijo re- | indica que algo se repite | Está en «releer» y «rehacer».
+el prefijo pre- | indica que algo ocurre antes | Está en «precalentar» y «prehistoria».
+el sufijo -ero | indica un oficio o un recipiente | Está en «panadero» y «florero».
+el sufijo -ito | indica tamaño pequeño o cariño | Está en «perrito» y «abuelito».
+? «Pusieron un impermeable sobre el techo y no entró ni una gota». ¿Qué significa «impermeable»? | Que no deja pasar el agua | Que es muy pesado | Que se rompe fácil | Que deja pasar la luz
+? «La travesía duró diez días: cruzaron ríos, bosques y cerros». ¿Qué significa «travesía»? | Viaje largo | Fiesta | Carta | Tormenta
+@3:21|los pronombres|pronombre|Comprenden la función de los pronombres.
+? ¿Qué palabra reemplaza a «Marta y yo» en «Marta y yo jugamos»? | Nosotros | Ellos | Ustedes | Ella
+? En «Pedro llegó tarde. Él perdió la micro», ¿a quién se refiere «Él»? | A Pedro | A la micro | Al chofer | A un amigo
+? ¿Qué pronombre completa «___ estudian en la biblioteca»? | Ellas | Yo | Tú | Nosotros
+? En «Compré un libro y lo leí en una tarde», ¿a qué se refiere «lo»? | Al libro | A la tarde | Al vendedor | Al dinero
+@4:19|los adverbios|adverbio|Comprenden la función de los adverbios.
+? ¿Qué palabra es un adverbio en «Mi hermana camina lentamente»? | lentamente | hermana | camina | mi
+? ¿Qué indica «ayer» en «Ayer llovió en Valdivia»? | Tiempo | Lugar | Modo | Cantidad
+? ¿Qué indica «lejos» en «La escuela queda lejos»? | Lugar | Tiempo | Modo | Duda
+? ¿Qué adverbio completa «El caracol avanza ___»? | despacio | anoche | mañana | allá
+@4:20,5:21|los verbos|forma verbal|Comprenden la función de los verbos y los conjugan.
+? ¿Qué palabra es el verbo en «Los perros ladran en la plaza»? | ladran | perros | plaza | los
+? ¿Qué oración está en pasado? | Ana cantó en el acto. | Ana cantará en el acto. | Ana canta en el acto. | Ana va a cantar en el acto.
+? ¿Qué verbo completa «Mis primos ___ mañana»? | viajarán | viajará | viajé | viajamos
+? ¿Qué oración tiene bien la concordancia? | La gente llegó temprano. | La gente llegaron temprano. | Las gente llegó temprano. | La gente llegan temprano.
+? ¿Cuál es el infinitivo de «comíamos»? | comer | comido | comiendo | come
+@4:21,5:22|la ortografía y la acentuación|palabra|Aplican reglas de ortografía literal, acentual y puntual.
+la palabra aguda | lleva la fuerza en la última sílaba | «Canción», «reloj» y «café» son ejemplos.
+la palabra grave | lleva la fuerza en la penúltima sílaba | «Árbol», «mesa» y «lápiz» son ejemplos.
+la palabra esdrújula | lleva la fuerza en la antepenúltima sílaba y siempre lleva tilde | «Pájaro», «música» y «sílaba» son ejemplos.
+la palabra sobreesdrújula | lleva la fuerza antes de la antepenúltima sílaba | «Dígamelo» y «cuéntaselo» son ejemplos.
+? ¿Qué palabra completa «No ___ pan en la panera»? | hay | ay | ahí | hai
+? ¿Qué palabra completa «Deja la mochila ___, junto a la puerta»? | ahí | hay | ay | aí
+? ¿Qué oración está bien escrita? | El vaso estaba vacío. | El baso estaba vacío. | El vaso estaba bacío. | El baso estaba bacío.
+? ¿Qué palabra lleva tilde? | camion | reloj | mesa | pared
+@5:22,6:22|el acento diacrítico y los usos de la tilde|palabra|Aplican el acento diacrítico y la tilde en interrogativos.
+? ¿Qué oración está bien escrita? | Tú trajiste tu cuaderno. | Tu trajiste tú cuaderno. | Tú trajiste tú cuaderno. | Tu trajiste tu cuaderno.
+? ¿Qué oración está bien escrita? | Él olvidó el paraguas. | El olvidó él paraguas. | Él olvidó él paraguas. | El olvidó el paraguas.
+? ¿Qué palabra completa «___ te gusta el helado, te invito»? | Si | Sí | Sì | Sís
+? ¿Qué pregunta está bien escrita? | ¿Cuándo llega el bus? | ¿Cuando llega el bus? | ¿Cuándo llega el bus. | Cuando llega el bus?
+? ¿Qué palabra completa «Quiero ___ azúcar en mi té»? | más | mas | maz | máz
+@6:22|los verbos haber, tener e ir|forma verbal|Escriben correctamente los verbos haber, tener e ir.
+? ¿Qué oración está bien escrita? | Hubo muchos temblores. | Hubieron muchos temblores. | Uvo muchos temblores. | Hubo muchos temblor.
+? ¿Qué palabra completa «Mañana ___ a la feria»? | voy a ir | voy a hir | boy a ir | voi a ir
+? ¿Qué palabra completa «Ella ha ___ dos hermanos en este curso»? | tenido | tuvo | tenidos | tubo
+? ¿Qué palabra completa «Ayer ___ que caminar bajo la lluvia»? | tuve | tube | tuvé | tubé
+@5:20,6:20|los sinónimos, hiperónimos y matices|concepto|Distinguen matices y relaciones de significado entre palabras.
+el sinónimo | es una palabra de significado parecido a otra | «Alegre» y «contento» tienen esta relación.
+el antónimo | es una palabra de significado opuesto a otra | «Subir» y «bajar» tienen esta relación.
+el hiperónimo | es una palabra general que incluye a otras | «Fruta» lo es de manzana, pera y uva.
+el hipónimo | es una palabra específica incluida en otra más general | «Copihue» lo es de flor.
+? ¿Qué palabra expresa MÁS intensidad que «enojado»? | furioso | molesto | serio | tranquilo
+? ¿Qué palabra expresa que alguien miró con mucha atención? | examinó | vio | ojeó | pestañeó
+@5:12,6:12|el significado de las palabras en contexto|palabra|Determinan el significado de palabras por el contexto.
+? «Aunque estaba exhausta después de la maratón, sonrió». ¿Qué significa «exhausta»? | Muy cansada | Muy alegre | Enojada | Perdida
+? «El río es caudaloso en invierno; en verano se cruza a pie». ¿Qué significa «caudaloso»? | Que lleva mucha agua | Que está seco | Que es transparente | Que tiene piedras
+? «Su respuesta fue ambigua: nadie supo si era un sí o un no». ¿Qué significa «ambigua»? | Que se puede entender de más de una forma | Que es muy larga | Que es falsa | Que es amable
+? En «Se sentó en el banco a esperar», ¿qué significa «banco»? | Asiento | Lugar donde se guarda dinero | Grupo de peces | Mesa de trabajo
+? «Escatimó la pintura y la pared quedó a medias». ¿Qué significa «escatimó»? | Usó menos de lo necesario | Compró demasiado | Mezcló colores | Botó al suelo
+@6:21|los participios irregulares|participio|Usan correctamente los participios irregulares.
+? ¿Qué palabra completa «El vaso está ___»? | roto | rompido | romper | rompiendo
+? ¿Qué palabra completa «Ya he ___ la carta»? | escrito | escribido | escribiendo | escrita
+? ¿Qué palabra completa «Todavía no han ___»? | vuelto | volvido | volviendo | volver
+? ¿Qué oración está bien escrita? | Ella ha dicho la verdad. | Ella ha decido la verdad. | Ella ha decir la verdad. | Ella ha diciendo la verdad.
+@5:5,6:5,7:4,8:4|el lenguaje figurado|figura|Interpretan el lenguaje figurado.
+la comparación | relaciona dos cosas usando «como» o «parece» | «Sus manos son frías como la nieve».
+la metáfora | nombra una cosa con otra a la que se parece | «Las perlas de tu boca», para hablar de los dientes.
+la personificación | da acciones humanas a objetos o animales | «El viento susurra secretos entre las ramas».
+la hipérbole | exagera de manera evidente | «Te lo he dicho un millón de veces».
+la onomatopeya | imita un sonido con palabras | «Tic, tac, sonaba el reloj».
+@7:16,8:17|la oración, el sujeto y el predicado|parte|Aplican los conceptos de oración, sujeto y predicado.
+? ¿Cuál es el sujeto de «Los vecinos del pasaje plantaron un árbol»? | Los vecinos del pasaje | plantaron un árbol | un árbol | del pasaje
+? ¿Cuál es el predicado de «Mi abuela cuenta historias en la noche»? | cuenta historias en la noche | Mi abuela | historias | en la noche
+? ¿Cuál es una oración completa? | El equipo ganó el partido. | El equipo de mi colegio. | Durante toda la tarde. | Porque llovía mucho.
+? ¿Quién es el sujeto en «Llegaron tarde los invitados»? | los invitados | tarde | llegaron | No tiene
+? ¿Qué oración conserva la concordancia? | El grupo de niñas canta bien. | El grupo de niñas cantan bien. | Los grupo de niñas canta bien. | El grupo de niñas cantaban bien.
+@7:17,8:18|la correferencia|recurso|Usan recursos para no repetir palabras y mantener claro el referente.
+? En «El puma atravesó el cerro. El felino buscaba agua», ¿a quién nombra «El felino»? | Al puma | Al cerro | Al agua | A otro animal
+? ¿Qué opción evita la repetición en «Ana llamó a su tía. Ana estaba feliz»? | Ana llamó a su tía. Estaba feliz. | Ana llamó a su tía. Ana, Ana estaba feliz. | Ana llamó a su tía. Tía estaba feliz. | Ana llamó a Ana. Estaba feliz.
+? ¿Qué oración es confusa porque no se sabe a quién se refiere? | Luis le dijo a Pablo que él ganaría. | Luis ganó y Pablo lo felicitó. | Pablo ganó la carrera. | Luis y Pablo corrieron.
+? En «Vi a Carla y le entregué el libro», ¿a quién se refiere «le»? | A Carla | Al libro | A quien habla | A nadie
+@7:18|los tiempos verbales al narrar|tiempo verbal|Utilizan los tiempos verbales del indicativo al narrar.
+el pretérito perfecto simple | narra una acción terminada en el pasado | «Abrió la puerta y salió».
+el pretérito imperfecto | describe una situación pasada que duraba o se repetía | «Todas las tardes caminaba junto al río».
+el pretérito pluscuamperfecto | señala una acción anterior a otra del pasado | «Cuando llegué, ya habían cenado».
+el futuro simple | anuncia una acción que todavía no ocurre | «Mañana partiremos temprano».
+@8:19|los modos verbales|modo|Conocen los modos verbales y analizan sus usos.
++ el modo infinitivo
+el modo indicativo | presenta un hecho como real | «Cuidamos el agua».
+el modo subjuntivo | expresa deseo, duda o posibilidad | «Ojalá cuidemos el agua».
+el modo imperativo | da una orden o un consejo directo | «Cuida el agua».
+? ¿Qué frase es más directa para un afiche que busca que la gente recicle? | Recicla hoy | Quizás reciclemos | Se reciclaba antes | Habían reciclado
+@7:19,8:20|la ortografía y la puntuación|palabra|Aplican las reglas de ortografía y puntuación.
+? ¿Qué oración usa bien los dos puntos? | Trajo tres cosas: agua, pan y fruta. | Trajo: tres cosas agua, pan y fruta. | Trajo tres cosas agua: pan y fruta. | Trajo tres: cosas agua, pan y fruta.
+? ¿Qué oración usa bien la coma explicativa? | Mi primo, que vive en Lanco, vendrá hoy. | Mi primo que, vive en Lanco vendrá hoy. | Mi, primo que vive en Lanco vendrá, hoy. | Mi primo que vive, en Lanco vendrá hoy.
+? ¿Qué palabra completa «No sé si iré; ___ embargo, te aviso»? | sin | sim | cin | zin
+? ¿Qué oración está bien escrita? | Haber estudiado ayudó. A ver qué pasa. | A ver estudiado ayudó. Haber qué pasa. | Haber estudiado ayudó. Haber qué pasa. | A ver estudiado ayudó. A ver qué pasa.
+? ¿Qué signo se usa para marcar lo que dice cada personaje en un diálogo? | La raya | El punto y coma | El paréntesis | El asterisco
+@7:8,8:9|los hechos, las opiniones y los argumentos|concepto|Distinguen hechos, opiniones y argumentos.
+el hecho | se puede comprobar | «El partido terminó 2 a 1».
+la opinión | expresa lo que alguien piensa o siente | «Fue el mejor partido del año».
+la tesis | es la postura principal que defiende el autor | «Los recreos deberían ser más largos».
+el argumento | es una razón que apoya una postura | «Porque al moverse se concentran mejor después».
+@8:5,8:7|el género dramático|concepto|Analizan características del género dramático.
+la acotación | da instrucciones sobre gestos, movimientos o escenografía | Aparece entre paréntesis: (Entra corriendo).
+el acto | es la parte mayor de una obra y termina cuando baja el telón | Una obra puede tener tres.
+el monólogo | es cuando un personaje habla solo en el escenario | Hamlet reflexiona sin que nadie le responda.
+el aparte | es un comentario al público que los demás personajes no oyen | El actor se tapa la boca y le habla a la platea.
+la comedia | muestra conflictos con humor y termina bien | Un avaro es engañado y todos ríen.
+@8:6|la epopeya|concepto|Reconocen características de la epopeya.
+? ¿Qué narra una epopeya? | Las hazañas de un héroe importante para un pueblo | La vida diaria de un estudiante | Una receta | Una noticia
+? ¿Qué obra es una epopeya griega? | La Odisea | Don Quijote | Papelucho | La vida es sueño
+? ¿Quién es el héroe de la Odisea? | Ulises | Aquiles | Héctor | Zeus
+@7:6|los mitos|concepto|Comprenden características de los relatos mitológicos.
+? ¿Qué busca explicar un mito? | El origen del mundo, de un pueblo o de un fenómeno | El precio de un producto | Una regla de ortografía | Una noticia actual
+? ¿Quiénes suelen ser los personajes de un mito? | Dioses, héroes y seres sobrenaturales | Periodistas | Animales domésticos solamente | Personas famosas de hoy
+? ¿Qué mito mapuche explica el origen de la tierra y el mar del sur? | Trentren y Kaikai Vilu | El Caleuche | El caballo de Troya | Rapunzel
+@T2:5|la comprensión de cuentos|texto|Demuestran comprensión de narraciones.
+T La bufanda perdida
+Lucas salió temprano a la escuela. Hacía mucho frío y su abuela le puso una bufanda verde.
+En el recreo, Lucas jugó a correr y tuvo calor. Dejó la bufanda en una banca y siguió jugando.
+Cuando sonó la campana, la bufanda ya no estaba. Lucas la buscó bajo los árboles y junto a la llave de agua. Casi se puso a llorar.
+Entonces llegó Emilia, de primero básico. Traía la bufanda en el cuello.
+—La encontré solita —dijo—. ¿Es tuya?
+Lucas sonrió. Vio que Emilia no tenía abrigo y tiritaba.
+—Sí, pero hoy te la presto —respondió.
+---
+?L ¿De qué color era la bufanda? | Verde | Roja | Azul | Café
+?L ¿Dónde dejó Lucas la bufanda? | En una banca | En la sala | En un árbol | En su mochila
+?I ¿Por qué Lucas se sacó la bufanda? | Porque tuvo calor al jugar | Porque no le gustaba | Porque se la pidieron | Porque estaba mojada
+?I ¿Por qué Lucas le prestó la bufanda a Emilia? | Porque vio que ella tenía frío | Porque estaba rota | Porque era de Emilia | Porque la profesora se lo pidió
+?S ¿Qué pasó justo después de que sonó la campana? | Lucas notó que la bufanda no estaba | Lucas se puso la bufanda | La abuela llegó a la escuela | Emilia se fue a su casa
+?R ¿Cómo es Lucas al final del cuento? | Generoso | Mentiroso | Peleador | Flojo
+@T2:7|la comprensión de textos informativos|texto|Demuestran comprensión de textos no literarios.
+T Las abejas trabajan en equipo
+Las abejas viven juntas en una colmena. Cada una tiene una tarea.
+La reina pone los huevos. Las obreras limpian, cuidan a las crías y salen a buscar néctar en las flores. Con el néctar hacen la miel.
+Cuando una abeja encuentra muchas flores, vuelve y hace una danza. Con ese baile les muestra a las demás hacia dónde volar.
+Las abejas ayudan a las plantas, porque llevan polen de una flor a otra. Gracias a eso se forman muchos frutos que comemos.
+---
+?L ¿Quién pone los huevos en la colmena? | La reina | Las obreras | Las crías | Las flores
+?L ¿Con qué hacen la miel las abejas? | Con néctar | Con hojas | Con agua de mar | Con frutas
+?I ¿Para qué hace una danza la abeja? | Para mostrar dónde hay flores | Para dormir | Para asustar a la reina | Para limpiar la colmena
+?P ¿Para qué se escribió este texto? | Para informar sobre las abejas | Para contar un cuento | Para vender miel | Para dar una receta
+?I ¿Qué pasaría con muchas plantas si no hubiera abejas? | Darían menos frutos | Crecerían más rápido | Harían miel | Volarían
+@T3:4,4:4|la comprensión de narraciones|texto|Profundizan su comprensión de narraciones.
+T El reloj de don Anselmo
+En la plaza del pueblo había un reloj que nunca fallaba. Lo cuidaba don Anselmo, que cada mañana subía los sesenta y dos escalones de la torre con un trapo y una aceitera.
+Un día, don Anselmo se quebró un pie y no pudo subir. Al principio, nadie se dio cuenta. Pero al tercer día el reloj se atrasó y el pueblo se enredó: la panadera sacó el pan quemado, el bus partió vacío y los niños llegaron a la escuela cuando ya era recreo.
+Martina, su vecina, fue a verlo.
+—Enséñeme —le pidió—. Yo tengo buenas piernas y usted tiene buena memoria.
+Don Anselmo dudó. Nunca había dejado que otra persona tocara el reloj. Al final sacó un cuaderno gastado y le explicó cada pieza.
+A la mañana siguiente, Martina subió. Desde la ventana, don Anselmo escuchó las ocho campanadas, justas, redondas, y cerró los ojos para oírlas mejor.
+Cuando sanó, volvió a la torre. Pero ya no subió solo.
+---
+?L ¿Qué le pasó a don Anselmo? | Se quebró un pie | Perdió su cuaderno | Se quedó dormido | Se fue del pueblo
+?S ¿Qué ocurrió cuando el reloj se atrasó? | El pueblo se desordenó | Martina compró otro reloj | Don Anselmo subió enojado | La escuela cerró para siempre
+?I ¿Qué quiso decir Martina con «yo tengo buenas piernas y usted tiene buena memoria»? | Que juntos podían hacer el trabajo | Que ella corría carreras | Que él debía estudiar más | Que ella no necesitaba ayuda
+?I ¿Por qué dudó don Anselmo? | Porque nunca había dejado el reloj en manos de otro | Porque Martina era su hermana | Porque no sabía cómo funcionaba | Porque quería vender el reloj
+?V ¿Qué significa «gastado» en «un cuaderno gastado»? | Viejo por el uso | Caro | Vacío | Nuevo
+?I ¿Qué sintió don Anselmo al escuchar las campanadas? | Alegría y tranquilidad | Rabia | Miedo | Aburrimiento
+?R ¿Qué muestra la última frase, «Pero ya no subió solo»? | Que aprendió a compartir su trabajo | Que tenía miedo a la torre | Que el reloj se rompió | Que Martina lo reemplazó
+?P ¿Cuál es el problema principal del cuento? | Nadie más sabía cuidar el reloj | El pan se quemó | Los niños no querían estudiar | La torre era muy alta
+@T3:6,4:6|la comprensión de textos no literarios|texto|Comprenden textos no literarios.
+T ¿Por qué bostezamos?
+Abres la boca, tomas mucho aire y, sin querer, bostezas. Le pasa a todo el mundo, incluso a los bebés antes de nacer. También bostezan los perros, los leones y las aves.
+Durante años se creyó que bostezábamos por falta de oxígeno, pero los experimentos no lo confirmaron. Hoy, varios científicos piensan que bostezar ayuda a enfriar un poco el cerebro y a mantenernos atentos. Por eso es común bostezar al despertar o cuando algo es aburrido.
+¿Y por qué se contagia? Al ver a otra persona bostezar, muchos sienten ganas de hacerlo. Se cree que tiene relación con la capacidad de ponerse en el lugar del otro. De hecho, se contagia más entre amigos y familiares que entre desconocidos.
+Así que, si bostezaste mientras leías, no te preocupes: tu cerebro está trabajando.
+---
+?L ¿Qué animales se mencionan como ejemplos de los que bostezan? | Perros, leones y aves | Gatos y peces | Solo los leones | Abejas y perros
+?L ¿Entre quiénes se contagia más el bostezo? | Entre amigos y familiares | Entre desconocidos | Entre animales y plantas | Entre bebés
+?I ¿Qué se creía antes sobre el bostezo? | Que ocurría por falta de oxígeno | Que enfriaba el cerebro | Que era una enfermedad | Que solo lo hacían los adultos
+?I ¿Qué indica la expresión «varios científicos piensan»? | Que es una explicación que todavía se estudia | Que está totalmente comprobado | Que es una broma | Que nadie lo ha investigado
+?P ¿Cuál es el propósito del texto? | Explicar por qué bostezamos | Convencer de dormir más | Contar una historia de leones | Enseñar a respirar
+?V ¿Qué significa «se contagia» en el texto? | Que pasa de una persona a otra | Que produce fiebre | Que es un remedio | Que desaparece
+?R ¿Para qué el autor termina hablándole al lector? | Para hacerlo cercano y divertido | Para retarlo | Para venderle algo | Para que deje de leer
+@T4:5,5:5,6:5|la comprensión de poemas|poema|Comprenden poemas e interpretan su lenguaje figurado.
+T Lluvia de julio
+La lluvia toca el tambor
+sobre el techo de mi casa;
+la ventana, medio dormida,
+llora gotas y se tapa.
+
+Afuera tirita el patio,
+los charcos son mil espejos
+donde se peina una nube
+y se miran los cerezos.
+
+Mi abuela enciende la estufa,
+el pan se dora despacio:
+adentro cabe el verano
+en un rincón de mi barrio.
+---
+?I ¿Qué significa «la lluvia toca el tambor»? | Que las gotas suenan al caer en el techo | Que hay una fiesta | Que alguien toca música | Que llueve sin ruido
+?I ¿Por qué se dice que los charcos son «mil espejos»? | Porque reflejan lo que hay alrededor | Porque son de vidrio | Porque son peligrosos | Porque brillan de noche
+?I ¿Qué figura literaria hay en «afuera tirita el patio»? | Personificación | Comparación | Onomatopeya | Rima
+?I ¿Qué quiere decir «adentro cabe el verano»? | Que la casa está tibia y acogedora | Que es enero | Que la casa es muy grande | Que la abuela viaja a la playa
+?L ¿Quién enciende la estufa? | La abuela | La nube | El hablante | Un vecino
+?R ¿Qué contraste presenta el poema? | El frío de afuera y el calor de adentro | El día y la noche | La ciudad y el mar | La alegría y el enojo
+@T5:4,6:4|la comprensión de narraciones|texto|Analizan aspectos relevantes de narraciones.
+T La última función
+El Circo Aurora llegó a Lanco una tarde de barro. Quedaban cinco artistas y una carpa con más parches que tela original.
+Renata, la hija del dueño, tenía doce años y sabía caminar por la cuerda. Lo que no sabía era cómo decirle a su padre que quería ir a la escuela y quedarse en un solo lugar.
+—Esta noche habrá lleno —dijo él mientras clavaba una estaca—. Lo presiento.
+Llegaron diecinueve personas.
+Renata subió igual. Abajo, su padre la miraba como si la carpa estuviera repleta. En la mitad de la cuerda ella se detuvo. El silencio pesaba más que el aire. Desde allí vio las sillas vacías, los parches y las manos de su padre, partidas de tanto armar y desarmar.
+Terminó el número y diecinueve personas aplaudieron como si fueran mil.
+Más tarde, él contó las monedas dos veces y las guardó en un tarro. No preguntó nada. Solo dijo:
+—En marzo parten las clases, ¿no?
+Renata tardó en contestar. Afuera, la lluvia empezó a buscar los parches.
+---
+?L ¿Cuántas personas asistieron a la función? | Diecinueve | Mil | Cinco | Doce
+?I ¿Cuál es el conflicto de Renata? | Quiere estudiar en un solo lugar y no sabe cómo decirlo | Tiene miedo a la altura | No quiere a su padre | Quiere ser dueña del circo
+?I ¿Qué demuestra la pregunta final del padre? | Que había comprendido lo que ella deseaba | Que quería comprar un calendario | Que estaba enojado | Que pensaba viajar en marzo
+?I ¿Cómo es la situación económica del circo? | Mala, porque hay parches y poco público | Excelente, porque hubo lleno | Buena, porque contrató más artistas | No se puede saber nada
+?V ¿Qué expresa «el silencio pesaba más que el aire»? | La tensión del momento | Que hacía calor | Que el circo era ruidoso | Que la cuerda se cortó
+?I ¿Qué muestran las manos «partidas» del padre? | El esfuerzo de su trabajo | Que tuvo un accidente en la cuerda | Que es muy joven | Que toca un instrumento
+?R ¿Qué opinión sobre el padre se puede fundamentar mejor con el texto? | Es observador y piensa en el bienestar de su hija | Es indiferente con su hija | Es un hombre rico y avaro | Es descuidado con su trabajo
+?R ¿Por qué el final es abierto? | Porque no se cuenta qué respondió Renata | Porque el circo se incendia | Porque aparece un personaje nuevo | Porque se resuelve todo
+@T5:6,6:6,5:7,6:7|la comprensión de textos no literarios|texto|Comprenden y evalúan textos no literarios.
+T Escuela rural convierte su basura en huerta
+Los Lagos, 14 de mayo. Los 46 estudiantes de una escuela rural lograron reducir a la mitad la basura que enviaban al vertedero. El secreto está en una caja de madera llena de lombrices.
+El proyecto comenzó en marzo, cuando el curso de sexto pesó los residuos de una semana: 38 kilos. Más de la mitad eran cáscaras y restos de comida. «Nos dio vergüenza botar algo que servía», cuenta Isidora Millán, de once años.
+Con ayuda de una vecina construyeron tres composteras. Las lombrices transforman los restos en humus, que usan para cultivar lechugas y acelgas. En la última medición, la basura bajó a 19 kilos por semana.
+El profesor a cargo, Rubén Oyarzo, advierte que no todo sirve: «La carne y los lácteos atraen ratones, así que los dejamos fuera».
+Para la escuela, la mejor parte ocurre los viernes, cuando la ensalada del almuerzo sale de su propia huerta. Ahora quieren enseñar el método a otras dos escuelas de la comuna.
+---
+?L ¿Cuántos kilos de basura producía la escuela por semana al comienzo? | 38 | 19 | 46 | 11
+?L ¿Qué residuos no se ponen en las composteras? | Carne y lácteos | Cáscaras de fruta | Restos de verduras | Hojas de lechuga
+?I ¿En cuántos kilos disminuyó la basura semanal? | En 19 | En 38 | En 46 | En 57
+?P ¿Cuál es el propósito principal del texto? | Informar sobre un proyecto escolar | Dar una receta de ensalada | Convencer de comprar lombrices | Narrar un cuento
+?V ¿Qué significa «advierte» en el texto? | Avisa para prevenir | Promete | Pregunta | Se burla
+?I ¿Para qué se incluyen las palabras de Isidora y del profesor? | Para dar testimonios de quienes participaron | Para hacer rimas | Para mostrar que no están de acuerdo | Para alargar el texto
+?R ¿Cuál de estas frases es una opinión? | «La mejor parte ocurre los viernes» | «Construyeron tres composteras» | «El proyecto comenzó en marzo» | «La basura bajó a 19 kilos»
+?R ¿Qué información falta para que otra escuela pueda copiar el proyecto? | Los pasos y materiales para construir una compostera | El nombre de la comuna | La cantidad de estudiantes | Los residuos que no se usan
+@T7:3,8:3|el análisis de narraciones|texto|Analizan narraciones considerando conflicto, personajes y narrador.
+T La carta equivocada
+Encontré la carta en el buzón un martes, el día en que mi madre trabajaba hasta tarde. El sobre decía «Señora Ortega», pero la calle era la de atrás. Debí devolverlo. En cambio, lo abrí.
+Era de un hombre que pedía perdón. No explicaba por qué; solo repetía que volvería el domingo y que, si ella dejaba encendida la luz de la entrada, él sabría que podía tocar la puerta.
+Pasé tres días con la carta dentro del libro de Matemática. Me decía que ya era tarde para entregarla, que un sobre abierto es peor que ninguno, que no era asunto mío. Las excusas, descubrí, se acomodan solas, como gatos.
+El domingo di vueltas a la manzana. La casa de la señora Ortega estaba a oscuras. En la esquina, un hombre con un ramo de claveles miraba la entrada sin acercarse. Miró el reloj. Miró la ampolleta apagada. Dio media vuelta.
+Entonces corrí. No sé si corrí hacia él o hacia la puerta de ella; solo recuerdo que toqué el timbre con la palma entera y que, cuando la luz se encendió, yo todavía no sabía qué iba a decir.
+---
+?L ¿Qué señal esperaba el hombre? | La luz de la entrada encendida | Una llamada | Una carta de respuesta | Un ramo en la ventana
+?I ¿Qué tipo de narrador tiene el relato? | Protagonista, en primera persona | Omnisciente | Testigo que no participa | Objetivo
+?I ¿Cuál es el conflicto interno del narrador? | Sabe que debe entregar la carta, pero se justifica para no hacerlo | No sabe leer la carta | Quiere quedarse con los claveles | Está enamorado de la señora Ortega
+?V ¿Qué significa «las excusas se acomodan solas, como gatos»? | Que es fácil encontrar justificaciones cómodas | Que los gatos rompen cartas | Que nadie cree las excusas | Que las excusas son ruidosas
+?I ¿Qué consecuencia pudo tener la demora del narrador? | Que el hombre se fuera creyendo que no lo perdonaban | Que la madre perdiera el trabajo | Que la carta se mojara | Que la señora Ortega se mudara
+?R ¿Qué cambio muestra el narrador al final? | Pasa de la excusa a la acción | Pasa de la alegría al odio | Se vuelve más mentiroso | No cambia
+?R ¿Qué efecto produce el final? | Deja al lector imaginando lo que pasará | Resuelve todos los problemas | Explica por qué el hombre pedía perdón | Enseña una regla de tránsito
+@T7:8,8:9|el análisis de textos argumentativos|texto|Analizan y evalúan textos argumentativos.
+T Menos tarea, más tiempo
+Señora directora:
+Escribo para proponer que nuestro colegio limite las tareas para la casa a treinta minutos diarios.
+En una encuesta que aplicamos a 120 estudiantes de séptimo y octavo, 78 dijeron que dedican más de una hora y media a las tareas, y 64 reconocieron que duermen menos de ocho horas. Un estudiante cansado no aprende más: solo termina más páginas.
+Sé que algunas familias piensan que la tarea crea hábitos. Es cierto, pero el hábito no depende de la cantidad. Leer veinte minutos cada noche forma más que copiar tres guías con sueño.
+Además, no todos tenemos las mismas condiciones. Hay compañeros que viajan una hora en bus o cuidan a sus hermanos. Cuando la nota depende de lo que se hace en casa, se evalúa también la casa.
+No pedimos trabajar menos. Pedimos trabajar mejor, en la sala, con quien nos puede explicar.
+Atentamente,
+Valentina Rojas, presidenta del Centro de Estudiantes
+---
+?L ¿Qué propone la autora? | Limitar las tareas a treinta minutos diarios | Eliminar las pruebas | Alargar la jornada | Entregar más guías
+?L ¿Cuántos estudiantes respondieron la encuesta? | 120 | 78 | 64 | 30
+?I ¿Qué significa «se evalúa también la casa»? | Que influyen las condiciones de cada familia | Que un profesor visita los hogares | Que se pone nota a los muebles | Que los padres hacen pruebas
+?I ¿Para qué menciona que algunas familias piensan distinto? | Para reconocer otra postura y responderla | Para cambiar de opinión | Para burlarse de ellas | Para alargar la carta
+?R ¿Cuál de estas ideas es un hecho comprobable? | 78 estudiantes dijeron dedicar más de una hora y media | Leer forma más que copiar guías | Pedimos trabajar mejor | El colegio debe limitar las tareas
+?R ¿Qué dato haría más fuerte el argumento sobre el sueño? | Un estudio que relacione horas de sueño y aprendizaje | La marca de las camas | El color de los cuadernos | El nombre de los buses
+?P ¿A quién está dirigida la carta y para qué? | A la directora, para convencerla de un cambio | A los padres, para pedir dinero | A los profesores, para felicitarlos | A los estudiantes, para darles tareas
+@T7:9,8:10|el análisis de textos de los medios|texto|Analizan y evalúan textos de los medios de comunicación.
+T El desafío que duró un día
+Un video en que un adolescente aseguraba haber estado cinco días sin dormir superó los dos millones de reproducciones en una semana. Miles de jóvenes intentaron imitarlo con la etiqueta #SinDormir.
+El problema es que el video era falso. Según comprobó un equipo de verificación, las sombras y el reloj del fondo muestran que toda la grabación se hizo en menos de cuatro horas. El autor borró el archivo y admitió que buscaba «más seguidores».
+La neuróloga Paula Heise explica que pasar una sola noche sin dormir ya afecta la atención y la memoria, y aumenta el riesgo de accidentes. «No hay ningún premio en eso; hay cansancio y peligro», afirma.
+Los especialistas recomiendan tres preguntas antes de compartir: ¿quién lo publica?, ¿qué gana con mi visita? y ¿qué dicen otras fuentes?
+El desmentido, eso sí, tuvo apenas treinta mil visitas.
+---
+?L ¿Cómo se descubrió que el video era falso? | Por las sombras y el reloj del fondo | Por una denuncia de la familia | Por el sonido | Porque lo dijo un seguidor
+?I ¿Qué sugiere la última oración? | Que la información falsa se difunde más que la corrección | Que el desmentido fue muy visto | Que nadie vio el video falso | Que las visitas no importan
+?I ¿Para qué se cita a la neuróloga? | Para respaldar la información con una voz experta | Para vender un remedio | Para apoyar el desafío | Para contar un chiste
+?V ¿Qué significa «admitió»? | Reconoció | Negó | Gritó | Olvidó
+?R ¿Cuál es una opinión en el texto? | «No hay ningún premio en eso» | «Superó los dos millones de reproducciones» | «El autor borró el archivo» | «Tuvo treinta mil visitas»
+?P ¿Qué intención tiene el autor, además de informar? | Promover una actitud crítica en redes sociales | Conseguir seguidores para el video | Enseñar a grabar | Recomendar dormir poco

@@ -1,0 +1,515 @@
+@1:1|los seres vivos|ser vivo|Reconocen características de los seres vivos y los distinguen de las cosas no vivas.
+? ¿Cuál es un ser vivo? | Un árbol | Una piedra | Un lápiz | Una silla
+? ¿Cuál es una cosa no viva? | Una piedra | Un gusano | Una flor | Un pez
+? ¿Qué necesitan los seres vivos para vivir? | Agua, alimento y aire | Juguetes y ropa | Pilas y cables | Solo luz
+? ¿Qué hace un ser vivo y no hace una pelota? | Crecer | Rodar | Mojarse | Caer
+? Una planta en la ventana se inclinó hacia la luz. ¿Qué muestra esto? | Que responde a su ambiente | Que está hecha de luz | Que es una cosa no viva | Que no necesita agua
+? Una perra tuvo cachorros. ¿Qué característica de los seres vivos muestra? | Se reproducen | No cambian | No respiran | Son todos iguales
+@1:2|los animales y sus características|animal|Comparan animales según su cubierta, su desplazamiento y su hábitat.
+el pez | tiene escamas y nada con sus aletas | Vive en el agua y respira por branquias.
+el pájaro | tiene plumas y vuela con sus alas | Hace su nido en un árbol y empolla sus huevos.
+el perro | tiene pelos y camina en cuatro patas | Mueve la cola y ladra cuando alguien llega.
+la culebra | tiene escamas y se arrastra porque no tiene patas | Avanza por el pasto moviendo todo su cuerpo.
+la rana | tiene la piel húmeda y avanza a saltos | Cuando nació vivía solo en el agua; ahora salta cerca de la laguna.
+@1:3,3:1|las partes de la planta|parte|Identifican las partes de una planta y su función.|planta
+la raíz | sujeta la planta al suelo y absorbe agua | El viento sopla fuerte y la planta no se cae.| raiz
+el tallo | sostiene la planta y lleva el agua hacia las hojas | Puso un clavel en agua con colorante y el color subió hasta los pétalos.| tallo
+la hoja | recibe la luz y fabrica el alimento de la planta | Taparon esta parte verde y la planta no pudo usar la luz del Sol.| hoja
+la flor | permite que la planta se reproduzca | Una abeja se posa en ella para buscar néctar.| flor
+el fruto | protege las semillas | Al partir una manzana encontró semillas adentro.| fruto
+@1:5,2:5,3:2|animales y plantas de Chile|ser vivo|Reconocen animales y plantas nativos de Chile.
+el huemul | es un ciervo que está en el escudo de Chile | Camina por las montañas del sur y tiene astas pequeñas.
+el pudú | es el ciervo más pequeño de Chile | Mide menos de medio metro y se esconde en el bosque del sur.
+el cóndor | es un ave muy grande que planea sobre la cordillera | Pasa volando muy alto con sus alas abiertas y un collar blanco.
+el copihue | es la flor nacional de Chile | Es una enredadera de flores rojas con forma de campana.
+la araucaria | es un árbol que da piñones | Las familias pehuenches recogen su semilla para comer.
+@1:6|los sentidos|órgano|Identifican los órganos de los sentidos y su función.
+el ojo | permite ver los colores y las formas | Sofía mira un arcoíris.
+el oído | permite escuchar los sonidos | Tomás escucha la campana del recreo.
+la nariz | permite sentir los olores | Ana sabe que hay pan recién horneado sin haberlo visto.
+la lengua | permite sentir los sabores | Pedro nota que la limonada quedó ácida.
+la piel | permite sentir el frío, el calor y las texturas | Camila toca un hielo y retira la mano.
+@1:7,3:7|los hábitos de higiene y vida saludable|hábito|Reconocen hábitos que mantienen el cuerpo sano.
+? ¿Qué se debe hacer antes de comer? | Lavarse las manos con jabón | Correr en el patio | Ponerse el abrigo | Guardar los cuadernos
+? ¿Por qué se lavan las frutas y verduras? | Para sacarles suciedad y microbios | Para que sean más grandes | Para cambiarles el color | Para que sean más dulces
+? ¿Cuál es un hábito que cuida los dientes? | Cepillarlos después de comer | Comer dulces en la noche | Morder lápices | Tomar bebidas cada día
+? Matías dejó el pollo crudo sobre la mesa toda la tarde. ¿Qué debió hacer? | Guardarlo en el refrigerador | Taparlo con un paño | Ponerlo al sol | Dejarlo junto a la fruta
+? ¿Qué se hace al estornudar para no contagiar a otros? | Cubrirse con el antebrazo | Cubrirse con la mano y saludar | Estornudar hacia el lado | Aguantar la respiración
+? ¿Qué conviene usar para cortar verduras después de cortar carne cruda? | Una tabla y un cuchillo limpios | La misma tabla sin lavar | La misma tabla dada vuelta | Las manos sin lavar
+@1:8|los materiales y sus propiedades|material|Relacionan los materiales con sus propiedades y usos.
+el vidrio | es transparente y se quiebra con un golpe | Se usa en la ventana para que entre la luz.
+la goma | es flexible y se estira | Se usa para hacer elásticos.
+el metal | es duro, brillante y resistente | Se usa para hacer clavos y ollas.
+el papel | se rompe fácil y absorbe el agua | Se usa para escribir y se daña si se moja.
+la lana | es suave y abriga | Se usa para tejer un gorro de invierno.
+@1:9|los cambios de los materiales|cambio|Describen cambios de los materiales por efecto de la fuerza, el calor, la luz y el agua.
+? ¿Qué le pasa a una mantequilla que se deja al sol? | Se derrite | Se pone más dura | Se seca como piedra | No le pasa nada
+? ¿Qué le pasa a una hoja de papel si se moja? | Se ablanda y se rompe fácil | Se vuelve metal | Se hace transparente como el vidrio | Se pone más dura
+? Dejaron una cartulina roja muchos días al sol. ¿Qué cambio es más probable? | El color se aclara | Se hace más gruesa | Se convierte en plástico | Se moja sola
+? Aprietas una plasticina con la mano. ¿Qué cambia? | Su forma | Su color | Su material | Su olor
+@1:11|el día y la noche|momento|Describen diferencias entre el día y la noche.
+? ¿Qué se ve en el cielo durante el día? | El Sol | Muchas estrellas | Solo la oscuridad | Planetas con anillos
+? ¿Qué animal sale a buscar alimento de noche? | El murciélago | La gallina | La mariposa blanca | La abeja
+? ¿Por qué se encienden las luces de la calle en la noche? | Porque no llega la luz del Sol | Porque hace calor | Porque las estrellas se apagan | Porque la Luna da calor
+? ¿Cómo cambia la temperatura cuando se hace de noche? | Generalmente baja | Siempre sube | Nunca cambia | Sube y luego hierve
+@1:12,2:14|las estaciones del año|estación|Describen los cambios de las estaciones y sus efectos.
+el verano | tiene los días más largos y calurosos | Las familias van a la playa y usan protector solar.
+el otoño | es cuando muchos árboles pierden sus hojas | El patio está cubierto de hojas amarillas y cafés.
+el invierno | tiene los días más cortos y fríos | Llueve seguido y hay que usar parka y bufanda.
+la primavera | es cuando brotan las hojas y florecen muchas plantas | Los aromos y ciruelos se llenan de flores.
+@2:1|los animales vertebrados|grupo|Clasifican los vertebrados según sus características.
+el grupo de los mamíferos | tiene pelos y alimenta a sus crías con leche | Una vaca amamanta a su ternero.
+el grupo de las aves | tiene plumas, pico y pone huevos de cáscara dura | Una gallina empolla sus huevos.
+el grupo de los reptiles | tiene la piel seca con escamas y respira por pulmones | Una lagartija toma sol sobre una piedra.
+el grupo de los anfibios | tiene la piel húmeda y vive primero en el agua y después también en la tierra | Un renacuajo se transforma en rana.
+el grupo de los peces | tiene escamas, aletas y respira por branquias | Un salmón nada río arriba.
+@2:2|los animales invertebrados|grupo|Clasifican los invertebrados según sus características.
+el grupo de los insectos | tiene seis patas y el cuerpo en tres partes | Una hormiga camina con una hoja a cuestas.
+el grupo de los arácnidos | tiene ocho patas | Una araña teje su tela en el rincón.
+el grupo de los crustáceos | tiene un caparazón duro y vive casi siempre en el agua | Una jaiba camina de lado entre las rocas.
+el grupo de los moluscos | tiene el cuerpo blando y muchas veces una concha | Un caracol esconde su cuerpo en la concha.
+@2:3|el ciclo de vida de la mariposa|etapa|Comparan las etapas del ciclo de vida de los animales.
+la etapa de huevo | es la primera y está pegada a una hoja | La hembra deja puntitos muy pequeños bajo una hoja.
+la etapa de oruga | come muchas hojas y crece | Un gusanito verde come sin parar.
+la etapa de crisálida | está quieta dentro de una cubierta mientras cambia | Cuelga de una rama y parece que nada pasa.
+la etapa de adulto | tiene alas y puede poner huevos | Vuela de flor en flor.
+@2:4|los hábitat|hábitat|Relacionan las características de un hábitat con los animales que viven en él.
+el desierto | es seco, con mucho sol y muy poca agua | Un animal pasa el día bajo la arena para no perder agua.
+el bosque lluvioso | es húmedo y tiene muchos árboles | El monito del monte se mueve entre ramas y musgo.
+la Antártica | es fría y está cubierta de hielo | Los pingüinos se juntan para darse calor.
+el mar | es agua salada y profunda | La ballena azul nada y se alimenta de kril.
+la laguna | es agua dulce y tranquila con plantas en la orilla | Los cisnes de cuello negro anidan entre los juncos.
+@2:6,4:4,6:3|los efectos de la actividad humana en los ecosistemas|acción|Reconocen efectos de la actividad humana y medidas de protección.
+la veda | prohíbe pescar o cazar una especie por un tiempo | Durante un mes nadie puede sacar locos para que se reproduzcan.
+el parque nacional | protege un lugar natural completo y sus especies | En Conguillío no se puede cortar araucarias.
+la reforestación | consiste en plantar árboles donde se perdieron | Una comunidad planta coigües después de un incendio.
+la deforestación | destruye el hogar de muchos animales del bosque | Cortaron todos los árboles de un cerro y las aves se fueron.
+la sobrepesca | saca más peces de los que alcanzan a nacer | Cada año los pescadores encuentran menos merluza en la misma zona.
+@2:7|los órganos del cuerpo|órgano|Explican la función de partes del cuerpo fundamentales para vivir.
+el corazón | bombea la sangre a todo el cuerpo | Late más rápido cuando corres.
+el pulmón | recibe el aire que respiramos | Se infla cuando inspiras.
+el estómago | recibe la comida y empieza a deshacerla | Suena cuando tienes hambre.
+el esqueleto | sostiene el cuerpo y protege órganos | Sin él no podríamos estar de pie.
+el músculo | mueve los huesos al acortarse | Se pone duro en tu brazo cuando levantas la mochila.
+@2:8,4:6|la actividad física y el movimiento del cuerpo|parte|Explican cómo se mueve el cuerpo y los beneficios de la actividad física.
+el músculo | se contrae y tira del hueso para moverlo | Se acorta y se endurece cuando doblas el brazo.
+el hueso | da rigidez y sirve de palanca para el movimiento | Se puede fracturar con un golpe fuerte.
+el tendón | une el músculo con el hueso | Se siente como un cordón firme detrás del talón.
+la articulación | une dos huesos y permite doblarse o girar | Gracias a ella puedes flectar la rodilla.
+@2:10,4:10,6:12|los estados de la materia|estado|Comparan los estados sólido, líquido y gaseoso.
++ el estado de reposo
+el estado sólido | mantiene su forma y su volumen | Una piedra se ve igual en un vaso que sobre la mesa.
+el estado líquido | mantiene su volumen y toma la forma del recipiente | El jugo se ve alto en un vaso delgado y bajo en un plato.
+el estado gaseoso | ocupa todo el espacio disponible | El aire llena por completo un globo.
+? ¿Qué materia puede fluir? | El agua y el aire | Una piedra y un clavo | Un hielo y una cuchara | Un libro y una goma
+? # {"dib":"particulas","k":["solido","liquido","gas"],"n":["1","2","3"]} ¿En qué recipiente las partículas están más separadas y se mueven con más libertad? | En el 3 | En el 1 | En el 2 | En todos por igual
+? # {"dib":"particulas","k":["gas","solido","liquido"],"n":["1","2","3"]} ¿Qué recipiente representa un trozo de hielo? | El 2 | El 1 | El 3 | Ninguno
+? # {"dib":"particulas","k":["liquido"],"n":["Muestra"]} ¿Qué material puede representar el dibujo? | Aceite en una botella | Aire en un globo | Una moneda | Un cubo de madera
+@2:9|las características del agua|característica|Describen características del agua.
+? ¿Qué pasa al poner azúcar en un vaso de agua y revolver? | Se disuelve | Se hunde y queda igual | Se convierte en hielo | Se pone transparente el vaso
+? Vaciaron el agua de un jarro a un plato. ¿Qué cambió? | La forma del agua | La cantidad de agua | El color del agua | El sabor del agua
+? ¿Por qué se ve una cuchara dentro de un vaso con agua limpia? | Porque el agua es transparente | Porque el agua es blanca | Porque la cuchara flota | Porque el agua es sólida
+? ¿Cuál de estos se disuelve en agua? | La sal | La arena | Una piedra | Un clavo
+@2:11|el ciclo del agua|etapa|Describen el ciclo del agua en la naturaleza.
+la evaporación | transforma el agua líquida en vapor por el calor del Sol | Una poza se seca después de una mañana de sol.
+la condensación | junta el vapor en gotitas que forman las nubes | El vapor sube, se enfría y aparecen nubes.
+la precipitación | hace caer el agua como lluvia, nieve o granizo | Desde la nube caen gotas sobre el campo.
+la infiltración | lleva el agua hacia el interior de la tierra | El agua de lluvia desaparece dentro del suelo.
+@2:12,2:13|el tiempo atmosférico y sus instrumentos|instrumento|Relacionan los instrumentos con lo que miden del tiempo atmosférico.
+el termómetro | mide la temperatura | Marca 8 °C en la mañana y 19 °C en la tarde.
+el pluviómetro | mide la cantidad de lluvia caída | Juntó 20 mm de agua durante la noche.
+la veleta | muestra la dirección del viento | Su flecha apunta hacia el norte.
+el anemómetro | mide la rapidez del viento | Sus copas giran más rápido durante el temporal.
+@3:3|el ciclo de vida de las plantas con flor|etapa|Describen los cambios de las plantas con flor durante su ciclo de vida.
+la germinación | es el inicio, cuando la semilla se abre y sale la raíz | El poroto en algodón húmedo mostró una raicita blanca.
+la polinización | lleva el polen de una flor a otra | Una abeja sale de una flor con polvo amarillo en las patas.
+la formación del fruto | ocurre cuando la flor polinizada se transforma y guarda semillas | Donde había una flor, ahora crece un tomate.
+la dispersión | aleja las semillas de la planta madre | El viento lleva lejos los pelitos del diente de león.
+@3:4|la importancia de las plantas|uso|Describen la importancia de las plantas para los seres vivos y el ambiente.
+el boldo | se usa en infusión para el malestar de estómago | La abuela prepara una agüita después de un almuerzo pesado.
+el pino | entrega madera para construir | Con sus tablas armaron una mesa.
+el trigo | entrega granos para hacer harina | Con él se prepara el pan.
+el algodón | entrega fibras para hacer telas | De sus motas blancas sale una polera.
+la rosa | adorna jardines y casas | Pusieron un ramo en la mesa para una celebración.
+@3:5|el cuidado de los recursos|acción|Explican la importancia de reducir, reutilizar y reciclar.
+la acción de reducir | consiste en usar menos de algo | Camila cierra la llave mientras se cepilla los dientes.
+la acción de reutilizar | consiste en volver a usar un objeto sin transformarlo | Tomás usa un frasco de mermelada como portalápices.
+la acción de reciclar | consiste en transformar un residuo en un material nuevo | Las botellas plásticas se convierten en tela para polerones.
+la acción de reparar | consiste en arreglar un objeto para no botarlo | Ana cose la mochila rota en vez de comprar otra.
+@3:6,5:5,8:6|los nutrientes y los alimentos|nutriente|Relacionan los nutrientes con su función y con los alimentos que los contienen.
+la proteína | ayuda a crecer y a reparar el cuerpo | Está en el huevo, el pescado y las legumbres.
+el carbohidrato | entrega la energía más usada por el cuerpo | Está en el pan, el arroz y las papas.
+la grasa | guarda energía y ayuda a mantener la temperatura | Está en la palta, los frutos secos y el aceite.
+la vitamina | regula funciones del cuerpo en cantidades muy pequeñas | Está en gran variedad de frutas y verduras.
+el calcio | es un mineral que fortalece huesos y dientes | Está en la leche, el yogur y el queso.
+@3:8|las fuentes de luz|fuente|Distinguen fuentes naturales y artificiales de luz.
+? ¿Cuál es una fuente natural de luz? | El Sol | Una linterna | Una ampolleta | Una pantalla
+? ¿Cuál es una fuente artificial de luz? | Una linterna | Una estrella | Un rayo de tormenta | Una luciérnaga
+? ¿Por qué la Luna no es una fuente de luz? | Porque refleja la luz del Sol | Porque está muy lejos | Porque solo sale de noche | Porque es muy pequeña
+? En un apagón, ¿qué objeto da luz por sí mismo? | Una linterna encendida | Un espejo | Una ventana | Una hoja blanca
+@3:9|las propiedades de la luz|propiedad|Explican características de la luz.
+la propagación en línea recta | explica que un objeto opaco forme una sombra | La luz de la linterna no dobla alrededor del libro.
+la reflexión | ocurre cuando la luz rebota en una superficie | Te ves en un espejo.
+la refracción | ocurre cuando la luz se desvía al pasar de un material a otro | Un lápiz dentro de un vaso con agua parece quebrado.
+la descomposición | separa la luz blanca en colores | Aparece un arcoíris cuando llueve y hay sol.
+@3:10|las características del sonido|característica|Explican características del sonido.
+la intensidad | permite distinguir un sonido fuerte de uno débil | Bajaron el volumen de la radio.
+el tono | permite distinguir un sonido agudo de uno grave | La flauta suena aguda y el bombo suena grave.
+el eco | ocurre cuando el sonido se refleja y vuelve | Gritó frente a un cerro y escuchó su voz otra vez.
+la absorción | ocurre cuando un material blando apaga el sonido | Con cortinas y alfombras la sala suena menos.
+@3:11|los componentes del sistema solar|astro|Describen componentes del sistema solar.
+el Sol | es una estrella que entrega luz y calor | Está en el centro y es el astro más grande del sistema.
+el planeta | gira alrededor de una estrella y no tiene luz propia | Marte y Júpiter son ejemplos.
+el satélite natural | gira alrededor de un planeta | La Luna gira alrededor de la Tierra.
+el cometa | es de hielo y polvo y forma una cola al acercarse al Sol | Se ve una bola brillante con una larga cola.
+el asteroide | es un cuerpo rocoso, pequeño e irregular | Hay miles entre Marte y Júpiter.
+? # {"dib":"solar","m":{"3":"X"}} ¿Qué planeta está señalado con la letra X? | La Tierra | Marte | Venus | Mercurio
+? # {"dib":"solar","m":{"6":"X"}} ¿Qué planeta está señalado con la letra X? | Saturno | Júpiter | Urano | Neptuno
+? # {"dib":"solar","m":{"4":"X"}} ¿Qué planeta está señalado con la letra X? | Marte | La Tierra | Júpiter | Venus
+@3:12|los movimientos de la Tierra|movimiento|Explican los movimientos de rotación y traslación y sus efectos.
+? ¿Qué causa el movimiento de rotación de la Tierra? | El día y la noche | Los años | Las fases de la Luna | Los sismos
+? ¿Cuánto demora la Tierra en dar una vuelta alrededor del Sol? | Un año | Un día | Un mes | Una semana
+? ¿Qué movimiento hace la Tierra al girar sobre su propio eje? | Rotación | Traslación | Evaporación | Erosión
+? Cuando en Chile es de día, en China es de noche. ¿Qué lo explica? | La Tierra gira sobre su eje | El Sol se apaga en China | La Luna tapa el Sol | La Tierra está quieta
+? ¿Qué movimiento de la Tierra, junto con la inclinación de su eje, produce las estaciones? | La traslación | La rotación | El movimiento de la Luna | El movimiento de las nubes
+@3:13|las fases de la Luna y los eclipses|fenómeno|Explican la sucesión de las fases de la Luna y los eclipses.
+? # {"dib":"luna","f":["nueva","creciente","llena","menguante"],"n":["1","2","3","4"]} ¿Qué número muestra la luna llena? | El 3 | El 1 | El 2 | El 4
+? # {"dib":"luna","f":["nueva","creciente","llena"],"n":["1","2","3"]} ¿Qué fase viene después de la 3? | Menguante | Nueva | Creciente | Llena otra vez
+? # {"dib":"luna","f":["nueva"],"n":["Fase A"]} ¿Por qué casi no se ve la Luna en la fase A? | Porque su cara iluminada no apunta hacia la Tierra | Porque se apagó | Porque la tapa una nube | Porque está más lejos del Sol
+? ¿Qué ocurre en un eclipse de Sol? | La Luna se ubica entre el Sol y la Tierra | La Tierra se ubica entre el Sol y la Luna | El Sol se ubica entre la Tierra y la Luna | La Luna se aleja del sistema solar
+? ¿Qué ocurre en un eclipse de Luna? | La Tierra proyecta su sombra sobre la Luna | La Luna proyecta su sombra sobre la Tierra | El Sol se apaga | Una nube cubre la Luna
+@4:1|los componentes de un ecosistema|componente|Reconocen elementos vivos y no vivos de un ecosistema.
+? ¿Cuál es un elemento no vivo de un ecosistema? | El agua | El musgo | El hongo | La lombriz
+? ¿Cuál es un elemento vivo de un ecosistema? | Un hongo | Una roca | La luz del Sol | El aire
+? ¿Qué ejemplo muestra una interacción entre un ser vivo y un elemento no vivo? | Un helecho absorbe agua del suelo | Un puma caza un pudú | Una abeja visita una flor | Dos zorros pelean
+? En una laguna hay algas, truchas, agua, piedras y ranas. ¿Cuáles son elementos vivos? | Algas, truchas y ranas | Agua y piedras | Truchas, ranas y piedras | Algas, agua y truchas
+? ¿Qué es un ecosistema? | Los seres vivos y el lugar donde interactúan | Solo los animales de un lugar | Un grupo de plantas iguales | El clima de una ciudad
+@4:2|las adaptaciones de los seres vivos|adaptación|Comparan adaptaciones de plantas y animales.
+el camuflaje | permite confundirse con el ambiente | Un insecto palo parece una rama y las aves no lo ven.
+la hibernación | permite pasar el invierno en reposo gastando poca energía | El monito del monte duerme durante los meses fríos.
+la migración | permite viajar a otro lugar cuando cambia la estación | Un ave vuela miles de kilómetros para escapar del frío.
+el tallo grueso del cactus | permite guardar agua en un lugar seco | En el desierto pasa meses sin lluvia y la planta sigue viva.
+la capa de grasa | permite conservar el calor en aguas heladas | La ballena vive cerca del hielo y mantiene su temperatura.
+@4:3,6:2|las cadenas y redes alimentarias|organismo|Identifican la función de los organismos en una cadena alimentaria.
+el productor | fabrica su propio alimento con la luz del Sol | El pasto crece usando luz, agua y aire.
+el consumidor primario | se alimenta de plantas | Un conejo come pasto.
+el consumidor secundario | se alimenta de animales herbívoros | Un zorro caza un conejo.
+el descomponedor | degrada los restos de otros seres vivos | Un hongo crece sobre un tronco muerto.
+? # {"dib":"cadena","i":[["","Pasto"],["","Conejo"],["","Zorro"]]} ¿Qué pasaría primero si desaparecen los conejos? | El zorro tendría menos alimento | El pasto desaparecería | El zorro comería pasto | No cambiaría nada
+? # {"dib":"cadena","i":[["","Alga"],["","Caracol"],["","Pez"],["","Garza"]]} ¿Qué organismo es el productor? | El alga | El caracol | El pez | La garza
+? # {"dib":"cadena","i":[["","Hoja"],["","Oruga"],["","Chercán"],["","Gato montés"]]} ¿Qué significa la flecha entre la oruga y el chercán? | Que la oruga sirve de alimento al chercán | Que la oruga se come al chercán | Que los dos comen hojas | Que el chercán se transforma en oruga
+? # {"dib":"trofica","n":[["","Pasto"],["","Conejo"],["","Ratón"],["","Zorro"]],"f":[[0,1],[0,2],[1,3],[2,3]]} ¿De qué se alimenta el zorro? | De conejos y ratones | De pasto y ratones | Solo de pasto | De nada
+? # {"dib":"trofica","n":[["","Pasto"],["","Ratón"],["","Zorro"],["","Lechuza"]],"f":[[0,1],[1,2],[1,3]]} ¿Qué animales compiten por el mismo alimento? | El zorro y la lechuza | El ratón y el pasto | El ratón y el zorro | La lechuza y el pasto
+@4:5|el sistema esquelético|hueso|Identifican estructuras del esqueleto y su función.|esqueleto
+el cráneo | protege el cerebro | Usamos casco para cuidar esta parte al andar en bicicleta.| craneo
+la caja torácica | protege el corazón y los pulmones | Se mueve cuando respiras hondo y sus huesos rodean el pecho.| costillas
+la columna vertebral | sostiene el cuerpo y protege la médula espinal | Se cuida sentándose con la espalda derecha.| columna
+el fémur | es el hueso del muslo, el más largo del cuerpo | Va desde la cadera hasta la rodilla.| femur
+la pelvis | une el tronco con las piernas | Está a la altura de la cadera.| pelvis
+@4:7|el sistema nervioso|estructura|Identifican estructuras del sistema nervioso y su función.
+el cerebro | elabora las ideas y controla las acciones voluntarias | Decides levantar la mano para responder.
+la médula espinal | conduce la información por dentro de la columna | Una lesión en la espalda impide que el mensaje llegue a las piernas.
+el nervio | lleva los mensajes entre el sistema nervioso central y el resto del cuerpo | El dolor viaja desde el dedo pinchado.
+el cerebelo | coordina el equilibrio y los movimientos | Caminas sobre una línea sin caerte.
+@4:8,5:6,6:7|los efectos del alcohol, el tabaco y otras drogas|sustancia|Reconocen los efectos nocivos de algunas drogas en la salud.
+? ¿Qué efecto inmediato produce el exceso de alcohol? | Descoordinación y reacciones lentas | Mejor equilibrio | Mayor concentración | Huesos más fuertes
+? ¿Qué órgano daña más directamente el humo del cigarrillo? | El pulmón | El hueso | El oído | La uña
+? ¿Qué sustancia del tabaco produce adicción? | La nicotina | El oxígeno | El calcio | La glucosa
+? ¿Por qué el humo del tabaco daña también a quien no fuma? | Porque respira el humo que hay en el aire | Porque toca el cigarrillo | Porque ve fumar a otros | Porque el humo no se mueve
+? A Diego le ofrecen un cigarrillo en la plaza. ¿Qué respuesta lo protege mejor? | Decir que no y contarle a un adulto de confianza | Probar solo una vez | Aceptar para no quedar mal | Guardarlo para después
+@4:9,4:11|la medición de la materia|instrumento|Miden masa, volumen y temperatura con el instrumento adecuado.
+la balanza | mide la masa en gramos o kilogramos | Se necesita saber cuántos gramos de harina lleva el queque.
+la probeta | mide el volumen de un líquido en mililitros | Se necesita saber cuántos mililitros de agua hay.
+el termómetro | mide la temperatura en grados Celsius | Se necesita saber si el agua está a 40 °C.
+la regla | mide la longitud en centímetros | Se necesita saber cuánto creció la planta.
+? # {"dib":"termometro","v":[12,30],"n":["Mañana","Tarde"],"a":0,"b":40} ¿Cuántos grados subió la temperatura? | 18 °C | 42 °C | 30 °C | 12 °C
+? # {"dib":"termometro","v":[25,10],"n":["Vaso 1","Vaso 2"],"a":0,"b":40} ¿Cuántos grados más tiene el vaso 1? | 15 °C | 35 °C | 25 °C | 10 °C
+@4:12,4:13,7:7|las fuerzas y sus efectos|fuerza|Identifican tipos de fuerza y sus efectos.
+la fuerza de roce | se opone al movimiento entre superficies en contacto | Una pelota que rueda por el pasto se va deteniendo.
+el peso | es la atracción de la Tierra sobre los objetos | Una manzana cae al suelo.
+la fuerza magnética | actúa entre un imán y el hierro sin necesidad de tocarse | Unos clips saltan hacia un trozo de metal especial.
+la fuerza elástica | aparece al estirar o comprimir un resorte | El elástico vuelve a su tamaño cuando lo sueltas.
+? # {"dib":"fuerza","i":"10 N","d":"25 N"} ¿Hacia dónde se mueve la caja, que estaba quieta? | Hacia la derecha | Hacia la izquierda | Hacia arriba | No se mueve
+? # {"dib":"fuerza","i":"30 N","d":"12 N"} ¿Hacia dónde se mueve la caja, que estaba quieta? | Hacia la izquierda | Hacia la derecha | Hacia arriba | No se mueve
+? # {"dib":"fuerza","i":"20 N","d":"20 N"} ¿Qué pasa con la caja, que estaba quieta? | Sigue quieta | Se mueve a la derecha | Se mueve a la izquierda | Gira sobre sí misma
+? # {"dib":"imanes","p":[["N","S","N","S"]],"n":["A"]} ¿Qué pasa al acercar estos dos imanes? | Se atraen | Se repelen | No pasa nada | Se derriten
+? # {"dib":"imanes","p":[["S","N","N","S"]],"n":["A"]} ¿Qué pasa al acercar estos dos imanes? | Se repelen | Se atraen | No pasa nada | Se apagan
+@4:15|las capas de la Tierra|capa|Describen las capas de la Tierra.|tierra
+la corteza | es la capa más externa, sólida y delgada | Sobre ella están los continentes y el fondo del mar.| corteza
+el manto | es la capa más gruesa y tiene rocas muy calientes que fluyen lentamente | De esta capa proviene gran parte del magma.| manto
+el núcleo externo | es una capa líquida de hierro y níquel | Es metal fundido que rodea el centro.| nucleo_externo
+el núcleo interno | es el centro sólido y más caliente del planeta | Es una esfera sólida, aunque está a miles de grados.| nucleo_interno
+@4:16,7:9|las placas tectónicas y sus efectos|fenómeno|Explican los cambios de la superficie de la Tierra por el movimiento de las placas.
+el sismo | es un movimiento brusco del suelo por la liberación de energía entre placas | Las lámparas se balancean y todo tiembla por algunos segundos.
+el tsunami | es una serie de olas enormes causadas por un sismo bajo el mar | Después de un gran temblor, el mar se recoge y luego inunda la costa.
+la erupción volcánica | es la salida de magma, gases y ceniza desde el interior de la Tierra | Un cerro lanza una columna de humo y cae ceniza en el pueblo.
+la formación de montañas | es el levantamiento lento del terreno al chocar dos placas | La cordillera de los Andes creció durante millones de años.
+@4:16,7:10|las partes de un volcán|parte|Reconocen las partes de un volcán.|volcan
+el cráter | es la abertura superior por donde salen los materiales | Los turistas miran el humo desde el borde de este hoyo en la cumbre.| crater
+la chimenea | es el conducto por donde sube el magma | Es como un tubo que une el interior con la cumbre.| chimenea
+la cámara magmática | es el depósito donde se acumula el magma bajo la superficie | Desde este lugar profundo comienza a subir la roca fundida.| camara
+el cono volcánico | es la montaña formada por materiales de otras erupciones | Con cada erupción se agregan capas y crece su altura.| cono
+la lava | es la roca fundida que ya salió a la superficie | Un río brillante y muy caliente baja por la ladera.| lava
+@4:17|la prevención de riesgos naturales|medida|Proponen medidas de seguridad ante riesgos naturales.
+? ¿Qué se hace durante un sismo dentro de la sala? | Alejarse de las ventanas y protegerse | Correr por la escalera | Usar el ascensor | Asomarse al balcón
+? Estás en la playa y ocurre un sismo muy fuerte. ¿Qué debes hacer? | Subir de inmediato a una zona alta | Esperar a ver si llega una ola | Meterte al mar | Quedarte sentado en la arena
+? ¿Qué elementos van en un kit de emergencia? | Agua, linterna y botiquín | Juguetes y dulces | Pintura y pinceles | Libros y cuadernos
+? ¿Qué se debe cortar en la casa después de un sismo fuerte si hay daños? | El gas, el agua y la electricidad | Las cortinas | El teléfono de los vecinos | Las plantas del jardín
+@5:1|la organización de los seres vivos|nivel|Explican la organización de los seres vivos en células, tejidos, órganos y sistemas.
+la célula | es la unidad más pequeña que forma a los seres vivos | Solo se ve con un microscopio y puede ser todo el cuerpo de una bacteria.
+el tejido | es un conjunto de células parecidas que cumplen una misma función | Muchas fibras musculares juntas trabajan en lo mismo.
+el órgano | está formado por varios tejidos y cumple una función específica | El estómago y el corazón son ejemplos.
+el sistema | es un conjunto de órganos que trabajan coordinados | Boca, esófago, estómago e intestinos trabajan juntos.
+@5:2|el sistema digestivo|órgano|Identifican los órganos del sistema digestivo y su función.|digestivo
+la boca | tritura los alimentos y los mezcla con saliva | Masticas un trozo de pan.| boca
+el esófago | lleva el bolo alimenticio hasta el estómago | Al tragar, la comida baja por un tubo.| esofago
+el estómago | mezcla los alimentos con jugos gástricos | La comida pasa horas en una bolsa muscular con líquido ácido.| estomago
+el intestino delgado | absorbe la mayor parte de los nutrientes hacia la sangre | Las sustancias útiles atraviesan sus paredes y pasan a la sangre.| intestino_delgado
+el intestino grueso | absorbe agua y forma las heces | Quedan solo desechos, que se van poniendo más sólidos.| intestino_grueso
+el hígado | produce la bilis que ayuda a digerir las grasas | Después de comer papas fritas, se necesita más bilis.| higado
+@5:3|el sistema respiratorio|estructura|Identifican las estructuras del sistema respiratorio y su función.|respiratorio
+la nariz | calienta, humedece y filtra el aire que entra | Los pelitos atrapan el polvo.| fosas_nasales
+la tráquea | es el tubo que lleva el aire desde la laringe a los bronquios | Se siente dura, con anillos, en la parte delantera del cuello.| traquea
+el bronquio | reparte el aire hacia cada pulmón | La vía respiratoria se divide en dos ramas.| bronquio
+el alvéolo | es el pequeño saco donde se intercambian oxígeno y dióxido de carbono | El oxígeno pasa a la sangre a través de paredes muy finas.
+el diafragma | es el músculo que baja al inspirar y sube al espirar | Cuando se contrae de repente, da hipo.| diafragma
+@5:4|el sistema circulatorio|estructura|Identifican las estructuras del sistema circulatorio y su función.
+el corazón | bombea la sangre | Late unas 80 veces por minuto y su ritmo aumenta al correr.
+la arteria | lleva la sangre desde el corazón hacia el cuerpo | En la muñeca se siente el pulso en este vaso.
+la vena | devuelve la sangre al corazón | Sus válvulas impiden que la sangre retroceda.
+el capilar | es un vaso muy delgado donde se intercambian sustancias con las células | Es tan fino que los glóbulos pasan casi en fila.
+el glóbulo rojo | transporta el oxígeno en la sangre | Da a la sangre su color.
+@5:4|las cavidades del corazón|parte|Reconocen las partes del corazón.|corazon
+la aurícula derecha | recibe la sangre que llega del cuerpo | La vena cava desemboca aquí.| auricula_derecha
+el ventrículo derecho | envía la sangre hacia los pulmones | Desde aquí sale la arteria pulmonar.| ventriculo_derecho
+la aurícula izquierda | recibe la sangre oxigenada de los pulmones | Las venas pulmonares llegan aquí.| auricula_izquierda
+el ventrículo izquierdo | envía la sangre a todo el cuerpo | Tiene la pared más gruesa porque debe empujar más lejos.| ventriculo_izquierdo
+@5:7,7:5|los microorganismos|microorganismo|Comparan virus, bacterias y hongos.
++ el anticuerpo
+la bacteria | es una célula sin núcleo definido | Se usa para fermentar la leche y hacer yogur.
+el virus | necesita entrar a una célula para multiplicarse | Causa la gripe y no se trata con antibióticos.
+el hongo | tiene células con núcleo y se alimenta de materia orgánica | La levadura hace subir la masa del pan.
+? ¿Qué medida evita mejor el contagio de la gripe en la sala? | Ventilar y lavarse las manos | Tomar antibióticos por las dudas | Cerrar todas las ventanas | Compartir la botella de agua
+? ¿Cuál es un uso beneficioso de los microorganismos? | Elaborar yogur | Producir caries | Contagiar un resfrío | Descomponer un remedio
+@5:8,6:9|las transformaciones de la energía|transformación|Reconocen transformaciones de la energía en artefactos.
+el hervidor | transforma la energía eléctrica en calor | Se enchufa y el agua hierve.
+la radio | transforma la energía eléctrica en sonido | Se enciende y se escuchan las noticias.
+la ampolleta LED | transforma la energía eléctrica principalmente en luz | Se enciende y la pieza se ilumina.
+el ventilador | transforma la energía eléctrica en movimiento | Se enchufa y sus aspas giran.
+el panel solar | transforma la energía de la luz en energía eléctrica | Está en el techo y alimenta la casa durante el día.
+@5:9|el circuito eléctrico simple|componente|Explican el funcionamiento de un circuito eléctrico simple.
+la pila | entrega la energía al circuito | Si se agota, la linterna deja de alumbrar.
+el cable | conduce la corriente entre los componentes | Es de cobre por dentro y plástico por fuera.
+el interruptor | abre o cierra el paso de la corriente | Con él se apaga la luz sin desarmar nada.
+la ampolleta | transforma la electricidad en luz | Es la parte que alumbra.
+? # {"dib":"circuito","pila":1,"amp":1,"int":"abierto"} ¿Por qué la ampolleta está apagada? | Porque el interruptor está abierto | Porque falta la pila | Porque hay dos ampolletas | Porque el cable es muy largo
+? # {"dib":"circuito","pila":0,"amp":1,"int":"cerrado"} ¿Qué le falta al circuito para que encienda la ampolleta? | Una pila | Un interruptor | Otra ampolleta | Un imán
+? # {"dib":"circuito","pila":1,"amp":1,"int":"cerrado","corte":true} ¿Por qué no enciende la ampolleta? | Porque el cable está cortado | Porque el interruptor está abierto | Porque no hay pila | Porque sobra energía
+? # {"dib":"circuito","pila":1,"amp":1,"int":"cerrado"} ¿Qué pasa si se abre el interruptor? | La ampolleta se apaga | La ampolleta alumbra más | La pila se carga | No cambia nada
+@5:10|los conductores y los aisladores|material|Distinguen materiales conductores y aisladores.
+? ¿Qué material conduce bien la electricidad? | El cobre | El plástico | La goma | La madera seca
+? ¿Qué material es aislador? | La goma | El aluminio | El cobre | El hierro
+? ¿Por qué los cables están cubiertos de plástico? | Porque el plástico no conduce y evita golpes de corriente | Porque el plástico conduce mejor | Para que pesen más | Para que se calienten
+? # {"dib":"tabla","t":"¿Encendió la ampolleta?","c":["Material","Resultado"],"f":[["Clip de metal","Sí"],["Regla de plástico","No"],["Papel de aluminio","Sí"],["Goma de borrar","No"]]} ¿Qué materiales son conductores según el experimento? | El clip y el papel de aluminio | La regla y la goma | La regla y el clip | Todos
+? # {"dib":"tabla","t":"¿Encendió la ampolleta?","c":["Material","Resultado"],"f":[["Llave","Sí"],["Lápiz de madera","No"],["Moneda","Sí"],["Corcho","No"]]} Con estos resultados, ¿qué objeto NO conviene usar para reparar un cable cortado? | El corcho | La llave | La moneda | La llave y la moneda
+@5:11|el uso responsable de la electricidad|acción|Proponen medidas de ahorro y uso responsable de la electricidad.
+? ¿Qué acción ahorra electricidad? | Desenchufar cargadores que no se usan | Dejar la tele encendida al dormir | Abrir el refrigerador muchas veces | Prender luces de día
+? ¿Qué conducta es peligrosa? | Usar el secador con las manos mojadas | Apagar la luz al salir | Desenchufar tirando del enchufe | Usar ampolletas LED
+? # {"dib":"barras","t":"Consumo de energía en un mes","c":["Julia","Mario","Rosa","Pedro"],"v":[180,120,240,150],"paso":60,"ey":"kWh"} ¿Qué casa consumió el doble que la de Mario? | La de Rosa | La de Julia | La de Pedro | Ninguna
+@5:12|la distribución del agua en la Tierra|lugar|Describen la distribución del agua dulce y salada en la Tierra.
+? ¿Dónde está la mayor parte del agua del planeta? | En los océanos | En los ríos | En los lagos | En las nubes
+? ¿Dónde está la mayor parte del agua dulce? | En los glaciares y el hielo | En los ríos | En los lagos | En las nubes
+? ¿Por qué se dice que el agua dulce disponible es escasa? | Porque la mayoría está congelada o bajo tierra | Porque se transforma en sal | Porque los ríos son salados | Porque no llueve en el planeta
+? ¿Qué es un agua subterránea? | La que se acumula bajo el suelo | La que cae como lluvia | La del fondo del océano | La que está en las nubes
+@5:13|las características de los océanos y lagos|movimiento|Describen características y movimientos de los océanos.
++ la evaporación
+la ola | es la ondulación de la superficie causada por el viento | El surfista espera una para deslizarse.
+la marea | es la subida y bajada del nivel del mar por la atracción de la Luna y el Sol | En la mañana la playa es ancha y en la tarde el agua llega a las rocas.
+la corriente marina | es una masa de agua que se desplaza como un río dentro del mar | La de Humboldt trae agua fría a la costa de Chile.
+? Al bajar a mayor profundidad en el océano, ¿qué ocurre? | Hay menos luz y más presión | Hay más luz y más calor | Hay menos presión | Todo se mantiene igual
+@6:1|la fotosíntesis|elemento|Explican los requerimientos y productos de la fotosíntesis.
+el agua | es absorbida por las raíces para la fotosíntesis | Si nadie riega la planta, falta este elemento.
+el dióxido de carbono | es el gas que entra por las hojas y sirve para fabricar azúcar | Está en el aire que las personas espiramos.
+la luz solar | entrega la energía necesaria para el proceso | En una pieza oscura, la planta no puede hacer fotosíntesis.
+el oxígeno | es el gas que la planta libera al ambiente | Salen burbujas de una planta acuática iluminada.
+la glucosa | es el azúcar que la planta fabrica como alimento | La planta la guarda como almidón en la papa.
+? # {"dib":"compara","t":"Experimento","c":[{"n":"Planta 1","e":["planta","sol","agua"],"d":["Con luz","50 mL de agua"]},{"n":"Planta 2","e":["planta","oscuridad","agua"],"d":["Sin luz","50 mL de agua"]}]} ¿Qué pregunta se investiga? | ¿Cómo influye la luz en la planta? | ¿Cómo influye el agua en la planta? | ¿Cuál maceta es más grande? | ¿Cuánto pesa la planta?
+? # {"dib":"compara","t":"Experimento","c":[{"n":"Planta 1","e":["planta","sol","agua"],"d":["Con luz","50 mL de agua"]},{"n":"Planta 2","e":["planta","sol"],"d":["Con luz","Sin agua"]}]} ¿Qué variable cambia entre las dos plantas? | El agua | La luz | El tipo de planta | El tamaño del macetero
+@6:4|el sistema reproductor femenino|órgano|Describen la función de las estructuras del sistema reproductor.|reproductor_femenino
+el ovario | produce y libera los óvulos | Cada mes madura aquí una célula sexual femenina.| ovario
+la trompa de Falopio | conduce el óvulo hacia el útero | En este conducto ocurre generalmente la fecundación.| trompa
+el útero | aloja y protege al bebé durante el embarazo | Es un órgano musculoso que crece durante nueve meses.| utero
+la vagina | es el conducto que comunica el útero con el exterior | Es el canal por donde nace el bebé en un parto natural.| vagina
+@6:4|el sistema reproductor masculino|órgano|Describen la función de las estructuras del sistema reproductor.|reproductor_masculino
+el testículo | produce los espermatozoides | Se ubica en el escroto y fabrica células sexuales masculinas.| testiculo
+el conducto deferente | transporta los espermatozoides hacia la uretra | Es un tubo que sube desde el epidídimo.| conducto_deferente
+la próstata | produce parte del líquido que forma el semen | Es una glándula ubicada bajo la vejiga.| prostata
+la uretra | conduce la orina y el semen hacia el exterior | Es un tubo que pasa por dentro del pene.| uretra
+@6:5,7:1|la pubertad|cambio|Describen los cambios que ocurren en la pubertad.
+? ¿Qué cambio de la pubertad ocurre en mujeres y en hombres? | Aparece vello en axilas y pubis | Aparece la primera menstruación | Crece la barba | Comienza la producción de espermatozoides
+? ¿Cómo se llama la primera menstruación? | Menarquia | Ovulación | Fecundación | Pubertad
+? ¿Por qué todos los niños y niñas no cambian a la misma edad? | Porque cada cuerpo tiene su propio ritmo | Porque algunos están enfermos | Porque depende del colegio | Porque depende de la ropa
+? ¿Qué hábito es más necesario al comenzar la pubertad? | Bañarse y cambiarse ropa a diario | Dormir menos | Dejar de comer verduras | Evitar el agua
+@6:6|la actividad física y la higiene en la pubertad|beneficio|Reconocen beneficios de la actividad física y la higiene en la pubertad.
+? ¿Qué beneficio da la actividad física regular? | Fortalece el corazón y los músculos | Elimina la necesidad de dormir | Detiene el crecimiento | Reemplaza la alimentación
+? ¿Por qué hay que ducharse después de hacer deporte? | Para retirar el sudor y las bacterias de la piel | Para subir la temperatura | Para crecer más rápido | Para no tomar agua
+? ¿Qué conviene hacer después de correr mucho rato? | Hidratarse con agua | Tomar bebida energética | Acostarse sin cambiarse | No beber nada
+@6:8,6:11|los recursos energéticos|recurso|Clasifican los recursos energéticos en renovables y no renovables.
+la energía solar | aprovecha la luz del Sol | En Atacama hay miles de paneles.
+la energía eólica | aprovecha la fuerza del viento | Grandes aspas giran en los cerros de la costa.
+la energía hidráulica | aprovecha el movimiento del agua | Una represa mueve turbinas.
+la energía geotérmica | aprovecha el calor del interior de la Tierra | Se usa el vapor de zonas con géiseres.
+el petróleo | es un combustible fósil que se agota | De él se obtiene la bencina.
+? ¿Cuál es un recurso no renovable? | El carbón | El viento | La luz solar | El agua en movimiento
+? ¿Cuál es una fuente renovable? | El viento | El petróleo | El carbón | El gas natural
+@6:10,6:14,8:11|el calor y la temperatura|concepto|Diferencian calor y temperatura y explican la transferencia de calor.
++ la condensación
+la conducción | transfiere calor por contacto, sobre todo en sólidos | El mango de la cuchara metálica se calienta en la sopa.
+la convección | transfiere calor por el movimiento de líquidos o gases | El agua caliente sube en la olla y la fría baja.
+la radiación | transfiere calor sin necesidad de un material | El Sol calienta la Tierra a través del espacio.
+? Se pone una cuchara fría en un té caliente. ¿Hacia dónde pasa el calor? | Del té a la cuchara | De la cuchara al té | No pasa calor | Del aire al té
+? ¿Qué mide el termómetro? | La temperatura | El calor | La masa | El volumen
+? Un vaso con agua a 80 °C se mezcla con otro a 20 °C. ¿Qué temperatura final es posible? | 50 °C | 100 °C | 90 °C | 10 °C
+@6:13,6:15|los cambios de estado|cambio|Explican los cambios de estado de la materia.
+la fusión | es el paso de sólido a líquido | Un helado se derrite en la mano.
+la solidificación | es el paso de líquido a sólido | El agua se hace hielo en el congelador.
+la evaporación | es el paso de líquido a gas en la superficie | La ropa mojada se seca en el cordel.
+la condensación | es el paso de gas a líquido | Se empaña el espejo del baño.
+la sublimación | es el paso de sólido a gas sin ser líquido | Una bolita de naftalina se hace cada vez más pequeña.
+? # {"dib":"lineas","t":"Calentamiento del agua","c":["0 min","2 min","4 min","6 min","8 min"],"v":[20,60,100,100,100],"paso":20,"ey":"Temperatura (°C)"} ¿Por qué la temperatura no sube después de los 4 minutos? | Porque el agua está hirviendo y cambia a vapor | Porque se apagó la cocina | Porque el agua se congeló | Porque el termómetro se rompió
+? # {"dib":"lineas","t":"Calentamiento del agua","c":["0 min","2 min","4 min","6 min"],"v":[20,40,60,80],"paso":20,"ey":"Temperatura (°C)"} Si se sigue calentando igual, ¿qué temperatura tendrá a los 7 minutos? | 90 °C | 80 °C | 120 °C | 70 °C
+@6:16|las capas externas de la Tierra|capa|Describen las capas externas de la Tierra y su importancia para la vida.
+la atmósfera | es la capa de gases que rodea al planeta | Contiene el oxígeno que respiramos y nos protege de la radiación.
+la hidrósfera | es el conjunto de toda el agua del planeta | Incluye mares, ríos, lagos y hielos.
+la litósfera | es la capa sólida y rocosa de la superficie | De ella se obtienen los minerales y el suelo para cultivar.
+la biósfera | es el conjunto de lugares donde hay vida | Incluye bosques, mares y todos los seres vivos.
+@6:17,6:18|el suelo y la erosión|elemento|Describen el suelo, sus tipos y su erosión.
+el suelo arenoso | deja pasar el agua muy rápido | Al regarlo, el agua desaparece en segundos.
+el suelo arcilloso | retiene mucha agua y se compacta | Al regarlo queda una poza y luego se agrieta.
+el humus | es la parte oscura y fértil formada por restos de seres vivos | La lombricultura lo produce para las huertas.
+la erosión | es el desgaste y arrastre del suelo por el agua o el viento | Sin plantas, la lluvia abrió surcos en el cerro.
+? ¿Qué acción ayuda a evitar la erosión de un cerro? | Plantar árboles y arbustos | Quemar el pasto | Sacar todas las plantas | Echar cemento en los ríos
+? # {"dib":"barras","t":"Agua que retuvo cada suelo","c":["Arena","Tierra de hojas","Arcilla"],"v":[10,40,60],"paso":10,"ey":"Mililitros"} ¿Qué se concluye del gráfico? | La arcilla retuvo más agua que los otros suelos | La arena retuvo más agua | Todos retuvieron lo mismo | La tierra de hojas no retuvo agua
+@7:2|la formación de un nuevo individuo|proceso|Explican la formación de un nuevo individuo.
+la ovulación | es la liberación de un ovocito desde el ovario | Ocurre cerca de la mitad del ciclo.
+la menstruación | es la eliminación del endometrio cuando no hay embarazo | Marca el primer día del ciclo.
+la fecundación | es la unión del espermatozoide con el ovocito | Se forma una nueva célula llamada cigoto.
+la implantación | es cuando el embrión se adhiere a la pared del útero | Ocurre unos días después de formarse el cigoto.
+@7:4|las barreras de defensa del cuerpo|defensa|Describen las barreras defensivas del cuerpo.
+la barrera primaria | impide la entrada de patógenos con la piel y las mucosas | La piel sana no deja pasar a las bacterias.
+la barrera secundaria | responde con inflamación y fagocitos, sin distinguir al patógeno | Una herida se pone roja, caliente e hinchada.
+la barrera terciaria | produce anticuerpos específicos y tiene memoria | Quien tuvo varicela casi nunca se enferma de nuevo.
+la vacuna | entrena al sistema inmune sin causar la enfermedad | Se administra antes de que llegue el virus.
+@7:6|los microorganismos en la biotecnología|aplicación|Explican el rol de los microorganismos en la biotecnología.
+la biolixiviación | usa bacterias para obtener cobre | Se aplica en la minería chilena.
+la biorremediación | usa microorganismos para descontaminar suelos o aguas | Se aplica después de un derrame de petróleo.
+la producción de biogás | usa bacterias que generan metano a partir de residuos | Con el estiércol se obtiene combustible para la cocina.
+la producción de antibióticos | usa hongos para obtener remedios | La penicilina se obtuvo del moho Penicillium.
+@7:8|la presión|concepto|Describen la presión y sus efectos.
+? ¿Por qué un cuchillo afilado corta mejor? | Porque la fuerza actúa sobre un área menor | Porque pesa más | Porque tiene menos fuerza | Porque el área es mayor
+? ¿Por qué se tapan los oídos al subir la cordillera? | Porque disminuye la presión atmosférica | Porque aumenta la presión atmosférica | Porque hace frío | Porque hay más ruido
+? ¿Qué pasa con la presión al bajar buceando? | Aumenta | Disminuye | Se mantiene | Desaparece
+? Las raquetas de nieve evitan hundirse. ¿Por qué? | Reparten el peso en un área mayor | Hacen a la persona más liviana | Calientan la nieve | Aumentan la presión
+@7:9|los límites entre placas|límite|Distinguen los tipos de interacción entre placas.
+el límite convergente | ocurre cuando dos placas chocan | La placa de Nazca se hunde bajo la Sudamericana.
+el límite divergente | ocurre cuando dos placas se separan | En medio del Atlántico sale magma y se forma suelo nuevo.
+el límite transformante | ocurre cuando dos placas se deslizan de lado | La falla de San Andrés, en California, es un ejemplo.
+el punto caliente | ocurre cuando sube magma por el interior de una placa | Así se formaron las islas de Hawái.
+@7:11|el ciclo de las rocas|roca|Explican la formación de las rocas.
+la roca ígnea | se forma al enfriarse el magma o la lava | El granito y el basalto son ejemplos.
+la roca sedimentaria | se forma por la acumulación y compactación de sedimentos | Suele tener capas y fósiles.
+la roca metamórfica | se forma por altas presiones y temperaturas, sin fundirse | El mármol proviene de la caliza.
+el magma | es roca fundida bajo la superficie | Está dentro de la cámara de un volcán.
+@7:12|el clima y sus factores|factor|Describen factores que influyen en el clima.
+la latitud | es la distancia al ecuador y determina cuánta energía solar llega | Punta Arenas es más fría que Arica.
+la altitud | es la altura sobre el nivel del mar y hace bajar la temperatura | Hay nieve en la cumbre y no en el valle.
+la cercanía al mar | suaviza las diferencias de temperatura entre el día y la noche | En Valparaíso la noche no es tan fría como en Calama.
+el relieve | modifica el paso de los vientos y las lluvias | Llueve más a un lado de la cordillera que al otro.
+@7:13|el comportamiento de los gases|variable|Explican el comportamiento de los gases.
+? ¿Qué pasa con el volumen de un gas si aumenta la presión y la temperatura no cambia? | Disminuye | Aumenta | No cambia | Se duplica siempre
+? Un globo inflado se deja al sol. ¿Qué ocurre? | Se agranda porque el gas se calienta | Se achica porque el gas se calienta | No cambia | Pesa más
+? ¿Por qué no se debe calentar un envase de aerosol? | Porque aumenta la presión y puede explotar | Porque se congela | Porque disminuye la presión | Porque se vacía solo
+? Según la teoría cinético-molecular, ¿cómo están las partículas de un gas? | Muy separadas y en movimiento constante | Ordenadas y quietas | Juntas y unidas | Separadas y quietas
+@7:14|la separación de mezclas|método|Relacionan los métodos de separación con el tipo de mezcla.
+la filtración | separa un sólido que no se disuelve de un líquido | Se usa para separar la borra del café.
+la decantación | separa líquidos que no se mezclan o sólidos que se depositan | Se usa para separar aceite y agua.
+el tamizado | separa sólidos de distinto tamaño | Se usa para separar arena de piedras.
+la destilación | separa líquidos con distinto punto de ebullición | Se usa para separar alcohol y agua.
+? ¿Cuál es una mezcla homogénea? | Agua con sal disuelta | Agua con arena | Ensalada | Aceite con agua
+? ¿Cuál es una sustancia pura? | El oxígeno | El aire | La leche | La sopa
+@7:15|los cambios físicos y químicos|cambio|Distinguen cambios físicos y químicos.
+? ¿Cuál es un cambio químico? | Un clavo se oxida | Un hielo se derrite | Se corta un papel | Se quiebra un vaso
+? ¿Cuál es un cambio físico? | El agua hierve | Se quema un papel | La leche se corta | Se cuece un huevo
+? ¿Qué evidencia indica un cambio químico? | Se forma una sustancia nueva | El objeto se parte en dos | El líquido cambia de recipiente | El sólido se moja
+? Al mezclar vinagre y bicarbonato aparecen burbujas. ¿Qué indican? | Que se formó un gas nuevo | Que el agua hierve | Que el vinagre se congeló | Que se disolvió plástico
+@8:1|la historia de la teoría celular|científico|Reconocen aportes de científicos a la teoría celular.
+Robert Hooke | observó celdillas en un corcho y las llamó células | Miró una lámina de corcho en 1665.
+Anton van Leeuwenhoek | observó por primera vez microorganismos vivos | Miró agua de una charca con lentes que él mismo pulía.
+Matthias Schleiden | propuso que las plantas están formadas por células | Era botánico.
+Theodor Schwann | propuso que los animales están formados por células | Extendió a los animales lo que se sabía de las plantas.
+Rudolf Virchow | propuso que toda célula proviene de otra célula | Completó la teoría estudiando la división celular.
+@8:2|las estructuras de la célula|estructura|Relacionan las estructuras de la célula con su función.|celula_animal
+el núcleo | contiene el material genético y controla la célula | Aquí está el ADN.| nucleo
+la membrana celular | regula lo que entra y sale de la célula | Es el límite que selecciona sustancias.| membrana
+la mitocondria | obtiene energía por medio de la respiración celular | Es abundante en las células de los músculos.| mitocondria
+el ribosoma | fabrica proteínas | Son puntos muy pequeños, libres o pegados al retículo.| ribosomas
+el aparato de Golgi | empaca y distribuye proteínas | Funciona como un centro de despacho.| golgi
+el lisosoma | digiere sustancias y restos celulares | Contiene enzimas que degradan.| lisosoma
+@8:2|la célula vegetal|estructura|Relacionan las estructuras de la célula con su función.|celula_vegetal
+la pared celular | da rigidez y forma a la célula vegetal | Está por fuera de la membrana y es de celulosa.| pared
+el cloroplasto | realiza la fotosíntesis | Es verde porque tiene clorofila.| cloroplasto
+la vacuola central | almacena agua y otras sustancias | Ocupa gran parte de la célula; si se vacía, la planta se marchita.| vacuola
+el núcleo | contiene el ADN y controla la célula | Dirige las funciones celulares.| nucleo
+@8:3|el transporte celular|proceso|Explican la difusión y la osmosis.
++ la fotosíntesis
+la difusión | mueve partículas desde donde hay más hacia donde hay menos | El aroma del perfume llega a toda la pieza.
+la osmosis | mueve agua a través de una membrana semipermeable | Las pasas se hinchan al dejarlas en agua.
+el transporte activo | mueve sustancias en contra de la concentración gastando energía | La célula usa ATP para ingresar una sal.
+? Se pone lechuga en agua con mucha sal. ¿Qué ocurre? | Pierde agua y se marchita | Absorbe agua y se hincha | No cambia | Se vuelve más verde
+@8:4|las estructuras de las plantas|estructura|Relacionan estructuras especializadas de las plantas con su función.
+el xilema | transporta agua y sales desde la raíz | Lleva la savia bruta hacia arriba.
+el floema | transporta los azúcares desde las hojas al resto de la planta | Lleva la savia elaborada.
+el estoma | regula el intercambio de gases y la pérdida de agua | Son poros que se abren y cierran en las hojas.
+el pelo radicular | aumenta la superficie de absorción de la raíz | Son prolongaciones muy finas bajo el suelo.
+@8:5|el sistema excretor|órgano|Explican la función de las estructuras del sistema excretor.|excretor
+el riñón | filtra la sangre y produce la orina | Tiene forma de poroto y hay dos.| rinon
+el uréter | lleva la orina desde el riñón a la vejiga | Es un tubo delgado; hay uno a cada lado.| ureter
+la vejiga | almacena la orina | Se va llenando hasta sentir ganas de ir al baño.| vejiga
+la uretra | conduce la orina al exterior del cuerpo | Es el último conducto del recorrido.| uretra
+@8:7|los factores de una vida saludable|factor|Evalúan factores que contribuyen a mantener un cuerpo saludable.
+? ¿Cuál es un plan más saludable para una adolescente? | Fruta y verdura diaria, dormir 8 a 10 horas y moverse 60 minutos | Dormir 5 horas y entrenar el doble | Saltarse el desayuno y caminar | Reemplazar el almuerzo por batidos
+? ¿Qué cantidad de actividad física diaria recomienda la OMS para niños y adolescentes? | Al menos 60 minutos en promedio | 10 minutos | 3 horas intensas | Solo el fin de semana
+? # {"dib":"tabla","t":"Hábitos de un día","c":["Estudiante","Sueño","Pantalla","Actividad física"],"f":[["Ana","9 h","1 h","60 min"],["Leo","6 h","5 h","0 min"],["Sol","8 h","3 h","20 min"]]} ¿Quién tiene los hábitos más saludables? | Ana | Leo | Sol | Los tres por igual
+@8:8|la electricidad estática|método|Distinguen los métodos de electrización.
++ la electrización por enfriamiento
+la electrización por fricción | ocurre al frotar dos materiales | Pasas una peineta por el pelo y atrae papelitos.
+la electrización por contacto | ocurre al tocar un cuerpo cargado con uno neutro | Una esfera cargada toca a otra y ambas quedan con carga.
+la electrización por inducción | ocurre al acercar un cuerpo cargado sin tocar | Las cargas de la lata se reordenan cuando acercas el globo.
+? Dos globos frotados con el mismo paño quedan colgando juntos. ¿Qué ocurre? | Se repelen porque tienen igual carga | Se atraen porque tienen igual carga | No interactúan | Se descargan y caen
+@8:9|la generación de energía eléctrica|tecnología|Explican tecnologías para generar energía eléctrica.
+la central hidroeléctrica | mueve turbinas con agua en altura | Se construye con una represa.
+el aerogenerador | mueve sus aspas con el viento | Se instala en zonas costeras ventosas.
+el panel fotovoltaico | genera electricidad directamente con la luz | No tiene partes que giren.
+la central termoeléctrica | quema combustible para producir vapor | Emite dióxido de carbono y otros gases.
+la pila | genera electricidad con una reacción química | Se usa en el control remoto.
+@8:10|los circuitos en serie y en paralelo|concepto|Comparan circuitos en serie y en paralelo.
+el circuito en serie | tiene un solo camino para la corriente | Se quema una ampolleta y se apagan todas.
+el circuito en paralelo | tiene varios caminos para la corriente | Se quema una ampolleta y las demás siguen encendidas.
+el automático | corta la corriente cuando hay una sobrecarga | Enchufaron tres estufas y se cortó la luz de la casa.
+la conexión a tierra | desvía la corriente en caso de falla para evitar una electrocución | Es el cable verde o verde con amarillo.
+@8:12|los modelos atómicos|modelo|Reconocen los modelos atómicos y sus aportes.
+el modelo de Dalton | describe al átomo como una esfera indivisible | Se comparaba con una bolita maciza.
+el modelo de Thomson | describe electrones incrustados en una masa positiva | Se conoce como budín de pasas.
+el modelo de Rutherford | describe un núcleo pequeño y positivo con electrones alrededor | Surgió del experimento de la lámina de oro.
+el modelo de Bohr | describe electrones en órbitas con energía definida | Los electrones saltan de un nivel a otro.
+@8:13,8:14|el átomo y la tabla periódica|concepto|Describen el átomo y usan la tabla periódica.
+el protón | es la partícula con carga positiva | Su cantidad identifica al elemento.
+el neutrón | es la partícula sin carga | Está en el núcleo y no atrae ni repele cargas.
+el electrón | es la partícula con carga negativa | Gira alrededor del núcleo.
+el número atómico | indica la cantidad de protones | El carbono tiene 6.
+el ion | es un átomo que ganó o perdió electrones | El sodio perdió un electrón y quedó con carga positiva.
+? # {"dib":"tabla","t":"Datos de un átomo neutro","c":["Protones","Neutrones","Electrones"],"f":[["8","8","?"]]} ¿Cuántos electrones tiene? | 8 | 16 | 0 | 4
+@8:15|los elementos de los seres vivos|elemento|Reconocen los elementos químicos más frecuentes en los seres vivos.
+? ¿Qué cuatro elementos son los más abundantes en los seres vivos? | Carbono, hidrógeno, oxígeno y nitrógeno | Hierro, cobre, oro y plata | Helio, neón, argón y calcio | Sodio, cloro, plomo y zinc
+? ¿Qué elemento está presente en todas las moléculas orgánicas? | El carbono | El helio | El hierro | El oro
+? ¿Qué elementos forman el agua? | Hidrógeno y oxígeno | Carbono y oxígeno | Nitrógeno e hidrógeno | Sodio y cloro

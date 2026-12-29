@@ -1,0 +1,91 @@
+@1:1,2:1,3:1,4:1|las habilidades motrices básicas|tipo de habilidad|Reconocen habilidades de locomoción, manipulación y estabilidad.
++ la relajación
+la locomoción | permite trasladarse de un lugar a otro | Matías corre desde la muralla hasta el cono.
+la manipulación | consiste en controlar un objeto con manos, pies u otro implemento | Antonia lanza y atrapa una pelota con su compañera.
+la estabilidad | permite mantener o recuperar el equilibrio | Tomás se queda en un solo pie durante diez segundos.
+? ¿Cuál es una habilidad de locomoción? | Saltar en zigzag | Atrapar un balón | Equilibrarse en un pie | Botar una pelota sin moverse
+? ¿Cuál es una habilidad de manipulación? | Lanzar un balón | Correr hacia atrás | Rodar en la colchoneta | Mantener el equilibrio
+? ¿Qué se combina cuando un jugador corre botando el balón? | Locomoción y manipulación | Solo estabilidad | Solo manipulación | Estabilidad y descanso
+@5:1,6:1|las habilidades motrices en los deportes|habilidad|Aplican habilidades motrices básicas en situaciones deportivas.
+? ¿Qué habilidad se usa al recibir un pase? | Manipulación | Locomoción | Descanso | Flexibilidad pasiva
+? ¿Qué debe hacer una jugadora después de dar un pase para volver a recibir? | Desplazarse a un espacio libre | Quedarse detrás del rival | Sentarse | Mirar el suelo
+? Para lanzar más lejos con una mano, ¿qué pie conviene adelantar? | El contrario al brazo que lanza | El del mismo lado del brazo que lanza | Ninguno | Los dos a la vez saltando hacia atrás
+? ¿Qué ayuda a atrapar mejor un balón? | Mirarlo, extender los brazos y llevarlo al cuerpo | Cerrar los ojos | Dejar los brazos rígidos | Girar la cara
+@3:3,4:3|los principios del juego|principio|Aplican principios generales del juego.
+? Tu equipo acaba de perder el balón. ¿Qué conviene hacer primero? | Volver rápido a defender | Quedarse adelante conversando | Pedir cambio | Salir de la cancha
+? Tienes el balón y un rival te cierra el paso. ¿Cuál es la mejor decisión? | Pasar a un compañero libre | Lanzar sin mirar | Detener el juego | Empujar al rival
+? ¿Qué significa jugar en ataque? | Intentar anotar cuando se tiene el balón | Evitar que el otro equipo avance | Descansar | Cambiar de cancha
+? ¿Para qué se ocupa todo el ancho de la cancha al atacar? | Para que haya más espacios libres | Para cansarse más | Para tapar al arquero propio | Para tocar la línea
+@5:3,6:3,7:2,8:2|las estrategias ofensivas y defensivas|estrategia|Aplican estrategias ofensivas y defensivas.
+la marca individual | asigna a cada defensor un rival específico | La profesora dice: «tú sigues a la número 5 donde vaya».
+la defensa en zona | asigna a cada defensor un espacio de la cancha | Cada jugador cuida su sector aunque los rivales se muevan.
+la superioridad numérica | consiste en tener más atacantes que defensores en un sector | Quedan tres atacantes contra dos defensores.
+el contraataque | consiste en atacar rápido al recuperar el balón | Roban el balón y corren antes de que el rival se ordene.
+el desmarque | consiste en alejarse del defensor para recibir | Un jugador cambia de dirección y queda solo para el pase.
+@5:3,6:3,7:1,8:1|las reglas de los deportes colectivos|deporte|Reconocen reglas y características de los deportes.
+el fútbol | se juega con once jugadores y el arquero es el único que usa las manos en su área | Se cobra tiro de esquina o saque lateral con las manos.
+el básquetbol | exige botar el balón para avanzar y se anota en un aro | Un lanzamiento desde lejos vale tres puntos.
+el balonmano | permite hasta tres pasos con el balón y se lanza con la mano a un arco | Solo el arquero puede pisar su área de seis metros.
+el atletismo | reúne carreras, saltos y lanzamientos | Se corren 100 metros y se salta en la fosa de arena.
+el bádminton | se juega con raqueta y una pluma que no debe tocar el suelo | Dos jugadores golpean el volante sobre la red.
+@1:5,3:5,4:5,5:5,6:5|las danzas de Chile|danza|Reconocen danzas tradicionales de Chile.
+la cueca | es la danza nacional y se baila en pareja con pañuelo | Tiene escobillado, zapateo y vueltas.
+el trote | se baila en el norte con pasos cortos y trotados | Acompaña carnavales del altiplano con zampoñas.
+la trastrasera | es un baile alegre de Chiloé | Se baila con movimientos simples en los costumbrismos de la isla.
+el sau sau | es una danza de Rapa Nui con movimientos ondulantes de manos y caderas | Se baila con trajes de plumas en la isla.
+@3:6,4:6,5:6,6:6,7:3,8:3|las cualidades de la condición física|cualidad|Reconocen ejercicios que desarrollan la condición física.
+la resistencia | permite mantener un esfuerzo durante mucho tiempo | Sofía trota quince minutos sin detenerse.
+la fuerza | permite vencer una carga o levantar un peso | Pedro hace flexiones de brazos y sentadillas.
+la velocidad | permite recorrer una distancia en el menor tiempo | Ana corre veinte metros lo más rápido que puede.
+la flexibilidad | permite mover las articulaciones con gran amplitud | Leo se sienta y alcanza la punta de sus pies.
+@1:8,2:8,3:8|las respuestas del cuerpo al ejercicio|respuesta|Describen respuestas corporales provocadas por la actividad física.
+? ¿Qué pasa con el corazón al correr? | Late más rápido | Late más lento | Se detiene | No cambia
+? ¿Para qué sirve sudar? | Para enfriar el cuerpo | Para ensuciar la ropa | Para tener más frío en invierno | Para crecer
+? ¿Por qué respiramos más rápido al jugar? | Porque los músculos necesitan más oxígeno | Porque tenemos sueño | Porque comemos menos | Porque hace frío
+? Después de jugar, Camila tiene la cara roja y transpira. ¿Qué le ocurre? | Su cuerpo responde al ejercicio | Está enferma siempre | Le falta tomar jugo | Tiene frío
+@4:8,5:8,6:8|el pulso y la intensidad del esfuerzo|medida|Determinan la intensidad del esfuerzo mediante el pulso y escalas de percepción.
+? ¿Dónde se puede tomar el pulso con facilidad? | En la muñeca y en el cuello | En la rodilla | En la oreja | En el codo por fuera
+? ¿Con qué dedos se toma el pulso? | Con el índice y el medio | Con el pulgar | Con el meñique | Con la palma
+? # {"dib":"barras","t":"Pulso de Diego","c":["Reposo","Caminata","Trote","Carrera"],"v":[80,100,140,180],"paso":20,"ey":"Latidos por minuto"} ¿En qué actividad fue más intenso el esfuerzo? | En la carrera | En el trote | En la caminata | En reposo
+? # {"dib":"lineas","t":"Pulso de Emilia","c":["Inicio","5 min","10 min","15 min","20 min"],"v":[80,120,160,120,90],"paso":40,"ey":"Latidos por minuto"} ¿Qué pasó después de los 10 minutos? | Bajó la intensidad del ejercicio | Aumentó la intensidad | Mantuvo el mismo esfuerzo | Comenzó el calentamiento
+? En una escala de esfuerzo de 1 a 10, ¿qué número corresponde a un esfuerzo muy intenso? | 9 | 1 | 3 | 5
+? Puedes conversar, pero no cantar mientras trotas. ¿Qué intensidad tiene el ejercicio? | Moderada | Muy suave | Máxima | Nula
+& pulso
+@1:9,2:9,3:9,4:9,5:9,6:9|los hábitos de higiene, postura y vida saludable|hábito|Reconocen hábitos de higiene, posturales y de vida saludable.
+? ¿Qué se hace después de la clase de Educación Física? | Lavarse y cambiarse la polera | Dejarse la ropa mojada | No tomar agua | Acostarse en el suelo
+? ¿Cómo se levanta un objeto pesado del suelo? | Flectando las rodillas con la espalda recta | Doblando solo la espalda | Con una mano y girando | Con las piernas rígidas
+? ¿Qué bebida conviene durante la clase? | Agua | Bebida gaseosa | Bebida energética | Café
+? ¿Cómo se lleva mejor la mochila? | Con las dos correas y pegada a la espalda | En un solo hombro | Colgando muy abajo | En la mano siempre
+? ¿Qué colación aporta mejor energía para jugar? | Fruta | Papas fritas de paquete | Dulces | Bebida
+@1:10,2:10,3:10,4:10,5:10,6:10|el trabajo en equipo y el juego limpio|actitud|Reconocen actitudes de respeto, liderazgo y juego limpio.
+? Tocaste el balón con la mano y el árbitro no lo vio. ¿Qué muestra juego limpio? | Reconocer la falta | Seguir jugando y callar | Culpar a otro | Reírse
+? Un compañero falla un gol. ¿Qué dice una buena líder? | «¡Vamos, la próxima entra!» | «Por tu culpa perdemos» | «No juegues más» | Nada, y se va
+? Tu equipo perdió. ¿Qué actitud es correcta? | Felicitar al otro equipo | Romper el material | Decir que hicieron trampa | Irse sin despedirse
+? ¿Qué significa asumir un rol en el equipo? | Cumplir la tarea que te toca | Hacer solo lo que te gusta | Mandar a todos | Jugar sin reglas
+@1:11,2:11,3:11,4:11,5:11,6:11|la seguridad en la actividad física|medida|Reconocen comportamientos seguros en la actividad física.
+el calentamiento | prepara músculos y articulaciones antes del ejercicio | Los estudiantes hacen movilidad y trote suave al empezar.
+la vuelta a la calma | baja las pulsaciones de a poco al terminar | Caminan, respiran hondo y se elongan.
+la hidratación | repone el agua que se pierde al sudar | Hacen una pausa y cada uno toma de su botella.
+la revisión del espacio | evita golpes y tropiezos antes de jugar | El curso retira piedras y mochilas de la cancha.
+? ¿Qué se hace si un compañero se lesiona? | Detener el juego y avisar al profesor | Moverlo rápido | Seguir jugando | Grabarlo con el celular
+? ¿Dónde se deja el material cuando no se usa? | Fuera de la zona de juego | En medio de la cancha | Bajo los pies de otro | En la línea de carrera
+@5:6,6:6,7:3,8:3|los músculos que se ejercitan|músculo|Relacionan ejercicios con los músculos que trabajan.|musculos
+el cuádriceps | está adelante en el muslo y estira la rodilla | Trabaja mucho en la sentadilla.| cuadriceps
+el bíceps | está adelante en el brazo y dobla el codo | Trabaja al acercar una pesa al hombro.| biceps
+el abdominal | está en el vientre y flecta el tronco | Trabaja en la plancha y al subir el tronco.| abdominales
+el gemelo | está detrás de la pierna y levanta el talón | Trabaja al ponerse en puntas de pie.| gemelos
+el deltoides | cubre el hombro y levanta el brazo | Trabaja al subir los brazos hacia el lado.| deltoides
+@7:3,8:3|la planificación del entrenamiento|principio|Planifican el desarrollo de su condición física.
+la frecuencia | indica cuántas veces por semana se entrena | «Entreno lunes, miércoles y viernes».
+la intensidad | indica qué tan fuerte es el esfuerzo | «Troto a 150 latidos por minuto».
+el tiempo | indica cuánto dura la sesión | «Entreno 40 minutos».
+el tipo | indica la clase de actividad que se realiza | «Haré bicicleta en vez de trote».
+la progresión | indica aumentar la carga de a poco | «La próxima semana agrego dos minutos».
+@3:7,4:7,5:7,6:7,7:4,8:4,8:5|la vida activa|acción|Reconocen formas de practicar actividad física de manera regular.
+? ¿Cuánta actividad física se recomienda al día para niños y adolescentes? | Al menos 60 minutos en promedio | 5 minutos | 15 minutos a la semana | Ninguna si hay clases
+? ¿Cuál es una forma de ser más activo cada día? | Ir caminando al colegio | Usar siempre el ascensor | Ver videos toda la tarde | Quedarse sentado en el recreo
+? ¿Qué plan semanal es mejor? | Moverse un poco todos los días | Hacer todo el domingo | Descansar seis días | Entrenar hasta lesionarse
+@1:4,3:4,4:4,5:4,6:4|el cuidado del entorno|acción|Aplican medidas para conservar limpios los espacios.
+? Terminó la caminata por el parque. ¿Qué hacen con la basura? | La llevan de vuelta en una bolsa | La esconden bajo una piedra | La queman | La dejan junto a un árbol
+? ¿Qué se debe hacer en un sendero? | Caminar por el camino marcado | Cortar flores | Gritar a los animales | Rayar los árboles
+? ¿Qué ropa conviene para una caminata en un día variable? | Varias capas y zapatillas cómodas | Sandalias | Ropa apretada | Solo polera
