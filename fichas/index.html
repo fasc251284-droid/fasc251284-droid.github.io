@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.53.0">
+<link rel="stylesheet" href="tema.css?v=3.54.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1557,14 +1557,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.53.0"></script>
-<script src="omr.js?v=3.53.0"></script>
-<script src="simcemat.js?v=3.53.0"></script>
-<script src="imagenes.js?v=3.53.0"></script>
-<script src="precisas.js?v=3.53.0"></script>
+<script src="caligrafia.js?v=3.54.0"></script>
+<script src="omr.js?v=3.54.0"></script>
+<script src="simcemat.js?v=3.54.0"></script>
+<script src="imagenes.js?v=3.54.0"></script>
+<script src="precisas.js?v=3.54.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.53.0";
+const VERSION_APP = "3.54.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3034,7 +3034,7 @@ function pautaHTML(opts={}){
 /* ---------- Vista ficha ---------- */
 function abrirFicha(f){
   if(ticketSolo(f.data)) guardarFichas();
-  st.ficha = f; st.tab = 0; st.volverA = ""; document.body.classList.remove("editando");
+  st.ficha = f; arreglarSolo(f); st.tab = 0; st.volverA = ""; document.body.classList.remove("editando");
   ir("ficha"); completarOA(f);
 }
 function pintarTabs(){
@@ -3050,7 +3050,7 @@ function pintarHoja(){
   $("#escala").innerHTML = st.tab === "pauta" ? pautaHTML() : st.tab === "ticket" ? ticketHTML() : hojaHTML(st.tab);
   $$("#escala .ed").forEach(e=> e.contentEditable = document.body.classList.contains("editando") ? "true" : "false");
   ajustarEscala();
-  pintarMant(); pintarSinImagen(); pintarPrecisas(); pintarRevision(); pintarAcc(); pintarDeshacer(); pintarBarra();
+  pintarMant(); pintarSinImagen(); pintarPrecisas(); pintarFix(); pintarRevision(); pintarAcc(); pintarDeshacer(); pintarBarra();
   $("#topTit").textContent = st.ficha.data.titulo;
   $("#topSub").textContent = st.ficha.cfg.asig + " · " + st.ficha.cfg.curso;
   const f_ = st.ficha; prepFicha(f_).then(n=>{ if(n && st.ficha === f_ && !document.body.classList.contains("editando")) pintarHoja(); }).catch(()=>{});
@@ -3220,7 +3220,7 @@ function pruebaAlCorrector(f){
   toast(esc_ ? `Pauta lista. Las preguntas escritas valen ${nq(fmtP(esc_), "punto", "puntos")}: los anotas tú por estudiante y se suman a la nota.` : "Pauta lista en el Corrector: fotografía las hojas de respuestas", esc_ ? 6000 : 3500);
 }
 $("#btnEditar").onclick = ()=>{ document.body.classList.toggle("editando"); pintarHoja(); if(document.body.classList.contains("editando")) toast("Toca un texto para cambiarlo"); };
-$("#btnListoEd").onclick = ()=>{ document.body.classList.remove("editando"); guardarFicha(); pintarHoja(); toast("Cambios guardados"); };
+$("#btnListoEd").onclick = ()=>{ document.body.classList.remove("editando"); arreglarSolo(st.ficha); guardarFicha(); pintarHoja(); toast("Cambios guardados"); };
 
 /* ---------- Guardado ---------- */
 /* =====================================================================
@@ -3242,7 +3242,7 @@ const respRev = (x)=> x.tipo === "seleccion" ? (x.L[x.it.correcta] || "?").toUpp
 function fallasForma(x){
   const it = x.it, vac = (t)=> !String(t||"").trim();
   if(x.tipo === "seleccion"){ const o = (it.opciones||[]).map(planoTxt); if(o.length < 2) return "Tiene menos de dos alternativas."; if(!(it.correcta >= 0 && it.correcta < o.length)) return "La pauta marca una alternativa que no existe."; if((it.opciones||[]).some(vac)) return "Tiene una alternativa vacía."; if(new Set((it.opciones||[]).map(t=> String(t).trim().toLowerCase())).size < o.length) return "Tiene dos alternativas iguales."; }
-  if(x.tipo === "completar"){ if(vac(it.respuesta)) return "No tiene respuesta en la pauta."; if(!/_{2,}|\.{4,}|…/.test(it.texto)) return "No tiene espacio para completar."; const b = (x.s.banco||[]).map(planoTxt); if(b.length && !b.includes(planoTxt(it.respuesta))) return "La respuesta no está en el banco de palabras."; }
+  if(x.tipo === "completar"){ if(vac(it.respuesta)) return "No tiene respuesta en la pauta."; if(!/_{2,}|\.{4,}|…/.test(it.texto)) return "No tiene espacio para completar."; if(faltanBanco(x.s, it).length) return "La respuesta no está en el banco de palabras."; }
   return "";
 }
 async function revisarFicha(f){
@@ -3276,12 +3276,13 @@ async function lanzarRevision(){
 function pintarRevision(){
   const z = $("#revZona"), f = st.ficha; if(!z) return; const X = f ? itemsRev(f) : []; if(!X.length || st.tab === "ticket"){ z.innerHTML = ""; return; }
   const r = revVigente(f), pend = r ? r.difs.filter(d=> !d.ok) : [];
-  if(!r){ const F = X.map(x=>({x, m:fallasForma(x)})).filter(q=> q.m);
-    z.innerHTML = F.length ? `<div class="rev mal"><b>Hay ${F.length === 1 ? "una pregunta" : F.length + " preguntas"} con error</b>${F.slice(0, 5).map(q=>`<p>${esc(nomRev(f, q.x))}: ${esc(q.m)}</p>`).join("")}</div>` : ""; return; }
+  if(!r){ const F = document.body.classList.contains("editando") ? [] : agruparFallas(erroresForma(f));
+    z.innerHTML = F.length ? `<div class="rev mal"><b>Hay ${F.length === 1 ? "una pregunta" : F.length + " preguntas"} con error</b>${F.map((x, k)=> itemFixHTML(f, x, k, "rev")).join("")}${F.length > 1 && !f.filaDe ? `<button type="button" class="btn pri full" data-ft data-fz="rev">${ico("sparkles")} Arreglar todas</button>` : ""}</div>` : ""; activarFix(z, "rev", F); return; }
   if(!pend.length){ z.innerHTML = ""; return; }
-  z.innerHTML = `<div class="rev mal"><b>${pend.length === 1 ? "Mira esta pregunta" : `Mira estas ${pend.length} preguntas`} antes de imprimir</b>${pend.map(d=>{ const s = f.data.niveles[d.ni].secciones[d.si], it = s.items[d.i], x = X.find(q=> q.ni === d.ni && q.si === d.si && q.i === d.i), k = r.difs.indexOf(d), op = (l)=> x.tipo === "seleccion" ? `${l}) ${(it.opciones||[])["ABCDEFGH".indexOf(l)] || ""}` : l === "V" ? "Verdadero" : l === "F" ? "Falso" : l;
+  const G = pend.map(d=>{ const s = f.data.niveles[d.ni].secciones[d.si], x = X.find(q=> q.ni === d.ni && q.si === d.si && q.i === d.i); return {k:refI(d), rev:true, ni:d.ni, si:d.si, i:d.i, donde:nomRev(f, x), t:enunciado(s.items[d.i]), m:[d.forma, d.prob, d.otra ? `La pauta dice ${d.mia}, pero al resolverla la respuesta fue ${d.otra}.${d.por ? " " + d.por : ""}` : ""].filter(Boolean), a:[]}; });
+  z.innerHTML = `<div class="rev mal"><b>${pend.length === 1 ? "Mira esta pregunta" : `Mira estas ${pend.length} preguntas`} antes de imprimir</b>${pend.map((d, gi)=>{ const s = f.data.niveles[d.ni].secciones[d.si], it = s.items[d.i], x = X.find(q=> q.ni === d.ni && q.si === d.si && q.i === d.i), k = r.difs.indexOf(d), op = (l)=> x.tipo === "seleccion" ? `${l}) ${(it.opciones||[])["ABCDEFGH".indexOf(l)] || ""}` : l === "V" ? "Verdadero" : l === "F" ? "Falso" : l;
     return `<div class="rev-it"><small>${esc(nomRev(f, x))}</small><p><b>${esc(it.pregunta || it.afirmacion || it.texto)}</b></p>${d.otra ? `<p>La pauta dice: <b>${esc(op(d.mia))}</b></p><p>La revisión respondió: <b>${esc(op(d.otra))}</b></p>` : ""}${d.por && d.otra ? `<p>${esc(d.por)}</p>` : ""}${d.prob || d.forma ? `<p>${esc([d.forma, d.prob].filter(Boolean).join(" "))}</p>` : ""}
-      <div class="fila2">${d.otra && (x.tipo !== "seleccion" || d.k >= 0) ? `<button type="button" class="btn pri" data-rv="${k}" data-q="usar">Cambiar la pauta</button>` : `<button type="button" class="btn pri" data-rv="${k}" data-q="editar">Editar la ficha</button>`}<button type="button" class="btn sec" data-rv="${k}" data-q="dejar">Está bien así</button></div></div>`; }).join("")}</div>`;
+      <div class="fila2">${d.otra && (x.tipo !== "seleccion" || d.k >= 0) ? `<button type="button" class="btn sec" data-rv="${k}" data-q="usar">Cambiar la pauta</button>` : `<button type="button" class="btn sec" data-rv="${k}" data-q="editar">Editar la ficha</button>`}<button type="button" class="btn sec" data-rv="${k}" data-q="dejar">Está bien así</button></div>${motivoFix(G[gi])}${botFix(f, G[gi], gi, "rev")}</div>`; }).join("")}${pend.length > 1 && !f.filaDe ? `<button type="button" class="btn pri full" data-ft data-fz="rev">${ico("sparkles")} Arreglar todas con IA</button>` : ""}</div>`; activarFix(z, "rev", G);
   $$("#revZona [data-rv]").forEach(b=> b.onclick = ()=>{ const d = r.difs[+b.dataset.rv], s = f.data.niveles[d.ni].secciones[d.si], it = s.items[d.i];
     if(b.dataset.q === "editar"){ $("#btnEditar").click(); return; }
     if(b.dataset.q === "usar"){ if(s.tipo === "seleccion") it.correcta = d.k; else if(s.tipo === "vf") it.respuesta = d.otra === "V"; else { const v = it.respuesta; it.respuesta = d.otra; const B = s.banco || [], p = B.findIndex(w=> planoTxt(w) === planoTxt(v)); if(B.length && !B.some(w=> planoTxt(w) === planoTxt(d.otra))){ if(p >= 0) B[p] = d.otra; else B.push(d.otra); } } }
@@ -3416,7 +3417,7 @@ $("#btnAplicar").onclick = async ()=>{
   cerrarVentanas();
   if(ajustes.clave){
     const rc = relojCarga("Aplicando cambios…", 1);
-    try{ recibir((await pedirIA([prompt], null, {tipo:"cambios", fichaId:f.id, pedido}))[0]); }catch(e){ toast(e.message, 4500); }
+    try{ recibir((await pedirIA([prompt], null, {tipo:"cambios", fichaId:f.id, pedido}))[0]); }catch(e){ avisoHoja(f, false, textoError(e) + " La hoja sigue como estaba."); toast(e.message, 4500); }
     finally{ rc.fin(); }
   } else abrirManual(prompt, false, "Cambios con Claude o ChatGPT", recibir);
 };
@@ -3425,7 +3426,7 @@ $("#btnAplicar").onclick = async ()=>{
 function aplicarCambios(f, txt, pedido){
   const a = f.data, n = normalizar(extraerJSON(txt), a.niveles.map(x=> x.nivel)), quita = /quit|elimin|borr|saca|sin |solo|sólo|únic/i.test(pedido || "");
   if(!quita) n.niveles.forEach(nv=>{ const o = a.niveles.find(x=> x.nivel === nv.nivel), s = o && o.secciones.find(x=> x.fig && x.fig.dib === "foto"); if(s && !nv.secciones.some(x=> x.fig && x.fig.dib === "foto")) nv.secciones.unshift(s); }); // la imagen del profesor no se pierde
-  recordarAntes(f);
+  recordarAntes(f); const era = JSON.parse(JSON.stringify(a));
   if(n.titulo === "Ficha de trabajo") n.titulo = a.titulo; if(!n.objetivo.trim()) n.objetivo = a.objetivo; if(!n.oa.trim()) n.oa = a.oa;
   const cods = (x)=> Array.from(String(x||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> m[1]).sort().join();
   if(cods(n.oa) === cods(a.oa)) ["oaTxt","ejes"].forEach(k=>{ if(a[k]) n[k] = a[k]; });
@@ -3433,8 +3434,8 @@ function aplicarCambios(f, txt, pedido){
   if(!n.ticket && a.ticket && !(quita && /ticket/i.test(pedido))) n.ticket = a.ticket;
   if(!(quita && /versi|nivel|refuerzo|ampliaci|esperado/i.test(pedido))) a.niveles.forEach(v=>{ if(!n.niveles.some(x=> x.nivel === v.nivel && x.secciones.length)){ n.niveles = n.niveles.filter(x=> x.nivel !== v.nivel).concat(v); } });
   n.niveles.sort((x, y)=> NIVELES.findIndex(q=> q.id === x.nivel) - NIVELES.findIndex(q=> q.id === y.nivel));
-  f.data = n; guardarFicha(); if((st.tab === "ticket" && !n.ticket) || (typeof st.tab === "number" && st.tab >= n.niveles.length)) st.tab = 0;
-  completarOA(f); toast("Cambios aplicados ✓");
+  f.data = n; arreglarSolo(f); guardarFicha(); if((st.tab === "ticket" && !n.ticket) || (typeof st.tab === "number" && st.tab >= n.niveles.length)) st.tab = 0;
+  completarOA(f); const dif = difHoja(era, f.data); avisoHoja(f, !!dif, dif || "La IA devolvió la hoja igual que antes. Pídelo con más detalle: qué pregunta y qué quieres cambiar."); toast(dif ? "Cambios aplicados ✓" : "La hoja quedó igual");
 }
 
 /* ---------- Deshacer ---------- */
@@ -3442,7 +3443,7 @@ const ANTES = {id:"", L:[]};
 function recordarAntes(f){ if(ANTES.id !== f.id){ ANTES.id = f.id; ANTES.L = []; } ANTES.L.push(JSON.stringify(f.data)); if(ANTES.L.length > 15) ANTES.L.shift(); }
 function pintarDeshacer(){ const z = $("#deshZona"), f = st.ficha; if(!z) return; const hay = f && ANTES.id === f.id && ANTES.L.length;
   z.innerHTML = hay ? `<div class="desh"><span>Cambio guardado</span><button type="button" class="btn sec" id="btnDeshacer">${ico("rotate-ccw")} Deshacer</button></div>` : "";
-  if(hay) $("#btnDeshacer").onclick = ()=>{ f.data = JSON.parse(ANTES.L.pop()); if(typeof st.tab === "number" && st.tab >= f.data.niveles.length) st.tab = 0; if(st.tab === "ticket" && !f.data.ticket) st.tab = 0; guardarFicha(); pintarHoja(); toast("Quedó como estaba antes"); };
+  if(hay) $("#btnDeshacer").onclick = ()=>{ f.data = JSON.parse(ANTES.L.pop()); FIX.ok = []; FIX.av = null; FIX.no = {}; if(typeof st.tab === "number" && st.tab >= f.data.niveles.length) st.tab = 0; if(st.tab === "ticket" && !f.data.ticket) st.tab = 0; guardarFicha(); pintarHoja(); toast("Quedó como estaba antes"); };
 }
 
 /* ---------- Cambiar una sola parte ----------
@@ -3491,14 +3492,15 @@ function aplicarParte(f, o, txt){
     if(!L.some(x=> x.puntaje)) delete n.puntaje; else if(!n.puntaje && n.tipo !== "texto") n.puntaje = (n[campoParte(n)]||[1]).length; L.splice(en, 0, n); o.va = en; }
   else { recordarAntes(f); const m = [["Inicio", ES_INI], ["Desarrollo", ES_DES], ["Cierre", ES_CIE]].find(x=> x[1].test(s.titulo)); if(!n.titulo) n.titulo = s.tipo === n.tipo ? s.titulo : ""; if(m && !m[1].test(n.titulo)) n.titulo = m[0] + ": " + (n.titulo || tituloPorTipo(n.tipo));
     const c = campoParte(n); if(!s.puntaje) delete n.puntaje; else n.puntaje = c && k ? pts(n[c].length) : s.puntaje; L[o.si] = n; }
-  guardarFicha(); toast(o.ac === "mas" ? "Ejercicios agregados ✓" : o.ac === "agregar" ? "Parte agregada ✓" : "Parte cambiada ✓");
+  arreglarSolo(f); guardarFicha(); { const dif = difHoja({niveles:JSON.parse(ANTES.L[ANTES.L.length - 1]).niveles}, {niveles:f.data.niveles}); avisoHoja(f, !!dif, dif || "La IA devolvió esa parte igual que antes. Escribe qué quieres cambiar en «Pídelo con tus palabras»."); if(!dif) return; }
+  toast(o.ac === "mas" ? "Ejercicios agregados ✓" : o.ac === "agregar" ? "Parte agregada ✓" : "Parte cambiada ✓");
 }
 async function pedirParte(o){
   const f = st.ficha; if(!f) return; o.h = huellaParte(f.data.niveles[o.ni].secciones[o.si]);
   const prompt = promptParte(f, o), listo = (txt)=>{ aplicarParte(f, o, txt); pintarHoja(); mostrarParte(o.va ?? o.si); }; cerrarVentanas();
   if(!ajustes.clave){ abrirManual(prompt, false, "Cambiar esta parte con Claude o ChatGPT", listo); return; }
   const rc = relojCarga(o.ac === "agregar" ? "Creando la parte nueva…" : "Cambiando esta parte…", 1);
-  try{ listo((await pedirIA([prompt], null, {tipo:"parte", fichaId:f.id, parte:o}))[0]); }catch(e){ toast(e.message, 4500); } finally{ rc.fin(); }
+  try{ listo((await pedirIA([prompt], null, {tipo:"parte", fichaId:f.id, parte:o}))[0]); }catch(e){ avisoHoja(f, false, textoError(e) + " La hoja sigue como estaba."); toast(e.message, 4500); } finally{ rc.fin(); }
 }
 const mostrarParte = (si)=> setTimeout(()=>{ const e = $(`#escala .sec[data-si="${si}"]`); if(e) e.scrollIntoView({block:"center", behavior:"smooth"}); }, 60);
 function abrirPartes(si){
@@ -9799,24 +9801,25 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.53.0"></script>
-<script src="clases.js?v=3.53.0"></script>
-<script src="escenas.js?v=3.53.0"></script>
-<script src="pauta.js?v=3.53.0"></script>
-<script src="fotos.js?v=3.53.0"></script>
-<script src="lecturas.js?v=3.53.0"></script>
-<script src="actos.js?v=3.53.0"></script>
-<script src="aula.js?v=3.53.0"></script>
-<script src="ejemplos.js?v=3.53.0"></script>
-<script src="mantener.js?v=3.53.0"></script>
-<script src="accesible.js?v=3.53.0"></script>
-<script src="sinimagen.js?v=3.53.0"></script>
-<script src="banco.js?v=3.53.0"></script>
-<script src="variedad.js?v=3.53.0"></script>
-<script src="anual.js?v=3.53.0"></script>
-<script src="tarjetas.js?v=3.53.0"></script>
-<script src="registro.js?v=3.53.0"></script>
-<script src="formativa.js?v=3.53.0"></script>
-<script src="ayuda.js?v=3.53.0"></script>
+<script src="laminas.js?v=3.54.0"></script>
+<script src="clases.js?v=3.54.0"></script>
+<script src="escenas.js?v=3.54.0"></script>
+<script src="pauta.js?v=3.54.0"></script>
+<script src="fotos.js?v=3.54.0"></script>
+<script src="lecturas.js?v=3.54.0"></script>
+<script src="actos.js?v=3.54.0"></script>
+<script src="aula.js?v=3.54.0"></script>
+<script src="ejemplos.js?v=3.54.0"></script>
+<script src="mantener.js?v=3.54.0"></script>
+<script src="accesible.js?v=3.54.0"></script>
+<script src="arreglos.js?v=3.54.0"></script>
+<script src="sinimagen.js?v=3.54.0"></script>
+<script src="banco.js?v=3.54.0"></script>
+<script src="variedad.js?v=3.54.0"></script>
+<script src="anual.js?v=3.54.0"></script>
+<script src="tarjetas.js?v=3.54.0"></script>
+<script src="registro.js?v=3.54.0"></script>
+<script src="formativa.js?v=3.54.0"></script>
+<script src="ayuda.js?v=3.54.0"></script>
 </body>
 </html>

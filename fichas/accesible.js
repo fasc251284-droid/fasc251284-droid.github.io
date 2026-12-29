@@ -22,9 +22,9 @@ const TIT_FORMAS = "Otras formas de demostrar lo mismo";
 const TOPE_ORACION = {1:18, 2:20, 3:26, 4:28, 5:33, 6:35, 7:40, 8:42};
 function barrerasDe(f){
   const out = [], tope = TOPE_ORACION[nivelDeCurso(f.cfg.curso)] || 42;
-  f.data.niveles.forEach(nv=>{
+  f.data.niveles.forEach((nv, ni)=>{
     nv.secciones.forEach((s, si)=>{ if(!["seleccion","vf","completar","abierta"].includes(s.tipo)) return; const o = inicioNum(f, nv, si);
-      s.items.forEach((it, i)=>{ const crudo = String(enunciado(it) || ""), t = crudo.replace(/\*\*/g, "").replace(/_{2,}/g, "…"), donde = nomRev(f, {nivel:nv.nivel, s, num:o + i + 1}), pon = (m, a)=> out.push({donde, t, m, a});
+      s.items.forEach((it, i)=>{ const crudo = String(enunciado(it) || ""), t = crudo.replace(/\*\*/g, "").replace(/_{2,}/g, "…"), donde = nomRev(f, {nivel:nv.nivel, s, num:o + i + 1}), pon = (m, a)=> out.push({ni, si, i, donde, t, m, a});
         const larga = Math.max(0, ...t.split(/(?<=[.?!:;])\s+|\n+/).map(x=> x.split(/\s+/).filter(w=> /[\p{L}\d]/u.test(w)).length));
         if(larga > tope) pon(`Tiene una oración de ${larga} palabras. Para ${f.cfg.curso} conviene dividirla.`, "divide el enunciado en oraciones más cortas");
         const doble = /\bno\b[^.?!]*\b(incorrect[oa]s?|fals[oa]s?|ningun[oa]?|ningún|nunca|jamás)\b/i.test(t);
@@ -40,9 +40,9 @@ function barrerasDe(f){
   return out; }
 const selloAcc = (L)=> L.map(x=> x.donde + x.t + x.m).join("|");
 function pintarAcc(){
-  const z = $("#accZona"), f = st.ficha; if(!z) return; const L = f && typeof st.tab === "number" ? barrerasDe(f) : [];
+  const z = $("#accZona"), f = st.ficha; if(!z) return; const L = f && !f.filaDe && typeof st.tab === "number" && !document.body.classList.contains("editando") ? barrerasDe(f) : [];
   if(!L.length || f.accOk === selloAcc(L)){ z.innerHTML = ""; return; }
-  z.innerHTML = `<details class="rev mal acc"><summary>${L.length === 1 ? "Un detalle" : L.length + " detalles"} para que se entienda mejor</summary>${L.slice(0, 8).map(x=>`<div class="rev-it"><small>${esc(x.donde)}</small><p><b>${esc(x.t)}</b></p><p>${esc(x.m)}</p></div>`).join("")}${L.length > 8 ? `<p>Y ${L.length - 8} más.</p>` : ""}<div class="fila2" style="margin-top:12px"><button type="button" class="btn sec" id="accNo">Dejar así</button><button type="button" class="btn pri" id="accSi">Arreglar con IA</button></div></details>`;
+  const ya = new Set(revVigente(f) ? f.rev.difs.filter(d=> !d.ok).map(refI) : agruparFallas(erroresForma(f)).map(x=> x.k)), G = agruparFallas(L).filter(x=> !ya.has(x.k)); if(!G.length){ z.innerHTML = ""; return; } const ab = z.querySelector("details[open]") || G.some(motivoFix);
+  z.innerHTML = `<details class="rev mal acc" ${ab ? "open" : ""}><summary>${G.length === 1 ? "Una pregunta puede" : G.length + " preguntas pueden"} quedar más clara${G.length === 1 ? "" : "s"}</summary>${G.map((x, k)=> itemFixHTML(f, x, k, "acc")).join("")}<div class="${G.length > 1 ? "fila2" : ""}" style="margin-top:12px"><button type="button" class="btn sec full" id="accNo">Dejar así</button>${G.length > 1 ? `<button type="button" class="btn pri full" data-ft data-fz="acc">Arreglar todas</button>` : ""}</div></details>`; activarFix(z, "acc", G);
   $("#accNo").onclick = ()=>{ f.accOk = selloAcc(L); guardarFicha(); pintarAcc(); };
-  $("#accSi").onclick = ()=>{ $("#txtCambios").value = "Mejora solo estas partes, sin cambiar lo que evalúan ni su dificultad, y con la respuesta correcta bien marcada: " + L.map(x=> x.ind ? `el indicador «${x.t}» no tiene pregunta: ${x.a}` : `${x.donde} («${x.t.slice(0, 90)}»): ${x.a}`).join("; ") + "."; $("#btnAplicar").click(); };
 }
