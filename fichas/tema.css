@@ -479,3 +479,8 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 .notas-v{position:fixed; inset:0; z-index:88; display:none; flex-direction:column; background:#123b5c; padding-bottom:env(safe-area-inset-bottom)} .notas-v.on{display:flex} html.con-notas,html.con-notas body{overflow:hidden}
 .nv-top{flex:0 0 auto; display:grid; grid-template-columns:104px minmax(0,1fr) 104px; align-items:center; padding:calc(env(safe-area-inset-top) + 4px) 8px 4px; color:#fff} .nv-top button{display:flex; align-items:center; gap:4px; min-height:44px; border:0; background:transparent; color:#fff; font-weight:700; font-size:16px; text-align:left} .nv-top b{text-align:center; font-size:16px; font-weight:600}
 .nv-c{flex:1; min-height:0; position:relative; background:#eaf1f6} .nv-c p{position:absolute; inset:40% 0 auto; text-align:center; color:#4b6273; margin:0} .nv-c iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+
+/* Pauta del profesor */
+.pau-m{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; align-items:end}
+.pau-l{margin:0 0 6px; padding-left:20px; font-size:14.5px; line-height:1.42} .pau-l li{margin:0 0 4px}
+.tra-i .pau-t{margin:8px 0 3px; font-weight:800; font-size:13.5px; color:var(--marino)} .tra-i .pau-x{margin:0 0 6px; font-size:14.5px; line-height:1.42}
