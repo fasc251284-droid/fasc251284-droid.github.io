@@ -184,7 +184,7 @@ const llanoE = (t)=> " " + sinT(t).replace(/[^a-z0-9]+/g, " ").trim() + " ";
 /* Palabras de cada escena, sin tildes, y su asignatura */
 const ESC_P = Object.entries(ESCENAS).map(([k, v])=> ({k, P:v[1].split(",").map(p=> llanoE(p)), as:v[2]}));
 /* Escena cuyo tema aparece nombrado en la lámina. El título pesa más; un tema de varias palabras, más que una sola */
-function escenaDe(tit, txt, asig, usadas){ const A = llanoE(tit), B = llanoE(txt), a = escAsig(asig); let m = null; ESC_P.forEach(({k, P, as})=>{ if((usadas && usadas.has(k)) || (a && !as.includes(a))) return; let n = 0; P.forEach(p=>{ const w = p.trim().split(" ").length; if(A.includes(p)) n += 3 * w; else if(B.includes(p)) n += 1.5 * w; }); if(n && (!m || n > m.n)) m = {k, n}; }); return m && m.n >= 1.5 ? m.k : ""; }
+function escenaDe(tit, txt, asig, usadas){ const A = llanoE(tit), B = llanoE(txt), a = escAsig(asig); let m = null; ESC_P.forEach(({k, P, as})=>{ if((usadas && usadas.has(k)) || (a && !as.includes(a))) return; let n = 0, d = 1e6; /* si empatan, la que se nombra primero */ P.forEach(p=>{ const w = p.trim().split(" ").length; if(A.includes(p)){ n += 3 * w; d = Math.min(d, A.indexOf(p)); } else if(B.includes(p)) n += 1.5 * w; }); if(n && (!m || n > m.n || (n === m.n && d < m.d))) m = {k, n, d}; }); return m && m.n >= 1.5 ? m.k : ""; }
 const ESC_K = (l)=> !["tarjetas","vf","clasifica","ordena"].includes(l.k);
 /* Movimientos que tienen su propia escena */
 const ESC_MOV = {correr:"carrera", cuerda:"cuerda", pelota:"futbol", lanzar:"pase", aro:"basquetbol", equilibrio:"viga", estirar:"elongacion", saltar:"salto", sentadilla:"sentadilla", estocada:"estocada", botar:"botar", arquero:"arquero", trepar:"trepar", tenis:"tenis", rueda:"rueda", respirar:"respirar", nadar:"nadar", twist:"baile", robot:"baile"};
@@ -219,3 +219,48 @@ Láminas:
 ${L.map(z=> `${z.i}: ${z.l.k}. ${textoLam(z.l)}${(z.l.eno || []).length ? ` (no uses: ${z.l.eno.join(", ")})` : ""}`).join("\n")}
 Reglas: sé estricto. Si un estudiante preguntaría qué tiene que ver la ilustración con la lámina, deja "" . Sin repetir claves${no.size ? ` y sin usar: ${[...no].join(", ")}` : ""}. En una pregunta, que no muestre la respuesta.
 Responde SOLO con JSON: {"escenas":[{"i":0,"clave":"etapas"}]}`, null, {json:true}), espera(40000).then(()=>{ throw 0; })])), R = {}; (Array.isArray(r) ? r : r.escenas || []).forEach(x=>{ const l = P.laminas[+x.i]; if(l && !(l.eno || []).includes(String(x.clave))) R[+x.i] = String(x.clave || ""); }); return R; }catch(e){ return null; } }
+
+/* =====================================================================
+   Pruebas: las mismas ilustraciones acompañan a las preguntas, sin revelar la respuesta ni repetirse
+   ===================================================================== */
+const CAT_ESC_EV = (asig)=> `Ilustraciones de la app (son las únicas imágenes de este tipo; no pidas fotos). Se piden por su clave:
+{"dib":"fotografia","esc":"clave","t":"título opcional"} (una ilustración)
+{"dib":"galeria","t":"título opcional","i":[{"esc":"clave1","n":"A"},{"esc":"clave2","n":"B"}]} (2 a 4 ilustraciones para comparar)
+En "noticia", "infografia", "afiche" y "receta" puedes agregar "foto":{"esc":"clave"} si una muestra justo eso.
+Claves (clave=lo que se ve): ${catEsc(asig)}.
+Úsalas para que el estudiante entienda mejor la situación o la actividad por la que se pregunta: la ilustración es el ejemplo concreto de lo que dice la pregunta. Solo si calza justo; si ninguna calza, la pregunta va sin ilustración. Sin repetir clave en toda la prueba. La ilustración no muestra la respuesta correcta ni destaca una alternativa. Pregunta solo por lo que dice la descripción de la clave, no por cantidades, colores ni detalles que no aparecen ahí.${/Matem/.test(asig || "") ? " En Matemática van primero las figuras y los gráficos con los datos del ejercicio; la ilustración solo acompaña un problema cuyos datos no la contradicen." : ""}`;
+const VACIAS_E = new Set("para como cada esta este estos estas desde hasta entre sobre porque cuando donde todos todas algunos mucho mucha muchos menos antes despues durante puede pueden tiene tienen hacer hace siempre nunca solo misma mismo otra otro otros junto mejor mayor menor correcta alternativa".split(" "));
+const raizE = (t)=> [...new Set(llanoE(t).trim().split(" ").filter(x=> x.length > 3 && !VACIAS_E.has(x)).map(x=> x.slice(0, 5)))];
+/* ¿La ilustración deja ver una alternativa? Se compara lo que muestra con las palabras de las opciones que no estén ya en la pregunta */
+function delataEsc(k, it){ const e = enunciado(it) || "", E = new Set(raizE(e)), V = new Set(raizE(ESCENAS[k][0])), ops = Array.isArray(it.opciones) ? it.opciones.map(String) : []; if(/\b(cuant[oa]s?|que letra|como se llama|nombre de|que muestra)\b/.test(llanoE(e))) return true; return ops.some(o=> raizE(o).some(w=> V.has(w) && !E.has(w))); }
+const sueltaE = (it)=> it && typeof it === "object" && !it.fig && !it.figOps && it.r == null && !/\b(?:texto|observa|segun (?:el|la)|imagen|grafico|tabla|figura|fragmento|lectura)\b/.test(llanoE(enunciado(it) || ""));
+/* Aunque la elija la IA, la pregunta tiene que nombrar algo que la ilustración muestra */
+const calzaEsc = (k, t)=>{ const V = new Set(raizE(ESCENAS[k][0] + " " + ESCENAS[k][1].replace(/,/g, " "))); return raizE(t).some(w=> V.has(w)); };
+/* Lugares donde cabe una ilustración: preguntas de selección y de desarrollo que no dependen de un texto */
+function lugaresEsc(d){ const L = []; (d.niveles || []).forEach((nv, n)=> nv.secciones.forEach((s, i)=>{ const pre = nv.secciones[i - 1]; if((pre && pre.tipo === "texto") || !["seleccion", "abierta"].includes(s.tipo)) return; (s.items || []).forEach(it=>{ if(sueltaE(it)) L.push({n, s, it, t:enunciado(it)}); }); })); return L; }
+const usadasEsc = (nv)=> new Set(nv.secciones.flatMap(s=> [s.fig].concat((s.items || []).map(i=> i && i.fig))).flatMap(f=> f ? SIMAT.fotosDe(f) : []).map(x=> x.esc).filter(Boolean));
+const FIG_ESC = (k)=> ({dib:"fotografia", esc:k, es:ESCENAS[k][0], q:ESCENAS[k][0]});
+/* Sin IA solo entra la que calza con claridad: la pregunta nombra uno de los temas principales de la ilustración (los primeros de su lista, o uno de varias palabras).
+   En Lenguaje e Inglés no, porque ahí una palabra suelta suele ser vocabulario o parte de una cita */
+const claraE = (l, asig, us)=>{ if(escAsig(asig) === "L" || / (?:con|a) que [a-z]+ (?:se relaciona|corresponde)|que concepto|quien /.test(llanoE(l.t))) return ""; /* no nombra su tema: la ilustración podría confundir o dar una pista falsa */ const k = escenaDe(l.t, "", asig, us); if(!k) return ""; const t = llanoE(l.t), V = new Set(raizE(ESCENAS[k][0])); return !["santiago", "campo", "clase", "datos", "medir"].includes(k) && ESCENAS[k][1].split(",").some((p, i)=> t.includes(llanoE(p)) && (p.includes(" ") || (i < 3 && raizE(p).some(w=> V.has(w))))) ? k : ""; };
+/* Imágenes que ya pidió la prueba: pasan a la ilustración de la app. La que no tiene, se quita */
+function resuelveEsc(d, cfg, quita=true){ const no = new Set(); let n = 0; (d.niveles || []).forEach(nv=>{ const us = usadasEsc(nv); nv.secciones.forEach(s=> [s].concat(s.items || []).forEach(o=>{ const f = o && o.fig; if(!f) return;
+    if(["escena", "cadena", "ciclo"].includes(f.dib) && Array.isArray(f.i)) f.i.forEach(x=>{ if(Array.isArray(x) && x[2] && /^b-/.test(String(x[0])) && !(x[2].f && x[2].f.id)) x.length = 2; });
+    SIMAT.fotosDe(f).forEach(x=>{ if(x.f && x.f.id) return; if(hayEsc(x.esc)) return; const k = escenaDe(x.es || "", x.n || "", cfg.asig, us); if(k && !(o.pregunta && delataEsc(k, o))){ us.add(k); x.esc = k; delete x.f; delete x.nf; n++; } else if(quita && !x.f) no.add(x); }); })); });
+  if(no.size) quitarSinFoto({data:d}, no); return n; }
+async function escenasPrueba(d, cfg, o={}){ if(!esEval(cfg.plantilla)) return 0; let n = 0; try{ n = resuelveEsc(d, cfg, !o.vieja); const L = lugaresEsc(d); if(!L.length) return n; let R = null;
+    if(ajustes.clave && navigator.onLine && !o.sinIA) try{ const r = extraerJSON(await Promise.race([llamarGemini(`Eres editor de pruebas escolares en Chile (${cfg.asig}, ${cfg.curso}). Elige qué ilustración acompaña a cada pregunta para que el estudiante entienda mejor la situación o la actividad. Solo sirven estas (clave=lo que se ve):
+${catEsc(cfg.asig)}
+Preguntas:
+${L.map((l, i)=> `${i}: ${String(l.t).slice(0, 420)}${l.it && Array.isArray(l.it.opciones) ? ` Alternativas: ${l.it.opciones.map((x, j)=> x + (j === l.it.correcta ? " (correcta)" : "")).join(" / ").slice(0, 320)}` : ""}`).join("\n")}
+Reglas: la ilustración muestra justo la situación, el lugar, el objeto o la acción que nombra la pregunta. Deja "" si solo es del tema en general, si contradice algún dato, si muestra o sugiere la respuesta correcta, o si un estudiante preguntaría qué tiene que ver. Sin repetir claves. Muchas preguntas pueden quedar en "".
+Responde SOLO con JSON: {"escenas":[{"i":0,"clave":"pase"}]}`, null, {json:true}), espera(45000).then(()=>{ throw 0; })])); R = {}; (Array.isArray(r) ? r : r.escenas || []).forEach(x=>{ R[+x.i] = String(x.clave || "").replace(/^e-/, ""); }); }catch(e){ R = null; }
+    (d.niveles || []).forEach((nv, q)=>{ const us = usadasEsc(nv), mio = L.map((l, i)=> ({l, i})).filter(z=> z.l.n === q), tope = Math.min(8, Math.max(2, Math.ceil(nv.secciones.reduce((a, s)=> a + (s.items || []).length, 0) * .4))); let p = 0; const tocadas = new Set();
+      mio.forEach(({l, i})=>{ if(p >= tope) return; const k = R ? R[i] : claraE(l, cfg.asig, us); if(!k || !hayEsc(k) || us.has(k) || !catEscTiene(k, cfg.asig) || !calzaEsc(k, l.t) || delataEsc(k, l.it)) return; us.add(k); p++; n++;
+        l.it.fig = FIG_ESC(k); if(l.s.tipo === "seleccion") tocadas.add(l.s); });
+      if(!o.vieja) tocadas.forEach(s=>{ s.items = alternar(s.items); }); /* en una prueba ya hecha no cambia el orden de las preguntas */ }); }catch(e){} return n; }
+const catEscTiene = (k, asig)=>{ const a = escAsig(asig); return !a || ESCENAS[k][2].includes(a) || (a !== "X" && ESCENAS[k][2].includes("O")); };
+/* Pruebas hechas antes: se ofrece ponerles las ilustraciones */
+function pintarEscPrueba(z, f){ if(!esEval((f.cfg || {}).plantilla) || f.cfg.mant || f.escOk || f.filaDe) return; const d = JSON.parse(JSON.stringify(f.data)), a = resuelveEsc(d, f.cfg, false), us = d.niveles.map(usadasEsc), b = lugaresEsc(d).filter(l=>{ const k = claraE(l, f.cfg.asig, us[l.n]); if(!k || delataEsc(k, l.it)) return false; us[l.n].add(k); return true; }).length; if(!(a + b)) return;
+  z.innerHTML = `<div class="rev"><b>Esta prueba puede llevar ilustraciones de la app</b><p>Muestran la situación de la pregunta y no la respuesta. Las preguntas no cambian.</p><div class="fila2" style="margin-top:12px"><button type="button" class="btn sec" data-no>Dejar así</button><button type="button" class="btn pri" data-si>Ponerlas</button></div></div>`;
+  z.onclick = async (e)=>{ const b_ = e.target.closest("button"); if(!b_) return; if("si" in b_.dataset){ recordarAntes(f); cargando(true, "Eligiendo ilustraciones…", "Leyendo cada pregunta"); let n = 0; try{ n = await escenasPrueba(f.data, f.cfg, {vieja:1}); }finally{ cargando(false); } if(figSVG.k) figSVG.k.clear(); f.escOk = true; guardarFicha(); if(st.ficha === f) pintarHoja(); toast(n ? `${n === 1 ? "1 ilustración puesta" : n + " ilustraciones puestas"}. Revisa que calcen con las preguntas.` : "Ninguna ilustración calzaba bien con las preguntas.", 4500); } else { f.escOk = true; guardarFicha(); z.innerHTML = ""; } }; }

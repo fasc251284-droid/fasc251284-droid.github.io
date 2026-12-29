@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.43.0">
+<link rel="stylesheet" href="tema.css?v=3.44.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1556,14 +1556,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.43.0"></script>
-<script src="omr.js?v=3.43.0"></script>
-<script src="simcemat.js?v=3.43.0"></script>
-<script src="imagenes.js?v=3.43.0"></script>
-<script src="precisas.js?v=3.43.0"></script>
+<script src="caligrafia.js?v=3.44.0"></script>
+<script src="omr.js?v=3.44.0"></script>
+<script src="simcemat.js?v=3.44.0"></script>
+<script src="imagenes.js?v=3.44.0"></script>
+<script src="precisas.js?v=3.44.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.43.0";
+const VERSION_APP = "3.44.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1725,6 +1725,8 @@ const LET = "abcdefghijklmnop";
 /* Dibujos y gráficos de las preguntas (simcemat.js): se guardan sus datos y se dibujan al mostrar o descargar */
 const figSVG = (d)=>{ if(!d || !window.SIMAT) return null; const k = figSVG.k || (figSVG.k = new Map()), j = JSON.stringify(d); if(!k.has(j)){ if(k.size > 600) k.clear(); k.set(j, SIMAT.figura(d)); } return k.get(j); };
 const figHTML = (d, cl="")=>{ const g = figSVG(d); return g ? `<div class="fig-p ${cl}">${g.svg.replace("<svg ", `<svg role="img" aria-label="${esc(g.desc)}" `)}</div>` : ""; };
+/* Ilustración de la app con alternativas cortas: va al lado y no encima, para ocupar menos hoja */
+const figLado = (it)=> !!(it && it.fig && it.fig.esc && it.fig.dib === "fotografia" && !it.fig.t && !it.fig.x && !it.figOps && (it.opciones || []).length && it.opciones.every(o=> String(o).length < 95) && figSVG(it.fig));
 const figPDF = (d, mx, mg)=>{ const g = figSVG(d); if(!g) return null; const w = Math.min(mx, g.w*.8, 590*g.w/g.h); return {svg:g.svg, width:Math.round(w*10)/10, margin:mg || [16,4,0,4]}; };
 /* Dibujo angosto y alternativas cortas: van lado a lado y se ahorra papel */
 /* Ilustraciones y fotos que usan los dibujos de una ficha: se cargan antes de mostrar o descargar */
@@ -2313,20 +2315,20 @@ const CAT_CIE = `{"dib":"escena","t":"título opcional","i":[["","Cactus","cactu
 {"dib":"imanes","p":[["N","S","N","S"]],"n":["A"]} (polos de dos imanes, de izquierda a derecha) · {"dib":"luna","f":["nueva","creciente","llena","menguante"],"n":["1","2","3","4"]}`;
 const CAT_TIE = `{"dib":"tiempo","t":"título","h":[["1810","Primera Junta de Gobierno"],["1818","Batalla de Maipú"]]} (3 a 7 hechos en orden)`;
 const CON_GRAF = /Matem|Ciencias Nat|Historia|Física|Tecnolog/;
-const catFig = (asig, ev, cambio)=> /Matem/.test(asig||"") ? catGraf(asig) : `
-IMÁGENES: la app pone fotos reales o dibuja a color lo que pidas en "fig". Usa solo las formas de esta lista, con esos campos. Va en dos lugares:
+const catFig = (asig, ev, cambio)=> /Matem/.test(asig||"") ? catGraf(asig) + (ev ? CAT_ESC_EV(asig) + "\n" : "") : `
+IMÁGENES: la app pone ${ev ? "sus ilustraciones" : "fotos reales"} o dibuja a color lo que pidas en "fig". Usa solo las formas de esta lista, con esos campos. Va en dos lugares:
 1) En una sección "texto", como estímulo para las preguntas que siguen: {"tipo":"texto","titulo":"...","consigna":"Observa y lee...","fig":{...}}. Si lleva "fig" no escribas "contenido".
 2) En un ítem de "seleccion": {"pregunta":"...","fig":{...},"opciones":[...],"correcta":0}.
 ${REGLA_PREC}
 ${CAT_LAM(asig)}Textos con diseño (van solo en secciones "texto"):
 ${CAT_TXT}
-${/Ciencias Nat/.test(asig) ? "Láminas de Ciencias:\n" + CAT_CIE + "\n" + CAT_ILU(asig) : /Historia/.test(asig) ? "Línea de tiempo:\n" + CAT_TIE + "\n" : `Fotos con nombre: {"dib":"escena","t":"título opcional","i":[["","Balón de fútbol","soccer ball"],["","Balón de básquetbol","basketball ball"]]} (1 a 6)\n`}${CON_GRAF.test(asig) ? "Gráficos y tablas:\n" + CAT_GRAF + "\n" : ""}
-Fotos reales (la app las busca en bancos de imágenes y elige la que corresponde):
+${/Ciencias Nat/.test(asig) ? "Láminas de Ciencias:\n" + CAT_CIE + "\n" + CAT_ILU(asig) : /Historia/.test(asig) ? "Línea de tiempo:\n" + CAT_TIE + "\n" : ev ? "" : `Fotos con nombre: {"dib":"escena","t":"título opcional","i":[["","Balón de fútbol","soccer ball"],["","Balón de básquetbol","basketball ball"]]} (1 a 6)\n`}${CON_GRAF.test(asig) ? "Gráficos y tablas:\n" + CAT_GRAF + "\n" : ""}
+${ev ? CAT_ESC_EV(asig) : `Fotos reales (la app las busca en bancos de imágenes y elige la que corresponde):
 {"dib":"fotografia","q":"pudu deer","es":"pudú","t":"título opcional","x":"leyenda opcional"} (una foto; "q": 2 o 3 búsquedas en inglés separadas por |, de la más exacta a la más general, de 1 a 3 palabras cada una, ej: "pudu deer | small deer forest"; "es": en español, lo que debe verse)
 {"dib":"galeria","t":"título opcional","i":[{"q":"cactus desert","es":"cactus en el desierto","n":"A"},{"q":"water lily pond","es":"nenúfar en una laguna","n":"B"}]} (2 a 4 fotos para comparar o reconocer; "n": letra o nombre)
 En "noticia", "infografia", "afiche" y "receta" agrega siempre "foto":{"q":"...","es":"..."}.
 Orden para elegir: 1) la lámina exacta con partes señaladas, si existe para ese contenido; 2) foto cuando el tema existe de verdad y se puede fotografiar (animales, plantas, paisajes, lugares y patrimonio de Chile, objetos, alimentos, deportes, fenómenos naturales); 3) lámina de proceso o de experimento; 4) "escena" para reconocer o comparar 1 a 6 cosas concretas. En "escena", "cadena", "ciclo" y "trofica" el tercer dato de cada elemento es la foto que buscará la app: 1 a 3 palabras en inglés que nombren justo eso; el primero va vacío.
-No sabes qué foto exacta saldrá: pregunta por lo que cualquier buena foto de eso deja ver, no por cantidades, colores ni detalles del fondo. No pidas personas con nombre, marcas ni personajes.
+No sabes qué foto exacta saldrá: pregunta por lo que cualquier buena foto de eso deja ver, no por cantidades, colores ni detalles del fondo. No pidas personas con nombre, marcas ni personajes.`}
 CUÁNTAS: ${cambio ? "conserva las que ya hay y agrega o cambia solo las que pida el profesor." : /Lenguaje|Inglés/.test(asig) ? (ev ? "si hay dos o más textos, al menos la mitad son textos con diseño, de formas distintas entre sí (infografía, afiche, noticia, receta o historieta); los demás son cuentos, fábulas u otros textos corridos, sin imagen. Si hay un solo texto, elige la forma que mejor sirva al OA." : "si el OA trabaja textos no literarios, usa al menos un texto con diseño; si es literario, el texto corrido va sin imagen.") : /Ciencias Nat/.test(asig) ? (ev ? "al menos la mitad de las preguntas se responden mirando una imagen (lámina, experimento, gráfico, tabla o infografía), como en el SIMCE. Agrupa 2 a 4 preguntas por imagen cuando se pueda." : "incluye al menos una lámina o un experimento con preguntas sobre él.") : ev ? "al menos un tercio de las preguntas se responden mirando una imagen." : "úsalas cuando ayuden a entender; una bien elegida basta."}
 Preguntas que salen de la imagen: haz que el estudiante observe, compare, interprete e infiera (qué muestra, para qué sirve, qué relación hay entre la imagen y el texto, qué siente un personaje, qué pasaría si…). La respuesta sale de la imagen o de unirla con lo aprendido.
 Cuidados: los datos de la imagen son correctos; la imagen no entrega la respuesta (si preguntas el nombre de una parte, muestra una letra); el enunciado no repite lo que ya se ve y nombra bien la imagen ("Según el afiche…", "Observa el experimento…"); no describas colores ni detalles que tú no definiste. Prohibidos los emojis, en las imágenes y en los textos. La sección con la imagen va justo antes de sus preguntas, y la consigna no da números de pregunta (la app numera sola).
@@ -2896,7 +2898,7 @@ function seccionHTML(s, ni, si){
     }
     case "seleccion":
       s.items.forEach((it, i)=>{
-        h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div>${figHTML(it.fig)}${it.figOps ? "" : botFoto(it.fig, `${p}.items.${i}.fig`, true)}<div class="ops ${it.figOps ? "" : "una"} ${sim?"simce":""}">` +
+        h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="${figLado(it) && !document.body.classList.contains("editando") ? "con-esc" : ""}">${figHTML(it.fig)}${it.figOps ? "" : botFoto(it.fig, `${p}.items.${i}.fig`, true)}<div class="ops ${it.figOps ? "" : "una"} ${sim?"simce":""}">` +
           it.opciones.map((op,k)=>`<div class="op ${it.figOps ? "op-fig" : ""}"><span class="l">${(sim ? LETM : LET)[k]}</span>${it.figOps ? figHTML(it.figOps[k], "chica") : E(`${p}.items.${i}.opciones.${k}`, op)}</div>`).join("") + `</div></div></div>`;
       });
       break;
@@ -2922,7 +2924,7 @@ function seccionHTML(s, ni, si){
       break;
     }
     case "abierta":
-      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="lineas">${"<div></div>".repeat(it.lineas)}</div></div>`; });
+      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}${figHTML(it.fig)}${it.fig ? botFoto(it.fig, `${p}.items.${i}.fig`, false) : ""}<div class="lineas">${"<div></div>".repeat(it.lineas)}</div></div>`; });
       break;
     case "sopa": {
       const sp = generarSopa(s.palabras, st.ficha.data.niveles[ni].nivel, semillaDe(ni, si));
@@ -3329,7 +3331,7 @@ async function crearFicha(cfg, volver){
     const ref = cfg._ref; delete cfg._ref; const data = asegurarMomentos(normalizar(extraerJSON(txt), cfg.niveles), cfg); asegurarApoyo(data, cfg); // sin clave solo ordena
     if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
     completarPrueba(data, cfg);
-    await integrarMat(data, cfg); if(!cfg.mant){ await variarFormas(data, cfg); imagenPrecisa(data, cfg); } const avImg = await limpiarSinImagen(data, cfg);
+    await integrarMat(data, cfg); if(!cfg.mant){ await variarFormas(data, cfg); imagenPrecisa(data, cfg); await escenasPrueba(data, cfg); } const avImg = await limpiarSinImagen(data, cfg);
     const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref);
     st.ficha = f; guardarFicha(); abrirFicha(f); st.volverA = volver || "";
     toast(avImg ? "Ficha lista. " + avImg : "¡Ficha lista!", avImg ? 5500 : 2400);
@@ -3647,12 +3649,12 @@ async function crearPDF(partes){
     let h = 30 + (s.consigna ? lin(s.consigna, 105) : 0);
     switch(s.tipo){
       case "texto": if(s.fig && figSVG(s.fig)) h += figPDF(s.fig, 515).width * figSVG(s.fig).h / figSVG(s.fig).w + 12; if(!soloFig(s)) h += s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).reduce((a,x)=>a + lin(x) + 5, 16); break;
-      case "seleccion": s.items.forEach(it=>{ if(it.fig && figSVG(it.fig)) h += figSVG(it.fig).h*.8 + 8; if(it.figOps) h += it.figOps.reduce((a, x)=> a + (figSVG(x)||{h:0}).h*.4, 0); h += lin(it.pregunta) + it.opciones.length * 14 + 9; }); break;
+      case "seleccion": s.items.forEach(it=>{ if(figLado(it)){ h += lin(it.pregunta) + Math.max(130, it.opciones.length * 14) + 14; return; } if(it.fig && figSVG(it.fig)) h += figSVG(it.fig).h*.8 + 8; if(it.figOps) h += it.figOps.reduce((a, x)=> a + (figSVG(x)||{h:0}).h*.4, 0); h += lin(it.pregunta) + it.opciones.length * 14 + 9; }); break;
       case "vf": s.items.forEach(it=>{ h += lin(it.afirmacion, 88) + 7; }); break;
       case "completar": h += (s.banco.length ? 26 : 0); s.items.forEach(it=>{ h += lin(it.texto) + 8; }); break;
       case "unir": s.pares.forEach(p=>{ h += Math.max(lin(p.a, 38), lin(p.b, 38)) + 10; }); break;
       case "ordenar": s.items.forEach(x=>{ h += lin(x, 85) + 6; }); break;
-      case "abierta": s.items.forEach(it=>{ h += lin(it.pregunta) + it.lineas*20 + 10; }); break;
+      case "abierta": s.items.forEach(it=>{ h += lin(it.pregunta) + it.lineas*20 + 10; if(it.fig && figSVG(it.fig)) h += figSVG(it.fig).h*.8 + 8; }); break;
       case "sopa": h += Math.max(10, Math.min(16, s.palabras.length + 4)) * 22; break;
       case "tabla": h += 22 + s.filas.length * 22; break;
       case "dibujo": h += 190; break;
@@ -3675,6 +3677,7 @@ async function crearPDF(partes){
         const ops = it.opciones.map((op,k)=>({columns:[{width:sim ? 20 : 16, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, {width:"*", text:op}], columnGap:0, margin:[0, sim ? 2 : 1, 0, sim ? 2 : 1]})), filas = ops.map(o=> [o]);
         if(it.figOps){ const F = it.figOps.map((x, k)=>({columns:[{width:20, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, Object.assign({}, figPDF(x, 215, [0,1,0,5]))]}));
           items.push({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", {table:{widths:["*","*"], body:[[F[0], F[1] || ""]].concat(F.length > 2 ? [[F[2], F[3] || ""]] : [])}, layout:sinBordes, margin:[16,3,0,0]}], unbreakable:true, margin:[0,0,0,9]}); return; }
+        if(figLado(it)){ const g = figPDF(it.fig, 132, [0,0,0,0]), alto = g.width * figSVG(it.fig).h / figSVG(it.fig).w; items.push({stack:[{text:[num(i), it.pregunta]}, {columns:[Object.assign(g, {width:g.width}), {width:"*", table:{widths:["*"], body:filas}, layout:sinBordes, margin:[14, Math.max(0, (alto - filas.length * 17) / 2), 0, 0]}], columnGap:4, margin:[16,5,0,0]}], margin:[0,0,0,9]}); return; }
         items.push({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", {table:{widths:["*"], body:filas}, layout:sinBordes, margin:[16,2,0,0]}], margin:[0,0,0,7]});
       }); break;
       case "vf": if(sim){ s.items.forEach((it, i)=> items.push({text:[num(i), it.afirmacion, {text:"  (V o F en tu hoja de respuestas)", fontSize:8.5, color:"#666"}], margin:[0,0,0,7]})); break; }
@@ -3694,7 +3697,7 @@ async function crearPDF(partes){
         break;
       }
       case "ordenar": { const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si)); orden.forEach(j=> items.push({text:[{text:"(____)  ", bold:true}, s.items[j]], margin:[0,0,0,6]})); break; }
-      case "abierta": s.items.forEach((it, i)=> items.push({stack:[{text:[num(i), it.pregunta]}, lineas(it.lineas)], margin:[0,0,0,4]})); break;
+      case "abierta": s.items.forEach((it, i)=> items.push(Object.assign({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", lineas(it.lineas)].filter(Boolean), margin:[0,0,0,4]}, it.fig ? {unbreakable:true} : {}))); break;
       case "sopa": {
         const sp = generarSopa(s.palabras, nivel, semillaDe(ni, si)); const lado = Math.min(22, Math.floor(360 / sp.g.length));
         items.push({columns:[
@@ -3718,7 +3721,7 @@ async function crearPDF(partes){
     // preguntas independientes: pueden seguir en la hoja siguiente sin dejar media página en blanco, y nunca queda una sola al final
     if(!sim && ["seleccion","vf","abierta"].includes(s.tipo) && items.length > 3 && altoSeccion(s) > 150){ const u = items.length - 2; // título con su primera pregunta
       return [{stack: inicio.concat(items.slice(0, 1)), unbreakable: true}].concat(items.slice(1, u).map(x=>({stack:[x], unbreakable: true})), [{stack: items.slice(u), unbreakable: true}]); }
-    if(altoSeccion(s) <= 430 && !(sim && s.tipo === "seleccion")) return [{stack: inicio.concat(items), unbreakable: true}];
+    if(altoSeccion(s) <= ((s.items || []).some(it=> it && it.fig && it.fig.esc) ? 240 : 430) && !(sim && s.tipo === "seleccion")) return [{stack: inicio.concat(items), unbreakable: true}];
     const out = [{stack: inicio.concat(items.length ? [items[0]] : []), unbreakable: true}];
     items.slice(1).forEach(x=> out.push({stack:[x], unbreakable: true}));
     return out;
@@ -3897,7 +3900,7 @@ async function crearWord(partes){
           s.items.forEach((it,i)=> out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.texto.replace(/_{2,}/g, "______________"))], {spacing:{after:120}}))); break;
         case "unir": { const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si)); out.push(tablaSimple(s.pares.map((pr,i)=> [`${i+1}. ${pr.a}`, `(____) ${s.pares[orden[i]].b}`]), false)); break; }
         case "ordenar": { const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si)); orden.forEach(j=> out.push(P([T("(____)  ", {bold:true}), T(s.items[j])]))); break; }
-        case "abierta": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
+        case "abierta": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
         case "sopa": {
           const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const lado = Math.min(520, Math.floor(ANCHO*0.7 / sp.g.length));
           out.push(new D.Table({width:{size:lado*sp.g.length, type:D.WidthType.DXA}, columnWidths:Array(sp.g.length).fill(lado), layout:D.TableLayoutType.FIXED, rows: sp.g.map(r=> new D.TableRow({cantSplit:true, height:{value:lado, rule:D.HeightRule.EXACT}, children: r.map(c=> new D.TableCell({borders:{top:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},bottom:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},left:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},right:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"}},
@@ -6366,7 +6369,7 @@ async function fichaDesdeRespuestas(cfg, textos){
     if(!data.ticket) delete data.ticket; if(!data.formas) delete data.formas;
   }
   if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
-  await integrarMat(data, cfg); completarPrueba(data, cfg); if(!cfg.mant){ await variarFormas(data, cfg); imagenPrecisa(data, cfg); } const avImg = await limpiarSinImagen(data, cfg); asegurarMomentos(data, cfg); await asegurarApoyo(data, cfg);
+  await integrarMat(data, cfg); completarPrueba(data, cfg); if(!cfg.mant){ await variarFormas(data, cfg); imagenPrecisa(data, cfg); await escenasPrueba(data, cfg); } const avImg = await limpiarSinImagen(data, cfg); asegurarMomentos(data, cfg); await asegurarApoyo(data, cfg);
   const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref);
   st.ficha = f; guardarFicha(); abrirFicha(f);
   const dudas = data.niveles.flatMap(n=> n.secciones).filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(x=> x.correcta < 0).length;
@@ -9778,22 +9781,22 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.43.0"></script>
-<script src="clases.js?v=3.43.0"></script>
-<script src="escenas.js?v=3.43.0"></script>
-<script src="pauta.js?v=3.43.0"></script>
-<script src="fotos.js?v=3.43.0"></script>
-<script src="lecturas.js?v=3.43.0"></script>
-<script src="actos.js?v=3.43.0"></script>
-<script src="aula.js?v=3.43.0"></script>
-<script src="ejemplos.js?v=3.43.0"></script>
-<script src="mantener.js?v=3.43.0"></script>
-<script src="accesible.js?v=3.43.0"></script>
-<script src="sinimagen.js?v=3.43.0"></script>
-<script src="banco.js?v=3.43.0"></script>
-<script src="variedad.js?v=3.43.0"></script>
-<script src="anual.js?v=3.43.0"></script>
-<script src="tarjetas.js?v=3.43.0"></script>
-<script src="ayuda.js?v=3.43.0"></script>
+<script src="laminas.js?v=3.44.0"></script>
+<script src="clases.js?v=3.44.0"></script>
+<script src="escenas.js?v=3.44.0"></script>
+<script src="pauta.js?v=3.44.0"></script>
+<script src="fotos.js?v=3.44.0"></script>
+<script src="lecturas.js?v=3.44.0"></script>
+<script src="actos.js?v=3.44.0"></script>
+<script src="aula.js?v=3.44.0"></script>
+<script src="ejemplos.js?v=3.44.0"></script>
+<script src="mantener.js?v=3.44.0"></script>
+<script src="accesible.js?v=3.44.0"></script>
+<script src="sinimagen.js?v=3.44.0"></script>
+<script src="banco.js?v=3.44.0"></script>
+<script src="variedad.js?v=3.44.0"></script>
+<script src="anual.js?v=3.44.0"></script>
+<script src="tarjetas.js?v=3.44.0"></script>
+<script src="ayuda.js?v=3.44.0"></script>
 </body>
 </html>

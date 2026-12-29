@@ -484,3 +484,6 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 .pau-m{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; align-items:end}
 .pau-l{margin:0 0 6px; padding-left:20px; font-size:14.5px; line-height:1.42} .pau-l li{margin:0 0 4px}
 .tra-i .pau-t{margin:8px 0 3px; font-weight:800; font-size:13.5px; color:var(--marino)} .tra-i .pau-x{margin:0 0 6px; font-size:14.5px; line-height:1.42}
+
+/* Ilustración al lado de las alternativas */
+.con-esc{display:flex; align-items:center; gap:16px} .con-esc .fig-p{flex:0 0 auto; margin:6px 0 6px 20px} .con-esc .fig-p svg{width:165px; height:auto} .con-esc .ops{flex:1 1 auto; min-width:0}

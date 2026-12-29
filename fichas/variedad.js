@@ -17,7 +17,7 @@ function reglaVariar(cfg){ if(!esEval(cfg.plantilla) && !["ficha","repaso","guia
   return `
 PREGUNTAS DISTINTAS ENTRE SÍ (muy importante):
 ${REGLA_VAR}
-- Usa esta mezcla de formas, en este orden. Si una no sirve para el indicador, reemplázala por otra de la lista${n > k ? ", y si faltan formas vuelve a empezar con otra situación" : ""}: ${L.slice(0, k).map((x, i)=> `${i + 1}) ${x[1]}`).join("; ")}.
+- Usa esta mezcla de formas, en este orden. Si una no sirve para el indicador, reemplázala por otra de la lista${n > k ? ", y si faltan formas vuelve a empezar con otra situación" : ""}: ${L.slice(0, k).map((x, i)=> `${i + 1}) ${x[0] === "foto" && esEval(cfg.plantilla) ? "una ilustración de la app que se observa (\"fotografia\" con \"esc\")" : x[1]}`).join("; ")}.
 `; }
 
 /* ---------- Orden ---------- */
