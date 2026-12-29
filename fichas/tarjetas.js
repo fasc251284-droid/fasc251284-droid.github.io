@@ -48,7 +48,11 @@ const TJ_T = {
   sur:{n:"Sur", g:["#2c93ea","#2d6b3a"], d:"#0b3a66", a:"#ffffff", o:"#1f6fb0"},
   primavera:{n:"Primavera", g:["#5cc6f0","#6ab52f"], d:"#14526f", a:"#ffffff", o:"#3f8f22"},
   mascotas:{n:"Mascotas", g:["#ffc46b","#ee6a5c"], d:"#7a2a1e", a:"#ffffff", o:"#d4553f"},
-  noche:{n:"Noche", g:["#123a86","#0a1c3a"], d:"#071633", a:"#ffd84a", o:"#1c4f9e"}
+  noche:{n:"Noche", g:["#123a86","#0a1c3a"], d:"#071633", a:"#ffd84a", o:"#1c4f9e"},
+  comida:{n:"Alimentación", g:["#a8d98a","#4f9a3c"], d:"#1d4d1a", a:"#ffffff", o:"#3b8a2e"},
+  frutas:{n:"Frutas", g:["#ffcf4a","#f08a1c"], d:"#7a1f10", a:"#ffffff", o:"#cf4a1a"},
+  huerto:{n:"Huerto", g:["#6bbcf5","#4a7d2a"], d:"#1f4a16", a:"#fff06a", o:"#3f7d22"},
+  cocina:{n:"Cocina", g:["#5fbdb5","#b5702c"], d:"#0f4a48", a:"#fff3a0", o:"#1f8a82"}
 };
 const TJ_IM = new Map(), TJ_IMG = new Map();
 const tjPic = (e)=>{ if(hayEsc(e)) return "3d:e-" + e; const u = ilu3D(e); return u ? "3d:" + u.slice(3, -5) : ""; };
@@ -169,7 +173,7 @@ HERR.tickets = async (c)=>{ await cargar3D(); if(herrActual !== "tickets") retur
   const pronto = ()=>{ clearTimeout(tPrev); tPrev = setTimeout(muestra, 250); };
   const pintar = ()=>{ const M = TJ_M[s.mod], me = s.mod === "memo", V = varias(), y = window.scrollY, tk = TJ_TK.includes(s.mod), por = me ? [6, 9, 12] : s.mod === "salida" ? [2, 4, 6] : [2, 4, 6, 8], conEt = s.mod === "semaforo" || (s.mod === "peques" && s.fmt === "caras"); if(!por.includes(s.por)) s.por = me ? 12 : 4; guarda();
     c.innerHTML = `<div class="card"><h2>Tipo de tarjeta</h2><div class="tj-g tres" id="tjM">${Object.entries(TJ_M).map(([k, m])=> `<button type="button" data-k="${k}" class="${k === s.mod ? "on" : ""}" aria-pressed="${k === s.mod}">${img3(m.e)}<span>${m.n}</span></button>`).join("")}</div>
-        <h2 style="margin-top:16px">Estilo</h2><div class="tj-g cuatro" id="tjT">${Object.entries(TJ_T).map(([k, t])=> `<button type="button" data-k="${k}" class="${k === s.tema ? "on" : ""}" aria-pressed="${k === s.tema}" style="background-image:url('3d/f-${k}.webp')"><span>${t.n}</span></button>`).join("")}</div></div>
+        <h2 style="margin-top:16px">Estilo</h2><div class="tj-g cuatro" id="tjT">${Object.entries(TJ_T).map(([k, t])=> `<button type="button" data-k="${k}" class="${k === s.tema ? "on" : ""}" aria-pressed="${k === s.tema}" style="background-image:url('3d/f-${k}.webp')"><span${t.n.length > 10 ? ' class="lar"' : ""}>${t.n}</span></button>`).join("")}</div></div>
       <div class="card tj-ver"><div id="tjV"></div><div id="tjP">${V ? `<button type="button" class="btn-ico" data-p="-1" aria-label="Anterior">${ico("chevron-left")}</button>` : ""}<b id="tjN"></b>${V ? `<button type="button" class="btn-ico" data-p="1" aria-label="Siguiente">${ico("chevron-right")}</button>` : ""}</div></div>
       <div class="card"><h2>Contenido</h2>${me ? "" : `<div class="seg" id="tjD" style="margin-bottom:12px"><button type="button" data-d="0" class="${s.dist ? "" : "on"}">Todas iguales</button><button type="button" data-d="1" class="${s.dist ? "on" : ""}">Todas distintas</button></div><label class="campo"><span>Título</span><input class="inp" id="tTit" maxlength="40" value="${esc(s.tit)}"></label>`}
         ${s.mod === "peques" ? `<div class="campo"><span>¿Cómo responden?</span><div class="seg" id="tjFm">${[["caras","Caritas"],["estrellas","Estrellas"],["dibujo","Dibujo"]].map(([k, n])=> `<button type="button" data-f="${k}" class="${s.fmt === k ? "on" : ""}">${n}</button>`).join("")}</div></div>` : ""}
