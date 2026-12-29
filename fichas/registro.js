@@ -141,9 +141,34 @@ function pintarRegistro(){
   if(st.reg && !regDe(a, st.reg)) st.reg = "";
   z.style.display = si ? "block" : "none"; c.closest(".campo").querySelector("span").textContent = si ? "Filas para anotar" : "Cantidad de actividades";
   [["pocas","5 filas","Pocas (corta)"],["normal","8 filas","Normal"],["muchas","12 filas","Muchas (larga)"]].forEach(([v, x, y])=>{ const o = c.querySelector(`option[value="${v}"]`); if(o) o.textContent = si ? x : y; });
-  if(!si) return;
-  z.innerHTML = `<b style="display:block; font-size:15px">¿Qué van a anotar?</b><p class="nota" style="margin:2px 0 6px">Elige una tabla y la app la adapta al curso. Si no eliges, la arma según lo que escribiste arriba.</p><div class="tipos">${L.map(r=> `<button type="button" class="${st.reg === r[0] ? "on" : ""}" data-r="${r[0]}"><span>${esc(r[1])}</span>${st.reg === r[0] ? ico("check", "chk-t") : ""}</button>`).join("")}</div>`;
-  z.querySelectorAll("[data-r]").forEach(b=> b.onclick = ()=>{ st.reg = st.reg === b.dataset.r ? "" : b.dataset.r; pintarRegistro(); }); }
+  if(!si){ if((st.oas||[]).some(o=> o.auto)){ st.oas = st.oas.filter(o=> !o.auto); pintarOAZona(); } return; }
+  z.innerHTML = `<b style="display:block; font-size:15px">¿Qué van a anotar?</b><p class="nota" style="margin:2px 0 6px">Elige una tabla y la app la adapta al curso. Si no eliges, la arma según lo que escribiste arriba.</p><div class="tipos">${L.map(r=> `<button type="button" class="${st.reg === r[0] ? "on" : ""}" data-r="${r[0]}"><span>${esc(r[1])}</span>${st.reg === r[0] ? ico("check", "chk-t") : ""}</button>`).join("")}</div><div id="regOA" style="margin-top:14px"></div>`; pintarRegOA(st.regCurso !== a + $("#selCurso").value && !!st.reg); st.regCurso = a + $("#selCurso").value;
+  z.querySelectorAll("[data-r]").forEach(b=> b.onclick = ()=>{ st.reg = st.reg === b.dataset.r ? "" : b.dataset.r; st.regCurso = a + $("#selCurso").value; pintarRegistro(); pintarRegOA(true); }); }
 /* Impresión: filas altas para escribir (algo más bajas si son muchas) y columnas según lo que se anota en ellas */
 const regAlto = (s)=> s.filas.length > 9 ? 15.5 : 27;
 function regAnchos(s, total){ const n = s.columnas.length, P = s.columnas.map((c, j)=> c.length <= 4 && j ? .5 : /observ|sent[ií]|hice|cont[oó]|oraci|qu[eé] (pas|ocurr|se trata|aprend|necesit|cambi)|significa|mensaje|sentence|happens|about|consecuencia|causa|sugerencia|mejorar|compromiso|t[ií]tulo|titular|autor/i.test(c) ? 1.35 : 1), t = P.reduce((a, b)=> a + b, 0), u = total - n * 10 - (n + 1) * .5; return P.map(p=> Math.floor(u * p / t * 10) / 10); }
+/* OA del programa que se trabajan con cada tabla, de 1° a 8° básico (separados por |; el primero es el principal; "" = el curso no tiene uno que trate de eso) */
+const REG_OA = {
+"Educación Física y Salud":{pulso:"8,6|8,6|8,6|8,6|8,6|8,6|3|3", repeticiones:"6,7|6,7|6,7|6,7|6,7|6,7|3|3", tiempos:"6,1|6,1|6,1|6,1|6,1|6,1|3,1|3,1", distancia:"1,6|1,6|1,6|1,6|1,6|1,6|1,3|1,3", habitos:"9,7|9,7|9,7|9,7|9,7|9,7|4|4", esfuerzo:"8,6|8,6|8,6|8,6|8,6|8,6|3|3"},
+"Lenguaje y Comunicación":{libros:"11,7|8,4|7,3|7,3|9,3|9,3|1,7|1,8", minutos:"11,5|8,2|7,1|7,1|9,1|9,1|1|1", palabras:"19,16|11,18|10,11,19|10,18|12,19|12,19|11|12", personajes:"8|5|4|4|4|4|3|3", ortografia:"|21,17|22,18|21,17|22,18|22,18|19,15|20,16", noticias:"10|7|6|6|6,7|6,7|9|10"},
+"Matemática":{encuesta:"19,20|20,22|23,25|25,27|26|24|16,15|16", mediciones:"18|19|21|22|19,20|||", dado:"|21,20|24|26|24,25|23|18,19|", compras:"||10|7|6|2|8|", horario:"16,17|18|20|20,21||||", cuerpos:"14|16|16,15|16|17|13,18||11"},
+"Ciencias Naturales":{planta:"1,3||3,1|||1||4", temperatura:"9|9,10||11,10||15,14,10|13|11", seres:"2,1,5|2,1,4|2|1,2||||", experimento:"9|9|1,9,10|12,13,9|9,10|10,13,1|7,14,15|3,11", materiales:"8||9|13|10|||", clima:"12|12,13,14|||||12|"},
+"Historia, Geografía y Cs. Sociales":{entrevista:"4,3|5|15|||9||", terreno:"10,6|5,9,16|15|10|8,9|13|22|20", antes:"4|2|4||5|9||2", cronologia:"2||||1,2|2,1,3|1|16,15", fuentes:"||5|5|4|4,8|8|1", servicios:"15,11|15|15|||13||21"},
+"Inglés":{words:"13|13|13|13|13|13|2|2", survey:"11,12|11,12|11,12|11,12|12,11|12,11|6,8|6,8", routine:"14|14|14|14|15|15|16|16", weather:"12,14|||12,14|12,15|||", listening:"1,5|1,5|1,5|1,5|1,4|1,4|3,1|3,1", reading:"6,9|6,9|6,9|6,9|7,8|7,8|11,9|11,9"},
+"Artes Visuales":{obras:"4|4|4|4|4|4|4|4", mezclas:"2|2|2|2|2|2||", proceso:"3,1|3,1|3,1|3,1|3,1|3,1|2|2", tecnicas:"3|3|3|3|3|3|2|2", entorno:"1|1|1|1|1|1|1|1", comentarios:"5|5|5|5|5|5|5|5"},
+"Música":{audicion:"1,3|1,3|1,3|1,3|1,2|1,2|2,1|2,1", practica:"4|4|4,8|4,8|4,8|4,8|3,6|3,6", instrumentos:"1,4|1,4|1,4|1,4|1,4|1,4|2|2", sonidos:"7,1|7,1|1,7|1,7||||", ensayo:"6,4|6,4|6,8|6,8|6,8|6,8|4,6|4,6", canciones:"3|3|3|3|3,7|3,7|1,7|1,7"},
+"Tecnología":{pruebas:"4|4|4|4|4|4|3|3", etapas:"2|2|2|2|2|2|4,2|4,2", materiales:"2,3|2,3|2,3|2,3|2,3|2,3|2|2", reciclaje:"|||||||", energia:"|||||||6", objetos:"1|1|1|1|1|1|5|5"},
+"Orientación":{emociones:"2|2|2|2|2|2||", compromisos:"8|8|8|9|9|9|10|10", estudio:"8|8|8|9|9|9|10|10", pantallas:"4|4|4|5|4|4|4|4", buentrato:"5,3|5,3|5|6|6|6|5,6|5,6", acuerdos:"5,7|5,7|7|8|8|8|8,7|8,7"}};
+const regNums = (asig, id, n)=> ((((REG_OA[asig]||{})[id]||"").split("|")[n - 1])||"").split(",").filter(Boolean);
+/* Muestra solo los OA que se relacionan con la tabla. Al elegir una tabla queda marcado el principal; los que el profesor eligió a mano no se tocan */
+async function pintarRegOA(marcar){
+  const z = $("#regOA"); if(!z) return; const a = $("#selAsig").value, cu = $("#selCurso").value, n = +nivelDeCurso(cu), r = regDe(a, st.reg) || regBusca(a, $("#txtTema").value), k = [a, cu, r && r[0]].join(); z.dataset.k = k;
+  if(marcar && !r && st.oas.some(o=> o.auto)){ st.oas = st.oas.filter(o=> !o.auto); pintarOAZona(); return; }
+  if(!r || !n || n > 8){ z.innerHTML = ""; return; }
+  let d = null; try{ d = await curriculo(a); }catch(e){} if(z.dataset.k !== k || !z.isConnected) return;
+  const nv = d && d.niveles[n], T = nv ? nv.oas.filter(o=> o.k === "conocimiento" || !o.k) : [], L = d && d.propio ? T : regNums(a, r[0], n).map(c=> T.find(o=> +numOA(o.c) === +c)).filter(Boolean);
+  if(!nv){ z.innerHTML = ""; return; }
+  const poner = (o, auto)=> st.oas.push({c:o.c, e:o.e, t:o.t, total:(o.i||[]).length, propios:0, elegidos:false, auto, i:(o.i||[]).slice(0, 10)});
+  if(marcar){ st.oas = st.oas.filter(o=> !o.auto); if(!st.oas.length && L.length && !d.propio) poner(L[0], true); pintarOAZona(); }
+  z.innerHTML = `<b style="display:block; font-size:15px">Objetivos relacionados · ${esc(cu)}</b><p class="nota" style="margin:2px 0 6px">${L.length ? "Toca los que vas a trabajar." : `En ${esc(cu)} no hay un OA de ${esc(a)} que trate justo de esto. Puedes elegir otro en «Curso y objetivos» o dejarlo sin OA.`}</p>${L.map(o=>{ const si = st.oas.some(x=> x.c === o.c); return `<button type="button" class="reg-oa ${si ? "on" : ""}" aria-pressed="${si}" data-c="${esc(o.c)}"><i>${si ? ico("check") : ""}</i><span><b>${esc(o.c)}</b>${o.e ? ` <em>${esc(o.e)}</em>` : ""}<br>${esc(o.t.length > 210 ? o.t.slice(0, 208).replace(/\s+\S*$/, "") + "…" : o.t)}</span></button>`; }).join("")}`;
+  z.querySelectorAll("[data-c]").forEach(b=> b.onclick = ()=>{ const c = b.dataset.c, i = st.oas.findIndex(x=> x.c === c); if(i >= 0) st.oas.splice(i, 1); else if(st.oas.length >= maxOA()){ toast(`Máximo ${maxOA()} OA por hoja`); return; } else poner(L.find(o=> o.c === c), true); pintarOAZona(); }); }

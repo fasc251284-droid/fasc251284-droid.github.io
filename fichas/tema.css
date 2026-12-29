@@ -487,3 +487,5 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 
 /* Ilustración al lado de las alternativas */
 .con-esc{display:flex; align-items:center; gap:16px} .con-esc .fig-p{flex:0 0 auto; margin:6px 0 6px 20px} .con-esc .fig-p svg{width:165px; height:auto} .con-esc .ops{flex:1 1 auto; min-width:0}
+/* Hoja de registro: OA relacionados con la tabla elegida */
+.reg-oa{display:flex; gap:10px; align-items:flex-start; width:100%; margin:0 0 8px; padding:11px 12px; border:1.5px solid var(--bor); border-radius:var(--r); background:#fff; color:#22333f; font:inherit; font-size:14px; line-height:1.4; text-align:left} .reg-oa b{color:var(--sec2)} .reg-oa em{font-style:normal; font-size:12.5px; color:var(--soft)} .reg-oa i{flex:0 0 22px; height:22px; margin-top:1px; border:2px solid var(--bor); border-radius:7px; display:grid; place-items:center} .reg-oa i .ic{width:15px; height:15px; color:#fff; stroke-width:3} .reg-oa.on{border-color:var(--sec); background:var(--secl)} .reg-oa.on i{background:var(--sec); border-color:var(--sec)}
