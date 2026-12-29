@@ -80,3 +80,11 @@ $("#escala").addEventListener("click", e=>{ const b = e.target.closest(".fig-cam
   elegirPic(q0 || es, async (pic, q, fo)=>{ if(!pic && !fo){ if(!s) return; if(fig.dib === "fotografia"){ if(donde.soloFig){ const L = f.data.niveles[+ks[1]].secciones; if(L.length > 1) L.splice(+ks[3], 1); } else delete donde.fig; } else if(fig.dib === "galeria"){ delete s.f; s.nf = 1; } else delete fig.foto; }
     else { const nv = fo || {u:PIC_URL(pic), t:PIC_URL(pic), a:es3D(pic) ? "" : "ARASAAC, Sergio Palao, CC BY-NC-SA"}; let z = s; if(!z){ z = {q:q || "", es:q || "", e:""}; if(i === -2) fig.foto = z; else { z.dib = "fotografia"; donde.fig = z; } } toast("Trayendo la imagen…", 5000); await creditoFoto(nv).catch(()=>{}); delete nv.w; if(!await datoFoto(nv)){ if(!s){ if(i === -2) delete fig.foto; else delete donde.fig; } toast("Ese sitio no dejó bajar la imagen. Elige otra."); return; } z.f = Object.assign({}, nv); delete z.nf; z.d = q || ""; toast("Imagen cambiada"); }
     if(figSVG.k) figSVG.k.clear(); guardarFicha(); if(st.ficha === f) pintarHoja(); }, "foto", es); });
+document.addEventListener("error", (e) => {
+  const im = e.target;
+  if (im && im.tagName === "IMG" && !im.dataset.ok) {
+    im.dataset.ok = "1";
+    const t = encodeURIComponent((im.alt || "Clase").slice(0, 24));
+    im.src = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="100%" height="100%" fill="%23eef4ff"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="22" fill="%231d4ed8">${t}</text></svg>`;
+  }
+}, true);
