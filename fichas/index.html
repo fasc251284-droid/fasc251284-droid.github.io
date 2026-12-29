@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.54.0">
+<link rel="stylesheet" href="tema.css?v=3.55.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1557,14 +1557,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.54.0"></script>
-<script src="omr.js?v=3.54.0"></script>
-<script src="simcemat.js?v=3.54.0"></script>
-<script src="imagenes.js?v=3.54.0"></script>
-<script src="precisas.js?v=3.54.0"></script>
+<script src="caligrafia.js?v=3.55.0"></script>
+<script src="omr.js?v=3.55.0"></script>
+<script src="simcemat.js?v=3.55.0"></script>
+<script src="imagenes.js?v=3.55.0"></script>
+<script src="precisas.js?v=3.55.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.54.0";
+const VERSION_APP = "3.55.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1889,7 +1889,7 @@ async function aplicarPedido(){
   PIDE.ant = JSON.parse(JSON.stringify(o));
   if(re || nuevo("pl") || JSON.stringify(o) !== PIDE.jj){ pintarPlantillas(); if(nuevo("pl") && st.plantilla === "diagnostica") cargarDiagnostico(); }
   PIDE.jj = JSON.stringify(o); 
-  if(o.oa && JSON.stringify([o.oa, o.asig, o.curso]) !== PIDE.oaA){ PIDE.oaA = JSON.stringify([o.oa, o.asig, o.curso]); try{ const d = await curriculo($("#selAsig").value), L = ((d && d.niveles[nivelDeCurso($("#selCurso").value)])||{}).oas || [], si = L.filter(q=> o.oa.includes(numOA(q.c))); if(si.length){ st.oas = si.map(q=> ({c:q.c, e:q.e, t:q.t, total:(q.i||[]).length, propios:0, elegidos:false, i:(q.i||[]).slice(0,10)})); pintarOAZona(); } }catch(e){} }
+  if(o.oa && JSON.stringify([o.oa, o.asig, o.curso]) !== PIDE.oaA){ PIDE.oaA = JSON.stringify([o.oa, o.asig, o.curso]); try{ const d = await curriculo($("#selAsig").value), L = ((d && d.niveles[st.plantilla === "diagnostica" ? nivelAnterior(nivelDeCurso($("#selCurso").value)) : nivelDeCurso($("#selCurso").value)])||{}).oas || [], si = L.filter(q=> o.oa.includes(numOA(q.c))); if(si.length){ st.oas = si.map(q=> ({c:q.c, e:q.e, t:q.t, total:(q.i||[]).length, propios:0, elegidos:false, i:(q.i||[]).slice(0,10), dg:st.plantilla === "diagnostica" || undefined})); pintarOAZona(); } }catch(e){} }
   pintarPide(); }
 const nomHerr = (id)=> (MOMENTOS.flatMap(m=> m.h).find(h=> h[0] === id) || [,, ""])[2];
 function pintarPide(){
@@ -1909,18 +1909,20 @@ function pintarOAZona(){
     z.innerHTML = n ? sinProgHTML(asig, $("#selCurso").value) : (n ? "" : `<p class="nota" style="margin:0 0 10px">Los OA del programa están disponibles de 1° a 8° básico.</p>`);
     return;
   }
+  if(st.plantilla === "diagnostica"){ pintarDiag(z, asig, n); return; }
   z.innerHTML = `<button class="btn sec full" id="btnOA" type="button">🎯 ${st.oas.length ? "Cambiar objetivos (OA)" : "Elegir OA del programa"}</button>${propios ? `<button class="btn sec full" type="button" style="margin-top:8px" data-oap="${esc(asig)}|${n}">Editar mis OA</button>` : ""}
     ${st.oas.length ? `<div class="oa-elegidos">${st.oas.map((o,i)=>`<div class="oa-chip"><b>${esc(o.c)}</b><span>${o.motivo ? `<em class="oa-mot">${esc(o.motivo)}</em>` : ""}${esc(o.t.length > 110 ? o.t.slice(0,108) + "…" : o.t)}${o.total ? `<small class="oa-n">${o.elegidos ? `${o.i.length} de ${o.total} indicadores elegidos` : `Todos los indicadores (${o.total})`}${o.propios ? ` · ${o.propios} propio${o.propios===1?"":"s"}` : ""}</small>` : ""}</span><button type="button" data-q="${i}" aria-label="Quitar">✕</button></div>`).join("")}</div>` : ""}`;
   $("#btnOA").onclick = abrirOA;
   z.querySelectorAll("[data-q]").forEach(b=> b.onclick = ()=>{ st.oas.splice(+b.dataset.q, 1); pintarOAZona(); }); if(st.plantilla === "registro" && typeof pintarRegOA === "function") pintarRegOA();
 }
 async function abrirOA(){
-  const asig = $("#selAsig").value, n = nivelDeCurso($("#selCurso").value);
+  const asig = $("#selAsig").value, dg = st.plantilla === "diagnostica", nAct = nivelDeCurso($("#selCurso").value), n = dg ? nivelAnterior(nAct) : nAct, dgE = dg && +nAct > 1;
   let d; cargando(true, "Cargando el programa…", "");
   try{ d = await curriculo(asig); }catch(e){ toast(e.message, 4000); return; } finally{ cargando(false); }
   const nv = d && d.niveles[n]; if(!nv){ toast("No hay OA para este curso"); return; }
   $("#oaTit").textContent = `${nv.nombre} · ${n}° básico`;
   $("#oaSub").innerHTML = !CURR_ARCH[asig] ? `Elige hasta ${maxOA()}. Son los OA que escribiste.` : `Elige hasta ${maxOA()}. Texto oficial del Mineduc${nv.estado === "propuesta" ? " (propuesta curricular)" : ""}. <a href="${esc(nv.url)}" target="_blank" rel="noopener">Ver en curriculumnacional.cl</a>`;
+  const ayAb = dgE ? ayudaAb(asig, n) : {}; if(dgE) $("#oaSub").innerHTML = `Marca qué se abordó en ${anioAb()}. Toca el objetivo para evaluarlo (hasta ${maxOA()}) y elige sus indicadores.`;
   const ejes = Array.from(new Set(nv.oas.map(o=>o.e).filter(Boolean)));
   $("#oaEje").innerHTML = `<option value="">Todos los ejes</option>` + ejes.map(e=>`<option>${esc(e)}</option>`).join("");
   $("#oaBus").value = "";
@@ -1938,7 +1940,7 @@ async function abrirOA(){
     const lista = nv.oas.filter(o=> (!eje || o.e === eje) && (!q || norm(o.c + " " + o.t + " " + todos(o).map(x=>x.t).join(" ")).includes(q)));
     $("#oaLista").innerHTML = lista.length ? lista.map(o=>{ const L = todos(o), el = indDe(o.c), ne = L.filter(x=> el.has(x.t)).length, np = L.filter(x=>x.propio).length;
       const abierto = abiertos.has(o.c) || ne > 0;
-      return `<div class="oa-it ${sel.has(o.c)?"on":""}" data-c="${esc(o.c)}"><div class="oa-cab"><span class="oa-check"></span><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>
+      return `<div class="oa-it ${sel.has(o.c)?"on":""}" data-c="${esc(o.c)}"><div class="oa-cab"><span class="oa-check"></span><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>${dgE ? abHTML(asig, n, o, ayAb) : ""}
       <details ${abierto ? "open" : ""}><summary>Indicadores de evaluación (${L.length ? (ne ? ne + " de " + L.length + " elegidos" : L.length) : "sin indicadores oficiales"}${np ? ` · ${np} propio${np===1?"":"s"}` : ""})</summary>
         ${L.length ? `<p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan ${o.i.length > 10 ? "los 10 primeros" : "todos"}.${o.i.length ? "" : " Estos indicadores son propios (no vienen del programa cargado)."}</p>` : `<p class="oa-ayuda">El programa cargado no trae indicadores para este OA. Puedes pedir que la IA los proponga o escribir los tuyos.</p>`}
         <div class="oa-inds">${L.map((x,k)=>`<label class="oa-ind ${el.has(x.t)?"on":""} ${x.propio?"propio":""}"><input type="checkbox" data-ind="${k}" ${el.has(x.t)?"checked":""}><span>${esc(x.t)}${x.propio ? `<em>Propio</em>` : ""}</span>${x.propio ? `<button type="button" class="oa-borrar" data-borrar="${x.id}" aria-label="Borrar indicador">✕</button>` : ""}</label>`).join("")}</div>
@@ -1978,6 +1980,7 @@ Reglas: cada indicador es una conducta observable, en presente y tercera persona
     repintar(); };
   $("#oaLista").onkeydown = e=>{ if(e.key === "Enter" && e.target.matches("[data-nuevo]")){ e.preventDefault(); agregar(e.target.closest(".oa-it")); } };
   $("#oaLista").onclick = e=>{
+    const bAb = e.target.closest("[data-ab]"); if(bAb){ ponAb(asig, n, bAb.closest(".oa-it").dataset.c, bAb.dataset.ab); repintar(); return; } if(e.target.closest(".ab-g")) return;
     const bAg = e.target.closest("[data-agregar]"); if(bAg){ agregar(bAg.closest(".oa-it")); return; }
     const bPr = e.target.closest("[data-proponer]"); if(bPr){ proponerInd(bPr); return; }
     const bBo = e.target.closest("[data-borrar]");
@@ -1989,7 +1992,7 @@ Reglas: cada indicador es una conducta observable, en presente y tercera persona
     repintar(); };
   $("#oaListo").onclick = ()=>{
     st.oas = nv.oas.filter(o=> sel.has(o.c)).map(o=>{ const L = todos(o), el = indDe(o.c), elegidos = L.filter(x=> el.has(x.t)).map(x=>x.t), np = L.filter(x=>x.propio).length;
-      return {c:o.c, e:o.e, t:o.t, total:L.length, propios:np, elegidos: elegidos.length > 0, i: elegidos.length ? elegidos : o.i.slice(0,10).concat(L.filter(x=>x.propio).map(x=>x.t))}; });
+      return {c:o.c, e:o.e, t:o.t, total:L.length, propios:np, elegidos: elegidos.length > 0, i: elegidos.length ? elegidos : o.i.slice(0,10).concat(L.filter(x=>x.propio).map(x=>x.t))}; }).map(o=> dg ? Object.assign(o, {dg:true}, dgE ? {motivo:motivoAb(asig, n, o.c, ayAb)} : {}) : o);
     cerrarVentanas(); pintarOAZona(); };
   pintar(); abrirVentana("#vOA"); $("#oaLista").scrollTop = 0;
 }
@@ -2010,7 +2013,7 @@ function armarCrear(){
   st.simce = !!ult.simce;
   pintarPlantillas(); pintarNiveles(); notaModo();
 }
-function pintarPlantillas(){
+function pintarPlantillas(){ if(typeof separaDg === "function") separaDg();
   if(typeof pintarTipos === "function" && $("#tipos")) setTimeout(pintarTipos);
   const ORD_PL = ["guia","ficha","lectura","organizador","evaluacion","ensayo","diagnostica","pendiente","registro","sopa","repaso","tarea","ticket"];
   if(st.plantilla === "repaso" || st.plantilla === "tarea"){ st.proposito = st.plantilla; st.plantilla = "ficha"; }
@@ -2029,24 +2032,6 @@ $("#plantillas").addEventListener("click", e=>{ const b = e.target.closest(".pl"
   if(esEval(st.plantilla) && !esEval(antes)) st.simce = true;
   pintarPlantillas(); if(st.plantilla === "pendiente") cargarPendientes(); if(st.plantilla === "diagnostica") cargarDiagnostico(); });
 $("#propZona").addEventListener("click", e=>{ const b = e.target.closest("[data-pp]"); if(!b) return; st.proposito = b.dataset.pp; pintarTipos(); });
-async function cargarDiagnostico(){
-  const asig = $("#selAsig").value, curso = $("#selCurso").value, nivel = nivelDeCurso(curso);
-  if(!nivel){ return; }
-  const nAnt = String(nivel > 1 ? nivel - 1 : 1); st.nivelOA = nAnt;
-  let oas = []; try{ const d = await curriculo(asig); oas = ((d.niveles[nAnt]||{}).oas || []).filter(o=> o.k !== "actitud"); }catch(e){}
-  if(!oas.length){ toast("No hay OA cargados para esa asignatura"); return; }
-  const ev = evidenciasCob(asig, nAnt), evI = evidenciasInd(asig, nAnt);
-  const logroAnt = {}; datosResultados({per:"", asig}).filter(x=> nivelDeCurso(x.curso) === nAnt).forEach(x=> x.oas.forEach(n=> (logroAnt[n] = logroAnt[n] || []).push(x.poa[n] ?? x.logro)));
-  const info = oas.map(o=>{ const v = logroAnt[numOA(o.c)], p = v ? prom_(v) : null, evalu = (ev[numOA(o.c)]||[]).some(x=> x.ev), trab = (ev[numOA(o.c)]||[]).length > 0;
-    const debilesI = (o.i||[]).filter(t=> (evI[nrmInd(t)]||[]).some(x=> (x.logro != null && x.logro < 60) || (x.niv && flojoF(x.niv))));
-    return {o, p, evalu, trab, debilesI, prio: p != null && p < 60 ? 0 : !evalu ? (trab ? 1 : 2) : 3}; }).sort((a,b)=> a.prio - b.prio || (a.p ?? 101) - (b.p ?? 101));
-  const usar = info.slice(0, 6);
-  st.oas = usar.map(x=> Object.assign({c:x.o.c, e:x.o.e, t:x.o.t, total:(x.o.i||[]).length, propios:0, elegidos: x.debilesI.length > 0, i: x.debilesI.length ? x.debilesI : (x.o.i||[]).slice(0,10)},
-    {motivo: x.p != null && x.p < 60 ? `logro ${x.p}% el año pasado` : !x.evalu ? (x.trab ? "trabajado, sin evaluar" : "quedó pendiente") : (x.p != null ? `logro ${x.p}%` : "")}));
-  pintarOAZona();
-  const nB = usar.filter(x=> x.prio === 0).length, nP = usar.filter(x=> x.prio === 1 || x.prio === 2).length;
-  toast(+nivel > 1 ? `OA de ${nAnt}° básico: ${nB ? nB + " con logro bajo, " : ""}${nP} pendiente${nP===1?"":"s"}${usar.length - nB - nP > 0 ? " y " + (usar.length - nB - nP) + " más" : ""}. Puedes quitar o agregar.` : "En 1° básico se diagnostica con los OA iniciales del propio curso.", 5000);
-}
 async function cargarPendientes(){
   const asig = $("#selAsig").value, curso = $("#selCurso").value, nivel = nivelDeCurso(curso);
   let oas = []; try{ const d = await curriculo(asig); oas = ((d.niveles[nivel]||{}).oas || []).filter(o=> o.k !== "actitud"); }catch(e){}
@@ -2429,7 +2414,7 @@ Responde SOLO con JSON: {"titulo":"título del texto","contenido":"párrafos sep
 function construirPrompt(cfg){
   if(cfg.mant) return promptMantener(cfg); if(cfg.plantilla === "registro") return promptRegistro(cfg);
   let pl = PLANTILLAS.find(p=>p.id===cfg.plantilla);
-  const notaDiag = cfg.plantilla === "diagnostica" && cfg.oas && cfg.oas.length ? `\nIMPORTANTE (diagnóstico): los OA indicados son del curso anterior (${cfg.nivelOA ? cfg.nivelOA + "° básico" : "año anterior"}), los imprescindibles para empezar ${cfg.curso}. ${cfg.oas.some(o=> o.motivo) ? "Motivo de cada uno: " + cfg.oas.filter(o=> o.motivo).map(o=> o.c + " (" + o.motivo + ")").join("; ") + ". Da más peso a los que tuvieron logro bajo." : ""} Usa esos códigos en "oa".` : "";
+  const notaDiag = cfg.plantilla === "diagnostica" && cfg.oas && cfg.oas.length ? `\nIMPORTANTE (diagnóstico): los OA indicados son del curso anterior (${cfg.nivelOA ? cfg.nivelOA + "° básico" : "año anterior"}), los imprescindibles para empezar ${cfg.curso}. ${cfg.oas.some(o=> o.motivo) ? "Motivo de cada uno: " + cfg.oas.filter(o=> o.motivo).map(o=> o.c + " (" + o.motivo + ")").join("; ") + ". Da más peso a los que tuvieron logro bajo. En los que dicen «no abordado» o «abordado en parte», pregunta por las nociones de base que permiten aprenderlo: no supongas que el contenido se enseñó completo." : ""} Usa esos códigos en "oa".` : "";
   if(cfg.plantilla === "ficha" && (cfg.proposito === "repaso" || cfg.proposito === "tarea")) pl = PLANTILLAS.find(p=> p.id === cfg.proposito);
   const nivelesTxt = cfg.niveles.map(id=>{
     if(id==="refuerzo") return '- "refuerzo": mismas metas con más apoyo: instrucciones cortas y claras, un ejemplo resuelto al inicio de cada sección, banco de palabras, menos ítems y opciones más simples.';
@@ -2866,11 +2851,12 @@ const habsValidas = (asig, arr)=>{ const L = habsLista(asig); return Array.from(
 async function completarOA(f){
   try{
     const d = f.data; if(!d.oa && !(d.habilidades||[]).length) return;
+    if(esDiag(f.cfg) && (f.cfg.oas||[]).length && oaTextos(f).some(o=> !f.cfg.oas.some(x=> x.c === o.c && x.t === o.t))){ d.oaTxt = f.cfg.oas.map(o=> ({c:o.c, t:o.t})); d.ejes = [...new Set(f.cfg.oas.map(o=> o.e).filter(Boolean))]; guardarFicha(); if(st.ficha === f && document.querySelector("#v-ficha.on")) pintarHoja(); }
     const yaOA = oaTextos(f).length, yaEje = ejesDe(f).length, yaHab = habsDe(f).length || !(d.habilidades||[]).length;
     if(yaOA && yaEje && yaHab) return;
     let cambio = false;
     if(!yaHab){ d.habs = habsValidas(f.cfg.asig, d.habilidades); cambio = true; }
-    const cu = await curriculo(f.cfg.asig).catch(()=>null), nv = cu && cu.niveles[nivelDeCurso(f.cfg.curso)];
+    const cu = await curriculo(f.cfg.asig).catch(()=>null), nv = cu && cu.niveles[nivOA(f.cfg)];
     if(!nv){ if(cambio){ guardarFicha(); if(st.ficha === f && document.querySelector("#v-ficha.on")) pintarHoja(); } return; }
     const confiable = (f.cfg.oas||[]).length || f.cfg.oaLista || yaOA; // en fichas antiguas el código lo puso la IA sin la lista oficial
     const cods = Array.from(new Set(Array.from(String(d.oa||"").matchAll(/OA\s*0*(\d+)/gi)).map(m=> "OA " + m[1])));
@@ -3080,7 +3066,7 @@ function filaObjetivos(f){
 }
 async function llenarSelOA(f){
   const sel = $("#fOA"); if(!sel) return;
-  try{ const cu = await curriculo(f.cfg.asig), nv = cu && cu.niveles[nivelDeCurso(f.cfg.curso)];
+  try{ const cu = await curriculo(f.cfg.asig), nv = cu && cu.niveles[nivOA(f.cfg)];
     const lista = nv ? nv.oas.filter(o=> o.k !== "actitud") : [];
     sel.innerHTML = lista.length ? `<option value="">Elige el OA que trabaja esta ficha</option>` + lista.map(o=>`<option value="${esc(o.c)}">${esc(o.c)}: ${esc(o.t.length > 70 ? o.t.slice(0,68) + "…" : o.t)}</option>`).join("") : `<option value="">No hay OA cargados para este curso</option>`;
     const sug = (String(f.data.oa||"").match(/OA\s*0*(\d+)/i)||[])[1]; if(sug && lista.some(o=>o.c === "OA " + sug)) sel.value = "OA " + sug;
@@ -3131,7 +3117,7 @@ $("#pruebaFila").addEventListener("click", e=>{
     if(!(f.data.indicadores||[]).some(indValido)){ editarIndicadores(f); return; }
     f.cfg.verInd = f.cfg.verInd === false; guardarFicha(); pintarHoja(); return; }
   if(k === "oa"){ const c = $("#fOA").value; if(!c){ toast("Elige un OA de la lista"); return; }
-    curriculo(f.cfg.asig).then(cu=>{ const o = cu.niveles[nivelDeCurso(f.cfg.curso)].oas.find(x=> x.c === c); if(!o) return;
+    curriculo(f.cfg.asig).then(cu=>{ const o = cu.niveles[nivOA(f.cfg)].oas.find(x=> x.c === c); if(!o) return;
       f.data.oa = o.c; f.data.oaTxt = [{c:o.c, t:o.t}]; f.cfg.oaLista = true; guardarFicha(); pintarHoja(); toast("Objetivo de aprendizaje agregado ✓"); }); }
   if(k === "obj") crearObjetivoClase(f, b);
 });
@@ -3140,7 +3126,7 @@ async function crearObjetivoClase(f, b){
   b.disabled = true; b.textContent = "Creando…";
   try{
     let inds = [];
-    try{ const cu = await curriculo(f.cfg.asig), nv = cu && cu.niveles[nivelDeCurso(f.cfg.curso)]; inds = nv ? oaTextos(f).flatMap(o=> (nv.oas.find(x=>x.c===o.c)||{}).i || []) : []; }catch(e){}
+    try{ const cu = await curriculo(f.cfg.asig), nv = cu && cu.niveles[nivOA(f.cfg)]; inds = nv ? oaTextos(f).flatMap(o=> (nv.oas.find(x=>x.c===o.c)||{}).i || []) : []; }catch(e){}
     if((f.data.indicadores||[]).length) inds = f.data.indicadores;
     const t = await llamarGemini(`Eres profesor de ${f.cfg.asig} en Chile, curso ${f.cfg.curso}. Redacta el objetivo de la clase para esta ficha: «${f.data.titulo}».
 ${oaTextos(f).map(o=>`OA del programa: ${o.c}: ${o.t}`).join("\n")}
@@ -3153,7 +3139,7 @@ ${esEval(f.cfg.plantilla) ? "Formato: una sola oración, verbo en infinitivo + c
 }
 async function editarIndicadores(f){
   let sugeridos = [];
-  try{ const cods = numsOA(f.data.oa), d = await curriculo(f.cfg.asig), nv = d && d.niveles[nivelDeCurso(f.cfg.curso)];
+  try{ const cods = numsOA(f.data.oa), d = await curriculo(f.cfg.asig), nv = d && d.niveles[nivOA(f.cfg)];
     if(nv) sugeridos = nv.oas.filter(o=> cods.includes(numOA(o.c))).flatMap(o=> o.i||[]).filter(indValido); }catch(e){}
   const txt = prompt("Indicadores evaluados (uno por línea)" + (sugeridos.length ? ". Te dejo los del OA; borra los que no evalúas:" : ":"), sugeridos.join("\n"));
   if(txt === null) return;
@@ -3209,7 +3195,7 @@ function pruebaAlCorrector(f){
   const esc_ = nv.secciones.reduce((t, s)=> t + (s.tipo !== "seleccion" && s.tipo !== "vf" ? +s.puntaje || 0 : 0), 0);
   const fB = filaBde(f), b = fB && filaBvale(f, fB) ? mapaCorrector(f, fB, ni) : null; if(fB && !b) toast("La fila B ya no coincide con la A: vuelve a crearla para corregirlas juntas.", 5000);
   const pr = {id:"pr" + uid(), fid:f.id + "-" + ni, b, t:Date.now(), curso:cid, nom:sinFila(f.data.titulo) + (f.data.niveles.length > 1 ? " · " + NIVELES.find(x=>x.id===nv.nivel).nom : ""), n:q.length, alt:Math.max(3, ...q.map(x=> Math.min(5, x.ops))), let:q.map(letrasPreg), nums: esSimce(f) ? q.map(x=> x.num) : null, cod:OMR.codPrueba(f.id + "-" + ni), pauta:q.map(x=> x.resp === "?" ? "" : x.resp.toUpperCase()), pts, esc:esc_, exig:60, res:{},
-    asig:f.cfg.asig, oa:f.data.oa || "", habs:q.map(x=>x.hab || ""), inds:q.map(x=>x.ind || ""), oaq:q.map(x=> x.oa || "")};
+    asig:f.cfg.asig, oa:esDiag(f.cfg) ? "" : f.data.oa || "", habs:q.map(x=>x.hab || ""), inds:q.map(x=>x.ind || ""), oaq:q.map(x=> x.oa && esDiag(f.cfg) && f.cfg.nivelOA ? `${x.oa} de ${f.cfg.nivelOA}°` : x.oa || "")}; // el OA de la diagnóstica es de otro curso: no cuenta como evaluado en este
   /* Si ya estaba en el Corrector se usa la misma, sin duplicarla ni perder sus resultados */
   const L = K.kit.corrector = K.kit.corrector || [], ya = L.find(x=> x.fid === pr.fid);
   if(ya){ pr.id = ya.id; const conRes = Object.keys(ya.res||{}).length; if(!conRes && ya.n === pr.n) Object.assign(ya, pr, {curso:ya.curso, exig:ya.exig, res:{}});
@@ -3318,7 +3304,7 @@ $("#btnCrear").onclick = async ()=>{
   if(cfg.origen === "doc"){ if(!st.doc || !st.doc.texto){ toast(st.doc ? "Primero toca «Leer estas páginas»" : "Primero elige el PDF o Word"); return; } cfg._doc = st.doc.texto; }
   if(quiereMant()){ if(!MANT_PL.includes(cfg.plantilla)){ toast("Para usar tus propias preguntas elige Prueba, Ensayo SIMCE, Guía, Ficha o Comprensión lectora", 4500); return; }
     Object.assign(cfg, {mant:true, arr:usoSubido() === "arr", niveles:["esperado"], tipos:[], conTicket:false}); }
-  await BANCO.cargar(cfg.asig).catch(()=>{}); if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length && !cfg.reg && !(planMat(cfg)||{}).solo){ toast(cfg.plantilla === "registro" ? "Elige qué van a anotar o escríbelo arriba" : "Escribe qué necesitas o elige un OA del programa"); $("#txtTema").focus(); return; }
+  await BANCO.cargar(cfg.asig).catch(()=>{}); if(cfg.origen === "cero" && !cfg.tema && !cfg.oas.length && !cfg.reg && !(planMat(cfg)||{}).solo){ toast(cfg.plantilla === "diagnostica" ? "Elige los objetivos que vas a diagnosticar o escribe los contenidos" : cfg.plantilla === "registro" ? "Elige qué van a anotar o escríbelo arriba" : "Escribe qué necesitas o elige un OA del programa"); $("#txtTema").focus(); return; }
   PIDE.mano = false; LS.set("ultimo", {asig:cfg.asig, curso:cfg.curso, plantilla:cfg.plantilla, niveles:st.niveles.slice(), tipos:st.tipos, simce:!!st.simce}); st.focoHab = "";
   await crearFicha(cfg);
 };
@@ -3326,7 +3312,7 @@ $("#btnCrear").onclick = async ()=>{
 async function crearFicha(cfg, volver){
   await BANCO.cargar(cfg.asig).catch(()=>{}); const mat = planMat(cfg); if(mat) cfg.mat = mat; else delete cfg.mat;
   if(mat && mat.solo){ await crearSoloMat(cfg, volver); return; }
-  try{ const cu = await curriculo(cfg.asig), nv = cu && cu.niveles[nivelDeCurso(cfg.curso)];
+  try{ const cu = await curriculo(cfg.asig), nv = cu && cu.niveles[nivOA(cfg)];
     if(nv){ cfg._acts = nv.oas.filter(o=> o.k === "actitud").map(o=> o.t); cfg._habs = nv.oas.filter(o=> o.k === "habilidad").map(o=>({c:o.c, e:o.e, t:o.t}));
       if(!cfg.oas.length){ cfg._lista = nv.oas.filter(o=> o.k === "conocimiento").map(o=>({c:o.c, t:o.t, i:(o.i||[]).slice(0, 8)})); cfg.oaLista = true; } } }catch(e){}
   /* El servidor acepta 60.000 letras por pedido: si el programa del curso es muy extenso, se acorta el documento y no la instrucción */
@@ -4434,7 +4420,7 @@ async function sincronizar(){
 /* ---------- Guardado en la nube sin pisar lo de otro equipo ----------
    Cada cosa que cambia lleva la hora del cambio (_m, o K.kit.mt para décimas, planos y listas). Antes de subir se mira si otro
    equipo guardó algo; si es así, primero se junta y después se sube. La subida solo se acepta si nadie guardó entremedio. */
-const LISTAS_KIT = ["pendientes","instrucciones","reuniones","anuales","tarjetas","laminas","unidades","visuales","leccHist","indTrab","min60","zonas60","cont60","planmes","oaPropios","corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","formativas","bancoPreg","actividades","cobertura","apoyos","episodios","acompana","reflexiones"];
+const LISTAS_KIT = ["pendientes","instrucciones","reuniones","anuales","tarjetas","laminas","unidades","visuales","leccHist","indTrab","min60","zonas60","cont60","planmes","oaPropios","corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","formativas","bancoPreg","actividades","cobertura","abordados","apoyos","episodios","acompana","reflexiones"];
 const MAPAS_KIT = ["pasillo","planos","rostersLocal","promoMan"];
 let huellaKit = null;
 function partesKit(){ // todo lo que puede cambiar, con su clave
@@ -9801,25 +9787,26 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.54.0"></script>
-<script src="clases.js?v=3.54.0"></script>
-<script src="escenas.js?v=3.54.0"></script>
-<script src="pauta.js?v=3.54.0"></script>
-<script src="fotos.js?v=3.54.0"></script>
-<script src="lecturas.js?v=3.54.0"></script>
-<script src="actos.js?v=3.54.0"></script>
-<script src="aula.js?v=3.54.0"></script>
-<script src="ejemplos.js?v=3.54.0"></script>
-<script src="mantener.js?v=3.54.0"></script>
-<script src="accesible.js?v=3.54.0"></script>
-<script src="arreglos.js?v=3.54.0"></script>
-<script src="sinimagen.js?v=3.54.0"></script>
-<script src="banco.js?v=3.54.0"></script>
-<script src="variedad.js?v=3.54.0"></script>
-<script src="anual.js?v=3.54.0"></script>
-<script src="tarjetas.js?v=3.54.0"></script>
-<script src="registro.js?v=3.54.0"></script>
-<script src="formativa.js?v=3.54.0"></script>
-<script src="ayuda.js?v=3.54.0"></script>
+<script src="laminas.js?v=3.55.0"></script>
+<script src="clases.js?v=3.55.0"></script>
+<script src="escenas.js?v=3.55.0"></script>
+<script src="pauta.js?v=3.55.0"></script>
+<script src="fotos.js?v=3.55.0"></script>
+<script src="lecturas.js?v=3.55.0"></script>
+<script src="actos.js?v=3.55.0"></script>
+<script src="aula.js?v=3.55.0"></script>
+<script src="ejemplos.js?v=3.55.0"></script>
+<script src="mantener.js?v=3.55.0"></script>
+<script src="accesible.js?v=3.55.0"></script>
+<script src="arreglos.js?v=3.55.0"></script>
+<script src="diagnostico.js?v=3.55.0"></script>
+<script src="sinimagen.js?v=3.55.0"></script>
+<script src="banco.js?v=3.55.0"></script>
+<script src="variedad.js?v=3.55.0"></script>
+<script src="anual.js?v=3.55.0"></script>
+<script src="tarjetas.js?v=3.55.0"></script>
+<script src="registro.js?v=3.55.0"></script>
+<script src="formativa.js?v=3.55.0"></script>
+<script src="ayuda.js?v=3.55.0"></script>
 </body>
 </html>

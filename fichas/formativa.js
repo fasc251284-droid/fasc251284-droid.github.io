@@ -29,8 +29,10 @@ async function oaDelNivel(asig, nivel){ const T = {}; try{ const d = await curri
 function opcionesF(f){ const O = [], ev = esEval(f.cfg.plantilla), esc_ = f.data.niveles.some(n=> n.secciones.some(s=> s.tipo === "abierta" && s.items.length));
   if(!ev) O.push(["guia", "Los indicadores del trabajo", "Marcas a cada estudiante en cada indicador"]); if(((f.data.ticket||{}).items||[]).length) O.push(["ticket", "El ticket de salida", "Marcas cada una de sus preguntas"]);
   if(esc_) O.push(["escritas", "Las preguntas escritas", "Marcas pregunta por pregunta"]); if(ev && !esc_) O.push(["guia", "Los indicadores de la prueba", "Marcas a cada estudiante en cada indicador"]); return O; }
-async function critFicha(f, tipo){
-  const nivel = nivelDeCurso(f.cfg.curso), M = await mapaInd(f.cfg.asig, nivel), ns = [...new Set([].concat((f.cfg.oas||[]).map(o=> +numOA(o.c)), numsOA(f.data.oa).map(Number)).filter(Boolean))], uno = ns.length === 1 ? ns[0] : null, oaDe = (t)=> M[nrmInd(t)] || uno || ns[0] || null;
+/* En la diagnóstica los OA son del curso anterior: se nombran, pero no cuentan como OA de este curso */
+async function critFicha(f, tipo){ const L = await critFicha_(f, tipo); return esDiag(f.cfg) && f.cfg.nivelOA && f.cfg.nivelOA !== nivelDeCurso(f.cfg.curso) ? L.map(c=> Object.assign(c, c.oa ? {t:`${c.t} (OA ${c.oa} de ${f.cfg.nivelOA}°)`} : {}, {oa:null, ind:""})) : L; }
+async function critFicha_(f, tipo){
+  const nivel = nivOA(f.cfg), M = await mapaInd(f.cfg.asig, nivel), ns = [...new Set([].concat((f.cfg.oas||[]).map(o=> +numOA(o.c)), numsOA(f.data.oa).map(Number)).filter(Boolean))], uno = ns.length === 1 ? ns[0] : null, oaDe = (t)=> M[nrmInd(t)] || uno || ns[0] || null;
   let I = (f.data.indicadores||[]).map(x=> String(x).trim()).filter(indValido); if(!I.length) I = (f.cfg.oas||[]).flatMap(o=> o.elegidos ? o.i || [] : []).slice(0, 5);
   const uInd = I.length === 1 ? I[0] : "";
   if(tipo === "ticket") return f.data.ticket.items.slice(0, 5).map(x=> ({t:sinEmoji(String(x.q||"")).trim(), q:1, oa:uInd ? oaDe(uInd) : uno || ns[0] || null, ind:uInd}));
