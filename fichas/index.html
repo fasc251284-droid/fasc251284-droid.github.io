@@ -156,7 +156,7 @@ body.editando .editando-bar{display:flex}
 .it{margin:0 0 10px 4px; break-inside:avoid}
 .it .n{font-weight:700; margin-right:4px}
 .ops{display:grid; grid-template-columns:1fr 1fr; gap:3px 18px; margin:4px 0 0 20px}
-.ops.una{grid-template-columns:1fr}
+.ops.una{grid-template-columns:minmax(0,1fr)} .ops.una .op{display:flex; align-items:flex-start} .ops.una .op .l{flex:0 0 auto; margin-top:.1em} .ops.una .op > :not(.l){flex:1 1 auto; min-width:0}
 .op .l{display:inline-block; width:1.833em; height:1.833em; border:1.5px solid #333; border-radius:50%; text-align:center; line-height:1.583em; font-size:.8em; font-weight:700; margin-right:6px}
 .vf{display:flex; gap:10px; align-items:flex-start}
 .vf .caja{flex:0 0 auto; border:1.5px solid #333; border-radius:4px; width:52px; height:24px; text-align:center; font-size:12px; color:#777; line-height:21px}
@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.35.1">
+<link rel="stylesheet" href="tema.css?v=3.36.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1556,14 +1556,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.35.1"></script>
-<script src="omr.js?v=3.35.1"></script>
-<script src="simcemat.js?v=3.35.1"></script>
-<script src="imagenes.js?v=3.35.1"></script>
-<script src="precisas.js?v=3.35.1"></script>
+<script src="caligrafia.js?v=3.36.0"></script>
+<script src="omr.js?v=3.36.0"></script>
+<script src="simcemat.js?v=3.36.0"></script>
+<script src="imagenes.js?v=3.36.0"></script>
+<script src="precisas.js?v=3.36.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.35.1";
+const VERSION_APP = "3.36.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1727,7 +1727,6 @@ const figSVG = (d)=>{ if(!d || !window.SIMAT) return null; const k = figSVG.k ||
 const figHTML = (d, cl="")=>{ const g = figSVG(d); return g ? `<div class="fig-p ${cl}">${g.svg.replace("<svg ", `<svg role="img" aria-label="${esc(g.desc)}" `)}</div>` : ""; };
 const figPDF = (d, mx, mg)=>{ const g = figSVG(d); if(!g) return null; const w = Math.min(mx, g.w*.8, 590*g.w/g.h); return {svg:g.svg, width:Math.round(w*10)/10, margin:mg || [16,4,0,4]}; };
 /* Dibujo angosto y alternativas cortas: van lado a lado y se ahorra papel */
-const alLado = (it)=>{ const g = it.fig && !it.figOps && figSVG(it.fig); return !!g && g.w <= 356 && g.h >= 70 && it.opciones.every(o=> String(o).length <= 26); };
 /* Ilustraciones y fotos que usan los dibujos de una ficha: se cargan antes de mostrar o descargar */
 async function prepFicha(f){ if(!f || !window.SIMAT || !SIMAT.preparar) return false; const F = f.data.niveles.flatMap(n=> n.secciones.flatMap(s=> [s.fig].concat((s.items||[]).flatMap(figsDe)))).filter(Boolean); if(!F.length) return false; await cargar3D(); let n = await SIMAT.preparar(F, ilu3D, fotoLeer); if(!n && typeof ponerFotos === "function" && hayPorBuscar(f)) n = await ponerFotos(f); if(n && figSVG.k) figSVG.k.clear(); return !!n; }
 const listaFicha = async (f)=>{ for(let i=0; i<4 && await prepFicha(f); i++); }; // antes de descargar: todo cargado
@@ -2296,15 +2295,14 @@ const CAT_TXT = `{"dib":"infografia","t":"título","e":"🤕","in":"una oración
 {"dib":"noticia","m":"nombre del diario","f":"fecha","t":"titular","ba":"bajada","e":["🦌","🌲"],"pf":"pie de foto","x":"3 a 5 párrafos separados por \\n"}
 {"dib":"receta","t":"título","e":"🍓","a":"Ingredientes","m":["🍓 6 frutillas","🍯 miel"],"p":["paso 1","paso 2","paso 3"],"n":"consejo"} (sirve para recetas, instrucciones de juegos y experimentos; "a" puede ser "Materiales")
 {"dib":"comic","t":"título","v":[{"n":"narración opcional","p":[["👧","globo de diálogo"],["👦","globo"]],"f":"⚽"}]} (3 a 6 viñetas; 1 o 2 personajes por viñeta, siempre con el mismo emoji; "f" es un objeto del fondo; globos de máximo 14 palabras)`;
-const CAT_CIE = `{"dib":"escena","t":"título opcional","i":[["🌵","Cactus"],["🐧","Pingüino"]]} (1 a 6 dibujos con su nombre, o con letras si la pregunta pide reconocerlos)
-{"dib":"cadena","i":[["🌿","Pasto"],["🐇","Conejo"],["🦊","Zorro"]]} (cadena alimentaria o secuencia; la flecha va hacia quien se alimenta)
-{"dib":"trofica","n":[["🌿","Pasto"],["🐇","Conejo"],["🐁","Ratón"],["🦊","Zorro"]],"f":[[0,1],[0,2],[1,3],[2,3]]} (trama alimentaria; "f": flechas [alimento, consumidor] por posición en "n")
-{"dib":"ciclo","t":"título","i":[["🥚","Huevo"],["🐛","Oruga"],["🍃","?"],["🦋","Mariposa"]]} (3 a 6 etapas en orden; "?" esconde la que se pregunta)
+const CAT_CIE = `{"dib":"escena","t":"título opcional","i":[["🌵","Cactus","cactus desert"],["🐧","Pingüino","penguin"]]} (1 a 6 fotos con su nombre, o con letras si la pregunta pide reconocerlos)
+{"dib":"cadena","i":[["🌿","Pasto","grass field"],["🐇","Conejo","rabbit"],["🦊","Zorro","fox"]]} (cadena alimentaria o secuencia; la flecha va hacia quien se alimenta)
+{"dib":"trofica","n":[["🌿","Pasto","grass field"],["🐇","Conejo","rabbit"],["🐁","Ratón","field mouse"],["🦊","Zorro","fox"]],"f":[[0,1],[0,2],[1,3],[2,3]]} (trama alimentaria; "f": flechas [alimento, consumidor] por posición en "n")
+{"dib":"ciclo","t":"título","i":[["🥚","Huevo","butterfly egg leaf"],["🐛","Oruga","caterpillar"],["🍃","?","butterfly chrysalis"],["🦋","Mariposa","butterfly"]]} (3 a 6 etapas en orden; "?" esconde la que se pregunta)
 {"dib":"compara","t":"Experimento","c":[{"n":"Vaso 1","e":["🪴","☀️","💧"],"d":["Con luz","50 mL de agua"]},{"n":"Vaso 2","e":["🪴","💧"],"d":["Sin luz","50 mL de agua"]}]} (2 a 4 casos de un experimento)
-{"dib":"planta","l":{"raiz":"A","tallo":"B","hoja":"C","flor":"D","fruto":"E"}} · {"dib":"tierra","l":{"corteza":"1","manto":"2","nucleo_externo":"3","nucleo_interno":"4"}} · {"dib":"volcan","l":{"crater":"A","chimenea":"B","camara":"C","cono":"D","lava":"E"}} (letra o nombre que muestra cada parte; deja fuera las que no se usan)
 {"dib":"circuito","pila":1,"amp":1,"int":"abierto | cerrado","corte":false,"n":"Circuito 1"} (la app enciende la ampolleta solo si corresponde)
 {"dib":"termometro","v":[18,34],"n":["Mañana","Tarde"],"a":0,"b":40} · {"dib":"particulas","k":["solido","liquido","gas"],"n":["1","2","3"]} · {"dib":"fuerza","e":"📦","i":"10 N","d":"25 N"} (fuerza a la izquierda y a la derecha)
-{"dib":"imanes","p":[["N","S","N","S"]],"n":["A"]} (polos de dos imanes, de izquierda a derecha) · {"dib":"solar","m":{"3":"X"}} (reemplaza el nombre del tercer planeta) · {"dib":"luna","f":["nueva","creciente","llena","menguante"],"n":["1","2","3","4"]}`;
+{"dib":"imanes","p":[["N","S","N","S"]],"n":["A"]} (polos de dos imanes, de izquierda a derecha) · {"dib":"luna","f":["nueva","creciente","llena","menguante"],"n":["1","2","3","4"]}`;
 const CAT_TIE = `{"dib":"tiempo","t":"título","h":[["1810","Primera Junta de Gobierno","🏛️"],["1818","Batalla de Maipú","⚔️"]]} (3 a 7 hechos en orden)`;
 const CON_GRAF = /Matem|Ciencias Nat|Historia|Física|Tecnolog/;
 const catFig = (asig, ev, cambio)=> /Matem/.test(asig||"") ? catGraf(asig) : `
@@ -2314,12 +2312,12 @@ IMÁGENES: la app pone fotos reales o dibuja a color lo que pidas en "fig". Usa 
 ${REGLA_PREC}
 ${CAT_LAM(asig)}Textos con diseño (van solo en secciones "texto"):
 ${CAT_TXT}
-${/Ciencias Nat/.test(asig) ? "Láminas de Ciencias:\n" + CAT_CIE + "\n" + CAT_ILU(asig) : /Historia/.test(asig) ? "Línea de tiempo:\n" + CAT_TIE + "\n" : `Dibujos con nombre: {"dib":"escena","t":"título opcional","i":[["⚽","Balón"],["🏀","Balón de básquetbol"]]} (1 a 6)\n`}${CON_GRAF.test(asig) ? "Gráficos y tablas:\n" + CAT_GRAF + "\n" : ""}
+${/Ciencias Nat/.test(asig) ? "Láminas de Ciencias:\n" + CAT_CIE + "\n" + CAT_ILU(asig) : /Historia/.test(asig) ? "Línea de tiempo:\n" + CAT_TIE + "\n" : `Fotos con nombre: {"dib":"escena","t":"título opcional","i":[["⚽","Balón de fútbol","soccer ball"],["🏀","Balón de básquetbol","basketball ball"]]} (1 a 6)\n`}${CON_GRAF.test(asig) ? "Gráficos y tablas:\n" + CAT_GRAF + "\n" : ""}
 Fotos reales (la app las busca en bancos de imágenes y elige la que corresponde):
 {"dib":"fotografia","q":"pudu deer","es":"pudú","e":"🦌","t":"título opcional","x":"leyenda opcional"} (una foto; "q": 2 o 3 búsquedas en inglés separadas por |, de la más exacta a la más general, de 1 a 3 palabras cada una, ej: "pudu deer | small deer forest"; "es": en español, lo que debe verse; "e": un emoji de respaldo)
 {"dib":"galeria","t":"título opcional","i":[{"q":"cactus desert","es":"cactus en el desierto","e":"🌵","n":"A"},{"q":"water lily pond","es":"nenúfar en una laguna","e":"🪷","n":"B"}]} (2 a 4 fotos para comparar o reconocer; "n": letra o nombre)
 En "noticia", "infografia" y "afiche" agrega siempre "foto":{"q":"...","es":"...","e":"🦌"}.
-Orden para elegir: 1) la lámina exacta con partes señaladas, si existe para ese contenido; 2) foto cuando el tema existe de verdad y se puede fotografiar (animales, plantas, paisajes, lugares y patrimonio de Chile, objetos, alimentos, deportes, fenómenos naturales); 3) lámina de proceso o de experimento; 4) "escena" con emojis solo para objetos simples que el emoji muestra tal cual.
+Orden para elegir: 1) la lámina exacta con partes señaladas, si existe para ese contenido; 2) foto cuando el tema existe de verdad y se puede fotografiar (animales, plantas, paisajes, lugares y patrimonio de Chile, objetos, alimentos, deportes, fenómenos naturales); 3) lámina de proceso o de experimento; 4) "escena" para reconocer o comparar 1 a 6 cosas concretas. En "escena", "cadena", "ciclo" y "trofica" el tercer dato de cada elemento es la foto que buscará la app: 1 a 3 palabras en inglés que nombren justo eso; el emoji queda solo de respaldo.
 No sabes qué foto exacta saldrá: pregunta por lo que cualquier buena foto de eso deja ver, no por cantidades, colores ni detalles del fondo. No pidas personas con nombre, marcas ni personajes.
 CUÁNTAS: ${cambio ? "conserva las que ya hay y agrega o cambia solo las que pida el profesor." : /Lenguaje|Inglés/.test(asig) ? (ev ? "si hay dos o más textos, al menos la mitad son textos con diseño, de formas distintas entre sí (infografía, afiche, noticia, receta o historieta); los demás son cuentos, fábulas u otros textos corridos, sin imagen. Si hay un solo texto, elige la forma que mejor sirva al OA." : "si el OA trabaja textos no literarios, usa al menos un texto con diseño; si es literario, el texto corrido va sin imagen.") : /Ciencias Nat/.test(asig) ? (ev ? "al menos la mitad de las preguntas se responden mirando una imagen (lámina, experimento, gráfico, tabla o infografía), como en el SIMCE. Agrupa 2 a 4 preguntas por imagen cuando se pueda." : "incluye al menos una lámina o un experimento con preguntas sobre él.") : ev ? "al menos un tercio de las preguntas se responden mirando una imagen." : "úsalas cuando ayuden a entender; una bien elegida basta."}
 Preguntas que salen de la imagen: haz que el estudiante observe, compare, interprete e infiera (qué muestra, para qué sirve, qué relación hay entre la imagen y el texto, qué siente un personaje, qué pasaría si…). La respuesta sale de la imagen o de unirla con lo aprendido.
@@ -2889,8 +2887,7 @@ function seccionHTML(s, ni, si){
     }
     case "seleccion":
       s.items.forEach((it, i)=>{
-        const largo = sim || it.opciones.some(o=>o.length>34);
-        h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div class="${alLado(it) ? "lado" : ""}">${figHTML(it.fig)}${it.figOps ? "" : botFoto(it.fig, `${p}.items.${i}.fig`, true)}<div class="ops ${largo && !it.figOps || alLado(it) ? "una" : ""} ${sim?"simce":""}">` +
+        h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}<div>${figHTML(it.fig)}${it.figOps ? "" : botFoto(it.fig, `${p}.items.${i}.fig`, true)}<div class="ops ${it.figOps ? "" : "una"} ${sim?"simce":""}">` +
           it.opciones.map((op,k)=>`<div class="op ${it.figOps ? "op-fig" : ""}"><span class="l">${(sim ? LETM : LET)[k]}</span>${it.figOps ? figHTML(it.figOps[k], "chica") : E(`${p}.items.${i}.opciones.${k}`, op)}</div>`).join("") + `</div></div></div>`;
       });
       break;
@@ -3641,7 +3638,7 @@ async function crearPDF(partes){
     let h = 30 + (s.consigna ? lin(s.consigna, 105) : 0);
     switch(s.tipo){
       case "texto": if(s.fig && figSVG(s.fig)) h += figPDF(s.fig, 515).width * figSVG(s.fig).h / figSVG(s.fig).w + 12; if(!soloFig(s)) h += s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).reduce((a,x)=>a + lin(x) + 5, 16); break;
-      case "seleccion": s.items.forEach(it=>{ const largo = it.opciones.some(o=>o.length>34); if(it.fig && figSVG(it.fig)) h += figSVG(it.fig).h*.8 + 8; if(it.figOps) h += it.figOps.reduce((a, x)=> a + (figSVG(x)||{h:0}).h*.4, 0); h += lin(it.pregunta) + (largo ? it.opciones.length : Math.ceil(it.opciones.length/2)) * 14 + 9; }); break;
+      case "seleccion": s.items.forEach(it=>{ if(it.fig && figSVG(it.fig)) h += figSVG(it.fig).h*.8 + 8; if(it.figOps) h += it.figOps.reduce((a, x)=> a + (figSVG(x)||{h:0}).h*.4, 0); h += lin(it.pregunta) + it.opciones.length * 14 + 9; }); break;
       case "vf": s.items.forEach(it=>{ h += lin(it.afirmacion, 88) + 7; }); break;
       case "completar": h += (s.banco.length ? 26 : 0); s.items.forEach(it=>{ h += lin(it.texto) + 8; }); break;
       case "unir": s.pares.forEach(p=>{ h += Math.max(lin(p.a, 38), lin(p.b, 38)) + 10; }); break;
@@ -3665,13 +3662,11 @@ async function crearPDF(partes){
           layout:{hLineWidth:()=>0.7, vLineWidth:()=>0.7, hLineColor:()=>"#c9d6de", vLineColor:()=>"#c9d6de", fillColor:()=>"#fbfdfe", paddingLeft:()=>9, paddingRight:()=>9, paddingTop:()=>7, paddingBottom:()=>3}, margin:[0,0,0,4]});
         break;
       case "seleccion": s.items.forEach((it, i)=>{
-        const largo = sim || it.opciones.some(o=>o.length>34);
-        const ops = it.opciones.map((op,k)=>({text:[{text: sim ? `${LETM[k]}.   ` : `${LET[k]}) `, bold:true}, op], margin:[0, sim ? 2 : 1, 0, sim ? 2 : 1]}));
-        const filas = []; if(largo) ops.forEach(o=>filas.push([o])); else for(let k=0;k<ops.length;k+=2) filas.push([ops[k], ops[k+1] || ""]);
+        /* Una alternativa por línea en todas las pruebas; si ocupa dos líneas, la segunda parte bajo el texto y no bajo la letra */
+        const ops = it.opciones.map((op,k)=>({columns:[{width:sim ? 20 : 16, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, {width:"*", text:op}], columnGap:0, margin:[0, sim ? 2 : 1, 0, sim ? 2 : 1]})), filas = ops.map(o=> [o]);
         if(it.figOps){ const F = it.figOps.map((x, k)=>({columns:[{width:20, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, Object.assign({}, figPDF(x, 215, [0,1,0,5]))]}));
           items.push({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", {table:{widths:["*","*"], body:[[F[0], F[1] || ""]].concat(F.length > 2 ? [[F[2], F[3] || ""]] : [])}, layout:sinBordes, margin:[16,3,0,0]}], unbreakable:true, margin:[0,0,0,9]}); return; }
-        if(alLado(it)) items.push({stack:[{text:[num(i), it.pregunta]}, {columns:[Object.assign(figPDF(it.fig, 280), {margin:[0,0,0,0]}), {width:"*", stack:ops, margin:[0, Math.max(0, (figPDF(it.fig, 280).width / figSVG(it.fig).w * figSVG(it.fig).h - it.opciones.length*18)/2), 0, 0]}], columnGap:30, margin:[16,4,0,2]}], unbreakable:true, margin:[0,0,0,9]});
-        else items.push({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", {table:{widths: largo ? ["*"] : ["*","*"], body:filas}, layout:sinBordes, margin:[16,2,0,0]}], margin:[0,0,0,7]});
+        items.push({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", {table:{widths:["*"], body:filas}, layout:sinBordes, margin:[16,2,0,0]}], margin:[0,0,0,7]});
       }); break;
       case "vf": if(sim){ s.items.forEach((it, i)=> items.push({text:[num(i), it.afirmacion, {text:"  (V o F en tu hoja de respuestas)", fontSize:8.5, color:"#666"}], margin:[0,0,0,7]})); break; }
         s.items.forEach((it, i)=> items.push({columns:[
@@ -3886,7 +3881,7 @@ async function crearWord(partes){
       if(s.consigna) out.push(P(runsNeg(s.consigna).map(r=> typeof r === "string" ? T(r, {size:21, color:"333333"}) : T(r.text, {size:21, color:"333333", bold:true})), {keepNext:true}));
       switch(s.tipo){
         case "texto": if(FW(s.fig)) out.push(P([FW(s.fig, Math.min(1.1, 820 / figSVG(s.fig).h))], {alignment:D.AlignmentType.CENTER, spacing:{after:140}})); if(soloFig(s)) break; s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).forEach(x=> out.push(P(T(x), {alignment:D.AlignmentType.JUSTIFIED, keepLines:false, spacing:{after:120}}))); break;
-        case "seleccion": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); if(it.figOps){ it.figOps.forEach((x,k)=> out.push(P([T(sim ? `${LETM[k]}.   ` : `${LET[k]}) `, {bold:true}), FW(x, .85)], {indent:{left:500}, spacing:{after:60}, keepNext: k < it.figOps.length-1}))); out.push(P(T(""), {spacing:{after:40}})); return; } it.opciones.forEach((op,k)=> out.push(P(T(sim ? `${LETM[k]}.   ${op}` : `${LET[k]}) ${op}`), {indent:{left:500}, spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
+        case "seleccion": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); if(it.figOps){ it.figOps.forEach((x,k)=> out.push(P([T(sim ? `${LETM[k]}.   ` : `${LET[k]}) `, {bold:true}), FW(x, .85)], {indent:{left:500}, spacing:{after:60}, keepNext: k < it.figOps.length-1}))); out.push(P(T(""), {spacing:{after:40}})); return; } it.opciones.forEach((op,k)=> out.push(P([T(sim ? `${LETM[k]}.` : `${LET[k]})`, {bold:true}), new D.TextRun({children:[new D.Tab()]}), T(op)], {indent:{left:880, hanging:380}, tabStops:[{type:D.TabStopType.LEFT, position:880}], spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
         case "vf": s.items.forEach((it,i)=> out.push(sim ? P([T(`${o+i+1}. `, {bold:true}), T(it.afirmacion), T("  (V o F en tu hoja de respuestas)", {size:17, color:"666666"})]) : P([T("____  ", {bold:true}), T(`${i+1}. `, {bold:true}), T(it.afirmacion)]))); break;
         case "completar":
           if(s.banco.length) out.push(P([T("Palabras: ", {bold:true, color:"1F7FB0"}), T(s.banco.join("     "))], {border:{top:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, bottom:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, left:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, right:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}}, spacing:{after:160}}));
@@ -9774,18 +9769,18 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.35.1"></script>
-<script src="clases.js?v=3.35.1"></script>
-<script src="fotos.js?v=3.35.1"></script>
-<script src="lecturas.js?v=3.35.1"></script>
-<script src="actos.js?v=3.35.1"></script>
-<script src="aula.js?v=3.35.1"></script>
-<script src="ejemplos.js?v=3.35.1"></script>
-<script src="mantener.js?v=3.35.1"></script>
-<script src="accesible.js?v=3.35.1"></script>
-<script src="sinimagen.js?v=3.35.1"></script>
-<script src="anual.js?v=3.35.1"></script>
-<script src="tarjetas.js?v=3.35.1"></script>
-<script src="ayuda.js?v=3.35.1"></script>
+<script src="laminas.js?v=3.36.0"></script>
+<script src="clases.js?v=3.36.0"></script>
+<script src="fotos.js?v=3.36.0"></script>
+<script src="lecturas.js?v=3.36.0"></script>
+<script src="actos.js?v=3.36.0"></script>
+<script src="aula.js?v=3.36.0"></script>
+<script src="ejemplos.js?v=3.36.0"></script>
+<script src="mantener.js?v=3.36.0"></script>
+<script src="accesible.js?v=3.36.0"></script>
+<script src="sinimagen.js?v=3.36.0"></script>
+<script src="anual.js?v=3.36.0"></script>
+<script src="tarjetas.js?v=3.36.0"></script>
+<script src="ayuda.js?v=3.36.0"></script>
 </body>
 </html>
