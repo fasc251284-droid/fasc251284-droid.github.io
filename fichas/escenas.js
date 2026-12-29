@@ -195,13 +195,21 @@ const DELIC = / (pubert|adolescen|sexual|menstrua|genital|reproductor|reproducti
 const temaDelic = (...t)=>{ const P = typeof herrActual !== "undefined" && herrActual === "presenta" && PRES.doc, f = P ? null : st.ficha; return DELIC.test(llanoE(t.concat(P ? [P.tit, P.obj, (P.inds || []).join(" ")] : f ? [f.data.titulo, f.data.objetivo] : []).join(" "))); };
 /* Pone las escenas que corresponden. R: las que eligió la IA {índice: clave} */
 function ponEscenas(P, R, solo){ const us = new Set(P.laminas.map(l=> esEsc(l.pic) ? l.pic.slice(5) : "").filter(Boolean)); let n = 0; const pon = (l, k)=>{ us.add(k); l.pic = "3d:e-" + k; delete l.foto; n++; };
-  const L = P.laminas.map((l, i)=> ({l, i})).filter(z=> (solo === undefined || z.i === solo) && ESC_K(z.l) && !z.l.fig && !z.l.foto && !z.l.pic);
-  L.forEach(({l, i})=>{ const k = R && String(R[i] || "").replace(/^e-/, ""); if(k && hayEsc(k) && !us.has(k)) pon(l, k); });
-  /* Primero las láminas que enseñan, después el objetivo y la portada. En una pregunta solo decide la IA: por las palabras podría delatar la respuesta */
-  const or = (l)=> l.k === "objetivo" ? 2 : l.k === "portada" ? 1 : 0;
+  const L = P.laminas.map((l, i)=> ({l, i})).filter(z=> (solo === undefined || z.i === solo) && ESC_K(z.l) && !z.l.fig && !z.l.foto && !z.l.pic), pidio = new Set() /* la IA propuso una que ya estaba puesta: se busca otra por el texto */;
+  L.forEach(({l, i})=>{ const k = R && String(R[i] || "").replace(/^e-/, ""); if(k && hayEsc(k)) us.has(k) ? pidio.add(l) : pon(l, k); });
+  /* Primero la portada, después las láminas que enseñan y al final el objetivo. En una pregunta solo decide la IA: por las palabras podría delatar la respuesta */
+  const or = (l)=> l.k === "objetivo" ? 2 : l.k === "portada" ? 0 : 1;
   L.filter(z=> !z.l.pic).sort((x, y)=> or(x.l) - or(y.l)).forEach(({l})=>{ const no = new Set([...us].concat(l.eno || [])), mv = l.mov && ESC_MOV[l.mov], po = l.k === "portada"; let k = "";
-    if(mv && !no.has(mv)) k = mv; else if(po){ const t = l.tit + " " + P.tit, x = textoLam(l) + " " + (P.obj || ""); k = escenaDe(t, x, P.asig, no) || escenaDe(t, x, P.asig, new Set(l.eno || [])); } else if(!R && l.k !== "pregunta") k = escenaDe(l.tit, textoLam(l) + " " + (l.q || ""), P.asig, no);
+    if(mv && !no.has(mv)) k = mv; else if(po){ const t = l.tit + " " + P.tit, x = textoLam(l) + " " + (P.obj || ""); k = escenaDe(t, x, P.asig, no); } else if((!R || pidio.has(l)) && l.k !== "pregunta") k = escenaDe(l.tit, textoLam(l) + " " + (l.q || ""), P.asig, no);
     if(k) pon(l, k); else { const d = dibDe(l, P.asig); if(d && !P.laminas.some(x=> x.pic === d)) l.pic = d; } }); return n; }
+/* Ninguna imagen se repite en una presentación: ni entre láminas, ni entre los íconos, ni un ícono con la imagen de una lámina.
+   Entre dos iguales queda la que eligió el profesor. Si una lista tiene un ícono repetido, toda la lista pasa a llevar números, para que quede pareja. Devuelve cuántas láminas perdieron su imagen */
+const claveImg = (l)=> l.fig ? "g:" + JSON.stringify(l.fig) : l.foto ? "f:" + (l.foto.id || l.foto.t || l.foto.u) : l.pic ? "u:" + PIC_URL(l.pic) : l.mov ? "m:" + l.mov : "";
+const yaUsada = (P, l)=>{ const k = claveImg(l); return k ? P.laminas.findIndex(x=> x !== l && claveImg(x) === k) : -1; };
+function sinRepetir(P){ let q = 0; const us = new Set(), L = P.laminas; [...L].sort((a, b)=> (b.fm ? 1 : 0) - (a.fm ? 1 : 0)).forEach(l=>{ const k = claveImg(l); if(!k) return; if(!us.has(k)){ us.add(k); return; } if(l.fig){ if(l.k !== "pregunta"){ delete l.fig; q++; } return; } delete l.foto; delete l.mov; delete l.fm; l.pic = 0; q++; });
+  const de = (e)=>{ let u = ""; try{ u = iluL(e); }catch(x){} return "u:" + (u || e); };
+  const lista = (I, quita)=>{ const K = I.filter(Boolean).map(de); if(new Set(K).size < K.length || K.some(k=> us.has(k))) quita(); else K.forEach(k=> us.add(k)); }, e = (t)=> LAM.par(t).e, s = (t)=> LAM.par(t).t;
+  L.forEach(l=>{ ["pts","pasos","ops"].forEach(c=>{ if(Array.isArray(l[c])) lista(l[c].map(e), ()=>{ l[c] = l[c].map(t=> e(t) ? s(t) : t); }); }); ["af","co"].forEach(c=>{ if(Array.isArray(l[c])) lista(l[c].map(x=> e(x.t)), ()=> l[c].forEach(x=>{ if(e(x.t)) x.t = s(x.t); })); }); if(Array.isArray(l.cartas)) lista(l.cartas.map(x=> x.e), ()=> l.cartas.forEach(x=>{ x.e = ""; })); }); return q; }
 /* La IA lee cada lámina y elige una escena, o ninguna */
 async function escenasIA(P, solo){ const L = P.laminas.map((l, i)=> ({l, i})).filter(z=> (solo === undefined || z.i === solo) && ESC_K(z.l) && !z.l.fig && !z.l.foto && !z.l.pic); if(!ajustes.clave || !navigator.onLine || !L.length) return null; const no = new Set(P.laminas.map(l=> esEsc(l.pic) ? l.pic.slice(5) : "").filter(Boolean));
   try{ const r = extraerJSON(await Promise.race([llamarGemini(`Eres editor de material escolar en Chile. Presentación de ${P.asig}, ${P.curso}: "${P.tit}". ${P.obj ? `Objetivo: ${P.obj}` : ""}
