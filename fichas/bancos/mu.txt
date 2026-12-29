@@ -1,0 +1,34 @@
+@1:1,2:1,3:1,4:1,5:1,6:1|las cualidades del sonido|cualidad|Reconocen las cualidades del sonido.
+la altura | permite distinguir un sonido agudo de uno grave | El canto de un pajarito es agudo y el rugido de un león es grave.
+la intensidad | permite distinguir un sonido fuerte de uno suave | Primero susurramos y después cantamos con toda la voz.
+la duración | permite distinguir un sonido largo de uno corto | La sirena suena mucho rato y el golpe de caja, un instante.
+el timbre | permite reconocer qué instrumento o voz suena | Con los ojos cerrados sabes que es una guitarra y no una flauta.
+@1:4,2:4,3:4,4:4,5:4,6:4|las familias de instrumentos|familia|Clasifican instrumentos musicales según cómo producen el sonido.
++ la familia de voces
+la familia de cuerdas | suena cuando vibra una cuerda | La guitarra, el violín y el charango son ejemplos.
+la familia de vientos | suena cuando vibra el aire en un tubo | La flauta, la trompeta y la zampoña son ejemplos.
+la familia de percusión | suena al golpear, agitar o frotar | El bombo, el triángulo y las maracas son ejemplos.
+? ¿Qué instrumento se toca soplando? | La quena | El cultrún | El cuatro | El pandero
+? ¿Qué instrumento es de percusión? | El cultrún | La trutruca | El charango | La flauta dulce
+? ¿Qué instrumento tiene cuerdas? | El charango | El bombo | La zampoña | El triángulo
+@3:1,4:1,5:1,6:1,7:2,8:2|los elementos del lenguaje musical|elemento|Identifican elementos del lenguaje musical.
+el pulso | es el latido regular de la música | Marchas al compás de la canción sin apurarte.
+el ritmo | es la combinación de sonidos largos y cortos | Con las palmas repites el patrón: largo, corto, corto.
+la melodía | es la sucesión de notas que puedes tararear | Reconoces la canción aunque no tenga letra.
+la armonía | es el conjunto de sonidos que suenan a la vez y acompañan | La guitarra toca acordes mientras alguien canta.
+el tempo | es la velocidad de la música | Repiten la canción, ahora más rápida.
+la dinámica | es el cambio entre fuerte y suave | La orquesta empieza muy despacito y termina muy fuerte.
+@3:3,4:3,5:3,6:3,5:7,6:7,7:7,8:7|la música en Chile y su contexto|música|Relacionan músicas con el contexto en que surgen.
+la cueca | acompaña el baile nacional con guitarra, pandero y arpa | Se escucha en las ramadas de septiembre.
+el huaino | es propio del altiplano y se toca con zampoña y charango | Se escucha en carnavales del norte.
+el ül | es el canto tradicional mapuche | Puede cantarse en una ceremonia junto al cultrún.
+la Nueva Canción Chilena | reunió raíces folclóricas y temas sociales en los años sesenta | Violeta Parra y Víctor Jara fueron sus referentes.
+@3:1,4:1,5:1|la forma musical|forma|Identifican secciones y formas musicales.
+? Una canción tiene estrofa, coro y otra vez estrofa. ¿Qué forma tiene? | ABA | AB | AAA | ABC
+? ¿Qué parte de la canción se repite con la misma letra? | El coro | La introducción | El título | El silencio
+? ¿Qué es un canon? | Cantar la misma melodía entrando en distinto momento | Cantar solo el coro | Tocar sin ritmo | Cantar en silencio
+@5:1,6:1,7:2,8:2|la notación musical|figura|Reconocen figuras musicales y su duración.
+la redonda | dura cuatro tiempos | Llena sola un compás de cuatro cuartos.
+la blanca | dura dos tiempos | Dos de ellas llenan un compás de cuatro cuartos.
+la negra | dura un tiempo | Coincide con cada paso de una marcha.
+la corchea | dura medio tiempo | Dos de ellas caben en un pulso.

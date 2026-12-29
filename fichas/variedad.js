@@ -21,7 +21,7 @@ ${REGLA_VAR}
 `; }
 
 /* ---------- Orden ---------- */
-const DIB_F = {pictograma:"pictograma", escena:"foto", fotografia:"foto", galeria:"foto"};
+const DIB_F = {pictograma:"pictograma", escena:"foto", fotografia:"foto", galeria:"foto", cuadro:"tabla"};
 const formaIt = (it)=> !it ? "" : it.fig ? DIB_F[it.fig.dib] || it.fig.dib : it.figOps ? "op-" + (it.figOps[0]||{}).dib : "texto";
 const arranque = (it)=> planoTxt(String(enunciado(it) || "").replace(/^[^¿]*(?=¿)/, "")).split(" ").slice(0, 4).join(" ");
 /* Reparte: primero sale la forma que más queda, sin repetir la anterior si hay otra */
