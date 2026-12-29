@@ -32,7 +32,23 @@ const TJ_T = {
   dino:{n:"Dinos", g:["#c3e34a","#3a9a34"], d:"#1d4d14", a:"#ffffff", o:"#43932a"},
   dulce:{n:"Dulces", g:["#ff93c9","#a64fe0"], d:"#6a1b86", a:"#fff3a0", o:"#c23fa0"},
   heroe:{n:"Héroes", g:["#f23a55","#2a3fc4"], d:"#1c1d6b", a:"#ffe04a", o:"#d4264a"},
-  iris:{n:"Arcoíris", g:["#7bdcff","#a98bff"], d:"#3b2a94", a:"#ffffff", o:"#6b55d9"}
+  iris:{n:"Arcoíris", g:["#7bdcff","#a98bff"], d:"#3b2a94", a:"#ffffff", o:"#6b55d9"},
+  granja:{n:"Granja", g:["#7cc93f","#2f7d2a"], d:"#1c4a17", a:"#fff06a", o:"#3b8a2e"},
+  playa:{n:"Playa", g:["#2cc4dc","#0b7fae"], d:"#0a4866", a:"#fff27a", o:"#0b86a8"},
+  circo:{n:"Circo", g:["#e8402c","#a3180f"], d:"#5e0d08", a:"#ffe04a", o:"#c22a1a"},
+  castillo:{n:"Castillo", g:["#b79cf5","#6b8f3a"], d:"#4a2a86", a:"#ffffff", o:"#7d55c9"},
+  nieve:{n:"Nieve", g:["#8cc4f2","#3d7fc4"], d:"#123f75", a:"#ffffff", o:"#2f74b8"},
+  otono:{n:"Otoño", g:["#f5a02c","#b8470f"], d:"#6b2408", a:"#fff3a0", o:"#c4560f"},
+  fiesta:{n:"Fiesta", g:["#c94fd0","#6d1c80"], d:"#430d52", a:"#ffe04a", o:"#a32bb0"},
+  musica:{n:"Música", g:["#4a3fae","#251a63"], d:"#160f42", a:"#ffd84a", o:"#4f3fb8"},
+  robot:{n:"Robots", g:["#0f86a6","#0a3752"], d:"#062436", a:"#7df3ff", o:"#0b7894"},
+  ciencia:{n:"Ciencia", g:["#2fae72","#0c5a3c"], d:"#063a26", a:"#eaff6a", o:"#168a55"},
+  autos:{n:"Autos", g:["#2f9cf0","#39424d"], d:"#122c4a", a:"#ffe04a", o:"#d0271d"},
+  pirata:{n:"Piratas", g:["#f0724a","#5a3a7a"], d:"#4a1a2e", a:"#ffe27a", o:"#a8461f"},
+  sur:{n:"Sur", g:["#2c93ea","#2d6b3a"], d:"#0b3a66", a:"#ffffff", o:"#1f6fb0"},
+  primavera:{n:"Primavera", g:["#5cc6f0","#6ab52f"], d:"#14526f", a:"#ffffff", o:"#3f8f22"},
+  mascotas:{n:"Mascotas", g:["#ffc46b","#ee6a5c"], d:"#7a2a1e", a:"#ffffff", o:"#d4553f"},
+  noche:{n:"Noche", g:["#123a86","#0a1c3a"], d:"#071633", a:"#ffd84a", o:"#1c4f9e"}
 };
 const TJ_IM = new Map(), TJ_IMG = new Map();
 const tjPic = (e)=>{ if(hayEsc(e)) return "3d:e-" + e; const u = ilu3D(e); return u ? "3d:" + u.slice(3, -5) : ""; };
@@ -103,7 +119,7 @@ const TJ_F = {
 /* Una tarjeta de w x h puntos. c: {x texto, im imagen, solo:"img"|"txt"}, D: imágenes de adorno */
 function tjDibuja(x, w, h, s, c, fon, esc, num){
   const T = TJ_T[s.tema], M = s.mod, F = !s.ahorro, R = Math.min(18, w * .07), p = Math.max(7, Math.min(w, h) * .045), r = rng(77 + (num || 0) * 13); x.save(); tjCaja(x, 0, 0, w, h, R); x.clip();
-  if(F){ const g = x.createLinearGradient(0, 0, w * .4, h); g.addColorStop(0, T.g[0]); g.addColorStop(1, T.g[1]); x.fillStyle = g; x.fillRect(0, 0, w, h); x.save(); if(fon) tjLlena(x, fon, 0, 0, w, h, w > h ? .5 : .08); else TJ_F[s.tema](x, w, h, r); x.restore(); } else { x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); }
+  if(F){ const g = x.createLinearGradient(0, 0, w * .4, h); g.addColorStop(0, T.g[0]); g.addColorStop(1, T.g[1]); x.fillStyle = g; x.fillRect(0, 0, w, h); x.save(); if(fon) tjLlena(x, fon, 0, 0, w, h, w > h ? .5 : .08); else if(TJ_F[s.tema]) TJ_F[s.tema](x, w, h, r); x.restore(); } else { x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); }
   const panel = (a, b, an, al, re=12)=>{ x.save(); if(F){ x.shadowColor = "rgba(0,0,30,.28)"; x.shadowBlur = 7 * (x._k || 1); x.shadowOffsetY = 2 * (x._k || 1); } x.fillStyle = "#fff"; tjCaja(x, a, b, an, al, re); x.fill(); x.restore(); x.strokeStyle = F ? T.a : T.o; x.lineWidth = F ? 2.2 : 1.2; tjCaja(x, a, b, an, al, re); x.stroke(); };
   /* la imagen: las ilustraciones y fotos llenan su marco; los dibujos sueltos van completos sobre blanco */
   const foto = (a, b, an, al, re=12, marco=true)=>{ if(marco) panel(a, b, an, al, re); const g = marco ? 3 : 0; if(!c.llena){ tjImagen(x, c.im, a + an / 2, b + al / 2, Math.min(an, al) - 2 * g - 8, 0, F); return; } x.save(); tjCaja(x, a + g, b + g, an - 2 * g, al - 2 * g, Math.max(3, re - g)); x.clip(); tjLlena(x, c.im, a + g, b + g, an - 2 * g, al - 2 * g, .5, .3); x.restore(); };

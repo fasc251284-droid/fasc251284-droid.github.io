@@ -2,7 +2,9 @@
 "use strict";
 window.LAM = (()=>{
   const TEMAS = {oceano:{n:"Océano", d:"#0b3c6f", a:"#0a86b0", b:"#ffc93c", r:"#e8505b", l:"#e3f5fb"}, selva:{n:"Selva", d:"#0f4d3a", a:"#1b8a5a", b:"#ffd23f", r:"#e8622c", l:"#e6f7ec"}, volcan:{n:"Volcán", d:"#641a2b", a:"#d9481f", b:"#ffc145", r:"#11887b", l:"#fff0e6"},
-    galaxia:{n:"Galaxia", d:"#2b1a5e", a:"#7246e8", b:"#ffd166", r:"#dc3f86", l:"#f0eaff"}, recreo:{n:"Recreo", d:"#1b3a8a", a:"#d85f00", b:"#ffd60a", r:"#0a8f80", l:"#fff5dc"}, cancha:{n:"Cancha", d:"#123f2a", a:"#2f8f2f", b:"#fff04d", r:"#d1432f", l:"#ecf8e4"}};
+    galaxia:{n:"Galaxia", d:"#2b1a5e", a:"#7246e8", b:"#ffd166", r:"#dc3f86", l:"#f0eaff"}, recreo:{n:"Recreo", d:"#1b3a8a", a:"#d85f00", b:"#ffd60a", r:"#0a8f80", l:"#fff5dc"}, cancha:{n:"Cancha", d:"#123f2a", a:"#2f8f2f", b:"#fff04d", r:"#d1432f", l:"#ecf8e4"},
+    atardecer:{n:"Atardecer", d:"#4a1d4f", a:"#c2410c", b:"#ffd166", r:"#a21caf", l:"#fff1e6"}, frutilla:{n:"Frutilla", d:"#6b0f2e", a:"#d6245c", b:"#ffe066", r:"#2f8f4e", l:"#ffeaf1"}, glaciar:{n:"Glaciar", d:"#12355b", a:"#2b78b8", b:"#a5f0ff", r:"#5b4bd1", l:"#eaf5ff"},
+    otono:{n:"Otoño", d:"#4a2511", a:"#a8500f", b:"#ffc857", r:"#a3271f", l:"#fdf2df"}, robot:{n:"Robots", d:"#0a2a3c", a:"#0b7894", b:"#7df3ff", r:"#d9480f", l:"#e6f8fb"}, copihue:{n:"Copihue", d:"#123c2c", a:"#b3192e", b:"#ffd9a0", r:"#1b7a4b", l:"#fdeeee"}};
   const TIPOS = {portada:["Portada","🚀"], objetivo:["Nuestra meta","🎯"], previos:["¿Qué sabemos ya?","🧠"], activacion:["Reto inicial","🧩"], contenido:["Descubre","💡"], ejemplo:["Ejemplo","🔍"], dato:["¿Sabías que…?","⚡"], tarjetas:["Tarjetas sorpresa","🃏"], vf:["¿Verdadero o falso?","⚖️"], clasifica:["Clasifica","🧺"], ordena:["Ordena","🔢"], pregunta:["Pregunta","❓"], actividad:["¡Manos a la obra!","🛠️"], salida:["Ticket de salida","🎟️"], cierre:["Para cerrar","🏁"]};
   const SIN_CARA = {"🤔":"🧩", "🤯":"⚡", "🧐":"🔍", "🤓":"📚", "😎":"🏆", "🤩":"🌟", "🥳":"🎉", "😀":"⭐", "😃":"⭐", "😄":"⭐", "😁":"⭐", "😊":"⭐", "🙂":"⭐"};
   const INTER = ["tarjetas","vf","clasifica","ordena","pregunta"], OPC = ["#d62f4b","#2158c4","#a85f00","#1a7d43"], SI = "#1a7d43", NO = "#c62f3c", TX = "#16252f";
