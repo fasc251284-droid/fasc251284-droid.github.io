@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.59.0">
+<link rel="stylesheet" href="tema.css?v=3.60.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1557,14 +1557,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.59.0"></script>
-<script src="omr.js?v=3.59.0"></script>
-<script src="simcemat.js?v=3.59.0"></script>
-<script src="imagenes.js?v=3.59.0"></script>
-<script src="precisas.js?v=3.59.0"></script>
+<script src="caligrafia.js?v=3.60.0"></script>
+<script src="omr.js?v=3.60.0"></script>
+<script src="simcemat.js?v=3.60.0"></script>
+<script src="imagenes.js?v=3.60.0"></script>
+<script src="precisas.js?v=3.60.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.59.0";
+const VERSION_APP = "3.60.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1754,7 +1754,7 @@ function preguntasNum(f, nv){
     s.items.forEach((it, i)=>{ n++; const num = esSimce(f) ? o + i + 1 : i + 1;
       const resp = s.tipo === "seleccion" ? (esSimce(f) ? LETM : LET)[it.correcta] || "?" : s.tipo === "vf" ? (it.respuesta ? "V" : "F") : s.tipo === "completar" ? it.respuesta : (it.respuesta || "Respuesta personal");
       out.push({num, si, tipo:s.tipo, ops:(it.opciones||[]).length, resp, ind:it.ind || "", hab:(habsValidas(f.cfg.asig, [it.hab])[0] || it.hab || ""), oa:it.oa || "", cog:it.cog || "", ev: !(f.cfg.plantilla === "diagnostica" && !s.puntaje),
-        err: Array.isArray(it.errores) ? it.errores.map((e,k)=> e && k !== it.correcta ? `${(esSimce(f) ? LETM : LET)[k]}: ${e}` : "").filter(Boolean).join(" · ") : (it.pauta3 ? "Pauta: " + it.pauta3 : "")}); }); });
+        err: Array.isArray(it.errores) ? it.errores.map((e,k)=> e && k !== it.correcta ? `${(esSimce(f) ? LETM : LET)[k]}: ${e}` : "").filter(Boolean).join(" · ") : (it.pauta3 ? pautaTxt(f, s, it) : "")}); }); });
   return out;
 }
 async function svgPNG(svg, w, h, k=4, limpio){ const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); await im.decode();
@@ -2420,7 +2420,7 @@ Responde SOLO con JSON: {"titulo":"título del texto","contenido":"párrafos sep
 function construirPrompt(cfg){
   if(cfg.mant) return promptMantener(cfg); if(cfg.plantilla === "registro") return promptRegistro(cfg);
   let pl = PLANTILLAS.find(p=>p.id===cfg.plantilla);
-  const notaDiag = cfg.plantilla === "diagnostica" && cfg.oas && cfg.oas.length ? `\nIMPORTANTE (diagnóstico): los OA indicados son del curso anterior (${cfg.nivelOA ? cfg.nivelOA + "° básico" : "año anterior"}), los imprescindibles para empezar ${cfg.curso}. ${cfg.oas.some(o=> o.motivo) ? "Motivo de cada uno: " + cfg.oas.filter(o=> o.motivo).map(o=> o.c + " (" + o.motivo + ")").join("; ") + ". Da más peso a los que tuvieron logro bajo. En los que dicen «no abordado» o «abordado en parte», pregunta por las nociones de base que permiten aprenderlo: no supongas que el contenido se enseñó completo." : ""} Usa esos códigos en "oa".` : "";
+  const notaDiag = (cfg.plantilla === "diagnostica" && cfg.oas && cfg.oas.length ? `\nIMPORTANTE (diagnóstico): los OA indicados son del curso anterior (${cfg.nivelOA ? cfg.nivelOA + "° básico" : "año anterior"}), los imprescindibles para empezar ${cfg.curso}. ${cfg.oas.some(o=> o.motivo) ? "Motivo de cada uno: " + cfg.oas.filter(o=> o.motivo).map(o=> o.c + " (" + o.motivo + ")").join("; ") + ". Da más peso a los que tuvieron logro bajo. En los que dicen «no abordado» o «abordado en parte», pregunta por las nociones de base que permiten aprenderlo: no supongas que el contenido se enseñó completo." : ""} Usa esos códigos en "oa".` : "") + (esEval(cfg.plantilla) && !esDiag(cfg) ? `\nEn cada pregunta de tipo "abierta" agrega "pauta3" con este formato exacto: "Logrado: … / Medianamente logrado: … / Por lograr: …". Cada nivel dice, en una oración concreta, qué contiene la respuesta de ESA pregunta. La sección "abierta" vale 2 puntos por pregunta.` : "");
   if(cfg.plantilla === "ficha" && (cfg.proposito === "repaso" || cfg.proposito === "tarea")) pl = PLANTILLAS.find(p=> p.id === cfg.proposito);
   const nivelesTxt = cfg.niveles.map(id=>{
     if(id==="refuerzo") return '- "refuerzo": mismas metas con más apoyo: instrucciones cortas y claras, un ejemplo resuelto al inicio de cada sección, banco de palabras, menos ítems y opciones más simples.';
@@ -3088,7 +3088,7 @@ function pintarBarra(){
     const marcas = (esEval(f.cfg.plantilla) || nv.secciones.some(s=> s.puntaje)) && preguntasNum(f, nv).some(q=> q.tipo === "seleccion" || q.tipo === "vf");
     if(marcas && esSimce(f)) pon("corregir", "scan-line", "Corregir con la cámara");
     if(marcas && !f.filaDe) pon("filab", "copy", filaBde(f) ? "Ver fila B" : "Crear fila B");
-    if(opcionesF(f).length && (!esEval(f.cfg.plantilla) || !esSimce(f) || opcionesF(f).some(o=> o[0] === "escritas"))) pon("formativa", "list-checks", esDiag(f.cfg) ? "Revisar redacción" : "Revisión rápida"); if(esDiag(f.cfg) && !f.filaDe) pon("andiag", "chart-column", "Análisis");
+    if(opcionesF(f).length && (!esEval(f.cfg.plantilla) || !esSimce(f) || opcionesF(f).some(o=> o[0] === "escritas"))) pon("formativa", "list-checks", esEval(f.cfg.plantilla) && opcionesF(f).some(o=> o[0] === "escritas") ? "Revisar redacción" : "Revisión rápida"); if(esEval(f.cfg.plantilla) && !f.filaDe) pon("andiag", "chart-column", "Análisis");
     pon("partes", "pen-line", "Cambiar una parte");
     if(itemsRev(f).length){ const r = revVigente(f), p = r ? r.difs.filter(d=> !d.ok).length : 0;
       pon("revisar", "circle-check", !r ? (f.rev ? "Revisar de nuevo" : "Revisar respuestas") : p ? `${p} por mirar` : "Respuestas revisadas", "", !r ? "" : p ? "ojo" : "bien"); } }
@@ -3206,11 +3206,11 @@ function pruebaAlCorrector(f){
   /* Si ya estaba en el Corrector se usa la misma, sin duplicarla ni perder sus resultados */
   const L = K.kit.corrector = K.kit.corrector || [], ya = L.find(x=> x.fid === pr.fid);
   if(ya){ pr.id = ya.id; const conRes = Object.keys(ya.res||{}).length; if(!conRes && ya.n === pr.n) Object.assign(ya, pr, {curso:ya.curso, exig:ya.exig, res:{}});
-    else if(conRes && ya.n === pr.n){ if(b) ya.b = b; if(!(ya.oaq||[]).some(Boolean)) ya.oaq = pr.oaq; if((ya.pauta.join() !== pr.pauta.join() || ptsPr(ya).join() !== pts.join() || (+ya.esc||0) !== esc_) && confirm("La pauta o los puntajes de esta prueba cambiaron. ¿Usar los nuevos? Las notas se recalculan.")){ ya.pauta = pr.pauta; ya.let = pr.let; ya.pts = pts; ya.esc = esc_; } ya.t = Date.now(); }
+    else if(conRes && ya.n === pr.n){ if(b) ya.b = b; if(conNota(f) && escritasDe(f, nv).length) ya.esc = esc_; if(!(ya.oaq||[]).some(Boolean)) ya.oaq = pr.oaq; if((ya.pauta.join() !== pr.pauta.join() || ptsPr(ya).join() !== pts.join() || (+ya.esc||0) !== esc_) && confirm("La pauta o los puntajes de esta prueba cambiaron. ¿Usar los nuevos? Las notas se recalculan.")){ ya.pauta = pr.pauta; ya.let = pr.let; ya.pts = pts; ya.esc = esc_; } ya.t = Date.now(); }
     else if(!conRes) L[L.indexOf(ya)] = pr; else { pr.id = "pr" + uid(); ya.fid = ""; L.push(pr); } }
   else L.push(pr);
   guardarKit(); K.curso = ya ? ya.curso : cid; abrirHerramienta("corrector"); setTimeout(()=>{ const b = document.querySelector(`#herrBody [data-p="${pr.id}"], [data-p="${pr.id}"]`); if(b) b.click(); }, 150);
-  toast(esc_ ? `Pauta lista. Las preguntas escritas valen ${nq(fmtP(esc_), "punto", "puntos")}: los anotas tú por estudiante y se suman a la nota.` : esDiag(f.cfg) && escritasDe(f, nv).length ? "Pauta lista: fotografía las hojas. La redacción se marca en «Revisar redacción»." : "Pauta lista en el Corrector: fotografía las hojas de respuestas", esc_ ? 6000 : 3500);
+  toast(esc_ ? `Pauta lista. ${escritasDe(f, nv).length ? "La redacción se marca con A, E o I y se suma sola a la nota." : `Lo escrito vale ${nq(fmtP(esc_), "punto", "puntos")}: lo anotas tú por estudiante y se suma a la nota.`}` : esDiag(f.cfg) && escritasDe(f, nv).length ? "Pauta lista: fotografía las hojas. La redacción se marca en «Revisar redacción»." : "Pauta lista en el Corrector: fotografía las hojas de respuestas", esc_ ? 6000 : 3500);
 }
 $("#btnEditar").onclick = ()=>{ document.body.classList.toggle("editando"); pintarHoja(); if(document.body.classList.contains("editando")) toast("Toca un texto para cambiarlo"); };
 $("#btnListoEd").onclick = ()=>{ document.body.classList.remove("editando"); arreglarSolo(st.ficha); guardarFicha(); pintarHoja(); toast("Cambios guardados"); };
@@ -3482,7 +3482,7 @@ function aplicarParte(f, o, txt){
     if(s.tipo === "completar" && s.banco.length){ const b = new Set(s.banco.map(planoTxt)); nue.forEach(x=>{ if(x.respuesta && !b.has(planoTxt(x.respuesta))){ b.add(planoTxt(x.respuesta)); s.banco.push(x.respuesta); } }); s.banco = barajar(s.banco, hash(s.banco.join())); } }
   else if(o.ac === "agregar"){ recordarAntes(f); let en = o.si + 1; const guia = f.cfg.plantilla === "guia";
     if(guia){ while(en > 0 && ES_CIE.test(L[en - 1].titulo)) en--; if(!ES_DES.test(n.titulo) && !ES_INI.test(n.titulo) && !ES_CIE.test(n.titulo)) n.titulo = "Desarrollo: " + (n.titulo || tituloPorTipo(n.tipo)); }
-    if(!L.some(x=> x.puntaje)) delete n.puntaje; else if(!n.puntaje && n.tipo !== "texto") n.puntaje = (n[campoParte(n)]||[1]).length; L.splice(en, 0, n); o.va = en; }
+    if(!L.some(x=> x.puntaje)) delete n.puntaje; else if(!n.puntaje && n.tipo !== "texto") n.puntaje = (n[campoParte(n)]||[1]).length * (n.tipo === "abierta" ? 2 : 1); L.splice(en, 0, n); o.va = en; }
   else { recordarAntes(f); const m = [["Inicio", ES_INI], ["Desarrollo", ES_DES], ["Cierre", ES_CIE]].find(x=> x[1].test(s.titulo)); if(!n.titulo) n.titulo = s.tipo === n.tipo ? s.titulo : ""; if(m && !m[1].test(n.titulo)) n.titulo = m[0] + ": " + (n.titulo || tituloPorTipo(n.tipo));
     const c = campoParte(n); if(!s.puntaje) delete n.puntaje; else n.puntaje = c && k ? pts(n[c].length) : s.puntaje; L[o.si] = n; }
   arreglarSolo(f); guardarFicha(); { const dif = difHoja({niveles:JSON.parse(ANTES.L[ANTES.L.length - 1]).niveles}, {niveles:f.data.niveles}); avisoHoja(f, !!dif, dif || "La IA devolvió esa parte igual que antes. Escribe qué quieres cambiar en «Pídelo con tus palabras»."); if(!dif) return; }
@@ -4816,7 +4816,7 @@ const MOMENTOS = [
   {n:"02", et:"En clases", ico:"👥", tit:"Dirige la clase", des:"Pasa lista, organiza grupos y maneja los tiempos.", h:[
     ["asistencia","✅","Asistencia"],["instrucciones","","Instrucciones en pantalla"],["conversar","","Pensar, conversar y compartir"],["pasillo","","Atrasos y permisos de baño"],["reloj","⏱️","Temporizador e intervalos"],["grupos","🧩","Generador de grupos"],["ruleta","🎡","Ruleta de nombres"],["plano","🪑","Plano de sala"],["marcador","🏆","Marcador por equipos"],["ruido","🔊","Semáforo de ruido"]]},
   {n:"03", et:"Evaluar", ico:"✅", tit:"Evalúa y califica", des:"Corrige, crea instrumentos y calcula notas.", h:[
-    ["notas","","Notas y promedios del curso"],["corrector","📷","Corrector con cámara"],["pendientes","","Pruebas pendientes"],["formativa","✅","Revisión rápida (sin nota)"],["diag","","Análisis de la diagnóstica"],["rubrica","📐","Instrumentos de evaluación"],["planillas","🗒️","Planillas con la nómina"],["decimas","➕","Registro de décimas"],["escala","📏","Escala de notas"],["promedios","🧮","Calculadora de promedios"],["exportar","📊","Exportar notas al libro"],["calendario","📅","Calendario de evaluaciones"],["promocion","📈","Promoción y acompañamiento"]]},
+    ["notas","","Notas y promedios del curso"],["corrector","📷","Corrector con cámara"],["pendientes","","Pruebas pendientes"],["formativa","✅","Revisión rápida"],["diag","","Análisis de pruebas"],["rubrica","📐","Instrumentos de evaluación"],["planillas","🗒️","Planillas con la nómina"],["decimas","➕","Registro de décimas"],["escala","📏","Escala de notas"],["promedios","🧮","Calculadora de promedios"],["exportar","📊","Exportar notas al libro"],["calendario","📅","Calendario de evaluaciones"],["promocion","📈","Promoción y acompañamiento"]]},
   {n:"04", et:"Curso y familias", ico:"🤝", tit:"Acompaña a tu curso", des:"Comunicaciones, entrevistas, autorizaciones y cuidado de los estudiantes.", h:[
     ["comunicacion","✉️","Comunicaciones"],["entrevistas","🤝","Entrevistas con apoderados"],["reunion","","Reunión de apoderados"],["apoyos","🧩","Inclusión: PACI y apoyos"],["visuales","","Historias y apoyos visuales"],["informe","🏠","Informe al hogar"],["autorizaciones","📝","Autorizaciones con colilla"],["anotacion","🖊️","Anotaciones"],["salud","❤️","Indicaciones médicas"],["accidente","🚑","Accidente escolar"]]},
   {n:"05", et:"Registros", ico:"🗂️", tit:"Registra y documenta", des:"Leccionario, bitácora, documentos, actos, diplomas e implementos.", h:[
@@ -6359,6 +6359,7 @@ async function enTelefono(prompts, foto, pend, hechas, alAvance){
 function ponerImagen(data, cfg){ if(!cfg.imgEn || !cfg.img || data.niveles.some(n=> n.secciones.some(s=> s.fig && s.fig.dib === "foto"))) return; const m = data._img || {}; delete data._img;
   data.niveles.forEach(nv=>{ const k = nv.secciones.findIndex(s=> !/^\W*(\d\W*)?inicio/i.test(s.titulo||"")); nv.secciones.splice(cfg.plantilla === "guia" ? Math.max(0, k) : 0, 0, {tipo:"texto", titulo:(cfg.plantilla === "guia" ? "Desarrollo: " : "") + (m.titulo || "Observa la imagen"), consigna:"Observa con atención la imagen. Con ella responderás las preguntas.", fig:{dib:"foto", id:cfg.img.id, w:cfg.img.w, h:cfg.img.h}, contenido:m.descripcion || "Imagen entregada por el profesor.", soloFig:true}); }); }
 function completarPrueba(data, cfg){
+  ponPuntosEsc(data, cfg);
   ponerImagen(data, cfg);
   if(cfg.objetivo) data.objetivo = cfg.objetivo;
   const deProg = (cfg.oas||[]).flatMap(o=> o.i||[]).concat(cfg._prog || []); delete cfg._prog;
@@ -6945,21 +6946,22 @@ Responde solo JSON: {"preguntas":[{"n":1,"habilidad":"...","oa":"OA 1","tema":".
   };
   let pautaAb = false, colaCo = [], colaTot = 0, fallasCo = [], siguienteCola = ()=>{}; // hojas leídas que falta revisar
   const pintarPrueba = (pr)=>{
+    const RD = redDe(pr); if(RD) sincEsc(RD.f);
     const al = nomina(pr.curso), lista_ = Object.entries(pr.res||{}).sort((a,b)=>a[0].localeCompare(b[0]));
     const listaPauta = pr.pauta.every(Boolean), listos = lista_.filter(([,r])=> conEsc(pr, r)), faltanE = lista_.filter(([,r])=> !conEsc(pr, r));
     c.innerHTML = `<button class="btn sec" id="coVolver" style="margin-bottom:10px">‹ Pruebas de ${esc(nombreCurso(pr.curso))}</button>
       <details class="card co-habs" id="coPauta" ${!listaPauta || pautaAb ? "open" : ""}><summary><b>${esc(pr.nom)}</b><small>${listaPauta ? "✓ Pauta completa" : "Falta la pauta"}</small></summary><p class="nota">Toca la alternativa correcta de cada pregunta${pr.b ? " de la fila A. La B se corrige sola" : ""}.</p>${grillaHTML(pr, pr.pauta, "gPauta")}
       <div class="fila2" style="margin-top:10px"><label class="campo"><span>Exigencia (%)</span><input class="inp" id="coEx" type="number" min="40" max="80" value="${pr.exig}"></label>
       <label class="campo"><span>Nota mínima</span><select class="inp" id="coMin"><option value="2">2,0</option><option value="1" ${minPr(pr) === 1 ? "selected" : ""}>1,0</option></select></label></div>
-      <label class="campo"><span>Puntos de las preguntas escritas (0 si no tiene)</span><input class="inp" id="coEsc" inputmode="decimal" value="${fmtP(+pr.esc||0)}"></label></details>
+      ${RD ? `<p class="nota">Lo escrito vale ${nq(fmtP(+pr.esc), "punto", "puntos")}, igual que en la prueba.</p>` : `<label class="campo"><span>Puntos de las preguntas escritas (0 si no tiene)</span><input class="inp" id="coEsc" inputmode="decimal" value="${fmtP(+pr.esc||0)}"></label>`}</details>
       <div class="fila2"><button class="btn sec" id="coHojas">🖨️ Hojas de respuesta</button><button class="btn sec" id="coMano">✍️ Corregir a mano</button></div>
       <div class="fila2" style="margin-top:10px"><button class="btn pri" id="coFoto">📷 Tomar foto</button><button class="btn pri" id="coVarias">🖼️ Varias fotos</button></div>
       <p class="nota" style="margin:8px 4px 0">Imprime aquí las hojas con nombre y la app reconocerá a cada estudiante. En la foto deben verse los cuatro cuadrados negros, una hoja por foto.</p>
       <input type="file" id="coInp" accept="image/*" capture="environment" style="display:none"><input type="file" id="coInpV" accept="image/*" multiple style="display:none">
       ${fallasCo.length ? `<div class="card" style="margin-top:12px"><h2>${fallasCo.length === 1 ? "Esta foto no se pudo leer" : `Estas ${fallasCo.length} fotos no se pudieron leer`}</h2><p class="nota" style="margin-top:0">Repítelas desde arriba, con buena luz y los cuatro cuadrados negros a la vista.</p><div class="co-fallas">${fallasCo.map(u=>`<img src="${u}" alt="Foto sin leer">`).join("")}</div></div>` : ""}
       <div id="coRev"></div>
-      <div class="card" style="margin-top:12px"><h2>Resultados (${lista_.length}/${al.length || "—"})</h2>${lista_.length ? `${faltanE.length ? `<div class="aviso" style="margin-bottom:10px"><b>${faltanE.length === 1 ? "Falta 1 puntaje escrito" : `Faltan ${faltanE.length} puntajes escritos`}:</b> anótalos abajo para tener ${faltanE.length === 1 ? "esa nota" : "esas notas"}.</div>` : ""}${listos.length ? nivelesHTML(listos.map(([,r])=> pctR(pr, r))) : ""}<table class="t-res"><tr><th>Estudiante</th><th>Puntaje</th><th>Nota</th></tr>${lista_.map(([n,r])=>{ const p = puntosR(pr, r), no = notaR(pr, r), nv = nivelRef(pctR(pr, r)); return `<tr class="${no != null && no<4?"bajo":""}" data-al="${esc(n)}"><td>${esc(n)}${pr.b ? ` <small class="fila-t">${r.f === "B" ? "B" : "A"}</small>` : ""}</td><td>${no == null ? "Falta" : `${fmtP(p)}/${fmtP(maxT(pr))}`}${r.dec ? ` <small class="fila-t">+${fmt1(r.dec)}</small>` : ""}</td><td><b>${fmt1(no)}</b>${no == null ? "" : `<i class="nv-pt" style="background:${nv.c}" title="${nv.t}"></i>`}</td></tr>`; }).join("")}</table><p class="nota">Toca un nombre para revisar su hoja.</p>${al.length && lista_.length < al.length ? `<p class="nota"><b>Falta${al.length - lista_.length === 1 ? "" : "n"} por corregir:</b> ${al.filter(n=> !pr.res[n]).map(esc).join(", ")}</p>` : ""}` : `<p class="nota">Aún no hay hojas corregidas.</p>`}</div>
-      ${+pr.esc && lista_.length ? `<div class="card" id="coEscritas"><h2>Preguntas escritas (máximo ${fmtP(+pr.esc)})</h2><p class="nota" style="margin-top:0">Anota los puntos que obtuvo cada estudiante. Se suman a la nota.</p><div class="esc-l">${lista_.map(([n,r])=>`<label><span>${esc(n)}</span><input class="inp" data-esc="${esc(n)}" inputmode="decimal" enterkeyhint="next" placeholder="–" value="${r.e == null ? "" : fmtP(r.e)}" aria-label="Puntos escritos de ${esc(n)}"></label>`).join("")}</div></div>` : ""}
+      <div class="card" style="margin-top:12px"><h2>Resultados (${lista_.length}/${al.length || "—"})</h2>${lista_.length ? `${faltanE.length ? `<div class="aviso" style="margin-bottom:10px"><b>${RD ? `Falta la redacción de ${nq(faltanE.length, "estudiante", "estudiantes")}` : faltanE.length === 1 ? "Falta 1 puntaje escrito" : `Faltan ${faltanE.length} puntajes escritos`}:</b> ${RD ? "revísala" : "anótalos"} abajo para tener ${faltanE.length === 1 ? "esa nota" : "esas notas"}.</div>` : ""}${listos.length ? nivelesHTML(listos.map(([,r])=> pctR(pr, r))) : ""}<table class="t-res"><tr><th>Estudiante</th><th>Puntaje</th><th>Nota</th></tr>${lista_.map(([n,r])=>{ const p = puntosR(pr, r), no = notaR(pr, r), nv = nivelRef(pctR(pr, r)); return `<tr class="${no != null && no<4?"bajo":""}" data-al="${esc(n)}"><td>${esc(n)}${pr.b ? ` <small class="fila-t">${r.f === "B" ? "B" : "A"}</small>` : ""}</td><td>${no == null ? "Falta" : `${fmtP(p)}/${fmtP(maxT(pr))}`}${r.dec ? ` <small class="fila-t">+${fmt1(r.dec)}</small>` : ""}</td><td><b>${fmt1(no)}</b>${no == null ? "" : `<i class="nv-pt" style="background:${nv.c}" title="${nv.t}"></i>`}</td></tr>`; }).join("")}</table><p class="nota">Toca un nombre para revisar su hoja.</p>${al.length && lista_.length < al.length ? `<p class="nota"><b>Falta${al.length - lista_.length === 1 ? "" : "n"} por corregir:</b> ${al.filter(n=> !pr.res[n]).map(esc).join(", ")}</p>` : ""}` : `<p class="nota">Aún no hay hojas corregidas.</p>`}</div>
+      ${RD && lista_.length ? redTarjeta(pr, RD, lista_) : +pr.esc && lista_.length ? `<div class="card" id="coEscritas"><h2>Preguntas escritas (máximo ${fmtP(+pr.esc)})</h2><p class="nota" style="margin-top:0">Anota los puntos que obtuvo cada estudiante. Se suman a la nota.</p><div class="esc-l">${lista_.map(([n,r])=>`<label><span>${esc(n)}</span><input class="inp" data-esc="${esc(n)}" inputmode="decimal" enterkeyhint="next" placeholder="–" value="${r.e == null ? "" : fmtP(r.e)}" aria-label="Puntos escritos de ${esc(n)}"></label>`).join("")}</div></div>` : ""}
       <div id="coHabs"></div>
       ${analisisHTML(pr, lista_)}
       ${preguntasHTML(pr, lista_)}
@@ -6973,7 +6975,7 @@ Responde solo JSON: {"preguntas":[{"n":1,"habilidad":"...","oa":"OA 1","tema":".
     $("#coPauta").ontoggle = e=>{ pautaAb = e.target.open; };
     $("#gPauta").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const q = +b.dataset.q; pr.pauta[q] = pr.pauta[q] === b.dataset.l ? "" : b.dataset.l; pr.t = Date.now(); guardarKit(); pintarPrueba(pr); };
     $("#coEx").onchange = e=>{ pr.exig = Math.max(40, Math.min(80, +e.target.value || 60)); pr.t = Date.now(); guardarKit(); pintarPrueba(pr); };
-    $("#coEsc").onchange = e=>{ pr.esc = leerPts(e.target.value, 200) || 0; pr.t = Date.now(); guardarKit(); const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); };
+    if(RD) activarRedTarjeta(pr, RD, ()=>{ const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); }); else $("#coEsc").onchange = e=>{ pr.esc = leerPts(e.target.value, 200) || 0; pr.t = Date.now(); guardarKit(); const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); };
     $("#coMin").onchange = e=>{ pr.min = +e.target.value; pr.t = Date.now(); guardarKit(); const y = window.scrollY; pintarPrueba(pr); window.scrollTo({top:y}); };
     /* Mientras se escribe solo cambia la fila del estudiante; todo se redibuja al salir de la lista, para no perder el lugar */
     if($("#coEscritas")){ const card = $("#coEscritas"); let cambio = false;
@@ -7040,7 +7042,7 @@ Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente $
           ${Object.entries(DU).map(([k, t])=>[t, duda.map((d, i)=> d === k ? numPr(V, i) : 0).filter(Boolean)]).filter(([, l])=> l.length).map(([t, l])=>`<div class="aviso" style="margin-bottom:8px"><b>${l.length === 1 ? "Pregunta" : "Preguntas"} ${t}:</b> ${l.join(", ")}</div>`).join("")}
           <p class="nota" style="margin:0 0 6px">Verde: correcta · Rojo: incorrecta${duda.some(Boolean) ? " · Borde amarillo: míralas en la foto" : ""}. Toca para corregir.</p>
           ${grillaHTML(V, resp, "gRev", duda)}
-          ${+pr.esc ? `<label class="campo" style="margin-top:14px"><span>Puntos de las preguntas escritas (máximo ${fmtP(+pr.esc)})</span><input class="inp" id="revE" inputmode="decimal" placeholder="Puedes anotarlo después" value="${punE == null ? "" : fmtP(punE)}"></label>` : ""}
+          ${RD ? `<p class="nota" style="margin:12px 0 0">La redacción se marca aparte, en «Revisar redacción».</p>` : +pr.esc ? `<label class="campo" style="margin-top:14px"><span>Puntos de las preguntas escritas (máximo ${fmtP(+pr.esc)})</span><input class="inp" id="revE" inputmode="decimal" placeholder="Puedes anotarlo después" value="${punE == null ? "" : fmtP(punE)}"></label>` : ""}
           <div class="rev-tot">${totRev()}</div>
           <div class="fila2"><button class="btn sec" id="revNo">${leido.guardada ? "Cerrar" : "Descartar"}</button><button class="btn pri" id="revSi">Guardar</button></div>${leido.guardada ? `<button class="btn peligro full" id="revQuitar" style="margin-top:10px">Quitar esta hoja</button>` : ""}</div>`;
         $("#gRev").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const q = +b.dataset.q; resp[q] = resp[q] === b.dataset.l ? "" : b.dataset.l; duda[q] = ""; alumno = $("#revAl").value; dib(); };
@@ -7054,7 +7056,7 @@ Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente $
           if($("#revE")){ punE = leerPts($("#revE").value, +pr.esc); if(punE == null && $("#revE").value.trim()){ toast(`El puntaje escrito va de 0 a ${fmtP(+pr.esc)}`, 3500); $("#revE").focus(); return; } }
           if(pr.res[a] && a !== leido.guardada && !confirm(`${a} ya tiene una hoja corregida. ¿Reemplazarla?`)) return;
           if(leido.guardada && a !== leido.guardada) quitarHoja(pr, leido.guardada); // la hoja era de otro estudiante: se cambia, no se copia
-          const dec_ = (pr.res[a]||{}).dec; pr.res[a] = fila === "B" ? {r:respBaA(pr, resp), t:Date.now(), f:"B"} : {r:resp.slice(), t:Date.now()}; if(punE != null) pr.res[a].e = punE; if(dec_) pr.res[a].dec = dec_; pr.t = Date.now(); guardarKit(); toast(conEsc(pr, pr.res[a]) ? `Guardado: ${a} · nota ${fmt1(notaR(pr, pr.res[a]))}` : `Guardado: ${a} · falta el puntaje escrito`, 3500); const y = window.scrollY; const mas = colaCo.length; pintarPrueba(pr); if(!mas) window.scrollTo({top:y}); };
+          const dec_ = (pr.res[a]||{}).dec, o_ = (pr.res[a] || pr.res[leido.guardada] || {}).o; pr.res[a] = fila === "B" ? {r:respBaA(pr, resp), t:Date.now(), f:"B"} : {r:resp.slice(), t:Date.now()}; if(punE != null) pr.res[a].e = punE; if(dec_) pr.res[a].dec = dec_; if(o_ != null) pr.res[a].o = o_; if(RD) sincEsc(RD.f); pr.t = Date.now(); guardarKit(); toast(conEsc(pr, pr.res[a]) ? `Guardado: ${a} · nota ${fmt1(notaR(pr, pr.res[a]))}` : `Guardado: ${a} · falta ${RD ? "la redacción" : "el puntaje escrito"}`, 3500); const y = window.scrollY; const mas = colaCo.length; pintarPrueba(pr); if(!mas) window.scrollTo({top:y}); };
         $("#coRev").scrollIntoView({behavior:"smooth", block:"start"});
       };
       dib();
@@ -9748,7 +9750,7 @@ const ICO_H = {formativa:"list-checks", diag:"target", notas:"book-open", anual:
   autorizaciones:"file-pen-line", acto:"megaphone", salud:"heart-pulse", implementos:"package", accidente:"siren", bitacora:"camera", exportar:"file-spreadsheet", midia:"sun", juegos:"timer", sopa:"type", rubrica:"grid-3x3", banco:"layout-grid", actividades:"lightbulb", pendientes:"hourglass", instrucciones:"monitor", conversar:"messages-square", pasillo:"arrow-right-left", etiquetas:"ticket", reunion:"users", promocion:"target", apoyos:"puzzle", reflexion:"message-square"};
 const COLOR_M = [{c:"var(--c-antes)", ct:"#e2f0f8", i:"clipboard-list"}, {c:"var(--c-sala)", ct:"#e1f3ea", i:"users"}, {c:"var(--c-eval)", ct:"#fbf0d9", i:"circle-check"}, {c:"var(--c-desp)", ct:"#ece6f8", i:"messages-square"}, {c:"#0f6b78", ct:"#dcf0f2", i:"notebook-pen"}];
 /* palabras para el buscador de herramientas */
-const CLAVES_H = {diag:"evaluacion diagnostica analisis resultados objetivos abordados inicio de ano nivel anterior redaccion alternativas apoyo", formativa:"evaluacion formativa guia ficha ticket de salida logrado en proceso no logrado adecuado elemental insuficiente niveles simce indicador descendido retroalimentacion desarrollo preguntas escritas", notas:"notas jp2 promedio promedios calificaciones registro libro semestre poner agregar nota anual asignatura", pendientes:"pruebas atrasadas recuperativas ausentes falto rendir evaluacion certificado trabajos no entregados", instrucciones:"proyectar pizarra consigna pasos actividad pagina materiales reloj", conversar:"think pair share 1-2-4 todos parejas dialogo discusion pregunta pensar compartir oral", pasillo:"tarde puntualidad bano permiso salida pase control", etiquetas:"nombres cuadernos rotulos stickers casillero percha puesto credencial gafete salida pedagogica identificacion", reunion:"pauta acta temas firmas asistencia apoderados citacion acuerdos", anual:"planificacion anual carta gantt cronograma año unidades cobertura oa meses utp semestre planner", presenta:"powerpoint ppt pptx diapositivas laminas presentacion proyectar slides pizarra imagenes", unidad:"planificacion unidad clase a clase planificar anual word oa indicadores utp dua", visuales:"historia social pictogramas pictograma arasaac tea autismo pie nee rutina agenda visual anticipacion tablero comunicacion vocabulario imagenes", documento:"carta discurso proyecto oficio solicitud correo acta informe resumen reglamento escribir redactar texto word pdf documento", planmes:"planificacion mensual planificar mes formato colegio word utp unidad semana", caligrafia:"caligrafia escritura letra ligada manuscrita imprenta trazar repasar abecedario silabas nombres lectoescritura", promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
+const CLAVES_H = {diag:"prueba ensayo simce evaluacion diagnostica analisis resultados objetivos abordados inicio de ano nivel anterior redaccion alternativas apoyo", formativa:"evaluacion formativa guia ficha ticket de salida logrado en proceso no logrado adecuado elemental insuficiente niveles simce indicador descendido retroalimentacion desarrollo preguntas escritas", notas:"notas jp2 promedio promedios calificaciones registro libro semestre poner agregar nota anual asignatura", pendientes:"pruebas atrasadas recuperativas ausentes falto rendir evaluacion certificado trabajos no entregados", instrucciones:"proyectar pizarra consigna pasos actividad pagina materiales reloj", conversar:"think pair share 1-2-4 todos parejas dialogo discusion pregunta pensar compartir oral", pasillo:"tarde puntualidad bano permiso salida pase control", etiquetas:"nombres cuadernos rotulos stickers casillero percha puesto credencial gafete salida pedagogica identificacion", reunion:"pauta acta temas firmas asistencia apoderados citacion acuerdos", anual:"planificacion anual carta gantt cronograma año unidades cobertura oa meses utp semestre planner", presenta:"powerpoint ppt pptx diapositivas laminas presentacion proyectar slides pizarra imagenes", unidad:"planificacion unidad clase a clase planificar anual word oa indicadores utp dua", visuales:"historia social pictogramas pictograma arasaac tea autismo pie nee rutina agenda visual anticipacion tablero comunicacion vocabulario imagenes", documento:"carta discurso proyecto oficio solicitud correo acta informe resumen reglamento escribir redactar texto word pdf documento", planmes:"planificacion mensual planificar mes formato colegio word utp unidad semana", caligrafia:"caligrafia escritura letra ligada manuscrita imprenta trazar repasar abecedario silabas nombres lectoescritura", promocion:"repitencia riesgo decreto 67 promocion acompañamiento pedagogico informe consejo asistencia 85", apoyos:"inclusion pie paci nee decreto 83 adecuaciones acceso tea autismo desregulacion ley 21.545 diferencial", reflexion:"mbe marco buena enseñanza reflexion pedagogica portafolio estandares", asistencia:"lista ausentes presentes pasar lista", reloj:"cronometro tiempo tabata intervalos alarma", grupos:"equipos parejas azar", ruleta:"sorteo nombre al azar turno",
   plano:"sala puestos ubicacion", marcador:"puntos equipos competencia", ruido:"volumen silencio microfono", juegos:"60 minutos ley 21778 actividad fisica diaria pausa activa recreo activo inicio activo juegos banco educacion fisica movimiento lluvia sala mesa tablero kinder prekinder parvularia proyectar pausa registro informe minutos bingo memorice cartas dado naipe domino", actividades:"ideas actividad inicio cierre juego de aula dinamica cooperativo lenguaje matematica ciencias historia ingles artes musica tecnologia", estaciones:"circuito tarjetas",
   corrector:"prueba hoja respuestas foto camara nota notas corregir", rubrica:"rubrica rúbrica lista de cotejo escala de apreciación autoevaluación coevaluación instrumento criterios niveles pauta", banco:"preguntas prueba armar", planillas:"lista cotejo nomina curso notas registro", decimas:"participacion puntos extra notas",
   escala:"notas tabla exigencia", promedios:"notas promedio calcular", exportar:"notas excel libro digital", calendario:"fechas pruebas evaluaciones",
@@ -9805,27 +9807,28 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.59.0"></script>
-<script src="clases.js?v=3.59.0"></script>
-<script src="escenas.js?v=3.59.0"></script>
-<script src="pauta.js?v=3.59.0"></script>
-<script src="fotos.js?v=3.59.0"></script>
-<script src="lecturas.js?v=3.59.0"></script>
-<script src="actos.js?v=3.59.0"></script>
-<script src="aula.js?v=3.59.0"></script>
-<script src="ejemplos.js?v=3.59.0"></script>
-<script src="mantener.js?v=3.59.0"></script>
-<script src="accesible.js?v=3.59.0"></script>
-<script src="arreglos.js?v=3.59.0"></script>
-<script src="diagnostico.js?v=3.59.0"></script>
-<script src="analisis.js?v=3.59.0"></script>
-<script src="sinimagen.js?v=3.59.0"></script>
-<script src="banco.js?v=3.59.0"></script>
-<script src="variedad.js?v=3.59.0"></script>
-<script src="anual.js?v=3.59.0"></script>
-<script src="tarjetas.js?v=3.59.0"></script>
-<script src="registro.js?v=3.59.0"></script>
-<script src="formativa.js?v=3.59.0"></script>
-<script src="ayuda.js?v=3.59.0"></script>
+<script src="laminas.js?v=3.60.0"></script>
+<script src="clases.js?v=3.60.0"></script>
+<script src="escenas.js?v=3.60.0"></script>
+<script src="pauta.js?v=3.60.0"></script>
+<script src="fotos.js?v=3.60.0"></script>
+<script src="lecturas.js?v=3.60.0"></script>
+<script src="actos.js?v=3.60.0"></script>
+<script src="aula.js?v=3.60.0"></script>
+<script src="ejemplos.js?v=3.60.0"></script>
+<script src="mantener.js?v=3.60.0"></script>
+<script src="accesible.js?v=3.60.0"></script>
+<script src="arreglos.js?v=3.60.0"></script>
+<script src="diagnostico.js?v=3.60.0"></script>
+<script src="analisis.js?v=3.60.0"></script>
+<script src="redaccion.js?v=3.60.0"></script>
+<script src="sinimagen.js?v=3.60.0"></script>
+<script src="banco.js?v=3.60.0"></script>
+<script src="variedad.js?v=3.60.0"></script>
+<script src="anual.js?v=3.60.0"></script>
+<script src="tarjetas.js?v=3.60.0"></script>
+<script src="registro.js?v=3.60.0"></script>
+<script src="formativa.js?v=3.60.0"></script>
+<script src="ayuda.js?v=3.60.0"></script>
 </body>
 </html>

@@ -48,6 +48,7 @@ function ponFix(f, d, q, r){ const s = q.ind ? d.niveles[q.ni].secciones[q.si] :
   const n = normSec({tipo:s.tipo, items:[Object.assign({}, r, {fig:undefined, figOps:undefined, falta_img:undefined, fi:undefined})]}), z = n && n.tipo === s.tipo && n.items && n.items[0]; if(!z) return "la corrección llegó incompleta.";
   const w = q.ind ? Object.assign({}, z, {ind:q.t}) : Object.assign({}, v); if(!q.ind){ CAMPOS_FIX[s.tipo].forEach(c=>{ if(c === "opciones" && v.figOps) return; if(c === "correcta" && v.figOps) return; if(z[c] !== undefined && z[c] !== "") w[c] = z[c]; }); if(s.tipo === "seleccion" && JSON.stringify(w.opciones) !== JSON.stringify(v.opciones)){ if((z.errores||[]).length === w.opciones.length) w.errores = z.errores; else delete w.errores; } }
   if(s.tipo === "seleccion"){ w.pregunta = conNO(w.pregunta); const pide = q.ind ? 3 : Math.max(3, v.opciones.length); if(w.opciones.length < pide) return `deben ser ${pide} alternativas.`; if(v && v.opciones.length >= 3 && w.opciones.length !== v.opciones.length) return `deben ser ${v.opciones.length} alternativas.`; }
+  if(s.tipo === "abierta" && v && w.respuesta !== v.respuesta) delete w.pauta3; // la pauta por niveles ya no calza
   if(pideImg(enunciado(w)).length && !(v && pideImg(enunciado(v)).length)) return "pide mirar una imagen que no está.";
   if(!q.ind && CAMPOS_FIX[s.tipo].every(c=> JSON.stringify(w[c]) === JSON.stringify(v[c]))) return "la IA la devolvió sin cambios.";
   const antes = s.items.slice(), banco = (s.banco||[]).slice(); if(q.ind) s.items.push(w); else s.items[q.i] = w;
