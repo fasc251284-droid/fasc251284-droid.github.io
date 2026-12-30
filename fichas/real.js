@@ -97,3 +97,23 @@ const datosHojaHTML = (nom, curso)=> `<div class="hx-d"><div><b>Nombre</b><span>
 function portadaRealHTML(f, nv, meta){ return `<div class="rl-por blk"><div class="rl-t1">Ensayo tipo SIMCE</div><div class="rl-t2">${esc(nomReal(f))}</div><div class="rl-t3">${esc(f.cfg.curso)}</div><div class="rl-ins"><b>Instrucciones</b><ol>${instrReal(f, nv).map(x=> `<li>${esc(x)}</li>`).join("")}</ol></div></div>`; }
 /* Rótulo de la pauta: «Preguntas 1 a 12» */
 function rotReal(f, nv, si){ const s = nv.secciones[si], o = inicioNum(f, nv, si), n = (s.items || []).length; return n === 1 ? `Pregunta ${o + 1} (${s.tipo === "abierta" ? "desarrollo" : "alternativas"})` : `Preguntas ${o + 1} a ${o + n}`; }
+
+
+/* ---------- Pantalla de Crear para el ensayo: una sola pregunta y nada que no se use ---------- */
+const enSimple = ()=> st.plantilla === "ensayo" && st.origen === "cero";
+const ejesEns = ()=>{ const n = +nivelDeCurso($("#selCurso").value); return $("#selAsig").value === "Matemática" && window.SIMAT && SIMAT.niveles.includes(n) ? SIMAT.ejes(n) : []; };
+const modoEns = ()=>{ const E = ejesEns(); if((st.oas || []).length) return "oa"; return st.ensM === "eje" && !E.length ? "todo" : st.ensM || "todo"; };
+/* Objetivos que mide el SIMCE: en Lenguaje, solo los de Lectura */
+const oaDeEnsayo = (asig, o)=> o.k !== "actitud" && o.k !== "habilidad" && !(asig === "Lenguaje y Comunicación" && /^(Escritura|Comunicación oral|Actitud)/.test(o.e || ""));
+function pintarEns(){ const z = $("#ensZona"); if(!z) return; const si = enSimple(), ver = (q, v)=>{ const x = $(q); if(x) x.style.display = v ? "" : "none"; };
+  ver("#cCur .obj-campo", !si); ver("#cDif", !si); $("#selTiempo").closest("label").style.display = si ? "none" : ""; $("#selCant").closest(".fila2").classList.toggle("una-col", si); $("#selCant").closest("label").querySelector("span").textContent = st.plantilla === "ensayo" ? "Cantidad de preguntas" : "Cantidad de actividades"; if(si) $("#figsZona").style.display = "none";
+  $("#cCurT").textContent = si ? "Curso y tipo de ensayo" : "Curso y objetivos"; z.hidden = !si; if(!si){ $("#oaZona").style.display = ""; return; }
+  const a = $("#selAsig").value, E = ejesEns(), m = modoEns(), n = cantReal({asig:a, curso:$("#selCurso").value}), leng = a === "Lenguaje y Comunicación"; st.ensE = (st.ensE || []).filter(e=> E.includes(e)); $("#oaZona").style.display = m === "oa" ? "" : "none";
+  const O = [["todo", "Ensayo completo", `${leng ? "Textos con preguntas de comprensión" : a === "Matemática" ? "Todos los ejes" : "Todos los contenidos del curso"}, ${n} preguntas. No tienes que marcar nada más.`]].concat(E.length ? [["eje", "Practicar un eje", "Por ejemplo, solo números o solo geometría."]] : [], [["oa", "Elegir objetivos", "Para reforzar uno o varios OA."]]);
+  z.innerHTML = `<b class="pide-et">¿Qué ensayo quieres?</b><div class="foto-us">${O.map(([k, t, d])=> `<button type="button" data-em="${k}" class="${k === m ? "on" : ""}" aria-pressed="${k === m}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>${m === "eje" ? `<b class="pide-et">Toca el eje</b><div class="foto-us">${E.map(e=> `<button type="button" data-ee="${esc(e)}" class="${st.ensE.includes(e) ? "on" : ""}" aria-pressed="${st.ensE.includes(e)}"><b>${esc(e)}</b></button>`).join("")}</div>` : ""}`; }
+document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("#ensZona button"); if(!b) return;
+  if(b.dataset.em){ const antes = modoEns(); st.ensM = b.dataset.em; if(st.ensM !== "oa") st.oas = []; if((antes === "todo") !== (st.ensM === "todo")) $("#selCant").value = st.ensM === "todo" ? "normal" : "pocas"; pintarFigs(); pintarOAZona(); if(st.ensM === "oa" && !st.oas.length && $("#btnOA")) abrirOA(); }
+  else { const k = b.dataset.ee; st.ensE = [k]; pintarEns(); } });
+/* Lo que se envía a crear: sin restos de opciones que esta pantalla no muestra */
+function cfgEns(c){ if(!enSimple()) return c; const m = modoEns(); Object.assign(c, {niveles:["esperado"], pauta:true, objetivo:"", figs:"si", nFig:undefined, focoHab:"", tiempo:"90 minutos"}); if(m === "eje"){ c.ejes = (st.ensE || []).slice(); c.oas = []; } return c; }
+const faltaEns = ()=>{ if(!enSimple()) return ""; const m = modoEns(); return m === "eje" && !(st.ensE || []).length ? "Toca el eje que quieres practicar" : m === "oa" && !(st.oas || []).length ? "Elige al menos un objetivo, o toca «Ensayo completo»" : ""; };
