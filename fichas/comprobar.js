@@ -47,6 +47,10 @@ const conPista = (f, x)=>{ const c = f.cfg || {}; if(x.it.fig || x.it.figOps || 
 const palP = (t)=> planoTxt(t).split(/[^a-z0-9ñ]+/).filter(w=> w.length > 3).map(w=> w.slice(0, 5));
 function faltaPista(x, r){ if(!x.pis || r.pista === undefined || r.pista === null) return ""; const T = x.nv.secciones.filter(s=> s.tipo === "texto").map(s=> s.titulo + " " + s.contenido).join(" "), P = palP(r.pista), H = new Set(palP(T)); if(!P.length) return SIN_PISTA; return P.filter(w=> H.has(w)).length / P.length < .55 ? SIN_PISTA : ""; }
 
+/* «¿Qué parte se podría quitar?» solo tiene una respuesta en un instructivo. En un poema o un cuento es cosa de opinión: se cambia por otra */
+const RE_QUITAR = /(?:se )?podr[ií]an? (?:quitar|eliminar|sacar|omitir|suprimir|borrar)|(?:quitar|eliminar|sacar|omitir)(?:se)? (?:del|de la|sin que)/i;
+function deOpinion(x){ if(x.tipo !== "seleccion" || !x.nv || !RE_QUITAR.test(enunciado(x.it))) return ""; const T = x.nv.secciones.slice(0, x.si).filter(s=> s.tipo === "texto"), t = T[T.length - 1]; return !t || /(?:^|\n)\s*(?:\d+\s*[.)-]|paso\b)/i.test(t.contenido || "") ? "" : "Depende de la opinión: más de una alternativa se puede defender."; }
+
 /* ---------- Revisión ---------- */
 const verPreg = (x, id)=>{ const it = x.it; return `[${id}] ${esInfer(x) ? "(INFERENCIA) " : ""}` + (x.tipo === "seleccion" ? `Alternativas. ${it.pregunta}${figSVG(it.fig) ? `\n   [Dibujo que ve el estudiante: ${figSVG(it.fig).desc}]` : ""}\n${(it.opciones||[]).map((o, k)=> `   ${"ABCDEFGH"[k]}) ${it.figOps ? "[Dibujo: " + (figSVG(it.figOps[k])||{desc:o}).desc + "]" : o}`).join("\n")}` : x.tipo === "vf" ? `Verdadero o falso. ${it.afirmacion}` : `Completar. ${it.texto}${(x.s.banco||[]).length ? ` (palabras posibles: ${x.s.banco.join(", ")})` : ""}`); };
 /* Las preguntas de una versión, en el orden de la hoja y con sus textos en su lugar */

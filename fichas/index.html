@@ -3298,6 +3298,7 @@ const revVigente = (f)=> f.rev && f.rev.sello === selloRev(f) ? f.rev : null;
 const respRev = (x)=> x.tipo === "seleccion" ? (x.L[x.it.correcta] || "?").toUpperCase() : x.tipo === "vf" ? (x.it.respuesta ? "V" : "F") : x.it.respuesta;
 /* Errores de forma que se ven sin IA */
 function fallasForma(x){
+  { const op_ = deOpinion(x); if(op_) return op_; }
   const it = x.it, vac = (t)=> !String(t||"").trim();
   if(x.tipo === "seleccion"){ const o = (it.opciones||[]).map(planoTxt); if(o.length < 2) return "Tiene menos de dos alternativas."; if(!(it.correcta >= 0 && it.correcta < o.length)) return "La pauta marca una alternativa que no existe."; if((it.opciones||[]).some(vac)) return "Tiene una alternativa vacía."; { const may = /escrit|escrib|may[úu]scul|ortograf|puntuaci|punto|coma|tilde/i.test(it.pregunta); if(new Set((it.opciones||[]).map(t=>{ t = String(t).trim(); return may ? t : t.toLowerCase(); })).size < o.length) return "Tiene dos alternativas iguales."; } }
   { const c = x.nv ? faltaTx(x.nv, [enunciado(it)].concat(it.opciones||[]).join(" \n ")) : []; if(c.length) return `Nombra ${yLista(c.map(z=> `«${z.ver}»`))} y ese texto no está en la hoja.`; }
