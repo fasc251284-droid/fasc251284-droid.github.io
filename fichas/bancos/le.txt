@@ -78,7 +78,7 @@ el hipónimo | es una palabra específica incluida en otra más general | «Copi
 @5:12,6:12|el significado de las palabras en contexto|palabra|Determinan el significado de palabras por el contexto.
 ? «Aunque estaba exhausta después de la maratón, sonrió». ¿Qué significa «exhausta»? | Muy cansada | Muy alegre | Enojada | Perdida
 ? «El río es caudaloso en invierno; en verano se cruza a pie». ¿Qué significa «caudaloso»? | Que lleva mucha agua | Que está seco | Que es transparente | Que tiene piedras
-? «Su respuesta fue ambigua: nadie supo si era un sí o un no». ¿Qué significa «ambigua»? | Que se puede entender de más de una forma | Que es muy larga | Que es falsa | Que es amable
+? «Su respuesta fue ambigua: nadie supo si era un sí o un no». ¿Qué significa «ambigua»? | Que se puede entender de más de una forma | Que es demasiado larga y aburrida | Que es falsa y busca engañar a otros | Que es amable y muy bien educada
 ? En «Se sentó en el banco a esperar», ¿qué significa «banco»? | Asiento | Lugar donde se guarda dinero | Grupo de peces | Mesa de trabajo
 ? «Escatimó la pintura y la pared quedó a medias». ¿Qué significa «escatimó»? | Usó menos de lo necesario | Compró demasiado | Mezcló colores | Botó al suelo
 @6:21|los participios irregulares|participio|Usan correctamente los participios irregulares.
@@ -132,11 +132,11 @@ el monólogo | es cuando un personaje habla solo en el escenario | Hamlet reflex
 el aparte | es un comentario al público que los demás personajes no oyen | El actor se tapa la boca y le habla a la platea.
 la comedia | muestra conflictos con humor y termina bien | Un avaro es engañado y todos ríen.
 @8:6|la epopeya|concepto|Reconocen características de la epopeya.
-? ¿Qué narra una epopeya? | Las hazañas de un héroe importante para un pueblo | La vida diaria de un estudiante | Una receta | Una noticia
+? ¿Qué narra una epopeya? | Las hazañas de un héroe importante para un pueblo | La vida diaria de un estudiante en su escuela | Los pasos para preparar una comida típica | Los hechos más importantes de la semana
 ? ¿Qué obra es una epopeya griega? | La Odisea | Don Quijote | Papelucho | La vida es sueño
 ? ¿Quién es el héroe de la Odisea? | Ulises | Aquiles | Héctor | Zeus
 @7:6|los mitos|concepto|Comprenden características de los relatos mitológicos.
-? ¿Qué busca explicar un mito? | El origen del mundo, de un pueblo o de un fenómeno | El precio de un producto | Una regla de ortografía | Una noticia actual
+? ¿Qué busca explicar un mito? | El origen del mundo, de un pueblo o de un fenómeno | El precio y las ventajas de un producto | Las reglas para escribir bien un texto | Los hechos ocurridos ayer en una ciudad
 ? ¿Quiénes suelen ser los personajes de un mito? | Dioses, héroes y seres sobrenaturales | Periodistas | Animales domésticos solamente | Personas famosas de hoy
 ? ¿Qué mito mapuche explica el origen de la tierra y el mar del sur? | Trentren y Kaikai Vilu | El Caleuche | El caballo de Troya | Rapunzel
 @T2:5|la comprensión de cuentos|texto|Demuestran comprensión de narraciones.
@@ -180,7 +180,7 @@ Cuando sanó, volvió a la torre. Pero ya no subió solo.
 ?L ¿Qué le pasó a don Anselmo? | Se quebró un pie | Perdió su cuaderno | Se quedó dormido | Se fue del pueblo
 ?S ¿Qué ocurrió cuando el reloj se atrasó? | El pueblo se desordenó | Martina compró otro reloj | Don Anselmo subió enojado | La escuela cerró para siempre
 ?I ¿Qué quiso decir Martina con «yo tengo buenas piernas y usted tiene buena memoria»? | Que juntos podían hacer el trabajo | Que ella corría carreras | Que él debía estudiar más | Que ella no necesitaba ayuda
-?I ¿Por qué dudó don Anselmo? | Porque nunca había dejado el reloj en manos de otro | Porque Martina era su hermana | Porque no sabía cómo funcionaba | Porque quería vender el reloj
+?I ¿Por qué dudó don Anselmo? | Porque nunca había dejado el reloj en manos de otro | Porque Martina no quería aprender el trabajo | Porque no sabía cómo funcionaba el reloj | Porque pensaba vender el reloj de la plaza
 ?V ¿Qué significa «gastado» en «un cuaderno gastado»? | Viejo por el uso | Caro | Vacío | Nuevo
 ?I ¿Qué sintió don Anselmo al escuchar las campanadas? | Alegría y tranquilidad | Rabia | Miedo | Aburrimiento
 ?R ¿Qué muestra la última frase, «Pero ya no subió solo»? | Que aprendió a compartir su trabajo | Que tenía miedo a la torre | Que el reloj se rompió | Que Martina lo reemplazó
@@ -198,7 +198,7 @@ Así que, si bostezaste mientras leías, no te preocupes: tu cerebro está traba
 ?I ¿Qué indica la expresión «varios científicos piensan»? | Que es una explicación que todavía se estudia | Que está totalmente comprobado | Que es una broma | Que nadie lo ha investigado
 ?P ¿Cuál es el propósito del texto? | Explicar por qué bostezamos | Convencer de dormir más | Contar una historia de leones | Enseñar a respirar
 ?V ¿Qué significa «se contagia» en el texto? | Que pasa de una persona a otra | Que produce fiebre | Que es un remedio | Que desaparece
-?R ¿Para qué el autor termina hablándole al lector? | Para hacerlo cercano y divertido | Para retarlo | Para venderle algo | Para que deje de leer
+?R ¿Para qué el autor termina hablándole al lector? | Para hacerlo cercano y divertido | Para retarlo por haber bostezado | Para venderle un remedio nuevo | Para que deje de leer el texto
 @T4:5,5:5,6:5|la comprensión de poemas|poema|Comprenden poemas e interpretan su lenguaje figurado.
 T Lluvia de julio
 La lluvia toca el tambor
@@ -216,12 +216,12 @@ el pan se dora despacio:
 adentro cabe el verano
 en un rincón de mi barrio.
 ---
-?I ¿Qué significa «la lluvia toca el tambor»? | Que las gotas suenan al caer en el techo | Que hay una fiesta | Que alguien toca música | Que llueve sin ruido
-?I ¿Por qué se dice que los charcos son «mil espejos»? | Porque reflejan lo que hay alrededor | Porque son de vidrio | Porque son peligrosos | Porque brillan de noche
+?I ¿Qué significa «la lluvia toca el tambor»? | Que las gotas suenan al caer en el techo | Que alguien toca música dentro de la casa | Que hay una fiesta en la casa del vecino | Que la lluvia cae sin hacer ningún ruido
+?I ¿Por qué se dice que los charcos son «mil espejos»? | Porque reflejan lo que hay alrededor | Porque están hechos de vidrio quebrado | Porque son peligrosos para los niños | Porque se secaron y quedaron planos
 ?I ¿Qué figura literaria hay en «afuera tirita el patio»? | Personificación | Comparación | Onomatopeya | Rima
 ?I ¿Qué quiere decir «adentro cabe el verano»? | Que la casa está tibia y acogedora | Que es enero | Que la casa es muy grande | Que la abuela viaja a la playa
 ?L ¿Quién enciende la estufa? | La abuela | La nube | El hablante | Un vecino
-?R ¿Qué contraste presenta el poema? | El frío de afuera y el calor de adentro | El día y la noche | La ciudad y el mar | La alegría y el enojo
+?R ¿Qué contraste presenta el poema? | El frío de afuera y el calor de adentro | La luz del día y la oscuridad de la noche | La vida en la ciudad y la vida en el mar | La alegría de la abuela y el enojo del niño
 @T5:4,6:4|la comprensión de narraciones|texto|Analizan aspectos relevantes de narraciones.
 T La última función
 El Circo Aurora llegó a Lanco una tarde de barro. Quedaban cinco artistas y una carpa con más parches que tela original.
@@ -235,12 +235,12 @@ Más tarde, él contó las monedas dos veces y las guardó en un tarro. No pregu
 Renata tardó en contestar. Afuera, la lluvia empezó a buscar los parches.
 ---
 ?L ¿Cuántas personas asistieron a la función? | Diecinueve | Mil | Cinco | Doce
-?I ¿Cuál es el conflicto de Renata? | Quiere estudiar en un solo lugar y no sabe cómo decirlo | Tiene miedo a la altura | No quiere a su padre | Quiere ser dueña del circo
+?I ¿Cuál es el conflicto de Renata? | Quiere estudiar en un solo lugar y no sabe cómo decirlo | Le tiene miedo a la altura y no quiere subir a la cuerda | Quiere ser la dueña del circo y su padre no la deja | Está enojada porque el público no aplaudió su número
 ?I ¿Qué demuestra la pregunta final del padre? | Que había comprendido lo que ella deseaba | Que quería comprar un calendario | Que estaba enojado | Que pensaba viajar en marzo
 ?I ¿Cómo es la situación económica del circo? | Mala, porque hay parches y poco público | Excelente, porque hubo lleno | Buena, porque contrató más artistas | No se puede saber nada
 ?V ¿Qué expresa «el silencio pesaba más que el aire»? | La tensión del momento | Que hacía calor | Que el circo era ruidoso | Que la cuerda se cortó
 ?I ¿Qué muestran las manos «partidas» del padre? | El esfuerzo de su trabajo | Que tuvo un accidente en la cuerda | Que es muy joven | Que toca un instrumento
-?R ¿Qué opinión sobre el padre se puede fundamentar mejor con el texto? | Es observador y piensa en el bienestar de su hija | Es indiferente con su hija | Es un hombre rico y avaro | Es descuidado con su trabajo
+?R ¿Qué opinión sobre el padre se puede fundamentar mejor con el texto? | Es observador y piensa en el bienestar de su hija | Es indiferente y no se da cuenta de lo que ella siente | Es un hombre rico que no quiere compartir su dinero | Es descuidado y deja que otros armen la carpa
 ?R ¿Por qué el final es abierto? | Porque no se cuenta qué respondió Renata | Porque el circo se incendia | Porque aparece un personaje nuevo | Porque se resuelve todo
 @T5:6,6:6,5:7,6:7|la comprensión de textos no literarios|texto|Comprenden y evalúan textos no literarios.
 T Escuela rural convierte su basura en huerta
@@ -257,7 +257,7 @@ Para la escuela, la mejor parte ocurre los viernes, cuando la ensalada del almue
 ?V ¿Qué significa «advierte» en el texto? | Avisa para prevenir | Promete | Pregunta | Se burla
 ?I ¿Para qué se incluyen las palabras de Isidora y del profesor? | Para dar testimonios de quienes participaron | Para hacer rimas | Para mostrar que no están de acuerdo | Para alargar el texto
 ?R ¿Cuál de estas frases es una opinión? | «La mejor parte ocurre los viernes» | «Construyeron tres composteras» | «El proyecto comenzó en marzo» | «La basura bajó a 19 kilos»
-?R ¿Qué información falta para que otra escuela pueda copiar el proyecto? | Los pasos y materiales para construir una compostera | El nombre de la comuna | La cantidad de estudiantes | Los residuos que no se usan
+?R ¿Qué información falta para que otra escuela pueda copiar el proyecto? | Los pasos y materiales para construir una compostera | Los residuos que no se deben poner en las composteras | El mes en que comenzó el proyecto de la escuela | La cantidad de basura que producían antes
 @T7:3,8:3|el análisis de narraciones|texto|Analizan narraciones considerando conflicto, personajes y narrador.
 T La carta equivocada
 Encontré la carta en el buzón un martes, el día en que mi madre trabajaba hasta tarde. El sobre decía «Señora Ortega», pero la calle era la de atrás. Debí devolverlo. En cambio, lo abrí.
@@ -268,9 +268,9 @@ Entonces corrí. No sé si corrí hacia él o hacia la puerta de ella; solo recu
 ---
 ?L ¿Qué señal esperaba el hombre? | La luz de la entrada encendida | Una llamada | Una carta de respuesta | Un ramo en la ventana
 ?I ¿Qué tipo de narrador tiene el relato? | Protagonista, en primera persona | Omnisciente | Testigo que no participa | Objetivo
-?I ¿Cuál es el conflicto interno del narrador? | Sabe que debe entregar la carta, pero se justifica para no hacerlo | No sabe leer la carta | Quiere quedarse con los claveles | Está enamorado de la señora Ortega
-?V ¿Qué significa «las excusas se acomodan solas, como gatos»? | Que es fácil encontrar justificaciones cómodas | Que los gatos rompen cartas | Que nadie cree las excusas | Que las excusas son ruidosas
-?I ¿Qué consecuencia pudo tener la demora del narrador? | Que el hombre se fuera creyendo que no lo perdonaban | Que la madre perdiera el trabajo | Que la carta se mojara | Que la señora Ortega se mudara
+?I ¿Cuál es el conflicto interno del narrador? | Sabe que debe entregar la carta, pero se justifica para no hacerlo | Quiere leer la carta, pero no entiende lo que dice | Quiere ver a su madre, pero ella trabaja hasta tarde | Quiere quedarse con los claveles, pero le da vergüenza
+?V ¿Qué significa «las excusas se acomodan solas, como gatos»? | Que es fácil encontrar justificaciones cómodas | Que los gatos rompieron la carta que guardaba | Que nadie en la casa creyó sus explicaciones | Que las excusas hacen ruido durante la noche
+?I ¿Qué consecuencia pudo tener la demora del narrador? | Que el hombre se fuera creyendo que no lo perdonaban | Que la señora Ortega leyera la carta antes de tiempo | Que la madre perdiera su trabajo por la carta | Que el hombre olvidara la dirección de la casa
 ?R ¿Qué cambio muestra el narrador al final? | Pasa de la excusa a la acción | Pasa de la alegría al odio | Se vuelve más mentiroso | No cambia
 ?R ¿Qué efecto produce el final? | Deja al lector imaginando lo que pasará | Resuelve todos los problemas | Explica por qué el hombre pedía perdón | Enseña una regla de tránsito
 @T7:8,8:9|el análisis de textos argumentativos|texto|Analizan y evalúan textos argumentativos.
@@ -284,12 +284,12 @@ No pedimos trabajar menos. Pedimos trabajar mejor, en la sala, con quien nos pue
 Atentamente,
 Valentina Rojas, presidenta del Centro de Estudiantes
 ---
-?L ¿Qué propone la autora? | Limitar las tareas a treinta minutos diarios | Eliminar las pruebas | Alargar la jornada | Entregar más guías
+?L ¿Qué propone la autora? | Limitar las tareas a treinta minutos diarios | Eliminar las tareas y las pruebas del colegio | Alargar la jornada escolar treinta minutos | Entregar más guías para hacer en la casa
 ?L ¿Cuántos estudiantes respondieron la encuesta? | 120 | 78 | 64 | 30
 ?I ¿Qué significa «se evalúa también la casa»? | Que influyen las condiciones de cada familia | Que un profesor visita los hogares | Que se pone nota a los muebles | Que los padres hacen pruebas
-?I ¿Para qué menciona que algunas familias piensan distinto? | Para reconocer otra postura y responderla | Para cambiar de opinión | Para burlarse de ellas | Para alargar la carta
-?R ¿Cuál de estas ideas es un hecho comprobable? | 78 estudiantes dijeron dedicar más de una hora y media | Leer forma más que copiar guías | Pedimos trabajar mejor | El colegio debe limitar las tareas
-?R ¿Qué dato haría más fuerte el argumento sobre el sueño? | Un estudio que relacione horas de sueño y aprendizaje | La marca de las camas | El color de los cuadernos | El nombre de los buses
+?I ¿Para qué menciona que algunas familias piensan distinto? | Para reconocer otra postura y responderla | Para reconocer que su propuesta está equivocada | Para burlarse de quienes defienden las tareas | Para pedir que las familias hagan las tareas
+?R ¿Cuál de estas ideas es un hecho comprobable? | 78 estudiantes dijeron dedicar más de una hora y media | Leer cada noche forma más que copiar tres guías | El colegio debería limitar las tareas para la casa | Es mejor trabajar en la sala que en la casa
+?R ¿Qué dato haría más fuerte el argumento sobre el sueño? | Un estudio que relacione horas de sueño y aprendizaje | La marca de las camas que usan los estudiantes | El color preferido de los cuadernos del curso | El nombre de los buses que usan los compañeros
 ?P ¿A quién está dirigida la carta y para qué? | A la directora, para convencerla de un cambio | A los padres, para pedir dinero | A los profesores, para felicitarlos | A los estudiantes, para darles tareas
 @T7:9,8:10|el análisis de textos de los medios|texto|Analizan y evalúan textos de los medios de comunicación.
 T El desafío que duró un día
@@ -300,8 +300,8 @@ Los especialistas recomiendan tres preguntas antes de compartir: ¿quién lo pub
 El desmentido, eso sí, tuvo apenas treinta mil visitas.
 ---
 ?L ¿Cómo se descubrió que el video era falso? | Por las sombras y el reloj del fondo | Por una denuncia de la familia | Por el sonido | Porque lo dijo un seguidor
-?I ¿Qué sugiere la última oración? | Que la información falsa se difunde más que la corrección | Que el desmentido fue muy visto | Que nadie vio el video falso | Que las visitas no importan
-?I ¿Para qué se cita a la neuróloga? | Para respaldar la información con una voz experta | Para vender un remedio | Para apoyar el desafío | Para contar un chiste
+?I ¿Qué sugiere la última oración? | Que la información falsa se difunde más que la corrección | Que el desmentido fue más visto que el video falso | Que casi nadie alcanzó a mirar el video falso | Que la cantidad de visitas no tiene importancia
+?I ¿Para qué se cita a la neuróloga? | Para respaldar la información con una voz experta | Para mostrar que apoya el desafío del video | Para recomendar un remedio para dormir bien | Para contar cómo se grabó el video falso
 ?V ¿Qué significa «admitió»? | Reconoció | Negó | Gritó | Olvidó
 ?R ¿Cuál es una opinión en el texto? | «No hay ningún premio en eso» | «Superó los dos millones de reproducciones» | «El autor borró el archivo» | «Tuvo treinta mil visitas»
 ?P ¿Qué intención tiene el autor, además de informar? | Promover una actitud crítica en redes sociales | Conseguir seguidores para el video | Enseñar a grabar | Recomendar dormir poco

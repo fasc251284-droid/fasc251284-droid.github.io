@@ -10,7 +10,7 @@ la estabilidad | permite mantener o recuperar el equilibrio | Tomás se queda en
 ? ¿Qué habilidad se usa al recibir un pase? | Manipulación | Locomoción | Descanso | Flexibilidad pasiva
 ? ¿Qué debe hacer una jugadora después de dar un pase para volver a recibir? | Desplazarse a un espacio libre | Quedarse detrás del rival | Sentarse | Mirar el suelo
 ? Para lanzar más lejos con una mano, ¿qué pie conviene adelantar? | El contrario al brazo que lanza | El del mismo lado del brazo que lanza | Ninguno | Los dos a la vez saltando hacia atrás
-? ¿Qué ayuda a atrapar mejor un balón? | Mirarlo, extender los brazos y llevarlo al cuerpo | Cerrar los ojos | Dejar los brazos rígidos | Girar la cara
+? ¿Qué ayuda a atrapar mejor un balón? | Mirarlo, extender los brazos y llevarlo al cuerpo | Cerrar los ojos y esperar que llegue a las manos | Dejar los brazos rígidos y pegados al cuerpo | Girar la cara y estirar una sola mano
 @3:3,4:3|los principios del juego|principio|Aplican principios generales del juego.
 ? Tu equipo acaba de perder el balón. ¿Qué conviene hacer primero? | Volver rápido a defender | Quedarse adelante conversando | Pedir cambio | Salir de la cancha
 ? Tienes el balón y un rival te cierra el paso. ¿Cuál es la mejor decisión? | Pasar a un compañero libre | Lanzar sin mirar | Detener el juego | Empujar al rival
@@ -41,8 +41,8 @@ la flexibilidad | permite mover las articulaciones con gran amplitud | Leo se si
 @1:8,2:8,3:8|las respuestas del cuerpo al ejercicio|respuesta|Describen respuestas corporales provocadas por la actividad física.
 ? ¿Qué pasa con el corazón al correr? | Late más rápido | Late más lento | Se detiene | No cambia
 ? ¿Para qué sirve sudar? | Para enfriar el cuerpo | Para ensuciar la ropa | Para tener más frío en invierno | Para crecer
-? ¿Por qué respiramos más rápido al jugar? | Porque los músculos necesitan más oxígeno | Porque tenemos sueño | Porque comemos menos | Porque hace frío
-? Después de jugar, Camila tiene la cara roja y transpira. ¿Qué le ocurre? | Su cuerpo responde al ejercicio | Está enferma siempre | Le falta tomar jugo | Tiene frío
+? ¿Por qué respiramos más rápido al jugar? | Porque los músculos necesitan más oxígeno | Porque los pulmones se achican al correr | Porque el corazón deja de llevar sangre | Porque el cuerpo necesita dormir
+? Después de jugar, Camila tiene la cara roja y transpira. ¿Qué le ocurre? | Su cuerpo responde al ejercicio | Se resfrió por correr mucho | Su cuerpo dejó de funcionar | Le hizo mal hacer deporte
 @4:8,5:8,6:8|el pulso y la intensidad del esfuerzo|medida|Determinan la intensidad del esfuerzo mediante el pulso y escalas de percepción.
 ? ¿Dónde se puede tomar el pulso con facilidad? | En la muñeca y en el cuello | En la rodilla | En la oreja | En el codo por fuera
 ? ¿Con qué dedos se toma el pulso? | Con el índice y el medio | Con el pulgar | Con el meñique | Con la palma
@@ -53,9 +53,9 @@ la flexibilidad | permite mover las articulaciones con gran amplitud | Leo se si
 & pulso
 @1:9,2:9,3:9,4:9,5:9,6:9|los hábitos de higiene, postura y vida saludable|hábito|Reconocen hábitos de higiene, posturales y de vida saludable.
 ? ¿Qué se hace después de la clase de Educación Física? | Lavarse y cambiarse la polera | Dejarse la ropa mojada | No tomar agua | Acostarse en el suelo
-? ¿Cómo se levanta un objeto pesado del suelo? | Flectando las rodillas con la espalda recta | Doblando solo la espalda | Con una mano y girando | Con las piernas rígidas
+? ¿Cómo se levanta un objeto pesado del suelo? | Flectando las rodillas con la espalda recta | Doblando la espalda con las piernas rígidas | Con una sola mano y girando el tronco | Tirando rápido con los brazos estirados
 ? ¿Qué bebida conviene durante la clase? | Agua | Bebida gaseosa | Bebida energética | Café
-? ¿Cómo se lleva mejor la mochila? | Con las dos correas y pegada a la espalda | En un solo hombro | Colgando muy abajo | En la mano siempre
+? ¿Cómo se lleva mejor la mochila? | Con las dos correas y pegada a la espalda | Con una correa y colgando de un hombro | Con las correas largas y colgando muy abajo | Con una mano y el cuerpo hacia un lado
 ? ¿Qué colación aporta mejor energía para jugar? | Fruta | Papas fritas de paquete | Dulces | Bebida
 @1:10,2:10,3:10,4:10,5:10,6:10|el trabajo en equipo y el juego limpio|actitud|Reconocen actitudes de respeto, liderazgo y juego limpio.
 ? Tocaste el balón con la mano y el árbitro no lo vio. ¿Qué muestra juego limpio? | Reconocer la falta | Seguir jugando y callar | Culpar a otro | Reírse
@@ -67,7 +67,7 @@ el calentamiento | prepara músculos y articulaciones antes del ejercicio | Los 
 la vuelta a la calma | baja las pulsaciones de a poco al terminar | Caminan, respiran hondo y se elongan.
 la hidratación | repone el agua que se pierde al sudar | Hacen una pausa y cada uno toma de su botella.
 la revisión del espacio | evita golpes y tropiezos antes de jugar | El curso retira piedras y mochilas de la cancha.
-? ¿Qué se hace si un compañero se lesiona? | Detener el juego y avisar al profesor | Moverlo rápido | Seguir jugando | Grabarlo con el celular
+? ¿Qué se hace si un compañero se lesiona? | Detener el juego y avisar al profesor | Levantarlo rápido para que siga jugando | Seguir jugando hasta que termine la clase | Grabarlo con el celular para mostrarlo
 ? ¿Dónde se deja el material cuando no se usa? | Fuera de la zona de juego | En medio de la cancha | Bajo los pies de otro | En la línea de carrera
 @5:6,6:6,7:3,8:3|los músculos que se ejercitan|músculo|Relacionan ejercicios con los músculos que trabajan.|musculos
 el cuádriceps | está adelante en el muslo y estira la rodilla | Trabaja mucho en la sentadilla.| cuadriceps
@@ -88,4 +88,4 @@ la progresión | indica aumentar la carga de a poco | «La próxima semana agreg
 @1:4,3:4,4:4,5:4,6:4|el cuidado del entorno|acción|Aplican medidas para conservar limpios los espacios.
 ? Terminó la caminata por el parque. ¿Qué hacen con la basura? | La llevan de vuelta en una bolsa | La esconden bajo una piedra | La queman | La dejan junto a un árbol
 ? ¿Qué se debe hacer en un sendero? | Caminar por el camino marcado | Cortar flores | Gritar a los animales | Rayar los árboles
-? ¿Qué ropa conviene para una caminata en un día variable? | Varias capas y zapatillas cómodas | Sandalias | Ropa apretada | Solo polera
+? ¿Qué ropa conviene para una caminata en un día variable? | Varias capas y zapatillas cómodas | Una polera delgada y sandalias | Un abrigo muy pesado y zapatos | Ropa apretada y zapatos nuevos

@@ -34,7 +34,9 @@ function alternarFormas(d){ (d.niveles||[]).forEach(nv=> sueltas(nv).forEach(s=>
 
 /* ---------- Revisión ---------- */
 /* Preguntas que sobran de una forma repetida. Las del banco de Matemática cuentan, pero no se tocan */
-function repetidasDe(nv){ const L = sueltas(nv).flatMap(s=> s.items.map((it, i)=> ({s, i, it, f:formaIt(it), a:arranque(it)}))); if(L.length < 4) return []; const tope = Math.max(2, Math.ceil(L.length / 3)), out = new Set();
+/* Las que se responden con un texto no se rehacen: perderían la relación con él */
+const citaTexto = (t)=> /\b(?:textos?|lecturas?|noticias?|autora?|narrador|personajes?|p[aá]rrafo|cuento|poema|fragmento|relato|fuentes?|seg[uú]n (?:el|la|los|las))\b/i.test(String(t||""));
+function repetidasDe(nv){ const L = sueltas(nv).flatMap(s=> s.items.map((it, i)=> ({s, i, it, f:formaIt(it), a:arranque(it)}))); if(L.length < 4 || (nv.secciones.some(s=> s.tipo === "texto") && L.some(x=> citaTexto(enunciado(x.it))))) return []; const tope = Math.max(2, Math.ceil(L.length / 3)), out = new Set();
   const grupo = (k, t, sin)=>{ const M = new Map(); L.forEach(x=>{ if(x[k] && x[k] !== sin){ if(!M.has(x[k])) M.set(x[k], []); M.get(x[k]).push(x); } }); M.forEach(X=>{ let s = X.filter(x=> !out.has(x)).length - t; for(const x of X.slice().reverse()){ if(s <= 0) break; if(!x.it.gen && !out.has(x)){ out.add(x); s--; } } }); };
   grupo("f", tope, "texto"); grupo("a", 2, ""); return [...out].slice(0, 8); }
 async function variarFormas(d, cfg){ if(cfg.mant || !(esEval(cfg.plantilla) || cfg.simce)) return 0; let n = 0;
@@ -54,7 +56,7 @@ ${REGLA_VAR}
 - No uses en "fig" estos dibujos, que ya se repiten: ${mas.join(", ") || "ninguno"}. Si la forma nueva no calza con el indicador, haz una situación sin dibujo.
 - 4 alternativas, una sola correcta ("correcta": posición desde 0). Conserva "ind", "hab" y "oa" tal como vienen.
 ${catFig(cfg.asig, true, true)}
-Responde SOLO con JSON: {"items":[{"n":1,"pregunta":"...","fig":{...} o nada,"opciones":["","","",""],"correcta":0}]}`, null, {temp:.7}), espera(70000).then(()=>{ throw new Error("tiempo"); })])); }catch(e){ return; }
+Responde SOLO con JSON: {"items":[{"n":1,"pregunta":"...","fig":{...} o nada,"opciones":["","","",""],"correcta":0,"clave":"copia exacta de la correcta"}]}`, null, {temp:.7}), espera(70000).then(()=>{ throw new Error("tiempo"); })])); }catch(e){ return; }
     (Array.isArray(R) ? R : R.items || []).forEach((r, k)=>{ const x = X[(+r.n || k + 1) - 1]; if(!x || !r.pregunta) return; const g = r.fig ? reparaFig(r.fig) : null; if(r.fig && !g) return; const N = normSec({tipo:"seleccion", items:[Object.assign({}, r, {fig:g || undefined, figOps:undefined})]}), z = N && N.items && N.items[0]; if(!z || z.correcta < 0 || z.opciones.length < Math.min(4, x.it.opciones.length) || new Set(z.opciones.map(planoTxt)).size < z.opciones.length || planoTxt(enunciado(z)) === planoTxt(enunciado(x.it))) return; if(g && formaIt(z) === x.f) return; if(!z.fig && pideImg(enunciado(z)).length) return;
       ["ind","hab","oa","eje"].forEach(c=>{ if(x.it[c]) z[c] = x.it[c]; }); const i = x.s.items.indexOf(x.it); if(i >= 0){ x.s.items[i] = z; x.it = z; n++; } }); }));
   alternarFormas(d); return n; }

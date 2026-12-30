@@ -12,7 +12,7 @@ la etapa de planificar | ordena las tareas, los materiales y el tiempo | Escribe
 la etapa de elaborar | construye el producto | Cortan, pegan y arman las piezas.
 la etapa de evaluar | comprueba si el producto cumple su función | Prueban si aguanta veinte lápices y anotan mejoras.
 @1:4,2:4,3:4,4:4,5:4,6:4,7:3,8:3|la evaluación de un producto|criterio|Evalúan la calidad de un producto con criterios.
-? ¿Qué pregunta ayuda a evaluar si un producto funciona? | ¿Cumple el objetivo para el que se hizo? | ¿Quién lo hizo más rápido? | ¿Es de mi color favorito? | ¿Cuánto duró el recreo?
+? ¿Qué pregunta ayuda a evaluar si un producto funciona? | ¿Cumple el objetivo para el que se hizo? | ¿Quién del grupo lo terminó más rápido? | ¿Está pintado de mi color favorito? | ¿Cuánto tiempo duró el recreo ese día?
 ? Una caja para lápices se cae al llenarla. ¿Qué mejora corresponde? | Hacer una base más ancha y firme | Pintarla de otro color | Ponerle más lápices | Usarla vacía
 ? ¿Qué es un criterio de seguridad en un juguete? | Que no tenga bordes cortantes | Que sea caro | Que sea brillante | Que sea pesado
 @3:2,4:2,5:2,6:2|la planificación y los materiales|material|Planifican la elaboración de objetos seleccionando materiales.
@@ -33,9 +33,9 @@ el procesador de textos | permite escribir y dar formato a documentos | Tienes q
 el programa de dibujo | permite crear y colorear imágenes | Quieres diseñar un logo a mano alzada.
 el navegador | permite entrar a páginas de internet | Necesitas visitar el sitio de un museo.
 @2:7,3:7,4:7,5:7,6:7|la seguridad en internet|conducta|Usan internet considerando la seguridad y las fuentes.
-? Un desconocido te pide tu dirección en un juego en línea. ¿Qué haces? | No la das y le cuentas a un adulto | Se la das si es amable | Le pides la suya | Le mandas una foto
+? Un desconocido te pide tu dirección en un juego en línea. ¿Qué haces? | No la das y le cuentas a un adulto | Se la doy si parece ser una persona amable | Se la doy, pero le pido que no la comparta | Le mando mejor una foto de mi casa
 ? ¿Cuál es la contraseña más segura? | Luna7*Cerro42 | 123456 | tu nombre | contraseña
-? ¿Qué fuente es más confiable para una tarea sobre volcanes? | La página del Servicio Nacional de Geología y Minería | Un comentario sin autor | Un video de bromas | Una cadena de mensajes
+? ¿Qué fuente es más confiable para una tarea sobre volcanes? | La página del Servicio Nacional de Geología y Minería | Un comentario sin autor en una página de juegos | Un video de bromas con muchas visitas | Una cadena de mensajes que mandó un conocido
 ? Usas una foto de internet en tu trabajo. ¿Qué corresponde hacer? | Nombrar la fuente o al autor | Decir que es tuya | Borrar el nombre del autor | Cambiarle el color
 ? Te llega un mensaje: «Ganaste un celular, escribe tu clave». ¿Qué es? | Un intento de engaño | Un premio seguro | Una tarea | Un saludo
 @7:1,7:5,7:6|la reparación, adaptación y mejora de objetos|solución|Identifican soluciones de reparación, adaptación y mejora.
@@ -48,4 +48,4 @@ la mejora | aumenta la calidad de algo que ya funciona | Una lámpara ahora gast
 el impacto ambiental | es el efecto en la naturaleza | Las baterías botadas contaminan el suelo.
 el impacto social | es el efecto en la forma de vivir y relacionarse | La videollamada acerca a familias que viven lejos.
 el impacto económico | es el efecto en el dinero, el trabajo y la producción | Una aplicación crea empleos de reparto.
-? ¿Qué significa que un producto sea sustentable? | Que cuida los recursos y reduce los residuos | Que es el más barato | Que se usa una sola vez | Que es importado
+? ¿Qué significa que un producto sea sustentable? | Que cuida los recursos y reduce los residuos | Que es el más barato de toda la tienda | Que se usa una sola vez y se bota | Que se fabrica en un país lejano

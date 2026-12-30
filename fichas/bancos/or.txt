@@ -5,37 +5,37 @@ la rabia | aparece cuando sentimos que algo es injusto | A Ana la culpan de algo
 el miedo | aparece cuando sentimos un peligro | Pedro escucha un ruido fuerte en la oscuridad.
 la sorpresa | aparece cuando pasa algo inesperado | Leo abre la puerta y todos gritan ¡feliz cumpleaños!
 @3:2,4:2,5:2,6:2|el manejo de las emociones|estrategia|Reconocen formas adecuadas de expresar y manejar emociones.
-? Estás muy enojado con un amigo. ¿Qué conviene hacer primero? | Respirar y calmarte antes de hablar | Gritarle | Publicarlo en redes | Pegarle a la pared
-? ¿Qué frase expresa bien una emoción sin atacar? | «Me sentí triste cuando no me esperaste» | «Eres lo peor» | «Nunca más te hablo» | «Todo es tu culpa»
-? Camila está nerviosa por una prueba. ¿Qué la ayuda? | Repasar con tiempo y respirar lento | No dormir | Faltar al colegio | Copiar
+? Estás muy enojado con un amigo. ¿Qué conviene hacer primero? | Respirar y calmarte antes de hablar | Gritarle todo lo que piensas | Contarlo en las redes sociales | Empujarlo para que te escuche
+? ¿Qué frase expresa bien una emoción sin atacar? | «Me sentí triste cuando no me esperaste» | «Eres el peor amigo que he tenido» | «Todo lo malo que pasa es tu culpa» | «Nunca más te voy a volver a hablar»
+? Camila está nerviosa por una prueba. ¿Qué la ayuda? | Repasar con tiempo y respirar lento | Estudiar toda la noche sin dormir | Faltar al colegio el día de la prueba | Copiar las respuestas de su compañera
 @1:4,2:4,3:4,4:5,5:4,6:4,7:5,8:5|el autocuidado y la protección|conducta|Identifican conductas de protección y autocuidado.
-? Un adulto te pide guardar un secreto que te hace sentir mal. ¿Qué debes hacer? | Contárselo a un adulto de confianza | Guardar el secreto | Pensar que es tu culpa | Olvidarlo
-? Alguien que no conoces ofrece llevarte en auto. ¿Qué haces? | Digo que no y me alejo hacia un lugar con gente | Subo si es amable | Le doy mi dirección | Me quedo conversando
+? Un adulto te pide guardar un secreto que te hace sentir mal. ¿Qué debes hacer? | Contárselo a un adulto de confianza | Guardar el secreto para que no se enoje | Pensar que lo que pasa es tu culpa | Olvidarlo y no hablar nunca del tema
+? Alguien que no conoces ofrece llevarte en auto. ¿Qué haces? | Digo que no y me alejo hacia un lugar con gente | Subo si me dice que conoce a mi familia | Le doy mi dirección para que me lleve | Me quedo conversando hasta que se vaya
 ? Un compañero reenvía una foto de otra persona sin permiso. ¿Qué es lo correcto? | No compartirla y avisar a un adulto | Reenviarla solo a un amigo | Comentarla | Guardarla
 ? ¿Quién puede ser un adulto de confianza? | Una profesora o un familiar que me escucha | Cualquier persona de internet | Un desconocido en la plaza | Alguien que me pide guardar secretos
 @1:5,2:5,3:5,4:6,5:6,6:6,7:7,8:7|la solidaridad y el buen trato|actitud|Reconocen actitudes de solidaridad y respeto.
 ? Se burlan de un compañero por su forma de hablar. ¿Qué haces? | Lo apoyo y pido ayuda a un adulto | Me río para no quedar mal | Grabo un video | Me hago el desentendido
-? ¿Qué es ponerse en el lugar del otro? | Tratar de entender lo que siente | Sentarse en su silla | Copiar su tarea | Decidir por él
+? ¿Qué es ponerse en el lugar del otro? | Tratar de entender lo que siente | Sentarse en la silla de otro | Hacer la tarea por un amigo | Decidir lo que otro debe hacer
 ? ¿Qué acción es solidaria? | Explicarle la materia a quien faltó | Reírse del que se equivoca | Guardar toda la colación | Excluir a alguien del grupo
 @1:6,2:6,3:6,4:7,5:7,6:7,7:6,8:6|la resolución de conflictos|paso|Aplican estrategias para resolver conflictos.
 ? Dos compañeros discuten por la cancha. ¿Cuál es el mejor primer paso? | Escuchar a cada uno | Decidir quién es más fuerte | Suspender el recreo para siempre | Buscar más personas para pelear
-? ¿Qué caracteriza a un buen acuerdo? | Que las dos partes lo aceptan y lo pueden cumplir | Que gana solo uno | Que se impone a gritos | Que nadie lo conoce
-? ¿Para qué sirve un mediador? | Para ayudar a conversar sin tomar partido | Para castigar | Para elegir al ganador | Para grabar la pelea
+? ¿Qué caracteriza a un buen acuerdo? | Que las dos partes lo aceptan y lo pueden cumplir | Que gana una sola parte y la otra se conforma | Que lo impone la persona que habla más fuerte | Que nadie sabe bien qué se decidió al final
+? ¿Para qué sirve un mediador? | Para ayudar a conversar sin tomar partido | Para decidir quién ganó la discusión | Para castigar al que tuvo la culpa | Para defender siempre a su mejor amigo
 @5:5,6:5,7:3,8:3|la prevención del consumo de drogas|factor|Reconocen factores de riesgo y de protección.
 ? ¿Cuál es un factor que protege del consumo de drogas? | Tener comunicación con la familia | Pasar mucho tiempo sin supervisión | Tener amigos que presionan | Estar siempre aburrido
 ? Te insisten en probar alcohol en una fiesta. ¿Qué respuesta es firme? | «No, gracias. No quiero» y me alejo | «Bueno, un poquito» | «Después veo» | Quedarme callado y aceptar
-? ¿Cuál es una consecuencia del consumo de alcohol en adolescentes? | Afecta la memoria y las decisiones | Mejora las notas | Fortalece los músculos | Ayuda a dormir bien
+? ¿Cuál es una consecuencia del consumo de alcohol en adolescentes? | Afecta la memoria y las decisiones | Mejora la atención en las clases | Fortalece los músculos y los huesos | Ayuda a descansar mejor en la noche
 @1:8,2:8,3:8,4:9,5:9,6:9,7:10,8:10|los hábitos de estudio|hábito|Reconocen hábitos que favorecen el aprendizaje.
 ? ¿Qué ayuda más a estudiar para una prueba? | Repasar un poco varios días | Estudiar solo la noche anterior | Estudiar con la tele encendida | Memorizar sin entender
-? ¿Qué meta está mejor escrita? | «Leeré 15 minutos cada día esta semana» | «Seré el mejor» | «Estudiaré algún día» | «Ojalá me vaya bien»
-? Te equivocaste en un ejercicio. ¿Qué actitud te hace aprender? | Revisar el error e intentarlo otra vez | Borrar todo y rendirte | Copiarle a otro | Decir que no sirves
+? ¿Qué meta está mejor escrita? | «Leeré 15 minutos cada día esta semana» | «Seré el mejor lector de todo el país» | «Algún día voy a leer un poco más» | «Ojalá este año me vaya bien leyendo»
+? Te equivocaste en un ejercicio. ¿Qué actitud te hace aprender? | Revisar el error e intentarlo otra vez | Borrar todo y no volver a intentarlo | Copiar la respuesta de un compañero | Pensar que nunca podrás hacerlo
 @1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1|el conocimiento de sí mismo|aspecto|Valoran sus características, habilidades e intereses.
-? ¿Qué frase muestra una valoración positiva y realista de sí mismo? | «Dibujo bien y puedo mejorar en Matemática» | «Soy malo en todo» | «Soy mejor que todos» | «Nada me resulta»
+? ¿Qué frase muestra una valoración positiva y realista de sí mismo? | «Dibujo bien y puedo mejorar en Matemática» | «Soy malo en todo y no voy a mejorar» | «Soy mejor que todos en todas las cosas» | «Nada me resulta, aunque me esfuerce»
 ? ¿Para qué sirve conocer las propias fortalezas? | Para usarlas y ayudar a otros | Para burlarse de los demás | Para no esforzarse más | Para compararse siempre
 @4:4,5:3,6:3|los cambios de la pubertad|cambio|Describen cambios físicos y afectivos de la pubertad.
 ? ¿Qué cambio afectivo es común en la pubertad? | Cambios de ánimo más frecuentes | Dejar de tener amigos | No sentir emociones | Olvidar el nombre
-? Un compañero se burla porque a otro le cambió la voz. ¿Qué es correcto pensar? | Que es un cambio normal y merece respeto | Que está enfermo | Que lo hace a propósito | Que debe quedarse callado
-? ¿Con quién conviene conversar las dudas sobre los cambios del cuerpo? | Con un adulto de confianza o un profesional de la salud | Con un desconocido en internet | Con nadie | Con alguien que se burla
+? Un compañero se burla porque a otro le cambió la voz. ¿Qué es correcto pensar? | Que es un cambio normal y merece respeto | Que tiene una enfermedad de la garganta | Que cambia la voz para llamar la atención | Que debe quedarse callado hasta que pase
+? ¿Con quién conviene conversar las dudas sobre los cambios del cuerpo? | Con un adulto de confianza o un profesional de la salud | Con una persona que conoció hace poco en internet | Con un compañero que se burla de esos cambios | Con nadie, porque es mejor guardarse las dudas
 @2:7,3:7,4:8,5:8,6:8,7:8,8:8|la participación en el curso|acción|Reconocen formas de participar en la organización del curso.
 ? El curso debe elegir una actividad. ¿Qué es más democrático? | Proponer ideas, conversar y votar | Que decida el que grita más | Que decida un solo grupo | No hacer nada
 ? ¿Qué hace quien asume un cargo en el curso? | Cumple su tarea y rinde cuentas | Manda a los demás | Falta a las reuniones | Usa el cargo para no trabajar

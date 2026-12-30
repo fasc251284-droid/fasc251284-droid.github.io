@@ -48,7 +48,7 @@ la lana | es suave y abriga | Se usa para tejer un gorro de invierno.
 ? Dejaron una cartulina roja muchos días al sol. ¿Qué cambio es más probable? | El color se aclara | Se hace más gruesa | Se convierte en plástico | Se moja sola
 ? Aprietas una plasticina con la mano. ¿Qué cambia? | Su forma | Su color | Su material | Su olor
 @1:11|el día y la noche|momento|Describen diferencias entre el día y la noche.
-? ¿Qué se ve en el cielo durante el día? | El Sol | Muchas estrellas | Solo la oscuridad | Planetas con anillos
+? ¿Qué astro ilumina el cielo durante el día? | El Sol | La Luna | Una estrella fugaz | Un cometa
 ? ¿Qué animal sale a buscar alimento de noche? | El murciélago | La gallina | La mariposa blanca | La abeja
 ? ¿Por qué se encienden las luces de la calle en la noche? | Porque no llega la luz del Sol | Porque hace calor | Porque las estrellas se apagan | Porque la Luna da calor
 ? ¿Cómo cambia la temperatura cuando se hace de noche? | Generalmente baja | Siempre sube | Nunca cambia | Sube y luego hierve
@@ -159,7 +159,7 @@ el eco | ocurre cuando el sonido se refleja y vuelve | Gritó frente a un cerro 
 la absorción | ocurre cuando un material blando apaga el sonido | Con cortinas y alfombras la sala suena menos.
 @3:11|los componentes del sistema solar|astro|Describen componentes del sistema solar.
 el Sol | es una estrella que entrega luz y calor | Está en el centro y es el astro más grande del sistema.
-el planeta | gira alrededor de una estrella y no tiene luz propia | Marte y Júpiter son ejemplos.
+el planeta | es un cuerpo grande y casi esférico que gira alrededor de una estrella | Marte y Júpiter son ejemplos.
 el satélite natural | gira alrededor de un planeta | La Luna gira alrededor de la Tierra.
 el cometa | es de hielo y polvo y forma una cola al acercarse al Sol | Se ve una bola brillante con una larga cola.
 el asteroide | es un cuerpo rocoso, pequeño e irregular | Hay miles entre Marte y Júpiter.
@@ -175,7 +175,7 @@ el asteroide | es un cuerpo rocoso, pequeño e irregular | Hay miles entre Marte
 @3:13|las fases de la Luna y los eclipses|fenómeno|Explican la sucesión de las fases de la Luna y los eclipses.
 ? # {"dib":"luna","f":["nueva","creciente","llena","menguante"],"n":["1","2","3","4"]} ¿Qué número muestra la luna llena? | El 3 | El 1 | El 2 | El 4
 ? # {"dib":"luna","f":["nueva","creciente","llena"],"n":["1","2","3"]} ¿Qué fase viene después de la 3? | Menguante | Nueva | Creciente | Llena otra vez
-? # {"dib":"luna","f":["nueva"],"n":["Fase A"]} ¿Por qué casi no se ve la Luna en la fase A? | Porque su cara iluminada no apunta hacia la Tierra | Porque se apagó | Porque la tapa una nube | Porque está más lejos del Sol
+? # {"dib":"luna","f":["nueva"],"n":["Fase A"]} ¿Por qué casi no se ve la Luna en la fase A? | Porque su cara iluminada no apunta hacia la Tierra | Porque su cara iluminada apunta hacia la Tierra | Porque una nube la tapa durante varios días | Porque ese día está más lejos del Sol
 ? ¿Qué ocurre en un eclipse de Sol? | La Luna se ubica entre el Sol y la Tierra | La Tierra se ubica entre el Sol y la Luna | El Sol se ubica entre la Tierra y la Luna | La Luna se aleja del sistema solar
 ? ¿Qué ocurre en un eclipse de Luna? | La Tierra proyecta su sombra sobre la Luna | La Luna proyecta su sombra sobre la Tierra | El Sol se apaga | Una nube cubre la Luna
 @4:1|los componentes de un ecosistema|componente|Reconocen elementos vivos y no vivos de un ecosistema.
@@ -183,7 +183,7 @@ el asteroide | es un cuerpo rocoso, pequeño e irregular | Hay miles entre Marte
 ? ¿Cuál es un elemento vivo de un ecosistema? | Un hongo | Una roca | La luz del Sol | El aire
 ? ¿Qué ejemplo muestra una interacción entre un ser vivo y un elemento no vivo? | Un helecho absorbe agua del suelo | Un puma caza un pudú | Una abeja visita una flor | Dos zorros pelean
 ? En una laguna hay algas, truchas, agua, piedras y ranas. ¿Cuáles son elementos vivos? | Algas, truchas y ranas | Agua y piedras | Truchas, ranas y piedras | Algas, agua y truchas
-? ¿Qué es un ecosistema? | Los seres vivos y el lugar donde interactúan | Solo los animales de un lugar | Un grupo de plantas iguales | El clima de una ciudad
+? ¿Qué es un ecosistema? | Los seres vivos y el lugar donde interactúan | Solo los animales que viven en un lugar | Un conjunto de plantas de la misma especie | El tiempo atmosférico de una ciudad
 @4:2|las adaptaciones de los seres vivos|adaptación|Comparan adaptaciones de plantas y animales.
 el camuflaje | permite confundirse con el ambiente | Un insecto palo parece una rama y las aves no lo ven.
 la hibernación | permite pasar el invierno en reposo gastando poca energía | El monito del monte duerme durante los meses fríos.
@@ -212,11 +212,11 @@ la médula espinal | conduce la información por dentro de la columna | Una lesi
 el nervio | lleva los mensajes entre el sistema nervioso central y el resto del cuerpo | El dolor viaja desde el dedo pinchado.
 el cerebelo | coordina el equilibrio y los movimientos | Caminas sobre una línea sin caerte.
 @4:8,5:6,6:7|los efectos del alcohol, el tabaco y otras drogas|sustancia|Reconocen los efectos nocivos de algunas drogas en la salud.
-? ¿Qué efecto inmediato produce el exceso de alcohol? | Descoordinación y reacciones lentas | Mejor equilibrio | Mayor concentración | Huesos más fuertes
+? ¿Qué efecto inmediato produce el exceso de alcohol? | Descoordinación y reacciones lentas | Mejor equilibrio y reflejos rápidos | Mayor concentración y memoria | Más fuerza y mejor puntería
 ? ¿Qué órgano daña más directamente el humo del cigarrillo? | El pulmón | El hueso | El oído | La uña
 ? ¿Qué sustancia del tabaco produce adicción? | La nicotina | El oxígeno | El calcio | La glucosa
-? ¿Por qué el humo del tabaco daña también a quien no fuma? | Porque respira el humo que hay en el aire | Porque toca el cigarrillo | Porque ve fumar a otros | Porque el humo no se mueve
-? A Diego le ofrecen un cigarrillo en la plaza. ¿Qué respuesta lo protege mejor? | Decir que no y contarle a un adulto de confianza | Probar solo una vez | Aceptar para no quedar mal | Guardarlo para después
+? ¿Por qué el humo del tabaco daña también a quien no fuma? | Porque respira el humo que hay en el aire | Porque toca el cigarrillo con las manos | Porque ve a otras personas fumar cerca | Porque el humo solo afecta a la ropa
+? A Diego le ofrecen un cigarrillo en la plaza. ¿Qué respuesta lo protege mejor? | Decir que no y contarle a un adulto de confianza | Probar solo una vez para saber cómo es | Aceptar para no quedar mal con el grupo | Guardarlo en el bolsillo para después
 @4:9,4:11|la medición de la materia|instrumento|Miden masa, volumen y temperatura con el instrumento adecuado.
 la balanza | mide la masa en gramos o kilogramos | Se necesita saber cuántos gramos de harina lleva el queque.
 la probeta | mide el volumen de un líquido en mililitros | Se necesita saber cuántos mililitros de agua hay.
@@ -251,7 +251,7 @@ la cámara magmática | es el depósito donde se acumula el magma bajo la superf
 el cono volcánico | es la montaña formada por materiales de otras erupciones | Con cada erupción se agregan capas y crece su altura.| cono
 la lava | es la roca fundida que ya salió a la superficie | Un río brillante y muy caliente baja por la ladera.| lava
 @4:17|la prevención de riesgos naturales|medida|Proponen medidas de seguridad ante riesgos naturales.
-? ¿Qué se hace durante un sismo dentro de la sala? | Alejarse de las ventanas y protegerse | Correr por la escalera | Usar el ascensor | Asomarse al balcón
+? ¿Qué se hace durante un sismo dentro de la sala? | Alejarse de las ventanas y protegerse | Correr por la escalera hacia el patio | Bajar rápido usando el ascensor | Asomarse a la ventana para mirar
 ? Estás en la playa y ocurre un sismo muy fuerte. ¿Qué debes hacer? | Subir de inmediato a una zona alta | Esperar a ver si llega una ola | Meterte al mar | Quedarte sentado en la arena
 ? ¿Qué elementos van en un kit de emergencia? | Agua, linterna y botiquín | Juguetes y dulces | Pintura y pinceles | Libros y cuadernos
 ? ¿Qué se debe cortar en la casa después de un sismo fuerte si hay daños? | El gas, el agua y la electricidad | Las cortinas | El teléfono de los vecinos | Las plantas del jardín
@@ -309,17 +309,17 @@ la ampolleta | transforma la electricidad en luz | Es la parte que alumbra.
 @5:10|los conductores y los aisladores|material|Distinguen materiales conductores y aisladores.
 ? ¿Qué material conduce bien la electricidad? | El cobre | El plástico | La goma | La madera seca
 ? ¿Qué material es aislador? | La goma | El aluminio | El cobre | El hierro
-? ¿Por qué los cables están cubiertos de plástico? | Porque el plástico no conduce y evita golpes de corriente | Porque el plástico conduce mejor | Para que pesen más | Para que se calienten
+? ¿Por qué los cables están cubiertos de plástico? | Porque el plástico no conduce y evita golpes de corriente | Porque el plástico conduce mejor que el cobre | Porque el plástico aumenta la corriente del cable | Porque así la corriente llega más caliente
 ? # {"dib":"tabla","t":"¿Encendió la ampolleta?","c":["Material","Resultado"],"f":[["Clip de metal","Sí"],["Regla de plástico","No"],["Papel de aluminio","Sí"],["Goma de borrar","No"]]} ¿Qué materiales son conductores según el experimento? | El clip y el papel de aluminio | La regla y la goma | La regla y el clip | Todos
 ? # {"dib":"tabla","t":"¿Encendió la ampolleta?","c":["Material","Resultado"],"f":[["Llave","Sí"],["Lápiz de madera","No"],["Moneda","Sí"],["Corcho","No"]]} Con estos resultados, ¿qué objeto NO conviene usar para reparar un cable cortado? | El corcho | La llave | La moneda | La llave y la moneda
 @5:11|el uso responsable de la electricidad|acción|Proponen medidas de ahorro y uso responsable de la electricidad.
 ? ¿Qué acción ahorra electricidad? | Desenchufar cargadores que no se usan | Dejar la tele encendida al dormir | Abrir el refrigerador muchas veces | Prender luces de día
-? ¿Qué conducta es peligrosa? | Usar el secador con las manos mojadas | Apagar la luz al salir | Desenchufar tirando del enchufe | Usar ampolletas LED
+? ¿Qué conducta es peligrosa? | Usar el secador con las manos mojadas | Apagar la luz al salir | Desenchufar la plancha después de usarla | Usar ampolletas LED
 ? # {"dib":"barras","t":"Consumo de energía en un mes","c":["Julia","Mario","Rosa","Pedro"],"v":[180,120,240,150],"paso":60,"ey":"kWh"} ¿Qué casa consumió el doble que la de Mario? | La de Rosa | La de Julia | La de Pedro | Ninguna
 @5:12|la distribución del agua en la Tierra|lugar|Describen la distribución del agua dulce y salada en la Tierra.
 ? ¿Dónde está la mayor parte del agua del planeta? | En los océanos | En los ríos | En los lagos | En las nubes
 ? ¿Dónde está la mayor parte del agua dulce? | En los glaciares y el hielo | En los ríos | En los lagos | En las nubes
-? ¿Por qué se dice que el agua dulce disponible es escasa? | Porque la mayoría está congelada o bajo tierra | Porque se transforma en sal | Porque los ríos son salados | Porque no llueve en el planeta
+? ¿Por qué se dice que el agua dulce disponible es escasa? | Porque la mayoría está congelada o bajo tierra | Porque la mayoría se transforma en agua salada | Porque la mayoría está en los ríos y las nubes | Porque en el planeta casi nunca llueve
 ? ¿Qué es un agua subterránea? | La que se acumula bajo el suelo | La que cae como lluvia | La del fondo del océano | La que está en las nubes
 @5:13|las características de los océanos y lagos|movimiento|Describen características y movimientos de los océanos.
 + la evaporación
@@ -329,7 +329,7 @@ la corriente marina | es una masa de agua que se desplaza como un río dentro de
 ? Al bajar a mayor profundidad en el océano, ¿qué ocurre? | Hay menos luz y más presión | Hay más luz y más calor | Hay menos presión | Todo se mantiene igual
 @6:1|la fotosíntesis|elemento|Explican los requerimientos y productos de la fotosíntesis.
 el agua | es absorbida por las raíces para la fotosíntesis | Si nadie riega la planta, falta este elemento.
-el dióxido de carbono | es el gas que entra por las hojas y sirve para fabricar azúcar | Está en el aire que las personas espiramos.
+el dióxido de carbono | es el gas que entra por las hojas y sirve para fabricar azúcar | Las personas lo botamos al respirar y la planta lo aprovecha.
 la luz solar | entrega la energía necesaria para el proceso | En una pieza oscura, la planta no puede hacer fotosíntesis.
 el oxígeno | es el gas que la planta libera al ambiente | Salen burbujas de una planta acuática iluminada.
 la glucosa | es el azúcar que la planta fabrica como alimento | La planta la guarda como almidón en la papa.
@@ -352,7 +352,7 @@ la uretra | conduce la orina y el semen hacia el exterior | Es un tubo que pasa 
 ? ¿Qué hábito es más necesario al comenzar la pubertad? | Bañarse y cambiarse ropa a diario | Dormir menos | Dejar de comer verduras | Evitar el agua
 @6:6|la actividad física y la higiene en la pubertad|beneficio|Reconocen beneficios de la actividad física y la higiene en la pubertad.
 ? ¿Qué beneficio da la actividad física regular? | Fortalece el corazón y los músculos | Elimina la necesidad de dormir | Detiene el crecimiento | Reemplaza la alimentación
-? ¿Por qué hay que ducharse después de hacer deporte? | Para retirar el sudor y las bacterias de la piel | Para subir la temperatura | Para crecer más rápido | Para no tomar agua
+? ¿Por qué hay que ducharse después de hacer deporte? | Para retirar el sudor y las bacterias de la piel | Para subir la temperatura del cuerpo | Para no tener que tomar agua después | Para que los músculos crezcan más rápido
 ? ¿Qué conviene hacer después de correr mucho rato? | Hidratarse con agua | Tomar bebida energética | Acostarse sin cambiarse | No beber nada
 @6:8,6:11|los recursos energéticos|recurso|Clasifican los recursos energéticos en renovables y no renovables.
 la energía solar | aprovecha la luz del Sol | En Atacama hay miles de paneles.
@@ -376,7 +376,7 @@ la solidificación | es el paso de líquido a sólido | El agua se hace hielo en
 la evaporación | es el paso de líquido a gas en la superficie | La ropa mojada se seca en el cordel.
 la condensación | es el paso de gas a líquido | Se empaña el espejo del baño.
 la sublimación | es el paso de sólido a gas sin ser líquido | Una bolita de naftalina se hace cada vez más pequeña.
-? # {"dib":"lineas","t":"Calentamiento del agua","c":["0 min","2 min","4 min","6 min","8 min"],"v":[20,60,100,100,100],"paso":20,"ey":"Temperatura (°C)"} ¿Por qué la temperatura no sube después de los 4 minutos? | Porque el agua está hirviendo y cambia a vapor | Porque se apagó la cocina | Porque el agua se congeló | Porque el termómetro se rompió
+? # {"dib":"lineas","t":"Calentamiento del agua","c":["0 min","2 min","4 min","6 min","8 min"],"v":[20,60,100,100,100],"paso":20,"ey":"Temperatura (°C)"} ¿Por qué la temperatura no sube después de los 4 minutos? | Porque el agua está hirviendo y cambia a vapor | Porque el agua se está congelando de a poco | Porque el agua ya se enfrió por completo | Porque se agregó agua caliente a la olla
 ? # {"dib":"lineas","t":"Calentamiento del agua","c":["0 min","2 min","4 min","6 min"],"v":[20,40,60,80],"paso":20,"ey":"Temperatura (°C)"} Si se sigue calentando igual, ¿qué temperatura tendrá a los 7 minutos? | 90 °C | 80 °C | 120 °C | 70 °C
 @6:16|las capas externas de la Tierra|capa|Describen las capas externas de la Tierra y su importancia para la vida.
 la atmósfera | es la capa de gases que rodea al planeta | Contiene el oxígeno que respiramos y nos protege de la radiación.
@@ -406,7 +406,7 @@ la biorremediación | usa microorganismos para descontaminar suelos o aguas | Se
 la producción de biogás | usa bacterias que generan metano a partir de residuos | Con el estiércol se obtiene combustible para la cocina.
 la producción de antibióticos | usa hongos para obtener remedios | La penicilina se obtuvo del moho Penicillium.
 @7:8|la presión|concepto|Describen la presión y sus efectos.
-? ¿Por qué un cuchillo afilado corta mejor? | Porque la fuerza actúa sobre un área menor | Porque pesa más | Porque tiene menos fuerza | Porque el área es mayor
+? ¿Por qué un cuchillo afilado corta mejor? | Porque la fuerza actúa sobre un área menor | Porque la fuerza actúa sobre un área mayor | Porque afilado pesa más que sin filo | Porque se necesita aplicar más fuerza
 ? ¿Por qué se tapan los oídos al subir la cordillera? | Porque disminuye la presión atmosférica | Porque aumenta la presión atmosférica | Porque hace frío | Porque hay más ruido
 ? ¿Qué pasa con la presión al bajar buceando? | Aumenta | Disminuye | Se mantiene | Desaparece
 ? Las raquetas de nieve evitan hundirse. ¿Por qué? | Reparten el peso en un área mayor | Hacen a la persona más liviana | Calientan la nieve | Aumentan la presión
@@ -428,8 +428,8 @@ el relieve | modifica el paso de los vientos y las lluvias | Llueve más a un la
 @7:13|el comportamiento de los gases|variable|Explican el comportamiento de los gases.
 ? ¿Qué pasa con el volumen de un gas si aumenta la presión y la temperatura no cambia? | Disminuye | Aumenta | No cambia | Se duplica siempre
 ? Un globo inflado se deja al sol. ¿Qué ocurre? | Se agranda porque el gas se calienta | Se achica porque el gas se calienta | No cambia | Pesa más
-? ¿Por qué no se debe calentar un envase de aerosol? | Porque aumenta la presión y puede explotar | Porque se congela | Porque disminuye la presión | Porque se vacía solo
-? Según la teoría cinético-molecular, ¿cómo están las partículas de un gas? | Muy separadas y en movimiento constante | Ordenadas y quietas | Juntas y unidas | Separadas y quietas
+? ¿Por qué no se debe calentar un envase de aerosol? | Porque aumenta la presión y puede explotar | Porque disminuye la presión y se aplasta | Porque el gas se congela y no sale | Porque el gas desaparece y queda vacío
+? Según la teoría cinético-molecular, ¿cómo están las partículas de un gas? | Muy separadas y en movimiento constante | Muy juntas y vibrando en su lugar | Ordenadas en filas y sin moverse | Muy separadas y completamente quietas
 @7:14|la separación de mezclas|método|Relacionan los métodos de separación con el tipo de mezcla.
 la filtración | separa un sólido que no se disuelve de un líquido | Se usa para separar la borra del café.
 la decantación | separa líquidos que no se mezclan o sólidos que se depositan | Se usa para separar aceite y agua.
@@ -477,7 +477,7 @@ el uréter | lleva la orina desde el riñón a la vejiga | Es un tubo delgado; h
 la vejiga | almacena la orina | Se va llenando hasta sentir ganas de ir al baño.| vejiga
 la uretra | conduce la orina al exterior del cuerpo | Es el último conducto del recorrido.| uretra
 @8:7|los factores de una vida saludable|factor|Evalúan factores que contribuyen a mantener un cuerpo saludable.
-? ¿Cuál es un plan más saludable para una adolescente? | Fruta y verdura diaria, dormir 8 a 10 horas y moverse 60 minutos | Dormir 5 horas y entrenar el doble | Saltarse el desayuno y caminar | Reemplazar el almuerzo por batidos
+? ¿Cuál es un plan más saludable para una adolescente? | Fruta y verdura diaria, dormir 8 a 10 horas y moverse 60 minutos | Comida rápida diaria, dormir 6 horas y entrenar el domingo | Saltarse el desayuno, dormir 5 horas y entrenar el doble | Tomar bebidas energéticas, dormir poco y caminar 10 minutos
 ? ¿Qué cantidad de actividad física diaria recomienda la OMS para niños y adolescentes? | Al menos 60 minutos en promedio | 10 minutos | 3 horas intensas | Solo el fin de semana
 ? # {"dib":"tabla","t":"Hábitos de un día","c":["Estudiante","Sueño","Pantalla","Actividad física"],"f":[["Ana","9 h","1 h","60 min"],["Leo","6 h","5 h","0 min"],["Sol","8 h","3 h","20 min"]]} ¿Quién tiene los hábitos más saludables? | Ana | Leo | Sol | Los tres por igual
 @8:8|la electricidad estática|método|Distinguen los métodos de electrización.

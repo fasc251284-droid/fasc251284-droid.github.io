@@ -30,6 +30,7 @@ function barrerasDe(f){
         const doble = /\bno\b[^.?!]*\b(incorrect[oa]s?|fals[oa]s?|ningun[oa]?|ningún|nunca|jamás)\b/i.test(t);
         if(doble) pon("Usa doble negación.", "escríbela en positivo y ajusta la respuesta si cambia");
         else if(s.tipo === "seleccion" && /\b(cuál|cuáles|qué)\b[^.?!¿]*\bno\b\s+(es|son|corresponde|pertenece|forma|está|están|debe|deben|se)\b/i.test(t) && !/\*\*\s*no\s*\*\*/i.test(crudo) && !/\bNO\b/.test(t)) pon("El «no» pasa inadvertido.", "escribe NO en mayúsculas");
+        if(s.tipo === "abierta"){ const c = faltaTx(nv, t); if(c.length) pon(`Nombra ${yLista(c.map(z=> `«${z.ver}»`))} y ese texto no está en la hoja.`, "cambia la pregunta para que se responda con los textos que sí están"); }
         if(s.tipo !== "abierta" && (t.match(/\?/g) || []).length > 1) pon("Pregunta dos cosas a la vez.", "deja una sola pregunta");
         if(s.tipo === "seleccion"){ const op = (it.opciones || []).map(x=> String(x).trim()), l = op.map(x=> x.length), c = l[it.correcta] || 0, r = Math.max(0, ...l.filter((_, k)=> k !== it.correcta));
           if(op.some(x=> /^(todas|ninguna)( de)? las anteriores\.?$/i.test(x))) pon("Usa «todas» o «ninguna de las anteriores».", "cambia esa alternativa por una concreta");

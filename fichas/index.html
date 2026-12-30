@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.64.0">
+<link rel="stylesheet" href="tema.css?v=3.65.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1558,14 +1558,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.64.0"></script>
-<script src="omr.js?v=3.64.0"></script>
-<script src="simcemat.js?v=3.64.0"></script>
-<script src="imagenes.js?v=3.64.0"></script>
-<script src="precisas.js?v=3.64.0"></script>
+<script src="caligrafia.js?v=3.65.0"></script>
+<script src="omr.js?v=3.65.0"></script>
+<script src="simcemat.js?v=3.65.0"></script>
+<script src="imagenes.js?v=3.65.0"></script>
+<script src="precisas.js?v=3.65.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.64.0";
+const VERSION_APP = "3.65.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2355,7 +2355,7 @@ const ESQUEMA = `{
 
 Tipos de sección permitidos (usa solo estos, con estos campos exactos):
 {"tipo":"texto","titulo":"...","contenido":"Lectura o explicación. Separa párrafos con \\n\\n"}
-{"tipo":"seleccion","titulo":"...","items":[{"pregunta":"...","opciones":["...","...","...","..."],"correcta":0}]}
+{"tipo":"seleccion","titulo":"...","items":[{"pregunta":"...","opciones":["...","...","...","..."],"correcta":0,"clave":"copia exacta del texto de la opción correcta"}]}
 {"tipo":"vf","titulo":"...","items":[{"afirmacion":"...","respuesta":true}]}
 {"tipo":"completar","titulo":"...","banco":["palabra1","palabra2"],"items":[{"texto":"Frase con ___ donde va la palabra","respuesta":"palabra"}]}
 {"tipo":"unir","titulo":"...","pares":[{"a":"concepto","b":"definición"}]}
@@ -2543,7 +2543,8 @@ Reglas:
 - Contenido correcto y verificable. Las únicas imágenes son las de "fig", con las formas indicadas${cfg.imgEn ? ", y la imagen del profesor" : ""}; no menciones otras. Si el estudiante debe dibujar, usa una sección "dibujo".${cfg.imgEn ? "" : "\n" + REGLA_IMG}
 ${cfg.asig === "Educación Física y Salud" ? "- Privilegia situaciones reales de juego, actividad física, salud y vida activa." : "- Los ejemplos y situaciones son propios de " + cfg.asig + " y cercanos a la vida de los estudiantes."}
 - Las respuestas correctas van en los campos indicados (correcta, respuesta) para armar la pauta.
-- En "seleccion", "correcta" es el índice (desde 0) de la opción correcta; varía su posición.
+- En "seleccion", "correcta" es el índice (desde 0) de la opción correcta y "clave" copia el texto exacto de esa opción; varía su posición. Resuelve cada pregunta antes de escribir la respuesta: una sola opción puede ser correcta.
+- Si una pregunta nombra un texto («Noticia B», «Texto 2», «Fuente A»), ese texto va COMPLETO en la misma versión, en su propia sección "texto" y con ese mismo nombre en "titulo". Nunca preguntes por un texto que no escribiste.
 
 ${catFig(cfg.asig, esEval(cfg.plantilla))}
 Responde SOLO con un JSON válido, sin texto antes ni después, con esta estructura:
@@ -2719,8 +2720,11 @@ const sinLetraOp = (x)=> String(x).replace(/^\s*\(?[a-eA-E]\s*[).:\-]\s+/, "").t
 function idxCorrecta(v, ops){
   if(Array.isArray(v)) v = v.length === 1 ? v[0] : null; if(v && typeof v === "object") v = v.texto ?? v.letra ?? v.indice ?? null; if(v == null || v === "") return -1;
   const dentro = (k)=> k >= 0 && k < ops.length ? k : -1; if(typeof v === "number") return dentro(v);
-  const t = String(v).trim(), n = (x)=> sinLetraOp(x).toLowerCase().replace(/[.\s]+$/, ""), igual = ops.findIndex(o=> String(o).trim() === t || n(o) === n(t)); if(igual >= 0 && t.length > 1) return igual;
+  const t = String(v).trim(), n = (x)=> sinLetraOp(x).toLowerCase().replace(/[.\s]+$/, ""), igual = ops.findIndex(o=> String(o).trim() === t || n(o) === n(t)); if(igual >= 0 && (t.length > 1 || /^\d$/.test(t))) return igual;
   if(/^\d+$/.test(t)) return dentro(+t); const m = t.match(/^\(?([a-eA-E])\)?\s*(?:[).:\-]|$)/); return m ? dentro("abcde".indexOf(m[1].toLowerCase())) : igual; }
+/* Si vienen el número y el texto de la correcta y no calzan, manda el texto: la IA se equivoca más al contar posiciones */
+function claveDe(it, o){ const n = idxCorrecta(it.correcta ?? it.respuesta ?? it.respuesta_correcta, o), c = it.clave == null ? "" : planoClave(it.clave); if(!c) return n; const L = o.map((x, i)=> planoClave(x) === c ? i : -1).filter(i=> i >= 0); return L.length === 1 ? L[0] : n; }
+const planoClave = (t)=> sinLetraOp(t).toLowerCase().replace(/[.\s]+$/, "").trim();
 function opcionesDe(v){
   let o = (Array.isArray(v) ? v : v && typeof v === "object" ? Object.keys(v).sort().map(k=> v[k]) : []).map(x=> x && typeof x === "object" ? String(x.texto ?? x.text ?? x.opcion ?? x.alternativa ?? "") : String(x ?? "")).map(x=> x.trim());
   if(o.length > 1 && o.every((x, i)=> new RegExp("^\\(?" + "abcde"[i] + "\\s*[).:\\-]\\s", "i").test(x))) o = o.map(sinLetraOp); // la hoja ya pone la letra
@@ -2764,7 +2768,7 @@ function normSec(s){
   const mas = (o, it)=> Object.assign(o, it.ind ? {ind:String(it.ind)} : {}, it.hab ? {hab:String(it.hab)} : {}, extrasItem(it)), con = (L, k, v)=> L.length ? Object.assign(base, {[k]:L}, v) : null; // sin contenido no se muestra
   switch(tipo){
     case "texto": { const g_ = s.fig && figSVG(s.fig); if(g_){ const pl = SIMAT.esTexto(s.fig) ? SIMAT.texto(s.fig) : "", ya = String(typeof s.contenido === "string" ? s.contenido : "").trim(), solo = !!pl || !ya || !!s.soloFig; return Object.assign(base, {fig:s.fig, contenido: pl || (s.soloFig || !solo ? ya : "") || g_.desc}, solo ? {soloFig:true} : {}); } const c = s.contenido || s.texto || s.parrafos || "", t = Array.isArray(c) ? c.map(x=> x && typeof x === "object" ? tx(x.texto, x.contenido) : String(x)).join("\n") : String(c); return t.trim() ? Object.assign(base, {contenido:t}) : null; }
-    case "seleccion": return con(its.map(it=>{ const o = opcionesDe(it.opciones || it.alternativas); return mas({pregunta:tx(it.pregunta, it.enunciado, it.texto), opciones:o, correcta:idxCorrecta(it.correcta ?? it.respuesta ?? it.respuesta_correcta, o)}, it); }).filter(x=> x.pregunta && x.opciones.length > 1), "items");
+    case "seleccion": return con(its.map(it=>{ const o = opcionesDe(it.opciones || it.alternativas); return mas({pregunta:tx(it.pregunta, it.enunciado, it.texto), opciones:o, correcta:claveDe(it, o)}, it); }).filter(x=> x.pregunta && x.opciones.length > 1), "items");
     case "vf": return con(its.map(it=> mas({afirmacion:tx(it.afirmacion, it.texto, it.pregunta, typeof it === "string" ? it : ""), respuesta: it.respuesta === true || /^(v|true|verdadero)/i.test(String(it.respuesta ?? it.correcta))}, it)).filter(x=> x.afirmacion), "items");
     case "completar": return con(its.map(it=>{ const r = tx(it.respuesta, it.palabra); let t = tx(it.texto, it.oracion, it.pregunta, typeof it === "string" ? it : ""); if(t && !/_{2,}/.test(t)){ const k = r ? t.toLowerCase().indexOf(r.toLowerCase()) : -1; t = k >= 0 ? t.slice(0, k) + "____" + t.slice(k + r.length) : /[….]{3}|…/.test(t) ? t.replace(/\.{3,}|…/, "____") : t.replace(/\s*[.:]?\s*$/, "") + ": ____"; } return mas({texto:t, respuesta:r}, it); }).filter(x=> x.texto), "items", {banco:lista(s.banco).map(String)});
     case "unir": return con((arr(s.pares).length ? s.pares : its).map(p=> Array.isArray(p) ? {a:tx(p[0]), b:tx(p[1])} : {a:tx(p.a, p.izquierda, p.concepto, p.termino, p.columna_a), b:tx(p.b, p.derecha, p.definicion, p.significado, p.columna_b)}).filter(p=> p.a && p.b), "pares");
@@ -3234,9 +3238,9 @@ $("#btnListoEd").onclick = ()=>{ document.body.classList.remove("editando"); arr
    ===================================================================== */
 const REV_TIPOS = ["seleccion","vf","completar"];
 function itemsRev(f){
-  const out = []; (f.data.niveles||[]).forEach((nv, ni)=>{ let lectura = "";
-    nv.secciones.forEach((s, si)=>{ if(s.tipo === "texto"){ lectura = (s.fig ? "(El estudiante ve una imagen.) " : "") + s.contenido + SIMAT.fotosDe(s.fig).filter(x=> x.d && !s.contenido.includes(x.d)).map(x=> `\n[Foto: ${x.d}]`).join("") + (s.fig && !s.soloFig ? `\n[Dibujo: ${(figSVG(s.fig)||{desc:""}).desc}]` : ""); return; } if(!REV_TIPOS.includes(s.tipo)) return;
-      s.items.forEach((it, i)=> out.push({id:out.length + 1, ni, si, i, s, it, tipo:s.tipo, nivel:nv.nivel, num:inicioNum(f, nv, si) + i + 1, lectura, L:esSimce(f) ? LETM : LET})); }); });
+  const out = []; (f.data.niveles||[]).forEach((nv, ni)=>{ let lectura = null;
+    nv.secciones.forEach((s, si)=>{ if(!REV_TIPOS.includes(s.tipo)) return; if(lectura === null) lectura = verTx(textosNv(nv));
+      s.items.forEach((it, i)=> out.push({id:out.length + 1, ni, si, i, s, it, tipo:s.tipo, nivel:nv.nivel, nv, num:inicioNum(f, nv, si) + i + 1, lectura, L:esSimce(f) ? LETM : LET})); }); });
   return out;
 }
 /* Cambia si se edita cualquier pregunta: así una revisión vieja no queda como válida */
@@ -3246,30 +3250,10 @@ const respRev = (x)=> x.tipo === "seleccion" ? (x.L[x.it.correcta] || "?").toUpp
 /* Errores de forma que se ven sin IA */
 function fallasForma(x){
   const it = x.it, vac = (t)=> !String(t||"").trim();
-  if(x.tipo === "seleccion"){ const o = (it.opciones||[]).map(planoTxt); if(o.length < 2) return "Tiene menos de dos alternativas."; if(!(it.correcta >= 0 && it.correcta < o.length)) return "La pauta marca una alternativa que no existe."; if((it.opciones||[]).some(vac)) return "Tiene una alternativa vacía."; if(new Set((it.opciones||[]).map(t=> String(t).trim().toLowerCase())).size < o.length) return "Tiene dos alternativas iguales."; }
+  if(x.tipo === "seleccion"){ const o = (it.opciones||[]).map(planoTxt); if(o.length < 2) return "Tiene menos de dos alternativas."; if(!(it.correcta >= 0 && it.correcta < o.length)) return "La pauta marca una alternativa que no existe."; if((it.opciones||[]).some(vac)) return "Tiene una alternativa vacía."; { const may = /escrit|escrib|may[úu]scul|ortograf|puntuaci|punto|coma|tilde/i.test(it.pregunta); if(new Set((it.opciones||[]).map(t=>{ t = String(t).trim(); return may ? t : t.toLowerCase(); })).size < o.length) return "Tiene dos alternativas iguales."; } }
+  { const c = x.nv ? faltaTx(x.nv, [enunciado(it)].concat(it.opciones||[]).join(" \n ")) : []; if(c.length) return `Nombra ${yLista(c.map(z=> `«${z.ver}»`))} y ese texto no está en la hoja.`; }
   if(x.tipo === "completar"){ if(vac(it.respuesta)) return "No tiene respuesta en la pauta."; if(!/_{2,}|\.{4,}|…/.test(it.texto)) return "No tiene espacio para completar."; if(faltanBanco(x.s, it).length) return "La respuesta no está en el banco de palabras."; }
   return "";
-}
-async function revisarFicha(f){
-  const X = itemsRev(f), sello = selloRev(f), difs = [];
-  let ant = null; const lista = X.map(x=>{ const ini = x.lectura && x.lectura !== ant ? `\nTEXTO PARA LAS PREGUNTAS SIGUIENTES:\n"""${x.lectura}"""\n` : ""; ant = x.lectura; const it = x.it;
-    return ini + `[${x.id}] ` + (x.tipo === "seleccion" ? `Alternativas. ${it.pregunta}${figSVG(it.fig) ? `\n   [Dibujo: ${figSVG(it.fig).desc}]` : ""}\n${(it.opciones||[]).map((o, k)=> `   ${"ABCDEFGH"[k]}) ${it.figOps ? "[Dibujo: " + (figSVG(it.figOps[k])||{desc:o}).desc + "]" : o}`).join("\n")}` : x.tipo === "vf" ? `Verdadero o falso. ${it.afirmacion}` : `Completar. ${it.texto}${(x.s.banco||[]).length ? ` (palabras posibles: ${x.s.banco.join(", ")})` : ""}`); }).join("\n");
-  const t = await llamarGemini(`Eres profesor de ${f.cfg.asig} en Chile y revisas una evaluación de ${f.cfg.curso} antes de imprimirla. Resuelve cada pregunta con cuidado, por tu cuenta. En cálculos, desarrolla la operación antes de responder. Si hay un texto de lectura, responde solo según el texto.
-Además marca en "problema" si la pregunta tiene un error real: más de una alternativa correcta, ninguna correcta, dato falso o enunciado ambiguo. Si está bien, deja "problema" vacío. No comentes el estilo.
-${lista}
-
-Responde SOLO con JSON: {"r":[{"id":1,"por":"razón en una oración breve","resp":"B","problema":""}]}. En "resp" escribe la letra de la alternativa, "V" o "F", o la palabra que completa. Incluye todas las preguntas.`, null, {temp:0.1});
-  const j = extraerJSON(t), M = new Map((Array.isArray(j) ? j : j.r || []).map(r=>[+r.id, r]));
-  let vistas = 0;
-  X.forEach(x=>{ const r = M.get(x.id), forma = fallasForma(x); if(r) vistas++; if(!r && !forma) return;
-    const mia = respRev(x); let otra = r ? String(r.resp ?? "").trim() : "", igual = true, k = -1;
-    if(r && x.tipo === "seleccion"){ otra = (otra.match(/[A-H]/i) || [""])[0].toUpperCase(); k = "ABCDEFGH".indexOf(otra); if(k < 0 || k >= (x.it.opciones||[]).length) k = -1; igual = !otra || otra === mia; }
-    else if(r && x.tipo === "vf"){ otra = /^v/i.test(otra) ? "V" : /^f/i.test(otra) ? "F" : ""; igual = !otra || otra === mia; }
-    else if(r){ const a = planoTxt(otra), b = planoTxt(mia); igual = !a || a === b || a.includes(b) || b.includes(a); }
-    const prob = r ? String(r.problema || "").trim() : "";
-    if(!igual || prob || forma) difs.push({ni:x.ni, si:x.si, i:x.i, mia, otra: igual ? "" : otra, k, por: r ? String(r.por || "").trim() : "", prob, forma}); });
-  if(!vistas) throw new Error("La revisión llegó vacía. Intenta de nuevo.");
-  f.rev = {t:Date.now(), sello, n:vistas, tot:X.length, difs}; if(st.ficha === f) guardarFicha(); return f.rev;
 }
 async function lanzarRevision(){
   const f = st.ficha; if(!f) return; if(!ajustes.clave){ pedirClave(); return; }
@@ -3290,13 +3274,13 @@ function pintarRevision(){
       <div class="fila2">${d.otra && (x.tipo !== "seleccion" || d.k >= 0) ? `<button type="button" class="btn sec" data-rv="${k}" data-q="usar">Cambiar la pauta</button>` : `<button type="button" class="btn sec" data-rv="${k}" data-q="editar">Editar la ficha</button>`}<button type="button" class="btn sec" data-rv="${k}" data-q="dejar">Está bien así</button></div>${motivoFix(G[gi])}${botFix(f, G[gi], gi, "rev")}</div>`; }).join("")}${pend.length > 1 && !f.filaDe ? `<button type="button" class="btn pri full" data-ft data-fz="rev">${ico("sparkles")} Arreglar todas con IA</button>` : ""}</div>`; activarFix(z, "rev", G);
   $$("#revZona [data-rv]").forEach(b=> b.onclick = ()=>{ const d = r.difs[+b.dataset.rv], s = f.data.niveles[d.ni].secciones[d.si], it = s.items[d.i];
     if(b.dataset.q === "editar"){ $("#btnEditar").click(); return; }
-    if(b.dataset.q === "usar"){ if(s.tipo === "seleccion") it.correcta = d.k; else if(s.tipo === "vf") it.respuesta = d.otra === "V"; else { const v = it.respuesta; it.respuesta = d.otra; const B = s.banco || [], p = B.findIndex(w=> planoTxt(w) === planoTxt(v)); if(B.length && !B.some(w=> planoTxt(w) === planoTxt(d.otra))){ if(p >= 0) B[p] = d.otra; else B.push(d.otra); } } }
+    if(b.dataset.q === "usar"){ if(s.tipo === "seleccion") cambiarClave(s, it, d); else if(s.tipo === "vf") it.respuesta = d.otra === "V"; else { const v = it.respuesta; it.respuesta = d.otra; const B = s.banco || [], p = B.findIndex(w=> planoTxt(w) === planoTxt(v)); if(B.length && !B.some(w=> planoTxt(w) === planoTxt(d.otra))){ if(p >= 0) B[p] = d.otra; else B.push(d.otra); } } }
     d.ok = b.dataset.q; f.rev.sello = selloRev(f); guardarFicha(); pintarHoja(); });
 }
 const nomRev = (f, x)=> `${f.data.niveles.length > 1 ? (NIVELES.find(n=> n.id === x.nivel)||{}).nom + " · " : ""}${esSimce(f) ? "Pregunta " + x.num : `${x.s.titulo || "Sección"}, pregunta ${x.num}`}`;
 function pintarAvisoRev(){
   const z = $("#dRev"), f = st.ficha; if(!z || !f) return; if(!itemsRev(f).length){ z.innerHTML = ""; return; } const r = revVigente(f), p = r ? r.difs.filter(d=> !d.ok).length : 0;
-  z.innerHTML = r && !p ? `<div class="rev bien" style="margin:10px 0"><b>✓ Respuestas revisadas</b></div>` : `<div class="rev mal" style="margin:10px 0"><b>${p ? `Quedan ${p} pregunta${p === 1 ? "" : "s"} por mirar` : "Respuestas sin revisar"}</b><button type="button" class="btn sec full" id="dRevIr">${p ? "Verlas" : "Revisar ahora"}</button></div>`;
+  z.innerHTML = r && !p && !r.parcial && r.n >= r.tot ? `<div class="rev bien" style="margin:10px 0"><b>✓ Respuestas revisadas</b></div>` : `<div class="rev mal" style="margin:10px 0"><b>${p ? `Quedan ${p} pregunta${p === 1 ? "" : "s"} por mirar` : "Respuestas sin revisar"}</b><button type="button" class="btn sec full" id="dRevIr">${p ? "Verlas" : "Revisar ahora"}</button></div>`;
   if($("#dRevIr")) $("#dRevIr").onclick = ()=>{ cerrarVentanas(); if(p) $("#revZona").scrollIntoView({behavior:"smooth", block:"start"}); else lanzarRevision(); };
 }
 function guardarFicha(){
@@ -3417,12 +3401,12 @@ $("#btnAplicar").onclick = async ()=>{
   const pedido = $("#txtCambios").value.trim(); if(!pedido){ toast("Escribe qué quieres cambiar"); return; }
   const f = st.ficha, prompt = promptCambios(f, pedido);
   const recibir = (txt)=>{
-    aplicarCambios(f, txt, pedido); pintarHoja();
+    const era = JSON.parse(JSON.stringify(f.data)); aplicarCambios(f, txt, pedido); pintarHoja(); return era;
   };
   cerrarVentanas();
   if(ajustes.clave){
     const rc = relojCarga("Aplicando cambios…", 1);
-    try{ recibir((await pedirIA([prompt], null, {tipo:"cambios", fichaId:f.id, pedido}))[0]); }catch(e){ avisoHoja(f, false, textoError(e) + " La hoja sigue como estaba."); toast(e.message, 4500); }
+    try{ const era = recibir((await pedirIA([prompt], null, {tipo:"cambios", fichaId:f.id, pedido}))[0]), c = await comprobarNueva(f, era); if(c) toast(c, 4500); }catch(e){ avisoHoja(f, false, textoError(e) + " La hoja sigue como estaba."); toast(e.message, 4500); }
     finally{ rc.fin(); }
   } else abrirManual(prompt, false, "Cambios con Claude o ChatGPT", recibir);
 };
@@ -3475,7 +3459,7 @@ ${ap && tipo !== "texto" ? `\nTEXTO QUE LEE EL ESTUDIANTE (las respuestas deben 
 ${o.ac === "agregar" ? "" : `PARTE ACTUAL: ${JSON.stringify(s)}\n`}
 QUÉ HACER: ${pide}
 
-Reglas: español de Chile, lenguaje adecuado a ${f.cfg.curso}, contenido correcto. En "seleccion" hay 4 alternativas parecidas en largo, una sola correcta, y "correcta" es su índice desde 0.
+Reglas: español de Chile, lenguaje adecuado a ${f.cfg.curso}, contenido correcto. En "seleccion" hay 4 alternativas parecidas en largo, una sola correcta, "correcta" es su índice desde 0 y "clave" copia su texto exacto. Resuelve cada pregunta antes de escribir la respuesta.
 ${REGLA_ITEM}
 ${REGLA_IMG}
 ${o.ac === "agregar" ? "" : " Conserva el comienzo del título si dice Inicio, Desarrollo o Cierre."}${ev && ["seleccion","vf","completar","abierta"].includes(tipo) ? ` En cada ítem agrega "hab" (exactamente una de: ${habsLista(f.cfg.asig).join(", ")})${(f.data.indicadores||[]).length ? ` e "ind" (textual, uno de: ${f.data.indicadores.join(" | ")})` : ""}.` : ""}
@@ -3505,7 +3489,7 @@ async function pedirParte(o){
   const prompt = promptParte(f, o), listo = (txt)=>{ aplicarParte(f, o, txt); pintarHoja(); mostrarParte(o.va ?? o.si); }; cerrarVentanas();
   if(!ajustes.clave){ abrirManual(prompt, false, "Cambiar esta parte con Claude o ChatGPT", listo); return; }
   const rc = relojCarga(o.ac === "agregar" ? "Creando la parte nueva…" : "Cambiando esta parte…", 1);
-  try{ listo((await pedirIA([prompt], null, {tipo:"parte", fichaId:f.id, parte:o}))[0]); }catch(e){ avisoHoja(f, false, textoError(e) + " La hoja sigue como estaba."); toast(e.message, 4500); } finally{ rc.fin(); }
+  try{ const t = (await pedirIA([prompt], null, {tipo:"parte", fichaId:f.id, parte:o}))[0], era = JSON.parse(JSON.stringify(f.data)); listo(t); const c = await comprobarNueva(f, era); if(c) toast(c, 4500); }catch(e){ avisoHoja(f, false, textoError(e) + " La hoja sigue como estaba."); toast(e.message, 4500); } finally{ rc.fin(); }
 }
 const mostrarParte = (si)=> setTimeout(()=>{ const e = $(`#escala .sec[data-si="${si}"]`); if(e) e.scrollIntoView({block:"center", behavior:"smooth"}); }, 60);
 function abrirPartes(si){
@@ -6404,8 +6388,8 @@ async function fichaDesdeRespuestas(cfg, textos){
   await integrarMat(data, cfg); completarPrueba(data, cfg); if(!cfg.mant){ await variarFormas(data, cfg); imagenPrecisa(data, cfg); await escenasPrueba(data, cfg); } const avImg = await limpiarSinImagen(data, cfg); asegurarMomentos(data, cfg); await asegurarApoyo(data, cfg);
   const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref);
   st.ficha = f; guardarFicha(); abrirFicha(f);
-  const dudas = data.niveles.flatMap(n=> n.secciones).filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(x=> x.correcta < 0).length;
-  toast(cortada ? "La respuesta de la IA llegó cortada: puede faltar el final. Revísala o créala de nuevo." : dudas ? `Ficha lista. En ${dudas === 1 ? "una pregunta" : dudas + " preguntas"} la IA no indicó la correcta: sale "?" en la pauta. Usa «Revisar respuestas».` : avImg ? "Ficha lista. " + avImg : "¡Ficha lista!", cortada || dudas ? 7000 : avImg ? 5500 : 2400);
+  const comp = cortada ? "" : await comprobarNueva(f), dudas = f.data.niveles.flatMap(n=> n.secciones).filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(x=> x.correcta < 0).length;
+  toast(cortada ? "La respuesta de la IA llegó cortada: puede faltar el final. Revísala o créala de nuevo." : dudas ? `Ficha lista. En ${dudas === 1 ? "una pregunta" : dudas + " preguntas"} la IA no indicó la correcta: sale "?" en la pauta. Usa «Revisar respuestas».` : avImg || comp ? ["Ficha lista.", avImg, comp].filter(Boolean).join(" ") : "¡Ficha lista!", cortada || dudas ? 7000 : avImg || comp ? 5500 : 2400);
 }
 function avisoCarga(enServidor){
   const a = $("#cargandoAviso"); a.style.display = "block";
@@ -8591,12 +8575,12 @@ ${REGLA_ITEM}
 - En "completar" usa ____ donde va la palabra que falta.
 ${previas ? "No repitas estas preguntas que ya están en el banco:\n" + previas : ""}
 Responde SOLO con JSON con esta forma:
-{"preguntas":[{"tipo":"seleccion","pregunta":"...","opciones":["...","...","...","..."],"correcta":0,"explicacion":"...","habilidad":"..."},{"tipo":"vf","afirmacion":"...","respuesta":true,"explicacion":"..."},{"tipo":"completar","texto":"... ____ ...","respuesta":"...","explicacion":"..."},{"tipo":"abierta","pregunta":"...","respuesta":"respuesta esperada breve","explicacion":"..."}]}`, null, {temp:0.6});
-      const j = extraerJSON(t), arr = Array.isArray(j) ? j : (j.preguntas || []), nuevas = [];
+{"preguntas":[{"tipo":"seleccion","pregunta":"...","opciones":["...","...","...","..."],"correcta":0,"clave":"copia exacta de la opción correcta","explicacion":"...","habilidad":"..."},{"tipo":"vf","afirmacion":"...","respuesta":true,"explicacion":"..."},{"tipo":"completar","texto":"... ____ ...","respuesta":"...","explicacion":"..."},{"tipo":"abierta","pregunta":"...","respuesta":"respuesta esperada breve","explicacion":"..."}]}`, null, {temp:0.6});
+      const j = extraerJSON(t), arr = Array.isArray(j) ? j : (j.preguntas || []); let nuevas = [], malas = 0;
       arr.forEach(q=>{
         const tipo = String(q.tipo||"").toLowerCase().startsWith("sel") ? "seleccion" : /^(vf|verdadero)/.test(String(q.tipo||"").toLowerCase()) ? "vf" : String(q.tipo||"").toLowerCase().startsWith("comp") ? "completar" : String(q.tipo||"").toLowerCase().startsWith("abier") || String(q.tipo||"").toLowerCase().startsWith("des") ? "abierta" : "";
         let dato = null;
-        if(tipo === "seleccion"){ const op = opcionesDe(q.opciones).filter(Boolean), k = idxCorrecta(q.correcta, op); if(q.pregunta && op.length >= 3 && k >= 0 && k < op.length) dato = {pregunta:String(q.pregunta), opciones:op, correcta:k}; }
+        if(tipo === "seleccion"){ const op = opcionesDe(q.opciones).filter(Boolean), k = claveDe(q, op); if(q.pregunta && op.length >= 3 && k >= 0 && k < op.length) dato = {pregunta:String(q.pregunta), opciones:op, correcta:k}; }
         else if(tipo === "vf" && q.afirmacion) dato = {afirmacion:String(q.afirmacion), respuesta: q.respuesta === true || /^(v|true|verdadero)/i.test(String(q.respuesta))};
         else if(tipo === "completar" && q.texto && q.respuesta) dato = {texto:String(q.texto).includes("____") ? String(q.texto) : String(q.texto).replace(String(q.respuesta), "____"), respuesta:String(q.respuesta)};
         else if(tipo === "abierta" && q.pregunta) dato = {pregunta:String(q.pregunta), lineas:3, respuesta:String(q.respuesta||"")};
@@ -8605,10 +8589,11 @@ Responde SOLO con JSON con esta forma:
           nuevas.push(Object.assign({id:"bp" + uid(), t:Date.now(), asig:B.asig, curso:B.curso, oas:[oa.c], tipo, dato, exp:String(q.explicacion||"").trim()}, B.est.trim() ? {est:{titulo:B.estT, contenido:B.est.trim()}} : {})); }
       });
       if(!nuevas.length) throw new Error("La respuesta no traía preguntas válidas. Intenta de nuevo.");
+      cargando(true, "Comprobando las respuestas…", "Se resuelve cada pregunta sin mirar la pauta"); let sinVer = false; try{ const ok = await soloBuenas(nuevas, B); malas = nuevas.length - ok.length; nuevas = ok; }catch(e){ sinVer = true; } if(!nuevas.length) throw new Error("Las preguntas que llegaron tenían errores y no las guardé. Intenta de nuevo.");
       kitLista("bancoPreg").push(...nuevas); guardarKit();
       recien = new Set(nuevas.map(x=>"b|" + x.id));
       Object.assign(F, {asig:B.asig, curso:B.curso, oa:oa.c, tipo:"", q:""}); pest = "banco";
-      cargando(false); toast(`${nq(nuevas.length, "pregunta nueva", "preguntas nuevas")} en tu banco ✓`, 3000); pintar();
+      cargando(false); toast(`${nq(nuevas.length, "pregunta nueva", "preguntas nuevas")} en tu banco ✓${malas ? ` Descarté ${malas} con error.` : ""}${sinVer ? " No alcancé a comprobar las respuestas: revísalas." : ""}`, malas || sinVer ? 5500 : 3000); pintar();
     }catch(e){ cargando(false); toast(esErrorRed(e) ? SIN_RED : (e.message || "No se pudieron crear las preguntas"), 5000); }
   };
 
@@ -9825,29 +9810,30 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.64.0"></script>
-<script src="clases.js?v=3.64.0"></script>
-<script src="escenas.js?v=3.64.0"></script>
-<script src="pauta.js?v=3.64.0"></script>
-<script src="fotos.js?v=3.64.0"></script>
-<script src="lecturas.js?v=3.64.0"></script>
-<script src="actos.js?v=3.64.0"></script>
-<script src="aula.js?v=3.64.0"></script>
-<script src="ejemplos.js?v=3.64.0"></script>
-<script src="mantener.js?v=3.64.0"></script>
-<script src="accesible.js?v=3.64.0"></script>
-<script src="arreglos.js?v=3.64.0"></script>
-<script src="diagnostico.js?v=3.64.0"></script>
-<script src="analisis.js?v=3.64.0"></script>
-<script src="redaccion.js?v=3.64.0"></script>
-<script src="criterios.js?v=3.64.0"></script>
-<script src="sinimagen.js?v=3.64.0"></script>
-<script src="banco.js?v=3.64.0"></script>
-<script src="variedad.js?v=3.64.0"></script>
-<script src="anual.js?v=3.64.0"></script>
-<script src="tarjetas.js?v=3.64.0"></script>
-<script src="registro.js?v=3.64.0"></script>
-<script src="formativa.js?v=3.64.0"></script>
-<script src="ayuda.js?v=3.64.0"></script>
+<script src="laminas.js?v=3.65.0"></script>
+<script src="clases.js?v=3.65.0"></script>
+<script src="escenas.js?v=3.65.0"></script>
+<script src="pauta.js?v=3.65.0"></script>
+<script src="fotos.js?v=3.65.0"></script>
+<script src="lecturas.js?v=3.65.0"></script>
+<script src="actos.js?v=3.65.0"></script>
+<script src="aula.js?v=3.65.0"></script>
+<script src="ejemplos.js?v=3.65.0"></script>
+<script src="mantener.js?v=3.65.0"></script>
+<script src="accesible.js?v=3.65.0"></script>
+<script src="arreglos.js?v=3.65.0"></script>
+<script src="comprobar.js?v=3.65.0"></script>
+<script src="diagnostico.js?v=3.65.0"></script>
+<script src="analisis.js?v=3.65.0"></script>
+<script src="redaccion.js?v=3.65.0"></script>
+<script src="criterios.js?v=3.65.0"></script>
+<script src="sinimagen.js?v=3.65.0"></script>
+<script src="banco.js?v=3.65.0"></script>
+<script src="variedad.js?v=3.65.0"></script>
+<script src="anual.js?v=3.65.0"></script>
+<script src="tarjetas.js?v=3.65.0"></script>
+<script src="registro.js?v=3.65.0"></script>
+<script src="formativa.js?v=3.65.0"></script>
+<script src="ayuda.js?v=3.65.0"></script>
 </body>
 </html>

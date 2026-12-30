@@ -7,9 +7,9 @@ el grupo de los colores fríos | recuerda al agua y al hielo | Un paisaje de inv
 ? ¿Qué color resulta al mezclar rojo y amarillo? | Naranjo | Verde | Morado | Celeste
 ? ¿Qué color resulta al mezclar rojo y azul? | Morado | Verde | Naranjo | Rosado
 @1:2,2:2,4:2,4:4|los elementos del lenguaje visual|elemento|Identifican elementos del lenguaje visual.
-la línea | puede ser recta, curva, gruesa o delgada | El artista marca el contorno de un cerro con un solo trazo.
+la línea | puede ser recta, curva, gruesa o delgada | El artista recorre el papel con un solo trazo ondulado.
 la textura | muestra cómo se siente o parece una superficie | El dibujo de una oveja parece suave y lanudo.
-la forma | es el contorno de una figura | En la obra se reconocen círculos y triángulos.
+la forma | es la figura cerrada que se reconoce en la obra, como un círculo | En la obra se reconocen círculos y triángulos.
 el tono | es lo claro u oscuro de un color | Pintó el cielo desde celeste muy claro hasta azul oscuro.
 @5:2,5:4,6:2,6:4|el color, la luz y el volumen|concepto|Aplican elementos del lenguaje visual en el análisis de obras.
 el color complementario | es el opuesto en el círculo cromático y produce gran contraste | Rojo junto a verde, o azul junto a naranjo.
@@ -39,5 +39,5 @@ la performance | usa el cuerpo del artista y ocurre en un momento | La acción d
 el videoarte | usa la imagen en movimiento como obra | En la sala oscura se proyecta una grabación sin contar una historia.
 ? ¿Qué profesional decide qué obras se muestran y cómo se ordenan en una exposición? | El curador o curadora | El guardia | El boletero | El coleccionista
 @1:5,2:5,3:5,4:5,5:5,6:5|la opinión sobre los trabajos de arte|criterio|Explican preferencias y aspectos a mejorar con fundamentos.
-? ¿Qué comentario ayuda más a mejorar un trabajo? | «El contraste de colores destaca la figura; faltaría cuidar los bordes» | «Me gusta» | «Está feo» | «Hazlo de nuevo»
-? ¿Qué opinión usa elementos del lenguaje visual? | «Los tonos fríos dan una sensación de calma» | «Es lindo porque sí» | «Mi hermano dibuja mejor» | «Es muy grande»
+? ¿Qué comentario ayuda más a mejorar un trabajo? | «El contraste de colores destaca la figura; faltaría cuidar los bordes» | «Me gusta mucho, es el dibujo más lindo de todo el curso» | «No me gusta nada, deberías hacerlo todo de nuevo» | «Está bien, aunque el de tu compañera quedó mejor»
+? ¿Qué opinión usa elementos del lenguaje visual? | «Los tonos fríos dan una sensación de calma» | «Es lindo porque lo pintó mi mejor amiga» | «Mi hermano dibuja mucho mejor que él» | «Es el cuadro más caro de todo el museo»

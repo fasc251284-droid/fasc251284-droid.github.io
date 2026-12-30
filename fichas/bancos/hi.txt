@@ -10,7 +10,7 @@
 ? ¿Qué actividad se hace normalmente en la noche? | Dormir | Tener recreo | Ir a la escuela | Almorzar
 ? Pedro tomó desayuno, fue a la escuela y luego volvió a su casa. ¿Qué hizo primero? | Tomar desayuno | Ir a la escuela | Volver a su casa | Dormir
 @1:5|los símbolos de Chile|símbolo|Reconocen los símbolos representativos de Chile.
-la bandera | tiene una estrella blanca y los colores azul, blanco y rojo | Se iza en las casas para Fiestas Patrias.
+la bandera | tiene una estrella blanca y tres colores | Se iza en las casas para Fiestas Patrias.
 el escudo nacional | muestra un huemul y un cóndor | Bajo ellos se lee «Por la razón o la fuerza».
 el himno nacional | se canta en los actos cívicos | Todos se ponen de pie y lo entonan juntos.
 el copihue | es la flor nacional | Crece como enredadera en los bosques del sur.
@@ -43,7 +43,7 @@ la enfermera | cuida a las personas enfermas | Pone vacunas en el consultorio.
 el recolector de basura | retira los residuos de las casas | Pasa en un camión por la calle durante la semana.
 la profesora | enseña a los estudiantes | Prepara clases y corrige trabajos.
 @1:13,1:14,2:12,2:14,3:12|la convivencia y las normas|actitud|Reconocen acciones y normas que favorecen la convivencia y la seguridad.
-? ¿Qué debes hacer para cruzar la calle con seguridad? | Mirar a ambos lados y usar el paso de cebra | Correr sin mirar | Cruzar entre autos detenidos | Mirar el celular
+? ¿Qué debes hacer para cruzar la calle con seguridad? | Mirar a ambos lados y usar el paso de cebra | Correr rápido apenas dejen de pasar autos | Cruzar entre dos autos que están detenidos | Seguir a otra persona mirando el celular
 ? Un compañero nuevo está solo en el recreo. ¿Qué acción muestra empatía? | Invitarlo a jugar | Mirarlo de lejos | Reírse de él | Ignorarlo
 ? ¿Para qué sirven las normas de la sala? | Para convivir y aprender mejor | Para castigar a los niños | Para que nadie hable nunca | Para terminar antes
 ? ¿Qué muestra respeto cuando otro habla? | Escuchar y esperar el turno | Interrumpir | Hablar más fuerte | Darse vuelta
@@ -64,13 +64,13 @@ el pueblo kawésqar | navegaba en canoas por los canales australes | Mantenía e
 ? ¿Qué significa que un pueblo sea nómada? | Que se traslada para buscar alimento | Que vive siempre en el mismo lugar | Que solo cultiva la tierra | Que construye grandes ciudades
 ? ¿Qué actividad permitió a los pueblos ser sedentarios? | La agricultura | La caza de animales que migran | La recolección de frutos lejanos | La navegación constante
 ? Un pueblo sembraba papas y quínoa y guardaba la cosecha. ¿Qué modo de vida tenía? | Sedentario | Nómada | Marinero | Cazador
-? ¿Por qué los kawésqar se trasladaban en canoa? | Porque buscaban peces, mariscos y lobos marinos | Porque vendían trigo | Porque construían ciudades | Porque criaban llamas
+? ¿Por qué los kawésqar se trasladaban en canoa? | Porque buscaban peces, mariscos y lobos marinos | Porque llevaban trigo a otras ciudades | Porque buscaban tierras para sembrar | Porque llevaban a pastar a sus llamas
 @2:3|los aportes de pueblos originarios y españoles|aporte|Distinguen aportes de los pueblos originarios y de los españoles.
 ? ¿Cuál es un aporte de los pueblos originarios? | El cultivo de la papa | El idioma español | El trigo | El caballo
 ? ¿Cuál es un aporte de los españoles? | El idioma castellano | La palabra «guagua» | El maíz | La palabra «choclo»
 ? ¿Qué palabra que usamos viene del quechua? | Cancha | Mesa | Libro | Ventana
 ? ¿Qué alimento trajeron los españoles? | El trigo | El maíz | La papa | El poroto
-? ¿Por qué se dice que la sociedad chilena es mestiza? | Porque surgió de la mezcla de pueblos originarios y españoles | Porque todos hablan inglés | Porque nadie llegó de otro país | Porque solo hay una cultura
+? ¿Por qué se dice que la sociedad chilena es mestiza? | Porque surgió de la mezcla de pueblos originarios y españoles | Porque surgió solo de los pueblos originarios del sur | Porque todos sus habitantes llegaron desde España | Porque todas las personas tienen las mismas costumbres
 @2:4|los aportes de los inmigrantes|grupo|Reconocen aportes de inmigrantes a la sociedad chilena.
 la inmigración alemana | aportó el kuchen y la arquitectura de Valdivia y Llanquihue | Muchas familias llegaron al sur desde 1850.
 la inmigración china | aportó comidas como el arroz chaufa y la celebración de su Año Nuevo | Muchos llegaron al norte en el siglo XIX.
@@ -101,7 +101,7 @@ el Coliseo | era un anfiteatro para espectáculos | Allí luchaban gladiadores a
 el latín | era el idioma de los romanos y dio origen al español | De él vienen el francés, el italiano y el portugués.
 la calzada | era un camino de piedra que unía el territorio | Por ella marchaban las legiones.
 el Senado | era una asamblea que aconsejaba y tomaba decisiones de gobierno | Hoy varios países tienen una institución con ese nombre.
-? # {"dib":"tabla","t":"Dioses","c":["Función","Grecia","Roma"],"f":[["Rey de los dioses","Zeus","Júpiter"],["Dios del mar","Poseidón","Neptuno"],["Diosa de la sabiduría","Atenea","Minerva"]]} ¿Qué muestra la tabla? | Que los romanos tomaron dioses griegos con otro nombre | Que los griegos no tenían dioses | Que Neptuno era rey de los dioses | Que Roma existió antes que Zeus
+? # {"dib":"tabla","t":"Dioses","c":["Función","Grecia","Roma"],"f":[["Rey de los dioses","Zeus","Júpiter"],["Dios del mar","Poseidón","Neptuno"],["Diosa de la sabiduría","Atenea","Minerva"]]} ¿Qué muestra la tabla? | Que los romanos tomaron dioses griegos con otro nombre | Que los griegos y los romanos no tenían dioses | Que Neptuno era el rey de los dioses romanos | Que los dioses griegos y romanos eran opuestos
 @3:6|la ubicación en una cuadrícula|punto cardinal|Ubican lugares usando puntos cardinales y cuadrículas.
 ? ¿Por dónde aparece el Sol cada mañana? | Por el este | Por el oeste | Por el norte | Por el sur
 ? Si miras hacia el norte, ¿qué punto cardinal queda a tu espalda? | El sur | El este | El oeste | El noreste
@@ -132,7 +132,7 @@ la zona cálida | está entre los trópicos y recibe más calor del Sol | Hay se
 la zona templada | está entre los trópicos y los círculos polares y tiene cuatro estaciones | La mayor parte de Chile está en esta zona.
 la zona fría | está cerca de los polos y tiene temperaturas muy bajas | Las personas usan ropa gruesa y hay hielo permanente.
 @3:9,3:10|el entorno geográfico de griegos y romanos|concepto|Relacionan el entorno geográfico con el desarrollo de Grecia y Roma.
-? ¿Por qué los griegos fueron grandes navegantes? | Porque tenían mucha costa, islas y poca tierra para cultivar | Porque vivían en el desierto | Porque no conocían el mar | Porque su tierra era plana y enorme
+? ¿Por qué los griegos fueron grandes navegantes? | Porque tenían mucha costa, islas y poca tierra para cultivar | Porque vivían en un desierto lejos del mar | Porque su tierra era plana, enorme y muy fértil | Porque querían llegar primero a América
 ? ¿Qué mar rodeaba a griegos y romanos? | El Mediterráneo | El Pacífico | El Caribe | El Ártico
 ? ¿En qué península se desarrolló Roma? | La península itálica | La península de Yucatán | La península ibérica | La península arábiga
 ? ¿Qué cultivos eran comunes en Grecia y Roma? | Olivo, vid y trigo | Papa, maíz y quínoa | Arroz, té y cacao | Café, banana y piña
@@ -164,11 +164,11 @@ la terraza de cultivo | permitía sembrar en las laderas de los cerros | Parecen
 la civilización maya | se organizó en ciudades-estado como Tikal y Palenque | Creó una escritura de glifos y usó el cero.
 la civilización azteca | tuvo su capital en una isla de un lago | Cultivó en chinampas.
 la civilización inca | tuvo una gran red de caminos en los Andes | Usó quipus y terrazas de cultivo.
-? # {"dib":"tabla","t":"Civilizaciones americanas","c":["Civilización","Lugar","Cultivo"],"f":[["Maya","Yucatán y Centroamérica","Roza y quema"],["Azteca","Valle de México","Chinampas"],["Inca","Andes","Terrazas"]]} ¿Qué relación muestra la tabla? | Cada pueblo adaptó su cultivo al lugar donde vivía | Todos cultivaban igual | Los incas vivían en un lago | Los aztecas no cultivaban
+? # {"dib":"tabla","t":"Civilizaciones americanas","c":["Civilización","Lugar","Cultivo"],"f":[["Maya","Yucatán y Centroamérica","Roza y quema"],["Azteca","Valle de México","Chinampas"],["Inca","Andes","Terrazas"]]} ¿Qué relación muestra la tabla? | Cada pueblo adaptó su cultivo al lugar donde vivía | Los tres pueblos cultivaban de la misma manera | Los incas cultivaban en las aguas de un lago | Los aztecas cultivaban en terrazas de los Andes
 @4:7,5:10|los recursos naturales|recurso|Distinguen recursos renovables y no renovables.
 ? ¿Cuál es un recurso natural no renovable? | El cobre | El viento | Un bosque bien manejado | La luz solar
 ? ¿Cuál es un recurso renovable? | El agua | El petróleo | El carbón | El oro
-? ¿Por qué un recurso renovable también se puede agotar? | Porque se puede usar más rápido de lo que se recupera | Porque no existe en Chile | Porque es un mineral | Porque nadie lo usa
+? ¿Por qué un recurso renovable también se puede agotar? | Porque se puede usar más rápido de lo que se recupera | Porque tarda millones de años en formarse | Porque se encuentra solo en algunas minas | Porque se recupera antes de que se use
 ? ¿Qué mineral extrae más Chile? | El cobre | El oro | El carbón | La plata
 ? # {"dib":"circular","t":"Recursos que nombró un curso","c":["Cobre","Madera","Peces","Fruta"],"v":[40,30,20,10]} Entre los recursos nombrados, ¿qué parte es no renovable? | El 40 % | El 60 % | El 30 % | El 10 %
 @4:8|los paisajes de América|paisaje|Describen paisajes del continente americano.
@@ -184,7 +184,7 @@ el diputado | integra la Cámara Baja y dura cuatro años en su cargo | Discute 
 el alcalde | dirige una municipalidad | Es la autoridad de la comuna elegida por los vecinos.
 el juez | aplica las leyes en los tribunales | Dicta una sentencia después de un juicio.
 @4:15,4:16,5:17|la participación y la resolución de conflictos|acción|Reconocen formas de participar y de resolver conflictos.
-? ¿Cuál es el primer paso para resolver un conflicto? | Identificar la causa del problema | Buscar un culpable | Dejar de hablarse | Votar sin conversar
+? ¿Cuál es el primer paso para resolver un conflicto? | Identificar la causa del problema | Buscar un culpable y castigarlo | Dejar de hablarse por un tiempo | Votar sin haber conversado
 ? ¿Qué hace el tesorero o la tesorera del curso? | Administra el dinero | Dirige las reuniones | Toma acta | Cuida la biblioteca
 ? En una elección de curso, ¿por qué el voto es secreto? | Para que cada uno elija libremente | Para que nadie sepa quién ganó | Para demorar más | Para que vote el profesor
 ? El curso no se pone de acuerdo sobre el paseo. ¿Qué es más democrático? | Escuchar propuestas y votar | Que decida el más fuerte | Que decida solo el presidente del curso | No hacer nada
@@ -203,10 +203,10 @@ Francisco Pizarro | conquistó el Imperio inca | Capturó a Atahualpa en Cajamar
 Lautaro | dirigió a los mapuche contra los españoles | Había sido paje de Valdivia y conocía sus tácticas.
 Inés de Suárez | participó en la defensa de Santiago en 1541 | Fue la española que acompañó la expedición a Chile.
 @5:3,8:7|las consecuencias de la conquista|consecuencia|Analizan el impacto de la conquista en América y Europa.
-? ¿Cuál fue la principal causa de la muerte de población indígena en la conquista? | Las enfermedades traídas de Europa | El frío | Los terremotos | La falta de agua
+? ¿Cuál fue la principal causa de la muerte de población indígena en la conquista? | Las enfermedades traídas de Europa | Los inviernos muy fríos de esa época | Los terremotos y las erupciones | La falta de agua en América
 ? ¿Qué producto americano cambió la alimentación de Europa? | La papa | El trigo | La uva | El arroz
 ? ¿Qué animal trajeron los españoles a América? | El caballo | La llama | El cóndor | El guanaco
-? ¿Qué es el mestizaje? | La mezcla entre personas y culturas de distinto origen | El viaje de regreso a Europa | El pago de un impuesto | La construcción de caminos
+? ¿Qué es el mestizaje? | La mezcla entre personas y culturas de distinto origen | El viaje de regreso de los españoles a Europa | El impuesto que pagaban los indígenas al rey | La construcción de ciudades en las colonias
 @5:5,5:6,8:11|la Colonia en Chile|concepto|Describen dimensiones de la vida colonial en Chile.
 la encomienda | obligaba a los indígenas a trabajar o pagar tributo a un español | A cambio, el español debía evangelizarlos.
 la hacienda | era una gran propiedad agrícola con inquilinos | El patrón mandaba y las familias trabajaban su tierra.
@@ -226,12 +226,12 @@ la Zona Central | tiene clima mediterráneo y concentra la mayor población | Al
 la Zona Sur | tiene lluvias abundantes, bosques, lagos y volcanes | Allí están Temuco, Valdivia y Puerto Montt.| zona_sur
 la Zona Austral | tiene mucho frío y viento, canales, fiordos y glaciares | Allí están Coyhaique y Punta Arenas.| zona_austral
 @5:12,6:14|los riesgos y desastres naturales|riesgo|Describen los riesgos naturales que afectan a Chile.
-? ¿Por qué ocurren tantos sismos en Chile? | Porque está sobre el límite de placas que chocan | Porque es un país largo | Porque tiene muchos ríos | Porque hace frío en el sur
+? ¿Por qué ocurren tantos sismos en Chile? | Porque está sobre el límite de placas que chocan | Porque está lejos de los límites entre placas | Porque tiene muchos ríos que bajan al mar | Porque es un país muy largo y angosto
 ? ¿Cuál fue el sismo más fuerte registrado con instrumentos? | El de Valdivia en 1960 | El de Santiago en 1985 | El de Chillán en 1939 | El de Iquique en 2014
 ? ¿Qué medida reduce el daño de los sismos? | Construir con normas antisísmicas | Vivir en la orilla del río | Cerrar los colegios | Cortar los bosques
 ? ¿Qué zona debe evacuar primero ante una alerta de tsunami? | La costa | La cordillera | El valle interior | El desierto alto
 @5:13,5:14,6:17,6:18|los derechos y deberes|concepto|Reconocen que los derechos generan deberes.
-? ¿Qué deber se relaciona con el derecho a la educación? | Asistir a clases y respetar a los demás | Pagar los sueldos | Votar a los 10 años | Dirigir la escuela
+? ¿Qué deber se relaciona con el derecho a la educación? | Asistir a clases y respetar a los demás | Pagar los sueldos de los profesores | Votar en las elecciones del país | Trabajar para comprar los libros
 ? ¿Quiénes tienen derechos? | Todas las personas | Solo los adultos | Solo quienes trabajan | Solo los nacidos en Santiago
 ? A una niña no la dejan inscribirse en un taller por ser extranjera. ¿Qué derecho se vulnera? | El derecho a no ser discriminada | El derecho a votar | El derecho a la propiedad | El derecho a viajar
 ? ¿Qué debe hacer el Estado con los derechos de las personas? | Respetarlos y protegerlos | Venderlos | Darlos solo a algunos | Cambiarlos cada año
@@ -273,18 +273,18 @@ la oficina salitrera | era el lugar donde vivían y trabajaban los obreros | Hum
 la ficha | reemplazaba al dinero y solo servía en la pulpería | Con ella le pagaban al obrero en vez de pesos.
 la cuestión social | fue el conjunto de malas condiciones de vida de los trabajadores | Había hacinamiento, enfermedades y jornadas muy largas.
 la huelga | fue una forma de protesta para pedir mejores condiciones | En 1907 miles de obreros llegaron a Iquique.
-? ¿Para qué se usaba el salitre? | Como fertilizante y para explosivos | Como alimento | Para construir casas | Como moneda
+? ¿Para qué se usaba el salitre? | Como fertilizante y para explosivos | Como alimento para los animales | Como material para construir casas | Como moneda para pagar sueldos
 @6:7|la democratización en el siglo XX|hito|Explican la progresiva democratización de la sociedad en el siglo XX.
 ? ¿En qué año se promulgó el voto femenino para elecciones presidenciales y parlamentarias en Chile? | 1949 | 1810 | 1879 | 1989
 ? ¿Quién fue una líder del movimiento por el voto femenino en Chile? | Elena Caffarena | Javiera Carrera | Inés de Suárez | Violeta Parra
 ? # {"dib":"tiempo","t":"El voto en Chile","h":[["1934","Voto femenino municipal"],["1949","Voto femenino presidencial"],["1970","Votan los analfabetos y mayores de 18"]]} ¿Qué cambio muestra la línea de tiempo? | Cada vez más personas pudieron votar | Cada vez menos personas pudieron votar | Solo votaron los hombres | Se eliminaron las elecciones
-? ¿Qué ley de 1920 aumentó el acceso a la educación? | La Ley de Instrucción Primaria Obligatoria | La Ley Seca | La Constitución de 1833 | La Ley de la Silla
+? ¿Qué ley de 1920 aumentó el acceso a la educación? | La Ley de Instrucción Primaria Obligatoria | La Ley de la Silla para el comercio | La Ley de Descanso Dominical | La Ley de Accidentes del Trabajo
 @6:10|la localización y el territorio tricontinental de Chile|territorio|Identifican elementos del territorio nacional.
 + la Zona Central
 Chile continental | está en el borde occidental de América del Sur | Va desde Arica hasta el extremo austral.
 Chile insular | está en Oceanía e incluye Rapa Nui | Se llega en avión cruzando el Pacífico.
 el Territorio Chileno Antártico | está en el continente helado del sur | Hay bases científicas como la Profesor Julio Escudero.
-? ¿Por qué se dice que Chile es tricontinental? | Porque tiene territorio en América, Oceanía y la Antártica | Porque limita con tres países | Porque tiene tres océanos | Porque tiene tres zonas
+? ¿Por qué se dice que Chile es tricontinental? | Porque tiene territorio en América, Oceanía y la Antártica | Porque limita con tres países de América del Sur | Porque sus costas dan a tres océanos distintos | Porque se divide en tres grandes zonas naturales
 @6:11|las regiones de Chile|región|Caracterizan las regiones del país.|mapa_chile_regiones
 Antofagasta | es una región minera del norte donde está Chuquicamata | | antofagasta
 Coquimbo | es la región del valle del Elqui y de La Serena | | coquimbo
@@ -299,8 +299,8 @@ el ambiente mediterráneo | tiene veranos secos e inviernos lluviosos | Es bueno
 el ambiente patagónico | es frío, con viento intenso y estepa | Se crían ovejas en grandes estancias.
 el ambiente polar | está cubierto de hielo casi todo el año | Solo viven allí científicos y militares por temporadas.
 @6:16|la Constitución Política|concepto|Reconocen la función de la Constitución.
-? ¿Qué es la Constitución? | La ley más importante, que organiza el país y garantiza derechos | Un libro de historia | Una lista de presidentes | El reglamento de una escuela
-? ¿Quiénes deben respetar la Constitución? | Todas las personas y autoridades | Solo los jueces | Solo los niños | Solo los extranjeros
+? ¿Qué es la Constitución? | La ley más importante, que organiza el país y garantiza derechos | El libro que cuenta la historia del país y de sus presidentes | La lista de las autoridades elegidas en cada comuna | El reglamento que organiza las clases en las escuelas
+? ¿Quiénes deben respetar la Constitución? | Todas las personas y autoridades | Solo los jueces y los abogados | Solo las autoridades del gobierno | Solo las personas mayores de edad
 ? ¿Cómo se eligen en Chile el Presidente y los parlamentarios? | Por votación popular | Por herencia | Por sorteo | Los nombra un rey
 @7:1|la hominización|especie|Reconocen etapas de la evolución humana.
 el Australopithecus | caminaba en dos pies y tenía un cerebro pequeño | A este género pertenece el fósil llamado Lucy.
@@ -310,7 +310,7 @@ el Homo neanderthalensis | vivió en Europa en climas fríos y enterraba a sus m
 el Homo sapiens | creó pinturas en cuevas y pobló todos los continentes | Es la especie a la que pertenecemos.
 @7:2|la revolución neolítica|concepto|Explican el surgimiento de la agricultura y la vida sedentaria.
 ? ¿Qué cambio marcó el Neolítico? | El paso de la recolección a la agricultura | La invención de la escritura | El descubrimiento de América | La caída de Roma
-? ¿Qué permitió el excedente de alimentos? | Que algunas personas se dedicaran a otros oficios | Que todos dejaran de comer | Que volviera el nomadismo | Que desaparecieran las aldeas
+? ¿Qué permitió el excedente de alimentos? | Que algunas personas se dedicaran a otros oficios | Que las personas volvieran a la vida nómada | Que se abandonaran las aldeas y los cultivos | Que todos se dedicaran solo a la caza
 ? ¿Qué significa domesticar una especie? | Criarla o cultivarla para el uso humano | Cazarla hasta que desaparezca | Llevarla a otro planeta | Dibujarla en una cueva
 @7:3,7:4|las primeras civilizaciones|civilización|Caracterizan las primeras civilizaciones.
 la civilización sumeria | creó la escritura cuneiforme en Mesopotamia | Se desarrolló entre los ríos Tigris y Éufrates.
@@ -338,8 +338,8 @@ el castillo | era la residencia fortificada del señor | Tenía muros, torres y 
 @7:11|el Islam y Bizancio|concepto|Analizan relaciones entre el mundo europeo, el bizantino y el islámico.
 ? ¿Qué ciudad fue la capital del Imperio bizantino? | Constantinopla | Roma | Córdoba | París
 ? ¿Qué libro es sagrado para el Islam? | El Corán | La Torá | La Ilíada | El Código de Justiniano
-? ¿Qué fueron las Cruzadas? | Expediciones militares cristianas hacia Tierra Santa | Viajes a América | Ferias medievales | Guerras entre griegos
-? ¿Qué aporte difundieron los musulmanes en Europa? | El sistema de numeración arábigo | La imprenta | La máquina a vapor | El cultivo de la papa
+? ¿Qué fueron las Cruzadas? | Expediciones militares cristianas hacia Tierra Santa | Viajes de comercio cristianos hacia América | Ferias medievales que se hacían cada año | Guerras entre ciudades de la antigua Grecia
+? ¿Qué aporte difundieron los musulmanes en Europa? | El sistema de numeración arábigo | La imprenta de tipos móviles | La máquina a vapor de agua | El cultivo de la papa y el maíz
 @7:12|la Baja Edad Media|concepto|Analizan las transformaciones de Europa desde el siglo XII.
 el burgo | era la ciudad que creció con comerciantes y artesanos | Sus habitantes se llamaron burgueses.
 el gremio | era la asociación de artesanos de un mismo oficio | Reunía a maestros, oficiales y aprendices zapateros.
@@ -347,8 +347,8 @@ la feria | era un gran mercado que se realizaba en ciertas fechas | Llegaban mer
 la peste negra | fue la epidemia que mató a gran parte de la población en el siglo XIV | La transmitían pulgas de las ratas.
 la universidad | fue la institución que reunió a maestros y estudiantes | Bolonia y París tuvieron las primeras.
 @7:21,7:22,7:23|la relación entre las personas y el medio|concepto|Reconocen impactos de la acción humana en el medio.
-? ¿Qué causa principalmente el calentamiento global actual? | La emisión de gases de efecto invernadero | La inclinación de la Luna | La salinidad del mar | Los eclipses
-? ¿Qué ejemplo muestra una adaptación al medio? | Construir palafitos sobre el agua | Botar basura al río | Comprar por internet | Ver televisión
+? ¿Qué causa principalmente el calentamiento global actual? | La emisión de gases de efecto invernadero | La inclinación de la Luna sobre la Tierra | La cantidad de sal que hay en el mar | La sombra que producen los eclipses
+? ¿Qué ejemplo muestra una adaptación al medio? | Construir palafitos sobre el agua | Botar la basura en un río | Comprar ropa por internet | Ver televisión en la noche
 ? ¿Qué ejemplo muestra una transformación del medio? | Construir un embalse | Abrigarse en invierno | Caminar por la playa | Mirar el paisaje
 ? ¿Qué medida reduce el impacto en el ambiente? | Usar transporte público | Dejar el auto encendido | Quemar basura | Regar a mediodía
 @8:1|el Humanismo y el Renacimiento|persona|Reconocen expresiones del Humanismo y del Renacimiento.
@@ -359,7 +359,7 @@ Nicolás Copérnico | propuso que la Tierra gira alrededor del Sol | Su idea se 
 Erasmo de Rotterdam | fue un humanista que escribió Elogio de la locura | Criticó costumbres de su época con ironía.
 @8:2|la Reforma y la sociedad moderna|concepto|Comparan la sociedad medieval y la moderna.
 ? ¿Quién inició la Reforma protestante en 1517? | Martín Lutero | Carlos V | Cristóbal Colón | Galileo Galilei
-? ¿Qué fue la Contrarreforma? | La respuesta de la Iglesia católica a la Reforma | Una guerra en América | Un tratado comercial | Un estilo de vestir
+? ¿Qué fue la Contrarreforma? | La respuesta de la Iglesia católica a la Reforma | El movimiento que inició Martín Lutero en Alemania | Una guerra entre España y los pueblos de América | Un tratado comercial entre las ciudades italianas
 ? ¿Qué instrumento usó Galileo para observar el cielo? | El telescopio | El microscopio | El astrolabio de Colón | La imprenta
 @8:3,8:4|el Estado moderno y el mercantilismo|concepto|Caracterizan el Estado moderno y la economía mercantilista.
 el absolutismo | concentra todo el poder en el rey | Luis XIV es el ejemplo más conocido.
@@ -367,10 +367,10 @@ la burocracia | es el conjunto de funcionarios que administra el Estado | Recaud
 el mercantilismo | busca acumular oro y plata y vender más de lo que se compra | El Estado protegía el comercio con impuestos a lo extranjero.
 el ejército permanente | es una fuerza militar pagada por el rey todo el tiempo | Ya no dependía de los soldados que prestaban los nobles.
 @8:5,8:6,8:17|la conquista de América y su debate|concepto|Analizan la conquista de América y el debate que provocó.
-? ¿Qué factor ayudó a los españoles a conquistar grandes imperios? | Las alianzas con pueblos sometidos por ellos | La superioridad numérica | El apoyo de los ingleses | El uso de aviones
+? ¿Qué factor ayudó a los españoles a conquistar grandes imperios? | Las alianzas con pueblos sometidos por ellos | Tener muchos más soldados que los imperios | El apoyo militar de la Corona inglesa | La falta de gobernantes en esos imperios
 ? ¿Quién defendió a los indígenas ante la Corona? | Bartolomé de las Casas | Juan Ginés de Sepúlveda | Hernán Cortés | Diego de Almagro
 ? ¿Qué documento leían los conquistadores para exigir obediencia? | El Requerimiento | La Constitución | El Corán | La Aurora de Chile
-? ¿Qué tema se discutió en la Junta de Valladolid? | Si era legítimo conquistar y someter a los indígenas | Dónde construir caminos | El precio del oro | La ruta hacia la India
+? ¿Qué tema se discutió en la Junta de Valladolid? | Si era legítimo conquistar y someter a los indígenas | Cuánto oro debía enviarse cada año a España | Dónde construir los puertos y caminos de América | Qué ruta convenía seguir para llegar a la India
 @8:8,8:10|la administración colonial|institución|Analizan la administración y el comercio colonial.
 el Consejo de Indias | elaboraba leyes para América desde España | Asesoraba al rey en los asuntos americanos.
 la Casa de Contratación | controlaba el comercio y los viajes a América | Funcionaba en Sevilla.
@@ -397,11 +397,11 @@ la Revolución francesa | terminó con la monarquía absoluta en Francia desde 1
 la independencia de Haití | nació de una rebelión de personas esclavizadas | Toussaint Louverture fue uno de sus líderes.
 la independencia de Chile | se declaró en 1818 | O’Higgins era Director Supremo.
 @8:19|la república en Chile|concepto|Evalúan las transformaciones que generó la independencia de Chile.
-? ¿Qué cambió en Chile con la independencia? | La autoridad dejó de venir del rey y pasó a los representantes | Se eliminaron las haciendas | Todas las personas pudieron votar | Terminó la agricultura
-? ¿Qué se mantuvo después de la independencia? | La sociedad rural y el poder de la élite | El gobierno del rey | El monopolio español | La Real Audiencia
+? ¿Qué cambió en Chile con la independencia? | La autoridad dejó de venir del rey y pasó a los representantes | Se eliminaron las haciendas y se repartió toda la tierra | Todas las personas pudieron votar desde el primer día | La autoridad del rey aumentó y se cerraron los cabildos
+? ¿Qué se mantuvo después de la independencia? | La sociedad rural y el poder de la élite | El gobierno del rey y sus gobernadores | El monopolio del comercio con España | La Real Audiencia nombrada por el rey
 ? ¿Qué se abolió en Chile en 1823? | La esclavitud | La escuela | El voto | El ejército
 @8:20,8:21,8:22|la región y el desarrollo|concepto|Explican los criterios que definen una región y su desarrollo.
 ? ¿Qué mide el índice de desarrollo humano? | Salud, educación e ingresos | Solo la cantidad de habitantes | La altura de los edificios | El clima
 ? ¿Qué criterio físico puede definir una región? | El clima | El idioma | La religión | La historia
 ? ¿Qué criterio cultural puede definir una región? | Las tradiciones y la lengua | El relieve | La lluvia | El tipo de suelo
-? ¿Qué problema tienen las localidades aisladas? | Menos acceso a servicios y transporte | Exceso de hospitales | Demasiado tránsito | Falta de naturaleza
+? ¿Qué problema tienen las localidades aisladas? | Menos acceso a servicios y transporte | Exceso de hospitales y escuelas | Demasiado tránsito en sus calles | Falta de paisajes naturales

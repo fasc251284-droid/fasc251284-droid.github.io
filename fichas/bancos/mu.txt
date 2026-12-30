@@ -15,7 +15,7 @@ la familia de percusión | suena al golpear, agitar o frotar | El bombo, el tri�
 el pulso | es el latido regular de la música | Marchas al compás de la canción sin apurarte.
 el ritmo | es la combinación de sonidos largos y cortos | Con las palmas repites el patrón: largo, corto, corto.
 la melodía | es la sucesión de notas que puedes tararear | Reconoces la canción aunque no tenga letra.
-la armonía | es el conjunto de sonidos que suenan a la vez y acompañan | La guitarra toca acordes mientras alguien canta.
+la armonía | es el conjunto de notas que suenan a la vez | La guitarra toca acordes mientras alguien canta.
 el tempo | es la velocidad de la música | Repiten la canción, ahora más rápida.
 la dinámica | es el cambio entre fuerte y suave | La orquesta empieza muy despacito y termina muy fuerte.
 @3:3,4:3,5:3,6:3,5:7,6:7,7:7,8:7|la música en Chile y su contexto|música|Relacionan músicas con el contexto en que surgen.
@@ -26,7 +26,7 @@ la Nueva Canción Chilena | reunió raíces folclóricas y temas sociales en los
 @3:1,4:1,5:1|la forma musical|forma|Identifican secciones y formas musicales.
 ? Una canción tiene estrofa, coro y otra vez estrofa. ¿Qué forma tiene? | ABA | AB | AAA | ABC
 ? ¿Qué parte de la canción se repite con la misma letra? | El coro | La introducción | El título | El silencio
-? ¿Qué es un canon? | Cantar la misma melodía entrando en distinto momento | Cantar solo el coro | Tocar sin ritmo | Cantar en silencio
+? ¿Qué es un canon? | Cantar la misma melodía entrando en distinto momento | Cantar todos la misma melodía al mismo tiempo | Cantar solo el coro y dejar fuera las estrofas | Cantar una melodía cambiando siempre la letra
 @5:1,6:1,7:2,8:2|la notación musical|figura|Reconocen figuras musicales y su duración.
 la redonda | dura cuatro tiempos | Llena sola un compás de cuatro cuartos.
 la blanca | dura dos tiempos | Dos de ellas llenan un compás de cuatro cuartos.
