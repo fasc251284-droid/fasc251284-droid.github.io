@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.60.0">
+<link rel="stylesheet" href="tema.css?v=3.61.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1557,14 +1557,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.60.0"></script>
-<script src="omr.js?v=3.60.0"></script>
-<script src="simcemat.js?v=3.60.0"></script>
-<script src="imagenes.js?v=3.60.0"></script>
-<script src="precisas.js?v=3.60.0"></script>
+<script src="caligrafia.js?v=3.61.0"></script>
+<script src="omr.js?v=3.61.0"></script>
+<script src="simcemat.js?v=3.61.0"></script>
+<script src="imagenes.js?v=3.61.0"></script>
+<script src="precisas.js?v=3.61.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.60.0";
+const VERSION_APP = "3.61.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1754,7 +1754,7 @@ function preguntasNum(f, nv){
     s.items.forEach((it, i)=>{ n++; const num = esSimce(f) ? o + i + 1 : i + 1;
       const resp = s.tipo === "seleccion" ? (esSimce(f) ? LETM : LET)[it.correcta] || "?" : s.tipo === "vf" ? (it.respuesta ? "V" : "F") : s.tipo === "completar" ? it.respuesta : (it.respuesta || "Respuesta personal");
       out.push({num, si, tipo:s.tipo, ops:(it.opciones||[]).length, resp, ind:it.ind || "", hab:(habsValidas(f.cfg.asig, [it.hab])[0] || it.hab || ""), oa:it.oa || "", cog:it.cog || "", ev: !(f.cfg.plantilla === "diagnostica" && !s.puntaje),
-        err: Array.isArray(it.errores) ? it.errores.map((e,k)=> e && k !== it.correcta ? `${(esSimce(f) ? LETM : LET)[k]}: ${e}` : "").filter(Boolean).join(" · ") : (it.pauta3 ? pautaTxt(f, s, it) : "")}); }); });
+        err: Array.isArray(it.errores) ? it.errores.map((e,k)=> e && k !== it.correcta ? `${(esSimce(f) ? LETM : LET)[k]}: ${e}` : "").filter(Boolean).join(" · ") : (it.pauta3 || it.crits ? pautaTxt(f, s, it) : "")}); }); });
   return out;
 }
 async function svgPNG(svg, w, h, k=4, limpio){ const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); await im.decode();
@@ -2420,7 +2420,7 @@ Responde SOLO con JSON: {"titulo":"título del texto","contenido":"párrafos sep
 function construirPrompt(cfg){
   if(cfg.mant) return promptMantener(cfg); if(cfg.plantilla === "registro") return promptRegistro(cfg);
   let pl = PLANTILLAS.find(p=>p.id===cfg.plantilla);
-  const notaDiag = (cfg.plantilla === "diagnostica" && cfg.oas && cfg.oas.length ? `\nIMPORTANTE (diagnóstico): los OA indicados son del curso anterior (${cfg.nivelOA ? cfg.nivelOA + "° básico" : "año anterior"}), los imprescindibles para empezar ${cfg.curso}. ${cfg.oas.some(o=> o.motivo) ? "Motivo de cada uno: " + cfg.oas.filter(o=> o.motivo).map(o=> o.c + " (" + o.motivo + ")").join("; ") + ". Da más peso a los que tuvieron logro bajo. En los que dicen «no abordado» o «abordado en parte», pregunta por las nociones de base que permiten aprenderlo: no supongas que el contenido se enseñó completo." : ""} Usa esos códigos en "oa".` : "") + (esEval(cfg.plantilla) && !esDiag(cfg) ? `\nEn cada pregunta de tipo "abierta" agrega "pauta3" con este formato exacto: "Logrado: … / Medianamente logrado: … / Por lograr: …". Cada nivel dice, en una oración concreta, qué contiene la respuesta de ESA pregunta. La sección "abierta" vale 2 puntos por pregunta.` : "");
+  const notaDiag = (cfg.plantilla === "diagnostica" && cfg.oas && cfg.oas.length ? `\nIMPORTANTE (diagnóstico): los OA indicados son del curso anterior (${cfg.nivelOA ? cfg.nivelOA + "° básico" : "año anterior"}), los imprescindibles para empezar ${cfg.curso}. ${cfg.oas.some(o=> o.motivo) ? "Motivo de cada uno: " + cfg.oas.filter(o=> o.motivo).map(o=> o.c + " (" + o.motivo + ")").join("; ") + ". Da más peso a los que tuvieron logro bajo. En los que dicen «no abordado» o «abordado en parte», pregunta por las nociones de base que permiten aprenderlo: no supongas que el contenido se enseñó completo." : ""} Usa esos códigos en "oa".` : "") + (esEval(cfg.plantilla) && !esDiag(cfg) ? `\nEn cada pregunta de tipo "abierta" agrega "pauta3" con este formato exacto: "Logrado: … / Medianamente logrado: … / Por lograr: …". Cada nivel dice, en una oración concreta, qué contiene la respuesta de ESA pregunta. La sección "abierta" vale 2 puntos por pregunta. Pero si la pregunta pide escribir un texto propio de un párrafo o más (cuento, carta, noticia, opinión), en vez de "pauta3" agrega "criterios": [{"n":"Ideas y contenido","a":"cómo es un texto adecuado en ese criterio","e":"elemental","i":"insuficiente"}], con 3 a 5 criterios que correspondan al tipo de texto y al curso, y pon entre 12 y 18 en "lineas". Esa pregunta vale 2 puntos por criterio.` : "");
   if(cfg.plantilla === "ficha" && (cfg.proposito === "repaso" || cfg.proposito === "tarea")) pl = PLANTILLAS.find(p=> p.id === cfg.proposito);
   const nivelesTxt = cfg.niveles.map(id=>{
     if(id==="refuerzo") return '- "refuerzo": mismas metas con más apoyo: instrucciones cortas y claras, un ejemplo resuelto al inicio de cada sección, banco de palabras, menos ítems y opciones más simples.';
@@ -2713,7 +2713,7 @@ function opcionesDe(v){
   let o = (Array.isArray(v) ? v : v && typeof v === "object" ? Object.keys(v).sort().map(k=> v[k]) : []).map(x=> x && typeof x === "object" ? String(x.texto ?? x.text ?? x.opcion ?? x.alternativa ?? "") : String(x ?? "")).map(x=> x.trim());
   if(o.length > 1 && o.every((x, i)=> new RegExp("^\\(?" + "abcde"[i] + "\\s*[).:\\-]\\s", "i").test(x))) o = o.map(sinLetraOp); // la hoja ya pone la letra
   return o; }
-const extrasItem = (it)=> Object.assign({}, it.falta_img || it.fi ? {fi:true} : {}, it.cambio || it.antes ? {_arr:{m:String(it.cambio||""), p:String(it.antes||""), o:Array.isArray(it.antes_opciones) ? opcionesDe(it.antes_opciones) : null}} : {}, it.oa ? {oa:String(it.oa)} : {}, it.cog ? {cog:String(it.cog)} : {}, Array.isArray(it.errores) ? {errores:it.errores.map(x=> String(x||""))} : {}, it.pauta3 ? {pauta3:String(it.pauta3)} : {}, figSVG(it.fig) ? {fig:it.fig} : {}, Array.isArray(it.figOps) && it.figOps.length > 1 && it.figOps.every(figSVG) ? {figOps:it.figOps} : {}, it.gen ? {gen:String(it.gen)} : {}, it.eje ? {eje:String(it.eje)} : {});
+const extrasItem = (it)=> Object.assign({}, it.falta_img || it.fi ? {fi:true} : {}, it.cambio || it.antes ? {_arr:{m:String(it.cambio||""), p:String(it.antes||""), o:Array.isArray(it.antes_opciones) ? opcionesDe(it.antes_opciones) : null}} : {}, it.oa ? {oa:String(it.oa)} : {}, it.cog ? {cog:String(it.cog)} : {}, Array.isArray(it.errores) ? {errores:it.errores.map(x=> String(x||""))} : {}, it.pauta3 ? {pauta3:String(it.pauta3)} : {}, (z=> z ? {crits:z} : {})(normCrits(it.criterios || it.crits)), figSVG(it.fig) ? {fig:it.fig} : {}, Array.isArray(it.figOps) && it.figOps.length > 1 && it.figOps.every(figSVG) ? {figOps:it.figOps} : {}, it.gen ? {gen:String(it.gen)} : {}, it.eje ? {eje:String(it.eje)} : {});
 function normalizar(d, nivelesPedidos){
   if(Array.isArray(d)) d = d.some(x=> x && x.secciones) ? {niveles:d} : {secciones:d};
   const out = {titulo: String(d.titulo||"Ficha de trabajo"), objetivo: String(d.objetivo||""), oa: String(d.oa||""), niveles: []};
@@ -2757,7 +2757,7 @@ function normSec(s){
     case "completar": return con(its.map(it=>{ const r = tx(it.respuesta, it.palabra); let t = tx(it.texto, it.oracion, it.pregunta, typeof it === "string" ? it : ""); if(t && !/_{2,}/.test(t)){ const k = r ? t.toLowerCase().indexOf(r.toLowerCase()) : -1; t = k >= 0 ? t.slice(0, k) + "____" + t.slice(k + r.length) : /[….]{3}|…/.test(t) ? t.replace(/\.{3,}|…/, "____") : t.replace(/\s*[.:]?\s*$/, "") + ": ____"; } return mas({texto:t, respuesta:r}, it); }).filter(x=> x.texto), "items", {banco:lista(s.banco).map(String)});
     case "unir": return con((arr(s.pares).length ? s.pares : its).map(p=> Array.isArray(p) ? {a:tx(p[0]), b:tx(p[1])} : {a:tx(p.a, p.izquierda, p.concepto, p.termino, p.columna_a), b:tx(p.b, p.derecha, p.definicion, p.significado, p.columna_b)}).filter(p=> p.a && p.b), "pares");
     case "ordenar": return con((its.length ? its : arr(s.pasos)).map(x=> typeof x === "string" ? x : tx(x.texto, x.paso, x.pregunta)).filter(Boolean), "items");
-    case "abierta": return con(its.map(it=> typeof it === "string" ? {pregunta:it, lineas:3, respuesta:""} : mas({pregunta:tx(it.pregunta, it.enunciado, it.texto), lineas: Math.min(10, Math.max(1, parseInt(it.lineas,10)||3)), respuesta:tx(it.respuesta)}, it)).filter(x=> x.pregunta), "items");
+    case "abierta": return con(its.map(it=> typeof it === "string" ? {pregunta:it, lineas:3, respuesta:""} : mas({pregunta:tx(it.pregunta, it.enunciado, it.texto), lineas: Math.min(it.criterios || it.crits ? 20 : 10, Math.max(1, parseInt(it.lineas,10)||3)), respuesta:tx(it.respuesta)}, it)).filter(x=> x.pregunta), "items");
     case "sopa": return con(lista(s.palabras).map(String).filter(w=>{ const n = limpiaPalabra(w).length; return n >= 2 && n <= 14; }).slice(0, 14), "palabras");
     case "tabla": {
       let cols = lista(s.columnas).map(String), filas = Array.isArray(s.filas) ? s.filas.map(f=> Array.isArray(f) ? f.map(x=> String(x ?? "")) : f && typeof f === "object" ? Object.values(f).map(String) : [String(f ?? "")]) : Array.from({length: Math.min(30, parseInt(s.filas,10)||5)}, ()=>[]);
@@ -2919,7 +2919,7 @@ function seccionHTML(s, ni, si){
       break;
     }
     case "abierta":
-      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}${figHTML(it.fig)}${it.fig ? botFoto(it.fig, `${p}.items.${i}.fig`, false) : ""}<div class="lineas">${"<div></div>".repeat(it.lineas)}</div></div>`; });
+      s.items.forEach((it, i)=>{ h += `<div class="it${nb(i)}"><span class="n">${o+i+1}.</span>${E(`${p}.items.${i}.pregunta`, it.pregunta)}${figHTML(it.fig)}${it.fig ? botFoto(it.fig, `${p}.items.${i}.fig`, false) : ""}${it.crits ? `<div class="crit-n">${esc(notaCrit(it, st.ficha))}</div>` : ""}<div class="lineas">${"<div></div>".repeat(it.lineas)}</div></div>`; });
       break;
     case "sopa": {
       const sp = generarSopa(s.palabras, st.ficha.data.niveles[ni].nivel, semillaDe(ni, si));
@@ -3016,7 +3016,7 @@ function pautaHTML(opts={}){
     const conHab = q.some(x=>x.hab);
     const porHab = (q)=> habsLista(f.cfg.asig).map(hb=>({hb, n:q.filter(x=>x.hab === hb).length})).filter(x=>x.n);
     if(esPruebaF(f, nv) && conHab) h += `<div class="blk pauta-hab"><b>Preguntas por habilidad:</b> ${porHab(q).map(x=>`${esc(x.hb)} ${x.n} (${Math.round(x.n*100/q.length)}%)`).join(" · ")}</div>`;
-    if(esPruebaF(f, nv) && q.some(x=>x.ind || x.hab)) h += `<div class="blk"><div class="pauta-te">Tabla de especificaciones</div><table class="tabla te"><tr><th>N°</th><th>Respuesta</th>${q.some(x=>x.oa) ? "<th>OA</th>" : ""}${conHab ? "<th>Habilidad</th>" : ""}${q.some(x=>x.cog) ? "<th>Nivel</th>" : ""}<th>Indicador que evalúa</th>${q.some(x=>x.err) ? "<th>Error que revela cada alternativa / pauta</th>" : ""}</tr>${q.map(x=>`<tr><td>${x.num}</td><td>${esc(x.resp)}</td>${q.some(y=>y.oa) ? `<td>${esc(x.oa || "—")}</td>` : ""}${conHab ? `<td>${esc(x.hab || "—")}</td>` : ""}${q.some(y=>y.cog) ? `<td>${esc(x.cog || "—")}</td>` : ""}<td>${esc(x.ind || "—")}</td>${q.some(y=>y.err) ? `<td>${esc(x.err || "—")}</td>` : ""}</tr>`).join("")}</table></div>`;
+    if(esPruebaF(f, nv) && q.some(x=>x.ind || x.hab)) h += `<div class="blk"><div class="pauta-te">Tabla de especificaciones</div><table class="tabla te"><tr><th>N°</th><th>Respuesta</th>${q.some(x=>x.oa) ? "<th>OA</th>" : ""}${conHab ? "<th>Habilidad</th>" : ""}${q.some(x=>x.cog) ? "<th>Nivel</th>" : ""}<th>Indicador que evalúa</th>${q.some(x=>x.err) ? "<th>Error que revela cada alternativa / pauta</th>" : ""}</tr>${q.map(x=>`<tr><td>${x.num}</td><td>${esc(x.resp)}</td>${q.some(y=>y.oa) ? `<td>${esc(x.oa || "—")}</td>` : ""}${conHab ? `<td>${esc(x.hab || "—")}</td>` : ""}${q.some(y=>y.cog) ? `<td>${esc(x.cog || "—")}</td>` : ""}<td>${esc(x.ind || "—")}</td>${q.some(y=>y.err) ? `<td>${esc(x.err || "—")}</td>` : ""}</tr>`).join("")}</table></div>`; h += rubricasHTML(f, nv);
   });
   if(((d.ticket||{}).items||[]).length) h += `<div class="pauta-n blk">🎟️ Ticket de salida</div>` + d.ticket.items.map((it,k)=>`<div class="it blk">${k+1}) <span class="resp">${E(`ticket.items.${k}.resp`, it.resp || "Respuesta personal")}</span></div>`).join("");
   if(formasDe(f).length) h += `<div class="blk pauta-formas"><div class="pauta-te">${TIT_FORMAS}</div><ul>${formasDe(f).map((x, k)=> `<li>${(d.formas||[]).length ? E(`formas.${k}`, x) : esc(x)}</li>`).join("")}</ul></div>`;
@@ -3699,7 +3699,7 @@ async function crearPDF(partes){
         break;
       }
       case "ordenar": { const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si)); orden.forEach(j=> items.push({text:[{text:"(____)  ", bold:true}, s.items[j]], margin:[0,0,0,6]})); break; }
-      case "abierta": s.items.forEach((it, i)=> items.push(Object.assign({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", lineas(it.lineas)].filter(Boolean), margin:[0,0,0,4]}, it.fig ? {unbreakable:true} : {}))); break;
+      case "abierta": s.items.forEach((it, i)=> items.push(Object.assign({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", it.crits ? {text:notaCrit(it, f), fontSize:9.5, italics:false, color:"#444", margin:[0,2,0,0]} : "", lineas(it.lineas)].filter(Boolean), margin:[0,0,0,4]}, it.fig ? {unbreakable:true} : {}))); break;
       case "sopa": {
         const sp = generarSopa(s.palabras, nivel, semillaDe(ni, si)); const lado = Math.min(22, Math.floor(360 / sp.g.length));
         items.push({columns:[
@@ -3789,6 +3789,7 @@ async function crearPDF(partes){
         (()=>{ const cOA = q.some(x=>x.oa), cCog = q.some(x=>x.cog), cErr = q.some(x=>x.err);
           const w = [22, cErr ? 55 : 80].concat(cOA ? [34] : [], conHab ? [62] : [], cCog ? [44] : [], ["*"], cErr ? ["*"] : []);
           return {table:{headerRows:1, dontBreakRows:true, widths:w, body:[[th("N°"), th("Respuesta")].concat(cOA ? [th("OA")] : [], conHab ? [th("Habilidad")] : [], cCog ? [th("Nivel")] : [], [th("Indicador que evalúa")], cErr ? [th("Error que revela / pauta")] : [])].concat(q.map(x=>[String(x.num), String(x.resp)].concat(cOA ? [x.oa || "—"] : [], conHab ? [x.hab || "—"] : [], cCog ? [x.cog || "—"] : [], [x.ind || "—"], cErr ? [x.err || "—"] : [])))}, layout:bordeGris, fontSize: cErr ? 8 : 9}; })()]});
+      rubricasDe(f, nv).forEach(r=> out.push({unbreakable:true, stack:[{text:r.tit, bold:true, color:AZUL, margin:[0,10,0,4], headlineLevel:110}, {table:{headerRows:1, dontBreakRows:true, widths:[86, "*", "*", "*"], body:[r.cab.map(t=> ({text:t, bold:true, alignment:"center", fillColor:"#e4f0f8"}))].concat(r.filas.map(q=> q.map((t, k)=> k ? {text:t, alignment:"justify"} : {text:t, bold:true})))}, layout:bordeGris, fontSize:9}]}));
     });
     if(((d.ticket||{}).items||[]).length) out.push({stack:[{text:"Ticket de salida", bold:true, fontSize:13, color:AZUL, margin:[0,12,0,4]}].concat(d.ticket.items.map((it,k)=>({text:`${k+1}) ${it.resp || "Respuesta personal"}`, color:"#1e6b49", margin:[14,0,0,2]})))});
     if(formasDe(f).length) out.push({stack:[{text:TIT_FORMAS, bold:true, color:AZUL, margin:[0,10,0,4]}, {ul:formasDe(f).map(x=> ({text:sinEmoji(x), margin:[0,0,0,2]})), fontSize:10}], unbreakable:true});
@@ -3904,7 +3905,7 @@ async function crearWord(partes){
           s.items.forEach((it,i)=> out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.texto.replace(/_{2,}/g, "______________"))], {spacing:{after:120}}))); break;
         case "unir": { const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si)); out.push(tablaSimple(s.pares.map((pr,i)=> [`${i+1}. ${pr.a}`, `(____) ${s.pares[orden[i]].b}`]), false)); break; }
         case "ordenar": { const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si)); orden.forEach(j=> out.push(P([T("(____)  ", {bold:true}), T(s.items[j])]))); break; }
-        case "abierta": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
+        case "abierta": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); if(it.crits) out.push(P(T(notaCrit(it, f), {size:19, color:"444444"}), {keepNext:true})); lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
         case "sopa": {
           const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const lado = Math.min(520, Math.floor(ANCHO*0.7 / sp.g.length));
           out.push(new D.Table({width:{size:lado*sp.g.length, type:D.WidthType.DXA}, columnWidths:Array(sp.g.length).fill(lado), layout:D.TableLayoutType.FIXED, rows: sp.g.map(r=> new D.TableRow({cantSplit:true, height:{value:lado, rule:D.HeightRule.EXACT}, children: r.map(c=> new D.TableCell({borders:{top:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},bottom:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},left:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},right:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"}},
@@ -3955,6 +3956,7 @@ async function crearWord(partes){
       const conHab = q.some(x=>x.hab);
       if(esPruebaF(f, nv) && conHab) out.push(P([T("Preguntas por habilidad: ", {bold:true}), T(habsLista(f.cfg.asig).map(hb=>({hb, n:q.filter(x=>x.hab === hb).length})).filter(x=>x.n).map(x=>`${x.hb} ${x.n} (${Math.round(x.n*100/q.length)}%)`).join("   ·   "))], {spacing:{before:160}}));
       if(esPruebaF(f, nv) && q.some(x=>x.ind || x.hab)){ out.push(P(T("Tabla de especificaciones", {bold:true, color:AZUL}), {spacing:{before:200, after:80}, keepNext:true})); const cOA = q.some(x=>x.oa), cCog = q.some(x=>x.cog), cErr = q.some(x=>x.err); out.push(tablaSimple([["N°","Respuesta"].concat(cOA ? ["OA"] : [], conHab ? ["Habilidad"] : [], cCog ? ["Nivel"] : [], ["Indicador que evalúa"], cErr ? ["Error que revela / pauta"] : [])].concat(q.map(x=>[String(x.num), String(x.resp)].concat(cOA ? [x.oa || "—"] : [], conHab ? [x.hab || "—"] : [], cCog ? [x.cog || "—"] : [], [x.ind || "—"], cErr ? [x.err || "—"] : []))), true)); }
+      rubricasDe(f, nv).forEach(r=>{ out.push(P(T(r.tit, {bold:true, color:AZUL}), {spacing:{before:200, after:80}, keepNext:true})); out.push(tablaSimple([r.cab].concat(r.filas), true)); });
     });
     if(((d.ticket||{}).items||[]).length){ out.push(P(T("Ticket de salida", {bold:true, size:26, color:AZUL}), {spacing:{before:240, after:80}})); d.ticket.items.forEach((it,k)=> out.push(P(T(`${k+1}) ${it.resp || "Respuesta personal"}`, {color:"1E6B49"}), {indent:{left:300}, spacing:{after:40}}))); }
     if(formasDe(f).length){ out.push(P(T(TIT_FORMAS, {bold:true, color:AZUL}), {spacing:{before:200, after:80}, keepNext:true})); formasDe(f).forEach(x=> out.push(P(T("•  " + sinEmoji(x)), {indent:{left:300}, spacing:{after:40}}))); }
@@ -9807,28 +9809,29 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.60.0"></script>
-<script src="clases.js?v=3.60.0"></script>
-<script src="escenas.js?v=3.60.0"></script>
-<script src="pauta.js?v=3.60.0"></script>
-<script src="fotos.js?v=3.60.0"></script>
-<script src="lecturas.js?v=3.60.0"></script>
-<script src="actos.js?v=3.60.0"></script>
-<script src="aula.js?v=3.60.0"></script>
-<script src="ejemplos.js?v=3.60.0"></script>
-<script src="mantener.js?v=3.60.0"></script>
-<script src="accesible.js?v=3.60.0"></script>
-<script src="arreglos.js?v=3.60.0"></script>
-<script src="diagnostico.js?v=3.60.0"></script>
-<script src="analisis.js?v=3.60.0"></script>
-<script src="redaccion.js?v=3.60.0"></script>
-<script src="sinimagen.js?v=3.60.0"></script>
-<script src="banco.js?v=3.60.0"></script>
-<script src="variedad.js?v=3.60.0"></script>
-<script src="anual.js?v=3.60.0"></script>
-<script src="tarjetas.js?v=3.60.0"></script>
-<script src="registro.js?v=3.60.0"></script>
-<script src="formativa.js?v=3.60.0"></script>
-<script src="ayuda.js?v=3.60.0"></script>
+<script src="laminas.js?v=3.61.0"></script>
+<script src="clases.js?v=3.61.0"></script>
+<script src="escenas.js?v=3.61.0"></script>
+<script src="pauta.js?v=3.61.0"></script>
+<script src="fotos.js?v=3.61.0"></script>
+<script src="lecturas.js?v=3.61.0"></script>
+<script src="actos.js?v=3.61.0"></script>
+<script src="aula.js?v=3.61.0"></script>
+<script src="ejemplos.js?v=3.61.0"></script>
+<script src="mantener.js?v=3.61.0"></script>
+<script src="accesible.js?v=3.61.0"></script>
+<script src="arreglos.js?v=3.61.0"></script>
+<script src="diagnostico.js?v=3.61.0"></script>
+<script src="analisis.js?v=3.61.0"></script>
+<script src="redaccion.js?v=3.61.0"></script>
+<script src="criterios.js?v=3.61.0"></script>
+<script src="sinimagen.js?v=3.61.0"></script>
+<script src="banco.js?v=3.61.0"></script>
+<script src="variedad.js?v=3.61.0"></script>
+<script src="anual.js?v=3.61.0"></script>
+<script src="tarjetas.js?v=3.61.0"></script>
+<script src="registro.js?v=3.61.0"></script>
+<script src="formativa.js?v=3.61.0"></script>
+<script src="ayuda.js?v=3.61.0"></script>
 </body>
 </html>
