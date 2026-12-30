@@ -60,11 +60,11 @@ function ponFix(f, d, q, r){ const s = q.ind ? d.niveles[q.ni].secciones[q.si] :
   if(sig.length){ s.items = antes; if(s.banco) s.banco = banco; return sig[0].m.join(" "); }
   if(q.ind){ if(s.puntaje && antes.length) s.puntaje = Math.round(s.puntaje / antes.length * s.items.length * 10) / 10; q.i = i; } return ""; }
 /* La IA resuelve las corregidas sin ver la pauta. Devuelve {clave: motivo} con las que no calzan, o null si no se pudo comprobar */
-async function resolverFix(f, d, Q){ const X = itemsRev({cfg:f.cfg, data:d}).filter(x=> Q.some(q=> refI(q) === refI(x))); if(!X.length) return {}; const lect = lecturasDe(d, X.map(x=> x.ni));
+async function resolverFix(f, d, Q){ const X = itemsRev({cfg:f.cfg, data:d}).filter(x=> Q.some(q=> refI(q) === refI(x))); if(!X.length) return {}; X.forEach(x=>{ x.pis = conPista(f, x); }); const lect = lecturasDe(d, X.map(x=> x.ni));
   let j; try{ j = extraerJSON(await llamarGemini(`Resuelve estas preguntas de ${f.cfg.asig}, ${f.cfg.curso}, con cuidado y por tu cuenta: primero razona en "por" y después elige "resp".
 ${REGLA_REV}
 ${lect ? `Responde según lo que dice la hoja:\n"""${lect}"""\n` : ""}${X.map((x, k)=> `[${k + 1}] ${esInfer(x) ? "(INFERENCIA) " : ""}` + (x.tipo === "seleccion" ? `${x.it.pregunta}${figSVG(x.it.fig) ? ` [Dibujo: ${figSVG(x.it.fig).desc}]` : ""}\n${x.it.opciones.map((o, i)=> `   ${"ABCDEFGH"[i]}) ${x.it.figOps ? "[Dibujo: " + (figSVG(x.it.figOps[i])||{desc:o}).desc + "]" : o}`).join("\n")}` : x.tipo === "vf" ? `Verdadero o falso. ${x.it.afirmacion}` : `Completar. ${x.it.texto} (palabras posibles: ${(x.s.banco||[]).join(", ") || "libre"})`)).join("\n")}
-Responde SOLO con JSON: {"r":[{"id":1,"por":"razón breve","resp":"B","tambien":"","problema":""}]}. En "resp" va la letra, "V" o "F", o la palabra que completa.`, null, {temp:0.1})); }catch(e){ return null; }
+${PIDE_PIS(X)}Responde SOLO con JSON: {"r":[{"id":1,"por":"razón breve",${X.some(x=> x.pis) ? '"pista":"palabras copiadas del texto",' : ""}"resp":"B","tambien":"","problema":""}]}. En "resp" va la letra, "V" o "F", o la palabra que completa.`, null, {temp:0.1})); }catch(e){ return null; }
   const R = new Map((Array.isArray(j) ? j : j.r || []).map(r=> [+r.id, r])), out = {}; if(!R.size) return null;
   X.forEach((x, k)=>{ const r = R.get(k + 1), q = Q.find(y=> refI(y) === refI(x)); if(!r) return; const mia = respRev(x), o = String(r.resp ?? "").trim(), otra = x.tipo === "seleccion" ? (o.match(/^\W*([A-H])\b/i) || [,""])[1].toUpperCase() : x.tipo === "vf" ? (/^v/i.test(o) ? "V" : /^f/i.test(o) ? "F" : "") : "", p = juzgar(x, r).prob;
     if(p) out[q.k] = p; else if(otra && otra !== mia) out[q.k] = `al resolverla la respuesta fue ${otra} y la pauta decía ${mia}.`; });

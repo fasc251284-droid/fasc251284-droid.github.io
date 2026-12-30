@@ -41,7 +41,9 @@ function reparoVano(x, r, prob, mia, misma){ if(!prob || !misma || !esInfer(x) |
    Sin pista no es una inferencia: es una pregunta que no se puede responder. */
 const PIDE_PIS = (X)=> X.some(x=> x.pis) ? `En "pista" copia textualmente entre 3 y 15 palabras del texto que sostienen la respuesta, aunque haya que deducirla. Si la pregunta es sobre la forma del texto (título, subtítulo, propósito, tema), copia la parte a la que se refiere. Si el texto no dice nada que permita llegar a la respuesta, deja "pista" vacía, aunque tú sepas la respuesta por otro lado.\n` : "";
 const SIN_PISTA = "El texto no trae ninguna información ni pista para responder esta pregunta.";
-const conPista = (f, x)=> /Lenguaje|Inglés/.test((f.cfg||{}).asig || "") && x.nv.secciones.slice(0, x.si).some(s=> s.tipo === "texto");
+const RE_CITA = new RegExp(`(?:seg[uú]n|de acuerdo (?:con|a)|(?:en|del?)) (?:el |la |los |las |este |esta )?(?:${NOM_TX}|columna|reportaje|entrevista|receta|cartel|autora?)(?![\\p{L}])|(?:el|la) autora?(?![\\p{L}])|\\bla (?:lectura|noticia) (?:dice|cuenta|informa)`, "iu"), HAB_LEC = /^(Localizar|Interpretar y relacionar|Reflexionar)$/;
+/* Vale en todas las asignaturas cuando la pregunta nombra el texto; en Lenguaje e Inglés, también en toda pregunta de lectura. Una pregunta con su propia imagen se responde mirándola */
+const conPista = (f, x)=>{ const c = f.cfg || {}; if(x.it.fig || x.it.figOps || c.mant || !x.nv || !x.nv.secciones.slice(0, x.si).some(s=> s.tipo === "texto")) return false; return RE_CITA.test(enunciado(x.it)) || /Lenguaje|Inglés/.test(c.asig || "") && (!!c.real || c.plantilla === "lectura" || HAB_LEC.test(x.it.hab || "")); };
 const palP = (t)=> planoTxt(t).split(/[^a-z0-9ñ]+/).filter(w=> w.length > 3).map(w=> w.slice(0, 5));
 function faltaPista(x, r){ if(!x.pis || r.pista === undefined || r.pista === null) return ""; const T = x.nv.secciones.filter(s=> s.tipo === "texto").map(s=> s.titulo + " " + s.contenido).join(" "), P = palP(r.pista), H = new Set(palP(T)); if(!P.length) return SIN_PISTA; return P.filter(w=> H.has(w)).length / P.length < .55 ? SIN_PISTA : ""; }
 
