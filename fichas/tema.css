@@ -525,3 +525,30 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 @media (max-width:360px){ #cOpc #tipos .chk-t{display:none} #cOpc #tipos button{padding-left:8px; padding-right:8px; gap:6px} }
 
 #fixZona summary{padding:11px 0; line-height:22px; font-weight:700; cursor:pointer} #fixZona details{margin-bottom:2px}
+
+/* Informe pregunta por pregunta */
+.inf-est{margin:0 0 10px; font-weight:700; font-size:15px; color:#14663f}
+.inf-est.falta{color:#8a5200}
+.inf-du{margin:0 0 10px; padding:10px 12px; border-radius:12px; background:#fdf1ef; color:#8f2a1c; font-size:14.5px; line-height:1.4}
+#infCard .rt-al summary{min-height:44px; display:flex; align-items:center; justify-content:space-between; list-style:none}
+#infCard .rt-al summary::-webkit-details-marker{display:none}
+#infCard .rt-al summary::after{content:""; width:9px; height:9px; margin-right:6px; border-right:2.5px solid #14663f; border-bottom:2.5px solid #14663f; transform:rotate(45deg)}
+#infCard .rt-al[open] summary::after{transform:rotate(225deg)}
+#infCard textarea{min-height:52px; font-size:15px; overflow:hidden; margin-top:5px}
+.inf-q{padding:12px 0; border-top:1px solid var(--line); font-size:15px; line-height:1.4}
+.inf-q > b{color:var(--marino)}
+.inf-q p{margin:4px 0 8px}
+.inf-q p em{display:block; font-style:normal; color:#40566a; margin:3px 0 0 34px}
+.inf-q label{display:block; margin-top:8px}
+.inf-q label > span{font-size:14.5px; font-weight:700}
+.inf-q b.bien, .inf-q b.mal{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; color:#fff; font-size:14px; margin-right:4px}
+.inf-q b.bien{background:#14663f}
+.inf-q b.mal{background:#a8281b}
+.inf-n{margin:12px 0 8px; font-size:15px}
+.inf-g{display:grid; gap:6px; margin-bottom:12px}
+.inf-g div{display:grid; grid-template-rows:16px 24px 16px; justify-items:center; align-items:center; padding:6px 2px; border-radius:10px; background:#eef1f4; color:#22333f}
+.inf-g small{font-size:12px; color:#40566a}
+.inf-g b{font-size:18px}
+.inf-g i{font-style:normal; font-size:12px; font-weight:700}
+.inf-g .bien{background:#e3f4ea} .inf-g .bien i{color:#14663f}
+.inf-g .mal{background:#fbe6e2} .inf-g .mal i{color:#a8281b}
