@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.56.0">
+<link rel="stylesheet" href="tema.css?v=3.57.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1557,14 +1557,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.56.0"></script>
-<script src="omr.js?v=3.56.0"></script>
-<script src="simcemat.js?v=3.56.0"></script>
-<script src="imagenes.js?v=3.56.0"></script>
-<script src="precisas.js?v=3.56.0"></script>
+<script src="caligrafia.js?v=3.57.0"></script>
+<script src="omr.js?v=3.57.0"></script>
+<script src="simcemat.js?v=3.57.0"></script>
+<script src="imagenes.js?v=3.57.0"></script>
+<script src="precisas.js?v=3.57.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.56.0";
+const VERSION_APP = "3.57.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1922,7 +1922,7 @@ async function abrirOA(){
   const nv = d && d.niveles[n]; if(!nv){ toast("No hay OA para este curso"); return; }
   $("#oaTit").textContent = `${nv.nombre} · ${n}° básico`;
   $("#oaSub").innerHTML = !CURR_ARCH[asig] ? `Elige hasta ${maxOA()}. Son los OA que escribiste.` : `Elige hasta ${maxOA()}. Texto oficial del Mineduc${nv.estado === "propuesta" ? " (propuesta curricular)" : ""}. <a href="${esc(nv.url)}" target="_blank" rel="noopener">Ver en curriculumnacional.cl</a>`;
-  const ayAb = dgE ? ayudaAb(asig, n) : {}; if(dgE) $("#oaSub").innerHTML = `Marca qué se abordó en ${anioAb()}. Toca el objetivo para evaluarlo (hasta ${maxOA()}) y elige sus indicadores.`;
+  const ayAb = dgE ? ayudaAb(asig, n) : {}; if(dgE) $("#oaSub").innerHTML = `En cada objetivo responde si se abordó en ${anioAb()} y si lo incluyes en la prueba (hasta ${maxOA()}).`;
   const ejes = Array.from(new Set(nv.oas.map(o=>o.e).filter(Boolean)));
   $("#oaEje").innerHTML = `<option value="">Todos los ejes</option>` + ejes.map(e=>`<option>${esc(e)}</option>`).join("");
   $("#oaBus").value = "";
@@ -1942,14 +1942,17 @@ async function abrirOA(){
     const lista = nv.oas.filter(o=> (!eje || o.e === eje) && (!q || norm(o.c + " " + o.t + " " + todos(o).map(x=>x.t).join(" ")).includes(q)));
     $("#oaLista").innerHTML = lista.length ? lista.map(o=>{ const L = todos(o), el = indDe(o.c), ne = L.filter(x=> el.has(x.t)).length, np = L.filter(x=>x.propio).length;
       const pt = parte(o.c), mi = pt ? indsAb(asig, n, o.c) : {}, abierto = abiertos.has(o.c) || (!pt && ne > 0);
-      return `<div class="oa-it ${sel.has(o.c)?"on":""}" data-c="${esc(o.c)}"><div class="oa-cab"><span class="oa-check"></span><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>${dgE ? abHTML(asig, n, o, ayAb) : ""}
-      <details ${abierto ? "open" : ""}><summary>${pt && L.length ? `Indicadores: ${contInd(mi, L).t}` : `Indicadores de evaluación (${L.length ? (ne ? ne + " de " + L.length + " elegidos" : L.length) : "sin indicadores oficiales"}${np ? ` · ${np} propio${np===1?"":"s"}` : ""})`}</summary>
-        ${pt && L.length ? `<p class="oa-ayuda">Pon un tic en cada indicador: se abordó o no se abordó. La diagnóstica pregunta por los abordados.</p>` : L.length ? `<p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan ${o.i.length > 10 ? "los 10 primeros" : "todos"}.${o.i.length ? "" : " Estos indicadores son propios (no vienen del programa cargado)."}</p>` : `<p class="oa-ayuda">El programa cargado no trae indicadores para este OA. Puedes pedir que la IA los proponga o escribir los tuyos.</p>`}
-        <div class="oa-inds">${L.map((x,k)=> pt ? indAbHTML(x, k, mi) : `<label class="oa-ind ${el.has(x.t)?"on":""} ${x.propio?"propio":""}"><input type="checkbox" data-ind="${k}" ${el.has(x.t)?"checked":""}><span>${esc(x.t)}${x.propio ? `<em>Propio</em>` : ""}</span>${x.propio ? `<button type="button" class="oa-borrar" data-borrar="${x.id}" aria-label="Borrar indicador">✕</button>` : ""}</label>`).join("")}</div>
+      if(dgE){ const s = sel.has(o.c), es = estadosAb(asig, n)[o.c]; return `<div class="oa-it ab-it ${s ? "on" : ""}" data-c="${esc(o.c)}"><div class="oa-cab"><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>${abHTML(asig, n, o, ayAb)}${pt && L.length ? `<details ${abierto ? "open" : ""}><summary>¿Cuáles indicadores se abordaron?</summary><p class="oa-ayuda">${contInd(mi, L).t}</p><div class="oa-inds">${L.map((x, k)=> indAbHTML(x, k, mi)).join("")}</div></details>` : ""}
+      <button type="button" class="ab-inc ${s ? "on" : ""}" data-inc aria-pressed="${s}"><i>${s ? ico("check") : ""}</i><span><b>${s ? "Incluido en la prueba" : "Incluir en la prueba"}</b>${pt ? `<small>${s ? "Pregunta" : "Preguntará"} por los indicadores abordados</small>` : ""}</span></button>
+      ${s && !pt ? `<details ${abierto ? "open" : ""}><summary>Elegir indicadores que se preguntan (${ne ? `${ne} de ${L.length}` : "opcional"})</summary>${L.length ? `<p class="oa-ayuda">Si no marcas ninguno, se usan ${o.i.length > 10 ? "los 10 primeros" : "todos"}.</p>` : ""}<div class="oa-inds">${L.map((x, k)=> `<label class="oa-ind ${el.has(x.t) ? "on" : ""} ${x.propio ? "propio" : ""}"><input type="checkbox" data-ind="${k}" ${el.has(x.t) ? "checked" : ""}><span>${esc(x.t)}${x.propio ? `<em>Propio</em>` : ""}</span>${x.propio ? `<button type="button" class="oa-borrar" data-borrar="${x.id}" aria-label="Borrar indicador">✕</button>` : ""}</label>`).join("")}</div>${o.i.length ? "" : `<button type="button" class="btn sec full" data-proponer style="margin:4px 0 8px">Proponer indicadores con IA</button>`}<div class="oa-nuevo"><input class="inp" data-nuevo placeholder="Tu indicador" enterkeyhint="done"><button type="button" class="btn sec" data-agregar>Agregar</button></div></details>` : ""}</div>`; }
+      return `<div class="oa-it ${sel.has(o.c)?"on":""}" data-c="${esc(o.c)}"><div class="oa-cab"><span class="oa-check"></span><b>${esc(o.c)}</b><span>${esc(o.e)}</span></div><p>${esc(o.t)}</p>
+      <details ${abierto ? "open" : ""}><summary>${`Indicadores de evaluación (${L.length ? (ne ? ne + " de " + L.length + " elegidos" : L.length) : "sin indicadores oficiales"}${np ? ` · ${np} propio${np===1?"":"s"}` : ""})`}</summary>
+        ${L.length ? `<p class="oa-ayuda">Marca los que quieres evaluar. Si no marcas ninguno, se usan ${o.i.length > 10 ? "los 10 primeros" : "todos"}.${o.i.length ? "" : " Estos indicadores son propios (no vienen del programa cargado)."}</p>` : `<p class="oa-ayuda">El programa cargado no trae indicadores para este OA. Puedes pedir que la IA los proponga o escribir los tuyos.</p>`}
+        <div class="oa-inds">${L.map((x,k)=>`<label class="oa-ind ${el.has(x.t)?"on":""} ${x.propio?"propio":""}"><input type="checkbox" data-ind="${k}" ${el.has(x.t)?"checked":""}><span>${esc(x.t)}${x.propio ? `<em>Propio</em>` : ""}</span>${x.propio ? `<button type="button" class="oa-borrar" data-borrar="${x.id}" aria-label="Borrar indicador">✕</button>` : ""}</label>`).join("")}</div>
         ${o.i.length ? "" : `<button type="button" class="btn sec full" data-proponer style="margin:4px 0 8px">✨ Proponer indicadores con IA</button>`}
         <div class="oa-nuevo"><input class="inp" data-nuevo placeholder="Tu indicador" enterkeyhint="done"><button type="button" class="btn sec" data-agregar>＋ Agregar</button></div>
       </details></div>`; }).join("") : `<p class="nota">Ningún OA coincide con la búsqueda.</p>`;
-    $("#oaCuenta").textContent = sel.size ? `${sel.size} elegido${sel.size===1?"":"s"}` : "Ninguno elegido";
+    $("#oaCuenta").textContent = dgE ? `${sel.size} en la prueba` : sel.size ? `${sel.size} elegido${sel.size===1?"":"s"}` : "Ninguno elegido";
     $$("#oaLista details").forEach(dt=> dt.addEventListener("toggle", ()=>{ const c = dt.closest(".oa-it").dataset.c; dt.open ? abiertos.add(c) : abiertos.delete(c); }));
   };
   const repintar = ()=>{ const y = $("#oaLista").scrollTop; pintar(); $("#oaLista").scrollTop = y; };
@@ -1982,14 +1985,14 @@ Reglas: cada indicador es una conducta observable, en presente y tercera persona
     repintar(); };
   $("#oaLista").onkeydown = e=>{ if(e.key === "Enter" && e.target.matches("[data-nuevo]")){ e.preventDefault(); agregar(e.target.closest(".oa-it")); } };
   $("#oaLista").onclick = e=>{
-    const bAb = e.target.closest("[data-ab]"); if(bAb){ const c = bAb.closest(".oa-it").dataset.c, era = parte(c); ponAb(asig, n, c, bAb.dataset.ab); if(parte(c) || era) llenaParte(nv.oas.find(x=> x.c === c)); if(parte(c)) abiertos.add(c); repintar(); return; }
+    const bAb = e.target.closest("[data-ab]"); if(bAb){ const c = bAb.closest(".oa-it").dataset.c, era = parte(c); ponAb(asig, n, c, bAb.dataset.ab); if(parte(c) || era) llenaParte(nv.oas.find(x=> x.c === c)); if(parte(c)) abiertos.add(c); else abiertos.delete(c); repintar(); return; }
     const bAi = e.target.closest("[data-ai]"); if(bAi){ const c = bAi.closest(".oa-it").dataset.c, o = nv.oas.find(x=> x.c === c); ponAbInd(asig, n, c, todos(o)[+bAi.dataset.k].t, bAi.dataset.ai); llenaParte(o); abiertos.add(c); repintar(); return; } if(e.target.closest(".ab-g")) return;
     const bAg = e.target.closest("[data-agregar]"); if(bAg){ agregar(bAg.closest(".oa-it")); return; }
     const bPr = e.target.closest("[data-proponer]"); if(bPr){ proponerInd(bPr); return; }
     const bBo = e.target.closest("[data-borrar]");
     if(bBo){ e.preventDefault(); const x = (K.kit.indPropios||[]).find(y=>y.id === bBo.dataset.borrar);
       if(x && confirm("¿Borrar este indicador propio?")){ const c = bBo.closest(".oa-it").dataset.c; indDe(c).delete(x.txt); borrarDelKit("indPropios", x.id); repintar(); } return; }
-    if(e.target.closest("details")) return;
+    if(e.target.closest("details") || (dgE && !e.target.closest("[data-inc]"))) return;
     const it = e.target.closest(".oa-it"); if(!it) return; const c = it.dataset.c;
     if(sel.has(c)){ sel.delete(c); indDe(c).clear(); if(parte(c)) llenaParte(nv.oas.find(x=> x.c === c)); } else if(!elegirOA(c)) return;
     repintar(); };
@@ -9790,26 +9793,26 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.56.0"></script>
-<script src="clases.js?v=3.56.0"></script>
-<script src="escenas.js?v=3.56.0"></script>
-<script src="pauta.js?v=3.56.0"></script>
-<script src="fotos.js?v=3.56.0"></script>
-<script src="lecturas.js?v=3.56.0"></script>
-<script src="actos.js?v=3.56.0"></script>
-<script src="aula.js?v=3.56.0"></script>
-<script src="ejemplos.js?v=3.56.0"></script>
-<script src="mantener.js?v=3.56.0"></script>
-<script src="accesible.js?v=3.56.0"></script>
-<script src="arreglos.js?v=3.56.0"></script>
-<script src="diagnostico.js?v=3.56.0"></script>
-<script src="sinimagen.js?v=3.56.0"></script>
-<script src="banco.js?v=3.56.0"></script>
-<script src="variedad.js?v=3.56.0"></script>
-<script src="anual.js?v=3.56.0"></script>
-<script src="tarjetas.js?v=3.56.0"></script>
-<script src="registro.js?v=3.56.0"></script>
-<script src="formativa.js?v=3.56.0"></script>
-<script src="ayuda.js?v=3.56.0"></script>
+<script src="laminas.js?v=3.57.0"></script>
+<script src="clases.js?v=3.57.0"></script>
+<script src="escenas.js?v=3.57.0"></script>
+<script src="pauta.js?v=3.57.0"></script>
+<script src="fotos.js?v=3.57.0"></script>
+<script src="lecturas.js?v=3.57.0"></script>
+<script src="actos.js?v=3.57.0"></script>
+<script src="aula.js?v=3.57.0"></script>
+<script src="ejemplos.js?v=3.57.0"></script>
+<script src="mantener.js?v=3.57.0"></script>
+<script src="accesible.js?v=3.57.0"></script>
+<script src="arreglos.js?v=3.57.0"></script>
+<script src="diagnostico.js?v=3.57.0"></script>
+<script src="sinimagen.js?v=3.57.0"></script>
+<script src="banco.js?v=3.57.0"></script>
+<script src="variedad.js?v=3.57.0"></script>
+<script src="anual.js?v=3.57.0"></script>
+<script src="tarjetas.js?v=3.57.0"></script>
+<script src="registro.js?v=3.57.0"></script>
+<script src="formativa.js?v=3.57.0"></script>
+<script src="ayuda.js?v=3.57.0"></script>
 </body>
 </html>
