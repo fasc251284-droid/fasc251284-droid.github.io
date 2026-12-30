@@ -64,7 +64,7 @@ function quitarItems(d, X){ const P = new Map(); let n = 0; X.forEach(x=>{ const
 /* Pide a la IA una pregunta nueva por cada una sin imagen. Devuelve las que no logró cambiar */
 async function cambiarItems(d, cfg, X){ const Q = X.filter(x=> !x.tk && x.i >= 0), quedan = X.filter(x=> x.tk || x.i < 0); if(!Q.length || !ajustes.clave) return X;
   const N = [...new Set(Q.map(x=> x.ni))], tx = N.map(ni=> d.niveles[ni].secciones.filter(s=> s.tipo === "texto").map(s=> (s.titulo ? `«${s.titulo}»\n` : "") + s.contenido).join("\n\n")).join("\n\n").slice(0, 26000), it = (x)=> d.niveles[x.ni].secciones[x.si].items[x.i], ti = (x)=> d.niveles[x.ni].secciones[x.si].tipo;
-  let R; try{ R = extraerJSON(await llamarGemini(`Eres docente de ${cfg.asig} en Chile, curso ${cfg.curso}. Estas preguntas de «${d.titulo}» piden mirar una imagen que no existe. Cambia cada una por otra que evalúe lo mismo (mismo indicador, habilidad y dificultad) y que se responda SIN ninguna imagen.
+  let R; try{ R = extraerJSON(await conTope(45000, `Eres docente de ${cfg.asig} en Chile, curso ${cfg.curso}. Estas preguntas de «${d.titulo}» piden mirar una imagen que no existe. Cambia cada una por otra que evalúe lo mismo (mismo indicador, habilidad y dificultad) y que se responda SIN ninguna imagen.
 ${d.objetivo ? "Objetivo: " + d.objetivo + "\n" : ""}${tx ? `Texto que el estudiante sí tiene:\n"""${tx}"""\n` : ""}
 PREGUNTAS A CAMBIAR:
 ${Q.map((x, k)=> `${k + 1}. ${JSON.stringify(Object.assign({tipo:ti(x)}, it(x), {fig:undefined, figOps:undefined, gen:undefined}))}`).join("\n")}
