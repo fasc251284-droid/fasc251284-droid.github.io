@@ -12,7 +12,7 @@ const OMR = (function(){
   /* Posición de cada elemento, en puntos, dentro de la zona de lectura */
   /* fm (ensayo con forma real): cuadros para marcar con X, veinte filas por columna; las preguntas de desarrollo ocupan su fila */
   const PX = 25;
-  function planoX(letras, fm){ const n = Math.max(fm.tot || 0, ...fm.nums), cols = n > 40 ? 3 : n > 20 ? 2 : 1, porCol = Math.max(20, Math.ceil(n / cols)), filas = Math.max(8, Math.min(porCol, n)), H = Y0 + (filas - 1) * PX + 34, ancho = cols === 3 ? 172 : 185, izq = cols === 3 ? 4 : 142, pos = (q)=>{ const c = Math.floor((q - 1) / porCol), f = (q - 1) % porCol; return [izq + c * ancho + 34, Y0 + f * PX]; };
+  function planoX(letras, fm){ const n = Math.max(fm.tot || 0, ...fm.nums), cols = n > 40 ? 3 : n > 20 ? 2 : 1, porCol = Math.max(20, Math.ceil(n / cols)), filas = Math.max(8, Math.min(porCol, n)), H = Y0 + (filas - 1) * PX + 34, ancho = cols === 3 ? 172 : 185, izq = cols === 3 ? 4 : !fm.c ? 142 : cols === 2 ? 105 : 198 /* c: hoja centrada, sin los cuadros de RBD, curso y número de lista */, pos = (q)=>{ const c = Math.floor((q - 1) / porCol), f = (q - 1) % porCol; return [izq + c * ancho + 34, Y0 + f * PX]; };
     const bub = letras.map((L, i)=>{ const [x0, y] = pos(fm.nums[i]); return L.split("").map((l, k)=>({l, x:x0 + 12 + k * SEP, y})); });
     return {W, H, bub, pos, n, cols, marcas:[[M,M],[W-M,M],[W-M,H-M],[M,H-M]], cod:Array.from({length:CN}, (_, i)=>[CX + i * CP, M])}; }
   function plano(letras, fm){
@@ -25,8 +25,7 @@ const OMR = (function(){
     let s = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${p.H}" viewBox="0 0 ${W} ${p.H}"${estilo}>`;
     p.marcas.forEach(([x, y])=> s += `<rect x="${x-10}" y="${y-10}" width="20" height="20" fill="#000"/>`);
     bits(codNombre(nom), pru).forEach((b, i)=>{ if(b) s += `<rect x="${p.cod[i][0]-4}" y="${M-4}" width="8" height="8" fill="#000"/>`; });
-    if(fm){ const NAR = "#f9c9a0", LIN = "#b5561a", caja = (x, y, a, tit, b)=> `<rect x="${x}" y="${y}" width="${a}" height="17" fill="${NAR}" stroke="#333" stroke-width=".8"/><rect x="${x}" y="${y+17}" width="${a}" height="${b}" fill="#fff" stroke="#333" stroke-width=".8"/>` + t(x + a/2, y + 12, tit, 9.5, "#111", "middle");
-      if(p.cols < 3) s += caja(30, 48, 84, "RBD", 26) + caja(30, 106, 84, "Letra curso", 26) + caja(30, 164, 84, "N° de lista", 26);
+    if(fm){ const NAR = "#f9c9a0", LIN = "#b5561a";
       const de = new Map(fm.nums.map((q, i)=> [q, i])); for(let q = 1; q <= p.n; q++){ const [x, y] = p.pos(q); s += `<rect x="${x - 27}" y="${y - 10.5}" width="24" height="21" fill="${NAR}"/>` + t(x - 15, y + 4, q, 11, "#111", "middle"); if(!de.has(q)) s += `<rect x="${x + 3}" y="${y - 8}" width="94" height="16" fill="#fff" stroke="${LIN}" stroke-width=".7"/><text x="${x + 50}" y="${y + 3}" font-size="8.5" font-family="Helvetica" text-anchor="middle" fill="#111">Contesta en la prueba</text>`; }
       p.bub.forEach(F=> F.forEach(b=> s += `<rect x="${b.x - R}" y="${b.y - R}" width="${2*R}" height="${2*R}" fill="#fff" stroke="#222" stroke-width="1.1"/>` + t(b.x, b.y + 3.2, b.l, 9, LIN, "middle"))); return s + "</svg>"; }
     p.bub.forEach((F, i)=>{ s += t(F[0].x - 15, F[0].y + 4, `${nums[i]}.`, 11, "#111", "end"); F.forEach(b=> s += `<circle cx="${b.x}" cy="${b.y}" r="${R}" fill="none" stroke="#222" stroke-width="1.1"/>` + t(b.x, b.y + 3, b.l, 8, "#8d979e", "middle")); });

@@ -88,10 +88,12 @@ const lineasReal = (t)=>{ const L = String(t).split(/\n\s*\n|\n/).map(x=> x.trim
 const NAR = "#c4540f";
 const INSTR_X = "Marca con una X la letra de tu respuesta, con lápiz grafito. Si te equivocas, borra completamente y marca de nuevo. No rayes ni dobles los cuadrados negros.";
 /* Forma de la hoja de respuestas: cuadros, veinte por columna y las preguntas de desarrollo en su lugar */
-const formaHoja = (f, nv)=>{ if(!esReal(f)) return undefined; const Q = preguntasNum(f, nv); return {nums:Q.filter(x=> x.tipo === "seleccion" || x.tipo === "vf").map(x=> x.num), tot:Q.length}; };
+const formaHoja = (f, nv)=>{ if(!esReal(f)) return undefined; const Q = preguntasNum(f, nv); return {nums:Q.filter(x=> x.tipo === "seleccion" || x.tipo === "vf").map(x=> x.num), tot:Q.length, c:f.cfg.hx ? 1 : 0}; };
 /* «Lee el siguiente texto y responde las preguntas 1 a 6» */
 function leeReal(f, nv, si){ let a = 0, b = 0; for(let k = si + 1; k < nv.secciones.length && nv.secciones[k].tipo !== "texto"; k++){ const s = nv.secciones[k]; if(!NUMERADOS.includes(s.tipo) || !s.items.length) continue; const o = inicioNum(f, nv, k); if(!a) a = o + 1; b = o + s.items.length; } return !a ? "Lee el siguiente texto." : a === b ? `Lee el siguiente texto y responde la pregunta ${a}.` : `Lee el siguiente texto y responde las preguntas ${a} a ${b}.`; }
-const datosHojaHTML = (nom)=> `<div class="hx-d"><div><b>Nombre</b><span>${esc(nom || "")}</span></div><div><b>Establecimiento</b><span></span></div></div>`;
+/* Encabezado del ensayo: solo los datos del colegio y la asignatura, sin nombre de profesor. Se cambia con «Editar» y queda en f.data.enc */
+const encReal = (f)=> String(f.data && f.data.enc != null ? f.data.enc : [ajustes.enc1, ajustes.enc2, ajustes.enc3, f.cfg.asig.replace(/\.$/, "") + "."].filter(x=> String(x || "").trim()).join("\n")).split(/\n+/).map(x=> x.trim()).filter(Boolean).slice(0, 6);
+const datosHojaHTML = (nom, curso)=> `<div class="hx-d"><div><b>Nombre</b><span>${esc(nom || "")}</span></div><div><b>Curso</b><span>${esc(curso || "")}</span></div></div>`;
 function portadaRealHTML(f, nv, meta){ return `<div class="rl-por blk"><div class="rl-t1">Ensayo tipo SIMCE</div><div class="rl-t2">${esc(nomReal(f))}</div><div class="rl-t3">${esc(f.cfg.curso)}</div><div class="rl-ins"><b>Instrucciones</b><ol>${instrReal(f, nv).map(x=> `<li>${esc(x)}</li>`).join("")}</ol></div></div>`; }
 /* Rótulo de la pauta: «Preguntas 1 a 12» */
 function rotReal(f, nv, si){ const s = nv.secciones[si], o = inicioNum(f, nv, si), n = (s.items || []).length; return n === 1 ? `Pregunta ${o + 1} (${s.tipo === "abierta" ? "desarrollo" : "alternativas"})` : `Preguntas ${o + 1} a ${o + n}`; }
