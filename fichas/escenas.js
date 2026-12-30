@@ -146,7 +146,7 @@ const ESCENAS = {
   "azteca":["Tenochtitlan, ciudad azteca sobre el lago","azteca,aztecas,tenochtitlan,imperio azteca,chinampas,mexicas","H",0.997],
   "prehistoria":["personas de la prehistoria pintan en una cueva junto al fuego","prehistoria,paleolitico,pintura rupestre,pinturas rupestres,primeros seres humanos,cazadores recolectores,arte rupestre","HA",0.999],
   "aymara":["familia aymara con llamas en el altiplano","aymara,aymaras,altiplano,llamas,zona andina","HL",1.008],
-  "kawesqar":["familia kawésqar en una canoa por los canales australes","kawesqar,canoeros,pueblos nomades,pueblos australes,yagan,yamana,nomades","H",1.009],
+  "kawesqar":["familia kawésqar en una canoa por los canales australes","kawesqar,canoeros,pueblos nomades,pueblos australes,nomades","H",1.009],
   "cruce-andes":["ejército cruza los Andes nevados a caballo en 1817","cruce de los andes,ejercito libertador,ejercito de los andes,chacabuco,1817,patria nueva","H",1.017],
   "salitrera":["obreros trabajan en una salitrera hacia 1900","salitre,salitrera,salitreras,oficina salitrera,cuestion social,obreros","H",1.011],
   "tren":["tren a vapor del siglo XIX en una estación","tren,ferrocarril,ferrocarriles,locomotora,maquina a vapor,siglo xix","H",1.008],
@@ -282,7 +282,21 @@ const ESCENAS = {
   "vertical":["niño hace la invertida de cabeza con ayuda de su profesor","invertida,invertida de cabeza,parada de cabeza,vertical invertida,posicion invertida,gimnasia artistica","F",1.009],
   "hockey":["dos estudiantes juegan hockey césped","hockey,hockey cesped,chueca","F",1.007],
   "kayak":["niña rema en kayak con chaleco salvavidas","kayak,remar,remo,chaleco salvavidas,deportes acuaticos,canotaje","FO",1.009],
-  "pillarse":["niños corren y se pillan en el patio","pillarse,pinta,jugar a la pinta,juego de persecucion,juegos de persecucion,tocar y huir,tugar","FO",1.007]
+  "pillarse":["niños corren y se pillan en el patio","pillarse,pinta,jugar a la pinta,juego de persecucion,juegos de persecucion,tocar y huir,tugar","FO",1.007],
+  "zeus":["Zeus con su rayo y un águila en el monte Olimpo","zeus,dioses griegos,dios griego,mitologia griega,monte olimpo,dioses del olimpo,jupiter dios","HL",0.995],
+  "poseidon":["Poseidón con su tridente entre las olas","poseidon,poseidon dios del mar,dios del mar,tridente","HL",0.991],
+  "atenea":["Atenea con casco, lanza, escudo y una lechuza","atenea,diosa atenea,diosa de la sabiduria,diosas griegas,diosa griega","HL",0.995],
+  "hades":["Hades en su trono junto a Cerbero, el perro de tres cabezas","hades,cerbero,inframundo,mundo subterraneo de los griegos","HL",0.997],
+  "hermes":["Hermes corre con sandalias aladas y su vara","hermes,mensajero de los dioses,sandalias aladas","HL",0.993],
+  "apolo":["Apolo toca la lira con una corona de laurel","apolo,lira,corona de laurel,dios de la musica","HLM",0.997],
+  "fenicios":["barco fenicio con vela rayada y ánforas","fenicios,fenicio,barco fenicio,comercio en el mediterraneo,anforas,mar mediterraneo","H",0.995],
+  "monjes":["monjes copian libros a mano en un monasterio","monjes,monje,monasterio,monasterios,copistas,manuscritos,iglesia en la edad media","HL",0.995],
+  "espanoles":["expedición española a caballo en un valle de Chile, siglo XVI","conquista de chile,conquistadores,conquistador,espanoles en chile,llegada de los espanoles,expedicion espanola","H",0.995],
+  "escuela-antigua":["sala de clases antigua con pizarras y profesora, siglo XIX","escuela antigua,escuela del siglo xix,educacion en el siglo xix,escuelas en el pasado,sala de clases antigua","HL",0.988],
+  "colonos":["familia de colonos levanta su casa junto a un lago y un volcán","colonos,colonizacion alemana,colonos alemanes,inmigracion alemana,colonizacion del sur","H",0.995],
+  "changos":["changos reman en su balsa de cueros de lobo marino inflados","chango,changos,balsa de cuero,balsa de cuero de lobo,pueblos pescadores","H",0.991],
+  "yaganes":["familia yagán en su canoa de corteza con fuego encendido","yagan,yaganes,yamana,canoa de corteza,canal beagle","HL",0.995],
+  "plateria":["mujer mapuche con joyas de plata","plateria mapuche,plateria,trarilonco,trapelacucha,joyas mapuche,vestimenta mapuche","HA",0.997]
 };
 const ESC_AS = [[/Ciencias(?! *Soc)|Biolog|Qu[ií]mica|F[ií]sica$/i, "C"], [/Educaci[oó]n F[ií]sica/i, "F"], [/Orientaci/i, "O"], [/Historia|Geograf|Ciudadan/i, "H"], [/Lengua|Literatura|Ingl[eé]s/i, "L"], [/Matem/i, "X"], [/Artes/i, "A"], [/M[uú]sica/i, "M"], [/Tecnolog/i, "T"]];
 const escAsig = (a)=> (ESC_AS.find(([r])=> r.test(a || "")) || [0, ""])[1], ESC_URL = (k)=> `3d/e-${k}.webp`, hayEsc = (k)=> typeof k === "string" && Object.prototype.hasOwnProperty.call(ESCENAS, k.replace(/^e-/, "")), esEsc = (id)=> /^3d:e-/.test(String(id || ""));
