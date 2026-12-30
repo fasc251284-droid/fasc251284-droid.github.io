@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.65.2">
+<link rel="stylesheet" href="tema.css?v=3.66.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1558,14 +1558,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.65.2"></script>
-<script src="omr.js?v=3.65.2"></script>
-<script src="simcemat.js?v=3.65.2"></script>
-<script src="imagenes.js?v=3.65.2"></script>
-<script src="precisas.js?v=3.65.2"></script>
+<script src="caligrafia.js?v=3.66.0"></script>
+<script src="omr.js?v=3.66.0"></script>
+<script src="simcemat.js?v=3.66.0"></script>
+<script src="imagenes.js?v=3.66.0"></script>
+<script src="precisas.js?v=3.66.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.65.2";
+const VERSION_APP = "3.66.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2316,7 +2316,7 @@ const CAT_TIE = `{"dib":"tiempo","t":"título","h":[["1810","Primera Junta de Go
 const CON_GRAF = /Matem|Ciencias Nat|Historia|Física|Tecnolog/;
 const catFig = (asig, ev, cambio)=> /Matem/.test(asig||"") ? catGraf(asig) + (ev ? CAT_ESC_EV(asig) + "\n" : "") : `
 IMÁGENES: la app pone ${ev ? "sus ilustraciones" : "fotos reales"} o dibuja a color lo que pidas en "fig". Usa solo las formas de esta lista, con esos campos. Va en dos lugares:
-1) En una sección "texto", como estímulo para las preguntas que siguen: {"tipo":"texto","titulo":"...","consigna":"Observa y lee...","fig":{...}}. Si lleva "fig" no escribas "contenido".
+1) En una sección "texto", como estímulo para las preguntas que siguen: {"tipo":"texto","titulo":"...","consigna":"Observa y lee...","fig":{...}}. Si la "fig" es un texto con diseño, una lámina o un gráfico, no escribas "contenido".${ev ? ' Un texto corrido (cuento, fábula, poema, carta, artículo) lleva su "contenido" completo y además "fig" con una ilustración: {"tipo":"texto","titulo":"...","contenido":"...","fig":{"dib":"fotografia","esc":"clave"}}.' : ""}
 2) En un ítem de "seleccion": {"pregunta":"...","fig":{...},"opciones":[...],"correcta":0}.
 ${REGLA_PREC}
 ${CAT_LAM(asig)}Textos con diseño (van solo en secciones "texto"):
@@ -2328,7 +2328,7 @@ ${ev ? CAT_ESC_EV(asig) : `Fotos reales (la app las busca en bancos de imágenes
 En "noticia", "infografia", "afiche" y "receta" agrega siempre "foto":{"q":"...","es":"..."}.
 Orden para elegir: 1) la lámina exacta con partes señaladas, si existe para ese contenido; 2) foto cuando el tema existe de verdad y se puede fotografiar (animales, plantas, paisajes, lugares y patrimonio de Chile, objetos, alimentos, deportes, fenómenos naturales); 3) lámina de proceso o de experimento; 4) "escena" para reconocer o comparar 1 a 6 cosas concretas. En "escena", "cadena", "ciclo" y "trofica" el tercer dato de cada elemento es la foto que buscará la app: 1 a 3 palabras en inglés que nombren justo eso; el primero va vacío.
 No sabes qué foto exacta saldrá: pregunta por lo que cualquier buena foto de eso deja ver, no por cantidades, colores ni detalles del fondo. No pidas personas con nombre, marcas ni personajes.`}
-CUÁNTAS: ${cambio ? "conserva las que ya hay y agrega o cambia solo las que pida el profesor." : /Lenguaje|Inglés/.test(asig) ? (ev ? "si hay dos o más textos, al menos la mitad son textos con diseño, de formas distintas entre sí (infografía, afiche, noticia, receta o historieta); los demás son cuentos, fábulas u otros textos corridos, sin imagen. Si hay un solo texto, elige la forma que mejor sirva al OA." : "si el OA trabaja textos no literarios, usa al menos un texto con diseño; si es literario, el texto corrido va sin imagen.") : /Ciencias Nat/.test(asig) ? (ev ? "al menos la mitad de las preguntas se responden mirando una imagen (lámina, experimento, gráfico, tabla o infografía), como en el SIMCE. Agrupa 2 a 4 preguntas por imagen cuando se pueda." : "incluye al menos una lámina o un experimento con preguntas sobre él.") : ev ? "al menos un tercio de las preguntas se responden mirando una imagen." : "úsalas cuando ayuden a entender; una bien elegida basta."}
+CUÁNTAS: ${cambio ? "conserva las que ya hay y agrega o cambia solo las que pida el profesor." : /Lenguaje|Inglés/.test(asig) ? (ev ? "si hay dos o más textos, al menos la mitad son textos con diseño, de formas distintas entre sí (infografía, afiche, noticia, receta o historieta); los demás son cuentos, fábulas u otros textos corridos. TODOS los textos llevan imagen, como en el SIMCE: los corridos, una ilustración que muestre al personaje, lugar u objeto principal (si ninguna clave calza justo, déjalo sin \"fig\": la app buscará una); los que tienen diseño, su \"foto\" cuando exista una que calce. La imagen no adelanta el final ni una respuesta. Si hay un solo texto, elige la forma que mejor sirva al OA." : "si el OA trabaja textos no literarios, usa al menos un texto con diseño; si es literario, el texto corrido va sin imagen.") : /Ciencias Nat/.test(asig) ? (ev ? "al menos la mitad de las preguntas se responden mirando una imagen (lámina, experimento, gráfico, tabla o infografía), como en el SIMCE. Agrupa 2 a 4 preguntas por imagen cuando se pueda." : "incluye al menos una lámina o un experimento con preguntas sobre él.") : ev ? "al menos un tercio de las preguntas se responden mirando una imagen." : "úsalas cuando ayuden a entender; una bien elegida basta."}
 Preguntas que salen de la imagen: haz que el estudiante observe, compare, interprete e infiera (qué muestra, para qué sirve, qué relación hay entre la imagen y el texto, qué siente un personaje, qué pasaría si…). La respuesta sale de la imagen o de unirla con lo aprendido.
 Cuidados: los datos de la imagen son correctos; la imagen no entrega la respuesta (si preguntas el nombre de una parte, muestra una letra); el enunciado no repite lo que ya se ve y nombra bien la imagen ("Según el afiche…", "Observa el experimento…"); no describas colores ni detalles que tú no definiste. Prohibidos los emojis, en las imágenes y en los textos. La sección con la imagen va justo antes de sus preguntas, y la consigna no da números de pregunta (la app numera sola).
 `;
@@ -9817,30 +9817,30 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.65.2"></script>
-<script src="clases.js?v=3.65.2"></script>
-<script src="escenas.js?v=3.65.2"></script>
-<script src="pauta.js?v=3.65.2"></script>
-<script src="fotos.js?v=3.65.2"></script>
-<script src="lecturas.js?v=3.65.2"></script>
-<script src="actos.js?v=3.65.2"></script>
-<script src="aula.js?v=3.65.2"></script>
-<script src="ejemplos.js?v=3.65.2"></script>
-<script src="mantener.js?v=3.65.2"></script>
-<script src="accesible.js?v=3.65.2"></script>
-<script src="arreglos.js?v=3.65.2"></script>
-<script src="comprobar.js?v=3.65.2"></script>
-<script src="diagnostico.js?v=3.65.2"></script>
-<script src="analisis.js?v=3.65.2"></script>
-<script src="redaccion.js?v=3.65.2"></script>
-<script src="criterios.js?v=3.65.2"></script>
-<script src="sinimagen.js?v=3.65.2"></script>
-<script src="banco.js?v=3.65.2"></script>
-<script src="variedad.js?v=3.65.2"></script>
-<script src="anual.js?v=3.65.2"></script>
-<script src="tarjetas.js?v=3.65.2"></script>
-<script src="registro.js?v=3.65.2"></script>
-<script src="formativa.js?v=3.65.2"></script>
-<script src="ayuda.js?v=3.65.2"></script>
+<script src="laminas.js?v=3.66.0"></script>
+<script src="clases.js?v=3.66.0"></script>
+<script src="escenas.js?v=3.66.0"></script>
+<script src="pauta.js?v=3.66.0"></script>
+<script src="fotos.js?v=3.66.0"></script>
+<script src="lecturas.js?v=3.66.0"></script>
+<script src="actos.js?v=3.66.0"></script>
+<script src="aula.js?v=3.66.0"></script>
+<script src="ejemplos.js?v=3.66.0"></script>
+<script src="mantener.js?v=3.66.0"></script>
+<script src="accesible.js?v=3.66.0"></script>
+<script src="arreglos.js?v=3.66.0"></script>
+<script src="comprobar.js?v=3.66.0"></script>
+<script src="diagnostico.js?v=3.66.0"></script>
+<script src="analisis.js?v=3.66.0"></script>
+<script src="redaccion.js?v=3.66.0"></script>
+<script src="criterios.js?v=3.66.0"></script>
+<script src="sinimagen.js?v=3.66.0"></script>
+<script src="banco.js?v=3.66.0"></script>
+<script src="variedad.js?v=3.66.0"></script>
+<script src="anual.js?v=3.66.0"></script>
+<script src="tarjetas.js?v=3.66.0"></script>
+<script src="registro.js?v=3.66.0"></script>
+<script src="formativa.js?v=3.66.0"></script>
+<script src="ayuda.js?v=3.66.0"></script>
 </body>
 </html>
