@@ -271,6 +271,7 @@ body:not(.editando) .hoja .sec[data-si]{cursor:pointer}
 .h-ind{font-size:.85em; margin:-2px 0 8px; padding:5px 10px; border:1px solid #d6e2ea; border-radius:6px} .h-ind ul{margin:2px 0 0; padding-left:18px} .h-ind li{margin:0}
 .rl-por{text-align:center; padding:18px 6px 10px} .rl-t1{font-size:1.25em; font-weight:800; color:#0f3a52} .rl-t2{font-size:2.3em; font-weight:800; color:#0f3a52; line-height:1.15; margin-top:14px} .rl-t3{font-size:1.35em; margin:4px 0 22px}
 .rl-ins{border:1.5px solid #555; border-radius:8px; padding:14px 18px; text-align:left} .rl-ins b{display:block; font-size:1.1em; margin-bottom:6px} .rl-ins ol{margin:0; padding-left:22px} .rl-ins li{margin:7px 0; line-height:1.4}
+.rl-hoja .it .n{display:inline-block; background:#c4540f; color:#fff; padding:0 7px; border-radius:3px; margin-right:7px; -webkit-print-color-adjust:exact; print-color-adjust:exact} .rl-hoja .lectura{border:1.4px solid #c4540f; border-radius:0; background:#fff} .rl-hoja .lectura .rl-sub{font-weight:700; color:#c4540f; margin:10px 0 5px; text-align:left}
 .rl-lee{font-weight:700; margin:14px 0 8px} .rl-tt{font-weight:800; font-size:1.12em; text-align:center; margin:0 0 6px} .rl-caja{border:1.2px solid #777; height:150px; margin:8px 0 0} .rl-resp{border-bottom:1.2px solid #777; padding:12px 0 3px; font-weight:700} .hx-d{display:grid; gap:7px; margin:0 0 8px} .hx-d div{display:flex; border:1px solid #333} .hx-d b{background:#f9c9a0; padding:4px 10px; min-width:118px} .hx-d span{flex:1; padding:4px 10px}
 .h-simce{border:1.5px solid #555; border-radius:6px; padding:7px 10px}
 .ops.simce{gap:4px; margin-left:22px} .ops.simce .op .l{border-radius:50%; font-size:.78em}
@@ -1185,7 +1186,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.76.0">
+<link rel="stylesheet" href="tema.css?v=3.77.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1565,16 +1566,16 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.76.0"></script>
-<script src="omr.js?v=3.76.0"></script>
-<script src="simcemat.js?v=3.76.0"></script>
-<script src="modelos.js?v=3.76.0"></script>
-<script src="real.js?v=3.76.0"></script>
-<script src="imagenes.js?v=3.76.0"></script>
-<script src="precisas.js?v=3.76.0"></script>
+<script src="caligrafia.js?v=3.77.0"></script>
+<script src="omr.js?v=3.77.0"></script>
+<script src="simcemat.js?v=3.77.0"></script>
+<script src="modelos.js?v=3.77.0"></script>
+<script src="real.js?v=3.77.0"></script>
+<script src="imagenes.js?v=3.77.0"></script>
+<script src="precisas.js?v=3.77.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.76.0";
+const VERSION_APP = "3.77.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2941,7 +2942,7 @@ function seccionHTML(s, ni, si){
       if(SIMAT.esTexto && SIMAT.esTexto(s.fig)) s.contenido = SIMAT.texto(s.fig);
       if(s.fig) h += figHTML(s.fig, "estim"); h += botFoto(s.fig, p + ".fig", true); if(soloFig(s)){ if(document.body.classList.contains("editando") && s.fig.dib !== "foto") h += `<div class="lectura fig-ed"><b>Textos de la imagen</b>${editaFig(s.fig, p + ".fig").join("")}</div>`; break; }
       const pars = s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim());
-      h += `<div class="lectura">` + (document.body.classList.contains("editando") ? `<p>${E(p+".contenido", s.contenido)}</p>` : pars.map((x,i)=>`<p class="ed${nb(i)}" data-p="${p}.contenido">${esc(x)}</p>`).join("")) + `</div>`;
+      h += `<div class="lectura">` + (document.body.classList.contains("editando") ? `<p>${E(p+".contenido", s.contenido)}</p>` : (esReal(F_) ? lineasReal(s.contenido) : pars.map(t=> ({t}))).map((x,i)=>`<p class="ed${nb(i)}${x.sub ? " rl-sub" : ""}" data-p="${p}.contenido">${esc(x.t)}</p>`).join("")) + `</div>`;
       break;
     }
     case "seleccion":
@@ -3699,20 +3700,21 @@ async function crearPDF(partes){
     return h * kL;
   }
   function seccionPDF(s, ni, si, nivel){
-    const sim = esSimce(f), o = inicioNum(f, d.niveles[ni], si), num = (i)=>({text:`${o+i+1}. `, bold:true});
+    const sim = esSimce(f), o = inicioNum(f, d.niveles[ni], si), num = (i)=> esReal(f) ? {text:[{text:`\u00a0${o+i+1}\u00a0`, bold:true, color:"#fff", background:NAR}, "  "]} : ({text:`${o+i+1}. `, bold:true});
     const cabSec = {text:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, color:AZUL, fontSize:12}, s.puntaje ? {text:`   (${s.puntaje} ${+s.puntaje === 1 ? "pt" : "pts"})`, fontSize:9, color:"#555"} : ""], margin:[0,10,0,3]};
     const real = esReal(f), inicio = real ? (s.tipo === "texto" ? [{text:leeReal(f, d.niveles[ni], si), bold:true, margin:[0,8,0,6]}].concat(soloFig(s) ? [] : [{text:s.titulo, bold:true, fontSize:12.5, alignment:"center", margin:[0,0,0,4]}]) : []) : [cabSec]; if(!real && s.consigna && s.tipo !== "dibujo") inicio.push({text:runsNeg(s.consigna), fontSize:10, color:"#333", margin:[0,0,0,4]});
     const items = []; // cada uno queda entero en su página
     switch(s.tipo){
       case "texto":
         if(s.fig && figSVG(s.fig)) items.push(Object.assign(figPDF(s.fig, 515, [0,2,0,6]), {alignment:"center"})); if(soloFig(s)) break;
-        items.push({table:{widths:["*"], body:[[{stack: s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>({text:x, alignment:"justify", margin:[0,0,0,5]}))}]]},
-          layout:{hLineWidth:()=>0.7, vLineWidth:()=>0.7, hLineColor:()=>"#c9d6de", vLineColor:()=>"#c9d6de", fillColor:()=>"#fbfdfe", paddingLeft:()=>9, paddingRight:()=>9, paddingTop:()=>7, paddingBottom:()=>3}, margin:[0,0,0,4]});
+        items.push({table:{widths:["*"], body:[[{stack: real ? lineasReal(s.contenido).map(x=> x.sub ? {text:x.t, bold:true, color:NAR, margin:[0,4,0,3]} : {text:x.t, alignment:"justify", margin:[0,0,0,5]}) : s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>({text:x, alignment:"justify", margin:[0,0,0,5]}))}]]},
+          layout:{hLineWidth:()=>0.7, vLineWidth:()=>0.7, hLineColor:()=> real ? NAR : "#c9d6de", vLineColor:()=> real ? NAR : "#c9d6de", fillColor:()=> real ? null : "#fbfdfe", paddingLeft:()=>9, paddingRight:()=>9, paddingTop:()=>7, paddingBottom:()=>3}, margin:[0,0,0,real ? 9 : 4]});
         break;
       case "seleccion": s.items.forEach((it, i)=>{
         /* Una alternativa por línea en todas las pruebas; si ocupa dos líneas, la segunda parte bajo el texto y no bajo la letra */
         const ops = it.opciones.map((op,k)=>({columns:[{width:sim ? 20 : 16, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, {width:"*", text:op}], columnGap:0, margin:real ? [0, .8, 0, .8] : [0, sim ? 2 : 1, 0, sim ? 2 : 1]})), filas = ops.map(o=> [o]);
         if(it.figOps){ const F = it.figOps.map((x, k)=>({columns:[{width:20, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, Object.assign({}, figPDF(x, 215, [0,1,0,5]))]}));
+          if(it.figOps[0].dib === "recta"){ items.push({stack:[{text:[num(i), it.pregunta]}, {stack:it.figOps.map((x, k)=>({columns:[{width:20, text:sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true, margin:[0,12,0,0]}, Object.assign({}, figPDF(x, 330, [0,1,0,2]))]})), margin:[16,3,0,0]}], unbreakable:true, margin:[0,0,0,9]}); return; }
           items.push({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", {table:{widths:["*","*"], body:[[F[0], F[1] || ""]].concat(F.length > 2 ? [[F[2], F[3] || ""]] : [])}, layout:sinBordes, margin:[16,3,0,0]}], unbreakable:true, margin:[0,0,0,9]}); return; }
         if(figLado(it)){ const g = figPDF(it.fig, 132, [0,0,0,0]), alto = g.width * figSVG(it.fig).h / figSVG(it.fig).w; items.push({stack:[{text:[num(i), it.pregunta]}, {columns:[Object.assign(g, {width:g.width}), {width:"*", table:{widths:["*"], body:filas}, layout:sinBordes, margin:[14, Math.max(0, (alto - filas.length * 17) / 2), 0, 0]}], columnGap:4, margin:[16,5,0,0]}], margin:[0,0,0,9]}); return; }
         items.push({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", {table:{widths:["*"], body:filas}, layout:sinBordes, margin:[16,2,0,0]}], margin:[0,0,0,7]});
@@ -3770,7 +3772,7 @@ async function crearPDF(partes){
     if(esReal(f)){
       const por = [cab(0), {text:"Ensayo tipo SIMCE", fontSize:15, bold:true, color:AZUL, alignment:"center", margin:[0,46,0,0]}, {text:nomReal(f), fontSize:32, bold:true, color:AZUL, alignment:"center", margin:[0,10,0,0]}, {text:f.cfg.curso, fontSize:18, alignment:"center", margin:[0,0,0,26]},
         {table:{widths:["*"], body:[[{stack:[{text:"Instrucciones", bold:true, fontSize:13, margin:[0,0,0,6]}, {ol:instrReal(f, nv).map(x=> ({text:x, margin:[0,0,0,7]})), fontSize:12}]}]]}, layout:{hLineWidth:()=>1, vLineWidth:()=>1, hLineColor:()=>"#555", vLineColor:()=>"#555", paddingLeft:()=>16, paddingRight:()=>16, paddingTop:()=>12, paddingBottom:()=>8}}];
-      const cuerpo = []; nv.secciones.forEach((s, si)=> seccionPDF(s, ni, si, nv.nivel).forEach((x, k)=> cuerpo.push(s.tipo === "texto" && si && !k ? Object.assign(x, {pageBreak:"before"}) : x)));
+      const cuerpo = []; nv.secciones.forEach((s, si)=> seccionPDF(s, ni, si, nv.nivel).forEach(x=> cuerpo.push(x)));
       const hr = conHojaResp(f, nv) ? hojaRespPDF(nv, meta).map((x, k)=> k ? x : Object.assign(x, {pageBreak:"before"})) : [], cu = kL === 1 ? cuerpo : cuerpo.map(agrandar).map(x=> Object.assign({fontSize:Math.round(11 * kL * 10) / 10}, x)); if(cu.length) cu[0].pageBreak = "before"; return por.concat(hr, cu); }
     const out = [cab(meta.pt.length), titulo(d.titulo), campos(esPrueba, total)];
     const oat = oaTextos(f);
@@ -3916,22 +3918,22 @@ async function crearWord(partes){
   /* Las figuras van como imagen nítida */
   const FWM = new Map(); for(const nv_ of d.niveles) for(const s_ of nv_.secciones) for(const it_ of (s_.fig ? [s_] : []).concat(s_.items||[])) for(const x_ of figsDe(it_)){ const j_ = JSON.stringify(x_), g_ = figSVG(x_); if(g_ && !FWM.has(j_)) FWM.set(j_, {data: await svgPNG(g_.svg, g_.w, g_.h, SIMAT.fotosDe(x_).length ? 2 : 3), w:g_.w, h:g_.h}); }
   const FW = (x, k=1)=>{ const m = x && FWM.get(JSON.stringify(x)); if(!m) return null; const z = Math.min(k, 560/m.w); return new D.ImageRun({data:m.data, transformation:{width:Math.round(m.w*z), height:Math.round(m.h*z)}}); };
-  function cuerpoWord(nv, ni, out){ const sim = esSimce(f);
+  function cuerpoWord(nv, ni, out){ const sim = esSimce(f); const NW = (n)=> esReal(f) ? [T(`\u00a0${n}\u00a0`, {bold:true, color:"FFFFFF", shading:{type:D.ShadingType.CLEAR, color:"auto", fill:NAR.slice(1).toUpperCase()}}), T("  ")] : [T(`${n}. `, {bold:true})];
     nv.secciones.forEach((s, si)=>{
       const o = inicioNum(f, nv, si);
-      if(esReal(f)){ if(s.tipo === "texto"){ out.push(P(T(leeReal(f, nv, si), {bold:true}), {spacing:{before:120, after:120}, keepNext:true, pageBreakBefore:si > 0})); if(!soloFig(s)) out.push(P(T(s.titulo, {bold:true, size:25}), {alignment:D.AlignmentType.CENTER, spacing:{after:100}, keepNext:true})); } }
+      if(esReal(f)){ if(s.tipo === "texto"){ out.push(P(T(leeReal(f, nv, si), {bold:true}), {spacing:{before:120, after:120}, keepNext:true})); if(!soloFig(s)) out.push(P(T(s.titulo, {bold:true, size:25}), {alignment:D.AlignmentType.CENTER, spacing:{after:100}, keepNext:true})); } }
       else out.push(P([T(`${ROM[si]||si+1}. ${tituloSec(s)}`, {bold:true, color:AZUL, size:23}), T(s.puntaje ? `   (${s.puntaje} ${+s.puntaje === 1 ? "pt" : "pts"})` : "", {size:20, color:"555555"})], {spacing:{before:240, after:80}, keepNext:true}));
       if(s.consigna && !esReal(f)) out.push(P(runsNeg(s.consigna).map(r=> typeof r === "string" ? T(r, {size:21, color:"333333"}) : T(r.text, {size:21, color:"333333", bold:true})), {keepNext:true}));
       switch(s.tipo){
-        case "texto": if(FW(s.fig)) out.push(P([FW(s.fig, Math.min(1.1, 820 / figSVG(s.fig).h))], {alignment:D.AlignmentType.CENTER, spacing:{after:140}})); if(soloFig(s)) break; s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).forEach(x=> out.push(P(T(x), {alignment:D.AlignmentType.JUSTIFIED, keepLines:false, spacing:{after:120}}))); break;
-        case "seleccion": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); if(it.figOps){ it.figOps.forEach((x,k)=> out.push(P([T(sim ? `${LETM[k]}.   ` : `${LET[k]}) `, {bold:true}), FW(x, .85)], {indent:{left:500}, spacing:{after:60}, keepNext: k < it.figOps.length-1}))); out.push(P(T(""), {spacing:{after:40}})); return; } it.opciones.forEach((op,k)=> out.push(P([T(sim ? `${LETM[k]}.` : `${LET[k]})`, {bold:true}), new D.TextRun({children:[new D.Tab()]}), T(op)], {indent:{left:880, hanging:380}, tabStops:[{type:D.TabStopType.LEFT, position:880}], spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
-        case "vf": s.items.forEach((it,i)=> out.push(sim ? P([T(`${o+i+1}. `, {bold:true}), T(it.afirmacion), T("  (V o F en tu hoja de respuestas)", {size:17, color:"666666"})]) : P([T("____  ", {bold:true}), T(`${i+1}. `, {bold:true}), T(it.afirmacion)]))); break;
+        case "texto": if(FW(s.fig)) out.push(P([FW(s.fig, Math.min(1.1, 820 / figSVG(s.fig).h))], {alignment:D.AlignmentType.CENTER, spacing:{after:140}})); if(soloFig(s)) break; if(esReal(f)){ const bo = {style:D.BorderStyle.SINGLE, size:8, color:NAR.slice(1).toUpperCase(), space:7}; lineasReal(s.contenido).forEach(x=> out.push(P(T(x.t, x.sub ? {bold:true, color:bo.color} : {}), {alignment:x.sub ? D.AlignmentType.LEFT : D.AlignmentType.JUSTIFIED, keepNext:true, keepLines:true, border:{top:bo, bottom:bo, left:bo, right:bo}, indent:{left:160, right:160}, spacing:{after:100}}))); out.push(P(T(""), {spacing:{after:60}})); break; } s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).forEach(x=> out.push(P(T(x), {alignment:D.AlignmentType.JUSTIFIED, keepLines:false, spacing:{after:120}}))); break;
+        case "seleccion": s.items.forEach((it,i)=>{ out.push(P([...NW(o+i+1), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); if(it.figOps){ it.figOps.forEach((x,k)=> out.push(P([T(sim ? `${LETM[k]}.   ` : `${LET[k]}) `, {bold:true}), FW(x, .85)], {indent:{left:500}, spacing:{after:60}, keepNext: k < it.figOps.length-1}))); out.push(P(T(""), {spacing:{after:40}})); return; } it.opciones.forEach((op,k)=> out.push(P([T(sim ? `${LETM[k]}.` : `${LET[k]})`, {bold:true}), new D.TextRun({children:[new D.Tab()]}), T(op)], {indent:{left:880, hanging:380}, tabStops:[{type:D.TabStopType.LEFT, position:880}], spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
+        case "vf": s.items.forEach((it,i)=> out.push(sim ? P([...NW(o+i+1), T(it.afirmacion), T("  (V o F en tu hoja de respuestas)", {size:17, color:"666666"})]) : P([T("____  ", {bold:true}), T(`${i+1}. `, {bold:true}), T(it.afirmacion)]))); break;
         case "completar":
           if(s.banco.length) out.push(P([T("Palabras: ", {bold:true, color:"1F7FB0"}), T(s.banco.join("     "))], {border:{top:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, bottom:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, left:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, right:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}}, spacing:{after:160}}));
-          s.items.forEach((it,i)=> out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.texto.replace(/_{2,}/g, "______________"))], {spacing:{after:120}}))); break;
+          s.items.forEach((it,i)=> out.push(P([...NW(o+i+1), T(it.texto.replace(/_{2,}/g, "______________"))], {spacing:{after:120}}))); break;
         case "unir": { const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si)); out.push(tablaSimple(s.pares.map((pr,i)=> [`${i+1}. ${pr.a}`, `(____) ${s.pares[orden[i]].b}`]), false)); break; }
         case "ordenar": { const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si)); orden.forEach(j=> out.push(P([T("(____)  ", {bold:true}), T(s.items[j])]))); break; }
-        case "abierta": s.items.forEach((it,i)=>{ out.push(P([T(`${o+i+1}. `, {bold:true}), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); if(it.crits) out.push(P(T(notaCrit(it, f), {size:19, color:"444444"}), {keepNext:true})); if(it.caja){ out.push(new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows:[new D.TableRow({cantSplit:true, height:{value:2300, rule:D.HeightRule.EXACT}, children:[new D.TableCell({borders:bordes, children:[P(T(""))]})]})]})); out.push(P(T("Respuesta: ______________________________________________", {bold:true}), {spacing:{before:120, after:120}})); } else lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
+        case "abierta": s.items.forEach((it,i)=>{ out.push(P([...NW(o+i+1), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); if(it.crits) out.push(P(T(notaCrit(it, f), {size:19, color:"444444"}), {keepNext:true})); if(it.caja){ out.push(new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows:[new D.TableRow({cantSplit:true, height:{value:2300, rule:D.HeightRule.EXACT}, children:[new D.TableCell({borders:bordes, children:[P(T(""))]})]})]})); out.push(P(T("Respuesta: ______________________________________________", {bold:true}), {spacing:{before:120, after:120}})); } else lineas(it.lineas).forEach(x=>out.push(x)); out.push(P(T(""))); }); break;
         case "sopa": {
           const sp = generarSopa(s.palabras, nv.nivel, semillaDe(ni, si)); const lado = Math.min(520, Math.floor(ANCHO*0.7 / sp.g.length));
           out.push(new D.Table({width:{size:lado*sp.g.length, type:D.WidthType.DXA}, columnWidths:Array(sp.g.length).fill(lado), layout:D.TableLayoutType.FIXED, rows: sp.g.map(r=> new D.TableRow({cantSplit:true, height:{value:lado, rule:D.HeightRule.EXACT}, children: r.map(c=> new D.TableCell({borders:{top:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},bottom:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},left:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"},right:{style:D.BorderStyle.SINGLE,size:2,color:"BBBBBB"}},
@@ -9891,31 +9893,31 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.76.0"></script>
-<script src="clases.js?v=3.76.0"></script>
-<script src="escenas.js?v=3.76.0"></script>
-<script src="pauta.js?v=3.76.0"></script>
-<script src="fotos.js?v=3.76.0"></script>
-<script src="lecturas.js?v=3.76.0"></script>
-<script src="actos.js?v=3.76.0"></script>
-<script src="aula.js?v=3.76.0"></script>
-<script src="ejemplos.js?v=3.76.0"></script>
-<script src="mantener.js?v=3.76.0"></script>
-<script src="accesible.js?v=3.76.0"></script>
-<script src="arreglos.js?v=3.76.0"></script>
-<script src="comprobar.js?v=3.76.0"></script>
-<script src="diagnostico.js?v=3.76.0"></script>
-<script src="analisis.js?v=3.76.0"></script>
-<script src="redaccion.js?v=3.76.0"></script>
-<script src="criterios.js?v=3.76.0"></script>
-<script src="sinimagen.js?v=3.76.0"></script>
-<script src="banco.js?v=3.76.0"></script>
-<script src="variedad.js?v=3.76.0"></script>
-<script src="anual.js?v=3.76.0"></script>
-<script src="tarjetas.js?v=3.76.0"></script>
-<script src="registro.js?v=3.76.0"></script>
-<script src="formativa.js?v=3.76.0"></script>
-<script src="ayuda.js?v=3.76.0"></script>
-<script src="informe.js?v=3.76.0"></script>
+<script src="laminas.js?v=3.77.0"></script>
+<script src="clases.js?v=3.77.0"></script>
+<script src="escenas.js?v=3.77.0"></script>
+<script src="pauta.js?v=3.77.0"></script>
+<script src="fotos.js?v=3.77.0"></script>
+<script src="lecturas.js?v=3.77.0"></script>
+<script src="actos.js?v=3.77.0"></script>
+<script src="aula.js?v=3.77.0"></script>
+<script src="ejemplos.js?v=3.77.0"></script>
+<script src="mantener.js?v=3.77.0"></script>
+<script src="accesible.js?v=3.77.0"></script>
+<script src="arreglos.js?v=3.77.0"></script>
+<script src="comprobar.js?v=3.77.0"></script>
+<script src="diagnostico.js?v=3.77.0"></script>
+<script src="analisis.js?v=3.77.0"></script>
+<script src="redaccion.js?v=3.77.0"></script>
+<script src="criterios.js?v=3.77.0"></script>
+<script src="sinimagen.js?v=3.77.0"></script>
+<script src="banco.js?v=3.77.0"></script>
+<script src="variedad.js?v=3.77.0"></script>
+<script src="anual.js?v=3.77.0"></script>
+<script src="tarjetas.js?v=3.77.0"></script>
+<script src="registro.js?v=3.77.0"></script>
+<script src="formativa.js?v=3.77.0"></script>
+<script src="ayuda.js?v=3.77.0"></script>
+<script src="informe.js?v=3.77.0"></script>
 </body>
 </html>

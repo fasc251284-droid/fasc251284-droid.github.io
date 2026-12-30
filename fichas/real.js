@@ -1,6 +1,6 @@
 /* Ensayo SIMCE con la misma forma de la prueba real.
    Fuentes: Agencia de Calidad de la Educación. Características generales Simce 2026 (hoja de respuestas, tipos de pregunta),
-   Manual de aplicación 2026 (tiempos, marca con X), Informes técnicos 2024 y 2025 (ejes, habilidades de Lectura, textos) y Ejemplos de preguntas 2016, 2017 y 2018 (moldes).
+   Manual de aplicación 2026 (tiempos, marca con X), Informes técnicos 2024 y 2025 (ejes, habilidades de Lectura, textos) y Ejemplos de preguntas 2016, 2017, 2018 y 2025 (moldes; los de 2025 salen en el sitio de resultados de cada colegio).
    Los informes 2024 y 2025 ya no publican porcentajes por habilidad en Matemática: se usa el último publicado, de 2018. */
 "use strict";
 const esReal = (f)=> !!(f && f.cfg && f.cfg.real && f.cfg.plantilla === "ensayo");
@@ -13,32 +13,37 @@ const totReal = (cfg)=> cantN(cfg.cant) || ({pocas:12, muchas:24})[cfg.cant] || 
 const HAB_REAL = {"Lenguaje y Comunicación":{4:[26,68,6], 6:[24,68,8], 8:[7,66,27]}, "Matemática":{4:[35,48,17], 6:[35,48,17], 8:[35,48,17]}};
 function reparte100(P, n){ const T = P.reduce((a, b)=> a + b, 0), X = P.map(p=> n * p / T), R = X.map(Math.floor); let f = n - R.reduce((a, b)=> a + b, 0); X.map((x, i)=> [x - R[i], i]).sort((a, b)=> b[0] - a[0]).forEach(([, i])=>{ if(f > 0){ R[i]++; f--; } }); return R; }
 
-/* ---------- Lectura: se pide por partes, cada una con un texto literario y uno no literario ---------- */
-const PARES_REAL = [["una leyenda original ambientada en un pueblo o en la naturaleza, con personajes, un problema y una consecuencia", "un texto instructivo (receta, truco, experimento o manualidad) con materiales, pasos numerados y consejos"], ["un cuento con diálogos en que un personaje cambia de opinión o descubre algo", "un reportaje o noticia con titular, bajada y varios párrafos sobre un hecho o proyecto"], ["un poema original de 3 o 4 estrofas o una escena teatral breve", "un texto informativo discontinuo sobre un animal, lugar u objeto, con secciones tituladas, datos y una lista o tabla escrita en líneas"]];
+/* ---------- Lectura: se pide por partes, con tres textos cada una y cuatro preguntas por texto, como en los ejemplos de 2025 ---------- */
+const TX_REAL = {ley:"(literario) una leyenda original ambientada en un pueblo o en la naturaleza, con personajes, un problema y una consecuencia", cue:"(literario) un cuento con diálogos en que un personaje cambia de opinión o descubre algo", poe:"(literario) un poema original de 3 o 4 estrofas", fab:"(literario) una escena teatral breve o una fábula original",
+  web:"(no literario) un artículo informativo con la forma de una página web o revista: después del título, una bajada de una oración; luego 2 o 3 apartados, cada uno con su subtítulo", ins:"(no literario) un texto instructivo (receta, truco, experimento o manualidad) con materiales, pasos numerados y consejos", not:"(no literario) una noticia o reportaje: bajada de una oración y varios párrafos sobre un hecho o proyecto ficticio", inf:"(no literario) un texto informativo sobre un animal, lugar u objeto, con apartados con subtítulo y una lista de datos", opi:"(no literario) una columna de opinión: el autor defiende una postura sobre un tema cotidiano, con argumentos y algo de ironía o una comparación, sin decir su intención de forma directa"};
+const PARTES_REAL = (curso)=> nivReal(curso) === 8 ? [["cue","opi","inf"], ["web","ley","not"], ["poe","opi","fab"]] : [["ley","web","ins"], ["not","cue","inf"], ["poe","web","fab"]];
 const partesReal = (cfg)=>{ const n = totReal(cfg), k = Math.max(1, Math.min(3, Math.round(n / 12.6))); return reparte100(Array(k).fill(1), n); };
-const largoReal = (curso)=> ({4:"entre 280 y 400 palabras", 6:"entre 350 y 550 palabras", 8:"entre 400 y 600 palabras"})[nivReal(curso)];
+/* cuántas preguntas lleva cada texto de una parte de n preguntas */
+const porTexto = (n)=>{ const t = Math.max(1, Math.min(3, Math.round(n / 4))); return reparte100(Array(t).fill(1), n); };
+const largoReal = (curso)=> ({4:"entre 220 y 350 palabras", 6:"entre 260 y 400 palabras", 8:"entre 300 y 450 palabras"})[nivReal(curso)];
 function reglaReal(cfg){ const k = cfg.parteReal; if(k == null) return `
 FORMATO SIMCE (muy importante): la prueba tiene la misma forma que el SIMCE real y se responde en una hoja de respuestas aparte.
 - Solo "seleccion" con 4 alternativas y una sola correcta${/Matem/.test(cfg.asig) ? "" : ", y como máximo 2 preguntas \"abierta\""}. No uses "vf", "completar", "unir" ni "ordenar".
 - Preguntas directas, contextualizadas en situaciones, textos o imágenes; alternativas plausibles, de largo parecido, sin "todas las anteriores" ni "ninguna de las anteriores".${cfg.asig === "Matemática" ? `
-- MOLDES de los ejemplos oficiales, con números y situaciones propias: cálculo directo («¿Cuál es el resultado de…?»); problema de dos o tres pasos con dinero, distancias o cantidades; ecuación; equivalencia entre fracción, decimal y porcentaje; dato leído de una tabla o gráfico, a veces con 4 afirmaciones completas; medida o ángulo en un dibujo; figura que cumple una condición.
+- MOLDES de los ejemplos oficiales (los últimos, de 2025), con números y situaciones propias: cálculo directo («¿Cuál es el resultado de…?»); problema de dos o tres pasos con dinero, distancias o cantidades; ecuación; equivalencia entre fracción, decimal y porcentaje; ${nivReal(cfg.curso) === 8 ? "inecuación que representa una situación; promedio de los datos de una tabla" : "decimal ubicado en una recta numérica que no avanza de 1 en 1; patrón de una secuencia"}; dato leído de una tabla o gráfico, a veces con 4 afirmaciones completas; medida o ángulo en un dibujo; figura que cumple una condición.
 - Cada alternativa incorrecta es el resultado de un error real: no reagrupar, sumar los denominadores, olvidar un paso, usar la operación contraria o leer otra fila de la tabla. Escríbelo en "errores".` : ""}
 `;
-  const n = partesReal(cfg)[k], ab = k < 2 ? 1 : 0, H = reparte100(HAB_REAL["Lenguaje y Comunicación"][nivReal(cfg.curso)], n), a = Math.ceil(n / 2), P = PARES_REAL[k];
+  const n = partesReal(cfg)[k], ab = k < 2 ? 1 : 0, H = reparte100(HAB_REAL["Lenguaje y Comunicación"][nivReal(cfg.curso)], n), Q = porTexto(n), P = PARTES_REAL(cfg.curso)[k];
   return `
 PRUEBA DE LECTURA CON LA FORMA DEL SIMCE REAL (manda sobre cualquier otra indicación de cantidad, estructura o tipo de pregunta):
-- Estas son las preguntas de una parte de la prueba. Escribe exactamente 2 textos y ${n} preguntas, en este orden: texto 1, sus ${a} preguntas, texto 2, sus ${n - a} preguntas.
-- Texto 1 (literario): ${P[0]}. Texto 2 (no literario): ${P[1]}. Temas distintos entre sí y poco habituales en pruebas escolares. Originales: no copies ni adaptes obras existentes.
-- Cada texto va en una sección "texto" con título propio y ${largoReal(cfg.curso)} (el poema y el instructivo pueden ser más cortos). Después va una sección "seleccion" con sus preguntas.
+- Estas son las preguntas de una parte de la prueba. Escribe exactamente ${Q.length} ${Q.length === 1 ? "texto" : "textos"} y ${n} preguntas, en este orden: ${Q.map((q, i)=> `texto ${i + 1}, sus ${q} preguntas`).join("; ")}.
+${Q.map((q, i)=> `- Texto ${i + 1} ${TX_REAL[P[i]]}.`).join("\n")}
+- Temas distintos entre sí y poco habituales en pruebas escolares. Originales: no copies ni adaptes obras existentes, ni inventes citas de personas reales.
+- Cada texto va en una sección "texto" con título propio y ${largoReal(cfg.curso)} (el poema y el instructivo pueden ser más cortos). Un subtítulo va solo en su línea, corto y sin punto final. Después de cada texto va una sección "seleccion" con sus preguntas.
 - Todas las preguntas se responden con el texto. Ninguna es de gramática, ortografía ni definiciones sueltas; el vocabulario se pregunta por su significado en el texto.
 - Habilidades: ${H[0]} de «Localizar», ${H[1]} de «Interpretar y relacionar» y ${H[2]} de «Reflexionar».
-- MOLDES de los ejemplos oficiales de la Agencia de Calidad. Usa estos moldes, nunca sus textos ni sus preguntas, y no repitas un molde más de 2 veces por texto:
-  Localizar: qué hace, dice u ocupa alguien en un momento preciso; cuál elemento cumple una función; quién entrega o hace algo. Alternativas: 4 nombres o frases cortas que aparecen en el mismo texto, pero en otra parte.
-  Interpretar y relacionar: «¿Por qué…?» con alternativas «Porque…»; «¿Para qué…?» con alternativas «Para + verbo»; cuándo un personaje se da cuenta de algo, uniendo dos partes; cómo era o qué sintió un personaje al comienzo, con 4 adjetivos; qué significa una frase del texto; qué consecuencia tuvo un hecho; a qué paso corresponde una situación.
-  Reflexionar: qué parte del texto se podría quitar sin que deje de servir; para qué se incluye una sección, un dato o un recurso; qué información entrega una tabla o sección.
+- MOLDES de los ejemplos oficiales de la Agencia de Calidad. Usa estos moldes, nunca sus textos ni sus preguntas, y no repitas un molde dentro del mismo texto:
+  Localizar: «¿Desde qué edad…?» o «¿Cuántos…?», con 4 datos que están en el texto o se parecen; «Hace años, ¿qué se pensaba sobre…?» con alternativas «Que…»; qué hace, dice u ocupa alguien en un momento preciso; cuál elemento cumple una función; quién entrega o hace algo. Alternativas: 4 nombres o frases cortas que aparecen en el mismo texto, pero en otra parte.
+  Interpretar y relacionar: «Según [quien habla en el texto], ¿por qué…?» con alternativas «Porque…»; «¿De qué trata este texto?» con alternativas «De…», donde las incorrectas son ideas de un solo apartado;${nivReal(cfg.curso) === 8 ? " «¿Qué opinión tiene el autor respecto de…?»; «Según el autor, ¿qué hace que…?», con la causa dicha de forma indirecta;" : ""} «¿Para qué…?» con alternativas «Para + verbo»; cuándo un personaje se da cuenta de algo, uniendo dos partes; cómo era o qué sintió un personaje al comienzo, con 4 adjetivos; qué significa una frase del texto; qué consecuencia tuvo un hecho; a qué paso corresponde una situación.
+  Reflexionar: ${nivReal(cfg.curso) === 8 ? "«¿Para qué escribe el autor este texto?», donde una incorrecta es el propósito de un solo fragmento; «¿Cómo trata el tema el autor?» con 4 maneras de tratarlo (con humor, con datos…); " : ""}qué parte del texto se podría quitar sin que deje de servir; para qué se incluye una sección, un dato o un recurso; qué información entrega una tabla o sección.
 - Distractores, según los comentarios oficiales: un dato verdadero del texto que responde a otra pregunta, algo que hizo otro personaje o en otro momento, una consecuencia en vez de la causa, o algo que se cree por experiencia y el texto no dice. Nunca absurdos.
 - Enunciado de una sola oración, sin negaciones. 4 alternativas del mismo tipo gramatical y largo parecido, una sola correcta. Sin "todas" ni "ninguna de las anteriores".${ab ? `
-- Una de las ${n - a} preguntas del texto 2 es de desarrollo: ponla sola en una sección "abierta" al final, con "lineas":5. Usa uno de estos moldes: qué pasaría si se cambia un paso o un hecho del texto, o si le parece bien lo que hizo alguien y por qué. Termina en «Explica tu respuesta a partir de lo leído.» Lleva "respuesta" y "pauta3".` : `
+- Una de las ${Q[Q.length - 1]} preguntas del último texto es de desarrollo: ponla sola en una sección "abierta" al final, con "lineas":5. Usa uno de estos moldes: qué pasaría si se cambia un paso o un hecho del texto, o si le parece bien lo que hizo alguien y por qué. Termina en «Explica tu respuesta a partir de lo leído.» Lleva "respuesta" y "pauta3".` : `
 - No incluyas preguntas de desarrollo en esta parte.`}
 - "titulo" del JSON: "Ensayo SIMCE de Lectura".
 `; }
@@ -52,7 +57,7 @@ const NUM_OK = /^[–-]?\$?\s?\d[\d.,]*(\s?(cm|m|km|mm|kg|g|l|ml|cm²|m²|cm³|�
 const abribleR = (it)=> !it.figOps && it.hab !== "Conocimiento" && !/transportador|reloj|\bregla\b|Cada punto/.test(it.pregunta) && it.correcta >= 0 && NUM_OK.test(String(it.opciones[it.correcta]).trim()) && /¿(cuánt|Cuánt|Qué número pensó|Cuál es (el|la) (nuevo precio|resultado|valor|perímetro|área|volumen|total|suma|diferencia|promedio|media))/.test(it.pregunta) && !/siguientes|aproxim|cercan|alternativa|expresión|podría/i.test(it.pregunta);
 function aAbierta(it){ const r = String(it.opciones[it.correcta]).trim(); return {pregunta:it.pregunta.trim() + " Escribe tu desarrollo y tu respuesta.", fig:it.fig, lineas:6, caja:true, respuesta:r, hab:it.hab, oa:it.oa, ind:it.ind, pauta3:`Logrado: llega a ${r} y muestra un procedimiento correcto. / Medianamente logrado: usa un procedimiento adecuado con un error de cálculo, o da la respuesta correcta sin desarrollo. / Por lograr: el procedimiento no responde a la pregunta o no contesta.`}; }
 /* Deja una pregunta con tres alternativas: quita una incorrecta y conserva la correcta */
-function aTres(it, r){ const k = r.d(it.opciones.map((_, i)=> i).filter(i=> i !== it.correcta)); it.opciones.splice(k, 1); if(Array.isArray(it.errores)) it.errores.splice(k, 1); if(it.correcta > k) it.correcta--; }
+function aTres(it, r){ const k = r.d(it.opciones.map((_, i)=> i).filter(i=> i !== it.correcta)); it.opciones.splice(k, 1); if(it.figOps){ it.figOps.splice(k, 1); it.opciones = it.figOps.map((_, i)=> "Figura " + "ABC"[i]); } if(Array.isArray(it.errores)) it.errores.splice(k, 1); if(it.correcta > k) it.correcta--; }
 function ponerReal(f){ if(!esReal(f)) return f; const cfg = f.cfg, d = f.data; if(cfg.mant){ return f; }
   d.niveles.forEach((nv, q)=>{ const r = SIMAT.azar(f.id + "|" + q);
     if(!nv.secciones.some(s=> s.tipo === "texto")){ /* sin rótulos de eje: las preguntas van mezcladas y seguidas */
@@ -64,7 +69,8 @@ function ponerReal(f){ if(!esReal(f)) return f; const cfg = f.cfg, d = f.data; i
       let z = 0; A.forEach((a, i)=>{ z += corte[i]; [z - 1, z].forEach(p=>{ if(!a.gen_ || !X[p] || X[p].gen !== a.gen_) return; const j = X.findIndex((y, m)=> Math.abs(m - p) > 2 && y.gen !== a.gen_ && [m - 1, m + 1].every(h=> !X[h] || X[h].gen !== a.gen_) && [p - 1, p + 1].every(h=> !X[h] || X[h].gen !== y.gen)); if(j >= 0) [X[p], X[j]] = [X[j], X[p]]; }); }); ab.forEach(a=> delete a.gen_);
       let k = 0; corte.forEach((c, i)=>{ if(c) S.push({tipo:"seleccion", titulo:"Selección múltiple", consigna:"", items:X.slice(k, k + c)}); k += c; if(A[i]) S.push({tipo:"abierta", titulo:"Desarrollo", consigna:"", items:[A[i]]}); }); nv.secciones = S; }
     nv.secciones.forEach(s=>{ if(s.tipo === "seleccion") s.puntaje = s.items.length; else if(s.tipo === "abierta") s.puntaje = s.items.length * 2; });
-    const T = r.m(nv.secciones.filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(it=> !it.figOps && it.opciones.length === 4 && it.correcta >= 0 && !/\b[A-D]\)|alternativa [A-D]\b/.test(it.opciones.join(" ") + it.pregunta))); T.slice(0, preguntasNum(f, nv).length < 20 ? 1 : cfg.asig === "Lenguaje y Comunicación" ? 5 : 2).forEach(it=> aTres(it, r)); });
+    const RT = nv.secciones.filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(it=> it.gen === "m_rectadec" && it.figOps && it.opciones.length === 4); RT.forEach(it=> aTres(it, r));
+    const T = r.m(nv.secciones.filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(it=> !it.figOps && it.opciones.length === 4 && it.correcta >= 0 && !/\b[A-D]\)|alternativa [A-D]\b/.test(it.opciones.join(" ") + it.pregunta))); T.slice(0, preguntasNum(f, nv).length < 20 ? 1 : cfg.asig === "Lenguaje y Comunicación" ? 5 : Math.max(1, 2 - RT.length)).forEach(it=> aTres(it, r)); });
   return f; }
 /* Evita dos ejercicios seguidos del mismo tipo */
 function separa(X){ for(let i = 1; i < X.length; i++){ if(!X[i].gen || X[i].gen !== X[i-1].gen) continue; const j = X.findIndex((y, k)=> k > i && y.gen !== X[i].gen); if(j > 0) [X[i], X[j]] = [X[j], X[i]]; } return X; }
@@ -77,6 +83,9 @@ function instrReal(f, nv){ const Q = preguntasNum(f, nv), ab = Q.filter(x=> x.ti
     "Marca con una X, en la Hoja de respuestas, la letra que elegiste. Usa lápiz grafito.", "Si te equivocas, borra completamente y marca de nuevo.",
     ab.length ? `${ab.length === 1 ? `La pregunta ${ab[0]} es` : `Las preguntas ${yLista(ab.map(String))} son`} de desarrollo. Escribe la respuesta en este cuadernillo, en el espacio que está debajo.` : "",
     "Puedes usar los espacios en blanco del cuadernillo para tus cálculos o anotaciones.", `Tienes un máximo de 90 minutos. Si terminas antes, revisa tus respuestas.`].filter(Boolean); }
+/* Un subtítulo es una línea corta sin punto, seguida de un párrafo largo. En un poema las líneas siguientes también son cortas */
+const lineasReal = (t)=>{ const L = String(t).split(/\n\s*\n|\n/).map(x=> x.trim()).filter(Boolean); return L.map((x, i)=> ({t:x, sub:x.length <= 70 && !/[.,;:!…»"]$/.test(x) && !/^[-–—•*\d]/.test(x) && !/^Por /.test(x) && (L[i + 1] || "").length >= 90})); };
+const NAR = "#c4540f";
 const INSTR_X = "Marca con una X la letra de tu respuesta, con lápiz grafito. Si te equivocas, borra completamente y marca de nuevo. No rayes ni dobles los cuadrados negros.";
 /* Forma de la hoja de respuestas: cuadros, veinte por columna y las preguntas de desarrollo en su lugar */
 const formaHoja = (f, nv)=>{ if(!esReal(f)) return undefined; const Q = preguntasNum(f, nv); return {nums:Q.filter(x=> x.tipo === "seleccion" || x.tipo === "vf").map(x=> x.num), tot:Q.length}; };
