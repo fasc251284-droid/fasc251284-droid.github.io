@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.61.0">
+<link rel="stylesheet" href="tema.css?v=3.62.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1557,14 +1557,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.61.0"></script>
-<script src="omr.js?v=3.61.0"></script>
-<script src="simcemat.js?v=3.61.0"></script>
-<script src="imagenes.js?v=3.61.0"></script>
-<script src="precisas.js?v=3.61.0"></script>
+<script src="caligrafia.js?v=3.62.0"></script>
+<script src="omr.js?v=3.62.0"></script>
+<script src="simcemat.js?v=3.62.0"></script>
+<script src="imagenes.js?v=3.62.0"></script>
+<script src="precisas.js?v=3.62.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.61.0";
+const VERSION_APP = "3.62.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3692,7 +3692,7 @@ async function crearPDF(partes){
         s.items.forEach((it, i)=> items.push({text:[num(i), blanco(it.texto)], margin:[0,0,0,8]})); break;
       case "unir": {
         const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si));
-        items.push({table:{widths:["*",28,"*"], body: s.pares.map((pr,i)=>[
+        items.push({_just:true, table:{widths:["*",28,"*"], body: s.pares.map((pr,i)=>[
           {text:[{text:`${i+1}. `, bold:true}, pr.a], border:[true,true,true,true]}, {text:"", border:[false,false,false,false]},
           {text:[{text:"(____)  ", bold:true}, s.pares[orden[i]].b], border:[true,true,true,true]}])},
           layout:{hLineWidth:()=>0.7, vLineWidth:()=>0.7, hLineColor:()=>"#999", vLineColor:()=>"#999", paddingLeft:()=>6, paddingRight:()=>6, paddingTop:()=>5, paddingBottom:()=>5}, margin:[0,0,0,4]});
@@ -3789,7 +3789,7 @@ async function crearPDF(partes){
         (()=>{ const cOA = q.some(x=>x.oa), cCog = q.some(x=>x.cog), cErr = q.some(x=>x.err);
           const w = [22, cErr ? 55 : 80].concat(cOA ? [34] : [], conHab ? [62] : [], cCog ? [44] : [], ["*"], cErr ? ["*"] : []);
           return {table:{headerRows:1, dontBreakRows:true, widths:w, body:[[th("N°"), th("Respuesta")].concat(cOA ? [th("OA")] : [], conHab ? [th("Habilidad")] : [], cCog ? [th("Nivel")] : [], [th("Indicador que evalúa")], cErr ? [th("Error que revela / pauta")] : [])].concat(q.map(x=>[String(x.num), String(x.resp)].concat(cOA ? [x.oa || "—"] : [], conHab ? [x.hab || "—"] : [], cCog ? [x.cog || "—"] : [], [x.ind || "—"], cErr ? [x.err || "—"] : [])))}, layout:bordeGris, fontSize: cErr ? 8 : 9}; })()]});
-      rubricasDe(f, nv).forEach(r=> out.push({unbreakable:true, stack:[{text:r.tit, bold:true, color:AZUL, margin:[0,10,0,4], headlineLevel:110}, {table:{headerRows:1, dontBreakRows:true, widths:[86, "*", "*", "*"], body:[r.cab.map(t=> ({text:t, bold:true, alignment:"center", fillColor:"#e4f0f8"}))].concat(r.filas.map(q=> q.map((t, k)=> k ? {text:t, alignment:"justify"} : {text:t, bold:true})))}, layout:bordeGris, fontSize:9}]}));
+      rubricasDe(f, nv).forEach(r=> out.push({unbreakable:true, stack:[{text:r.tit, bold:true, color:AZUL, margin:[0,10,0,4], headlineLevel:110}, {_just:true, table:{headerRows:1, dontBreakRows:true, widths:[86, "*", "*", "*"], body:[r.cab.map(t=> ({text:t, bold:true, alignment:"center", fillColor:"#e4f0f8"}))].concat(r.filas.map(q=> q.map((t, k)=> k ? {text:t, alignment:"justify"} : {text:t, bold:true})))}, layout:bordeGris, fontSize:9}]}));
     });
     if(((d.ticket||{}).items||[]).length) out.push({stack:[{text:"Ticket de salida", bold:true, fontSize:13, color:AZUL, margin:[0,12,0,4]}].concat(d.ticket.items.map((it,k)=>({text:`${k+1}) ${it.resp || "Respuesta personal"}`, color:"#1e6b49", margin:[14,0,0,2]})))});
     if(formasDe(f).length) out.push({stack:[{text:TIT_FORMAS, bold:true, color:AZUL, margin:[0,10,0,4]}, {ul:formasDe(f).map(x=> ({text:sinEmoji(x), margin:[0,0,0,2]})), fontSize:10}], unbreakable:true});
@@ -4746,11 +4746,15 @@ function igualarCuadros(n){
 const textoCel = (c)=> c == null ? "" : typeof c !== "object" ? String(c) : Array.isArray(c) ? c.map(textoCel).join(" ") : ["text","stack","ul","ol","columns"].map(k=> c[k] != null ? textoCel(c[k]) : "").join(" ");
 const RE_DATO = [/^[\d\s.,%°ºª:()\/+\-–—×x✓✔✗✕●○•=]+$/, /^(?:OA\s?H?\s?[\da-z]{1,3}\b[\s,;y]*)+$/i, /^\d[\d.,]*\s?(?:de|a|\/|pts?\.?|ptos?\.?|puntos?|min\.?|h|hrs?|horas?|clases?|semanas?|años?)\.?\s?[\d.,]*\s?%?$/i, /^(?:[a-záéíóú]{3,9}\.?,?\s)?\d{1,2}[-\/ ](?:de )?[a-z\d]{1,10}(?:[-\/ ](?:de )?\d{2,4})?$/i, /^(?:sí|si|no|[a-h]|ml|pl|nl)$/i, /^(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?: (?:a|y) [a-z]+)?$/i, /^\d{1,2}\s?°(?: ?(?:básico|medio))?(?: [a-záéíóúñ. ]{1,20})?$/i];
 const esDato = (t)=> RE_DATO.some(r=> r.test(t));
+/* Todas las planillas en PDF van centradas. Quedan justificadas las columnas con párrafos largos o listas, y las rúbricas (_just) */
+const TOPE_CENTRO = 600;
+const conLista = (c)=> !!c && typeof c === "object" && (Array.isArray(c) ? c.some(conLista) : !!(c.ul || c.ol) || /(^|\n)\s*[•\-–]\s/.test(typeof c.text === "string" ? c.text : "") || ["stack","columns"].some(k=> c[k] && conLista(c[k])));
+function alCentro(c){ if(!c || typeof c !== "object") return; if(Array.isArray(c)){ c.forEach(alCentro); return; } if(c.table || c.canvas) return; if(!c.alignment || c.alignment === "left" || c.alignment === "justify") c.alignment = "center"; if(c.stack) alCentro(c.stack); }
 function centrarDatos(n){ if(!n || typeof n !== "object") return n; if(Array.isArray(n)){ n.forEach(centrarDatos); return n; }
   const T = n.table; if(T && Array.isArray(T.body) && T.body.length){ const B = T.body, N = Math.max(...B.map(f=> Array.isArray(f) ? f.length : 0)), L = n.layout, w = (k)=>{ try{ const f = L[k]; return f === undefined ? 1 : typeof f === "function" ? f(1, n) : f; }catch(e){ return 1; } }, borde = L === undefined || (typeof L === "object" ? w("hLineWidth") + w("vLineWidth") > 0 : L !== "noBorders");
     if(borde && N > 1 && !n._libre){ const texto = (c)=> textoCel(c).replace(/\s+/g, " ").trim(), negrita = (c)=> !!c && typeof c === "object" && (c.bold || (Array.isArray(c.text) && c.text.length && c.text.every(x=> x && x.bold))), cab = T.headerRows || (B.length > 1 && B[0].every(c=> c === "" || (c && c._span) || negrita(c)) && !B[1].every(negrita) ? 1 : 0), unida = (c)=> !!c && typeof c === "object" && (c.colSpan > 1 || c._span);
-      const pon = (i, j, a)=>{ let c = B[i][j]; if(c == null || (typeof c === "object" && (c._span || c.table || !Object.keys(c).length))) return; if(typeof c !== "object") c = B[i][j] = {text:String(c)}; else if(Array.isArray(c)) return; c._va = true; if(a && (!c.alignment || c.alignment === "left" || c.alignment === "justify")) c.alignment = "center"; };
-      for(let j=0; j<N; j++){ const D = B.slice(cab).map(f=> f[j]).filter(c=> c != null && !unida(c)).map(texto).filter(Boolean), dato = cab && D.length && (D.every(esDato) || (j > 0 && D.every(t=> t.length <= 14 && t.split(" ").length < 3))); B.forEach((f, i)=>{ if(j < f.length) pon(i, j, i < cab ? !unida(f[j]) || i === 0 : dato && !unida(f[j])); }); } }
+      const pon = (i, j, a)=>{ let c = B[i][j]; if(c == null || (typeof c === "object" && (c._span || c.table || !Object.keys(c).length))) return; if(typeof c !== "object") c = B[i][j] = {text:String(c)}; else if(Array.isArray(c)){ if(!a) return; c = B[i][j] = {stack:c}; } c._va = true; if(a) alCentro(c); };
+      for(let j=0; j<N; j++){ const D = B.slice(cab).map(f=> f[j]).filter(c=> c != null && !unida(c)), V = D.map(texto).filter(Boolean), corr = n._just ? !(cab && V.length && (V.every(esDato) || (j > 0 && V.every(t=> t.length <= 14 && t.split(" ").length < 3)))) : D.some(c=> textoCel(c).length > TOPE_CENTRO || conLista(c)); B.forEach((f, i)=>{ if(j < f.length) pon(i, j, i < cab ? !unida(f[j]) || i === 0 : unida(f[j]) ? !n._just && !conLista(f[j]) && textoCel(f[j]).length <= TOPE_CENTRO : !corr); }); } }
     B.forEach(f=> Array.isArray(f) && f.forEach(centrarDatos)); }
   ["stack","columns","content"].forEach(k=> n[k] && centrarDatos(n[k])); return n; }
 async function hacerPDF(def, nombre){
@@ -8699,7 +8703,7 @@ function cabIns(r){ // bloque Objetivo de evaluación / OA / Actitudes, justific
   const iv = indsIns(r); if(iv.length) filas.push([{text:"Indicadores evaluados", bold:true, color:"#0f3a52"}, iv.length > 1 ? {ul:iv.map(x=>({text:sinEmoji(x), alignment:"justify"}))} : {text:sinEmoji(iv[0]), alignment:"justify"}]);
   if((r.acts||[]).length) filas.push([{text:"Actitudes", bold:true, color:"#5b3fa0"}, {text:r.acts.map(a=> sinEmoji(a.t)).join(" "), alignment:"justify"}]);
   if(!filas.length) return "";
-  return {table:{widths:[92,"*"], body:filas}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(row,node,col)=> col === 0 ? "#f1f6fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:9, margin:[0,0,0,10]};
+  return {_just:true, table:{widths:[92,"*"], body:filas}, layout:{hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(row,node,col)=> col === 0 ? "#f1f6fa" : null, paddingTop:()=>4, paddingBottom:()=>4}, fontSize:9, margin:[0,0,0,10]};
 }
 /* Los instrumentos que completa el docente llevan otras formas de demostrar lo evaluado; los del estudiante, no */
 const esInsDoc = (r)=> !["auto","coev"].includes(r.tipo), formasIns = (r)=> Array.isArray(r.formas) ? r.formas : FORMAS_BASE(r.asig);
@@ -8870,7 +8874,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
           .concat(r.crit.flatMap((cr,i)=> (cr.a && !(r.crit[i-1]||{}).a ? [filaAct()] : []).concat([[{text:sinEmoji(cr.n), bold:true}].concat(cr.d.map(d=>({text:sinEmoji(d), fontSize:9, alignment:"justify"})))])));
         await hacerPDF({pageOrientation:"landscape", pageMargins:[30,28,30,28], content:[cab, titulo, oaL,
           {text:"Nombre del estudiante: ______________________________________________________   Fecha: ______________", fontSize:10, margin:[0,2,0,8]},
-          {table:{headerRows:1, widths:[r.tipo === "holistica" ? 90 : 120,"*","*","*","*"], body}, layout:Object.assign({}, lineas, {fillColor:(row,node,col)=> row === 0 && col === 0 ? T.t : null}), fontSize:9.5},
+          {_just:true, table:{headerRows:1, widths:[r.tipo === "holistica" ? 90 : 120,"*","*","*","*"], body}, layout:Object.assign({}, lineas, {fillColor:(row,node,col)=> row === 0 && col === 0 ? T.t : null}), fontSize:9.5},
           {columns:[{text:`Puntaje máximo: ${nq(tot, "punto", "puntos")}`, bold:true, fontSize:10}, {text:"Puntaje obtenido: ______   Nota: ______", fontSize:10, alignment:"right"}], margin:[0,10,0,0]}, formasPDF(r)]}, T.nom + " " + titIns(r));
       } else {
         const ident = r.tipo === "auto" ? "Mi nombre: ____________________________________   Fecha: __________"
@@ -8880,7 +8884,7 @@ Responde solo JSON: {"objetivo_evaluacion":"..."}`, null, {temp:0.3});
           .concat(r.crit.flatMap((cr,i)=> (cr.a && !(r.crit[i-1]||{}).a ? [[{text:"Indicadores actitudinales", bold:true, colSpan:2 + T.niv.length, fillColor:"#f3eefb", color:"#5b3fa0"}].concat(Array(1 + T.niv.length).fill(""))] : []).concat([[{text:String(i+1), color:"#555"}, {text:sinEmoji(cr.n), alignment:"justify"}].concat(T.niv.map(()=>({text:"", margin:[0,6,0,6]})))])));
         await hacerPDF({pageMargins:[36,30,36,30], content:[cab, titulo, oaL, {text:ident, fontSize:10, margin:[0,4,0,10]},
           {text: r.tipo === "auto" ? "Marca con una X lo que mejor te describe. Sé honesto: esto te ayuda a mejorar." : r.tipo === "coev" ? "Marca con una X lo que observaste en tu compañero/a. Sé respetuoso y justo." : "Marca con una X el nivel observado en cada indicador.", fontSize:9.5, italics:true, color:"#444", alignment:"justify", margin:[0,0,0,6]},
-          {table:{headerRows:1, widths:[18,"*"].concat(T.niv.map(()=> T.niv.length > 3 ? 66 : 60)), body}, layout:lineas, fontSize:10},
+          {_just:true, table:{headerRows:1, widths:[18,"*"].concat(T.niv.map(()=> T.niv.length > 3 ? 66 : 60)), body}, layout:lineas, fontSize:10},
           {columns:[{text:`Puntaje máximo: ${tot} (${T.niv.map((x,k)=>`${x} = ${T.pts[k]}`).join(", ")})`, fontSize:9, color:"#555"}, {text:"Puntaje: ______   Nota: ______", fontSize:10, alignment:"right", bold:true}], margin:[0,10,0,0]},
           r.tipo === "auto" ? {text:"Lo que más me costó y cómo lo puedo mejorar: _____________________________________________________________________________", fontSize:10, margin:[0,14,0,0], lineHeight:1.8} : formasPDF(r)]}, T.nom + " " + titIns(r));
       }
@@ -9809,29 +9813,29 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.61.0"></script>
-<script src="clases.js?v=3.61.0"></script>
-<script src="escenas.js?v=3.61.0"></script>
-<script src="pauta.js?v=3.61.0"></script>
-<script src="fotos.js?v=3.61.0"></script>
-<script src="lecturas.js?v=3.61.0"></script>
-<script src="actos.js?v=3.61.0"></script>
-<script src="aula.js?v=3.61.0"></script>
-<script src="ejemplos.js?v=3.61.0"></script>
-<script src="mantener.js?v=3.61.0"></script>
-<script src="accesible.js?v=3.61.0"></script>
-<script src="arreglos.js?v=3.61.0"></script>
-<script src="diagnostico.js?v=3.61.0"></script>
-<script src="analisis.js?v=3.61.0"></script>
-<script src="redaccion.js?v=3.61.0"></script>
-<script src="criterios.js?v=3.61.0"></script>
-<script src="sinimagen.js?v=3.61.0"></script>
-<script src="banco.js?v=3.61.0"></script>
-<script src="variedad.js?v=3.61.0"></script>
-<script src="anual.js?v=3.61.0"></script>
-<script src="tarjetas.js?v=3.61.0"></script>
-<script src="registro.js?v=3.61.0"></script>
-<script src="formativa.js?v=3.61.0"></script>
-<script src="ayuda.js?v=3.61.0"></script>
+<script src="laminas.js?v=3.62.0"></script>
+<script src="clases.js?v=3.62.0"></script>
+<script src="escenas.js?v=3.62.0"></script>
+<script src="pauta.js?v=3.62.0"></script>
+<script src="fotos.js?v=3.62.0"></script>
+<script src="lecturas.js?v=3.62.0"></script>
+<script src="actos.js?v=3.62.0"></script>
+<script src="aula.js?v=3.62.0"></script>
+<script src="ejemplos.js?v=3.62.0"></script>
+<script src="mantener.js?v=3.62.0"></script>
+<script src="accesible.js?v=3.62.0"></script>
+<script src="arreglos.js?v=3.62.0"></script>
+<script src="diagnostico.js?v=3.62.0"></script>
+<script src="analisis.js?v=3.62.0"></script>
+<script src="redaccion.js?v=3.62.0"></script>
+<script src="criterios.js?v=3.62.0"></script>
+<script src="sinimagen.js?v=3.62.0"></script>
+<script src="banco.js?v=3.62.0"></script>
+<script src="variedad.js?v=3.62.0"></script>
+<script src="anual.js?v=3.62.0"></script>
+<script src="tarjetas.js?v=3.62.0"></script>
+<script src="registro.js?v=3.62.0"></script>
+<script src="formativa.js?v=3.62.0"></script>
+<script src="ayuda.js?v=3.62.0"></script>
 </body>
 </html>
