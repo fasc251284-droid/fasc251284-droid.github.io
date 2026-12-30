@@ -36,6 +36,17 @@ const RE_QUEJA = /ambig|expl[ií]cit|literal|textual|subjetiv|discutible|interpr
 /* true si el reparo es solo «no lo dice» o «es ambigua», llegando a la misma respuesta de la pauta y sin nombrar otra alternativa válida */
 function reparoVano(x, r, prob, mia, misma){ if(!prob || !misma || !esInfer(x) || !RE_QUEJA.test(prob)) return false; if(x.tipo !== "seleccion") return true; const l = (String(r.tambien ?? "").trim().match(/^\W*([A-H])(?![a-záéíóúñ])/i) || [,""])[1].toUpperCase(), k = l ? "ABCDEFGH".indexOf(l) : -1; return !(k >= 0 && k < (x.it.opciones||[]).length && l !== mia); }
 
+/* ---------- Pista del texto ----------
+   En una prueba de lectura toda respuesta se apoya en el texto. El revisor copia la parte que la sostiene y la app comprueba que de verdad esté.
+   Sin pista no es una inferencia: es una pregunta que no se puede responder. */
+const PIDE_PIS = (X)=> X.some(x=> x.pis) ? `En "pista" copia textualmente entre 3 y 15 palabras del texto que sostienen la respuesta, aunque haya que deducirla. Si la pregunta es sobre la forma del texto (título, subtítulo, propósito, tema), copia la parte a la que se refiere. Si el texto no dice nada que permita llegar a la respuesta, deja "pista" vacía, aunque tú sepas la respuesta por otro lado.\n` : "";
+const SIN_PISTA = "El texto no trae ninguna información ni pista para responder esta pregunta.";
+const RE_CITA = new RegExp(`(?:seg[uú]n|de acuerdo (?:con|a)|(?:en|del?)) (?:el |la |los |las |este |esta )?(?:${NOM_TX}|columna|reportaje|entrevista|receta|cartel|autora?)(?![\\p{L}])|(?:el|la) autora?(?![\\p{L}])|\\bla (?:lectura|noticia) (?:dice|cuenta|informa)`, "iu"), HAB_LEC = /^(Localizar|Interpretar y relacionar|Reflexionar)$/;
+/* Vale en todas las asignaturas cuando la pregunta nombra el texto; en Lenguaje e Inglés, también en toda pregunta de lectura. Una pregunta con su propia imagen se responde mirándola */
+const conPista = (f, x)=>{ const c = f.cfg || {}; if(x.it.fig || x.it.figOps || c.mant || !x.nv || !x.nv.secciones.slice(0, x.si).some(s=> s.tipo === "texto")) return false; return RE_CITA.test(enunciado(x.it)) || /Lenguaje|Inglés/.test(c.asig || "") && (!!c.real || c.plantilla === "lectura" || HAB_LEC.test(x.it.hab || "")); };
+const palP = (t)=> planoTxt(t).split(/[^a-z0-9ñ]+/).filter(w=> w.length > 3).map(w=> w.slice(0, 5));
+function faltaPista(x, r){ if(!x.pis || r.pista === undefined || r.pista === null) return ""; const T = x.nv.secciones.filter(s=> s.tipo === "texto").map(s=> s.titulo + " " + s.contenido).join(" "), P = palP(r.pista), H = new Set(palP(T)); if(!P.length) return SIN_PISTA; return P.filter(w=> H.has(w)).length / P.length < .55 ? SIN_PISTA : ""; }
+
 /* ---------- Revisión ---------- */
 const verPreg = (x, id)=>{ const it = x.it; return `[${id}] ${esInfer(x) ? "(INFERENCIA) " : ""}` + (x.tipo === "seleccion" ? `Alternativas. ${it.pregunta}${figSVG(it.fig) ? `\n   [Dibujo que ve el estudiante: ${figSVG(it.fig).desc}]` : ""}\n${(it.opciones||[]).map((o, k)=> `   ${"ABCDEFGH"[k]}) ${it.figOps ? "[Dibujo: " + (figSVG(it.figOps[k])||{desc:o}).desc + "]" : o}`).join("\n")}` : x.tipo === "vf" ? `Verdadero o falso. ${it.afirmacion}` : `Completar. ${it.texto}${(x.s.banco||[]).length ? ` (palabras posibles: ${x.s.banco.join(", ")})` : ""}`); };
 /* Las preguntas de una versión, en el orden de la hoja y con sus textos en su lugar */
@@ -52,7 +63,7 @@ function juzgar(x, r){ const mia = respRev(x); if(x.tipo === "seleccion" && paut
   if(x.tipo === "seleccion"){ otra = (otra.match(/^\W*([A-H])(?![a-záéíóúñ])/i) || [,""])[1].toUpperCase(); k = "ABCDEFGH".indexOf(otra); if(k < 0 || k >= (x.it.opciones||[]).length) k = -1; igual = k < 0 || otra === mia; }
   else if(x.tipo === "vf"){ otra = /^v/i.test(otra) ? "V" : /^f/i.test(otra) ? "F" : ""; igual = !otra || otra === mia; }
   else { const a = planoTxt(otra), b = planoTxt(mia); igual = !a || a === b || a.includes(b) || b.includes(a); }
-  let prob = String(r.problema||"").trim(); if(/^(no|ningun[oa]?|sin problemas?|n\/a|-)\.?$/i.test(prob) || reparoVano(x, r, prob, mia, igual && !!otra)) prob = "";
+  let prob = String(r.problema||"").trim(); if(/^(no|ningun[oa]?|sin problemas?|n\/a|-)\.?$/i.test(prob) || reparoVano(x, r, prob, mia, igual && !!otra)) prob = ""; prob = faltaPista(x, r) || prob;
   return {mia, otra: igual ? "" : otra, k, por:String(r.por||"").trim(), prob}; }
 async function resuelve(f, d, X){ if(!X.length) return new Map(); const N = [...new Set(X.map(x=> x.ni))], out = new Map();
   const R = await Promise.allSettled(N.map(async ni=>{ const j = extraerJSON(await llamarGemini(`Eres profesor de ${f.cfg.asig} en Chile y revisas una evaluación de ${f.cfg.curso} antes de imprimirla. Resuelve cada pregunta con cuidado, por tu cuenta: primero razona en "por" y recién después elige "resp".
@@ -61,7 +72,7 @@ ${REGLA_REV}
 HOJA DEL ESTUDIANTE:
 ${hojaRev(f, d, ni, X)}
 
-Responde SOLO con JSON: {"r":[{"id":1,"por":"razón en una oración breve","resp":"B","tambien":"","problema":""}]}. En "resp" escribe la letra de la alternativa, "V" o "F", o la palabra que completa. Incluye todas las preguntas numeradas.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && out.set(+r.id, r)); }));
+${PIDE_PIS(X.filter(x=> x.ni === ni))}Responde SOLO con JSON: {"r":[{"id":1,"por":"razón en una oración breve",${X.some(x=> x.ni === ni && x.pis) ? '"pista":"palabras copiadas del texto",' : ""}"resp":"B","tambien":"","problema":""}]}. En "resp" escribe la letra de la alternativa, "V" o "F", o la palabra que completa. Incluye todas las preguntas numeradas.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && out.set(+r.id, r)); }));
   if(!out.size) throw (R.find(x=> x.status === "rejected")||{}).reason || new Error("La revisión llegó vacía. Intenta de nuevo."); return out; }
 /* Segunda mirada, solo a lo marcado. Quita las falsas alarmas */
 async function confirmar(f, d, L){ const N = [...new Set(L.map(x=> x.x.ni))], ok = new Map();
@@ -74,11 +85,11 @@ ${hojaRev(f, d, ni, P.map(z=> z.x))}
 OBSERVACIONES:
 ${P.map(z=> `[${z.x.id}] ${[z.r.otra ? `Respondió ${z.r.otra}${z.r.por ? ` porque: ${z.r.por}` : ""}. La pauta dice ${z.r.mia}.` : "", z.r.prob ? `Problema que ve: ${z.r.prob}` : ""].filter(Boolean).join(" ")}`).join("\n")}
 
-Responde SOLO con JSON: {"r":[{"id":1,"por":"qué dice el texto o el cálculo, en una oración","resp":"B","tambien":"","problema":"error real en una oración, o vacío si la pregunta se puede responder"}]}.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && ok.set(+r.id, r)); }));
+${PIDE_PIS(P.map(z=> z.x))}Responde SOLO con JSON: {"r":[{"id":1,"por":"qué dice el texto o el cálculo, en una oración",${P.some(z=> z.x.pis) ? '"pista":"palabras copiadas del texto",' : ""}"resp":"B","tambien":"","problema":"error real en una oración, o vacío si la pregunta se puede responder"}]}.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && ok.set(+r.id, r)); }));
   return L.map(z=>{ const r = ok.get(z.x.id); if(!r) return z; const b = juzgar(z.x, r); if(!b.otra && !b.prob) return z.forma ? Object.assign(z, {r:{mia:b.mia, otra:"", k:-1, por:"", prob:""}}) : null; return Object.assign(z, {r:b, dos: !!b.otra && b.otra === z.r.otra && !b.prob && !z.r.prob}); }).filter(Boolean); }
 async function revisarFicha(f, op = {}){
   await BANCO.cargar(f.cfg.asig).catch(()=>{});
-  const X = itemsRev(f), sello = selloRev(f), mira = op.solo ? X.filter(op.solo) : X, difs = [], R = await resuelve(f, f.data, mira); let L = [], vistas = 0;
+  const X = itemsRev(f), sello = selloRev(f), mira = op.solo ? X.filter(op.solo) : X, difs = [], pis_ = X.forEach(x=>{ x.pis = conPista(f, x); }), R = await resuelve(f, f.data, mira); let L = [], vistas = 0;
   mira.forEach(x=>{ const r = R.get(x.id), forma = fallasForma(x); if(r) vistas++; const z = r ? juzgar(x, r) : {mia:respRev(x), otra:"", k:-1, por:"", prob:""}; if(z.otra || z.prob || forma) L.push({x, r:z, forma}); });
   const dudas = L.filter(z=> z.r.otra || z.r.prob); if(dudas.length){ if(op.aviso) op.aviso(); try{ const c = new Set(await confirmar(f, f.data, dudas)); L = L.filter(z=> !dudas.includes(z) || c.has(z)); }catch(e){} }
   L.forEach(({x, r, forma, dos})=> difs.push({ni:x.ni, si:x.si, i:x.i, mia:r.mia, otra:r.otra, k:r.k, por:r.por, prob:r.prob, forma, dos:!!dos}));

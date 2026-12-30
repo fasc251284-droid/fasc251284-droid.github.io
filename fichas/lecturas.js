@@ -16,7 +16,7 @@ function textosUsados(asig){ const S = new Set(); fichas.filter(f=> (f.cfg || {}
 const alAzar = (L, n)=>{ const A = L.slice(), R = []; while(A.length && R.length < n) R.push(A.splice(Math.floor(Math.random() * A.length), 1)[0]); return R; };
 function temasLectura(asig, curso, tema){ if(!/Lenguaje|Inglés/.test(asig || "") || dijoTema(tema)) return "";
   const nv = +nivelDeCurso(curso) || 4, vistos = LS.get("temasDados", []), usa = (L)=>{ const min = nv >= 7 ? 3 : 1, ok = L.filter(([, d])=> d <= nv && d >= min).map(x=> x[0]), nuevos = ok.filter(x=> !vistos.includes(x)); return alAzar(nuevos.length > 3 ? nuevos : ok, 3); }, N = usa(TEMA_NARR), I = usa(TEMA_INFO), U = textosUsados(asig);
-  LS.set("temasDados", vistos.concat(N[0], I[0]).slice(-40));
+  LS.set("temasDados", vistos.concat(N, I).slice(-40));
   return `
 DE QUÉ TRATAN LAS LECTURAS (el profesor no indicó un tema, así que varíalo):
 - Si el OA pide narraciones, poemas u otros textos literarios, usa la primera de estas ideas, y si hay más lecturas, las siguientes: ${N.join("; ")}.
