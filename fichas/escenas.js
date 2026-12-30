@@ -296,7 +296,19 @@ const ESCENAS = {
   "colonos":["familia de colonos levanta su casa junto a un lago y un volcán","colonos,colonizacion alemana,colonos alemanes,inmigracion alemana,colonizacion del sur","H",0.995],
   "changos":["changos reman en su balsa de cueros de lobo marino inflados","chango,changos,balsa de cuero,balsa de cuero de lobo,pueblos pescadores","H",0.991],
   "yaganes":["familia yagán en su canoa de corteza con fuego encendido","yagan,yaganes,yamana,canoa de corteza,canal beagle","HL",0.995],
-  "plateria":["mujer mapuche con joyas de plata","plateria mapuche,plateria,trarilonco,trapelacucha,joyas mapuche,vestimenta mapuche","HA",0.997]
+  "plateria":["mujer mapuche con joyas de plata","plateria mapuche,plateria,trarilonco,trapelacucha,joyas mapuche,vestimenta mapuche","HA",0.997],
+  "hera":["Hera con corona, cetro y un pavo real","hera,reina de los dioses","HL",1.009],
+  "demeter":["Deméter con espigas en un campo de trigo","demeter,diosa de la agricultura,diosa de la cosecha","HL",1.004],
+  "artemisa":["Artemisa con arco y un ciervo en el bosque de noche","artemisa,artemis,diosa de la caza","HL",1.005],
+  "ares":["Ares con armadura, lanza y escudo","ares,dios de la guerra","HL",1.009],
+  "hefesto":["Hefesto martilla metal en su fragua junto a un volcán","hefesto,dios del fuego,fragua,herrero","HL",1.002],
+  "afrodita":["Afrodita junto al mar con palomas y rosas","afrodita,diosa del amor,diosa de la belleza","HL",1.007],
+  "cierre-circulo":["estudiantes sentados en círculo comparten con su profesora lo que aprendieron","cierre de la clase,cierre de clase,para cerrar,para finalizar,finalizar la clase,que aprendimos,que aprendi hoy,compartir lo aprendido,reflexion final,metacognicion","COFHLXAMT",0.997],
+  "ticket":["niña entrega su ticket de salida a la profesora en la puerta","ticket de salida,boleto de salida,tarjeta de salida,evaluacion de salida","COFHLXAMT",0.993],
+  "celebrar":["curso celebra feliz frente a la pizarra","mision cumplida,lo logramos,felicitaciones,buen trabajo,celebrar,celebramos,aplausos","COFHLXAMT",0.995],
+  "equipo-manos":["estudiantes juntan las manos al centro como equipo","trabajo en equipo,juntos podemos,union del grupo,lo hicimos juntos","COFHLXAMT",0.991],
+  "guardar":["estudiantes guardan sus cuadernos y limpian las mesas","guardar los utiles,limpiar la mesa,limpiar la sala,ordenar la sala,dejar ordenado","COFHLXAMT",0.99],
+  "llegada":["estudiantes con mochila saludan en la entrada del colegio","entrada al colegio,entrada del colegio,ir al colegio,llegar al colegio,vuelta a clases,primer dia de clases,mochila","OL",0.99]
 };
 const ESC_AS = [[/Ciencias(?! *Soc)|Biolog|Qu[ií]mica|F[ií]sica$/i, "C"], [/Educaci[oó]n F[ií]sica/i, "F"], [/Orientaci/i, "O"], [/Historia|Geograf|Ciudadan/i, "H"], [/Lengua|Literatura|Ingl[eé]s/i, "L"], [/Matem/i, "X"], [/Artes/i, "A"], [/M[uú]sica/i, "M"], [/Tecnolog/i, "T"]];
 const escAsig = (a)=> (ESC_AS.find(([r])=> r.test(a || "")) || [0, ""])[1], ESC_URL = (k)=> `3d/e-${k}.webp`, hayEsc = (k)=> typeof k === "string" && Object.prototype.hasOwnProperty.call(ESCENAS, k.replace(/^e-/, "")), esEsc = (id)=> /^3d:e-/.test(String(id || ""));
@@ -308,6 +320,8 @@ function escenaDe(tit, txt, asig, usadas){ const A = llanoE(tit), B = llanoE(txt
 const ESC_K = (l)=> !["tarjetas","vf","clasifica","ordena"].includes(l.k);
 /* Movimientos que tienen su propia escena */
 const ESC_MOV = {correr:"carrera", cuerda:"cuerda", pelota:"futbol", lanzar:"pase", aro:"basquetbol", equilibrio:"viga", estirar:"elongacion", saltar:"salto", sentadilla:"sentadilla", estocada:"estocada", botar:"botar", arquero:"arquero", trepar:"trepar", tenis:"tenis", rueda:"rueda", respirar:"respirar", nadar:"nadar", twist:"baile", robot:"baile"};
+/* Láminas que cierran la clase: si la IA no eligió imagen, llevan una de cierre. Varía según el título */
+const ESC_FIN = {salida:["ticket"], cierre:["cierre-circulo", "celebrar", "equipo-manos"]}, finDe = (l, no)=>{ const L = ESC_FIN[l.k].filter(k=> !no.has(k)); return L.length ? L[[...(l.tit || "")].reduce((a, x)=> a + x.charCodeAt(0), 0) % L.length] : ""; };
 /* Lista que recibe la IA: primero las de la asignatura */
 const catEsc = (asig)=>{ const a = escAsig(asig); return Object.entries(ESCENAS).filter(([, v])=> !a || v[2].includes(a) || (a !== "X" && v[2].includes("O"))).map(([k, v])=> `${k}=${v[0]}`).join("; "); };
 /* Temas en que nunca se buscan fotos en internet */
@@ -320,7 +334,7 @@ function ponEscenas(P, R, solo){ const us = new Set(P.laminas.map(l=> esEsc(l.pi
   /* Primero la portada, después las láminas que enseñan y al final el objetivo. En una pregunta solo decide la IA: por las palabras podría delatar la respuesta */
   const or = (l)=> l.k === "objetivo" ? 2 : l.k === "portada" ? 0 : 1;
   L.filter(z=> !z.l.pic).sort((x, y)=> or(x.l) - or(y.l)).forEach(({l})=>{ const no = new Set([...us].concat(l.eno || [])), mv = l.mov && ESC_MOV[l.mov], po = l.k === "portada"; let k = "";
-    if(mv && !no.has(mv)) k = mv; else if(po){ const t = l.tit + " " + P.tit, x = textoLam(l) + " " + (P.obj || ""); k = escenaDe(t, x, P.asig, no); } else if((!R || pidio.has(l)) && l.k !== "pregunta") k = escenaDe(l.tit, textoLam(l) + " " + (l.q || ""), P.asig, no);
+    if(mv && !no.has(mv)) k = mv; else if(po){ const t = l.tit + " " + P.tit, x = textoLam(l) + " " + (P.obj || ""); k = escenaDe(t, x, P.asig, no); } else if(ESC_FIN[l.k] && !(R && R[P.laminas.indexOf(l)] && !pidio.has(l))) k = finDe(l, no); if(!k && !mv && !po && (!R || pidio.has(l)) && l.k !== "pregunta") k = escenaDe(l.tit, textoLam(l) + " " + (l.q || ""), P.asig, no);
     if(k) pon(l, k); else { const d = dibDe(l, P.asig); if(d && !P.laminas.some(x=> x.pic === d)) l.pic = d; } }); return n; }
 /* Ninguna imagen se repite en una presentación: ni entre láminas, ni entre los íconos, ni un ícono con la imagen de una lámina.
    Entre dos iguales queda la que eligió el profesor. Si una lista tiene un ícono repetido, toda la lista pasa a llevar números, para que quede pareja. Devuelve cuántas láminas perdieron su imagen */
