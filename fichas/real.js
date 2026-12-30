@@ -47,8 +47,32 @@ ${Q.map((q, i)=> `- Texto ${i + 1} ${TX_REAL[P[i]]}.`).join("\n")}
 - No incluyas preguntas de desarrollo en esta parte.`}
 - "titulo" del JSON: "Ensayo SIMCE de Lectura".
 `; }
+/* ---- Un texto de lectura siempre va completo. Si la IA entrega un afiche o una infografía con frases sueltas, las preguntas quedan sin de dónde salir ---- */
+const palabrasT = (t)=> String(t || "").trim().split(/\s+/).filter(Boolean).length;
+const txDe = (s)=>{ const c = s.contenido || s.texto || s.parrafos || ""; return (Array.isArray(c) ? c.map(x=> x && typeof x === "object" ? x.texto || x.contenido || "" : String(x)).join("\n") : String(c)).trim(); };
+/* Conserva el texto corrido y deja solo la foto del diseño, si traía */
+function sinDiseno(s, siempre){ if(!s || !s.fig || !(window.SIMAT && SIMAT.esTexto && SIMAT.esTexto(s.fig))) return s; const dib = s.fig.dib; let d = ""; try{ d = SIMAT.texto(s.fig); }catch(e){} const c = txDe(s), nc = palabrasT(c), nd = palabrasT(d); if(!siempre && !(nc >= 60 && nc > nd * 1.3)) return s;
+  const L = d.split("\n"), t = String(s.fig.t || "").trim(); if(t && L[0] === t) L.shift(); s.contenido = nc >= nd ? c : L.join("\n"); if(!String(s.titulo || "").trim() || nc < nd && t) s.titulo = t || s.titulo; const f = s.fig.foto; if(f && (f.esc || f.q)) s.fig = Object.assign({dib:"fotografia"}, f); else delete s.fig; delete s.soloFig; if(nc < nd && !/^(receta|instructivo)$/.test(dib)) s._dis = 1; return s; }
+const leeParte = (t)=>{ if(t == null) return null; try{ const j = typeof t === "string" ? extraerJSON(t, true) : t; return j && (j.niveles || j.secciones) ? j : null; }catch(e){ return null; } }, seccP = (j)=> ((j.niveles && j.niveles[0]) || j).secciones || [];
+/* Un poema, una escena o un instructivo puede ser corto; los demás no */
+const minTx = (s)=> s._dis ? 110 : /\n\s*(?:\d+[.)]|paso)/i.test(txDe(s)) || txDe(s).split("\n").filter(x=> x.trim()).length >= 8 ? 45 : 110;
+/* Quita los textos demasiado cortos junto con sus preguntas */
+function sinCortos(j){ const S = seccP(j), O = []; let va = true; S.forEach(s=>{ if(s && s.tipo === "texto"){ sinDiseno(s, true); va = palabrasT(txDe(s)) >= (minTx(s) === 45 ? 40 : 70); if(!va) j._cor = 1; delete s._dis; } if(va) O.push(s); }); ((j.niveles && j.niveles[0]) || j).secciones = O; return j; }
+/* ¿Hay que pedir de nuevo esta parte? */
+function parteMala(t, cfg, k){ const j = leeParte(t); if(!j) return "no llegó"; const n = partesReal(cfg)[k], S = JSON.parse(JSON.stringify(seccP(j))), T = S.filter(s=> s && s.tipo === "texto").map(s=> sinDiseno(s, true)), q = S.reduce((a, s)=> a + (s && s.tipo !== "texto" ? (s.items || []).length : 0), 0); return T.length < porTexto(n).length ? "faltan textos" : T.some(s=> palabrasT(txDe(s)) < minTx(s)) ? "texto corto" : q < n - 1 ? "faltan preguntas" : ""; }
+/* Vuelve a pedir, una sola vez, las partes que no sirven. Si la nueva tampoco sirve, queda la mejor de las dos */
+async function reponerPartes(cfg, R, prompts, pedir){ const M = R.map((t, k)=> parteMala(t, cfg, k) ? k : -1).filter(k=> k >= 0); if(!M.length || M.length === R.length && R.every(t=> t == null)) return R;
+  let N = []; try{ N = await pedir(M.map(k=> prompts[k] + "\n\nIMPORTANTE: en un intento anterior los textos llegaron incompletos o resumidos. Escribe cada texto COMPLETO en \"contenido\", con el largo pedido, y todas sus preguntas.")); }catch(e){ return R; }
+  M.forEach((k, i)=>{ const v = (t)=>{ const j = leeParte(t); return j ? seccP(sinCortos(JSON.parse(JSON.stringify(j)))).reduce((a, s)=> a + (s.tipo !== "texto" ? (s.items || []).length : 0), 0) : -1; }; if(v(N[i]) >= v(R[k])) R[k] = N[i]; }); return R; }
+/* Imágenes del ensayo de Lectura: solo acompañan al texto, nunca lo reemplazan */
+const catReal = (cfg)=> `
+IMÁGENES: cada texto va COMPLETO en "contenido". Está PROHIBIDO usar "infografia", "afiche", "noticia", "receta" o "comic": el texto no se resume ni se reemplaza por un diseño. Una noticia, un artículo o un instructivo también se escriben enteros en "contenido".
+Además, un texto puede llevar una ilustración que lo acompañe: {"tipo":"texto","titulo":"...","contenido":"texto completo","fig":{"dib":"fotografia","esc":"clave"}}. Solo si calza justo con el personaje, lugar u objeto principal; si ninguna calza, va sin "fig" (la app buscará una). Las preguntas no llevan "fig" y se responden solo con el texto, sin mirar la ilustración.
+${CAT_ESC_EV(cfg.asig)}
+Prohibidos los emojis.
+`;
 /* Junta las partes en una sola prueba. Si una no llegó, sigue con las demás */
-function unirPartes(cfg, textos){ const J = textos.map(t=>{ if(t == null) return null; try{ const j = extraerJSON(t, true); return j && (j.niveles || j.secciones) ? j : null; }catch(e){ return null; } }), ok = J.filter(Boolean); if(!ok.length) throw new Error("La respuesta llegó incompleta. Intenta de nuevo."); cfg.sinPartes = J.length - ok.length;
+function unirPartes(cfg, textos){ const J = textos.map(t=>{ const j = leeParte(t); if(j) sinCortos(j); return j && seccP(j).length ? j : null; }), ok = J.filter(Boolean); if(!ok.length) throw new Error("La respuesta llegó incompleta. Intenta de nuevo."); cfg.sinPartes = J.length - ok.length + ok.filter(j=> j._cor).length; ok.forEach(j=> delete j._cor);
   const S = ok.flatMap(j=> ((j.niveles && j.niveles[0]) || j).secciones || []), b = ok[0]; return JSON.stringify(Object.assign({}, b, {indicadores:[...new Set(ok.flatMap(j=> j.indicadores || []))].slice(0, 10), niveles:[{nivel:cfg.niveles[0], instrucciones:"", secciones:S}]})); }
 
 /* ---------- Ajuste final: orden, preguntas de desarrollo y de tres alternativas ---------- */
@@ -84,7 +108,8 @@ function instrReal(f, nv){ const Q = preguntasNum(f, nv), ab = Q.filter(x=> x.ti
     ab.length ? `${ab.length === 1 ? `La pregunta ${ab[0]} es` : `Las preguntas ${yLista(ab.map(String))} son`} de desarrollo. Escribe la respuesta en este cuadernillo, en el espacio que está debajo.` : "",
     "Puedes usar los espacios en blanco del cuadernillo para tus cálculos o anotaciones.", `Tienes un máximo de 90 minutos. Si terminas antes, revisa tus respuestas.`].filter(Boolean); }
 /* Un subtítulo es una línea corta sin punto, seguida de un párrafo largo. En un poema las líneas siguientes también son cortas */
-const lineasReal = (t)=>{ const L = String(t).split(/\n\s*\n|\n/).map(x=> x.trim()).filter(Boolean); return L.map((x, i)=> ({t:x, sub:x.length <= 70 && !/[.,;:!…»"]$/.test(x) && !/^[-–—•*\d]/.test(x) && !/^Por /.test(x) && (L[i + 1] || "").length >= 90})); };
+const RE_SUBT = /^(materiales|ingredientes|instrucciones|pasos|preparaci[oó]n|procedimiento|consejos?|qu[eé] necesitas|c[oó]mo se hace)$/i;
+const lineasReal = (t)=>{ const L = String(t).split(/\n\s*\n|\n/).map(x=> x.trim()).filter(Boolean); return L.map((x, i)=> ({t:x, sub:RE_SUBT.test(x.replace(/:$/, "")) || x.length <= 70 && !/[.,;:!…»"]$/.test(x) && !/^[-–—•*\d]/.test(x) && !/^Por /.test(x) && (L[i + 1] || "").length >= 90})); };
 const NAR = "#c4540f";
 const INSTR_X = "Marca con una X la letra de tu respuesta, con lápiz grafito. Si te equivocas, borra completamente y marca de nuevo. No rayes ni dobles los cuadrados negros.";
 /* Forma de la hoja de respuestas: cuadros, veinte por columna y las preguntas de desarrollo en su lugar */
