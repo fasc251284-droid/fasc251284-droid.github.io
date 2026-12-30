@@ -968,7 +968,7 @@ body{background:#eaf3f8}
 .lista .item{border:0; box-shadow:0 1px 0 #d6e6ef, 0 0 0 1px #e1ecf2}
 .lista .item .mos{background:var(--ct); color:var(--c)}
 .vacio i .ic{width:46px; height:46px; color:var(--azul)}
-.tipos{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.tipos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
 .tipos button{display:flex; align-items:center; gap:8px; border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:9px 10px; min-height:46px; font-size:14px; font-weight:600; text-align:left; color:var(--ink)}
 .tipos button .ic{width:18px; height:18px; color:var(--coral)}
 .tipos button span{flex:1}
@@ -1182,7 +1182,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.63.1">
+<link rel="stylesheet" href="tema.css?v=3.64.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1288,6 +1288,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
         <b style="display:block; font-size:15px">¿Qué tipos de pregunta quieres?</b>
         <p class="nota" style="margin:2px 0 6px">Elige uno o varios. Si no eliges ninguno, se mezclan solos.</p>
         <div class="tipos" id="tipos"></div>
+        <label class="simce-op" id="lecZona" style="margin-top:12px"><input type="checkbox" id="chkLec"><span><b>Incluir un texto para leer</b><small>Comprensión lectora: las preguntas se responden leyendo el texto, con los tipos que elegiste arriba.</small></span></label>
       </div>
     </div>
 
@@ -1557,14 +1558,14 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.63.1"></script>
-<script src="omr.js?v=3.63.1"></script>
-<script src="simcemat.js?v=3.63.1"></script>
-<script src="imagenes.js?v=3.63.1"></script>
-<script src="precisas.js?v=3.63.1"></script>
+<script src="caligrafia.js?v=3.64.0"></script>
+<script src="omr.js?v=3.64.0"></script>
+<script src="simcemat.js?v=3.64.0"></script>
+<script src="imagenes.js?v=3.64.0"></script>
+<script src="precisas.js?v=3.64.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.63.1";
+const VERSION_APP = "3.64.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2053,12 +2054,15 @@ async function cargarPendientes(){
 const TIPOS_ITEM = [
   {id:"seleccion", ico:"list-checks", nom:"Alternativas", pide:'"seleccion": selección múltiple con 4 alternativas y una sola correcta'},
   {id:"vf", ico:"circle-check", nom:"Verdadero o falso", pide:'"vf": verdadero o falso (en la versión de ampliación pide justificar las falsas en la consigna)'},
-  {id:"comprension", ico:"book-open", nom:"Comprensión lectora", pide:'una sección "texto" con una lectura breve adecuada a la edad, seguida de una sección de preguntas sobre esa lectura ("seleccion" o "abierta"; literales, inferenciales y de opinión)'},
+  {id:"comprension", ico:"book-open", nom:"Con texto para leer", pide:""},
   {id:"desarrollo", ico:"pen-line", nom:"Desarrollo", pide:'"abierta": preguntas de desarrollo que pidan explicar, fundamentar o dar ejemplos, con 4 a 6 líneas para responder'},
   {id:"completar", ico:"type", nom:"Completar", pide:'"completar": oraciones para completar con banco de palabras'},
   {id:"unir", ico:"arrow-right-left", nom:"Términos pareados", pide:'"unir": términos pareados (concepto y definición)'},
   {id:"ordenar", ico:"arrow-down-1-0", nom:"Ordenar", pide:'"ordenar": secuencia de pasos para ordenar'}
 ];
+/* «comprension» no es un tipo de pregunta: indica que la prueba lleva un texto y sus preguntas se responden con él. La ficha y la guía ya lo traen siempre */
+const tiposPreg = (cfg)=> (cfg.tipos||[]).filter(t=> t !== "comprension");
+const conLectura = (cfg)=> (cfg.tipos||[]).includes("comprension") && !CON_APOYO.includes(cfg.plantilla);
 const CON_TIPOS = ["evaluacion","ficha","repaso","guia","diagnostica","pendiente"];
 const SIN_TICKET = ["registro","evaluacion","ticket","ensayo","diagnostica","pendiente","organizador"];
 /* ---------- Matemática: los ejercicios con dibujo entran solos en la misma prueba ----------
@@ -2072,7 +2076,7 @@ const cantN = (c)=>{ const m = /^n(\d+)$/.exec(String(c||"")); return m ? Math.m
 const GEN_IND = new Set("probl repre resue ident datos numer usand ejemp forma difer situa conte infor entre dados dado cotid mater concr picto simbo solu parti mismo canti expli regis descr recon calcu deter compa leen inter extra compl obtie vida diari segun medio impre elect valor opera cuand donde estra crean dibuj const respo pregu estud estad reali relat total parte figur explic sobre".split(" "));
 const raizInd = (t)=> planoT(t).split(/[^a-z0-9ñ]+/).filter(w=> w.length > 3).map(w=> w.slice(0, 5)).filter(w=> !GEN_IND.has(w));
 const delIndicador = (g, I, L)=>{ const cu = (z, R)=>{ const a = new Set(raizInd(z.ind + " " + z.pal)); return R.filter(w=> a.has(w)).length; }; return (I||[]).some(t=>{ const R = [...new Set(raizInd(t))], m = cu(g, R); return m > 0 && !L.some(z=> cu(z, R) > m); }); };
-function planMat(cfg){ if(cfg.asig !== "Matemática") return typeof planBan === "function" ? planBan(cfg) : null;
+function planMat(cfg){ if(conLectura(cfg) && ajustes.clave) return null; if(cfg.asig !== "Matemática") return typeof planBan === "function" ? planBan(cfg) : null;
   const nivel = +nivelDeCurso(cfg.curso), N = N_MAT[cfg.plantilla] ? cantN(cfg.cant) || N_MAT[cfg.plantilla][cfg.cant || "normal"] : 0, tipos = cfg.tipos || [];
   if(!window.SIMAT || cfg.asig !== "Matemática" || !N || !SIMAT.niveles.includes(nivel) || (cfg.origen && cfg.origen !== "cero")) return null;
   const sim = cfg.simce || cfg.plantilla === "ensayo"; if(!sim && tipos.length && !tipos.includes("seleccion")) return null;
@@ -2120,7 +2124,8 @@ function pintarTipos(){
   $("#simceZona").style.display = esEval(st.plantilla) && st.plantilla !== "ensayo" ? "block" : "none"; $("#chkSimce").checked = !!st.simce;
   $("#propZona").style.display = st.plantilla === "ficha" ? "block" : "none"; $$("#propZona [data-pp]").forEach(b=> b.classList.toggle("on", (st.proposito || "clase") === b.dataset.pp));
   $("#ticketZona").style.display = SIN_TICKET.includes(st.plantilla) ? "none" : "block"; $("#chkTicket").checked = conTicketDe(st.plantilla);
-  $("#tipos").innerHTML = TIPOS_ITEM.map(t=>`<button class="${st.tipos.includes(t.id)?"on":""}" data-t="${t.id}">${ico(t.ico)}<span>${esc(t.nom)}</span>${st.tipos.includes(t.id)?ico("check","chk-t"):""}</button>`).join("");
+  $("#lecZona").style.display = CON_APOYO.includes(st.plantilla) ? "none" : "flex"; $("#chkLec").checked = st.tipos.includes("comprension");
+  $("#tipos").innerHTML = TIPOS_ITEM.filter(t=> t.id !== "comprension").map(t=>`<button class="${st.tipos.includes(t.id)?"on":""}" data-t="${t.id}">${ico(t.ico)}<span>${esc(t.nom)}</span>${st.tipos.includes(t.id)?ico("check","chk-t"):""}</button>`).join("");
 }
 $("#btnObjIA").onclick = async ()=>{
   if(!ajustes.clave){ pedirClave(); return; }
@@ -2144,6 +2149,7 @@ async function irARefuerzo(o){
 }
 $("#chkTicket").onchange = e=>{ const m = LS.get("ticketPor", {}); m[st.plantilla] = e.target.checked; LS.set("ticketPor", m); };
 $("#chkSimce").onchange = e=>{ st.simce = e.target.checked; pintarTema(); if(st.simce) toast("Estilo SIMCE: alternativas A–D y hoja de respuestas", 2600); };
+$("#chkLec").onchange = e=>{ st.tipos = st.tipos.filter(x=> x !== "comprension").concat(e.target.checked ? ["comprension"] : []); pintarTema(); };
 $("#tipos").addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; const id = b.dataset.t;
   st.tipos = st.tipos.includes(id) ? st.tipos.filter(x=>x!==id) : TIPOS_ITEM.map(x=>x.id).filter(x=> x===id || st.tipos.includes(x)); pintarTipos(); });
 $("#niveles").addEventListener("click", e=>{
@@ -2400,12 +2406,12 @@ function asegurarMomentos(data, cfg){
 }
 /* Asegura el texto: si viene más abajo, sube; si no vino, se pide aparte a partir de las preguntas ya creadas */
 async function asegurarApoyo(data, cfg){
-  if(cfg.imgEn || cfg.mant || !CON_APOYO.includes(cfg.plantilla)) return data;
+  if(cfg.imgEn || cfg.mant || !(CON_APOYO.includes(cfg.plantilla) || (conLectura(cfg) && cfg.plantilla !== "diagnostica"))) return data;
   const guia = cfg.plantilla === "guia", lugar = (nv)=>{ if(!guia) return 0; let k = 0; while(k < nv.secciones.length && /^\W*(\d\W*)?inicio/i.test(nv.secciones[k].titulo||"")) k++; return k; };
   const faltan = data.niveles.filter(nv=>{ const k = lugar(nv), i = nv.secciones.findIndex((s, n)=> n >= k && largoTxt(s) >= 25); if(i > k) nv.secciones.splice(k, 0, nv.secciones.splice(i, 1)[0]); return i < 0; });
   if(!faltan.length || !ajustes.clave) return data;
   await Promise.all(faltan.map(async nv=>{ try{
-    const r = extraerJSON(await llamarGemini(`Eres docente de ${cfg.asig} en Chile. Escribe el texto de apoyo de esta ${guia ? "guía de aprendizaje" : "ficha"} de ${cfg.curso}, para que los estudiantes puedan responder con él todas las preguntas.
+    const r = extraerJSON(await llamarGemini(`Eres docente de ${cfg.asig} en Chile. Escribe el texto de apoyo de esta ${guia ? "guía de aprendizaje" : esEval(cfg.plantilla) ? "prueba" : "ficha"} de ${cfg.curso}, para que los estudiantes puedan responder con él todas las preguntas.
 ${reglasApoyo(cfg)}
 - Entrega la información necesaria para cada respuesta, explicada con naturalidad y sin copiar las preguntas.${nv.nivel === "refuerzo" ? "\n- Oraciones cortas y palabras simples." : ""}
 
@@ -2431,12 +2437,18 @@ function construirPrompt(cfg){
   let t = `Eres un docente chileno experto en ${cfg.asig} y en diseño de material didáctico.
 Crea una guía o ficha para estudiantes de ${cfg.curso} de ${cfg.asig}, alineada a las Bases Curriculares y Programas de Estudio del Mineduc (Chile).
 
-Tipo de ficha: ${pl.nom}. ${pl.guia}${(cfg.tipos||[]).length ? `
-Tipos de pregunta elegidos por el profesor: usa SOLO estos y en este orden, una sección por cada tipo (la comprensión lectora lleva su lectura y luego sus preguntas)${esEval(cfg.plantilla) ? ", cada una con su puntaje" : ""}:
-` + cfg.tipos.map((t,i)=>`${i+1}. ` + TIPOS_ITEM.find(x=>x.id===t).pide).join("\n") + `
-Reparte la cantidad de ítems entre esas secciones. No agregues otros tipos de sección${cfg.plantilla === "ficha" ? ", aparte del texto de apoyo" : cfg.plantilla === "guia" ? ", aparte de la pregunta de Inicio, el texto de apoyo y el Cierre. Estos tipos van en el Desarrollo, después del texto" : ""}.` : ""}
+Tipo de ficha: ${pl.nom}. ${pl.guia}${tiposPreg(cfg).length ? `
+Tipos de pregunta elegidos por el profesor: usa SOLO estos y en este orden, una sección por cada tipo${esEval(cfg.plantilla) ? ", cada una con su puntaje" : ""}:
+` + tiposPreg(cfg).map((t,i)=>`${i+1}. ` + TIPOS_ITEM.find(x=>x.id===t).pide).join("\n") + `
+Reparte la cantidad de ítems entre esas secciones. No agregues otros tipos de sección${conLectura(cfg) ? ", aparte del texto para leer" : ""}${cfg.plantilla === "ficha" ? ", aparte del texto de apoyo" : cfg.plantilla === "guia" ? ", aparte de la pregunta de Inicio, el texto de apoyo y el Cierre. Estos tipos van en el Desarrollo, después del texto" : ""}.` : ""}
 `;
   t += pideApoyo(cfg);
+  if(conLectura(cfg)) t += `
+TEXTO PARA LEER (obligatorio): ${cfg.plantilla === "diagnostica" ? 'después del «Ejemplo resuelto» y antes de las preguntas pon' : 'la PRIMERA sección de cada versión es'} una sección "texto" con título propio y una lectura original sobre el tema.
+- Largo: ${largoApoyo(cfg.curso)}, en 2 a 4 párrafos separados por salto de línea. No menciones las preguntas dentro del texto.
+- TODAS las preguntas se responden leyendo ese texto, en ${tiposPreg(cfg).length ? "los tipos de pregunta elegidos por el profesor" : 'preguntas de alternativas ("seleccion") y de desarrollo ("abierta")'}. Unas piden información que aparece en el texto, otras exigen inferir o relacionar, y alguna pide opinar con fundamento.
+- No preguntes datos que el texto no entrega. La respuesta de la pauta coincide con el texto. El texto no cuenta como ítem.
+`;
   if(cfg.plantilla === "guia") t += `
 PRÁCTICA DE LA GUÍA:
 - La primera sección de práctica es guiada: su "consigna" termina con un ejemplo breve ya resuelto, en una línea que empieza con "Ejemplo:". El ejemplo es distinto de los ítems y no entrega sus respuestas.
@@ -3298,7 +3310,7 @@ function guardarFichaPronto(){ clearTimeout(guardarFichaPronto._t); guardarFicha
 
 /* ---------- Crear ---------- */
 function leerCfg(){
-  return {origen:st.origen, plantilla:st.plantilla, tipos: CON_TIPOS.includes(st.plantilla) ? st.tipos.slice() : [], asig:$("#selAsig").value, curso:$("#selCurso").value, tema:$("#txtTema").value.trim(),
+  return {origen:st.origen, plantilla:st.plantilla, tipos: CON_TIPOS.includes(st.plantilla) ? st.tipos.filter(t=> t !== "comprension" || !CON_APOYO.includes(st.plantilla)) : [], asig:$("#selAsig").value, curso:$("#selCurso").value, tema:$("#txtTema").value.trim(),
     cant:$("#selCant").value, tiempo:$("#selTiempo").value, niveles:st.niveles.slice(), pauta:$("#chkPauta").checked, oas:(st.oas||[]).slice(),
     nivelOA: st.plantilla === "diagnostica" && st.nivelOA ? st.nivelOA : undefined, letra: st.plantilla === "diagnostica" ? 1.15 : undefined, focoHab: st.focoHab || "", simce: st.plantilla === "ensayo" || (esEval(st.plantilla) && !!st.simce), proposito: st.plantilla === "ficha" ? (st.proposito || "clase") : "", reg: st.plantilla === "registro" ? st.reg || "" : undefined, verInd: true, objetivo: $("#txtObjetivo").value.trim(), conTicket: !SIN_TICKET.includes(st.plantilla) && conTicketDe(st.plantilla)};
 }
@@ -9813,29 +9825,29 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.63.1"></script>
-<script src="clases.js?v=3.63.1"></script>
-<script src="escenas.js?v=3.63.1"></script>
-<script src="pauta.js?v=3.63.1"></script>
-<script src="fotos.js?v=3.63.1"></script>
-<script src="lecturas.js?v=3.63.1"></script>
-<script src="actos.js?v=3.63.1"></script>
-<script src="aula.js?v=3.63.1"></script>
-<script src="ejemplos.js?v=3.63.1"></script>
-<script src="mantener.js?v=3.63.1"></script>
-<script src="accesible.js?v=3.63.1"></script>
-<script src="arreglos.js?v=3.63.1"></script>
-<script src="diagnostico.js?v=3.63.1"></script>
-<script src="analisis.js?v=3.63.1"></script>
-<script src="redaccion.js?v=3.63.1"></script>
-<script src="criterios.js?v=3.63.1"></script>
-<script src="sinimagen.js?v=3.63.1"></script>
-<script src="banco.js?v=3.63.1"></script>
-<script src="variedad.js?v=3.63.1"></script>
-<script src="anual.js?v=3.63.1"></script>
-<script src="tarjetas.js?v=3.63.1"></script>
-<script src="registro.js?v=3.63.1"></script>
-<script src="formativa.js?v=3.63.1"></script>
-<script src="ayuda.js?v=3.63.1"></script>
+<script src="laminas.js?v=3.64.0"></script>
+<script src="clases.js?v=3.64.0"></script>
+<script src="escenas.js?v=3.64.0"></script>
+<script src="pauta.js?v=3.64.0"></script>
+<script src="fotos.js?v=3.64.0"></script>
+<script src="lecturas.js?v=3.64.0"></script>
+<script src="actos.js?v=3.64.0"></script>
+<script src="aula.js?v=3.64.0"></script>
+<script src="ejemplos.js?v=3.64.0"></script>
+<script src="mantener.js?v=3.64.0"></script>
+<script src="accesible.js?v=3.64.0"></script>
+<script src="arreglos.js?v=3.64.0"></script>
+<script src="diagnostico.js?v=3.64.0"></script>
+<script src="analisis.js?v=3.64.0"></script>
+<script src="redaccion.js?v=3.64.0"></script>
+<script src="criterios.js?v=3.64.0"></script>
+<script src="sinimagen.js?v=3.64.0"></script>
+<script src="banco.js?v=3.64.0"></script>
+<script src="variedad.js?v=3.64.0"></script>
+<script src="anual.js?v=3.64.0"></script>
+<script src="tarjetas.js?v=3.64.0"></script>
+<script src="registro.js?v=3.64.0"></script>
+<script src="formativa.js?v=3.64.0"></script>
+<script src="ayuda.js?v=3.64.0"></script>
 </body>
 </html>
