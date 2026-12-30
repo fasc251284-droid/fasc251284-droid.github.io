@@ -42,12 +42,13 @@ const verPreg = (x, id)=>{ const it = x.it; return `[${id}] ${esInfer(x) ? "(INF
 function hojaRev(f, d, ni, X){ const nv = d.niveles[ni], TX = textosNv(nv), out = []; nv.secciones.forEach((s, si)=>{ const t = TX.find(x=> x.si === si); if(t){ out.push("\n" + verTx([t])); return; } const P = X.filter(x=> x.ni === ni && x.si === si); if(!P.length) return; const cab = [s.titulo, s.consigna].map(z=> String(z||"").trim()).filter(Boolean).join(". "); if(cab) out.push(`\nPARTE: ${cab}`); P.forEach(x=> out.push(verPreg(x, x.id))); }); return out.join("\n"); }
 const REGLA_REV = `- Los textos van marcados como [TEXTO n · «título»]. Una pregunta puede usar cualquiera de los textos de la hoja, o varios. Antes de decir que falta un texto, búscalo por su título o por lo que cuenta.
 - Lo que va entre corchetes como dibujo o foto es la descripción de una imagen que el estudiante sí ve. No digas que falta.
+- En una tabla, el signo «?» ocupa el lugar de lo que hay que descubrir. La respuesta es lo que corresponde al resto de ESA MISMA fila, no algo que no aparece en ninguna fila.
 - En cálculos, desarrolla la operación. Si la pregunta es sobre un texto, responde solo según el texto.
 - "problema" se usa solo si hay un error real: más de una alternativa correcta, ninguna correcta, un dato falso o un enunciado que no se puede responder con lo que hay en la hoja. Si se puede responder, déjalo vacío. No comentes el estilo ni propongas mejoras.
 - PREGUNTAS DE INFERENCIA: muchas piden inferir, deducir, interpretar o concluir (algunas van marcadas con INFERENCIA). Su respuesta NO está escrita en el texto a propósito: se deduce uniendo pistas. Que el texto no lo diga de forma explícita no es un error ni la hace ambigua. Elige la alternativa que mejor se apoya en las pistas; que otra sea posible o imaginable no basta.
 - Solo digas que hay más de una alternativa correcta si otra se sostiene IGUAL de bien con el texto. En ese caso escribe su letra en "tambien" y la pista que la apoya en "problema". Si no, deja "tambien" vacío.`;
 /* Compara lo que respondió la IA con la pauta */
-function juzgar(x, r){ const mia = respRev(x); let otra = String(r.resp ?? "").trim(), igual = true, k = -1;
+function juzgar(x, r){ const mia = respRev(x); if(x.tipo === "seleccion" && pautaSegura(x.it)) return {mia, otra:"", k:-1, por:"", prob:""}; let otra = String(r.resp ?? "").trim(), igual = true, k = -1;
   if(x.tipo === "seleccion"){ otra = (otra.match(/^\W*([A-H])(?![a-záéíóúñ])/i) || [,""])[1].toUpperCase(); k = "ABCDEFGH".indexOf(otra); if(k < 0 || k >= (x.it.opciones||[]).length) k = -1; igual = k < 0 || otra === mia; }
   else if(x.tipo === "vf"){ otra = /^v/i.test(otra) ? "V" : /^f/i.test(otra) ? "F" : ""; igual = !otra || otra === mia; }
   else { const a = planoTxt(otra), b = planoTxt(mia); igual = !a || a === b || a.includes(b) || b.includes(a); }
@@ -76,6 +77,7 @@ ${P.map(z=> `[${z.x.id}] ${[z.r.otra ? `Respondió ${z.r.otra}${z.r.por ? ` porq
 Responde SOLO con JSON: {"r":[{"id":1,"por":"qué dice el texto o el cálculo, en una oración","resp":"B","tambien":"","problema":"error real en una oración, o vacío si la pregunta se puede responder"}]}.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && ok.set(+r.id, r)); }));
   return L.map(z=>{ const r = ok.get(z.x.id); if(!r) return z; const b = juzgar(z.x, r); if(!b.otra && !b.prob) return z.forma ? Object.assign(z, {r:{mia:b.mia, otra:"", k:-1, por:"", prob:""}}) : null; return Object.assign(z, {r:b, dos: !!b.otra && b.otra === z.r.otra && !b.prob && !z.r.prob}); }).filter(Boolean); }
 async function revisarFicha(f, op = {}){
+  await BANCO.cargar(f.cfg.asig).catch(()=>{});
   const X = itemsRev(f), sello = selloRev(f), mira = op.solo ? X.filter(op.solo) : X, difs = [], R = await resuelve(f, f.data, mira); let L = [], vistas = 0;
   mira.forEach(x=>{ const r = R.get(x.id), forma = fallasForma(x); if(r) vistas++; const z = r ? juzgar(x, r) : {mia:respRev(x), otra:"", k:-1, por:"", prob:""}; if(z.otra || z.prob || forma) L.push({x, r:z, forma}); });
   const dudas = L.filter(z=> z.r.otra || z.r.prob); if(dudas.length){ if(op.aviso) op.aviso(); try{ const c = new Set(await confirmar(f, f.data, dudas)); L = L.filter(z=> !dudas.includes(z) || c.has(z)); }catch(e){} }
