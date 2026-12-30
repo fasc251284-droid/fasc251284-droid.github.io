@@ -271,8 +271,8 @@ function uno(g, n, r, pos){
   return null; }
 const EJ7 = {[NU]:"Números", [AL]:"Álgebra y funciones", [GE]:"Geometría", [ME]:"Geometría", [DA]:"Probabilidad y estadística"}, EJ = (e, n)=> n >= 7 ? EJ7[e] : e;
 const ejes = (n)=> [...new Set(G.filter(g=> g.oa[n]).map(g=> EJ(g.eje, n)))];
-/* Peso de cada eje. En 4° y 8° sigue la matriz de evaluación 2025 de la Agencia de Calidad */
-const PESO = {4:[53,9,16,16,7], 8:[34,26,21,19]}, pesos = (n)=>{ const E = n >= 7 ? ["Números","Álgebra y funciones","Geometría","Probabilidad y estadística"] : [NU, AL, GE, ME, DA], P = PESO[n] || (n >= 7 ? [30,25,24,21] : [40,12,18,16,14]); return new Map(E.map((e, i)=> [e, P[i]])); };
+/* Peso de cada eje. Matrices de evaluación de la Agencia de Calidad: 4° y 8° (2025), 6° (2024). 3°, 5° y 7° usan la del curso siguiente */
+const PESO = {3:[53,9,16,16,7], 4:[53,9,16,16,7], 5:[49,15,10,11,15], 6:[49,15,10,11,15], 7:[34,26,21,19], 8:[34,26,21,19]}, pesos = (n)=>{ const E = n >= 7 ? ["Números","Álgebra y funciones","Geometría","Probabilidad y estadística"] : [NU, AL, GE, ME, DA], P = PESO[n] || (n >= 7 ? [30,25,24,21] : [40,12,18,16,14]); return new Map(E.map((e, i)=> [e, P[i]])); };
 /* Qué dibujo usa cada tipo de ejercicio: así se reparten los dibujos y no solo los ejercicios */
 const FG_ = new Map(), formaG = (g, n)=>{ const k = g.id + n; if(!FG_.has(k)){ const x = uno(g, n, azar(k), 0); FG_.set(k, !x ? "" : x.fig ? x.fig.dib : x.figOps ? "op-" + x.figOps[0].dib : "texto"); } return FG_.get(k); };
 function crear({nivel, n=20, semilla=Date.now(), ejes:sel, solo}){ const r = azar(semilla), E = ejes(nivel).filter(e=> (!sel || !sel.length || sel.includes(e)) && (!solo || G.some(g=> g.oa[nivel] && solo.includes(g.id) && EJ(g.eje, nivel) === e))), P = pesos(nivel), tot = suma(E.map(e=> P.get(e))), cu = E.map(e=> ({e, x:n*P.get(e)/tot})); cu.forEach(c=>{ c.n = Math.max(n >= E.length ? 1 : 0, Math.floor(c.x)); }); let f = n - suma(cu.map(c=> c.n)); cu.slice().sort((a,b)=> (b.x%1) - (a.x%1)).forEach(c=>{ if(f > 0){ c.n++; f--; } }); while(f > 0){ cu[0].n++; f--; } while(f < 0){ const c = cu.slice().sort((a,b)=> b.n - a.n)[0]; c.n--; f++; }
