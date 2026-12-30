@@ -217,7 +217,27 @@ const ESCENAS = {
   "desvelo":["adolescente despierto de noche con el celular en la cama","desvelo,trasnochar,no dormir,celular de noche,insomnio","COL",1.012],
   "cumple":["cumpleaños en el jardín con torta y pizza","cumpleanos,fiesta de cumpleanos,torta de cumpleanos","L",1.002],
   "perro-perdido":["niño encuentra un perro mojado en un parque con lluvia","perro perdido,perro abandonado,perro de la calle,lost dog","L",1.005],
-  "grabar-video":["estudiante graba a un compañero con una cámara","grabar un video,camara de video,entrevista en video,canal de videos,youtuber,noticiero escolar","LT",1.005]
+  "grabar-video":["estudiante graba a un compañero con una cámara","grabar un video,camara de video,entrevista en video,canal de videos,youtuber,noticiero escolar","LT",1.005],
+  "piedra":["piedra de río gris","piedra de rio,piedra gris,roca dura,un solido,solidos,estado solido,objeto solido","C",1.0],
+  "jugo":["jugo de naranja que se sirve de un jarro a un vaso","jugo de naranja,servir jugo,vaso de jugo,jugo en un vaso,liquidos,estado liquido,los liquidos fluyen","CL",1.0],
+  "globo":["globo rojo inflado con aire","globo inflado,inflar un globo,infla un globo,globo con aire,globo rojo,aire dentro del globo,gases,estado gaseoso","CL",1.0],
+  "torre-cubos":["torre de tres cubos de madera","torre de cubos,cubos de madera,cubos apilados,bloques de madera,apilar cubos","CXT",1.0],
+  "leche":["vaso de leche que salpica","vaso de leche,leche en un vaso,tomar leche","CFL",1.0],
+  "hervidor":["hervidor con agua que hierve","hervidor,tetera,agua hirviendo,agua que hierve,vapor de agua","C",1.0],
+  "miel":["miel que cae a un frasco","miel,frasco de miel,miel de abeja,liquido espeso,viscosidad","CL",0.998],
+  "lapiz":["lápiz amarillo con goma","lapiz grafito,lapiz mina,lapices,utiles escolares","LXA",0.991],
+  "burbujas":["burbujas de jabón","burbujas de jabon,pompas de jabon,hacer burbujas,soplar burbujas","CL",0.997],
+  "hielo":["cubos de hielo en un pocillo de vidrio","cubos de hielo,cubo de hielo,hielo derretido,se derrite el hielo,congelar agua,congelacion,solidificacion,fusion del hielo","C",0.993],
+  "botas":["botas de agua amarillas en un charco","botas de agua,botas de lluvia,charco,charcos,ropa de lluvia","CL",0.986],
+  "buzo":["buzo nada bajo el agua y suelta burbujas de aire","buzo,buceo,bucear,bajo el agua,tanque de aire,submarinista","CLF",0.993],
+  "arena":["arena que cae de un balde rojo en la playa","arena,granos de arena,balde con arena,verter arena,castillo de arena","CL",0.998],
+  "inflar":["niño infla un balón con un bombín","inflar un balon,infla un balon,inflar la pelota,infla la pelota,bombin,aire del balon,aire comprimido","CF",0.993],
+  "juntos":["seis estudiantes de pie, juntos y quietos en dos filas","formacion en filas,dos filas,juntos y quietos,quedarse quietos,juego de las estatuas,estatuas,particulas juntas","CF",0.993],
+  "fila":["seis estudiantes caminan en fila por el patio","caminar en fila,caminan en fila,avanzar en fila,seguir al lider,trencito","CFOX",0.988],
+  "dispersos":["seis estudiantes corren separados por todo el patio","correr por el espacio,ocupar el espacio,ocupan todo el espacio,desplazarse libremente,desplazamiento libre,separados por el patio,particulas separadas","CF",0.991],
+  "cocina-sur":["cocina del sur con estufa a leña, pan, jugo, leche y globos","cocina a lena,estufa a lena,casa del sur,cocina de la casa,mesa servida,once en familia","CHL",1.77],
+  "agua-chile":["volcán nevado, glaciar, lago y termas del sur de Chile","termas,aguas termales,agua en la naturaleza,agua en chile,lago y glaciar,estados del agua en la naturaleza,paisaje del sur","CH",1.77],
+  "estados-lab":["niño y niña con antiparras muestran hielo, un líquido azul y vapor","tres estados de la materia,los tres estados,solido liquido y gaseoso,solidos liquidos y gases,comparar los estados","C",1.22]
 };
 const ESC_AS = [[/Ciencias(?! *Soc)|Biolog|Qu[ií]mica|F[ií]sica$/i, "C"], [/Educaci[oó]n F[ií]sica/i, "F"], [/Orientaci/i, "O"], [/Historia|Geograf|Ciudadan/i, "H"], [/Lengua|Literatura|Ingl[eé]s/i, "L"], [/Matem/i, "X"], [/Artes/i, "A"], [/M[uú]sica/i, "M"], [/Tecnolog/i, "T"]];
 const escAsig = (a)=> (ESC_AS.find(([r])=> r.test(a || "")) || [0, ""])[1], ESC_URL = (k)=> `3d/e-${k}.webp`, hayEsc = (k)=> typeof k === "string" && Object.prototype.hasOwnProperty.call(ESCENAS, k.replace(/^e-/, "")), esEsc = (id)=> /^3d:e-/.test(String(id || ""));
