@@ -319,7 +319,7 @@ const ESCENAS = {
   "galeon":["marineros cargan cofres y sacos en un galeón","galeon,monopolio comercial,comercio colonial,comercio atlantico,mercantilismo,mercantilista,metales preciosos,rutas comerciales","H",1.007],
   "radio-antigua":["familia de los años cincuenta escucha la radio en casa","radio antigua,vida en el siglo xx,sociedad del siglo xx,mitad del siglo xx,medios de comunicacion de masas,cultura de masas","HL",0.989],
   "olfato":["niño huele una flor","olfato,oler,huele,nariz,sentido del olfato,los sentidos,cinco sentidos","CL",1.018],
-  "tacto":["niña acaricia un conejo blanco","tacto,sentido del tacto,acariciar,suave,conejo,cubierta corporal,pelaje","CL",1.02],
+  "tacto":["niña acaricia un conejo blanco","tacto,sentido del tacto,acariciar,conejo,cubierta corporal,pelaje","CL",1.02],
   "prisma-luz":["un prisma separa la luz blanca en colores","prisma de luz,luz blanca,separada en colores,separar la luz,descomposicion de la luz,colores del arcoiris,caracteristicas de la luz","C",1.02],
   "fuentes-luz":["fogata, vela y ampolleta encendidas","fuentes de luz,fuentes naturales y artificiales,fuente luminosa,fogata,vela encendida,luz artificial,artificiales de luz","C",1.024],
   "veleta":["veleta con un gallo sobre un techo","veleta,direccion del viento,tiempo atmosferico,instrumentos meteorologicos","C",1.03],
@@ -345,7 +345,28 @@ const ESCENAS = {
   "ciclovia":["familia pasea en bicicleta por un parque con casco","ciclovia,pasear en bicicleta,paseo en bicicleta,actividad fisica en familia,caminatas recreativas,actividades fisicas en la comunidad","FO",0.978],
   "abrazo-abuela":["abuela y nieto se abrazan","abrazo,abrazar,expresiones de afecto,afecto y carino,carino,abuela,nieto","OL",0.966],
   "honestidad":["niña devuelve una billetera a su dueño","honestidad,honesta,honesto,conducta honesta,devolver lo ajeno,hablar con la verdad","OHL",0.966],
-  "solidaridad":["estudiantes arman cajas de alimentos para una campaña","solidaridad,solidario,campanas solidarias,campana solidaria,ayuda a la comunidad,donar,voluntariado","OHL",0.973]
+  "solidaridad":["estudiantes arman cajas de alimentos para una campaña","solidaridad,solidario,campanas solidarias,campana solidaria,ayuda a la comunidad,donar,voluntariado","OHL",0.973],
+  "probar-puente":["dos estudiantes prueban un puente de cartón con autitos","probar y explicar,probar y evaluar,evaluar la calidad,calidad de los trabajos,probar el prototipo,evaluar el producto,producto tecnologico creado,resultados de los trabajos","T",1.016],
+  "reparar":["niño repara una silla con un destornillador","reparar,reparacion,necesidades de reparacion,arreglar,soluciones de reparacion,adaptacion o mejora,mantencion","T",0.995],
+  "notebook":["niña escribe en un computador portátil","procesador de textos,escribir en el computador,digitar,notebook,computador portatil,crear un documento","TL",0.993],
+  "planificar":["estudiantes planifican con notas de colores sobre un papel","planificar,planificar la elaboracion,planificar sus textos,organizar ideas,organizando las ideas,mapa conceptual,lluvia de ideas,secuencia de acciones","TLO",1.007],
+  "carrito":["carrito de cartón con ruedas de tapas","carrito,juguete de carton,objetos tecnologicos,objeto tecnologico simple,disenos de objetos,ruedas y ejes","TC",1.031],
+  "editar-foto":["niño edita la foto de un girasol en una tablet","edicion de imagenes,editar una foto,fotografia,fotografias,medios digitales,arte digital,imagen digital","ATM",1.011],
+  "instalacion":["niños miran una instalación artística de paraguas de colores","instalacion artistica,arte contemporaneo,como la instalacion,desafios creativos,manifestaciones esteticas","A",1.009],
+  "museo":["dos estudiantes observan una escultura en un museo","museo,museos,exposicion de arte,galeria de arte,apreciar una obra,analizar manifestaciones visuales,interpretar manifestaciones,trabajos visuales personales","AHL",1.023],
+  "diccionario":["niña busca una palabra en un diccionario grande","diccionario,buscar en el diccionario,significado de palabras,palabras desconocidas,vocabulario,orden alfabetico,averiguar su significado","L",0.981],
+  "tertulia":["cuatro niños conversan sobre un libro sentados en círculo","conversaciones grupales,conversar sobre un libro,conversacion literaria,compartir y desarrollar ideas,textos leidos,comentar un libro,tertulia","LO",0.964],
+  "calendario":["niño marca un día en un calendario mural","calendario,calendarios,dias de la semana,meses del ano,organizar la semana,horario de estudio","XHOL",0.96],
+  "meta-personal":["niña sube un cerro hacia una bandera","metas,metas progresivas,establecimiento de metas,fijarse una meta,lograr mis metas,alcanzar una meta,habilidades fortalezas,habilidades y fortalezas","OF",0.978],
+  "plano-barrio":["niña dibuja un plano con calles, casas y árboles","plano de una calle,plano de mi barrio,planos simples,dibujar un plano,plano del barrio,puntos de referencia,mapa simple,mapas y planos","HX",0.989],
+  "base-antartica":["base científica en la Antártica con pingüinos","base antartica,antartica chilena,territorio antartico,tricontinental,continente antartico,clima polar","HC",1.022],
+  "amazonia":["hombre rema en una canoa por un río de la selva amazónica","amazonia,amazonas,rio amazonas,selva tropical,clima tropical,zona calida,paisajes del continente americano,paisajes de america","HC",1.004],
+  "iglu":["iglú y trineo en un paisaje helado","iglu,trineo,artico,zona fria,zonas frias,zonas climaticas,inuit,esquimal","HL",1.036],
+  "sabana":["jirafas en la sabana africana","sabana,sabana africana,jirafa,jirafas,africa,clima de sabana","HCL",1.014],
+  "ciudad":["ciudad moderna con edificios y cordillera al fondo","gran ciudad,zona urbana,espacio urbano,vida urbana,grandes ciudades,sobrepoblacion,urbanizacion","HCL",1.023],
+  "trabajos":["panadero, pescador y agricultor","trabajos y productos,panadero,pescador,distintos trabajos,importancia de todos los trabajos,actividades economicas","HL",1.031],
+  "tiempo":["reloj de pared y reloj de arena","reloj de arena,reloj de pared,medir el tiempo,duracion de eventos,mediciones del tiempo,relojes analogos,el paso del tiempo","XHL",0.968],
+  "reaccion-espuma":["niña con antiparras mezcla dos sustancias y sale espuma","bicarbonato,vinagre,bicarbonato y vinagre,espuma,reaccion con espuma,mezclar sustancias","C",0.973]
 };
 const ESC_AS = [[/Ciencias(?! *Soc)|Biolog|Qu[ií]mica|F[ií]sica$/i, "C"], [/Educaci[oó]n F[ií]sica/i, "F"], [/Orientaci/i, "O"], [/Historia|Geograf|Ciudadan/i, "H"], [/Lengua|Literatura|Ingl[eé]s/i, "L"], [/Matem/i, "X"], [/Artes/i, "A"], [/M[uú]sica/i, "M"], [/Tecnolog/i, "T"]];
 const escAsig = (a)=> (ESC_AS.find(([r])=> r.test(a || "")) || [0, ""])[1], ESC_URL = (k)=> `3d/e-${k}.webp`, hayEsc = (k)=> typeof k === "string" && Object.prototype.hasOwnProperty.call(ESCENAS, k.replace(/^e-/, "")), esEsc = (id)=> /^3d:e-/.test(String(id || ""));
