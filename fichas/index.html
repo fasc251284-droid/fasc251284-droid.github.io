@@ -1186,7 +1186,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.77.0">
+<link rel="stylesheet" href="tema.css?v=3.78.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1566,16 +1566,16 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.77.0"></script>
-<script src="omr.js?v=3.77.0"></script>
-<script src="simcemat.js?v=3.77.0"></script>
-<script src="modelos.js?v=3.77.0"></script>
-<script src="real.js?v=3.77.0"></script>
-<script src="imagenes.js?v=3.77.0"></script>
-<script src="precisas.js?v=3.77.0"></script>
+<script src="caligrafia.js?v=3.78.0"></script>
+<script src="omr.js?v=3.78.0"></script>
+<script src="simcemat.js?v=3.78.0"></script>
+<script src="modelos.js?v=3.78.0"></script>
+<script src="real.js?v=3.78.0"></script>
+<script src="imagenes.js?v=3.78.0"></script>
+<script src="precisas.js?v=3.78.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.77.0";
+const VERSION_APP = "3.78.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1830,20 +1830,28 @@ const planoTxt = (x)=> String(x||"").toLowerCase().normalize("NFD").replace(/[\u
 const indsLinea = (L)=> L.map((x, i)=> (L.length > 1 ? (i + 1) + ") " : "") + String(x).trim().replace(/[.;\s]+$/, "") + ".").join(" ");
 /* Objetivo de la clase tridimensional: habilidad + conocimiento + actitud (la actitud sale del programa del curso) */
 const actitudesDe = async (asig, nivel)=>{ try{ const d = await curriculo(asig), nv = d && d.niveles[nivel]; return nv ? nv.oas.filter(o=> o.k === "actitud").map(o=> o.t) : []; }catch(e){ return []; } };
-const TRI_NO = `La actitud es una disposición de la persona hacia los demás, el esfuerzo, el cuidado o el trabajo (respetar, colaborar, perseverar, cuidarse, mostrar interés). No es una actitud «valorando» un ejercicio, un material o una parte de la clase, como "valorando el calentamiento". El lugar (hall, patio, gimnasio, sala), los materiales y los minutos no van en el objetivo.`;
+const TRI_NO = `La actitud es una disposición de la persona hacia los demás, el esfuerzo, el cuidado o el trabajo (respetar, colaborar, perseverar, cuidarse, mostrar interés). No es una actitud «valorando» un ejercicio, un material o una parte de la clase, como "valorando el calentamiento". El lugar (hall, patio, gimnasio, sala), los materiales y los minutos no van en el objetivo. La actitud siempre la tiene el ESTUDIANTE mientras trabaja en la clase, nunca el contenido: va al final, después de una coma, y parte con un gerundio (colaborando, respetando, perseverando, mostrando curiosidad). Nunca se une al contenido con «para», «cómo» o «y». MAL: "Describir las partes del sistema digestivo y cómo absorben nutrientes para trabajar en equipo" (parece que los órganos trabajan en equipo). BIEN: "Describir las partes del sistema digestivo y la función de cada una, colaborando con sus compañeros". La actitud calza con lo que harán en la clase: colaborar si trabajan en grupo, rigor o curiosidad si investigan u observan, respeto si opinan o juegan, cuidado de sí mismos si el tema es la salud. No uses siempre la misma. Antes de responder relee la oración: si no queda claro que la actitud es del estudiante, reescríbela.`;
+/* La actitud pegada al contenido («…absorben nutrientes para trabajar en equipo») pasa a ser del estudiante: «…, trabajando en equipo».
+   Es un arreglo de redacción que hace la app, sin depender de la IA */
+const ACT_INF = "trabajar (?:en equipo|en grupo|colaborativamente|de (?:forma|manera) (?:colaborativa|respetuosa|responsable|ordenada))|colaborar|cooperar|participar|respetar|perseverar|esforzarse|demostrar|mostrar|manifestar|ser (?:responsables?|respetuos[oa]s?|perseverantes?|solidari[oa]s?|honest[oa]s?)|asumir responsabilidades|apoyarse|ayudarse|valorar (?=(?:el|la|los|las|su|sus) (?:trabajo en equipo|esfuerzo|aportes?|opini|compañer))",
+  ACT_GER = "trabajando (?:en equipo|en grupo|con (?:respeto|rigor|orden|responsabilidad))|colaborando|cooperando|respetando|perseverando|esforzándose|demostrando (?:respeto|interés|curiosidad|responsabilidad|perseverancia)|mostrando (?:respeto|interés|curiosidad|responsabilidad|perseverancia)",
+  RE_PEGA = new RegExp(`[,;]?\\s+(?:y\\s+)?(?:y\\s+así|así|para(?:\\s+(?:poder|lograr|aprender a|así))?|con el fin de|a fin de|con el (?:objetivo|propósito) de|logrando)\\s+(${ACT_INF})(?=[\\s.,;]|$)`, "i"), RE_SINCOMA = new RegExp(`([^\\s,;:])\\s+(${ACT_GER})(?=[\\s.,;]|$)`, "i");
+const aGer = (v)=>{ const [p, ...q] = v.trim().split(" "), n = p.toLowerCase(), g = n === "ser" ? "siendo" : n === "esforzarse" ? "esforzándose" : n === "apoyarse" ? "apoyándose" : n === "ayudarse" ? "ayudándose" : /ar$/.test(n) ? n.replace(/ar$/, "ando") : n.replace(/[ei]r$/, "iendo"); return [g].concat(q).join(" "); };
+function arreglaTri(o){ let t = String(o || "").trim(); if(!t) return t; t = t.replace(RE_PEGA, (_, v)=> ", " + aGer(v)); return t.replace(RE_SINCOMA, (z, a, g, i)=> /(?:^|\s)(?:y|e|o|u|ni|mientras|sigan|siguen|están|continúan)$/i.test(t.slice(0, i + 1)) ? z : a + ", " + g); }
+const actPegada = (o)=> RE_PEGA.test(String(o || ""));
 /* Revisa un objetivo ya escrito: devuelve qué dimensión le falta. Funciona sin internet */
 const RE_ACT = /respet|colabor|cooper|ayud(a|ando)|apoy(ando|o mutuo)|esfuerz|esforz|persever|responsab|cuid|segur(a|idad)\b|compromi|comprometid|honest|solidar|autonom|interes|curios|particip|en equipo|juego limpio|confianza|toler|empat|escuch|inclu(yendo|sion)|creativ|rigur|orden\b|ordenad|positiv|critic|entusias|alegr|motiva|disposicion|iniciativa|pacien|concentra|disciplin|flexib|aceptando|superacion|supera(r|ndo)se|amabl|cordial|gratitud|dialog|precaucion|prudencia/;
 const RE_VAL = /\b(?:valorando|apreciando|reconociendo)\b.*\b(?:companer|otros|demas|diversidad|diferenc|esfuerzo|aporte|logros?|opinion|trabajo|propi|salud|vida (?:activa|sana|saludable)|beneficio|efectos positivos|patrimonio|cultura|naturaleza|medio ?ambiente|identidad)/;
 function faltaTri(o){ const t = planoTxt(o), F = []; if(!t) return F; if(!/^\S+(?:ar|er|ir)(?:se)?\b/.test(t)) F.push("habilidad"); if(t.split(" ").length < 6) F.push("conocimiento");
   const m = t.search(/\b(?:valorando|apreciando|reconociendo)\b/), resto = m >= 0 ? t.slice(0, m) + t.slice(m).replace(/\bsegur[ao]s?\b/g, "") : t; if(!RE_ACT.test(resto) && !RE_VAL.test(t)) F.push("actitud");
-  if(/\ben (?:el|la|un|una|nuestro) (?:hall|patio|gimnasio|cancha|multicancha|sala|pasillo)\b/.test(t)) F.push("lugar"); return F; }
+  if(/\ben (?:el|la|un|una|nuestro) (?:hall|patio|gimnasio|cancha|multicancha|sala|pasillo)\b/.test(t)) F.push("lugar"); if(actPegada(o)) F.push("unión"); return F; }
 /* Une las tres partes en una oración, así ninguna puede faltar */
-function unirTri(x){ if(!x || typeof x !== "object") return {o:String(x || "").replace(/\*\*/g, "").trim()}; const l = (v)=> String(v || "").replace(/\*\*/g, "").trim().replace(/^[,;:\s]+|[.,;:\s]+$/g, ""), min = (v)=> /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(v) ? v[0].toLowerCase() + v.slice(1) : v, h = l(x.h || x.habilidad), a = min(l(x.a || x.actitud)); let k = min(l(x.k || x.c || x.conocimiento)); if(h && planoTxt(k).startsWith(planoTxt(h) + " ")) k = k.slice(h.length).trim();
+function unirTri(x){ if(!x || typeof x !== "object") return {o:arreglaTri(String(x || "").replace(/\*\*/g, ""))}; const l = (v)=> String(v || "").replace(/\*\*/g, "").trim().replace(/^[,;:\s]+|[.,;:\s]+$/g, ""), min = (v)=> /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(v) ? v[0].toLowerCase() + v.slice(1) : v, h = l(x.h || x.habilidad), a = min(l(x.a || x.actitud)); let k = min(l(x.k || x.c || x.conocimiento)); if(h && planoTxt(k).startsWith(planoTxt(h) + " ")) k = k.slice(h.length).trim();
   const o = [h, k].filter(Boolean).join(" ") + (a ? ", " + a : ""); return {o:o ? o[0].toUpperCase() + o.slice(1) + "." : "", tri:h && k && a ? {h, k, a} : null}; }
-const objTri = (acts, curso)=> `El objetivo de la clase es TRIDIMENSIONAL: integra en una sola oración fluida las tres dimensiones del currículum chileno:
+const objTri = (acts, curso)=> `El objetivo de la clase es TRIDIMENSIONAL: una sola oración con las tres dimensiones del currículum chileno, en este orden: «habilidad + conocimiento, actitud»:
 1) Habilidad: un verbo en infinitivo observable, tomado del OA y sus indicadores.
 2) Conocimiento: el contenido específico que se trabaja en esta clase.
-3) Actitud: la disposición con que se trabaja${(acts||[]).length ? `. Elige la más pertinente de estas actitudes oficiales del programa y exprésala en pocas palabras: ${acts.join(" | ")}` : `, pertinente a la actividad y coherente con las Bases Curriculares`}.
+3) Actitud: la disposición con que el estudiante trabaja, después de una coma y con gerundio${(acts||[]).length ? `. Elige la más pertinente de estas actitudes oficiales del programa y exprésala en pocas palabras: ${acts.join(" | ")}` : `, pertinente a la actividad y coherente con las Bases Curriculares`}.
 Ejemplo: "Ejecutar pases y recepciones de balón en juegos reducidos, respetando las reglas y a los compañeros" (habilidad: ejecutar; conocimiento: pases y recepciones; actitud: respeto). ${TRI_NO} No escribas los nombres de las dimensiones ni agregues una segunda oración. Debe tener menos de 35 palabras, poder lograrse en una clase y ser comprensible para un estudiante${curso ? " de " + curso : ""}.`;
 const nivelDeCurso = (c)=>{ const m = String(c||"").match(/^(\d)° básico/); return m ? m[1] : null; };
 const maxOA = ()=> ["evaluacion","ensayo","diagnostica","pendiente"].includes(st.plantilla) ? 8 : 3;
@@ -2150,7 +2158,7 @@ $("#btnObjIA").onclick = async ()=>{
     const t = await llamarGemini(`Eres profesor de ${$("#selAsig").value} en Chile, curso ${$("#selCurso").value}. Redacta el objetivo de una clase.
 ${oas.length ? oas.map(o=>`OA del programa: ${o.c}: ${o.t}${(o.i||[]).length ? `\nIndicadores de evaluación${o.elegidos ? " elegidos por el profesor" : ""}: ` + o.i.join(" | ") : ""}`).join("\n") + "\n" : ""}${tema ? "Tema o idea: " + tema + "\n" : ""}El objetivo de la clase se construye desde el OA y sus indicadores: toma la habilidad y el contenido del OA y concrétalos en lo que muestran ${oas.some(o=>o.elegidos) ? "los indicadores elegidos" : "uno o dos de los indicadores"}, para que se pueda observar y evaluar en la clase.
 ${objTri(await actitudesDe($("#selAsig").value, nivelDeCurso($("#selCurso").value)), $("#selCurso").value)} Responde solo con la oración, sin comillas.`, null, {temp:0.5});
-    $("#txtObjetivo").value = String(t).trim().replace(/^["«“]|["»”]$/g, "").replace(/^objetivo( de la clase)?:\s*/i, "");
+    $("#txtObjetivo").value = arreglaTri(String(t).trim().replace(/^["«“]|["»”]$/g, "").replace(/^objetivo( de la clase)?:\s*/i, ""));
   }catch(e){ toast(esErrorRed(e) ? SIN_RED : "No se pudo proponer el objetivo", 4000); }
   b.disabled = false; b.innerHTML = "✨ Proponer";
 };
@@ -3080,7 +3088,7 @@ function pautaHTML(opts={}){
 /* ---------- Vista ficha ---------- */
 function abrirFicha(f){
   if(ticketSolo(f.data)) guardarFichas();
-  st.ficha = f; arreglarSolo(f); st.tab = 0; st.volverA = ""; document.body.classList.remove("editando");
+  st.ficha = f; if(!f.cfg.objetivo && !f.cfg.mant && actPegada(f.data.objetivo)){ f.data.objetivo = arreglaTri(f.data.objetivo); guardarFicha(); } arreglarSolo(f); st.tab = 0; st.volverA = ""; document.body.classList.remove("editando");
   ir("ficha"); completarOA(f);
 }
 function pintarTabs(){
@@ -3194,7 +3202,7 @@ ${oaTextos(f).map(o=>`OA del programa: ${o.c}: ${o.t}`).join("\n")}
 ${inds.length ? "Indicadores de evaluación: " + inds.slice(0,8).join(" | ") : ""}
 El objetivo de la clase se construye desde el OA y sus indicadores: toma la habilidad y el contenido del OA y concrétalos en lo que muestran uno o dos indicadores, para que se pueda observar y evaluar en la clase.
 ${esEval(f.cfg.plantilla) ? "Formato: una sola oración, verbo en infinitivo + contenido + cómo o para qué, que la entienda un estudiante de ese curso." : objTri(await actitudesDe(f.cfg.asig, nivelDeCurso(f.cfg.curso)), f.cfg.curso)} Responde solo con la oración, sin comillas.`, null, {temp:0.4});
-    f.data.objetivo = String(t).trim().replace(/^["«“]|["»”]$/g, "").replace(/^objetivo( de la clase)?:\s*/i, "");
+    f.data.objetivo = arreglaTri(String(t).trim().replace(/^["«“]|["»”]$/g, "").replace(/^objetivo( de la clase)?:\s*/i, ""));
     guardarFicha(); pintarHoja(); toast("Objetivo de la clase listo ✓");
   }catch(e){ toast(esErrorRed(e) ? SIN_RED : "No se pudo crear el objetivo", 4000); b.disabled = false; b.textContent = "✨ Crearlo desde el OA y sus indicadores"; }
 }
@@ -5815,7 +5823,7 @@ HERR.leccionario = (c)=>{
   const recientes = ()=> fichas.filter(f=> f.cfg && nivelDeCurso(f.cfg.curso) === K.curso.slice(1) && Date.now() - (f.actualizada || f.creada || 0) < 21 * 864e5).slice(0, 3);
   panelRedaccion(c, {tit:"Nuevo leccionario", archivo:"Instrucción leccionario", conCurso:true, foto:"rdAct",
   // la línea de indicadores queda siempre con el texto oficial de los que marcó el docente
-  final:(t)=>{ const F = formLecc();
+  final:(t)=>{ const F = formLecc(); if(!v_("rdOA")) t = t.split("\n").map(x=> /^\s*(?:\*\*)?objetivo/i.test(x) ? arreglaTri(x) : x).join("\n");
     if(F !== "comp"){ const L = t.replace(/\*\*/g, "").split("\n").map(x=> x.trim()).filter(Boolean), saca = (re)=>{ const x = L.find(y=> re.test(y)); return x ? x.replace(re, "").replace(/^[«"“]|[»"”]$/g, "").trim() : ""; };
       const O = /^[-•\s]*objetivo( de la clase)?\s*:\s*/i, A = /^[-•\s]*actividad( central)?\s*:\s*/i, solo = L.filter(x=> !/^(indicadores|inicio|cierre)\b.*:/i.test(x));
       const o = v_("rdOA") || saca(O) || (F === "obj" ? (solo[0] || "").replace(/^[^:]{0,28}:\s*/, "") : ""), a = saca(A) || (F === "act" ? (solo[0] || "").replace(/^[^:]{0,28}:\s*/, "") : "");
@@ -6429,7 +6437,7 @@ function ponerImagen(data, cfg){ if(!cfg.imgEn || !cfg.img || data.niveles.some(
 function completarPrueba(data, cfg){
   ponPuntosEsc(data, cfg);
   ponerImagen(data, cfg);
-  if(cfg.objetivo) data.objetivo = cfg.objetivo;
+  if(cfg.objetivo) data.objetivo = cfg.objetivo; else if(!cfg.mant) data.objetivo = arreglaTri(data.objetivo);
   const deProg = (cfg.oas||[]).flatMap(o=> o.i||[]).concat(cfg._prog || []); delete cfg._prog;
   const elegidos = (cfg.oas||[]).filter(o=> o.elegidos && (o.i||[]).length).flatMap(o=> o.i);
   if(cfg.plantilla !== "evaluacion"){ // en las guías, solo indicadores que existen en el programa (o los que marcó el profesor)
@@ -9893,31 +9901,31 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.77.0"></script>
-<script src="clases.js?v=3.77.0"></script>
-<script src="escenas.js?v=3.77.0"></script>
-<script src="pauta.js?v=3.77.0"></script>
-<script src="fotos.js?v=3.77.0"></script>
-<script src="lecturas.js?v=3.77.0"></script>
-<script src="actos.js?v=3.77.0"></script>
-<script src="aula.js?v=3.77.0"></script>
-<script src="ejemplos.js?v=3.77.0"></script>
-<script src="mantener.js?v=3.77.0"></script>
-<script src="accesible.js?v=3.77.0"></script>
-<script src="arreglos.js?v=3.77.0"></script>
-<script src="comprobar.js?v=3.77.0"></script>
-<script src="diagnostico.js?v=3.77.0"></script>
-<script src="analisis.js?v=3.77.0"></script>
-<script src="redaccion.js?v=3.77.0"></script>
-<script src="criterios.js?v=3.77.0"></script>
-<script src="sinimagen.js?v=3.77.0"></script>
-<script src="banco.js?v=3.77.0"></script>
-<script src="variedad.js?v=3.77.0"></script>
-<script src="anual.js?v=3.77.0"></script>
-<script src="tarjetas.js?v=3.77.0"></script>
-<script src="registro.js?v=3.77.0"></script>
-<script src="formativa.js?v=3.77.0"></script>
-<script src="ayuda.js?v=3.77.0"></script>
-<script src="informe.js?v=3.77.0"></script>
+<script src="laminas.js?v=3.78.0"></script>
+<script src="clases.js?v=3.78.0"></script>
+<script src="escenas.js?v=3.78.0"></script>
+<script src="pauta.js?v=3.78.0"></script>
+<script src="fotos.js?v=3.78.0"></script>
+<script src="lecturas.js?v=3.78.0"></script>
+<script src="actos.js?v=3.78.0"></script>
+<script src="aula.js?v=3.78.0"></script>
+<script src="ejemplos.js?v=3.78.0"></script>
+<script src="mantener.js?v=3.78.0"></script>
+<script src="accesible.js?v=3.78.0"></script>
+<script src="arreglos.js?v=3.78.0"></script>
+<script src="comprobar.js?v=3.78.0"></script>
+<script src="diagnostico.js?v=3.78.0"></script>
+<script src="analisis.js?v=3.78.0"></script>
+<script src="redaccion.js?v=3.78.0"></script>
+<script src="criterios.js?v=3.78.0"></script>
+<script src="sinimagen.js?v=3.78.0"></script>
+<script src="banco.js?v=3.78.0"></script>
+<script src="variedad.js?v=3.78.0"></script>
+<script src="anual.js?v=3.78.0"></script>
+<script src="tarjetas.js?v=3.78.0"></script>
+<script src="registro.js?v=3.78.0"></script>
+<script src="formativa.js?v=3.78.0"></script>
+<script src="ayuda.js?v=3.78.0"></script>
+<script src="informe.js?v=3.78.0"></script>
 </body>
 </html>
