@@ -13,7 +13,7 @@ const REGLA_VAR = `- Aunque se evalúe un solo indicador, cada pregunta lo mide 
 - No empieces dos preguntas con las mismas palabras ni repitas la situación cambiando solo los números o los nombres.
 - El dibujo, la tabla o el gráfico trata de lo mismo que la pregunta, lleva título y se entiende sin explicación. Usa solo representaciones que nombra el OA, su indicador o que el curso ya conoce.`;
 function reglaVariar(cfg){ if(!esEval(cfg.plantilla) && !["ficha","repaso","guia"].includes(cfg.plantilla)) return ""; if(cfg.mant) return "";
-  const n = cfg.mat && !cfg.mat.solo ? cfg.mat.faltan : cantN(cfg.cant) || {pocas:8, muchas:18}[cfg.cant] || 12, nc = +nivelDeCurso(cfg.curso) || 5, L = barajar(FORMAS_V[famV(cfg.asig)].filter(([k])=> !(k === "circular" && nc < 6) && !(k === "expresion" && nc < 3)), Date.now() % 1e6 + n), k = Math.min(n, L.length);
+  const n = cfg.mat && !cfg.mat.solo ? cfg.mat.faltan : cantN(cfg.cant) || {pocas:8, muchas:18}[cfg.cant] || 12, nc = +nivelDeCurso(cfg.curso) || 5, L = barajar(FORMAS_V[famV(cfg.asig)].filter(([k])=> !(k === "circular" && nc < 6) && !(k === "expresion" && nc < 3) && !(k === "foto" && cfg.figs === "no")), Date.now() % 1e6 + n), k = Math.min(n, L.length);
   return `
 PREGUNTAS DISTINTAS ENTRE SÍ (muy importante):
 ${REGLA_VAR}
@@ -55,7 +55,7 @@ ${REGLA_ITEM}
 ${REGLA_VAR}
 - No uses en "fig" estos dibujos, que ya se repiten: ${mas.join(", ") || "ninguno"}. Si la forma nueva no calza con el indicador, haz una situación sin dibujo.
 - 4 alternativas, una sola correcta ("correcta": posición desde 0). Conserva "ind", "hab" y "oa" tal como vienen.
-${catFig(cfg.asig, true, true)}
+${catFig(cfg.asig, true, true, cfg.figs === "no")}
 Responde SOLO con JSON: {"items":[{"n":1,"pregunta":"...","fig":{...} o nada,"opciones":["","","",""],"correcta":0,"clave":"copia exacta de la correcta"}]}`, null, {temp:.7}), espera(70000).then(()=>{ throw new Error("tiempo"); })])); }catch(e){ return; }
     (Array.isArray(R) ? R : R.items || []).forEach((r, k)=>{ const x = X[(+r.n || k + 1) - 1]; if(!x || !r.pregunta) return; const g = r.fig ? reparaFig(r.fig) : null; if(r.fig && !g) return; const N = normSec({tipo:"seleccion", items:[Object.assign({}, r, {fig:g || undefined, figOps:undefined})]}), z = N && N.items && N.items[0]; if(!z || z.correcta < 0 || z.opciones.length < Math.min(4, x.it.opciones.length) || new Set(z.opciones.map(planoTxt)).size < z.opciones.length || planoTxt(enunciado(z)) === planoTxt(enunciado(x.it))) return; if(g && formaIt(z) === x.f) return; if(!z.fig && pideImg(enunciado(z)).length) return;
       ["ind","hab","oa","eje"].forEach(c=>{ if(x.it[c]) z[c] = x.it[c]; }); const i = x.s.items.indexOf(x.it); if(i >= 0){ x.s.items[i] = z; x.it = z; n++; } }); }));
