@@ -393,7 +393,7 @@ function ponEscenas(P, R, solo){ const us = new Set(P.laminas.map(l=> esEsc(l.pi
   const or = (l)=> l.k === "objetivo" ? 2 : l.k === "portada" ? 0 : 1;
   L.filter(z=> !z.l.pic).sort((x, y)=> or(x.l) - or(y.l)).forEach(({l})=>{ const no = new Set([...us].concat(l.eno || [])), mv = l.mov && ESC_MOV[l.mov], po = l.k === "portada"; let k = "";
     if(mv && !no.has(mv)) k = mv; else if(po){ const t = l.tit + " " + P.tit, x = textoLam(l) + " " + (P.obj || ""); k = escenaDe(t, x, P.asig, no); } else if(ESC_FIN[l.k] && !(R && R[P.laminas.indexOf(l)] && !pidio.has(l))) k = finDe(l, no); if(!k && !mv && !po && (!R || pidio.has(l)) && l.k !== "pregunta") k = escenaDe(l.tit, textoLam(l) + " " + (l.q || ""), P.asig, no);
-    if(k) pon(l, k); else { const d = dibDe(l, P.asig); if(d && !P.laminas.some(x=> x.pic === d)) l.pic = d; } }); return n; }
+    if(k) pon(l, k); else { const d = dibDe(l, P.asig, new Set(P.laminas.map(x=> x.pic).filter(Boolean))); if(d) l.pic = d; } }); return n; }
 /* Ninguna imagen se repite en una presentación: ni entre láminas, ni entre los íconos, ni un ícono con la imagen de una lámina.
    Entre dos iguales queda la que eligió el profesor. Si una lista tiene un ícono repetido, toda la lista pasa a llevar números, para que quede pareja. Devuelve cuántas láminas perdieron su imagen */
 const claveImg = (l)=> l.fig ? "g:" + JSON.stringify(l.fig) : l.foto ? "f:" + (l.foto.id || l.foto.t || l.foto.u) : l.pic ? "u:" + PIC_URL(l.pic) : l.mov ? "m:" + l.mov : "";
