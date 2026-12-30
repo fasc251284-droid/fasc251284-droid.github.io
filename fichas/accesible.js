@@ -3,6 +3,7 @@
 const REGLA_ITEM = `- Cada ítem mide solo su indicador. Quita lo que estorba y no se está evaluando: datos que sobran, vocabulario difícil, situaciones que algunos estudiantes no conocen, enunciados largos. Si lo que se evalúa es justamente leer, el vocabulario o elegir los datos, eso no se simplifica.
 - Una sola pregunta o acción por ítem, en oraciones cortas y con un verbo claro. Si una palabra técnica no es lo evaluado, explícala entre paréntesis.
 - Prefiere enunciados en positivo. Si necesitas la negación, escríbela en mayúsculas: NO. Nunca uses doble negación.
+- Si el ítem pide inferir, deducir o interpretar, sigue siendo de inferencia: la respuesta no aparece escrita, pero el texto da al menos una pista clara que la sostiene y que permite descartar las otras alternativas. No lo conviertas en una pregunta literal.
 - Alternativas de largo parecido, sin "todas las anteriores" ni "ninguna de las anteriores".`;
 const REGLA_ACC = `
 Para que todos puedan mostrar lo que saben, sin bajar la exigencia:
