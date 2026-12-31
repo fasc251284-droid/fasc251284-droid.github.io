@@ -1187,7 +1187,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.96.0">
+<link rel="stylesheet" href="tema.css?v=3.97.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1391,6 +1391,8 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
       <h2>Documentos</h2>
       <b class="aj-sub">Papel</b>
       <div class="seg" id="segPapel"><button data-p="carta">Carta</button><button data-p="oficio">Oficio</button></div>
+      <span class="pide-et" style="display:block; margin:12px 0 6px">Diseño de guías, pruebas y planificaciones</span>
+      <div class="seg seg-col" data-color="color"><button type="button" data-v="1">Con color</button><button type="button" data-v="0">Sencillo</button></div>
       <details class="aj-det"><summary>Encabezado del colegio</summary>
         <label class="campo" style="margin-top:8px"><span>Línea 1</span><input class="inp enc" data-k="enc1"></label>
         <label class="campo"><span>Línea 2</span><input class="inp enc" data-k="enc2"></label>
@@ -1491,6 +1493,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
   <div id="dRev"></div>
   <div class="opcs" id="dOpcs"></div>
   <div class="seg" id="dPapel" style="margin-top:12px"><button data-p="carta">Papel carta</button><button data-p="oficio">Papel oficio</button></div>
+  <div class="seg seg-col" data-color="color" id="dColor" style="margin-top:8px"><button type="button" data-v="1">Con color</button><button type="button" data-v="0">Sencillo</button></div>
   <div class="fila2" style="margin-top:12px">
     <button class="btn pri" id="dPdf">👁️ Ver e imprimir</button>
     <button class="btn sec" id="dWord">📄 Word para editar</button>
@@ -1568,18 +1571,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.96.0"></script>
-<script src="omr.js?v=3.96.0"></script>
-<script src="simcemat.js?v=3.96.0"></script>
-<script src="modelos.js?v=3.96.0"></script>
-<script src="modelos2.js?v=3.96.0"></script>
-<script src="modelos3.js?v=3.96.0"></script>
-<script src="real.js?v=3.96.0"></script>
-<script src="imagenes.js?v=3.96.0"></script>
-<script src="precisas.js?v=3.96.0"></script>
+<script src="caligrafia.js?v=3.97.0"></script>
+<script src="omr.js?v=3.97.0"></script>
+<script src="simcemat.js?v=3.97.0"></script>
+<script src="modelos.js?v=3.97.0"></script>
+<script src="modelos2.js?v=3.97.0"></script>
+<script src="modelos3.js?v=3.97.0"></script>
+<script src="real.js?v=3.97.0"></script>
+<script src="imagenes.js?v=3.97.0"></script>
+<script src="precisas.js?v=3.97.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.96.0";
+const VERSION_APP = "3.97.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -1676,7 +1679,7 @@ const cargoProf = ()=> ASIG_PROF() === "Profesor/a jefe" ? "Profesor/a jefe" : "
 const OFICIO_PT = {width:612, height:935};
 function papelPDF(){ return ajustes.papel === "oficio" ? OFICIO_PT : "LETTER"; }
 function papelWord(){ return {width:12240, height: ajustes.papel === "oficio" ? 18709 : 15840}; }
-function pintarPapel(){ $$("#segPapel button, #dPapel button").forEach(b=> b.classList.toggle("on", b.dataset.p === (ajustes.papel||"carta"))); }
+function pintarPapel(){ if(typeof pintarColor === "function") pintarColor(); $$("#segPapel button, #dPapel button").forEach(b=> b.classList.toggle("on", b.dataset.p === (ajustes.papel||"carta"))); }
 
 /* Color de cada botón según su acción (IA, guardar, imprimir, WhatsApp, Word…) */
 function tonoBotones(){
@@ -2878,10 +2881,10 @@ function hojaHTML(ni, opts={}){
   const f = st.ficha, d = f.data, nv = d.niveles[ni], meta = NIVELES.find(n=>n.id===nv.nivel);
   const esPrueba = esEval(f.cfg.plantilla) || nv.secciones.some(s=>s.puntaje);
   const total = nv.secciones.reduce((s,x)=>s+(x.puntaje||0),0);
-  let h = `<div class="hoja ${opts.pdf?"pdf":""}" style="font-size:${(15*letraDe(f)).toFixed(2)}px">`;
+  const CO = colorDe(f); let h = `<div class="hoja ${opts.pdf?"pdf":""} ${CO ? "col" : ""}" style="font-size:${(15*letraDe(f)).toFixed(2)}px${CO ? `;--ck:${CO.k};--co:${CO.o};--cl:${CO.l}` : ""}">`;
   h += cabecera(f, meta, "", esReal(f) && document.body.classList.contains("editando"));
   if(esReal(f)){ h += portadaRealHTML(f, nv, meta) + `</div>` + (conHojaResp(f, nv) ? hojaRespHTML(f, nv, meta, opts) : "") + `<div class="hoja rl-hoja ${opts.pdf?"pdf":""}" style="font-size:${(15*letraDe(f)).toFixed(2)}px">${cabecera(f, meta)}`; nv.secciones.forEach((s, si)=>{ h += seccionHTML(s, ni, si); }); return h + `</div>`; }
-  h += `<div class="blk">${E("titulo", d.titulo, "div", "h-tit")}</div>`;
+  h += `<div class="blk h-banda">${E("titulo", d.titulo, "div", "h-tit")}${CO ? `<small>${esc(f.cfg.asig)} · ${esc(f.cfg.curso)}</small>` : ""}</div>`;
   h += `<div class="h-campos blk"><div>Nombre:</div><div class="medio">Curso:</div><div class="corto">Fecha:</div>${esPrueba?`<div class="corto">Puntaje: &nbsp;&nbsp;&nbsp;/${total||""}</div>`:""}</div>`;
   const oat = oaTextos(f);
   if(oat.length) h += `<div class="h-obj blk"><div><b>Objetivo de aprendizaje:</b> ${oaCompacto(f) && !document.body.classList.contains("editando") ? esc(oaCompacto(f)) : oat.map((o,k)=>`<b>${esc(o.c)}</b> ${E(`oaTxt.${k}.t`, o.t)}`).join(" ")}</div>${d.objetivo ? `<div class="h-obj2"><b>${etObjetivo(f)}:</b> ${E("objetivo", d.objetivo)}</div>` : ""}</div>`;
@@ -2948,7 +2951,7 @@ function cabecera(f, meta, extra, editaEnc){
 }
 function seccionHTML(s, ni, si){
   const p = `niveles.${ni}.secciones.${si}`, F_ = st.ficha, sim = esSimce(F_), o = inicioNum(F_, F_.data.niveles[ni], si);
-  let h = `<div class="sec" data-si="${si}">`;
+  const S_ = F_ && colorDe(F_) ? tonoC(colorDe(F_), si) : null; let h = `<div class="sec" data-si="${si}"${S_ ? ` style="--sk:${S_.k};--so:${S_.o};--sl:${S_.l}"` : ""}>`;
   if(esReal(F_)){ if(s.tipo === "texto") h += `<div class="rl-lee">${esc(leeReal(F_, F_.data.niveles[ni], si))}</div>${soloFig(s) ? "" : `<div class="rl-tt">${E(p+".titulo", s.titulo)}</div>`}`; }
   else h += `<div class="sec-t blk"><span>${ROM[si]||si+1}.</span>${E(p+".titulo", tituloSec(s))}${s.puntaje?`<span class="pts">(${s.puntaje} ${+s.puntaje === 1 ? "pt" : "pts"})</span>`:""}</div>`;
   if(s.consigna && s.tipo !== "dibujo" && !esReal(F_)) h += `<div class="sec-c">${negr(E(p+".consigna", s.consigna))}</div>`;
@@ -3058,8 +3061,8 @@ function ticketHTML(opts={}){
 }
 function pautaHTML(opts={}){
   const f = st.ficha, d = f.data;
-  let h = `<div class="hoja ${opts.pdf?"pdf":""}">` + cabecera(f, null, "PAUTA");
-  h += `<div class="blk"><div class="h-tit">Pauta: ${esc(d.titulo)}</div></div>`;
+  const CO = colorDe(f); let h = `<div class="hoja ${opts.pdf?"pdf":""} ${CO ? "col" : ""}"${CO ? ` style="--ck:${CO.k};--co:${CO.o};--cl:${CO.l};--sk:${CO.o}"` : ""}>` + cabecera(f, null, "PAUTA");
+  h += `<div class="blk h-banda"><div class="h-tit">Pauta: ${esc(d.titulo)}</div>${CO ? `<small>${esc(f.cfg.asig)} · ${esc(f.cfg.curso)}</small>` : ""}</div>`;
   d.niveles.forEach((nv, ni)=>{
     const meta = NIVELES.find(n=>n.id===nv.nivel);
     h += `<div class="pauta-n blk">${meta.pt} ${esc(meta.nom)}</div>`;
@@ -3659,7 +3662,7 @@ async function escudoDataURL(){
 /* PDF con texto real (nítido al imprimir), carta u oficio, cortes de página limpios */
 async function crearPDF(partes){
   const f = st.ficha, d = f.data; await listaFicha(f);
-  const AZUL = "#0f3a52", CELESTE = "#1f7fb0", ANCHO = 532; // ancho útil en puntos (carta con márgenes de 40)
+  const CO = colorDe(f), AZUL = CO ? CO.o : "#0f3a52", CELESTE = CO ? CO.k : "#1f7fb0", ANCHO = 532; // ancho útil en puntos (carta con márgenes de 40)
   let escudo = null; if(ajustes.escudo){ try{ escudo = await escudoDataURL(); }catch(e){} }
   const sinBordes = {hLineWidth:()=>0, vLineWidth:()=>0, paddingLeft:()=>0, paddingRight:()=>0, paddingTop:()=>0, paddingBottom:()=>0};
   const bordeGris = {hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#999", vLineColor:()=>"#999", paddingLeft:()=>5, paddingRight:()=>5, paddingTop:()=>4, paddingBottom:()=>4};
@@ -3680,15 +3683,15 @@ async function crearPDF(partes){
     const cols = [];
     if(escudo) cols.push({image:escudo, width:47, height:56});
     cols.push({width:"*", margin:[escudo ? 4 : 0, altoEnc(escudo, lineasEnc(f).length), 0, 0], stack: lineasEnc(f).map(l=>({text:l, fontSize:8, lineHeight:1.08}))});
-    return {stack:[{columns:cols, columnGap:6}, {canvas:[{type:"line", x1:0, y1:0, x2:(ancho || 595) - 80, y2:0, lineWidth:0.6, lineColor:"#c9d6df"}], margin:[0,6,0,0]}], margin:[40, 18, 40, 0]};
+    return {stack:[{columns:cols, columnGap:6}, {canvas:[{type:"line", x1:0, y1:0, x2:(ancho || 595) - 80, y2:0, lineWidth:0.6, lineColor:CO ? CO.l : "#c9d6df"}], margin:[0,6,0,0]}], margin:[40, 18, 40, 0]};
   }
   function cab(marca){
     const der = marca === "PAUTA" ? {text:"PAUTA", color:CELESTE, fontSize:8, bold:true, width:40, alignment:"right"} : puntos(marca);
     return {columns:[{text:"", width:"*"}, der], margin:[0,-4,0,4], _fijo:true};
   }
-  const titulo = (t)=>({text:t, fontSize:17, bold:true, color:AZUL, alignment:"center", margin:[0,0,0,8]});
+  const tituloS = (t)=>({text:t, fontSize:17, bold:true, color:AZUL, alignment:"center", margin:[0,0,0,8]}), titulo = (t)=> CO ? bandaC(t, `${f.cfg.asig} · ${f.cfg.curso}`, CO) : tituloS(t);
   function campos(esPrueba, total){
-    const c = (t)=>({text:t, fontSize:9.5, border:[false,false,false,true], margin:[0,6,0,1]});
+    const c = (t)=>({text:t, fontSize:9.5, color:CO ? CO.o : "#111", bold:!!CO, border:[false,false,false,true], margin:[0,6,0,1]});
     const e = {text:"", border:[false,false,false,false]};
     const fila = [c(ADAP ? "Nombre: " + ADAP.al : "Nombre:"), e, c("Curso:"), e, c("Fecha:")], anchos = ["*",12,100,12,85];
     if(esPrueba){ fila.push(e, c(`Puntaje:      /${total||""}`)); anchos.push(12, 85); }
@@ -3717,20 +3720,20 @@ async function crearPDF(partes){
     return h * kL;
   }
   function seccionPDF(s, ni, si, nivel){
-    const sim = esSimce(f), o = inicioNum(f, d.niveles[ni], si), num = (i)=> esReal(f) ? {text:[{text:`\u00a0${o+i+1}\u00a0`, bold:true, color:"#fff", background:NAR}, "  "]} : ({text:`${o+i+1}. `, bold:true});
-    const cabSec = {text:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, color:AZUL, fontSize:12}, s.puntaje ? {text:`   (${s.puntaje} ${+s.puntaje === 1 ? "pt" : "pts"})`, fontSize:9, color:"#555"} : ""], margin:[0,10,0,3]};
+    const sim = esSimce(f), o = inicioNum(f, d.niveles[ni], si), S = CO ? tonoC(CO, si) : null, letC = S ? {color:S.k} : {}, num = (i)=> esReal(f) ? {text:[{text:`\u00a0${o+i+1}\u00a0`, bold:true, color:"#fff", background:NAR}, "  "]} : Object.assign({text:`${o+i+1}. `, bold:true}, letC);
+    const cabSec = S ? secC(ROM[si]||si+1, tituloSec(s), S, s.puntaje ? `${s.puntaje} ${+s.puntaje === 1 ? "punto" : "puntos"}` : "") : {text:[{text:`${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, color:AZUL, fontSize:12}, s.puntaje ? {text:`   (${s.puntaje} ${+s.puntaje === 1 ? "pt" : "pts"})`, fontSize:9, color:"#555"} : ""], margin:[0,10,0,3]};
     const real = esReal(f), inicio = real ? (s.tipo === "texto" ? [{text:leeReal(f, d.niveles[ni], si), bold:true, margin:[0,8,0,6]}].concat(soloFig(s) ? [] : [{text:s.titulo, bold:true, fontSize:12.5, alignment:"center", margin:[0,0,0,4]}]) : []) : [cabSec]; if(!real && s.consigna && s.tipo !== "dibujo") inicio.push({text:runsNeg(s.consigna), fontSize:10, color:"#333", margin:[0,0,0,4]});
     const items = []; // cada uno queda entero en su página
     switch(s.tipo){
       case "texto":
         if(s.fig && figSVG(s.fig)) items.push(Object.assign(figPDF(s.fig, 515, [0,2,0,6]), {alignment:"center"})); if(soloFig(s)) break;
         items.push({table:{widths:["*"], body:[[{stack: real ? lineasReal(s.contenido).map(x=> x.sub ? {text:x.t, bold:true, color:NAR, margin:[0,4,0,3]} : {text:x.t, alignment:"justify", margin:[0,0,0,5]}) : s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(x=>({text:x, alignment:"justify", margin:[0,0,0,5]}))}]]},
-          layout:{hLineWidth:()=>0.7, vLineWidth:()=>0.7, hLineColor:()=> real ? NAR : "#c9d6de", vLineColor:()=> real ? NAR : "#c9d6de", fillColor:()=> real ? null : "#fbfdfe", paddingLeft:()=>9, paddingRight:()=>9, paddingTop:()=>7, paddingBottom:()=>3}, margin:[0,0,0,real ? 9 : 4]});
+          layout:{hLineWidth:()=>0.7, vLineWidth:()=>0.7, hLineColor:()=> real ? NAR : S ? S.k : "#c9d6de", vLineColor:()=> real ? NAR : S ? S.k : "#c9d6de", fillColor:()=> real ? null : S ? S.l : "#fbfdfe", paddingLeft:()=>9, paddingRight:()=>9, paddingTop:()=>7, paddingBottom:()=>3}, margin:[0,0,0,real ? 9 : 4]});
         break;
       case "seleccion": s.items.forEach((it, i)=>{
         /* Una alternativa por línea en todas las pruebas; si ocupa dos líneas, la segunda parte bajo el texto y no bajo la letra */
-        const ops = it.opciones.map((op,k)=>({columns:[{width:sim ? 20 : 16, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, {width:"*", text:op}], columnGap:0, margin:real ? [0, .8, 0, .8] : [0, sim ? 2 : 1, 0, sim ? 2 : 1]})), filas = ops.map(o=> [o]);
-        if(it.figOps){ const F = it.figOps.map((x, k)=>({columns:[{width:20, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, Object.assign({}, figPDF(x, 215, [0,1,0,5]))]}));
+        const ops = it.opciones.map((op,k)=>({columns:[Object.assign({width:sim ? 20 : 16, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, letC), {width:"*", text:op}], columnGap:0, margin:real ? [0, .8, 0, .8] : [0, sim ? 2 : 1, 0, sim ? 2 : 1]})), filas = ops.map(o=> [o]);
+        if(it.figOps){ const F = it.figOps.map((x, k)=>({columns:[Object.assign({width:20, text: sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true}, letC), Object.assign({}, figPDF(x, 215, [0,1,0,5]))]}));
           if(it.figOps[0].dib === "recta"){ items.push({stack:[{text:[num(i), it.pregunta]}, {stack:it.figOps.map((x, k)=>({columns:[{width:20, text:sim ? `${LETM[k]}.` : `${LET[k]})`, bold:true, margin:[0,12,0,0]}, Object.assign({}, figPDF(x, 330, [0,1,0,2]))]})), margin:[16,3,0,0]}], unbreakable:true, margin:[0,0,0,9]}); return; }
           items.push({stack:[{text:[num(i), it.pregunta]}, figPDF(it.fig, 440) || "", {table:{widths:["*","*"], body:[[F[0], F[1] || ""]].concat(F.length > 2 ? [[F[2], F[3] || ""]] : [])}, layout:sinBordes, margin:[16,3,0,0]}], unbreakable:true, margin:[0,0,0,9]}); return; }
         if(figLado(it)){ const g = figPDF(it.fig, 132, [0,0,0,0]), alto = g.width * figSVG(it.fig).h / figSVG(it.fig).w; items.push({stack:[{text:[num(i), it.pregunta]}, {columns:[Object.assign(g, {width:g.width}), {width:"*", table:{widths:["*"], body:filas}, layout:sinBordes, margin:[14, Math.max(0, (alto - filas.length * 17) / 2), 0, 0]}], columnGap:4, margin:[16,5,0,0]}], margin:[0,0,0,9]}); return; }
@@ -3741,8 +3744,8 @@ async function crearPDF(partes){
           {width:30, canvas:[{type:"rect", x:0, y:0, w:24, h:15, r:2, lineWidth:0.9, lineColor:"#333"}]},
           {width:"*", text:[num(i), it.afirmacion], margin:[0,1,0,0]}], columnGap:4, margin:[0,0,0,7]})); break;
       case "completar":
-        if(s.banco.length) inicio.push({table:{widths:["*"], body:[[{text:[{text:"Palabras:   ", bold:true, color:CELESTE}, s.banco.join("      ")]}]]},
-          layout:{hLineWidth:()=>0.9, vLineWidth:()=>0.9, hLineColor:()=>CELESTE, vLineColor:()=>CELESTE, hLineStyle:()=>({dash:{length:3, space:2}}), vLineStyle:()=>({dash:{length:3, space:2}}), paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>4, paddingBottom:()=>4}, margin:[0,0,0,6]});
+        if(s.banco.length) inicio.push({table:{widths:["*"], body:[[{text:[{text:"Palabras:   ", bold:true, color:S ? S.k : CELESTE}, s.banco.join("      ")]}]]},
+          layout:{hLineWidth:()=>0.9, vLineWidth:()=>0.9, hLineColor:()=> S ? S.k : CELESTE, vLineColor:()=> S ? S.k : CELESTE, hLineStyle:()=>({dash:{length:3, space:2}}), vLineStyle:()=>({dash:{length:3, space:2}}), paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>4, paddingBottom:()=>4}, margin:[0,0,0,6]});
         s.items.forEach((it, i)=> items.push({text:[num(i), blanco(it.texto)], margin:[0,0,0,8]})); break;
       case "unir": {
         const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si));
@@ -3765,7 +3768,7 @@ async function crearPDF(partes){
       }
       case "tabla":
         items.push({table:{headerRows:1, widths: f.cfg.plantilla === "registro" ? regAnchos(s, 532) : Array(s.columnas.length).fill("*"), heights:(r)=> r === 0 ? "auto" : f.cfg.plantilla === "registro" ? regAlto(s) : 20,
-          body:[s.columnas.map(c=>({text:c, bold:true, fillColor:"#e4f0f8", fontSize:10}))].concat(s.filas.map(r=> r.map(c=>({text:c, fontSize:10}))))}, layout:bordeGris, margin:[0,0,0,4]});
+          body:[s.columnas.map(c=>({text:c, bold:true, fillColor:S ? S.k : "#e4f0f8", color:S ? "#ffffff" : "#111", fontSize:10}))].concat(s.filas.map(r=> r.map(c=>({text:c, fontSize:10}))))}, layout:bordeGris, margin:[0,0,0,4]});
         break;
       case "dibujo":
         if(s.consigna) inicio.push({text:runsNeg(s.consigna), fontSize:10, color:"#333", margin:[0,0,0,4]});
@@ -3797,7 +3800,7 @@ async function crearPDF(partes){
     const oat = oaTextos(f);
     if(oat.length || d.objetivo) out.push({table:{widths:["*"], body:[[ oat.length ? {stack:[{text:[{text:"Objetivo de aprendizaje: ", bold:true}].concat(oaCompacto(f) ? [oaCompacto(f)] : oat.flatMap(o=>[{text:o.c + " ", bold:true}, o.t + " "])), fontSize:9.5}].concat(d.objetivo ? [{text:[{text:etObjetivo(f) + ": ", bold:true}, d.objetivo], fontSize:9.5, margin:[0,3,0,0]}] : [])}
       : {text:[{text:etObjetivo(f) + (d.oa ? ` (${d.oa})` : "") + ": ", bold:true}, d.objetivo], fontSize:9.5}]]},
-      layout:{hLineWidth:()=>0, vLineWidth:(i)=> i === 0 ? 3 : 0, vLineColor:()=>CELESTE, fillColor:()=>"#eef5fa", paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>4, paddingBottom:()=>4}, margin:[0,0,0,6]});
+      layout:{hLineWidth:()=>0, vLineWidth:(i)=> i === 0 ? 3 : 0, vLineColor:()=>CELESTE, fillColor:()=> CO ? CO.l : "#eef5fa", paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>4, paddingBottom:()=>4}, margin:[0,0,0,6]});
     const ejs = ejesDe(f), hbs = habsDe(f);
     if(hbs.length) out.push({text:[{text:"Habilidades a desarrollar: ", bold:true}, hbs.join(" · ")], fontSize:9.5, margin:[0,0,0,6]});
     const inds = indicadoresVer(f);
@@ -3814,7 +3817,7 @@ async function crearPDF(partes){
     const ni_ = d.niveles.indexOf(nv);
     if(esReal(f)){ const dato = (t, v)=> [{text:t, bold:true, fillColor:"#f9c9a0"}, {text:v || ""}]; return [cab(0), {text:"Hoja de respuestas", fontSize:14, bold:true, color:AZUL, margin:[0,0,0,3]}, {_libre:true, table:{widths:[86, "*"], body:[dato("Nombre", ADAP ? ADAP.al : ""), dato("Curso", f.cfg.curso)]}, layout:{hLineWidth:()=>0.8, vLineWidth:()=>0.8, paddingTop:()=>2, paddingBottom:()=>2}, fontSize:10, margin:[0,0,0,4]}, {text:INSTR_X, fontSize:8.5, margin:[0,0,0,4]},
       {svg:OMR.svg(q.map(letrasPreg), q.map(x=> x.num), ADAP ? ADAP.al : "", OMR.codPrueba(f.id + "-" + ni_), "", formaHoja(f, nv)), width:532}]; }
-    return [cab(meta.pt.length), titulo("Hoja de respuestas"), {text:`${d.titulo} · ${f.cfg.asig} · ${f.cfg.curso}`, fontSize:9.5, color:"#555", alignment:"center", margin:[0,-4,0,8]}, campos(false, 0),
+    return [CO ? {stack:[blancoC(), cab(meta.pt.length)]} : cab(meta.pt.length), tituloS("Hoja de respuestas"), {text:`${d.titulo} · ${f.cfg.asig} · ${f.cfg.curso}`, fontSize:9.5, color:"#555", alignment:"center", margin:[0,-4,0,8]}, campos(false, 0),
       {text:INSTR_OMR, fontSize:9.5, margin:[0,0,0,12]},
       {svg:OMR.svg(q.map(letrasPreg), q.map(x=> x.num), ADAP ? ADAP.al : "", OMR.codPrueba(f.id + "-" + ni_)), width:532}];
   }
@@ -3846,13 +3849,13 @@ async function crearPDF(partes){
         out.push({stack:[{text:esReal(f) ? rotReal(f, nv, si) : `${ROM[si]||si+1}. ${tituloSec(s)}`, bold:true, margin:[0,6,0,2]}].concat(r.map(l=>({text:l, color:"#1e6b49", margin:[14,0,0,2]}))), unbreakable:true});
       });
       const q = preguntasNum(f, nv).filter(x=> x.ev !== false);
-      const conHab = q.some(x=>x.hab), th = (t)=>({text:t, bold:true, fillColor:"#e4f0f8"});
+      const conHab = q.some(x=>x.hab), th = (t)=>({text:t, bold:true, fillColor:CO ? CO.o : "#e4f0f8", color:CO ? "#ffffff" : "#111"});
       if(esPruebaF(f, nv) && conHab) out.push({text:[{text:"Preguntas por habilidad: ", bold:true}, habsLista(f.cfg.asig).map(hb=>({hb, n:q.filter(x=>x.hab === hb).length})).filter(x=>x.n).map(x=>`${x.hb} ${x.n} (${Math.round(x.n*100/q.length)}%)`).join("   ·   ")], fontSize:9.5, margin:[0,8,0,0]});
       if(esPruebaF(f, nv) && q.some(x=>x.ind || x.hab)) out.push({stack:[{text:"Tabla de especificaciones", bold:true, color:AZUL, margin:[0,10,0,4], headlineLevel:110},
         (()=>{ const cOA = q.some(x=>x.oa), cCog = q.some(x=>x.cog), cErr = q.some(x=>x.err);
           const w = [22, cErr ? 55 : 80].concat(cOA ? [34] : [], conHab ? [62] : [], cCog ? [44] : [], ["*"], cErr ? ["*"] : []);
           return {table:{headerRows:1, dontBreakRows:true, widths:w, body:[[th("N°"), th("Respuesta")].concat(cOA ? [th("OA")] : [], conHab ? [th("Habilidad")] : [], cCog ? [th("Nivel")] : [], [th("Indicador que evalúa")], cErr ? [th("Error que revela / pauta")] : [])].concat(q.map(x=>[String(x.num), String(x.resp)].concat(cOA ? [x.oa || "—"] : [], conHab ? [x.hab || "—"] : [], cCog ? [x.cog || "—"] : [], [x.ind || "—"], cErr ? [x.err || "—"] : [])))}, layout:bordeGris, fontSize: cErr ? 8 : 9}; })()]});
-      rubricasDe(f, nv).forEach(r=> out.push({unbreakable:true, stack:[{text:r.tit, bold:true, color:AZUL, margin:[0,10,0,4], headlineLevel:110}, {_just:true, table:{headerRows:1, dontBreakRows:true, widths:[86, "*", "*", "*"], body:[r.cab.map(t=> ({text:t, bold:true, alignment:"center", fillColor:"#e4f0f8"}))].concat(r.filas.map(q=> q.map((t, k)=> k ? {text:t, alignment:"justify"} : {text:t, bold:true})))}, layout:bordeGris, fontSize:9}]}));
+      rubricasDe(f, nv).forEach(r=> out.push({unbreakable:true, stack:[{text:r.tit, bold:true, color:AZUL, margin:[0,10,0,4], headlineLevel:110}, {_just:true, table:{headerRows:1, dontBreakRows:true, widths:[86, "*", "*", "*"], body:[r.cab.map(t=> ({text:t, bold:true, alignment:"center", fillColor:CO ? CO.o : "#e4f0f8", color:CO ? "#ffffff" : "#111"}))].concat(r.filas.map(q=> q.map((t, k)=> k ? {text:t, alignment:"justify"} : {text:t, bold:true})))}, layout:bordeGris, fontSize:9}]}));
     });
     if(((d.ticket||{}).items||[]).length) out.push({stack:[{text:"Ticket de salida", bold:true, fontSize:13, color:AZUL, margin:[0,12,0,4]}].concat(d.ticket.items.map((it,k)=>({text:`${k+1}) ${it.resp || "Respuesta personal"}`, color:"#1e6b49", margin:[14,0,0,2]})))});
     if(formasDe(f).length) out.push({stack:[{text:TIT_FORMAS, bold:true, color:AZUL, margin:[0,10,0,4]}, {ul:formasDe(f).map(x=> ({text:sinEmoji(x), margin:[0,0,0,2]})), fontSize:10}], unbreakable:true});
@@ -3871,6 +3874,7 @@ async function crearPDF(partes){
     defaultStyle:{font:"Roboto", fontSize:11, lineHeight:1.15},
     content:contenido
   };
+  if(CO) def.background = fondoC(CO);
   /* la letra Roboto no trae flechas ni emojis: se cambian para que no salgan cuadritos */
   const limpiarTxt = (t)=> t.replace(/→|⟶|➜/g, "»").replace(/←/g, "«").replace(/(\d)\ufe0f?\u20e3/gu, "$1").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{260F}\u{2611}-\u{2712}\u{2715}-\u{27BF}\u{2300}-\u{23FF}\u{25B6}\u{25C0}\u{25FB}-\u{25FE}\u{2139}\u{E0020}-\u{E007F}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu, "");
   (function pasar(n){ if(Array.isArray(n)){ n.forEach((x,i)=>{ if(typeof x === "string") n[i] = limpiarTxt(x); else pasar(x); }); return; }
@@ -3896,7 +3900,7 @@ $("#dWord").onclick = async ()=>{
 };
 async function crearWord(partes){
   const D = window.docx; const f = st.ficha, d = f.data; await listaFicha(f);
-  const AZUL = "0F3A52", FUENTE = "Arial";
+  const CO = colorDe(f), AZUL = CO ? hexC(CO.o) : "0F3A52", CEL = CO ? hexC(CO.k) : "1F7FB0", CLA = CO ? hexC(CO.l) : "EEF5FA", FUENTE = "Arial"; let SW = null; /* color de la sección que se está armando */
   let escudo = null;
   if(ajustes.escudo){ try{ escudo = await (await fetch("escudo.png")).arrayBuffer(); }catch(e){} }
   let kL = 1; // letra: se agranda solo el contenido de la hoja
@@ -3916,39 +3920,40 @@ async function crearWord(partes){
     celdas.push(new D.TableCell({borders:sinBorde, width:{size:anchoTxt, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.CENTER,
       children: lineasEnc(f).map(l=> P(T(l, {font:"Calibri", size:16, color:"111111"}), {spacing:{after:0, line:228}}))}));
     celdas.push(new D.TableCell({borders:sinBorde, width:{size:1100, type:D.WidthType.DXA}, verticalAlign:D.VerticalAlign.TOP,
-      children:[P(T(extra, {size:18, color:"1F7FB0"}), {alignment:D.AlignmentType.RIGHT, spacing:{after:0}})]}));
+      children:[P(T(extra, {size:18, color:CEL}), {alignment:D.AlignmentType.RIGHT, spacing:{after:0}})]}));
     const NO = {style:D.BorderStyle.NONE, size:0, color:"FFFFFF"};
     return [new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, columnWidths:anchos, layout:D.TableLayoutType.FIXED, rows:[new D.TableRow({cantSplit:true, children:celdas})],
       borders:{top:NO, left:NO, right:NO, bottom:NO, insideHorizontal:NO, insideVertical:NO}}),
       P(T(""), {spacing:{after:60}})];
   }
   /* En el Word el encabezado del colegio va en el encabezado de página (se repite en todas las hojas); en el cuerpo queda solo la marca */
-  const cab = (extra)=> extra ? [P(T(extra, {size:18, color:"1F7FB0"}), {alignment:D.AlignmentType.RIGHT, spacing:{after:40}})] : [];
-  const titulo = (t)=> P(T(t, {bold:true, size:34, color:AZUL}), {alignment:D.AlignmentType.CENTER, spacing:{before:80, after:160}});
+  const cab = (extra)=> extra ? [P(T(extra, {size:18, color:CEL}), {alignment:D.AlignmentType.RIGHT, spacing:{after:40}})] : [];
+  const tituloS = (t)=> P(T(t, {bold:true, size:34, color:AZUL}), {alignment:D.AlignmentType.CENTER, spacing:{before:80, after:160}}), titulo = (t)=>{ if(!CO) return tituloS(t); const bo = {style:D.BorderStyle.SINGLE, size:36, color:AZUL, space:4}; return P([T(t, {bold:true, size:34, color:"FFFFFF"}), new D.TextRun({text:`${f.cfg.asig} · ${f.cfg.curso}`, font:FUENTE, size:19, color:hexC(CO.l), break:1})], {alignment:D.AlignmentType.CENTER, shading:{fill:AZUL, type:D.ShadingType.CLEAR, color:"auto"}, border:{top:bo, bottom:bo}, spacing:{before:120, after:240}}); };
   const NADA = {style:D.BorderStyle.NONE, size:0, color:"FFFFFF"};
   const lineas = (n)=> [new D.Table({width:{size:ANCHO-360, type:D.WidthType.DXA}, columnWidths:[ANCHO-360], layout:D.TableLayoutType.FIXED, indent:{size:360, type:D.WidthType.DXA},
     borders:{top:NADA, left:NADA, right:NADA, bottom:NADA, insideVertical:NADA, insideHorizontal:NADA},
     rows: Array.from({length:n}, (_, i)=> new D.TableRow({cantSplit:true, height:{value:Math.round(440*kL), rule:D.HeightRule.EXACT}, children:[new D.TableCell({borders:{top:NADA, left:NADA, right:NADA, bottom:{style:D.BorderStyle.SINGLE, size:4, color:"888888"}}, children:[new D.Paragraph({keepNext: i < n - 1, children:[]})]})]}))})];
   function tablaSimple(filas, cab_){
     return new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, rows: filas.map((f_, r)=> new D.TableRow({cantSplit:true, tableHeader: !!(cab_ && r === 0), height: cab_ && r && f.cfg.plantilla === "registro" ? {value:filas.length > 9 ? 440 : 560, rule:D.HeightRule.ATLEAST} : undefined, children: f_.map(c=> new D.TableCell({borders:bordes,
-      shading: (cab_ && r===0) ? {fill:"E4F0F8", type:D.ShadingType.CLEAR, color:"auto"} : undefined,
-      margins:{top:60, bottom:60, left:90, right:90}, children:[P(T(c, {bold: cab_ && r===0, size:20}), {spacing:{after:0}, keepNext: filas.length <= 9 && r < filas.length - 1})]}))}))});
+      shading: (cab_ && r===0) ? {fill:CO ? hexC((SW || CO).k) : "E4F0F8", type:D.ShadingType.CLEAR, color:"auto"} : undefined,
+      margins:{top:60, bottom:60, left:90, right:90}, children:[P(T(c, Object.assign({bold: cab_ && r===0, size:20}, CO && cab_ && r===0 ? {color:"FFFFFF"} : {})), {spacing:{after:0}, keepNext: filas.length <= 9 && r < filas.length - 1})]}))}))});
   }
   /* Las figuras van como imagen nítida */
   const FWM = new Map(); for(const nv_ of d.niveles) for(const s_ of nv_.secciones) for(const it_ of (s_.fig ? [s_] : []).concat(s_.items||[])) for(const x_ of figsDe(it_)){ const j_ = JSON.stringify(x_), g_ = figSVG(x_); if(g_ && !FWM.has(j_)) FWM.set(j_, {data: await svgPNG(g_.svg, g_.w, g_.h, SIMAT.fotosDe(x_).length ? 2 : 3), w:g_.w, h:g_.h}); }
   const FW = (x, k=1)=>{ const m = x && FWM.get(JSON.stringify(x)); if(!m) return null; const z = Math.min(k, 560/m.w); return new D.ImageRun({data:m.data, transformation:{width:Math.round(m.w*z), height:Math.round(m.h*z)}}); };
-  function cuerpoWord(nv, ni, out){ const sim = esSimce(f); const NW = (n)=> esReal(f) ? [T(`\u00a0${n}\u00a0`, {bold:true, color:"FFFFFF", shading:{type:D.ShadingType.CLEAR, color:"auto", fill:NAR.slice(1).toUpperCase()}}), T("  ")] : [T(`${n}. `, {bold:true})];
+  function cuerpoWord(nv, ni, out){ const sim = esSimce(f); const NW = (n)=> esReal(f) ? [T(`\u00a0${n}\u00a0`, {bold:true, color:"FFFFFF", shading:{type:D.ShadingType.CLEAR, color:"auto", fill:NAR.slice(1).toUpperCase()}}), T("  ")] : [T(`${n}. `, Object.assign({bold:true}, SW ? {color:hexC(SW.k)} : {}))];
     nv.secciones.forEach((s, si)=>{
-      const o = inicioNum(f, nv, si);
+      const o = inicioNum(f, nv, si); SW = CO ? tonoC(CO, si) : null;
       if(esReal(f)){ if(s.tipo === "texto"){ out.push(P(T(leeReal(f, nv, si), {bold:true}), {spacing:{before:120, after:120}, keepNext:true})); if(!soloFig(s)) out.push(P(T(s.titulo, {bold:true, size:25}), {alignment:D.AlignmentType.CENTER, spacing:{after:100}, keepNext:true})); } }
+      else if(SW){ const bo = {style:D.BorderStyle.SINGLE, size:12, color:hexC(SW.l), space:2}; out.push(P([T(`\u00a0${ROM[si]||si+1}\u00a0`, {bold:true, color:"FFFFFF", size:23, shading:{type:D.ShadingType.CLEAR, color:"auto", fill:hexC(SW.k)}}), T(`  ${tituloSec(s)}`, {bold:true, color:hexC(SW.o), size:23}), T(s.puntaje ? `   (${s.puntaje} ${+s.puntaje === 1 ? "punto" : "puntos"})` : "", {size:19, color:hexC(SW.o)})], {shading:{fill:hexC(SW.l), type:D.ShadingType.CLEAR, color:"auto"}, border:{top:bo, bottom:bo}, spacing:{before:260, after:120}, keepNext:true})); }
       else out.push(P([T(`${ROM[si]||si+1}. ${tituloSec(s)}`, {bold:true, color:AZUL, size:23}), T(s.puntaje ? `   (${s.puntaje} ${+s.puntaje === 1 ? "pt" : "pts"})` : "", {size:20, color:"555555"})], {spacing:{before:240, after:80}, keepNext:true}));
       if(s.consigna && !esReal(f)) out.push(P(runsNeg(s.consigna).map(r=> typeof r === "string" ? T(r, {size:21, color:"333333"}) : T(r.text, {size:21, color:"333333", bold:true})), {keepNext:true}));
       switch(s.tipo){
         case "texto": if(FW(s.fig)) out.push(P([FW(s.fig, Math.min(1.1, 820 / figSVG(s.fig).h))], {alignment:D.AlignmentType.CENTER, spacing:{after:140}})); if(soloFig(s)) break; if(esReal(f)){ const bo = {style:D.BorderStyle.SINGLE, size:8, color:NAR.slice(1).toUpperCase(), space:7}; lineasReal(s.contenido).forEach(x=> out.push(P(T(x.t, x.sub ? {bold:true, color:bo.color} : {}), {alignment:x.sub ? D.AlignmentType.LEFT : D.AlignmentType.JUSTIFIED, keepNext:true, keepLines:true, border:{top:bo, bottom:bo, left:bo, right:bo}, indent:{left:160, right:160}, spacing:{after:100}}))); out.push(P(T(""), {spacing:{after:60}})); break; } s.contenido.split(/\n\s*\n|\n/).filter(x=>x.trim()).forEach(x=> out.push(P(T(x), {alignment:D.AlignmentType.JUSTIFIED, keepLines:false, spacing:{after:120}}))); break;
         case "seleccion": s.items.forEach((it,i)=>{ out.push(P([...NW(o+i+1), T(it.pregunta)], {keepNext:true})); if(FW(it.fig)) out.push(P([FW(it.fig)], {indent:{left:400}, keepNext:true})); if(it.figOps){ it.figOps.forEach((x,k)=> out.push(P([T(sim ? `${LETM[k]}.   ` : `${LET[k]}) `, {bold:true}), FW(x, .85)], {indent:{left:500}, spacing:{after:60}, keepNext: k < it.figOps.length-1}))); out.push(P(T(""), {spacing:{after:40}})); return; } it.opciones.forEach((op,k)=> out.push(P([T(sim ? `${LETM[k]}.` : `${LET[k]})`, {bold:true}), new D.TextRun({children:[new D.Tab()]}), T(op)], {indent:{left:880, hanging:380}, tabStops:[{type:D.TabStopType.LEFT, position:880}], spacing:{after:40}, keepNext: k < it.opciones.length-1}))); out.push(P(T(""), {spacing:{after:40}})); }); break;
-        case "vf": s.items.forEach((it,i)=> out.push(sim ? P([...NW(o+i+1), T(it.afirmacion), T("  (V o F en tu hoja de respuestas)", {size:17, color:"666666"})]) : P([T("____  ", {bold:true}), T(`${i+1}. `, {bold:true}), T(it.afirmacion)]))); break;
+        case "vf": s.items.forEach((it,i)=> out.push(sim ? P([...NW(o+i+1), T(it.afirmacion), T("  (V o F en tu hoja de respuestas)", {size:17, color:"666666"})]) : P([T("____  ", {bold:true}), T(`${i+1}. `, Object.assign({bold:true}, SW ? {color:hexC(SW.k)} : {})), T(it.afirmacion)]))); break;
         case "completar":
-          if(s.banco.length) out.push(P([T("Palabras: ", {bold:true, color:"1F7FB0"}), T(s.banco.join("     "))], {border:{top:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, bottom:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, left:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}, right:{style:D.BorderStyle.DASHED,size:6,color:"1F7FB0",space:4}}, spacing:{after:160}}));
+          if(s.banco.length) out.push(P([T("Palabras: ", {bold:true, color:CEL}), T(s.banco.join("     "))], {border:{top:{style:D.BorderStyle.DASHED,size:6,color:CEL,space:4}, bottom:{style:D.BorderStyle.DASHED,size:6,color:CEL,space:4}, left:{style:D.BorderStyle.DASHED,size:6,color:CEL,space:4}, right:{style:D.BorderStyle.DASHED,size:6,color:CEL,space:4}}, spacing:{after:160}}));
           s.items.forEach((it,i)=> out.push(P([...NW(o+i+1), T(it.texto.replace(/_{2,}/g, "______________"))], {spacing:{after:120}}))); break;
         case "unir": { const orden = barajar(s.pares.map((_,i)=>i), semillaDe(ni, si)); out.push(tablaSimple(s.pares.map((pr,i)=> [`${i+1}. ${pr.a}`, `(____) ${s.pares[orden[i]].b}`]), false)); break; }
         case "ordenar": { const orden = barajar(s.items.map((_,i)=>i), semillaDe(ni, si)); orden.forEach(j=> out.push(P([T("(____)  ", {bold:true}), T(s.items[j])]))); break; }
@@ -3980,10 +3985,10 @@ async function crearWord(partes){
     kL = 1; const encabezado = cab(meta.pt); kL = letraDe(f);
     const out = encabezado.concat([titulo(d.titulo),
       P(T((ADAP ? "Nombre: " + ADAP.al + "   " : "Nombre: ______________________________   ") + "Curso: ________   Fecha: ________" + (esPrueba ? `   Puntaje: ____/${total||""}` : ""), {size:20}), {spacing:{after:160}})]);
-    const oat = oaTextos(f), cajaObj = {shading:{fill:"EEF5FA", type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:"1F7FB0", space:6}}};
+    const oat = oaTextos(f), cajaObj = {shading:{fill:CLA, type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:CEL, space:6}}};
     if(oat.length) out.push(P([T("Objetivo de aprendizaje: ", {bold:true, size:20})].concat(oaCompacto(f) ? [T(oaCompacto(f), {size:20})] : oat.flatMap(o=>[T(o.c + " ", {bold:true, size:20}), T(o.t + " ", {size:20})])), Object.assign({spacing:{after: d.objetivo ? 0 : 120}}, cajaObj)));
     if(d.objetivo && oat.length) out.push(P([T(etObjetivo(f) + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], Object.assign({spacing:{after:120}}, cajaObj)));
-    else if(d.objetivo) out.push(P([T(etObjetivo(f) + (d.oa ? ` (${d.oa})` : "") + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], {shading:{fill:"EEF5FA", type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:"1F7FB0", space:6}}, spacing:{after:120}}));
+    else if(d.objetivo) out.push(P([T(etObjetivo(f) + (d.oa ? ` (${d.oa})` : "") + ": ", {bold:true, size:20}), T(d.objetivo, {size:20})], {shading:{fill:CLA, type:D.ShadingType.CLEAR, color:"auto"}, border:{left:{style:D.BorderStyle.SINGLE, size:24, color:CEL, space:6}}, spacing:{after:120}}));
     const ejs = ejesDe(f), hbs = habsDe(f);
     if(hbs.length) out.push(P([T("Habilidades a desarrollar: ", {bold:true, size:20}), T(hbs.join(" · "), {size:20})], {spacing:{after:100}}));
     const inds = indicadoresVer(f);
@@ -3996,7 +4001,7 @@ async function crearWord(partes){
       const q = preguntasNum(f, nv).filter(x=> x.tipo === "seleccion" || x.tipo === "vf");
       out.push(new D.Paragraph({children:[], pageBreakBefore:true}));
       kL = 1; cab(meta.pt).forEach(x=> out.push(x));
-      out.push(titulo("Hoja de respuestas"));
+      out.push(tituloS("Hoja de respuestas"));
       out.push(P(T(`${d.titulo} · ${f.cfg.asig} · ${f.cfg.curso}`, {size:19, color:"555555"}), {alignment:D.AlignmentType.CENTER, spacing:{after:120}}));
       out.push(P(T((ADAP ? "Nombre: " + ADAP.al + "   " : "Nombre: ______________________________   ") + "Curso: ________   Fecha: ________", {size:20}), {spacing:{after:160}}));
       out.push(P(T(INSTR_OMR, {size:19}), {spacing:{after:160}}));
@@ -4006,7 +4011,7 @@ async function crearWord(partes){
     return out;
   }
   function bloquePauta(){
-    kL = 1;
+    kL = 1; SW = null;
     const out = cab("PAUTA").concat([titulo("Pauta: " + d.titulo)]);
     if(oaCompacto(f)){ out.push(P([T(f.cfg.plantilla === "diagnostica" ? "OA que se diagnostican" : "Objetivos de aprendizaje evaluados", {bold:true, size:20})], {spacing:{after:60}})); oaTextos(f).forEach(o=> out.push(P([T(o.c + ": ", {bold:true, size:18}), T(o.t, {size:18})], {spacing:{after:40}, alignment:D.AlignmentType.JUSTIFIED}))); }
     d.niveles.forEach((nv, ni)=>{
@@ -4054,7 +4059,7 @@ async function crearWord(partes){
   }
   const secciones = []; for(const pt of partes) secciones.push({
     properties:{page:{size:papelWord(), margin:{top:2000, bottom:900, left:1080, right:1080, header:420}}},
-    headers:{default: new D.Header({children: (kL = 1, cabTabla("").slice(0, 1).concat([new D.Paragraph({border:{bottom:{style:D.BorderStyle.SINGLE, size:4, color:"C9D6DF", space:1}}, spacing:{before:60, after:0}, children:[]})]))})},
+    headers:{default: new D.Header({children: (kL = 1, cabTabla("").slice(0, 1).concat([new D.Paragraph({border:{bottom:{style:D.BorderStyle.SINGLE, size:CO ? 18 : 4, color:CO ? CEL : "C9D6DF", space:1}}, spacing:{before:60, after:0}, children:[]})]))})},
     children: pt === "pauta" ? bloquePauta() : pt === "ticket" ? bloqueTicket() : await bloqueHoja(pt)
   });
   const doc = new D.Document({creator:"", lastModifiedBy:"", title:d.titulo, description:"", styles:{default:{document:{run:{font:FUENTE, size:22}}}}, sections:secciones});
@@ -5977,27 +5982,27 @@ async function letraPlanilla(){ await cargarPdfmake(); if(pdfMake.vfs["planilla-
   for(const w of ["regular", "bold"]){ const r = await fetch(`fuentes/planilla-${w}.ttf`); if(!r.ok) throw new Error("No se pudo cargar la letra del formato. Revisa tu conexión."); const b = new Uint8Array(await r.arrayBuffer()); let s = ""; for(let i=0; i<b.length; i+=8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); pdfMake.vfs[`planilla-${w}.ttf`] = btoa(s); }
   pdfMake.fonts = Object.assign({Roboto:{normal:"Roboto-Regular.ttf", bold:"Roboto-Medium.ttf", italics:"Roboto-Italic.ttf", bolditalics:"Roboto-MediumItalic.ttf"}}, pdfMake.fonts || {}, {Planilla:{normal:"planilla-regular.ttf", bold:"planilla-bold.ttf", italics:"planilla-regular.ttf", bolditalics:"planilla-bold.ttf"}}); }
 async function pdfPlanMes(p, prof){
-  await letraPlanilla(); const esc_ = ajustes.escudo ? await escudoDataURL().catch(()=> null) : null, G = await filasOA(p), W = 692, AZ = "#dbe5f1", lim = (t)=> sinEmoji(String(t || "").trim());
-  const cab = (t)=>({text:t, bold:true, fontSize:12, fillColor:AZ}), tx = (t)=>({text:lim(t)}), par = (a, b)=>({text:[{text:a, bold:true}, lim(b)]});
-  const cuadro = (widths, body, mas={})=>({table:Object.assign({widths, body}, mas), layout:{hLineWidth:()=> .6, vLineWidth:()=> .6, hLineColor:()=> "#000", vLineColor:()=> "#000", paddingLeft:()=> 5.4, paddingRight:()=> 5.4, paddingTop:()=> 2, paddingBottom:()=> 2}});
+  await letraPlanilla(); const esc_ = ajustes.escudo ? await escudoDataURL().catch(()=> null) : null, G = await filasOA(p), W = 692, C = colorMes() ? temaC(p.asig) : null, AZ = "#dbe5f1", lim = (t)=> sinEmoji(String(t || "").trim());
+  const cab = (t)=>({text:t, bold:true, fontSize:12, fillColor:C ? C.l : AZ, color:C ? C.o : "#000"}), cabT = (t)=> C ? {text:t, bold:true, fontSize:12, fillColor:C.o, color:"#ffffff"} : cab(t), cabS = (i)=> C ? {text:`Semana ${i + 1}`, bold:true, fontSize:12, fillColor:tonoC(C, i).k, color:"#ffffff"} : cab(`Semana ${i + 1}`), tx = (t)=>({text:lim(t)}), par = (a, b)=>({text:[C ? {text:a, bold:true, color:C.o} : {text:a, bold:true}, lim(b)]});
+  const cuadro = (widths, body, mas={})=>({table:Object.assign({widths, body}, mas), layout:{hLineWidth:()=> .6, vLineWidth:()=> .6, hLineColor:()=> C ? "#b4c3ce" : "#000", vLineColor:()=> C ? "#b4c3ce" : "#000", paddingLeft:()=> 5.4, paddingRight:()=> 5.4, paddingTop:()=> 2, paddingBottom:()=> 2}});
   const reparte = (L)=>{ const libre = W - L.length * 10.8 - (L.length + 1) * .6, t = L.reduce((a, b)=> a + b, 0); return L.map(x=> Math.floor(libre * x / t * 10) / 10); };
   /* el número dice cuánto espacio necesita el título para no quedar solo al final de la hoja */
-  const tit = (n, t, alto)=>({text:`${n}.     ${t}`, bold:true, fontSize:12, margin:[16, 16, 0, 9], headlineLevel:Math.round(Math.min(330, Math.max(80, alto)))});
+  const tit = (n, t, alto)=>({text:C ? [{text:`\u00a0${n}\u00a0`, color:"#ffffff", background:C.k}, `   ${t}`] : `${n}.     ${t}`, color:C ? C.o : "#000", bold:true, fontSize:12, margin:[16, 16, 0, 9], headlineLevel:Math.round(Math.min(330, Math.max(80, alto)))});
   const A1 = reparte([1204, 2835, 2977, 2977, 3544]), hab = {stack:p.habs.filter(Boolean).map(x=> tx("• " + x))}, act = {stack:p.acts.filter(Boolean).map(x=> tx("• " + x))}, alto1 = G.map(altoOA), cabe = alto1.reduce((a, b)=> a + b, 0) < 335;
   const F1 = (G.length ? G : [{c:"", t:"", inds:p.inds || []}]).map((g, i, L)=> [tx(p.unidad), g.c ? par(g.c + ": ", g.t) : "", {stack:g.inds.map(x=> tx("• " + x))}, ...[hab, act].map(x=> !cabe ? copiaPDF(x) : i ? "" : Object.assign({rowSpan:L.length}, x))]);
   const A2 = reparte([1321, 1969, 7200, 1560, 1701]), F2 = [], alto2 = [];
-  for(let i=0; i<5; i++){ const s = p.sem[i], sm = cab(`Semana ${i + 1}`); if(!s){ F2.push([sm, "", "", "", ""]); continue; } if(!s.clases.length){ F2.push([sm, "", tx("Sin clases" + (s.motivo ? ": " + s.motivo : "") + "."), "", ""]); continue; }
+  for(let i=0; i<5; i++){ const s = p.sem[i], sm = cabS(i); if(!s){ F2.push([sm, "", "", "", ""]); continue; } if(!s.clases.length){ F2.push([sm, "", tx("Sin clases" + (s.motivo ? ": " + s.motivo : "") + "."), "", ""]); continue; }
     s.clases.forEach((k, n)=> partesClase(k, n).forEach((P, q)=>{ F2.push([Object.assign({}, sm), q ? par(P.r.replace(/: $/, ""), "") : par(P.r, k.o), {stack:[par(P.r, q ? "" : fechaCorta(k.f) + horasTx(k)), ...P.L.map(([e, t])=> par(e, t))]}, tx(s.rec), tx(s.ev)]); alto2.push(12.7 * Math.max(q ? 1 : lineasPM(P.r + k.o, A2[1]), 1 + P.L.reduce((a, [e, t])=> a + lineasPM(e + t, A2[2]), 0)) + 6); })); }
   const pie = (p.pie || []).filter(x=> x.n || x.d || x.a), F3 = pie.map(x=> [tx(x.n), tx(x.d), tx(x.a)]); while(F3.length < 4) F3.push([" ", " ", " "]); const R = p.ref || {};
   const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, "Unidad Técnico Pedagógica"].filter(x=> String(x || "").trim());
-  await hacerPDF({_fijo:true, pageOrientation:"landscape", pageMargins:[50, 86, 50, 40], defaultStyle:{font:"Planilla", fontSize:11, lineHeight:1},
+  await hacerPDF({_fijo:true, ...(C ? {background:fondoC(C)} : {}), pageOrientation:"landscape", pageMargins:[50, C ? 98 : 86, 50, 40], defaultStyle:{font:"Planilla", fontSize:11, lineHeight:1},
     header:()=>({columns:[...(esc_ ? [{image:esc_, width:47, height:56}] : []), {width:"*", margin:[4, altoEnc(esc_, lineas.length, LIN_PLA), 0, 0], stack:lineas.map(l=>({text:l, fontSize:8.5, lineHeight:1.15}))}], columnGap:6, margin:[50, 20, 50, 0]}),
     footer:(a, b)=> b > 1 ? {text:`${a} / ${b}`, alignment:"right", fontSize:8, color:"#667", margin:[50, 12, 50, 0]} : null,
-    content:[{text:"PLANIFICACIÓN MENSUAL DOCENTE", bold:true, fontSize:12, alignment:"center", margin:[0, 0, 0, 10]},
+    content:[C ? bandaC("PLANIFICACIÓN MENSUAL DOCENTE", "", C, {fs:15}) : {text:"PLANIFICACIÓN MENSUAL DOCENTE", bold:true, fontSize:12, alignment:"center", margin:[0, 0, 0, 10]},
       cuadro(reparte([2333, 4518, 1460, 5226]), [[cab("Docente"), tx(prof), cab("Asignatura"), tx(p.asig)], [cab("Co docente PIE"), tx(p.co), cab("Curso"), tx(nombreCurso(p.curso))], [cab("Fecha"), Object.assign({colSpan:3}, tx(mesNom(p.mes))), "", ""]]),
-      tit("I", "INFORMACIÓN CURRICULAR:", 60 + (alto1[0] || 20)), cuadro(A1, [["Unidad", "OA", "Indicadores", "Habilidades", "Actitudes"].map(cab), ...F1], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
-      tit("II", "PLANIFICACIÓN MENSUAL", 60 + (alto2[0] || 20)), cuadro(A2, [["Semana", "Objetivo de la clase", "Actividades", "Recursos", "Evaluación"].map(cab), ...F2], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
-      tit("III", "REGISTRO PIE Y APOYOS", 100), cuadro(reparte([3215, 3238, 5978]), [["Nombre estudiante", "Diagnóstico/NEE", "Adecuaciones"].map(cab), ...F3], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
+      tit("I", "INFORMACIÓN CURRICULAR:", 60 + (alto1[0] || 20)), cuadro(A1, [["Unidad", "OA", "Indicadores", "Habilidades", "Actitudes"].map(cabT), ...F1], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
+      tit("II", "PLANIFICACIÓN MENSUAL", 60 + (alto2[0] || 20)), cuadro(A2, [["Semana", "Objetivo de la clase", "Actividades", "Recursos", "Evaluación"].map(cabT), ...F2], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
+      tit("III", "REGISTRO PIE Y APOYOS", 100), cuadro(reparte([3215, 3238, 5978]), [["Nombre estudiante", "Diagnóstico/NEE", "Adecuaciones"].map(cabT), ...F3], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
       {unbreakable:true, stack:[Object.assign(tit("IV", "REFLEXIÓN PEDAGÓGICA MENSUAL", 0), {headlineLevel:undefined}), cuadro(reparte([3721, 9191]), [["Logros observados:", R.l], ["Dificultades detectadas:", R.d], ["Ajustes para el mes siguiente:", R.a]].map(([a, b])=> [cab(a), tx(b)])),
         {text:"Normativa de referencia: Decreto 67/2018, Decreto 83/2015, Decreto 170/2009, Bases Curriculares vigentes y orientaciones MINEDUC.", fontSize:10, margin:[0, 14, 0, 0]}]}]}, nombrePM(p)); }
 const nombrePM = (p)=> `Planificación mensual ${mesNom(p.mes)} ${nombreCurso(p.curso).replace("°", "")}`;
@@ -6043,6 +6048,7 @@ async function wordPlanMes(p, prof){
   ["l","d","a"].forEach((k, i)=> poner(celda(T[4], i, 1), lin((p.ref||{})[k])));
   if(pie.length <= 6) filas(T[3]).slice(0, -1).forEach(junto);
   filas(T[3]).forEach((tr, i)=>{ regla(tr, "cantSplit"); if(!i){ regla(tr, "tblHeader"); junto(tr); } });
+  if(colorMes()) pintaMesW(X, W_NS, p.asig, T);
   let xml = new XMLSerializer().serializeToString(X); if(!/^<\?xml/.test(xml)) xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + xml;
   z.file("word/document.xml", xml, {createFolders:false}); return z.generateAsync({type:"blob", compression:"DEFLATE", mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}); }
 /* Clases ya planificadas de un curso y asignatura, en orden de fecha */
@@ -6186,7 +6192,7 @@ Responde solo JSON: {"habs":["…"],"acts":[1],"clases":[{"n":1,"oa":["OA 1"],"i
     const ta = (ruta, v, et, alto=64, ph="")=>`<label class="campo"><span>${et}</span><textarea class="inp" data-r="${ruta}" style="min-height:${alto}px" placeholder="${ph}">${esc(v)}</textarea></label>`;
     c.innerHTML = `<button class="btn sec" id="pmVol" style="margin-bottom:10px">‹ Planificaciones</button>
       <div class="card"><h2>${esc(mesNom(p.mes))}</h2><p class="nota" style="margin-top:0">${esc(nombreCurso(p.curso))} · ${esc(p.asig)}. Toca un texto para corregirlo; se guarda solo.</p>
-        <div class="fila2"><button class="btn pri" id="pmPdfV">${ico("file-text")} Ver y PDF</button><button class="btn sec" id="pmWord">${ico("download")} Word</button></div><p class="nota" style="margin:8px 0 0">El PDF muestra cada hoja antes de imprimir. El Word es el formato del colegio, para editarlo.</p>${ajustes.clave && p.sem.some(s=> s.clases.some(k=> !k.d)) ? `<button class="btn sec full" id="pmSigue" style="margin-top:10px">✨ Completar lo que falta (${p.sem.flatMap(s=> s.clases).filter(k=> !k.d).length})</button>` : ""}${flojos(p).length ? `<button class="btn sec full" id="pmTri" style="margin-top:10px">✨ Corregir ${nq(flojos(p).length, "objetivo", "objetivos")}</button><p class="nota" style="margin:6px 0 0">No ${flojos(p).length === 1 ? "es tridimensional" : "son tridimensionales"} (habilidad, conocimiento y actitud) o ${flojos(p).length === 1 ? "nombra" : "nombran"} el lugar. Las actividades no cambian.</p>` : ""}</div>
+        ${segColor(true)}<div class="fila2" style="margin-top:10px"><button class="btn pri" id="pmPdfV">${ico("file-text")} Ver y PDF</button><button class="btn sec" id="pmWord">${ico("download")} Word</button></div><p class="nota" style="margin:8px 0 0">El PDF muestra cada hoja antes de imprimir. El Word trae las mismas tablas del formato del colegio.</p>${ajustes.clave && p.sem.some(s=> s.clases.some(k=> !k.d)) ? `<button class="btn sec full" id="pmSigue" style="margin-top:10px">✨ Completar lo que falta (${p.sem.flatMap(s=> s.clases).filter(k=> !k.d).length})</button>` : ""}${flojos(p).length ? `<button class="btn sec full" id="pmTri" style="margin-top:10px">✨ Corregir ${nq(flojos(p).length, "objetivo", "objetivos")}</button><p class="nota" style="margin:6px 0 0">No ${flojos(p).length === 1 ? "es tridimensional" : "son tridimensionales"} (habilidad, conocimiento y actitud) o ${flojos(p).length === 1 ? "nombra" : "nombran"} el lugar. Las actividades no cambian.</p>` : ""}</div>
       <details class="card co-habs"><summary><b>Información curricular</b><small>${p.oas.map(o=> esc(o.c)).join(", ")}</small></summary><div style="margin-top:8px">${ta("unidad", p.unidad, "Unidad", 48)}${ta("co", p.co, "Co docente PIE", 48)}${ta("inds", p.inds.join("\n"), "Indicadores (uno por línea)", 110)}${ta("habs", p.habs.join("\n"), "Habilidades (una por línea)", 90)}${ta("acts", p.acts.join("\n"), "Actitudes (una por línea)", 90)}</div></details>
       ${p.sem.map((s, i)=> s.clases.length ? `<details class="card co-habs" ${i === p.sem.findIndex(x=> x.clases.length) ? "open" : ""}><summary><b>Semana ${i + 1}</b><small>${s.clases.length} ${s.clases.length === 1 ? "clase" : "clases"}</small></summary><div style="margin-top:8px">${s.clases.map((k, n)=> `<p class="pm-clase">Clase ${n + 1} · ${fechaCorta(k.f)}${horasTx(k)}</p>${ta(`sem.${i}.clases.${n}.o`, k.o, "Objetivo de la clase")}${k.tri && unirTri(k.tri).o === k.o ? `<p class="nota pm-tri"><b>Habilidad:</b> ${esc(k.tri.h)}<br><b>Conocimiento:</b> ${esc(k.tri.k)}<br><b>Actitud:</b> ${esc(k.tri.a)}</p>` : ""}<details class="lc-dd" data-ci="${i}.${n}" style="margin-bottom:12px"><summary><span><b>Indicadores de esta clase</b><small>${(k.inds || []).length ? esc(k.inds.map(cortoInd).join(" · ")) : "Sin elegir"}</small></span></summary><div class="lc-ops"><p class="nota">Cargando…</p></div></details>${ta(`sem.${i}.clases.${n}.i`, k.i, "Inicio")}${ta(`sem.${i}.clases.${n}.d`, k.d, "Desarrollo", 110)}${ta(`sem.${i}.clases.${n}.c`, k.c, "Cierre")}<div class="fila2" style="margin-bottom:8px"><button type="button" class="btn sec" data-otra="${i}.${n}">↻ Otra idea</button><button type="button" class="btn sec" data-quita="${i}.${n}">Quitar clase</button></div><button type="button" class="btn sec full" data-mat="${i}.${n}" style="margin-bottom:6px">✨ Crear material para esta clase</button>`).join("")}${ta(`sem.${i}.rec`, s.rec, "Recursos de la semana (uno por línea)", 80)}${ta(`sem.${i}.ev`, s.ev, "Evaluación de la semana")}</div></details>` : `<div class="card"><p class="nota" style="margin:0"><b>Semana ${i + 1}:</b> sin clases${s.motivo ? ` (${esc(s.motivo)})` : ""}.</p></div>`).join("")}
       <details class="card co-habs"><summary><b>Registro PIE y apoyos</b><small>${p.pie.length}</small></summary><p class="nota">Lo que escribes aquí no se envía a la IA.</p>${p.pie.map((x, i)=> `<div class="pm-pie">${ta(`pie.${i}.n`, x.n, "Estudiante", 48)}${ta(`pie.${i}.d`, x.d, "Diagnóstico o NEE", 48)}${ta(`pie.${i}.a`, x.a, "Adecuaciones")}<button class="btn sec full" data-qp="${i}">Quitar</button></div>`).join("")}<button class="btn sec full" id="pmMasP">${ico("plus")} Agregar estudiante</button></details>
@@ -7409,7 +7415,7 @@ async function documentoWord(titulo, asig, txt, nombre, op){ // op: {horiz, hijo
       children: lineas.map(l=> new D.Paragraph({children:[T(l, {font:"Calibri", size:16, color:"111111"})], spacing:{after:0, line:228}}))}));
     /* el encabezado del colegio va en todas las hojas */
     const hijos = [], cabeza = [new D.Table({width:{size:ANCHO, type:D.WidthType.DXA}, columnWidths:anchos, layout:D.TableLayoutType.FIXED, rows:[new D.TableRow({cantSplit:true, children:celdas})], borders:{top:NO,left:NO,right:NO,bottom:NO,insideHorizontal:NO,insideVertical:NO}}),
-      new D.Paragraph({children:[T("", {size:12})], border:{bottom:{style:D.BorderStyle.SINGLE, size:4, color:"C9D6DF", space:1}}, spacing:{after:120}})];
+      new D.Paragraph({children:[T("", {size:12})], border:{bottom:{style:D.BorderStyle.SINGLE, size:op && op.C ? 18 : 4, color:op && op.C ? hexC(op.C.k) : "C9D6DF", space:1}}, spacing:{after:120}})];
     if(titulo) hijos.push(new D.Paragraph({children:[T(titulo, {bold:true, size:32, color:"0F3A52"})], alignment:D.AlignmentType.CENTER, spacing:{before:80, after:200}}));
     const borde = {style:D.BorderStyle.SINGLE, size:4, color:"999999"};
     sinTituloRepetido(bloquesDeTexto(txt), titulo).forEach(b=>{
@@ -9394,8 +9400,8 @@ async function pdfDoc(asig, derecha, def, nombre){
   def.header = (pag, total, tam)=>{ const w = (tam && tam.width) || 612, cols = [];
     if(escudo) cols.push({image:escudo, width:47, height:56});
     cols.push({width:"*", margin:[escudo ? 4 : 0, altoEnc(escudo, lineas.length), 0, 0], stack: lineas.map(l=>({text:l, fontSize:8, lineHeight:1.08}))});
-    if(derecha) cols.push({text:derecha, width:120, margin:[0, altoEnc(escudo, lineas.length), 0, 0], alignment:"right", fontSize:8, color:"#1f7fb0", bold:true});
-    return {stack:[{columns:cols, columnGap:6}, {canvas:[{type:"line", x1:0, y1:0, x2:w-80, y2:0, lineWidth:0.6, lineColor:"#c9d6df"}], margin:[0,6,0,0]}], margin:[40,18,40,0]}; };
+    if(derecha) cols.push({text:derecha, width:120, margin:[0, altoEnc(escudo, lineas.length), 0, 0], alignment:"right", fontSize:8, color:def._der || "#1f7fb0", bold:true});
+    return {stack:[{columns:cols, columnGap:6}, {canvas:[{type:"line", x1:0, y1:0, x2:w-80, y2:0, lineWidth:def._der ? 0 : 0.6, lineColor:"#c9d6df"}], margin:[0,6,0,0]}], margin:[40,18,40,0]}; };
   def.footer = (pag, total)=> total > 1 ? {text:`${pag} / ${total}`, alignment:"right", fontSize:8, color:"#8a99a3", margin:[40,14,40,0]} : null;
   await hacerPDF(def, nombre);
 }
@@ -9912,32 +9918,33 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.96.0"></script>
-<script src="clases.js?v=3.96.0"></script>
-<script src="escenas.js?v=3.96.0"></script>
-<script src="pauta.js?v=3.96.0"></script>
-<script src="fotos.js?v=3.96.0"></script>
-<script src="lecturas.js?v=3.96.0"></script>
-<script src="actos.js?v=3.96.0"></script>
-<script src="aula.js?v=3.96.0"></script>
-<script src="ejemplos.js?v=3.96.0"></script>
-<script src="mantener.js?v=3.96.0"></script>
-<script src="accesible.js?v=3.96.0"></script>
-<script src="arreglos.js?v=3.96.0"></script>
-<script src="comprobar.js?v=3.96.0"></script>
-<script src="diagnostico.js?v=3.96.0"></script>
-<script src="analisis.js?v=3.96.0"></script>
-<script src="redaccion.js?v=3.96.0"></script>
-<script src="criterios.js?v=3.96.0"></script>
-<script src="sinimagen.js?v=3.96.0"></script>
-<script src="simcecn.js?v=3.96.0"></script>
-<script src="banco.js?v=3.96.0"></script>
-<script src="variedad.js?v=3.96.0"></script>
-<script src="anual.js?v=3.96.0"></script>
-<script src="tarjetas.js?v=3.96.0"></script>
-<script src="registro.js?v=3.96.0"></script>
-<script src="formativa.js?v=3.96.0"></script>
-<script src="ayuda.js?v=3.96.0"></script>
-<script src="informe.js?v=3.96.0"></script>
+<script src="laminas.js?v=3.97.0"></script>
+<script src="clases.js?v=3.97.0"></script>
+<script src="escenas.js?v=3.97.0"></script>
+<script src="pauta.js?v=3.97.0"></script>
+<script src="fotos.js?v=3.97.0"></script>
+<script src="lecturas.js?v=3.97.0"></script>
+<script src="actos.js?v=3.97.0"></script>
+<script src="aula.js?v=3.97.0"></script>
+<script src="ejemplos.js?v=3.97.0"></script>
+<script src="mantener.js?v=3.97.0"></script>
+<script src="accesible.js?v=3.97.0"></script>
+<script src="arreglos.js?v=3.97.0"></script>
+<script src="comprobar.js?v=3.97.0"></script>
+<script src="diagnostico.js?v=3.97.0"></script>
+<script src="analisis.js?v=3.97.0"></script>
+<script src="redaccion.js?v=3.97.0"></script>
+<script src="criterios.js?v=3.97.0"></script>
+<script src="sinimagen.js?v=3.97.0"></script>
+<script src="simcecn.js?v=3.97.0"></script>
+<script src="banco.js?v=3.97.0"></script>
+<script src="variedad.js?v=3.97.0"></script>
+<script src="color.js?v=3.97.0"></script>
+<script src="anual.js?v=3.97.0"></script>
+<script src="tarjetas.js?v=3.97.0"></script>
+<script src="registro.js?v=3.97.0"></script>
+<script src="formativa.js?v=3.97.0"></script>
+<script src="ayuda.js?v=3.97.0"></script>
+<script src="informe.js?v=3.97.0"></script>
 </body>
 </html>

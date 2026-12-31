@@ -552,3 +552,24 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 .inf-g i{font-style:normal; font-size:12px; font-weight:700}
 .inf-g .bien{background:#e3f4ea} .inf-g .bien i{color:#14663f}
 .inf-g .mal{background:#fbe6e2} .inf-g .mal i{color:#a8281b}
+
+/* Diseño con color de guías, pruebas y planificaciones */
+.hoja.col{background:linear-gradient(var(--ck),var(--ck)) 0 0/16px 100% no-repeat, linear-gradient(var(--ck),var(--ck)) 0 118px/100% 3px no-repeat, linear-gradient(var(--cl),var(--cl)) 0 0/100% 118px no-repeat, #fff; padding-top:26px}
+.hoja.col .h-cab{margin-bottom:34px}
+.hoja.col .h-cab .ver{color:var(--ck)}
+.hoja.col .h-banda{background:var(--co); color:#fff; text-align:center; border-radius:10px; padding:12px 16px; margin-bottom:14px}
+.hoja.col .h-banda .h-tit{color:#fff; margin:0}
+.hoja.col .h-banda small{display:block; margin-top:3px; font-size:.86em; color:var(--cl)}
+.hoja.col .h-campos{color:var(--co); font-weight:700}
+.hoja.col .h-obj{background:var(--cl); border-left-color:var(--ck)}
+.hoja.col .sec-t{background:var(--sl); color:var(--so); border-radius:8px; overflow:hidden; align-items:stretch; padding:0 10px 0 0; gap:10px}
+.hoja.col .sec-t > *{padding:5px 0}
+.hoja.col .sec-t > span:first-child{background:var(--sk); color:#fff; min-width:36px; text-align:center}
+.hoja.col .sec-t .pts{color:var(--so); align-self:center}
+.hoja.col .it .n{color:var(--sk)}
+.hoja.col .op .l{border-color:var(--sk); color:var(--sk)}
+.hoja.col .lectura{background:var(--sl); border-color:var(--sk)}
+.hoja.col .banco{border-color:var(--sk)} .hoja.col .banco b{color:var(--sk)}
+.hoja.col .tabla th{background:var(--sk); color:#fff; border-color:var(--sk)}
+.hoja.col .tabla td{border-color:#cfdae2}
+.hoja.col .pauta-n{color:var(--co)}
