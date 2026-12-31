@@ -116,7 +116,7 @@ function pintarArr(z, f, M, q){
   $("#mantOk").onclick = ()=>{ M.visto = true; guardarFicha(); z.innerHTML = ""; };
   const pon = (it, t)=>{ const k = ["pregunta","afirmacion","texto"].find(w=> it[w] != null); if(k) it[k] = t; }, fin = (t)=>{ M.ok++; M.volvio = true; guardarFicha(); pintarHoja(); toast(t || "Volvió a quedar como la tuya ✓", t ? 5000 : 2400); };
   $$("#mantZona [data-ar]").forEach(b=> b.onclick = ()=>{ const y = q.arr[+b.dataset.ar], it = y.x.it; let t = ""; recordarAntes(f); pon(it, y.a.p);
-    if(y.a.o && y.a.o.length > 1 && it.opciones){ const c = planoTxt(it.opciones[it.correcta]); it.opciones = y.a.o.slice(); it.correcta = it.opciones.findIndex(o=> planoTxt(o) === c); if(it.correcta < 0) t = "Volvió la tuya, pero sin respuesta en la pauta. Toca «Revisar respuestas»."; }
+    if(y.a.o && y.a.o.length > 1 && it.opciones){ const c = planoTxt(it.opciones[it.correcta]); it.opciones = y.a.o.slice(); it.correcta = it.opciones.findIndex(o=> planoTxt(o) === c); if(it.correcta < 0) t = "Volvió la tuya, pero sin respuesta en la pauta. Toca «Comprobar pauta»."; }
     M.arr = M.arr.filter(a=> a !== y.a); fin(t); });
   $$("#mantZona [data-mu]").forEach(b=> b.onclick = ()=>{ const y = q.cam[+b.dataset.mu]; recordarAntes(f); if(typeof y.x.it === "string") y.x.s.items[y.x.i] = y.c.o; else pon(y.x.it, y.c.o); M.cambios = M.cambios.filter(c=> c !== y.c); fin(); });
 }

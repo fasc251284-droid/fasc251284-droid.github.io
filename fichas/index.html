@@ -1187,7 +1187,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.1.0">
+<link rel="stylesheet" href="tema.css?v=4.1.1">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1574,18 +1574,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.1.0"></script>
-<script src="omr.js?v=4.1.0"></script>
-<script src="simcemat.js?v=4.1.0"></script>
-<script src="modelos.js?v=4.1.0"></script>
-<script src="modelos2.js?v=4.1.0"></script>
-<script src="modelos3.js?v=4.1.0"></script>
-<script src="real.js?v=4.1.0"></script>
-<script src="imagenes.js?v=4.1.0"></script>
-<script src="precisas.js?v=4.1.0"></script>
+<script src="caligrafia.js?v=4.1.1"></script>
+<script src="omr.js?v=4.1.1"></script>
+<script src="simcemat.js?v=4.1.1"></script>
+<script src="modelos.js?v=4.1.1"></script>
+<script src="modelos2.js?v=4.1.1"></script>
+<script src="modelos3.js?v=4.1.1"></script>
+<script src="real.js?v=4.1.1"></script>
+<script src="imagenes.js?v=4.1.1"></script>
+<script src="precisas.js?v=4.1.1"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.1.0";
+const VERSION_APP = "4.1.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3172,10 +3172,10 @@ function pintarBarra(){
     const marcas = (esEval(f.cfg.plantilla) || esGuiaF(f) || nv.secciones.some(s=> s.puntaje)) && preguntasNum(f, nv).some(q=> q.tipo === "seleccion" || q.tipo === "vf");
     if(marcas && esSimce(f)) pon("corregir", "scan-line", "Corregir con la cámara");
     if(marcas && !f.filaDe && !esGuiaF(f)) pon("filab", "copy", filaBde(f) ? "Ver fila B" : "Crear fila B");
-    if(opcionesF(f).length && (!esEval(f.cfg.plantilla) || !esSimce(f) || opcionesF(f).some(o=> o[0] === "escritas"))) pon("formativa", "list-checks", esEval(f.cfg.plantilla) && opcionesF(f).some(o=> o[0] === "escritas") ? "Revisar redacción" : "Revisión rápida"); if((esEval(f.cfg.plantilla) || esGuiaF(f)) && !f.filaDe) pon("andiag", "chart-column", "Análisis");
+    if(opcionesF(f).length && (!esEval(f.cfg.plantilla) || !esSimce(f) || opcionesF(f).some(o=> o[0] === "escritas"))) pon("formativa", "list-checks", esEval(f.cfg.plantilla) && opcionesF(f).some(o=> o[0] === "escritas") ? "Revisar respuestas escritas" : "Revisión rápida"); if((esEval(f.cfg.plantilla) || esGuiaF(f)) && !f.filaDe) pon("andiag", "chart-column", "Análisis");
     pon("partes", "pen-line", "Cambiar una parte");
     if(itemsRev(f).length){ const r = revVigente(f), p = r ? r.difs.filter(d=> !d.ok).length : 0;
-      pon("revisar", "circle-check", !r ? (f.rev ? "Revisar de nuevo" : "Revisar respuestas") : p ? `${p} por mirar` : "Respuestas revisadas", "", !r ? "" : p ? "ojo" : "bien"); } }
+      pon("revisar", "circle-check", !r ? (f.rev ? "Revisar de nuevo" : "Comprobar pauta") : p ? `${p} por mirar` : "Respuestas revisadas", "", !r ? "" : p ? "ojo" : "bien"); } }
   if(st.tab !== "pauta") pon("letra", "type", "Letra " + (LETRAS_H.find(([k])=> k === letraDe(f)) || LETRAS_H[0])[1].toLowerCase());
   z.className = "barra-f n" + T.length; z.innerHTML = T.join("");
 }
@@ -3296,7 +3296,7 @@ function pruebaAlCorrector(f){
     else if(!conRes) L[L.indexOf(ya)] = pr; else { pr.id = "pr" + uid(); ya.fid = ""; L.push(pr); } }
   else L.push(pr);
   guardarKit(); K.curso = ya ? ya.curso : cid; abrirHerramienta("corrector"); setTimeout(()=>{ const b = document.querySelector(`#herrBody [data-p="${pr.id}"], [data-p="${pr.id}"]`); if(b) b.click(); }, 150);
-  toast(esc_ ? `Pauta lista. ${escritasDe(f, nv).length ? "La redacción se marca con A, E o I y se suma sola a la nota." : `Lo escrito vale ${nq(fmtP(esc_), "punto", "puntos")}: lo anotas tú por estudiante y se suma a la nota.`}` : esDiag(f.cfg) && escritasDe(f, nv).length ? "Pauta lista: fotografía las hojas. La redacción se marca en «Revisar redacción»." : "Pauta lista en el Corrector: fotografía las hojas de respuestas", esc_ ? 6000 : 3500);
+  toast(esc_ ? `Pauta lista. ${escritasDe(f, nv).length ? "Lo escrito se marca con A, E o I y se suma solo a la nota." : `Lo escrito vale ${nq(fmtP(esc_), "punto", "puntos")}: lo anotas tú por estudiante y se suma a la nota.`}` : esDiag(f.cfg) && escritasDe(f, nv).length ? "Pauta lista: fotografía las hojas. Lo escrito se marca en «Revisar respuestas escritas»." : "Pauta lista en el Corrector: fotografía las hojas de respuestas", esc_ ? 6000 : 3500);
 }
 $("#btnEditar").onclick = ()=>{ document.body.classList.toggle("editando"); pintarHoja(); if(document.body.classList.contains("editando")) toast("Toca un texto para cambiarlo"); };
 $("#btnListoEd").onclick = ()=>{ document.body.classList.remove("editando"); arreglarSolo(st.ficha); guardarFicha(); pintarHoja(); toast("Cambios guardados"); };
@@ -6499,7 +6499,7 @@ async function fichaDesdeRespuestas(cfg, textos){
   if(!cortada && !esEval(cfg.plantilla) && !cfg.mant && ajustes.clave){ if(falto) avisoHoja(f, false, falto, "Faltó una parte"); else toast("¡Lista! " + (avImg || "Compruebo la pauta mientras la miras."), 3500);
     comprobarNueva(f, null, true).then(c=>{ if(c && st.ficha === f) toast(c, 4500); }, ()=>{}); return; }
   const comp = cortada ? "" : await comprobarNueva(f), dudas = f.data.niveles.flatMap(n=> n.secciones).filter(s=> s.tipo === "seleccion").flatMap(s=> s.items).filter(x=> x.correcta < 0).length;
-  toast(cortada ? "La respuesta de la IA llegó cortada: puede faltar el final. Revísala o créala de nuevo." : dudas ? `Ficha lista. En ${dudas === 1 ? "una pregunta" : dudas + " preguntas"} la IA no indicó la correcta: sale "?" en la pauta. Usa «Revisar respuestas».` : avImg || comp ? ["Ficha lista.", avImg, comp].filter(Boolean).join(" ") : "¡Ficha lista!", cortada || dudas ? 7000 : avImg || comp ? 5500 : 2400); if(falto) avisoHoja(f, false, falto, "Faltó una parte");
+  toast(cortada ? "La respuesta de la IA llegó cortada: puede faltar el final. Revísala o créala de nuevo." : dudas ? `Ficha lista. En ${dudas === 1 ? "una pregunta" : dudas + " preguntas"} la IA no indicó la correcta: sale "?" en la pauta. Usa «Comprobar pauta».` : avImg || comp ? ["Ficha lista.", avImg, comp].filter(Boolean).join(" ") : "¡Ficha lista!", cortada || dudas ? 7000 : avImg || comp ? 5500 : 2400); if(falto) avisoHoja(f, false, falto, "Faltó una parte");
 }
 function avisoCarga(enServidor){
   const a = $("#cargandoAviso"); a.style.display = "block";
@@ -7072,7 +7072,7 @@ Responde solo JSON: {"preguntas":[{"n":1,"habilidad":"...","oa":"OA 1","tema":".
       <input type="file" id="coInp" accept="image/*" capture="environment" style="display:none"><input type="file" id="coInpV" accept="image/*" multiple style="display:none">
       ${fallasCo.length ? `<div class="card" style="margin-top:12px"><h2>${fallasCo.length === 1 ? "Esta foto no se pudo leer" : `Estas ${fallasCo.length} fotos no se pudieron leer`}</h2><p class="nota" style="margin-top:0">Repítelas desde arriba, con buena luz y los cuatro cuadrados negros a la vista.</p><div class="co-fallas">${fallasCo.map(u=>`<img src="${u}" alt="Foto sin leer">`).join("")}</div></div>` : ""}
       <div id="coRev"></div>
-      <div class="card" style="margin-top:12px"><h2>Resultados (${lista_.length}/${al.length || "—"})</h2>${lista_.length ? `${faltanE.length ? `<div class="aviso" style="margin-bottom:10px"><b>${RD ? `Falta la redacción de ${nq(faltanE.length, "estudiante", "estudiantes")}` : faltanE.length === 1 ? "Falta 1 puntaje escrito" : `Faltan ${faltanE.length} puntajes escritos`}:</b> ${RD ? "revísala" : "anótalos"} abajo para tener ${faltanE.length === 1 ? "esa nota" : "esas notas"}.</div>` : ""}${listos.length ? nivelesHTML(listos.map(([,r])=> pctR(pr, r))) : ""}<table class="t-res"><tr><th>Estudiante</th><th>${pr.sn ? "Correctas" : "Puntaje"}</th><th>${pr.sn ? "Logro" : "Nota"}</th></tr>${lista_.map(([n,r])=>{ if(pr.sn){ const l = pctR(pr, r), z = nivelRef(l); return `<tr class="${l < 45 ? "bajo" : ""}" data-al="${esc(n)}"><td>${esc(n)}</td><td>${fmtP(puntosR(pr, r))} de ${fmtP(maxT(pr))}</td><td><b>${l}%</b><i class="nv-pt" style="background:${z.c}" title="${z.t}"></i></td></tr>`; } const p = puntosR(pr, r), no = notaR(pr, r), nv = nivelRef(pctR(pr, r)); return `<tr class="${no != null && no<4?"bajo":""}" data-al="${esc(n)}"><td>${esc(n)}${pr.b ? ` <small class="fila-t">${r.f === "B" ? "B" : "A"}</small>` : ""}</td><td>${no == null ? "Falta" : `${fmtP(p)}/${fmtP(maxT(pr))}`}${r.dec ? ` <small class="fila-t">+${fmt1(r.dec)}</small>` : ""}</td><td><b>${fmt1(no)}</b>${no == null ? "" : `<i class="nv-pt" style="background:${nv.c}" title="${nv.t}"></i>`}</td></tr>`; }).join("")}</table><p class="nota">Toca un nombre para revisar su hoja.</p>${al.length && lista_.length < al.length ? `<p class="nota"><b>Falta${al.length - lista_.length === 1 ? "" : "n"} por corregir:</b> ${al.filter(n=> !pr.res[n]).map(esc).join(", ")}</p>` : ""}` : `<p class="nota">Aún no hay hojas corregidas.</p>`}</div>
+      <div class="card" style="margin-top:12px"><h2>Resultados (${lista_.length}/${al.length || "—"})</h2>${lista_.length ? `${faltanE.length ? `<div class="aviso" style="margin-bottom:10px"><b>${RD ? `Faltan las respuestas escritas de ${nq(faltanE.length, "estudiante", "estudiantes")}` : faltanE.length === 1 ? "Falta 1 puntaje escrito" : `Faltan ${faltanE.length} puntajes escritos`}:</b> ${RD ? "revísalas" : "anótalos"} abajo para tener ${faltanE.length === 1 ? "esa nota" : "esas notas"}.</div>` : ""}${listos.length ? nivelesHTML(listos.map(([,r])=> pctR(pr, r))) : ""}<table class="t-res"><tr><th>Estudiante</th><th>${pr.sn ? "Correctas" : "Puntaje"}</th><th>${pr.sn ? "Logro" : "Nota"}</th></tr>${lista_.map(([n,r])=>{ if(pr.sn){ const l = pctR(pr, r), z = nivelRef(l); return `<tr class="${l < 45 ? "bajo" : ""}" data-al="${esc(n)}"><td>${esc(n)}</td><td>${fmtP(puntosR(pr, r))} de ${fmtP(maxT(pr))}</td><td><b>${l}%</b><i class="nv-pt" style="background:${z.c}" title="${z.t}"></i></td></tr>`; } const p = puntosR(pr, r), no = notaR(pr, r), nv = nivelRef(pctR(pr, r)); return `<tr class="${no != null && no<4?"bajo":""}" data-al="${esc(n)}"><td>${esc(n)}${pr.b ? ` <small class="fila-t">${r.f === "B" ? "B" : "A"}</small>` : ""}</td><td>${no == null ? "Falta" : `${fmtP(p)}/${fmtP(maxT(pr))}`}${r.dec ? ` <small class="fila-t">+${fmt1(r.dec)}</small>` : ""}</td><td><b>${fmt1(no)}</b>${no == null ? "" : `<i class="nv-pt" style="background:${nv.c}" title="${nv.t}"></i>`}</td></tr>`; }).join("")}</table><p class="nota">Toca un nombre para revisar su hoja.</p>${al.length && lista_.length < al.length ? `<p class="nota"><b>Falta${al.length - lista_.length === 1 ? "" : "n"} por corregir:</b> ${al.filter(n=> !pr.res[n]).map(esc).join(", ")}</p>` : ""}` : `<p class="nota">Aún no hay hojas corregidas.</p>`}</div>
       ${RD && lista_.length ? redTarjeta(pr, RD, lista_) : +pr.esc && lista_.length ? `<div class="card" id="coEscritas"><h2>Preguntas escritas (máximo ${fmtP(+pr.esc)})</h2><p class="nota" style="margin-top:0">Anota los puntos que obtuvo cada estudiante. Se suman a la nota.</p><div class="esc-l">${lista_.map(([n,r])=>`<label><span>${esc(n)}</span><input class="inp" data-esc="${esc(n)}" inputmode="decimal" enterkeyhint="next" placeholder="–" value="${r.e == null ? "" : fmtP(r.e)}" aria-label="Puntos escritos de ${esc(n)}"></label>`).join("")}</div></div>` : ""}
       <div id="coHabs"></div>
       ${pr.gu ? "" : `<div id="coEjes"></div>`}${analisisHTML(pr, lista_)}
@@ -7159,7 +7159,7 @@ Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente $
           ${Object.entries(DU).map(([k, t])=>[t, duda.map((d, i)=> d === k ? numPr(V, i) : 0).filter(Boolean)]).filter(([, l])=> l.length).map(([t, l])=>`<div class="aviso" style="margin-bottom:8px"><b>${l.length === 1 ? "Pregunta" : "Preguntas"} ${t}:</b> ${l.join(", ")}</div>`).join("")}
           <p class="nota" style="margin:0 0 6px">Verde: correcta · Rojo: incorrecta${duda.some(Boolean) ? " · Borde amarillo: míralas en la foto" : ""}. Toca para corregir.</p>
           ${grillaHTML(V, resp, "gRev", duda)}
-          ${RD ? `<p class="nota" style="margin:12px 0 0">La redacción se marca aparte, en «Revisar redacción».</p>` : +pr.esc ? `<label class="campo" style="margin-top:14px"><span>Puntos de las preguntas escritas (máximo ${fmtP(+pr.esc)})</span><input class="inp" id="revE" inputmode="decimal" placeholder="Puedes anotarlo después" value="${punE == null ? "" : fmtP(punE)}"></label>` : ""}
+          ${RD ? `<p class="nota" style="margin:12px 0 0">Lo escrito se marca aparte, en «Revisar respuestas escritas».</p>` : +pr.esc ? `<label class="campo" style="margin-top:14px"><span>Puntos de las preguntas escritas (máximo ${fmtP(+pr.esc)})</span><input class="inp" id="revE" inputmode="decimal" placeholder="Puedes anotarlo después" value="${punE == null ? "" : fmtP(punE)}"></label>` : ""}
           <div class="rev-tot">${totRev()}</div>
           <div class="fila2"><button class="btn sec" id="revNo">${leido.guardada ? "Cerrar" : "Descartar"}</button><button class="btn pri" id="revSi">Guardar</button></div>${leido.guardada ? `<button class="btn peligro full" id="revQuitar" style="margin-top:10px">Quitar esta hoja</button>` : ""}</div>`;
         $("#gRev").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; const q = +b.dataset.q; resp[q] = resp[q] === b.dataset.l ? "" : b.dataset.l; duda[q] = ""; alumno = $("#revAl").value; dib(); };
@@ -7173,7 +7173,7 @@ Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente $
           if($("#revE")){ punE = leerPts($("#revE").value, +pr.esc); if(punE == null && $("#revE").value.trim()){ toast(`El puntaje escrito va de 0 a ${fmtP(+pr.esc)}`, 3500); $("#revE").focus(); return; } }
           if(pr.res[a] && a !== leido.guardada && !confirm(`${a} ya tiene una hoja corregida. ¿Reemplazarla?`)) return;
           if(leido.guardada && a !== leido.guardada) quitarHoja(pr, leido.guardada); // la hoja era de otro estudiante: se cambia, no se copia
-          const dec_ = (pr.res[a]||{}).dec, o_ = (pr.res[a] || pr.res[leido.guardada] || {}).o; pr.res[a] = fila === "B" ? {r:respBaA(pr, resp), t:Date.now(), f:"B"} : {r:resp.slice(), t:Date.now()}; if(punE != null) pr.res[a].e = punE; if(dec_) pr.res[a].dec = dec_; if(o_ != null) pr.res[a].o = o_; if(RD) sincEsc(RD.f); pr.t = Date.now(); guardarKit(); toast(pr.sn ? `Guardado: ${a} · logro ${pctR(pr, pr.res[a])}%` : conEsc(pr, pr.res[a]) ? `Guardado: ${a} · nota ${fmt1(notaR(pr, pr.res[a]))}` : `Guardado: ${a} · falta ${RD ? "la redacción" : "el puntaje escrito"}`, 3500); const y = window.scrollY; const mas = colaCo.length; pintarPrueba(pr); if(!mas) window.scrollTo({top:y}); };
+          const dec_ = (pr.res[a]||{}).dec, o_ = (pr.res[a] || pr.res[leido.guardada] || {}).o; pr.res[a] = fila === "B" ? {r:respBaA(pr, resp), t:Date.now(), f:"B"} : {r:resp.slice(), t:Date.now()}; if(punE != null) pr.res[a].e = punE; if(dec_) pr.res[a].dec = dec_; if(o_ != null) pr.res[a].o = o_; if(RD) sincEsc(RD.f); pr.t = Date.now(); guardarKit(); toast(pr.sn ? `Guardado: ${a} · logro ${pctR(pr, pr.res[a])}%` : conEsc(pr, pr.res[a]) ? `Guardado: ${a} · nota ${fmt1(notaR(pr, pr.res[a]))}` : `Guardado: ${a} · falta ${RD ? "revisar lo escrito" : "el puntaje escrito"}`, 3500); const y = window.scrollY; const mas = colaCo.length; pintarPrueba(pr); if(!mas) window.scrollTo({top:y}); };
         $("#coRev").scrollIntoView({behavior:"smooth", block:"start"});
       };
       dib();
@@ -9934,35 +9934,35 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.1.0"></script>
-<script src="clases.js?v=4.1.0"></script>
-<script src="escenas.js?v=4.1.0"></script>
-<script src="pauta.js?v=4.1.0"></script>
-<script src="fotos.js?v=4.1.0"></script>
-<script src="lecturas.js?v=4.1.0"></script>
-<script src="actos.js?v=4.1.0"></script>
-<script src="aula.js?v=4.1.0"></script>
-<script src="ejemplos.js?v=4.1.0"></script>
-<script src="mantener.js?v=4.1.0"></script>
-<script src="accesible.js?v=4.1.0"></script>
-<script src="arreglos.js?v=4.1.0"></script>
-<script src="comprobar.js?v=4.1.0"></script>
-<script src="diagnostico.js?v=4.1.0"></script>
-<script src="analisis.js?v=4.1.0"></script>
-<script src="guiafoto.js?v=4.1.0"></script>
-<script src="redaccion.js?v=4.1.0"></script>
-<script src="criterios.js?v=4.1.0"></script>
-<script src="sinimagen.js?v=4.1.0"></script>
-<script src="simcecn.js?v=4.1.0"></script>
-<script src="banco.js?v=4.1.0"></script>
-<script src="variedad.js?v=4.1.0"></script>
-<script src="letra.js?v=4.1.0"></script>
-<script src="color.js?v=4.1.0"></script>
-<script src="anual.js?v=4.1.0"></script>
-<script src="tarjetas.js?v=4.1.0"></script>
-<script src="registro.js?v=4.1.0"></script>
-<script src="formativa.js?v=4.1.0"></script>
-<script src="ayuda.js?v=4.1.0"></script>
-<script src="informe.js?v=4.1.0"></script>
+<script src="laminas.js?v=4.1.1"></script>
+<script src="clases.js?v=4.1.1"></script>
+<script src="escenas.js?v=4.1.1"></script>
+<script src="pauta.js?v=4.1.1"></script>
+<script src="fotos.js?v=4.1.1"></script>
+<script src="lecturas.js?v=4.1.1"></script>
+<script src="actos.js?v=4.1.1"></script>
+<script src="aula.js?v=4.1.1"></script>
+<script src="ejemplos.js?v=4.1.1"></script>
+<script src="mantener.js?v=4.1.1"></script>
+<script src="accesible.js?v=4.1.1"></script>
+<script src="arreglos.js?v=4.1.1"></script>
+<script src="comprobar.js?v=4.1.1"></script>
+<script src="diagnostico.js?v=4.1.1"></script>
+<script src="analisis.js?v=4.1.1"></script>
+<script src="guiafoto.js?v=4.1.1"></script>
+<script src="redaccion.js?v=4.1.1"></script>
+<script src="criterios.js?v=4.1.1"></script>
+<script src="sinimagen.js?v=4.1.1"></script>
+<script src="simcecn.js?v=4.1.1"></script>
+<script src="banco.js?v=4.1.1"></script>
+<script src="variedad.js?v=4.1.1"></script>
+<script src="letra.js?v=4.1.1"></script>
+<script src="color.js?v=4.1.1"></script>
+<script src="anual.js?v=4.1.1"></script>
+<script src="tarjetas.js?v=4.1.1"></script>
+<script src="registro.js?v=4.1.1"></script>
+<script src="formativa.js?v=4.1.1"></script>
+<script src="ayuda.js?v=4.1.1"></script>
+<script src="informe.js?v=4.1.1"></script>
 </body>
 </html>
