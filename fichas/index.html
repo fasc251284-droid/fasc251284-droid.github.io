@@ -1187,7 +1187,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=3.98.0">
+<link rel="stylesheet" href="tema.css?v=3.99.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1571,18 +1571,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=3.98.0"></script>
-<script src="omr.js?v=3.98.0"></script>
-<script src="simcemat.js?v=3.98.0"></script>
-<script src="modelos.js?v=3.98.0"></script>
-<script src="modelos2.js?v=3.98.0"></script>
-<script src="modelos3.js?v=3.98.0"></script>
-<script src="real.js?v=3.98.0"></script>
-<script src="imagenes.js?v=3.98.0"></script>
-<script src="precisas.js?v=3.98.0"></script>
+<script src="caligrafia.js?v=3.99.0"></script>
+<script src="omr.js?v=3.99.0"></script>
+<script src="simcemat.js?v=3.99.0"></script>
+<script src="modelos.js?v=3.99.0"></script>
+<script src="modelos2.js?v=3.99.0"></script>
+<script src="modelos3.js?v=3.99.0"></script>
+<script src="real.js?v=3.99.0"></script>
+<script src="imagenes.js?v=3.99.0"></script>
+<script src="precisas.js?v=3.99.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "3.98.0";
+const VERSION_APP = "3.99.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5983,7 +5983,7 @@ async function letraPlanilla(){ await cargarPdfmake(); if(pdfMake.vfs["planilla-
   pdfMake.fonts = Object.assign({Roboto:{normal:"Roboto-Regular.ttf", bold:"Roboto-Medium.ttf", italics:"Roboto-Italic.ttf", bolditalics:"Roboto-MediumItalic.ttf"}}, pdfMake.fonts || {}, {Planilla:{normal:"planilla-regular.ttf", bold:"planilla-bold.ttf", italics:"planilla-regular.ttf", bolditalics:"planilla-bold.ttf"}}); }
 async function pdfPlanMes(p, prof){
   await letraPlanilla(); const esc_ = ajustes.escudo ? await escudoDataURL().catch(()=> null) : null, G = await filasOA(p), W = 692, C = colorMes() ? temaC(p.asig) : null, AZ = "#dbe5f1", lim = (t)=> sinEmoji(String(t || "").trim());
-  const cab = (t)=>({text:t, bold:true, fontSize:12, fillColor:C ? C.l : AZ, color:C ? C.o : "#000"}), cabT = (t)=> C ? {text:t, bold:true, fontSize:12, fillColor:C.o, color:"#ffffff"} : cab(t), cabS = (i)=> C ? {text:`Semana ${i + 1}`, bold:true, fontSize:12, fillColor:tonoC(C, i).k, color:"#ffffff"} : cab(`Semana ${i + 1}`), tx = (t)=>({text:lim(t)}), par = (a, b)=>({text:[C ? {text:a, bold:true, color:C.o} : {text:a, bold:true}, lim(b)]});
+  const tc = C ? TAM_P : 12, cab = (t)=>({text:t, bold:true, fontSize:tc, fillColor:C ? C.l : AZ, color:C ? C.o : "#000"}), cabT = (t)=> C ? {text:t, bold:true, fontSize:tc, fillColor:C.o, color:"#ffffff"} : cab(t), cabS = (i)=> C ? {text:`Semana ${i + 1}`, bold:true, fontSize:tc, fillColor:tonoC(C, i).k, color:"#ffffff"} : cab(`Semana ${i + 1}`), tx = (t)=>({text:lim(t)}), par = (a, b)=>({text:[C ? {text:a, bold:true, color:C.o} : {text:a, bold:true}, lim(b)]});
   const cuadro = (widths, body, mas={})=>({table:Object.assign({widths, body}, mas), layout:{hLineWidth:()=> .6, vLineWidth:()=> .6, hLineColor:()=> C ? "#b4c3ce" : "#000", vLineColor:()=> C ? "#b4c3ce" : "#000", paddingLeft:()=> 5.4, paddingRight:()=> 5.4, paddingTop:()=> 2, paddingBottom:()=> 2}});
   const reparte = (L)=>{ const libre = W - L.length * 10.8 - (L.length + 1) * .6, t = L.reduce((a, b)=> a + b, 0); return L.map(x=> Math.floor(libre * x / t * 10) / 10); };
   /* el número dice cuánto espacio necesita el título para no quedar solo al final de la hoja */
@@ -5995,10 +5995,10 @@ async function pdfPlanMes(p, prof){
     s.clases.forEach((k, n)=> partesClase(k, n).forEach((P, q)=>{ F2.push([Object.assign({}, sm), q ? par(P.r.replace(/: $/, ""), "") : par(P.r, k.o), {stack:[par(P.r, q ? "" : fechaCorta(k.f) + horasTx(k)), ...P.L.map(([e, t])=> par(e, t))]}, tx(s.rec), tx(s.ev)]); alto2.push(12.7 * Math.max(q ? 1 : lineasPM(P.r + k.o, A2[1]), 1 + P.L.reduce((a, [e, t])=> a + lineasPM(e + t, A2[2]), 0)) + 6); })); }
   const pie = (p.pie || []).filter(x=> x.n || x.d || x.a), F3 = pie.map(x=> [tx(x.n), tx(x.d), tx(x.a)]); while(F3.length < 4) F3.push([" ", " ", " "]); const R = p.ref || {};
   const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, "Unidad Técnico Pedagógica"].filter(x=> String(x || "").trim());
-  await hacerPDF({_fijo:true, ...(C ? {background:fondoC(C)} : {}), pageOrientation:"landscape", pageMargins:[50, C ? 98 : 86, 50, 40], defaultStyle:{font:C ? "Roboto" : "Planilla", fontSize:11, lineHeight:1},
+  await hacerPDF({_fijo:true, ...(C ? {background:fondoC(C)} : {}), pageOrientation:"landscape", pageMargins:[50, C ? 98 : 86, 50, 40], defaultStyle:{font:C ? "Roboto" : "Planilla", fontSize:C ? TAM_P : 11, lineHeight:C ? 1.12 : 1},
     header:()=>({columns:[...(esc_ ? [{image:esc_, width:47, height:56}] : []), {width:"*", margin:[4, altoEnc(esc_, lineas.length, LIN_PLA), 0, 0], stack:lineas.map(l=>({text:l, fontSize:8.5, lineHeight:1.15}))}], columnGap:6, margin:[50, 20, 50, 0]}),
     footer:(a, b)=> b > 1 ? {text:`${a} / ${b}`, alignment:"right", fontSize:8, color:"#667", margin:[50, 12, 50, 0]} : null,
-    content:[C ? bandaC("PLANIFICACIÓN MENSUAL DOCENTE", "", C, {fs:15}) : {text:"PLANIFICACIÓN MENSUAL DOCENTE", bold:true, fontSize:12, alignment:"center", margin:[0, 0, 0, 10]},
+    content:[C ? bandaC("Planificación mensual docente", `${p.asig} · ${nombreCurso(p.curso)} · ${mesNom(p.mes)}`, C) : {text:"PLANIFICACIÓN MENSUAL DOCENTE", bold:true, fontSize:12, alignment:"center", margin:[0, 0, 0, 10]},
       cuadro(reparte([2333, 4518, 1460, 5226]), [[cab("Docente"), tx(prof), cab("Asignatura"), tx(p.asig)], [cab("Co docente PIE"), tx(p.co), cab("Curso"), tx(nombreCurso(p.curso))], [cab("Fecha"), Object.assign({colSpan:3}, tx(mesNom(p.mes))), "", ""]]),
       tit("I", "INFORMACIÓN CURRICULAR:", 60 + (alto1[0] || 20)), cuadro(A1, [["Unidad", "OA", "Indicadores", "Habilidades", "Actitudes"].map(cabT), ...F1], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
       tit("II", "PLANIFICACIÓN MENSUAL", 60 + (alto2[0] || 20)), cuadro(A2, [["Semana", "Objetivo de la clase", "Actividades", "Recursos", "Evaluación"].map(cabT), ...F2], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
@@ -9918,34 +9918,34 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=3.98.0"></script>
-<script src="clases.js?v=3.98.0"></script>
-<script src="escenas.js?v=3.98.0"></script>
-<script src="pauta.js?v=3.98.0"></script>
-<script src="fotos.js?v=3.98.0"></script>
-<script src="lecturas.js?v=3.98.0"></script>
-<script src="actos.js?v=3.98.0"></script>
-<script src="aula.js?v=3.98.0"></script>
-<script src="ejemplos.js?v=3.98.0"></script>
-<script src="mantener.js?v=3.98.0"></script>
-<script src="accesible.js?v=3.98.0"></script>
-<script src="arreglos.js?v=3.98.0"></script>
-<script src="comprobar.js?v=3.98.0"></script>
-<script src="diagnostico.js?v=3.98.0"></script>
-<script src="analisis.js?v=3.98.0"></script>
-<script src="redaccion.js?v=3.98.0"></script>
-<script src="criterios.js?v=3.98.0"></script>
-<script src="sinimagen.js?v=3.98.0"></script>
-<script src="simcecn.js?v=3.98.0"></script>
-<script src="banco.js?v=3.98.0"></script>
-<script src="variedad.js?v=3.98.0"></script>
-<script src="letra.js?v=3.98.0"></script>
-<script src="color.js?v=3.98.0"></script>
-<script src="anual.js?v=3.98.0"></script>
-<script src="tarjetas.js?v=3.98.0"></script>
-<script src="registro.js?v=3.98.0"></script>
-<script src="formativa.js?v=3.98.0"></script>
-<script src="ayuda.js?v=3.98.0"></script>
-<script src="informe.js?v=3.98.0"></script>
+<script src="laminas.js?v=3.99.0"></script>
+<script src="clases.js?v=3.99.0"></script>
+<script src="escenas.js?v=3.99.0"></script>
+<script src="pauta.js?v=3.99.0"></script>
+<script src="fotos.js?v=3.99.0"></script>
+<script src="lecturas.js?v=3.99.0"></script>
+<script src="actos.js?v=3.99.0"></script>
+<script src="aula.js?v=3.99.0"></script>
+<script src="ejemplos.js?v=3.99.0"></script>
+<script src="mantener.js?v=3.99.0"></script>
+<script src="accesible.js?v=3.99.0"></script>
+<script src="arreglos.js?v=3.99.0"></script>
+<script src="comprobar.js?v=3.99.0"></script>
+<script src="diagnostico.js?v=3.99.0"></script>
+<script src="analisis.js?v=3.99.0"></script>
+<script src="redaccion.js?v=3.99.0"></script>
+<script src="criterios.js?v=3.99.0"></script>
+<script src="sinimagen.js?v=3.99.0"></script>
+<script src="simcecn.js?v=3.99.0"></script>
+<script src="banco.js?v=3.99.0"></script>
+<script src="variedad.js?v=3.99.0"></script>
+<script src="letra.js?v=3.99.0"></script>
+<script src="color.js?v=3.99.0"></script>
+<script src="anual.js?v=3.99.0"></script>
+<script src="tarjetas.js?v=3.99.0"></script>
+<script src="registro.js?v=3.99.0"></script>
+<script src="formativa.js?v=3.99.0"></script>
+<script src="ayuda.js?v=3.99.0"></script>
+<script src="informe.js?v=3.99.0"></script>
 </body>
 </html>
