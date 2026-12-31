@@ -1188,7 +1188,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.2.2">
+<link rel="stylesheet" href="tema.css?v=4.3.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1575,18 +1575,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.2.2"></script>
-<script src="omr.js?v=4.2.2"></script>
-<script src="simcemat.js?v=4.2.2"></script>
-<script src="modelos.js?v=4.2.2"></script>
-<script src="modelos2.js?v=4.2.2"></script>
-<script src="modelos3.js?v=4.2.2"></script>
-<script src="real.js?v=4.2.2"></script>
-<script src="imagenes.js?v=4.2.2"></script>
-<script src="precisas.js?v=4.2.2"></script>
+<script src="caligrafia.js?v=4.3.0"></script>
+<script src="omr.js?v=4.3.0"></script>
+<script src="simcemat.js?v=4.3.0"></script>
+<script src="modelos.js?v=4.3.0"></script>
+<script src="modelos2.js?v=4.3.0"></script>
+<script src="modelos3.js?v=4.3.0"></script>
+<script src="real.js?v=4.3.0"></script>
+<script src="imagenes.js?v=4.3.0"></script>
+<script src="precisas.js?v=4.3.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.2.2";
+const VERSION_APP = "4.3.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -3284,14 +3284,14 @@ function pruebaAlCorrector(f){
   if(!q.length){ toast("Esta prueba no tiene alternativas ni verdadero o falso para corregir con foto", 4000); return; }
   const n = nivelDeCurso(f.cfg.curso), cid = n ? "c" + n : K.curso;
   /* Cada pregunta vale lo que dice la prueba impresa (puntaje de la sección repartido entre sus preguntas) */
-  const pts = q.map(x=>{ const s = nv.secciones[x.si]; return s.puntaje ? Math.round(s.puntaje / s.items.length * 1000)/1000 : 1; });
+  const pts = q.map(x=>{ const s = nv.secciones[x.si]; return s.puntaje && !esGuiaF(f) ? Math.round(s.puntaje / s.items.length * 1000)/1000 : 1; });
   const esc_ = esDiag(f.cfg) || esGuiaF(f) ? 0 : nv.secciones.reduce((t, s)=> t + (s.tipo !== "seleccion" && s.tipo !== "vf" ? +s.puntaje || 0 : 0), 0);
   const fB = filaBde(f), b = fB && filaBvale(f, fB) ? mapaCorrector(f, fB, ni) : null; if(fB && !b) toast("La fila B ya no coincide con la A: vuelve a crearla para corregirlas juntas.", 5000);
   const pr = {id:"pr" + uid(), fid:f.id + "-" + ni, b, gu:esGuiaF(f) ? 1 : undefined, sn:esGuiaF(f) ? 1 : undefined, t:Date.now(), curso:cid, nom:sinFila(f.data.titulo) + (f.data.niveles.length > 1 ? " · " + NIVELES.find(x=>x.id===nv.nivel).nom : ""), n:q.length, alt:Math.max(3, ...q.map(x=> Math.min(5, x.ops))), let:q.map(letrasPreg), nums: esSimce(f) ? q.map(x=> x.num) : null, fm:esReal(f) ? {tot:todas.length, c:f.cfg.hx ? 1 : 0, enc:encReal(f), curso:f.cfg.curso} : undefined, cod:OMR.codPrueba(f.id + "-" + ni), pauta:q.map(x=> x.resp === "?" ? "" : x.resp.toUpperCase()), pts, esc:esc_, exig:60, res:{},
     asig:f.cfg.asig, oa:esDiag(f.cfg) ? "" : f.data.oa || "", habs:q.map(x=>x.hab || ""), inds:q.map(x=>x.ind || ""), oaq:q.map(x=> x.oa && esDiag(f.cfg) && f.cfg.nivelOA ? `${x.oa} de ${f.cfg.nivelOA}°` : x.oa || "")}; // el OA de la diagnóstica es de otro curso: no cuenta como evaluado en este
   /* Si ya estaba en el Corrector se usa la misma, sin duplicarla ni perder sus resultados */
   const L = K.kit.corrector = K.kit.corrector || [], ya = L.find(x=> x.fid === pr.fid);
-  if(ya && pr.gu){ ya.gu = 1; if(ya.n === pr.n) Object.assign(ya, {inds:pr.inds, habs:pr.habs, oaq:pr.oaq}); if(ya.sn == null) ya.sn = 1; pr.sn = ya.sn; }
+  if(ya && pr.gu){ ya.gu = 1; if(ya.n === pr.n) Object.assign(ya, {inds:pr.inds, habs:pr.habs, oaq:pr.oaq}); if(ya.sn == null) ya.sn = 1; pr.sn = ya.sn; if(ya.n === pr.n) ya.pts = pts; }
   if(ya){ pr.id = ya.id; const conRes = Object.keys(ya.res||{}).length; if(!conRes && ya.n === pr.n) Object.assign(ya, pr, {curso:ya.curso, exig:ya.exig, res:{}});
     else if(conRes && ya.n === pr.n){ if(b) ya.b = b; if(conNota(f) && escritasDe(f, nv).length) ya.esc = esc_; if(!(ya.oaq||[]).some(Boolean)) ya.oaq = pr.oaq; if((ya.pauta.join() !== pr.pauta.join() || ptsPr(ya).join() !== pts.join() || (+ya.esc||0) !== esc_) && confirm("La pauta o los puntajes de esta prueba cambiaron. ¿Usar los nuevos? Las notas se recalculan.")){ ya.pauta = pr.pauta; ya.let = pr.let; ya.pts = pts; ya.esc = esc_; } ya.t = Date.now(); }
     else if(!conRes) L[L.indexOf(ya)] = pr; else { pr.id = "pr" + uid(); ya.fid = ""; L.push(pr); } }
@@ -6928,8 +6928,8 @@ const leerPts = (t, max)=>{ t = String(t||"").trim().replace(",", "."); if(t ===
 function emparejarNombre(txt, al){ // busca en la nómina el nombre más parecido a lo que leyó la IA
   const norm = (t)=> String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zñ ]/g," ").split(/\s+/).filter(w=>w.length>1);
   const w = norm(txt); if(!w.length) return "";
-  let mejor = "", pts = 0; al.forEach(n=>{ const nw = norm(n); const p = w.filter(x=> nw.some(y=> y === x || (x.length > 3 && y.startsWith(x.slice(0,4))))).length; if(p > pts){ pts = p; mejor = n; } });
-  return pts ? mejor : "";
+  let mejor = "", pts = 0, emp = false; al.forEach(n=>{ const nw = norm(n); const p = w.filter(x=> nw.some(y=> y === x || (x.length > 3 && y.startsWith(x.slice(0,4))))).length; if(p > pts){ pts = p; mejor = n; emp = false; } else if(p && p === pts) emp = true; });
+  return pts && !emp ? mejor : ""; // si dos calzan igual, elige el profesor
 }
 HERR.corrector = (c)=>{
   let abierta = null;
@@ -6958,9 +6958,9 @@ HERR.corrector = (c)=>{
   const logroHab = (pr, filas)=>{
     const habs = pr.habs || [], L = Array.from(new Set(habs.filter(Boolean)));
     const orden = habsLista(pr.asig || "").filter(h=> L.includes(h)).concat(L.filter(h=> !habsLista(pr.asig || "").includes(h)));
-    return orden.map(h=>{ const qs = habs.map((x,i)=> x === h ? i : -1).filter(i=> i >= 0);
+    return orden.map(h=>{ const qs = habs.map((x,i)=> x === h && pr.pauta[i] ? i : -1).filter(i=> i >= 0);
       const tot = filas.length * qs.length, ok = filas.reduce((s,[,r])=> s + qs.filter(i=> r.r[i] === pr.pauta[i]).length, 0);
-      const bajos = filas.filter(([,r])=> qs.filter(i=> r.r[i] === pr.pauta[i]).length / qs.length < 0.5).map(([n])=>n);
+      const bajos = filas.filter(([,r])=> qs.filter(i=> r.r[i] === pr.pauta[i]).length * 100 / qs.length < 45).map(([n])=>n);
       return {h, qs, pct: tot ? Math.round(ok * 100 / tot) : 0, bajos}; });
   };
   const logroInd = (pr, filas)=>{
@@ -6977,33 +6977,33 @@ HERR.corrector = (c)=>{
   const analisisHTML = (pr, filas)=>{ const ig = pr.gu ? indGuiaHTML(pr, filas) + `<div id="coEjes"></div>` : "", li_ = pr.gu ? [] : null;
     if(!filas.length || !(pr.habs||[]).some(Boolean)) return ig;
     const lh = logroHab(pr, filas), menor = lh.slice().sort((a,b)=> a.pct - b.pct)[0], li = li_ || logroInd(pr, filas), fm = fraseMenor(lh);
-    const col = (p)=> p < 50 ? "#c0392b" : p < 70 ? "#d9940a" : "#2f9e6a";
+    const col = colLogro;
     return ig + `<div class="card an-hab"><h2>Logro por habilidad</h2>
-      ${lh.map(x=>`<div class="an-f ${x.pct === menor.pct && lh.some(y=> y.pct !== x.pct) ? "baja" : ""}"><div class="an-t"><b>${esc(x.h)}</b><span>${x.pct}%</span></div><div class="an-b"><i style="width:${x.pct}%; background:${col(x.pct)}"></i></div><small>${x.qs.length === 1 ? "Pregunta" : "Preguntas"} ${x.qs.map(i=> numPr(pr, i)).join(", ")}${x.bajos.length ? ` · ${x.bajos.length} estudiante${x.bajos.length===1?"":"s"} bajo 50%` : ""}</small></div>`).join("")}
-      ${lh.length > 1 ? `<div class="an-foco${fm.ref ? "" : " bien"}"><b>${esc(fm.tit)}</b>${fm.nota ? `<br><small>${fm.nota}</small>` : ""}${menor.bajos.length ? `<br><small>Bajo 50% en ${esc(menor.h)}: ${esc(menor.bajos.join(", "))}</small>` : ""}</div>
+      ${lh.map(x=>`<div class="an-f ${x.pct === menor.pct && lh.some(y=> y.pct !== x.pct) ? "baja" : ""}"><div class="an-t"><b>${esc(x.h)}</b><span>${x.pct}%</span></div><div class="an-b"><i style="width:${x.pct}%; background:${col(x.pct)}"></i></div><small>${x.qs.length === 1 ? "Pregunta" : "Preguntas"} ${x.qs.map(i=> numPr(pr, i)).join(", ")}${x.bajos.length ? ` · ${x.bajos.length} estudiante${x.bajos.length===1?"":"s"} en Insuficiente` : ""}</small></div>`).join("")}
+      ${lh.length > 1 ? `<div class="an-foco${fm.ref ? "" : " bien"}"><b>${esc(fm.tit)}</b>${fm.nota ? `<br><small>${fm.nota}</small>` : ""}${menor.bajos.length ? `<br><small>En Insuficiente en ${esc(menor.h)}: ${esc(menor.bajos.join(", "))}</small>` : ""}</div>
       ${fm.ref ? `<button class="btn pri full" id="coRefuerzo">✨ Crear ficha de refuerzo de «${esc(menor.h)}»</button>` : ""}` : ""}
       ${li.length ? `<h2 style="margin-top:16px">Logro por OA e indicador</h2><div id="coOaInd">${li.map(x=>`<div class="an-i"><span>${esc(x.t)}</span><b style="color:${col(x.pct)}">${x.pct}%</b></div>`).join("")}</div>` : ""}</div>`;
   };
   let ordenDif = false;
-  const statsPreg = (pr, filas)=> Array.from({length:pr.n}, (_,i)=>{ const ok = filas.filter(([,r])=> r.r[i] === pr.pauta[i]).length, cnt = {};
+  const statsPreg = (pr, filas)=> Array.from({length:pr.n}, (_,i)=>{ const ok = filas.filter(([,r])=> pr.pauta[i] && r.r[i] === pr.pauta[i]).length, cnt = {};
       filas.forEach(([,r])=>{ const x = r.r[i]; if(x && x !== pr.pauta[i]) cnt[x] = (cnt[x]||0) + 1; });
       const err = Object.entries(cnt).sort((a,b)=> b[1] - a[1])[0], blancos = filas.filter(([,r])=> !r.r[i]).length;
       return {i, ok, tot:filas.length, pct: filas.length ? Math.round(ok * 100 / filas.length) : 0, err: err ? {l:err[0], n:err[1], pct:Math.round(err[1] * 100 / filas.length)} : null, blancos, hab:(pr.habs||[])[i] || "", tema:(pr.temas||[])[i] || ""}; });
   const preguntasHTML = (pr, filas)=>{
     if(!filas.length) return "";
     const st_ = statsPreg(pr, filas), L = ordenDif ? st_.slice().sort((a,b)=> a.pct - b.pct) : st_;
-    const col = (p)=> p < 50 ? "#c0392b" : p < 70 ? "#d9940a" : "#2f9e6a";
+    const col = colLogro;
     return `<div class="card an-preg"><div class="an-pcab"><h2>Análisis por pregunta</h2><button class="btn-mini" id="coOrden" type="button">${ordenDif ? "Orden 1, 2, 3…" : "Más difíciles primero"}</button></div>
-      ${L.map(q=>`<div class="an-q ${q.pct < 50 ? "baja" : ""}"><div class="an-qc"><b>${numPr(pr, q.i)}</b><span class="an-qb"><i style="width:${q.pct}%; background:${col(q.pct)}"></i></span><strong style="color:${col(q.pct)}">${q.pct}%</strong></div>
+      ${L.map(q=>`<div class="an-q ${q.pct < 45 ? "baja" : ""}"><div class="an-qc"><b>${numPr(pr, q.i)}</b><span class="an-qb"><i style="width:${q.pct}%; background:${col(q.pct)}"></i></span><strong style="color:${col(q.pct)}">${q.pct}%</strong></div>
         <small>${nq(q.ok, "correcta", "correctas")} de ${q.tot} · clave ${esc(pr.pauta[q.i] || "—")}${q.hab ? ` · ${esc(q.hab)}` : ""}${q.tema ? ` · ${esc(q.tema)}` : ""}</small>
         ${q.err && q.err.pct >= 25 ? `<small class="an-err">${q.err.n === 1 ? `Un estudiante marcó ${esc(q.err.l)}.` : `Error frecuente: ${q.err.n} marcaron ${esc(q.err.l)} (${q.err.pct}%). Revisa qué los confundió.`}</small>` : ""}${q.blancos ? `<small>${q.blancos} sin responder</small>` : ""}</div>`).join("")}</div>`;
   };
   const habPDF = (pr, filas)=>{
     if(!(pr.habs||[]).some(Boolean)) return [];
     const lh = logroHab(pr, filas), fm = fraseMenor(lh);
-    const porEst = filas.map(([n,r],i)=> [String(i+1), n].concat(lh.map(x=>{ const v = Math.round(x.qs.filter(q=> r.r[q] === pr.pauta[q]).length * 100 / x.qs.length); return {text:v + "%", color: v < 50 ? "#b3261e" : "#222", alignment:"center"}; })));
+    const porEst = filas.map(([n,r],i)=> [String(i+1), n].concat(lh.map(x=>{ const v = Math.round(x.qs.filter(q=> r.r[q] === pr.pauta[q]).length * 100 / x.qs.length); return {text:v + "%", color:nivelRef(v).c, alignment:"center"}; })));
     return [{text:"Logro por habilidad", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
-      tablaPDF([["Habilidad","Preguntas","Logro del curso"].map(t=>({text:t, bold:true}))].concat(lh.map(x=>[x.h, x.qs.map(i=> numPr(pr, i)).join(", "), {text:x.pct + "%", bold:true, color: x.pct < 50 ? "#b3261e" : "#222"}])), ["*", 120, 80]),
+      tablaPDF([["Habilidad","Preguntas","Logro del curso"].map(t=>({text:t, bold:true}))].concat(lh.map(x=>[x.h, x.qs.map(i=> numPr(pr, i)).join(", "), {text:x.pct + "%", bold:true, color:nivelRef(x.pct).c}])), ["*", 120, 80]),
       lh.length > 1 ? {text:`${fm.tit}. ${fm.nota || (/^Todas/.test(fm.tit) ? "" : `Conviene ${/^Habilidades/.test(fm.tit) ? "reforzarlas" : "reforzarla"} antes de la siguiente evaluación.`)}`.trim(), fontSize:9.5, bold:true, color: fm.ref ? "#b3261e" : "#1e6b49", margin:[0,6,0,0]} : "",
       {text:"Logro por estudiante y habilidad", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
       tablaPDF([["N°","Estudiante"].concat(lh.map(x=>x.h)).map(t=>({text:t, bold:true}))].concat(porEst), [22, "*"].concat(lh.map(()=>70)))];
@@ -7108,8 +7108,8 @@ Responde solo JSON: {"preguntas":[{"n":1,"habilidad":"...","oa":"OA 1","tema":".
     $("#coBorrar").onclick = ()=>{ if(confirm(`¿Borrar “${pr.nom}” y sus resultados?`)){ devolverDecimas(pr); borrarDelKit("corrector", pr.id); abierta = null; pintar(); } };
     const exigePauta = ()=>{ if(!pr.pauta.every(Boolean)){ toast("Primero marca la pauta completa"); return false; } return true; };
     $("#coHojas").onclick = async ()=>{
-      const nombres = al.length && confirm(`¿Imprimir una hoja con el nombre de cada estudiante (${al.length})?\nCancelar = hojas en blanco.`) ? al : Array(Math.max(1, Math.min(45, +prompt("¿Cuántas hojas en blanco?", "30") || 30))).fill("");
-      const fmE = pr.fm && pr.fm.enc, cab = await cabPDF("", fmE ? "" : nombreCurso(pr.curso), fmE || undefined), nums = Array.from({length:pr.n}, (_, i)=> numPr(pr, i));
+      const nombres = al.length && confirm(`¿Imprimir una hoja con el nombre de cada estudiante (${al.length})?\nCancelar = hojas en blanco.`) ? al : ((c_)=> c_ == null ? [] : Array(Math.max(1, Math.min(45, +c_ || 30))).fill(""))(prompt("¿Cuántas hojas en blanco?", "30")); if(!nombres.length) return;
+      const fmE = pr.fm && pr.fm.enc, cab = await cabPDF(pr.asig || "", fmE ? "" : nombreCurso(pr.curso), fmE || undefined), nums = Array.from({length:pr.n}, (_, i)=> numPr(pr, i));
       const vB = pr.b ? vistaB(pr) : null; // con dos filas, se alternan según la lista
       const hoja = (nom, i)=>({stack:[JSON.parse(JSON.stringify(cab)), tituloPDF("Hoja de respuestas · " + sinEmoji(pr.nom) + (vB ? ` · Fila ${i % 2 ? "B" : "A"}` : "")),
         fmE ? {_libre:true, table:{widths:[86, "*"], body:[["Nombre", nom || ""], ["Curso", nombreCurso(pr.curso) || pr.fm.curso || ""]].map(([a, b])=> [{text:a, bold:true, fillColor:"#f9c9a0"}, {text:b}])}, layout:{hLineWidth:()=>0.8, vLineWidth:()=>0.8, paddingTop:()=>2, paddingBottom:()=>2}, fontSize:10, margin:[0,0,0,4]} : {columns:[{text:[{text:"Nombre: ", bold:true}, nom || "_______________________________________"], width:"*"}, {text:[{text:"Fecha: ", bold:true}, "____________"], width:120}], fontSize:11, margin:[0,0,0,8]},
@@ -7190,15 +7190,15 @@ Responde solo JSON: {"nombre":"...","respuestas":["A","",...]} con exactamente $
       const ok = await copiar(nm.map((n, i)=> [i+1, n, pr.res[n] ? (conEsc(pr, pr.res[n]) ? fmt1(notaR(pr, pr.res[n])) : "") : ""].join("\t")).join("\n")); toast(ok ? "Notas copiadas: pégalas en Excel o en tu planilla" : "No se pudo copiar", 3500); };
     if($("#coPdf")) $("#coPdf").onclick = async ()=>{ if(pr.gu){ await pdfGuiaF(pr, lista_); return; }
       const filas = Object.entries(pr.res).sort((a,b)=>a[0].localeCompare(b[0]));
-      const body = [["N°","Estudiante","Puntaje","Nota"].map(t=>({text:t, bold:true}))].concat(filas.map(([n,r],i)=>{ const p = puntosR(pr, r), no = notaR(pr, r); return [String(i+1), n, no == null ? "Falta" : `${fmtP(p)}/${fmtP(maxT(pr))}${r.dec ? ` (+${fmt1(r.dec)})` : ""}`, {text:fmt1(no), bold:true, color: no != null && no < 4 ? "#b3261e" : "#1e6b49"}]; }));
+      const body = [["N°","Estudiante","Puntaje","Logro","Nivel","Nota"].map(t=>({text:t, bold:true}))].concat(filas.map(([n,r],i)=>{ const p = puntosR(pr, r), no = notaR(pr, r), lg = no == null ? null : pctR(pr, r), nv = lg == null ? null : nivelRef(lg); return [String(i+1), n, no == null ? "Falta" : `${fmtP(p)}/${fmtP(maxT(pr))}${r.dec ? ` (+${fmt1(r.dec)})` : ""}`, nv ? {text:lg + "%", bold:true, color:nv.c} : "—", nv ? {text:nv.t, bold:true, color:nv.c} : "—", {text:fmt1(no), bold:true, color: no != null && no < 4 ? "#b3261e" : "#1e6b49"}]; }));
       const pct = Array.from({length:pr.n}, (_,i)=> Math.round(filas.filter(([,r])=> r.r[i] === pr.pauta[i]).length * 100 / filas.length));
       const notas = filas.map(([,r])=> notaR(pr, r)).filter(x=> x != null), prom = notas.length ? notas.reduce((a,b)=>a+b,0) / notas.length : null;
       await pdfDoc(pr.asig || "", nombreCurso(pr.curso), {content:[tituloPDF(`Resultados · ${sinEmoji(pr.nom)}`),
         {text:`${nq(pr.n, "pregunta", "preguntas")}${+pr.esc ? " con alternativas y preguntas escritas" : ""} · ${nq(fmtP(maxT(pr)), "punto", "puntos")} · exigencia ${pr.exig}% · ${notas.length ? `promedio del curso ${fmt1(prom)} · aprobados ${notas.filter(n=>n>=4).length} de ${notas.length}` : "sin notas: faltan las respuestas escritas"}`, fontSize:9.5, color:"#444", margin:[0,0,0,8]},
-        tablaPDF(body, [22,"*",60,50]),
+        tablaPDF(body, [22,"*",56,40,66,36]),
         {text:"Análisis por pregunta", bold:true, fontSize:11, color:"#0f3a52", margin:[0,14,0,6]},
-        tablaPDF([["N°","Clave","Correctas","Logro","Error más frecuente","Habilidad"].map(t=>({text:t, bold:true}))].concat(statsPreg(pr, filas).map(q=> [String(numPr(pr, q.i)), pr.pauta[q.i] || "—", `${q.ok}/${q.tot}`, {text:q.pct + "%", bold:true, color: q.pct < 50 ? "#b3261e" : "#222"}, q.err ? `${q.err.l} (${q.err.pct}%)` : "—", q.hab || "—"])), [24, 36, 52, 40, 90, "*"]),
-        {text:"Preguntas bajo 50%: " + (pct.map((v,i)=> v < 50 ? numPr(pr, i) : null).filter(Boolean).join(", ") || "ninguna"), fontSize:9.5, margin:[0,6,0,0], color:"#b3261e"}].concat(await ejesPDF(pr, filas), habPDF(pr, filas))}, "Resultados " + pr.nom);
+        tablaPDF([["N°","Clave","Correctas","Logro","Error más frecuente","Habilidad"].map(t=>({text:t, bold:true}))].concat(statsPreg(pr, filas).map(q=> [String(numPr(pr, q.i)), pr.pauta[q.i] || "—", `${q.ok}/${q.tot}`, {text:q.pct + "%", bold:true, color:nivelRef(q.pct).c}, q.err ? `${q.err.l} (${q.err.pct}%)` : "—", q.hab || "—"])), [24, 36, 52, 40, 90, "*"]),
+        {text:"Preguntas en Insuficiente (menos de 45% de logro): " + (pct.map((v,i)=> v < 45 ? numPr(pr, i) : null).filter(Boolean).join(", ") || "ninguna"), fontSize:9.5, margin:[0,6,0,0], color:"#b3261e"}].concat(await ejesPDF(pr, filas), habPDF(pr, filas))}, "Resultados " + pr.nom);
     };
   };
   pintar();
@@ -7231,7 +7231,7 @@ HERR.calendario = (c)=>{
       window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank"); };
     if($("#caPdf")) $("#caPdf").onclick = async ()=>{
       const body = [["Fecha","Asignatura","Evaluación","Contenido / materiales"].map(t=>({text:t, bold:true}))].concat(prox.map(x=>[`${diaSem(x.fecha)} ${fISO(x.fecha)}`, x.asig, {text:x.tipo, bold:true}, sinEmoji(x.cont)]));
-      await pdfDoc("", nombreCurso(K.curso), {content:[tituloPDF(`Calendario de evaluaciones · ${nombreCurso(K.curso)}`), tablaPDF(body, [78,110,95,"*"])]}, "Calendario " + nombreCurso(K.curso));
+      await pdfDoc("-", nombreCurso(K.curso), {content:[tituloPDF(`Calendario de evaluaciones · ${nombreCurso(K.curso)}`), tablaPDF(body, [78,110,95,"*"])]}, "Calendario " + nombreCurso(K.curso));
     };
   };
   pintar();
@@ -7688,7 +7688,7 @@ Estudiante: ${d.al || "el estudiante"} (${nombreCurso(K.curso)}). Fecha y hora: 
       guardarKit(); edit = null; toast("Accidente registrado ✓"); pintar(); };
     c.querySelectorAll("[data-ed]").forEach(x=> x.onclick = ()=>{ edit = Object.assign({}, kitLista("accidentes").find(y=>y.id === x.dataset.ed)); pintar(); window.scrollTo({top:0, behavior:"smooth"}); });
     c.querySelectorAll("[data-wa]").forEach(b=> b.onclick = async ()=>{ const x = kitLista("accidentes").find(y=>y.id === b.dataset.wa);
-      const t = `Estimado/a apoderado/a:\nLe informo que hoy ${fISO(x.fecha)}, a las ${x.hora}, ${x.al} tuvo un accidente en ${x.lugar.toLowerCase()} durante ${x.act || "la jornada"}. ${x.les ? "Presenta " + x.les.charAt(0).toLowerCase() + x.les.slice(1) + "." : ""} ${x.at ? "Se le brindó la siguiente atención: " + x.at + "." : ""}\nEl colegio cuenta con el Seguro Escolar; si lo lleva a un centro de salud público, solicite en el colegio la Declaración Individual de Accidente Escolar.\nSaludos cordiales,\n${nombreProf()}\n${cargoProf()}`;
+      const t = `Estimado/a apoderado/a:\nLe informo que ${x.fecha === hoyISO() ? "hoy" : "el"} ${fISO(x.fecha)}, a las ${x.hora}, ${x.al} tuvo un accidente en ${x.lugar.toLowerCase()} durante ${x.act || "la jornada"}. ${x.les ? "Presenta " + x.les.charAt(0).toLowerCase() + x.les.slice(1) + "." : ""} ${x.at ? "Se le brindó la siguiente atención: " + x.at + "." : ""}\nEl colegio cuenta con el Seguro Escolar; si lo lleva a un centro de salud público, solicite en el colegio la Declaración Individual de Accidente Escolar.\nSaludos cordiales,\n${nombreProf()}\n${cargoProf()}`;
       if(navigator.share){ try{ await navigator.share({text:t}); return; }catch(e){ if(e.name === "AbortError") return; } }
       toast(await copiar(t) ? "Aviso copiado: pégalo en WhatsApp" : "No se pudo copiar"); });
     c.querySelectorAll("[data-pdf]").forEach(b=> b.onclick = async ()=>{ const x = kitLista("accidentes").find(y=>y.id === b.dataset.pdf);
@@ -7976,7 +7976,7 @@ function logroOA(pr, res, n){ const Q = oaqDe(pr), hay = Q.some(x=> x != null), 
 function evidenciasCob(asig, nivel){
   const ev = {}; const add = (n, x)=>{ if(n == null) return; (ev[n] = ev[n] || []).push(x); };
   const mismo = (a, cur)=> a === asig && nivelDeCurso(cur) === nivel;
-  fichas.forEach(f=>{ const cf = f.cfg || {}; if(!mismo(cf.asig, cf.curso) || cf.plantilla === "diagnostica" || (cf.oas||[]).some(o=> o.dg)) return;
+  fichas.forEach(f=>{ const cf = f.cfg || {}; if(f.filaDe || !mismo(cf.asig, cf.curso) || cf.plantilla === "diagnostica" || (cf.oas||[]).some(o=> o.dg)) return;
     const ns = (cf.oas||[]).length ? cf.oas.map(o=> numOA(o.c)) : numsOA(f.data && f.data.oa);
     const prueba = esEval(cf.plantilla); new Set(ns).forEach(n=> add(n, {k: prueba ? "prueba" : "ficha", t:(f.data && f.data.titulo) || "Ficha", f:f.actualizada || f.creada, ev:prueba, id:f.id, del:["fichas", f.id]})); });
   (K.kit.bancoPreg||[]).forEach(q=>{ if(!mismo(q.asig, q.curso)) return; (q.oas||[]).forEach(c=> add(numOA(c), {k:"pregunta", t:String((q.dato||{}).pregunta || (q.dato||{}).afirmacion || (q.dato||{}).texto || "Pregunta del banco"), f:q.t, del:["bancoPreg", q.id]})); });
@@ -8069,24 +8069,26 @@ function pintarCobertura(c){
   pintar();
 }
 /* ---------- Panel de resultados: logro de las pruebas corregidas con la cámara ---------- */
-const colLogro = (v)=> v == null ? "#9aa9b4" : v >= 75 ? "#1e8a5f" : v >= 60 ? "#c98400" : "#d23f31";
+const colLogro = (v)=> v == null ? "#9aa9b4" : nivelRef(v).c; // los mismos cortes en toda la app: 70 y 45
 const MESES_C = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 const prom_ = (a)=> a.length ? Math.round(a.reduce((x,y)=> x + y, 0) / a.length) : null;
+/* Años con pruebas corregidas: el panel muestra uno a la vez, para no mezclar cursos de distintos años */
+const aniosRes = ()=> [...new Set((K.kit.corrector||[]).flatMap(pr=> !pr.asig || pr.sn || esPrDiag(pr) ? [] : Object.values(pr.res||{}).filter(r=> r && r.r).map(r=> new Date(r.t || pr.t || Date.now()).getFullYear())))].sort((a, b)=> b - a);
 function datosResultados(F){
-  const filas = [];
+  const filas = [], A = aniosRes(), an = A.includes(+F.anio) ? +F.anio : A[0];
   (K.kit.corrector||[]).forEach(pr=>{ if(!pr.asig || !pr.res || pr.sn || esPrDiag(pr)) return; const curso = nombreCurso(pr.curso); // la diagnóstica tiene su propio análisis
     Object.entries(pr.res).forEach(([al, r])=>{ if(!r || !r.r) return; const f = new Date(r.t || pr.t || Date.now()), m = f.getMonth();
-      if(F.per === "1" && m > 6) return; if(F.per === "2" && m < 7) return; if(F.asig && pr.asig !== F.asig) return;
-      const ok = pr.pauta.map((p,i)=> r.r[i] === p);
+      if(f.getFullYear() !== an) return; if(F.per === "1" && m > 6) return; if(F.per === "2" && m < 7) return; if(F.asig && pr.asig !== F.asig) return;
+      const ok = pr.pauta.map((p,i)=> !!p && r.r[i] === p);
       filas.push({pr, curso, asig:pr.asig, al, f, m, logro: conEsc(pr, r) ? pctR(pr, r) : Math.round(puntajePrueba(pr, r.r) * 100 / maxPr(pr)), ok, oas:oasPrueba(pr), poa:oaqDe(pr).some(x=> x != null) ? Object.fromEntries(oasPrueba(pr).map(n=> [n, logroOA(pr, [r], n)])) : {}}); }); });
   return filas;
 }
 function pintarResultados(c){
   const F = Object.assign({per:"", asig:"", foco:""}, LS.get("resB", {}));
   const pintar = async ()=>{
-    const todas = datosResultados(F), filas = F.foco ? todas.filter(x=> x.curso + "|" + x.asig === F.foco) : todas;
+    const anios = aniosRes(), anioR = anios.includes(+F.anio) ? +F.anio : anios[0], todas = datosResultados(F), filas = F.foco ? todas.filter(x=> x.curso + "|" + x.asig === F.foco) : todas;
     const cab = segCurriculo("res") + `<div class="card"><div class="fila2"><label class="campo"><span>Periodo</span><select class="inp" id="rsP"><option value="">Todo el año</option><option value="1" ${F.per==="1"?"selected":""}>1° semestre</option><option value="2" ${F.per==="2"?"selected":""}>2° semestre</option></select></label>
-      <label class="campo"><span>Asignatura</span><select class="inp" id="rsA"><option value="">Todas</option>${ASIGNATURAS.map(a=>`<option ${a===F.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label></div></div>`;
+      <label class="campo"><span>Asignatura</span><select class="inp" id="rsA"><option value="">Todas</option>${ASIGNATURAS.map(a=>`<option ${a===F.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label></div>${anios.length > 1 ? `<label class="campo"><span>Año</span><select class="inp" id="rsY">${anios.map(a=> `<option ${a === anioR ? "selected" : ""}>${a}</option>`).join("")}</select></label>` : ""}</div>`;
     const forH = await formativasResHTML(F);
     if(!todas.length){ c.innerHTML = cab + forH + `<div class="card rs-vacio"><h2>${forH ? "Aún no hay pruebas corregidas" : "Aún no hay resultados"}</h2><p class="nota">El panel se arma solo con las pruebas que corriges con la cámara (logro por curso, OA e indicadores más débiles y estudiantes por reforzar) y con las revisiones rápidas (estudiantes en cada nivel).</p><ol class="pasos"><li><span>Crea una prueba en Crear o en el Banco de preguntas.</span></li><li><span>Imprime las hojas de respuesta.</span></li><li><span>Corrígelas con la cámara en el Corrector.</span></li></ol><button class="btn pri full" id="rsIr">Ir al Corrector</button><button class="btn sec full" id="rsFo" style="margin-top:8px">Hacer una revisión rápida</button></div>`; activarSegCurriculo(); filtros(); $("#rsIr").onclick = ()=> abrirHerramienta("corrector"); $("#rsFo").onclick = ()=> abrirHerramienta("formativa"); return; }
     // agregados
@@ -8122,20 +8124,20 @@ function pintarResultados(c){
         <div class="rs-kpis"><div><b style="color:${bajos.length ? "#c2410c" : "#1e8a5f"}">${Math.round(bajos.length * 100 / alumnos.length)}%</b>por reforzar<small>${bajos.length} de ${alumnos.length} estudiantes</small></div><div><b>${pruebas.size}</b>${pruebas.size === 1 ? "evaluación" : "evaluaciones"}<small>${nq(filas.length, "resultado", "resultados")}</small></div></div>
         ${filtro ? `<button class="btn sec full" id="rsTodo" style="margin-top:10px">Ver todos los cursos</button>` : ""}${nivelesHTML(alumnos.map(a=> a.p), "Estudiantes por nivel de logro")}</div>
       ${(()=>{ const acc = []; const habL = Object.entries(hab).map(([h,v])=>({h, p:prom_(v)})).sort((a,b)=> a.p - b.p);
-        if(oaL[0] && oaL[0].p < 75) acc.push(`<b>Prioriza OA ${oaL[0].n}</b> en ${esc(oaL[0].curso)} · ${esc(abrevAsig(oaL[0].asig))}: logro ${oaL[0].p}%.${oaL[0].inds[0] && oaL[0].inds[0].p < 75 ? ` Parte por este indicador: «${esc(oaL[0].inds[0].t.replace(/\.$/, ""))}» (${oaL[0].inds[0].p}%).` : ""}`);
-        if(habL[0] && habL[0].p < 75) acc.push(`<b>Trabaja la habilidad «${esc(habL[0].h)}»</b>: es la más baja (${habL[0].p}%).`);
+        if(oaL[0] && oaL[0].p < 70) acc.push(`<b>Prioriza OA ${oaL[0].n}</b> en ${esc(oaL[0].curso)} · ${esc(abrevAsig(oaL[0].asig))}: logro ${oaL[0].p}%.${oaL[0].inds[0] && oaL[0].inds[0].p < 70 ? ` Parte por este indicador: «${esc(oaL[0].inds[0].t.replace(/\.$/, ""))}» (${oaL[0].inds[0].p}%).` : ""}`);
+        if(habL[0] && habL[0].p < 70) acc.push(`<b>Trabaja la habilidad «${esc(habL[0].h)}»</b>: es la más baja (${habL[0].p}%).`);
         const cb = cursos.map(cu=>({cu, n:bajos.filter(a=> a.curso === cu).length})).sort((a,b)=> b.n - a.n)[0];
         if(cb && cb.n) acc.push(`<b>Arma un grupo de refuerzo en ${esc(cb.cu)}</b>: ${cb.n} estudiante${cb.n===1?"":"s"} bajo 60%.`);
         const sinEv = curEv.map(x=>({x, f:x.prog.length - Object.keys(x.ev).length})).sort((a,b)=> b.f - a.f)[0];
         if(sinEv && sinEv.f > 0) acc.push(`<b>Evalúa más OA en ${esc(sinEv.x.cu)} · ${esc(abrevAsig(sinEv.x.as))}</b>: ${sinEv.f} sin resultados.`);
         return acc.length ? `<div class="card rs-qh"><h2>Qué hacer ahora</h2><ol class="pasos">${acc.slice(0,3).map(t=>`<li><span>${t}</span></li>`).join("")}</ol></div>` : ""; })()}
       <div class="card"><h2>Logro por curso y asignatura</h2><div class="rs-tabla"><table><thead><tr><th>Curso</th>${asigs.map(a=>`<th>${esc(abrevAsig(a))}</th>`).join("")}</tr></thead><tbody>${cursos.map(cu=>`<tr><td>${esc(cu.replace(" básico",""))}</td>${asigs.map(as=>{ const v = celda(cu, as); return v == null ? `<td class="vac">·</td>` : `<td><button data-foco="${esc(cu + "|" + as)}" class="${F.foco === cu + "|" + as ? "on" : ""}" style="--c:${colLogro(v)}">${v}%</button></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
-        <p class="nota rs-ley"><span style="--c:#1e8a5f">75% o más</span><span style="--c:#c98400">60 a 74%</span><span style="--c:#d23f31">bajo 60%</span> · Toca un valor para ver solo ese curso.</p></div>
+        <p class="nota rs-ley"><span style="--c:#1e8a5f">Adecuado: 70% o más</span><span style="--c:#c27c0e">Elemental: 45 a 69%</span><span style="--c:#c0392b">Insuficiente: bajo 45%</span> Toca un valor para ver solo ese curso.</p></div>
       ${trD ? trayHTML(trD, trP, trC) : ""}
       ${meses.length > 1 ? evoCursosHTML(filas, meses) : ""}
       ${meses.length > 1 && false ? `<div class="card"><h2>Evolución</h2><div class="rs-evo">${meses.map(k=>{ const v = prom_(filas.filter(x=> x.f.getFullYear() * 12 + x.m === k).map(x=> x.logro)); return `<div><span style="height:${Math.max(6, v)}%; background:${colLogro(v)}"><em>${v}%</em></span><small>${MESES_C[k % 12]}</small></div>`; }).join("")}</div></div>` : ""}
       ${Object.keys(hab).length ? `<div class="card"><h2>Logro por habilidad</h2>${Object.entries(hab).map(([h,v])=>({h, p:prom_(v), n:v.length})).sort((a,b)=> a.p - b.p).map(x=>`<div class="rs-hab"><div><b>${esc(x.h)}</b><span style="color:${colLogro(x.p)}">${x.p}%</span></div><i><i style="width:${x.p}%; background:${colLogro(x.p)}"></i></i><small>${nq(x.n, "respuesta", "respuestas")}</small></div>`).join("")}</div>` : ""}
-      ${oaL.length ? `<div class="card"><h2>OA que más necesitan apoyo</h2>${oaL.slice(0, 5).map((o,k)=>{ const ob = oaObj(o); return `<div class="rs-oa" style="--c:${colLogro(o.p)}"><div class="rs-oa-c"><b>OA ${o.n}</b><small>${esc(o.curso)} · ${esc(abrevAsig(o.asig))}</small><span>${o.p}%</span></div>${ob ? `<p>${esc(ob.t)}</p>` : ""}${o.inds.length ? `<div class="oi-t">Indicadores, del más bajo al más alto</div>${o.inds.slice(0, 5).map(indBarra).join("")}` : ""}${o.p < 75 && ob ? `<button class="rs-refb" data-ref="${k}">✨ Guía de refuerzo</button>` : ""}</div>`; }).join("")}</div>` : ""}
+      ${oaL.length ? `<div class="card"><h2>OA que más necesitan apoyo</h2>${oaL.slice(0, 5).map((o,k)=>{ const ob = oaObj(o); return `<div class="rs-oa" style="--c:${colLogro(o.p)}"><div class="rs-oa-c"><b>OA ${o.n}</b><small>${esc(o.curso)} · ${esc(abrevAsig(o.asig))}</small><span>${o.p}%</span></div>${ob ? `<p>${esc(ob.t)}</p>` : ""}${o.inds.length ? `<div class="oi-t">Indicadores, del más bajo al más alto</div>${o.inds.slice(0, 5).map(indBarra).join("")}` : ""}${o.p < 70 && ob ? `<button class="rs-refb" data-ref="${k}">✨ Guía de refuerzo</button>` : ""}</div>`; }).join("")}</div>` : ""}
       ${forH}
       <div class="card"><h2>Estudiantes por reforzar</h2>${bajos.length ? `<p class="nota" style="margin-top:0">Promedio de logro bajo 60% en las pruebas.</p>${cursos.filter(cu=> bajos.some(a=> a.curso === cu)).map((cu,k)=>`<details class="rs-al" ${k === 0 ? "open" : ""}><summary>${esc(cu)} <small>${bajos.filter(a=> a.curso === cu).length}</small></summary>${bajos.filter(a=> a.curso === cu).map(a=>`<div><span>${esc(a.al)}</span><small>${nq(a.v.length, "evaluación", "evaluaciones")}</small><b style="color:${colLogro(a.p)}">${a.p}%</b></div>`).join("")}</details>`).join("")}` : `<p class="nota" style="margin:0">Nadie bajo 60%. 👏</p>`}</div>
       <div class="card"><h2>Currículum evaluado</h2><p class="nota" style="margin-top:0">Cada punto es un OA del programa. Con color, los que ya tienen resultados.</p>${curEv.map(x=>`<div class="rs-cur"><div><b>${esc(x.cu)} · ${esc(abrevAsig(x.as))}</b><small>${Object.keys(x.ev).length} de ${x.prog.length} OA</small></div><div class="rs-dots">${x.prog.map(o=>{ const v = x.ev[numOA(o.c)]; return `<i title="${esc(o.c)}${v != null ? " · " + v + "%" : ""}" style="${v != null ? `background:${colLogro(v)}; border-color:${colLogro(v)}` : ""}"></i>`; }).join("")}</div></div>`).join("")}</div>
@@ -8143,23 +8145,23 @@ function pintarResultados(c){
     activarSegCurriculo(); filtros(); activarTray(todas, trP, trC, (k)=>{ F.trV = k; F.tray = k; LS.set("resB", F); verTray(); });
     $$("[data-foco]").forEach(b=> b.onclick = ()=>{ F.foco = F.foco === b.dataset.foco ? "" : b.dataset.foco; LS.set("resB", F); pintar().then(()=> window.scrollTo({top:0, behavior:"smooth"})); });
     if($("#rsTodo")) $("#rsTodo").onclick = ()=>{ F.foco = ""; LS.set("resB", F); pintar(); };
-    $$("[data-ref]").forEach(b=> b.onclick = ()=>{ const o = oaL[+b.dataset.ref], ob = oaObj(o); irConOA("ficha", o.asig, o.curso, ob, o.inds.filter(x=> x.p < 75).slice(0, 3).map(x=> x.t)); });
+    $$("[data-ref]").forEach(b=> b.onclick = ()=>{ const o = oaL[+b.dataset.ref], ob = oaObj(o); irConOA("ficha", o.asig, o.curso, ob, o.inds.filter(x=> x.p < 70).slice(0, 3).map(x=> x.t)); });
     $("#rsPdf").onclick = async ()=>{
       const NAVY = "#0f3a52", T = (t, extra)=> Object.assign({text:t, fontSize:12.5, bold:true, color:NAVY, margin:[0,10,0,5]}, extra || {});
       const lin = {hLineWidth:()=>0.5, vLineWidth:()=>0.5, hLineColor:()=>"#bbb", vLineColor:()=>"#bbb", fillColor:(r)=> r === 0 ? "#e4eef5" : null, paddingTop:()=>4, paddingBottom:()=>4};
       const content = [await cabPDF(F.asig || "Todas las asignaturas", ""), {text:"Informe de resultados de aprendizaje", fontSize:16, bold:true, color:NAVY, alignment:"center"},
-        {text:`${F.per ? F.per + "° semestre" : "Año completo"}${F.asig ? " · " + F.asig : ""}${filtro ? " · " + filtro.join(" · ") : ""} · ${new Date().toLocaleDateString("es-CL")}`, alignment:"center", color:"#666", fontSize:10, margin:[0,2,0,8]},
+        {text:`${F.per ? F.per + "° semestre" : "Año completo"} ${anioR}${F.asig ? " · " + F.asig : ""}${filtro ? " · " + filtro.join(" · ") : ""} · ${new Date().toLocaleDateString("es-CL")}`, alignment:"center", color:"#666", fontSize:10, margin:[0,2,0,8]},
         {text:`Logro general ${general}%. ${bajos.length} de ${alumnos.length} estudiantes (${Math.round(bajos.length*100/alumnos.length)}%) ${bajos.length === 1 ? "tiene" : "tienen"} un logro promedio bajo 60% y ${bajos.length === 1 ? "requiere" : "requieren"} refuerzo. Datos de ${nq(pruebas.size, "evaluación", "evaluaciones")} (pruebas corregidas) y ${nq(filas.length, "resultado", "resultados")}.`, alignment:"justify"},
         T("Logro por curso y asignatura"), {table:{headerRows:1, widths:[60].concat(asigs.map(()=> "*")), body:[[{text:"Curso", bold:true}].concat(asigs.map(a=>({text:abrevAsig(a), bold:true, alignment:"center"})))].concat(cursos.map(cu=> [cu].concat(asigs.map(as=>{ const v = celda(cu, as); return {text: v == null ? "—" : v + "%", alignment:"center", bold:v != null, color:colLogro(v)}; }))))}, layout:lin}];
       if(Object.keys(hab).length) content.push(T("Logro por habilidad"), {table:{headerRows:1, widths:["*", 60, 70], body:[[{text:"Habilidad", bold:true}, {text:"Logro", bold:true}, {text:"Respuestas", bold:true}]].concat(Object.entries(hab).map(([h,v])=> [h, {text:prom_(v) + "%", bold:true, color:colLogro(prom_(v))}, String(v.length)]))}, layout:lin});
       if(oaL.length) content.push(T("OA con menor logro y sus indicadores"), {table:{headerRows:1, widths:[40, 70, "*", 40], body:[[{text:"OA", bold:true}, {text:"Curso", bold:true}, {text:"Objetivo", bold:true}, {text:"Logro", bold:true}]].concat(oaL.slice(0, 8).map(o=>{ const ob = oaObj(o); return ["OA " + o.n, `${o.curso}\n${abrevAsig(o.asig)}`, {stack:[{text: ob ? oaLimpio(ob.t) : "", alignment:"justify"}].concat(o.inds.slice(0, 4).map(x=> ({text:[{text:x.p + "%  ", bold:true, color:colLogro(x.p)}, sinEmoji(x.t)], margin:[0,2,0,0]}))), fontSize:8.5}, {text:o.p + "%", bold:true, color:colLogro(o.p)}]; }))}, layout:lin});
       content.push(...await formativasResPDF(F));
       if(bajos.length) content.push(T("Estudiantes por reforzar"), {table:{headerRows:1, widths:[70, "*", 60, 45], body:[[{text:"Curso", bold:true}, {text:"Estudiante", bold:true}, {text:"Evaluac.", bold:true}, {text:"Logro", bold:true}]].concat(bajos.slice().sort((a,b)=> nivelDeCurso(a.curso) - nivelDeCurso(b.curso) || a.curso.localeCompare(b.curso) || a.p - b.p).map(a=> [a.curso, a.al, String(a.v.length), {text:a.p + "%", bold:true, color:colLogro(a.p)}]))}, layout:lin});
-      content.push(T("Currículum evaluado"), {table:{headerRows:1, widths:["*", 90, 70], body:[[{text:"Curso y asignatura", bold:true}, {text:"OA con resultados", bold:true}, {text:"Logro", bold:true}]].concat(curEv.map(x=> [`${x.cu} · ${x.as}`, `${Object.keys(x.ev).length} de ${x.prog.length}`, {text:(celda(x.cu, x.as) ?? "—") + "%", bold:true, color:colLogro(celda(x.cu, x.as))}]))}, layout:lin});
+      content.push(T("Currículum evaluado"), {table:{headerRows:1, widths:["*", 90, 70], body:[[{text:"Curso y asignatura", bold:true}, {text:"OA con resultados", bold:true}, {text:"Logro", bold:true}]].concat(curEv.map(x=> [`${x.cu} · ${x.as}`, `${Object.keys(x.ev).length} de ${x.prog.length}`, {text:celda(x.cu, x.as) == null ? "—" : celda(x.cu, x.as) + "%", bold:true, color:colLogro(celda(x.cu, x.as))}]))}, layout:lin});
       await hacerPDF({pageMargins:[30,26,30,26], defaultStyle:{font:"Roboto", fontSize:9.5}, content}, "Informe de resultados");
     };
   };
-  const filtros = ()=>{ $("#rsP").onchange = e=>{ F.per = e.target.value; LS.set("resB", F); pintar(); }; $("#rsA").onchange = e=>{ F.asig = e.target.value; F.foco = ""; LS.set("resB", F); pintar(); }; };
+  const filtros = ()=>{ if($("#rsY")) $("#rsY").onchange = e=>{ F.anio = +e.target.value; F.foco = ""; LS.set("resB", F); pintar(); }; $("#rsP").onchange = e=>{ F.per = e.target.value; LS.set("resB", F); pintar(); }; $("#rsA").onchange = e=>{ F.asig = e.target.value; F.foco = ""; LS.set("resB", F); pintar(); }; };
   pintar();
 }
 /* ---------- Trayectoria: avance de cada estudiante mes a mes ---------- */
@@ -8179,7 +8181,7 @@ function trayHTML(D, pares, clave){
   return `<div class="card" id="trCard"><h2>Trayectoria por estudiante</h2>${pares.length > 1 ? `<label class="campo"><span>Curso y asignatura</span><select class="inp" id="trSel">${pares.map(p=> `<option value="${esc(p)}" ${p === clave ? "selected" : ""}>${esc(p.split("|")[0])} · ${esc(abrevAsig(p.split("|")[1]))}</option>`).join("")}</select></label>` : `<p class="nota" style="margin-top:0">${esc(D.curso)} · ${esc(abrevAsig(D.asig))}</p>`}
     <b style="font-size:15px">Estudiantes por nivel</b><div id="trBar"></div>${D.meses.length > 1 ? `<input type="range" class="tr-ra" id="trMes" min="0" max="${D.meses.length - 1}" step="1" value="${D.meses.length - 1}" aria-label="Mes"><div class="tr-me">${D.meses.map((m, i)=> `<span data-mi="${i}">${mesTr(m)}</span>`).join("")}</div>` : ""}
     ${D.sube.length || D.baja.length ? "" : `<p class="nota">Con pruebas en dos meses distintos aparece aquí el avance de cada estudiante.</p>`}
-    ${gr("Necesitan apoyo", "Bajaron, o siguen en Insuficiente sin avanzar", D.baja)}${gr("Avanzan o se mantienen", "Del mayor al menor avance", D.sube)}${gr("Con un solo mes de resultados", "Falta otra prueba para ver su avance", D.uno)}
+    ${gr("Bajaron o necesitan apoyo", "Bajaron desde el primer mes, o siguen en Insuficiente", D.baja)}${gr("Avanzan o se mantienen", "Del mayor al menor avance", D.sube)}${gr("Con un solo mes de resultados", "Falta otra prueba para ver su avance", D.uno)}
     ${D.sin.length ? `<div class="tr-g">Sin resultados (${D.sin.length})<small>${esc(D.sin.join(", "))}</small></div>` : ""}
     <div class="tr-ley"><span>○ primer mes</span><span>◆ último mes</span><span>Rosado: Insuficiente</span><span>Amarillo: Elemental</span><span>Verde: Adecuado</span></div><p class="nota" style="margin:8px 0 10px">Toca un estudiante para ver su ficha. Los niveles son una estimación con tus pruebas, y el mes es el de la corrección.</p>
     <button type="button" class="btn sec full" id="trPdf">${ico("printer")} Imprimir trayectoria del curso</button></div>`; }
@@ -8204,7 +8206,7 @@ async function pdfTrAl(D, x){ const H = habsTr(x);
     {table:{headerRows:1, widths:["*",60,60,80], body:[[thTr("Prueba"), thTr("Fecha"), thTr("Logro","center"), thTr("Nivel")]].concat(x.v.map(q=> [sinEmoji(q.pr.nom || "Prueba"), fechaTr(q.f), {text:q.logro + "%", alignment:"center", bold:true}, nivelRef(q.logro).t]))}, layout:LAY_TR},
     H.length ? {table:{headerRows:1, widths:["*",60], body:[[thTr("Habilidad"), thTr("Logro","center")]].concat(H.map(h=> [h.k, {text:h.p + "%", alignment:"center", bold:true}]))}, layout:LAY_TR, margin:[0,12,0,0]} : "", NOTA_TR, firmasPDF(["Docente", "Apoderado/a"])]}, `Trayectoria ${x.n}`); }
 async function pdfTrCurso(D){ const niv = nivTray(D, D.meses[D.meses.length-1]), L = D.baja.concat(D.sube, D.uno), pista = (x)=>{ const X = (v)=> 5 + v*1.4; return `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="16" viewBox="0 0 150 16"><rect x="5" y="1" width="63" height="14" fill="#fbe6e2"/><rect x="68" y="1" width="35" height="14" fill="#fdf1d6"/><rect x="103" y="1" width="42" height="14" fill="#def2e6"/>${x.d != null ? `<line x1="${X(x.a)}" y1="8" x2="${X(x.z)}" y2="8" stroke="#1b2b36" stroke-width="1.6"/><circle cx="${X(x.a)}" cy="8" r="3.6" fill="#ffffff" stroke="#1b2b36" stroke-width="1.6"/>` : ""}<polygon points="${X(x.z)},3.4 ${X(x.z) + 4.6},8 ${X(x.z)},12.6 ${X(x.z) - 4.6},8" fill="#1b2b36"/></svg>`; };
-  await pdfDoc(D.asig, D.curso, {content:[tituloPDF("Trayectoria del curso"), {text:`${D.curso} · ${D.asig} · ${D.anio}`, alignment:"center", color:"#555", margin:[0,-4,0,8]}, {text:`${D.baja.length} estudiante${D.baja.length === 1 ? " necesita" : "s necesitan"} apoyo y ${D.sube.length} avanza${D.sube.length === 1 ? "" : "n"} o se mantiene${D.sube.length === 1 ? "" : "n"}. Hoy hay ${niv.map(x=> `${x.n} en ${x.t}`).join(", ")}.`, alignment:"justify", margin:[0,0,0,8]},
+  await pdfDoc(D.asig, D.curso, {content:[tituloPDF("Trayectoria del curso"), {text:`${D.curso} · ${D.asig} · ${D.anio}`, alignment:"center", color:"#555", margin:[0,-4,0,8]}, {text:`${D.baja.length} estudiante${D.baja.length === 1 ? " bajó o necesita" : "s bajaron o necesitan"} apoyo y ${D.sube.length} avanza${D.sube.length === 1 ? "" : "n"} o se mantiene${D.sube.length === 1 ? "" : "n"}. Hoy hay ${niv.map(x=> `${x.n} en ${x.t}`).join(", ")}.`, alignment:"justify", margin:[0,0,0,8]},
     {table:{headerRows:1, dontBreakRows:true, widths:["*",74,74,46,152], body:[[thTr("Estudiante"), thTr("Primer mes","center"), thTr("Último mes","center"), thTr("Avance","center"), thTr("Insuficiente · Elemental · Adecuado","center")]].concat(L.map(x=> [x.n, {text:x.d == null ? "—" : `${mesTr(x.ms[0].k)} ${x.a}%`, alignment:"center"}, {text:`${mesTr(x.ms[x.ms.length-1].k)} ${x.z}%`, alignment:"center"}, {text:x.d == null ? "—" : firmaPts(x.d), alignment:"center", bold:true, color:x.d > 0 ? "#14663f" : x.d < 0 ? "#9c2417" : "#222"}, {svg:pista(x), width:142, alignment:"center"}]))}, layout:LAY_TR, fontSize:9.5}, D.sin.length ? {text:"Sin resultados: " + D.sin.join(", ") + ".", fontSize:9, margin:[0,8,0,0]} : "", {text:"Primero aparecen quienes necesitan apoyo. Círculo: primer mes. Rombo: último mes.", fontSize:8.5, color:"#555", margin:[0,8,0,0]}, Object.assign({}, NOTA_TR, {margin:[0,2,0,0]})]}, `Trayectoria ${D.curso} ${abrevAsig(D.asig)}`); }
 function activarTray(todas, pares, clave, alElegir){ const D = datosTray(todas, clave), c = $("#trCard"); if(!c || !D) return; const mov = (i)=>{ $("#trBar").innerHTML = barrasTr(D, i); c.querySelectorAll("[data-mi]").forEach(e=>{ e.innerHTML = +e.dataset.mi === i ? `<b>${mesTr(D.meses[i])}</b>` : mesTr(D.meses[+e.dataset.mi]); }); }; mov(D.meses.length - 1);
   const m = $("#trMes"); if(m) m.oninput = ()=> mov(+m.value); const s_ = $("#trSel"); if(s_) s_.onchange = ()=> alElegir(s_.value); c.querySelectorAll("[data-tr]").forEach(b=> b.onclick = ()=> abrirTray(D, b.dataset.tr)); $("#trPdf").onclick = ()=> pdfTrCurso(D); }
@@ -8213,7 +8215,7 @@ function evoCursosHTML(filas, meses){
   const cursos = Array.from(new Set(filas.map(x=> x.curso))).sort((a,b)=> nivelDeCurso(a) - nivelDeCurso(b) || a.localeCompare(b)).slice(0, 8);
   const W = 340, H = 190, L = 30, Rr = 14, T = 14, B = 26, xs = (k)=> L + (meses.length === 1 ? (W-L-Rr)/2 : k * (W - L - Rr) / (meses.length - 1)), ys = (v)=> T + (100 - v) * (H - T - B) / 100;
   const series = cursos.map((cu, ci)=>({cu, c:PAL_CUR[ci % PAL_CUR.length], pts: meses.map((m,k)=>{ const v = prom_(filas.filter(x=> x.curso === cu && x.f.getFullYear() * 12 + x.m === m).map(x=> x.logro)); return v == null ? null : {x:xs(k), y:ys(v), v}; })}));
-  const grid = [0,25,50,60,75,100].map(v=> `<line x1="${L}" x2="${W-Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v===60?"#f1b9b0":"#e8eef2"}" stroke-dasharray="${v===60?"4 3":""}"/><text x="${L-5}" y="${ys(v)+3.5}" text-anchor="end" font-size="9" fill="#8a9ba7">${v}</text>`).join("");
+  const grid = [0,25,45,70,100].map(v=> `<line x1="${L}" x2="${W-Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v===70?"#7fc4a4":"#e8eef2"}" stroke-dasharray="${v===70?"4 3":""}"/><text x="${L-5}" y="${ys(v)+3.5}" text-anchor="end" font-size="9" fill="#8a9ba7">${v}</text>`).join("");
   const ejeX = meses.map((m,k)=> `<text x="${xs(k)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#5b7383">${MESES_C[m % 12]}</text>`).join("");
   const lineas = series.map(s_=>{ const p_ = s_.pts.filter(Boolean); return `<polyline fill="none" stroke="${s_.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${p_.map(q=> q.x + "," + q.y).join(" ")}"/>` + p_.map(q=> `<circle cx="${q.x}" cy="${q.y}" r="3.8" fill="#fff" stroke="${s_.c}" stroke-width="2"/>`).join("") ; }).join("");
   const ult = series.map(s_=>{ const p_ = s_.pts.filter(Boolean); return p_.length ? {x:p_[p_.length-1].x, y:p_[p_.length-1].y - 8, v:p_[p_.length-1].v, c:s_.c} : null; }).filter(Boolean).sort((a,b)=> a.y - b.y);
@@ -8221,7 +8223,7 @@ function evoCursosHTML(filas, meses){
   const etiq = ult.map(u=> `<text x="${u.x}" y="${Math.min(u.y, H - B - 2)}" text-anchor="middle" font-size="10" font-weight="800" fill="${u.c}" stroke="#fff" stroke-width="3" paint-order="stroke">${u.v}%</text>`).join("");
   const tend = series.map(s_=>{ const p_ = s_.pts.filter(Boolean); if(p_.length < 2) return ""; const d = p_[p_.length-1].v - p_[0].v; return `<span style="--c:${s_.c}"><b>${esc(s_.cu.replace(" básico",""))}</b> ${d > 0 ? "▲ +" + d + " pts" : d < 0 ? "▼ " + d + " pts" : "sin cambio"}</span>`; }).join("");
   return `<div class="card"><h2>Evolución por curso</h2><svg viewBox="0 0 ${W} ${H}" class="rs-lin" role="img" aria-label="Logro por mes y curso">${grid}${ejeX}${lineas}${etiq}</svg>
-    <div class="rs-leg">${series.map(s_=>`<span style="--c:${s_.c}">${esc(s_.cu)}</span>`).join("")}</div>${tend ? `<div class="rs-tend">${tend}</div>` : ""}<p class="nota" style="margin:6px 0 0">Logro promedio de las pruebas corregidas cada mes. La línea punteada es el 60%.</p></div>`;
+    <div class="rs-leg">${series.map(s_=>`<span style="--c:${s_.c}">${esc(s_.cu)}</span>`).join("")}</div>${tend ? `<div class="rs-tend">${tend}</div>` : ""}<p class="nota" style="margin:6px 0 0">Logro promedio de las pruebas corregidas cada mes. La línea punteada es el 70%, donde comienza el nivel Adecuado.</p></div>`;
 }
 const abrevAsig = (a)=> ({"Lenguaje y Comunicación":"Lenguaje", "Educación Física y Salud":"Ed. Física", "Historia, Geografía y Ciencias Sociales":"Historia", "Ciencias Naturales":"Ciencias", "Matemática":"Matemática", "Inglés":"Inglés", "Artes Visuales":"Artes", "Música":"Música", "Tecnología":"Tecnología", "Orientación":"Orientación"}[a] || a);
 function irConOA(dest, asig, curso, o, soloInds){
@@ -9757,24 +9759,28 @@ function nivelesHTML(pcts, titulo){
 function numMalas(pr, r){ const deB = r.f === "B" && pr.b && pr.b.m; return pr.pauta.map((p, i)=> r.r[i] === p ? null : numPr(pr, deB ? pr.b.m.findIndex(([a])=> a === i) : i)).filter(x=> x != null).sort((a, b)=> a - b); }
 /* Textos guardados antes: "las preguntas 5" pasa a "la pregunta 5" */
 const unaPreg = (t)=> String(t||"").replace(/\b([Ll])as preguntas (\d+)(?=\s*(?:[.:;)]|$))/g, "$1a pregunta $2");
+const ES_TU = /^(te )?[a-záéíóúñü]+[aeoáé]s[ ,]/i; // el indicador empieza con un verbo dicho al estudiante
+/* Marca de las respuestas con que se escribió la retroalimentación */
+const selloFB = (pr, r)=> hash(JSON.stringify([r.r, pr.pauta, r.e ?? ""]));
 function retroAuto(pr, r){
   const ok = pr.pauta.map((p,i)=> r.r[i] === p);
   const grupos = (arr)=>{ const g = {}; (arr||[]).forEach((k,i)=>{ if(k && i < pr.n) (g[k] = g[k] || []).push(i); }); return Object.entries(g).map(([k, qs])=>({k, qs, pct: Math.round(qs.filter(i=> ok[i]).length * 100 / qs.length)})); };
   let G = grupos(pr.inds).map(g=> Object.assign(g, {k:aTu(g.k)})); if(G.length < 2 && !pr.gu) G = grupos(pr.habs); if(G.length < 2) G = grupos(pr.temas);
   const malas = numMalas(pr, r), nOk = ok.filter(Boolean).length, logro = conEsc(pr, r) ? pctR(pr, r) : Math.round(puntajePrueba(pr, r.r) * 100 / maxPr(pr));
   const fuertes = G.filter(g=> g.pct >= 70).sort((a,b)=> b.pct - a.pct).slice(0, 2), debiles = G.filter(g=> g.pct < 60).sort((a,b)=> a.pct - b.pct).slice(0, 2);
-  const minus = (t)=> t.charAt(0).toLowerCase() + t.slice(1);
+  const minus = (t)=> t.charAt(0).toLowerCase() + t.slice(1), cu = (L)=> L.every(g=> ES_TU.test(g.k)) ? " cuando " + L.map(g=> minus(g.k)).join(" y cuando ") : ": " + L.map(g=> minus(g.k)).join("; ");
   const yy = (arr)=> arr.length > 1 ? arr.slice(0, -1).join(", ") + " y " + arr[arr.length - 1] : arr.join("");
-  const logras = fuertes.length ? ": " + fuertes.map(g=> minus(g.k)).join("; ") : !malas.length ? " responder correctamente todas las preguntas" + (+pr.esc ? " de alternativas" : "") : logro >= 70 ? " responder correctamente la mayoría de las preguntas" : logro >= 40 && nOk ? ` responder bien ${nOk} de ${nq(pr.n, "pregunta", "preguntas")}` : pr.gu ? " trabajar la guía completa" : " enfrentar la prueba completa";
-  const falta = debiles.length ? ": " + debiles.map(g=> minus(g.k)).join("; ") : malas.length === 1 ? ` la pregunta ${malas[0]}` : malas.length > 5 ? ` las preguntas ${yy(malas.slice(0, 5))}, entre otras` : malas.length ? ` las preguntas ${yy(malas)}` : "";
+  const logras = fuertes.length ? " buenos resultados" + cu(fuertes) : !malas.length ? " responder correctamente todas las preguntas" + (+pr.esc ? " de alternativas" : "") : logro >= 70 ? " responder correctamente la mayoría de las preguntas" : logro >= 40 && nOk ? ` responder bien ${nOk} de ${nq(pr.n, "pregunta", "preguntas")}` : pr.gu ? " trabajar la guía completa" : " enfrentar la prueba completa";
+  const falta = debiles.length ? cu(debiles) : malas.length === 1 ? ` la pregunta ${malas[0]}` : malas.length > 5 ? ` las preguntas ${yy(malas.slice(0, 5))}, entre otras` : malas.length ? ` las preguntas ${yy(malas)}` : "";
   const paso = !malas.length ? "Desafíate explicándole a un compañero cómo resolviste las preguntas más difíciles." : malas.length <= 3 ? `Revisa ${malas.length === 1 ? "la pregunta" : "las preguntas"} ${yy(malas)}: ${malas.length === 1 ? "" : "en cada una, "}busca por qué la alternativa correcta es la correcta y anótalo con tus palabras.` : `Elige dos de las preguntas ${yy(malas.slice(0, 6))}, vuelve a resolverlas y pide ayuda en la que no entiendas.`;
-  return {logras: "Logras" + logras + ".", falta: falta ? "Te falta reforzar" + falta + "." : +pr.esc ? "No tienes errores en las alternativas: ¡muy bien!" : "No tienes errores: ¡muy bien!", paso: "Próximo paso: " + paso};
+  return {s:selloFB(pr, r), a:1, logras: "Logras" + logras + ".", falta: falta ? `Te falta ${debiles.length ? "más práctica" : "reforzar"}` + falta + "." : +pr.esc ? "No tienes errores en las alternativas: ¡muy bien!" : "No tienes errores: ¡muy bien!", paso: "Próximo paso: " + minus(paso)};
 }
 function retroHTML(pr, filas){
   if(!filas.length || !pr.pauta.every(Boolean)) return "";
-  const fb = pr.fb || {}, hay = filas.some(([n])=> fb[n]); Object.values(fb).forEach(x=>{ x.logras = unaPreg(x.logras); x.falta = unaPreg(x.falta); x.paso = unaPreg(x.paso); });
+  const fb = pr.fb || {}, hay = filas.some(([n])=> fb[n]); /* Si la hoja o la pauta cambió después, la automática se rehace; la editada se avisa */
+  let nue = 0; const viejas = []; if(hay) filas.forEach(([n, r])=>{ const x = fb[n]; if(!x || (x.s && x.s !== selloFB(pr, r) && x.a)){ fb[n] = retroAuto(pr, r); nue++; } else if(x.s && x.s !== selloFB(pr, r)) viejas.push(n); }); if(nue){ pr.fb = fb; pr.t = Date.now(); guardarKit(); } Object.values(fb).forEach(x=>{ x.logras = unaPreg(x.logras); x.falta = unaPreg(x.falta); x.paso = unaPreg(x.paso); });
   return `<div class="card"><h2>Retroalimentación para cada estudiante</h2>
-    <p class="nota" style="margin-top:0">Qué logra, qué le falta y su próximo paso, según sus respuestas${(pr.inds||[]).some(Boolean) ? " y los indicadores" : (pr.habs||[]).some(Boolean) ? " y las habilidades" : ""} de cada pregunta.</p>
+    <p class="nota" style="margin-top:0">Qué logra, qué le falta y su próximo paso, según sus respuestas${(pr.inds||[]).some(Boolean) ? " y los indicadores" : (pr.habs||[]).some(Boolean) ? " y las habilidades" : ""} de cada pregunta.</p>${viejas.length ? `<div class="aviso" style="margin-bottom:8px"><b>Cambió la hoja o la pauta después de escribir la de ${esc(yLista(viejas))}.</b> Revisa ${viejas.length === 1 ? "su texto" : "sus textos"} o toca «Rehacer».</div>` : ""}
     ${hay ? filas.map(([n])=>{ const x = fb[n]; if(!x) return ""; return `<details class="rt-al"><summary>${esc(n)}</summary><textarea class="inp rt-t" data-al="${esc(n)}">${esc([x.logras, x.falta, x.paso].join("\n"))}</textarea></details>`; }).join("") : ""}
     <div class="fila2" style="margin-top:8px"><button class="btn sec" id="rtGen" type="button">${hay ? "↻ Rehacer" : "💬 Preparar"}</button><button class="btn ${hay ? "pri" : "sec"}" id="rtPdf" type="button" ${hay ? "" : "disabled"}>🖨️ Imprimir</button></div>
     ${hay && ajustes.clave ? `<button class="btn sec full" id="rtIA" type="button" style="margin-top:8px">✨ Mejorar la redacción con IA</button>` : ""}</div>`;
@@ -9782,7 +9788,7 @@ function retroHTML(pr, filas){
 function activarRetro(pr, filas, repintar){
   const g = $("#rtGen"); if(!g) return;
   g.onclick = ()=>{ pr.fb = {}; filas.forEach(([n, r])=>{ pr.fb[n] = retroAuto(pr, r); }); pr.t = Date.now(); guardarKit(); repintar(); toast("Retroalimentación lista: revísala o edítala"); };
-  $$(".rt-t").forEach(t=> t.addEventListener("input", ()=>{ const [l, f, p] = t.value.split("\n"); pr.fb[t.dataset.al] = {logras:l||"", falta:f||"", paso:(p||"") + (t.value.split("\n").slice(3).length ? "\n" + t.value.split("\n").slice(3).join("\n") : "")}; pr.t = Date.now(); guardarKit(); }));
+  $$(".rt-t").forEach(t=> t.addEventListener("input", ()=>{ const [l, f, p] = t.value.split("\n"); const era = pr.fb[t.dataset.al] || {}; pr.fb[t.dataset.al] = {s:era.s, logras:l||"", falta:f||"", paso:(p||"") + (t.value.split("\n").slice(3).length ? "\n" + t.value.split("\n").slice(3).join("\n") : "")}; pr.t = Date.now(); guardarKit(); }));
   const ia = $("#rtIA"); if(ia) ia.onclick = async ()=>{
     const ids = filas.filter(([n])=> pr.fb[n]).map(([n, r], k)=>({id:"e" + (k+1), n, malas: pr.pauta.map((p,i)=> r.r[i] === p ? 0 : i + 1).filter(Boolean), imp: numMalas(pr, r)}));
     const preg = Array.from({length:pr.n}, (_,i)=> `${i+1}: ${[(pr.habs||[])[i], (pr.inds||[])[i], (pr.temas||[])[i]].filter(Boolean).join(" · ") || "sin datos"}`).join("\n");
@@ -9795,7 +9801,7 @@ Reglas: tutea, lenguaje simple para un niño de ${nombreCurso(pr.curso)}, positi
 Responde solo JSON: {"retro":[{"id":"e1","logras":"","falta":"","paso":""}]}`;
     cargando(true, "Mejorando la retroalimentación…", "");
     try{ const j = extraerJSON(await llamarGemini(p, null, {json:true})) || {};
-      (j.retro || []).forEach(x=>{ const e = ids.find(y=> y.id === x.id); if(e && x.logras) pr.fb[e.n] = {logras:String(x.logras), falta:String(x.falta||""), paso:String(x.paso||"")}; });
+      (j.retro || []).forEach(x=>{ const e = ids.find(y=> y.id === x.id); if(e && x.logras) pr.fb[e.n] = {s:selloFB(pr, pr.res[e.n]), logras:String(x.logras), falta:String(x.falta||""), paso:String(x.paso||"")}; });
       pr.t = Date.now(); guardarKit(); repintar(); toast("Listo ✓"); }catch(err){ toast(err.message, 4500); } finally{ cargando(false); }
   };
   const pd = $("#rtPdf"); if(pd) pd.onclick = async ()=>{
@@ -9937,35 +9943,35 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.2.2"></script>
-<script src="clases.js?v=4.2.2"></script>
-<script src="escenas.js?v=4.2.2"></script>
-<script src="pauta.js?v=4.2.2"></script>
-<script src="fotos.js?v=4.2.2"></script>
-<script src="lecturas.js?v=4.2.2"></script>
-<script src="actos.js?v=4.2.2"></script>
-<script src="aula.js?v=4.2.2"></script>
-<script src="ejemplos.js?v=4.2.2"></script>
-<script src="mantener.js?v=4.2.2"></script>
-<script src="accesible.js?v=4.2.2"></script>
-<script src="arreglos.js?v=4.2.2"></script>
-<script src="comprobar.js?v=4.2.2"></script>
-<script src="diagnostico.js?v=4.2.2"></script>
-<script src="analisis.js?v=4.2.2"></script>
-<script src="guiafoto.js?v=4.2.2"></script>
-<script src="redaccion.js?v=4.2.2"></script>
-<script src="criterios.js?v=4.2.2"></script>
-<script src="sinimagen.js?v=4.2.2"></script>
-<script src="simcecn.js?v=4.2.2"></script>
-<script src="banco.js?v=4.2.2"></script>
-<script src="variedad.js?v=4.2.2"></script>
-<script src="letra.js?v=4.2.2"></script>
-<script src="color.js?v=4.2.2"></script>
-<script src="anual.js?v=4.2.2"></script>
-<script src="tarjetas.js?v=4.2.2"></script>
-<script src="registro.js?v=4.2.2"></script>
-<script src="formativa.js?v=4.2.2"></script>
-<script src="ayuda.js?v=4.2.2"></script>
-<script src="informe.js?v=4.2.2"></script>
+<script src="laminas.js?v=4.3.0"></script>
+<script src="clases.js?v=4.3.0"></script>
+<script src="escenas.js?v=4.3.0"></script>
+<script src="pauta.js?v=4.3.0"></script>
+<script src="fotos.js?v=4.3.0"></script>
+<script src="lecturas.js?v=4.3.0"></script>
+<script src="actos.js?v=4.3.0"></script>
+<script src="aula.js?v=4.3.0"></script>
+<script src="ejemplos.js?v=4.3.0"></script>
+<script src="mantener.js?v=4.3.0"></script>
+<script src="accesible.js?v=4.3.0"></script>
+<script src="arreglos.js?v=4.3.0"></script>
+<script src="comprobar.js?v=4.3.0"></script>
+<script src="diagnostico.js?v=4.3.0"></script>
+<script src="analisis.js?v=4.3.0"></script>
+<script src="guiafoto.js?v=4.3.0"></script>
+<script src="redaccion.js?v=4.3.0"></script>
+<script src="criterios.js?v=4.3.0"></script>
+<script src="sinimagen.js?v=4.3.0"></script>
+<script src="simcecn.js?v=4.3.0"></script>
+<script src="banco.js?v=4.3.0"></script>
+<script src="variedad.js?v=4.3.0"></script>
+<script src="letra.js?v=4.3.0"></script>
+<script src="color.js?v=4.3.0"></script>
+<script src="anual.js?v=4.3.0"></script>
+<script src="tarjetas.js?v=4.3.0"></script>
+<script src="registro.js?v=4.3.0"></script>
+<script src="formativa.js?v=4.3.0"></script>
+<script src="ayuda.js?v=4.3.0"></script>
+<script src="informe.js?v=4.3.0"></script>
 </body>
 </html>
