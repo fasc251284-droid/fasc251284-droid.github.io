@@ -125,6 +125,19 @@ function portadaRealHTML(f, nv, meta){ return `<div class="rl-por blk"><div clas
 function rotReal(f, nv, si){ const s = nv.secciones[si], o = inicioNum(f, nv, si), n = (s.items || []).length; return n === 1 ? `Pregunta ${o + 1} (${s.tipo === "abierta" ? "desarrollo" : "alternativas"})` : `Preguntas ${o + 1} a ${o + n}`; }
 
 
+/* ---------- Cursos y asignaturas que rinden el SIMCE ----------
+   2027, según los calendarios escolares regionales (Mineduc). La Agencia de Calidad lo confirma en marzo de 2027: si cambia, se cambia solo aquí. */
+const SIMCE_RINDEN = {ano:2027, cursos:{4:["Lenguaje y Comunicación","Matemática"], 6:["Lenguaje y Comunicación","Matemática","Ciencias Naturales"]}};
+const llenaSel = (s, L, v)=>{ if([...s.options].map(o=> o.value).join("|") !== L.join("|")) s.innerHTML = L.map(x=> `<option>${esc(x)}</option>`).join(""); if(v && L.includes(v)) s.value = v; };
+/* Vuelve a mostrar todos los cursos y asignaturas: se usa antes de elegir uno desde el código */
+function todasListas(){ const a = $("#selAsig"), c = $("#selCurso"), va = a.value, vc = c.value; llenaSel(a, ASIGNATURAS, va); llenaSel(c, CURSOS, vc); }
+/* En «Ensayo SIMCE» solo quedan los cursos que lo rinden y sus asignaturas; al cambiar de material vuelve lo que estaba elegido */
+function cuadraSimce(){ const a = $("#selAsig"), c = $("#selCurso"); if(!a.options.length || !c.options.length) return; const va = a.value, vc = c.value, R = SIMCE_RINDEN.cursos;
+  if(st.plantilla !== "ensayo"){ todasListas(); if(st.preSim){ const p = st.preSim; st.preSim = null; if(va === p.a2 && vc === p.c2 && (va !== p.a || vc !== p.c)){ a.value = p.a; c.value = p.c; st.oas = []; pintarOAZona(); } } return; }
+  const n = +nivelDeCurso(vc) || 4, CU = CURSOS.filter(x=> R[nivelDeCurso(x)]), nc = R[n] ? vc : CU.find(x=> +nivelDeCurso(x) === (n < 5 ? 4 : 6)) || CU[0], AS = ASIGNATURAS.filter(x=> R[+nivelDeCurso(nc)].includes(x)), na = AS.includes(va) ? va : AS[0];
+  llenaSel(c, CU, nc); llenaSel(a, AS, na); if(nc !== vc || na !== va) st.preSim = Object.assign(st.preSim || {a:va, c:vc}, {a2:na, c2:nc}); else if(st.preSim && (va !== st.preSim.a2 || vc !== st.preSim.c2)) st.preSim = null; /* lo eligió el profesor: se respeta */
+  if(nc !== vc || na !== va){ st.oas = []; pintarOAZona(); if(st.listo) toast(nc !== vc ? `El SIMCE ${SIMCE_RINDEN.ano} lo rinden ${listaSimce()}. Puse ${nc}.` : `En ${nc}, el SIMCE ${SIMCE_RINDEN.ano} no incluye ${va}. Puse ${na}.`, 4500); } }
+const listaSimce = ()=> Object.keys(SIMCE_RINDEN.cursos).map(n=> n + "°").join(" y ") + " básico";
 /* ---------- Pantalla de Crear para el ensayo: una sola pregunta y nada que no se use ---------- */
 const enSimple = ()=> st.plantilla === "ensayo" && st.origen === "cero";
 const ejesEns = ()=>{ const n = +nivelDeCurso($("#selCurso").value); return $("#selAsig").value === "Matemática" && window.SIMAT && SIMAT.niveles.includes(n) ? SIMAT.ejes(n) : []; };
@@ -136,7 +149,7 @@ function pintarEns(){ const z = $("#ensZona"); if(!z) return; const si = enSimpl
   $("#cCurT").textContent = si ? "Curso y tipo de ensayo" : "Curso y objetivos"; z.hidden = !si; if(!si){ $("#oaZona").style.display = ""; return; }
   const a = $("#selAsig").value, E = ejesEns(), m = modoEns(), n = cantReal({asig:a, curso:$("#selCurso").value}), leng = a === "Lenguaje y Comunicación"; st.ensE = (st.ensE || []).filter(e=> E.includes(e)); $("#oaZona").style.display = m === "oa" ? "" : "none";
   const O = [["todo", "Ensayo completo", `${leng ? "Textos con preguntas de comprensión" : a === "Matemática" ? "Todos los ejes" : "Todos los contenidos del curso"}, ${n} preguntas. No tienes que marcar nada más.`]].concat(E.length ? [["eje", "Practicar un eje", "Por ejemplo, solo números o solo geometría."]] : [], [["oa", "Elegir objetivos", "Para reforzar uno o varios OA."]]);
-  z.innerHTML = `<b class="pide-et">¿Qué ensayo quieres?</b><div class="foto-us">${O.map(([k, t, d])=> `<button type="button" data-em="${k}" class="${k === m ? "on" : ""}" aria-pressed="${k === m}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>${m === "eje" ? `<b class="pide-et">Toca el eje</b><div class="foto-us">${E.map(e=> `<button type="button" data-ee="${esc(e)}" class="${st.ensE.includes(e) ? "on" : ""}" aria-pressed="${st.ensE.includes(e)}"><b>${esc(e)}</b></button>`).join("")}</div>` : ""}`; }
+  z.innerHTML = `<p class="nota" style="margin:0 0 12px">SIMCE ${SIMCE_RINDEN.ano}: ${Object.entries(SIMCE_RINDEN.cursos).map(([k, L])=> `<b>${k}° básico</b> rinde ${L.map(x=> x === "Lenguaje y Comunicación" ? "Lectura" : x).join(", ").replace(/, ([^,]*)$/, " y $1")}`).join(". ")}. La Agencia lo confirma en marzo.</p><b class="pide-et">¿Qué ensayo quieres?</b><div class="foto-us">${O.map(([k, t, d])=> `<button type="button" data-em="${k}" class="${k === m ? "on" : ""}" aria-pressed="${k === m}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>${m === "eje" ? `<b class="pide-et">Toca el eje</b><div class="foto-us">${E.map(e=> `<button type="button" data-ee="${esc(e)}" class="${st.ensE.includes(e) ? "on" : ""}" aria-pressed="${st.ensE.includes(e)}"><b>${esc(e)}</b></button>`).join("")}</div>` : ""}`; }
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("#ensZona button"); if(!b) return;
   if(b.dataset.em){ const antes = modoEns(); st.ensM = b.dataset.em; if(st.ensM !== "oa") st.oas = []; if((antes === "todo") !== (st.ensM === "todo")) $("#selCant").value = st.ensM === "todo" ? "normal" : "pocas"; pintarFigs(); pintarOAZona(); if(st.ensM === "oa" && !st.oas.length && $("#btnOA")) abrirOA(); }
   else { const k = b.dataset.ee; st.ensE = [k]; pintarEns(); } });
