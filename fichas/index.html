@@ -1188,7 +1188,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.3.0">
+<link rel="stylesheet" href="tema.css?v=4.3.1">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1575,18 +1575,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.3.0"></script>
-<script src="omr.js?v=4.3.0"></script>
-<script src="simcemat.js?v=4.3.0"></script>
-<script src="modelos.js?v=4.3.0"></script>
-<script src="modelos2.js?v=4.3.0"></script>
-<script src="modelos3.js?v=4.3.0"></script>
-<script src="real.js?v=4.3.0"></script>
-<script src="imagenes.js?v=4.3.0"></script>
-<script src="precisas.js?v=4.3.0"></script>
+<script src="caligrafia.js?v=4.3.1"></script>
+<script src="omr.js?v=4.3.1"></script>
+<script src="simcemat.js?v=4.3.1"></script>
+<script src="modelos.js?v=4.3.1"></script>
+<script src="modelos2.js?v=4.3.1"></script>
+<script src="modelos3.js?v=4.3.1"></script>
+<script src="real.js?v=4.3.1"></script>
+<script src="imagenes.js?v=4.3.1"></script>
+<script src="precisas.js?v=4.3.1"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.3.0";
+const VERSION_APP = "4.3.1";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4772,23 +4772,31 @@ function copiaPDF(n, k=1){
    En los cuadros con sigue:true, si un grupo pasa a otra hoja, su título se repite como «(continuación)» */
 const filaTitulo = (f, n)=> Array.isArray(f) && f[0] && typeof f[0] === "object" && !f[0].table && n > 1 && f[0].colSpan >= n && !(f[0].rowSpan > 1);
 function tablasDe(n, L=[]){ if(!n || typeof n !== "object") return L; if(Array.isArray(n)){ n.forEach((x, i)=>{ if(x && x.table && x.table.body) L.push([n, i]); tablasDe(x, L); }); return L; } ["stack","columns","content"].forEach(k=> n[k] && tablasDe(n[k], L)); return L; }
+/* Título y el cuadro que le sigue: se mira en qué hoja cayó cada uno. Si el cuadro se fue solo a la siguiente, el título baja con él;
+   y si eso dejaría media hoja en blanco, el cuadro empieza bajo el título y continúa en la otra hoja */
+function paresTitulo(n, L=[]){ if(!n || typeof n !== "object") return L; if(Array.isArray(n)){ n.forEach((x, i)=>{ const y = n[i + 1]; if(x && x.headlineLevel >= 1 && x.text != null && y && y.table && y.table.body && y.table.body.length) L.push([x, y]); paresTitulo(x, L); }); return L; } if(!n.unbreakable) ["stack","content"].forEach(k=> n[k] && paresTitulo(n[k], L)); return L; }
+const hojaTexto = (n)=>{ if(!n || typeof n !== "object") return null; if(Array.isArray(n)){ for(const x of n){ const r = hojaTexto(x); if(r) return r; } return null; } if(n.text != null) return texPlano(n.text).trim() && !(n.rowSpan > 1) ? n : null; return hojaTexto(n.stack || n.columns); };
+const texPlano = (t)=> t == null ? "" : Array.isArray(t) ? t.map(texPlano).join("") : typeof t === "object" ? texPlano(t.text) : String(t);
 async function armarPDF(def, k){
   def = Object.assign({}, def, {content:copiaPDF(def.content)}); // se trabaja sobre una copia: los cortes de un intento no pasan al siguiente
+  let pre = null; for(let v=0; v<8; v++){ const P = paresTitulo(def.content); if(!P.length) break; P.forEach(([x, y], i)=>{ x.id = "tt" + i; const c = hojaTexto(y.table.body[Math.min(y.table.headerRows || 0, y.table.body.length - 1)]); if(c) c.id = "tc" + i; });
+    const R = await armarHojas(def, k), i = P.findIndex(([x], j)=> !x._visto && R.ids["tt" + j] && R.ids["tc" + j] && R.ids["tc" + j] > R.ids["tt" + j]); if(i < 0){ pre = R; break; }
+    const [x, y] = P[i]; if(R.alt["tt" + i] < (x._blanco || .5) && y.table.dontBreakRows !== false){ y.table.dontBreakRows = false; y.table.keepWithHeaderRows = 0; } else { x._visto = true; x.pageBreak = "before"; } }
   for(let v=0; v<24; v++){ const T = tablasDe(def.content), M = [], S = []; T.forEach(([P, i], t)=>{ const B = P[i].table.body, h = P[i].table.headerRows || 0, n = (B[0] || []).length; for(let q=h; q<B.length - 1; q++){ if(!filaTitulo(B[q], n)) continue; let z = q + 1; while(z < B.length - 1 && filaTitulo(B[z], n)) z++;
         [[q, "a"], [z, "b"]].forEach(([x, e])=>{ const c = B[x][0]; if(c === "" || c == null || typeof c !== "object") B[x][0] = {text:String(c == null ? "" : c)}; else if(c.table || c._span) return; B[x][0] = Object.assign({}, B[x][0], {id:`ft${t}_${x}`}); }); M.push([t, q, z]); }
       if(P[i].sigue) for(let q=h, g=-1; q<B.length; q++){ if(filaTitulo(B[q], n)){ g = q; continue; } const c = B[q][0]; if(c && typeof c === "object" && !c._span) B[q][0] = Object.assign({}, c, {id:`ft${t}_${q}`}); if(g >= 0 && q - 1 > g) S.push([t, q, q - 1, g]); } });
-    const R = await armarHojas(def, k); if(!M.length) return R; const mal = M.concat(S).filter(([t, q, z])=> R.ids[`ft${t}_${q}`] && R.ids[`ft${t}_${z}`] && R.ids[`ft${t}_${q}`] !== R.ids[`ft${t}_${z}`]).sort((a, b)=> a[0] - b[0] || a[1] - b[1])[0]; if(!mal) return R;
+    const R = !M.length && !v && pre ? pre : await armarHojas(def, k); if(!M.length) return R; const mal = M.concat(S).filter(([t, q, z])=> R.ids[`ft${t}_${q}`] && R.ids[`ft${t}_${z}`] && R.ids[`ft${t}_${q}`] !== R.ids[`ft${t}_${z}`]).sort((a, b)=> a[0] - b[0] || a[1] - b[1])[0]; if(!mal) return R;
     const [P, i] = T[mal[0]], t = P[i], h = t.table.headerRows || 0, B = t.table.body; if(mal[1] <= h) return R;
     let otra = []; if(mal.length > 3){ const f = copiaPDF(B[mal[3]]); delete f[0].id; if(!f[0].cont) f[0] = Object.assign({}, f[0], {cont:true, text:[].concat(f[0].text, " (continuación)")}); otra = [f]; }
     const hs = Array.isArray(t.table.heights) ? t.table.heights : null, parte = (b, mas, hh)=> Object.assign({}, t, mas, {table:Object.assign({}, t.table, {body:b}, hh ? {heights:hh} : {})}), m = t.margin;
     P.splice(i, 1, parte(B.slice(0, mal[1]), {}, hs && hs.slice(0, mal[1])), parte(B.slice(0, h).map(f=> copiaPDF(f)).concat(otra, B.slice(mal[1])), {pageBreak:"before", margin:Array.isArray(m) && m.length === 4 ? [m[0], 0, m[2], m[3]] : [0, 0, 0, 0]}, hs && hs.slice(0, h).concat(otra.map(()=> "auto"), hs.slice(mal[1])))); }
   return armarHojas(def, k); }
 function armarHojas(def, k){ // arma el PDF, evita títulos solos al final y cuenta cuánto se ocupó de cada hoja
-  const d = copiaPDF(def, k), enc = def.header, ids = {}; let hojas = 1, uso = {}, ult = 0;
+  const d = copiaPDF(def, k), enc = def.header, ids = {}, alt = {}; let hojas = 1, uso = {}, ult = 0;
   d.header = (p, tot, tam)=>{ hojas = tot; return typeof enc === "function" ? enc(p, tot, tam) : enc ? copiaPDF(enc) : ""; };
-  d.pageBreakBefore = (n, sig)=>{ const q = n.startPosition || {}, p = q.pageNumber || 1; if(n.id) ids[n.id] = p; if(p < ult) uso = {}; ult = p; uso[p] = Math.max(uso[p] || 0, q.verticalRatio || 0);
+  d.pageBreakBefore = (n, sig)=>{ const q = n.startPosition || {}, p = q.pageNumber || 1; if(n.id){ ids[n.id] = p; alt[n.id] = q.verticalRatio || 0; } if(p < ult) uso = {}; ult = p; uso[p] = Math.max(uso[p] || 0, q.verticalRatio || 0);
     return n.headlineLevel >= 1 && q.verticalRatio > .05 && (sig.length === 0 || (1 - q.verticalRatio) * (q.pageInnerHeight || 700) < Math.max(78, n.headlineLevel)); };
-  return new Promise((ok, no)=>{ try{ pdfLimpio(d).getBlob(b=> ok({b, hojas, ids, corta:Array.from({length:hojas}, (_, i)=> i + 1).some(p=> p > 1 && !(uso[p] >= .28))})); }catch(e){ no(e); } }); }
+  return new Promise((ok, no)=>{ try{ pdfLimpio(d).getBlob(b=> ok({b, hojas, ids, alt, corta:Array.from({length:hojas}, (_, i)=> i + 1).some(p=> p > 1 && !(uso[p] >= .28))})); }catch(e){ no(e); } }); }
 /* Si el documento se pasa por poco a otra hoja, se juntan los espacios hasta que quepa */
 async function mejorPDF(def){
   const r = await armarPDF(def, 1); if(r.hojas < 2 || r.hojas > 14 || !(r.corta || def._junta)) return r.b;
@@ -5983,6 +5991,8 @@ async function filasOA(p){
   /* un OA más largo que una hoja sigue en otra fila, con su código */
   return G.flatMap(g=>{ const T = trozosPM(g.t, 131, 26), I = [[]]; let n = 0; g.inds.forEach(t=>{ const l = lineasPM("• " + t, 138); if(n && n + l > 28){ I.push([]); n = 0; } I[I.length - 1].push(t); n += l; });
     return Array.from({length:Math.max(T.length, I.length)}, (_, i)=> ({c:g.c + (i ? " (continuación)" : ""), t:T[i] || "", inds:I[i] || []})); }); }
+/* Con color las columnas son más anchas: el OA vuelve a ir en una sola fila, sin «(continuación)» */
+const unirOA = (G)=> G.reduce((L, g)=>{ const u = L[L.length - 1]; if(u && g.c === u.c + " (continuación)"){ u.t = (u.t + " " + g.t).trim(); u.inds = u.inds.concat(g.inds); } else L.push(Object.assign({}, g, {inds:g.inds.slice()})); return L; }, []);
 /* Corta un texto en partes de tantas líneas, sin partir palabras */
 function trozosPM(t, ancho, max){ t = String(t || "").trim(); const L = Math.floor(max * ancho / 5.6), o = []; while(t.length > L){ let k = t.lastIndexOf(". ", L) + 1; if(k < L * .6) k = t.lastIndexOf(" ", L); if(k < 1) k = L; o.push(t.slice(0, k).trim()); t = t.slice(k).trim(); } o.push(t); return o; }
 /* Partes de una clase: casi siempre una; si no cabe en una hoja, sigue en otra fila con su rótulo */
@@ -5996,17 +6006,22 @@ async function letraPlanilla(){ await cargarPdfmake(); if(pdfMake.vfs["planilla-
   for(const w of ["regular", "bold"]){ const r = await fetch(`fuentes/planilla-${w}.ttf`); if(!r.ok) throw new Error("No se pudo cargar la letra del formato. Revisa tu conexión."); const b = new Uint8Array(await r.arrayBuffer()); let s = ""; for(let i=0; i<b.length; i+=8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); pdfMake.vfs[`planilla-${w}.ttf`] = btoa(s); }
   pdfMake.fonts = Object.assign({Roboto:{normal:"Roboto-Regular.ttf", bold:"Roboto-Medium.ttf", italics:"Roboto-Italic.ttf", bolditalics:"Roboto-MediumItalic.ttf"}}, pdfMake.fonts || {}, {Planilla:{normal:"planilla-regular.ttf", bold:"planilla-bold.ttf", italics:"planilla-regular.ttf", bolditalics:"planilla-bold.ttf"}}); }
 async function pdfPlanMes(p, prof){
-  await letraPlanilla(); const esc_ = ajustes.escudo ? await escudoDataURL().catch(()=> null) : null, G = await filasOA(p), W = 692, C = colorMes() ? temaC(p.asig) : null, AZ = "#dbe5f1", lim = (t)=> sinEmoji(String(t || "").trim());
+  await letraPlanilla(); const esc_ = ajustes.escudo ? await escudoDataURL().catch(()=> null) : null, G0 = await filasOA(p), W = 692, C = colorMes() ? temaC(p.asig) : null, G = C ? unirOA(G0) : G0, AZ = "#dbe5f1", lim = (t)=> sinEmoji(String(t || "").trim());
   const tc = C ? TAM_P : 12, cab = (t)=>({text:t, bold:true, fontSize:tc, fillColor:C ? C.l : AZ, color:C ? C.o : "#000"}), cabT = (t)=> C ? {text:t, bold:true, fontSize:tc, fillColor:C.o, color:"#ffffff"} : cab(t), cabS = (i)=> C ? {text:`Semana ${i + 1}`, bold:true, fontSize:tc, fillColor:tonoC(C, i).k, color:"#ffffff"} : cab(`Semana ${i + 1}`), tx = (t)=>({text:lim(t)}), par = (a, b)=>({text:[C ? {text:a, bold:true, color:C.o} : {text:a, bold:true}, lim(b)]});
   const cuadro = (widths, body, mas={})=>({table:Object.assign({widths, body}, mas), layout:{hLineWidth:()=> .6, vLineWidth:()=> .6, hLineColor:()=> C ? "#b4c3ce" : "#000", vLineColor:()=> C ? "#b4c3ce" : "#000", paddingLeft:()=> 5.4, paddingRight:()=> 5.4, paddingTop:()=> 2, paddingBottom:()=> 2}});
   const reparte = (L)=>{ const libre = W - L.length * 10.8 - (L.length + 1) * .6, t = L.reduce((a, b)=> a + b, 0); return L.map(x=> Math.floor(libre * x / t * 10) / 10); };
   /* el número dice cuánto espacio necesita el título para no quedar solo al final de la hoja */
   const tit = (n, t, alto)=>({text:C ? [{text:`\u00a0${n}\u00a0`, color:"#ffffff", background:C.k}, `   ${t}`] : `${n}.     ${t}`, color:C ? C.o : "#000", bold:true, fontSize:12, margin:[16, 16, 0, 9], headlineLevel:Math.round(Math.min(330, Math.max(80, alto)))});
-  const A1 = reparte([1204, 2835, 2977, 2977, 3544]), hab = {stack:p.habs.filter(Boolean).map(x=> tx("• " + x))}, act = {stack:p.acts.filter(Boolean).map(x=> tx("• " + x))}, alto1 = G.map(altoOA), cabe = alto1.reduce((a, b)=> a + b, 0) < 335;
+  const habT = p.habs.filter(Boolean), actT = p.acts.filter(Boolean), sumaL = (L, w)=> L.reduce((a, x)=> a + lineasPM("• " + x, w), 0), filaL = (g, a)=> Math.max(lineasPM(g.c + ": " + g.t, a[1]), sumaL(g.inds, a[2])), ladoL = (a)=> Math.max(sumaL(habT, a[3]), sumaL(actT, a[4]));
+  /* Con color, cada columna toma el ancho que pide su texto, para que el cuadro empiece en la primera hoja. El formato del colegio conserva sus anchos */
+  let A1 = reparte([1204, 2835, 2977, 2977, 3544]); if(C){ const S = A1.reduce((a, b)=> a + b, 0) - 58; let mejor = Infinity; for(let o=96; o<=S - 288; o+=12) for(let n=96; n<=S - o - 192; n+=12) for(let h=96; h<=S - o - n - 96; h+=12){ const a = [58, o, n, h, S - o - n - h], c = Math.max(G.reduce((s, g)=> s + filaL(g, a), 0), ladoL(a)) * 1000 + (Math.max(...a.slice(1)) - Math.min(...a.slice(1))); if(c < mejor){ mejor = c; A1 = a; } } }
+  const hab = {stack:p.habs.filter(Boolean).map(x=> tx("• " + x))}, act = {stack:p.acts.filter(Boolean).map(x=> tx("• " + x))}, aL = (n)=> n * 12.7 + 8, cabe = Math.max(G.reduce((s, g)=> s + aL(filaL(g, A1)), 0), aL(ladoL(A1))) < 310, alto1 = G.map(g=> aL(cabe ? filaL(g, A1) : Math.max(filaL(g, A1), ladoL(A1))));
   const F1 = (G.length ? G : [{c:"", t:"", inds:p.inds || []}]).map((g, i, L)=> [tx(p.unidad), g.c ? par(g.c + ": ", g.t) : "", {stack:g.inds.map(x=> tx("• " + x))}, ...[hab, act].map(x=> !cabe ? copiaPDF(x) : i ? "" : Object.assign({rowSpan:L.length}, x))]);
   const A2 = reparte([1321, 1969, 7200, 1560, 1701]), F2 = [], alto2 = [];
   for(let i=0; i<5; i++){ const s = p.sem[i], sm = cabS(i); if(!s){ F2.push([sm, "", "", "", ""]); continue; } if(!s.clases.length){ F2.push([sm, "", tx("Sin clases" + (s.motivo ? ": " + s.motivo : "") + "."), "", ""]); continue; }
-    s.clases.forEach((k, n)=> partesClase(k, n).forEach((P, q)=>{ F2.push([Object.assign({}, sm), q ? par(P.r.replace(/: $/, ""), "") : par(P.r, k.o), {stack:[par(P.r, q ? "" : fechaCorta(k.f) + horasTx(k)), ...P.L.map(([e, t])=> par(e, t))]}, tx(s.rec), tx(s.ev)]); alto2.push(12.7 * Math.max(q ? 1 : lineasPM(P.r + k.o, A2[1]), 1 + P.L.reduce((a, [e, t])=> a + lineasPM(e + t, A2[2]), 0)) + 6); })); }
+    s.clases.forEach((k, n)=> partesClase(k, n).forEach((P, q)=>{ F2.push([Object.assign({}, sm), q ? par(P.r.replace(/: $/, ""), "") : par(P.r, k.o), {stack:[par(P.r, q ? "" : fechaCorta(k.f) + horasTx(k)), ...P.L.map(([e, t])=> par(e, t))]}, tx(s.rec), tx(s.ev)]); alto2.push(12.7 * Math.max(q ? 1 : lineasPM(P.r + k.o, A2[1]), 1 + P.L.reduce((a, [e, t])=> a + lineasPM(e + t, A2[2]), 0), lineasPM(s.rec, A2[3]), lineasPM(s.ev, A2[4])) + 6); })); }
+  /* una fila más alta que la hoja tiene que poder seguir en la otra: entera, se perdería su contenido */
+  const entera = (L)=> Math.max(0, ...L) < 440 ? {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true} : {headerRows:1, keepWithHeaderRows:0, dontBreakRows:false};
   const pie = (p.pie || []).filter(x=> x.n || x.d || x.a), F3 = pie.map(x=> [tx(x.n), tx(x.d), tx(x.a)]); while(F3.length < 4) F3.push([" ", " ", " "]); const R = p.ref || {};
   const lineas = [ajustes.enc1, ajustes.enc2, ajustes.enc3, "Unidad Técnico Pedagógica"].filter(x=> String(x || "").trim());
   await hacerPDF({_fijo:true, ...(C ? {background:fondoC(C)} : {}), pageOrientation:"landscape", pageMargins:[50, C ? 98 : 86, 50, 40], defaultStyle:{font:C ? "Roboto" : "Planilla", fontSize:C ? TAM_P : 11, lineHeight:C ? 1.12 : 1},
@@ -6014,8 +6029,8 @@ async function pdfPlanMes(p, prof){
     footer:(a, b)=> b > 1 ? {text:`${a} / ${b}`, alignment:"right", fontSize:8, color:"#667", margin:[50, 12, 50, 0]} : null,
     content:[C ? bandaC("Planificación mensual docente", `${p.asig} · ${nombreCurso(p.curso)} · ${mesNom(p.mes)}`, C) : {text:"PLANIFICACIÓN MENSUAL DOCENTE", bold:true, fontSize:12, alignment:"center", margin:[0, 0, 0, 10]},
       cuadro(reparte([2333, 4518, 1460, 5226]), [[cab("Docente"), tx(prof), cab("Asignatura"), tx(p.asig)], [cab("Co docente PIE"), tx(p.co), cab("Curso"), tx(nombreCurso(p.curso))], [cab("Fecha"), Object.assign({colSpan:3}, tx(mesNom(p.mes))), "", ""]]),
-      tit("I", "INFORMACIÓN CURRICULAR:", 60 + (alto1[0] || 20)), cuadro(A1, [["Unidad", "OA", "Indicadores", "Habilidades", "Actitudes"].map(cabT), ...F1], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
-      tit("II", "PLANIFICACIÓN MENSUAL", 60 + (alto2[0] || 20)), cuadro(A2, [["Semana", "Objetivo de la clase", "Actividades", "Recursos", "Evaluación"].map(cabT), ...F2], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
+      tit("I", "INFORMACIÓN CURRICULAR:", 80), cuadro(A1, [["Unidad", "OA", "Indicadores", "Habilidades", "Actitudes"].map(cabT), ...F1], entera(alto1)),
+      Object.assign(tit("II", "PLANIFICACIÓN MENSUAL", 80), {_blanco:.32}), cuadro(A2, [["Semana", "Objetivo de la clase", "Actividades", "Recursos", "Evaluación"].map(cabT), ...F2], entera(alto2)),
       tit("III", "REGISTRO PIE Y APOYOS", 100), cuadro(reparte([3215, 3238, 5978]), [["Nombre estudiante", "Diagnóstico/NEE", "Adecuaciones"].map(cabT), ...F3], {headerRows:1, keepWithHeaderRows:1, dontBreakRows:true}),
       {unbreakable:true, stack:[Object.assign(tit("IV", "REFLEXIÓN PEDAGÓGICA MENSUAL", 0), {headlineLevel:undefined}), cuadro(reparte([3721, 9191]), [["Logros observados:", R.l], ["Dificultades detectadas:", R.d], ["Ajustes para el mes siguiente:", R.a]].map(([a, b])=> [cab(a), tx(b)])),
         {text:"Normativa de referencia: Decreto 67/2018, Decreto 83/2015, Decreto 170/2009, Bases Curriculares vigentes y orientaciones MINEDUC.", fontSize:10, margin:[0, 14, 0, 0]}]}]}, nombrePM(p)); }
@@ -9943,35 +9958,35 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.3.0"></script>
-<script src="clases.js?v=4.3.0"></script>
-<script src="escenas.js?v=4.3.0"></script>
-<script src="pauta.js?v=4.3.0"></script>
-<script src="fotos.js?v=4.3.0"></script>
-<script src="lecturas.js?v=4.3.0"></script>
-<script src="actos.js?v=4.3.0"></script>
-<script src="aula.js?v=4.3.0"></script>
-<script src="ejemplos.js?v=4.3.0"></script>
-<script src="mantener.js?v=4.3.0"></script>
-<script src="accesible.js?v=4.3.0"></script>
-<script src="arreglos.js?v=4.3.0"></script>
-<script src="comprobar.js?v=4.3.0"></script>
-<script src="diagnostico.js?v=4.3.0"></script>
-<script src="analisis.js?v=4.3.0"></script>
-<script src="guiafoto.js?v=4.3.0"></script>
-<script src="redaccion.js?v=4.3.0"></script>
-<script src="criterios.js?v=4.3.0"></script>
-<script src="sinimagen.js?v=4.3.0"></script>
-<script src="simcecn.js?v=4.3.0"></script>
-<script src="banco.js?v=4.3.0"></script>
-<script src="variedad.js?v=4.3.0"></script>
-<script src="letra.js?v=4.3.0"></script>
-<script src="color.js?v=4.3.0"></script>
-<script src="anual.js?v=4.3.0"></script>
-<script src="tarjetas.js?v=4.3.0"></script>
-<script src="registro.js?v=4.3.0"></script>
-<script src="formativa.js?v=4.3.0"></script>
-<script src="ayuda.js?v=4.3.0"></script>
-<script src="informe.js?v=4.3.0"></script>
+<script src="laminas.js?v=4.3.1"></script>
+<script src="clases.js?v=4.3.1"></script>
+<script src="escenas.js?v=4.3.1"></script>
+<script src="pauta.js?v=4.3.1"></script>
+<script src="fotos.js?v=4.3.1"></script>
+<script src="lecturas.js?v=4.3.1"></script>
+<script src="actos.js?v=4.3.1"></script>
+<script src="aula.js?v=4.3.1"></script>
+<script src="ejemplos.js?v=4.3.1"></script>
+<script src="mantener.js?v=4.3.1"></script>
+<script src="accesible.js?v=4.3.1"></script>
+<script src="arreglos.js?v=4.3.1"></script>
+<script src="comprobar.js?v=4.3.1"></script>
+<script src="diagnostico.js?v=4.3.1"></script>
+<script src="analisis.js?v=4.3.1"></script>
+<script src="guiafoto.js?v=4.3.1"></script>
+<script src="redaccion.js?v=4.3.1"></script>
+<script src="criterios.js?v=4.3.1"></script>
+<script src="sinimagen.js?v=4.3.1"></script>
+<script src="simcecn.js?v=4.3.1"></script>
+<script src="banco.js?v=4.3.1"></script>
+<script src="variedad.js?v=4.3.1"></script>
+<script src="letra.js?v=4.3.1"></script>
+<script src="color.js?v=4.3.1"></script>
+<script src="anual.js?v=4.3.1"></script>
+<script src="tarjetas.js?v=4.3.1"></script>
+<script src="registro.js?v=4.3.1"></script>
+<script src="formativa.js?v=4.3.1"></script>
+<script src="ayuda.js?v=4.3.1"></script>
+<script src="informe.js?v=4.3.1"></script>
 </body>
 </html>
