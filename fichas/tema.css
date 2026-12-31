@@ -1,4 +1,6 @@
 /* Diseño de la app: azul, azul marino y dorado. Todo el tema vive en este archivo. */
+/* los dibujos piden «Roboto»: aquí es la misma letra de los documentos */
+@font-face{font-family:Roboto; src:url(nunito.woff2) format("woff2"); font-weight:200 1000; font-display:swap}
 @font-face{font-family:Nun; src:url(nunito.woff2) format("woff2"); font-weight:200 1000; font-display:swap}
 /* letra de la app; el tope de 700 evita la negrita demasiado gruesa. Las diapositivas y tarjetas de los niños siguen con Nun */
 @font-face{font-family:Fig; src:url(figtree.woff2) format("woff2"); font-weight:300 700; font-display:swap}
