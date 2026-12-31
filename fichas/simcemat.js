@@ -272,7 +272,7 @@ function azar(sem){ let h = 1779033703 ^ String(sem).length; for(const c of Stri
 const vfrac = (t)=>{ const m = String(t).match(/^(\d+)\/(\d+)$/); return m && +m[2] ? m[1]/m[2] : null; };
 /* Arma un ejercicio con 4 alternativas distintas. pos: letra de la correcta (0 a 3) */
 function uno(g, n, r, pos){
-  for(let k=0; k<80; k++){ const x = g.fn(r, n); if(!x) continue; const txt = (v)=> typeof v === "number" ? nf(v) : String(v), it = {pregunta:x.q, eje:EJ(g.eje, n), hab:g.hab, oa:g.oa[n], ind:g.ind, gen:g.id}; if(x.dib) it.fig = x.dib;
+  for(let k=0; k<80; k++){ const x = g.fn(r, n); if(!x) continue; const txt = (v)=> typeof v === "number" ? nf(v) : String(v).replace(/(\d)\.(\d{1,2})(?!\d)/g, "$1,$2") /* decimales siempre con coma */, it = {pregunta:x.q, eje:EJ(g.eje, n), hab:g.hab, oa:g.oa[n], ind:g.ind, gen:g.id}; if(x.dib) it.fig = x.dib;
     let ok, M;
     if(x.okF){ ok = [x.okF, ""]; const V = new Set([String(x.clave(x.okF))]); M = x.malF.filter(([f])=>{ const c = String(x.clave(f)); if(V.has(c) || (x.vale && x.vale(f))) return false; V.add(c); return true; }); if(M.length < 3) continue; }
     else { ok = [txt(x.ok), ""]; const V = new Set([ok[0]]), vo = vfrac(ok[0]), W = new Set(); const mal = r.m(x.mal.slice(0, 3)).concat(x.mal.slice(3)); M = []; for(const [v, e] of mal){ const t = txt(v), w = vfrac(t); if(V.has(t) || /NaN|undefined|Infinity/.test(t) || (typeof v === "number" && (v < 0 && x.ok >= 0 || !isFinite(v))) || (w != null && (vo != null && Math.abs(w - vo) < 1e-9 || W.has(w.toFixed(6)))) || /^(–|-)?0( |°|%|$)/.test(t)) continue; if(!x.fx && /^[–-]\d/.test(t) && !/^[–-]/.test(ok[0])) continue; V.add(t); if(w != null) W.add(w.toFixed(6)); M.push([t, e]); if(M.length === 3) break; } if(M.length < 3) continue; }
