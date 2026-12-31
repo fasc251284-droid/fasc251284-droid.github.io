@@ -7,7 +7,9 @@ const esReal = (f)=> !!(f && f.cfg && f.cfg.real && f.cfg.plantilla === "ensayo"
 const REAL_AS = /^(Matemática|Lenguaje y Comunicación)$/;
 const nivReal = (curso)=>{ const n = +nivelDeCurso(curso) || 6; return n <= 4 ? 4 : n <= 6 ? 6 : 8; };
 /* La Agencia publica rangos: 4° básico, 30 a 35 preguntas; 6° y 8° básico, 35 a 40 */
-const cantReal = (cfg)=> REAL_AS.test(cfg.asig) ? (nivReal(cfg.curso) === 4 ? 35 : 38) : 20;
+/* Ciencias Naturales de 6° tiene banco propio. La Agencia no publica el número de preguntas de esta prueba: se usan 35 */
+const esCN6 = (cfg)=> cfg.asig === "Ciencias Naturales" && +nivelDeCurso(cfg.curso) === 6;
+const cantReal = (cfg)=> esCN6(cfg) ? 35 : REAL_AS.test(cfg.asig) ? (nivReal(cfg.curso) === 4 ? 35 : 38) : 20;
 const totReal = (cfg)=> cantN(cfg.cant) || ({pocas:12, muchas:24})[cfg.cant] || cantReal(cfg);
 /* Porcentaje de preguntas por habilidad */
 const HAB_REAL = {"Lenguaje y Comunicación":{4:[26,68,6], 6:[24,68,8], 8:[7,66,27]}, "Matemática":{4:[35,48,17], 6:[35,48,17], 8:[35,48,17]}};
@@ -140,7 +142,7 @@ function cuadraSimce(){ const a = $("#selAsig"), c = $("#selCurso"); if(!a.optio
 const listaSimce = ()=> Object.keys(SIMCE_RINDEN.cursos).map(n=> n + "°").join(" y ") + " básico";
 /* ---------- Pantalla de Crear para el ensayo: una sola pregunta y nada que no se use ---------- */
 const enSimple = ()=> st.plantilla === "ensayo" && st.origen === "cero";
-const ejesEns = ()=>{ const n = +nivelDeCurso($("#selCurso").value); return $("#selAsig").value === "Matemática" && window.SIMAT && SIMAT.niveles.includes(n) ? SIMAT.ejes(n) : []; };
+const ejesEns = ()=>{ const n = +nivelDeCurso($("#selCurso").value); if(esCN6({asig:$("#selAsig").value, curso:$("#selCurso").value})) return SIMCN.ejes; return $("#selAsig").value === "Matemática" && window.SIMAT && SIMAT.niveles.includes(n) ? SIMAT.ejes(n) : []; };
 const modoEns = ()=>{ const E = ejesEns(); if((st.oas || []).length) return "oa"; return st.ensM === "eje" && !E.length ? "todo" : st.ensM || "todo"; };
 /* Objetivos que mide el SIMCE: en Lenguaje, solo los de Lectura */
 const oaDeEnsayo = (asig, o)=> o.k !== "actitud" && o.k !== "habilidad" && !(asig === "Lenguaje y Comunicación" && /^(Escritura|Comunicación oral|Actitud)/.test(o.e || ""));
@@ -148,7 +150,7 @@ function pintarEns(){ const z = $("#ensZona"); if(!z) return; const si = enSimpl
   ver("#cCur .obj-campo", !si); ver("#cDif", !si); $("#selTiempo").closest("label").style.display = si ? "none" : ""; $("#selCant").closest(".fila2").classList.toggle("una-col", si); $("#selCant").closest("label").querySelector("span").textContent = st.plantilla === "ensayo" ? "Cantidad de preguntas" : "Cantidad de actividades"; if(si) $("#figsZona").style.display = "none";
   $("#cCurT").textContent = si ? "Curso y tipo de ensayo" : "Curso y objetivos"; z.hidden = !si; if(!si){ $("#oaZona").style.display = ""; return; }
   const a = $("#selAsig").value, E = ejesEns(), m = modoEns(), n = cantReal({asig:a, curso:$("#selCurso").value}), leng = a === "Lenguaje y Comunicación"; st.ensE = (st.ensE || []).filter(e=> E.includes(e)); $("#oaZona").style.display = m === "oa" ? "" : "none";
-  const O = [["todo", "Ensayo completo", `${leng ? "Textos con preguntas de comprensión" : a === "Matemática" ? "Todos los ejes" : "Todos los contenidos del curso"}, ${n} preguntas. No tienes que marcar nada más.`]].concat(E.length ? [["eje", "Practicar un eje", "Por ejemplo, solo números o solo geometría."]] : [], [["oa", "Elegir objetivos", "Para reforzar uno o varios OA."]]);
+  const O = [["todo", "Ensayo completo", `${leng ? "Textos con preguntas de comprensión" : a === "Matemática" ? "Todos los ejes" : esCN6({asig:a, curso:$("#selCurso").value}) ? "Contenidos de 5° y 6° básico" : "Todos los contenidos del curso"}, ${n} preguntas. No tienes que marcar nada más.`]].concat(E.length ? [["eje", "Practicar un eje", a === "Matemática" ? "Por ejemplo, solo números o solo geometría." : "Por ejemplo, solo Ciencias de la Vida."]] : [], [["oa", "Elegir objetivos", "Para reforzar uno o varios OA."]]);
   z.innerHTML = `<p class="nota" style="margin:0 0 12px">SIMCE ${SIMCE_RINDEN.ano}: ${Object.entries(SIMCE_RINDEN.cursos).map(([k, L])=> `<b>${k}° básico</b> rinde ${L.map(x=> x === "Lenguaje y Comunicación" ? "Lectura" : x).join(", ").replace(/, ([^,]*)$/, " y $1")}`).join(". ")}. La Agencia lo confirma en marzo.</p><b class="pide-et">¿Qué ensayo quieres?</b><div class="foto-us">${O.map(([k, t, d])=> `<button type="button" data-em="${k}" class="${k === m ? "on" : ""}" aria-pressed="${k === m}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>${m === "eje" ? `<b class="pide-et">Toca el eje</b><div class="foto-us">${E.map(e=> `<button type="button" data-ee="${esc(e)}" class="${st.ensE.includes(e) ? "on" : ""}" aria-pressed="${st.ensE.includes(e)}"><b>${esc(e)}</b></button>`).join("")}</div>` : ""}`; }
 document.addEventListener("click", e=>{ const b = e.target.closest && e.target.closest("#ensZona button"); if(!b) return;
   if(b.dataset.em){ const antes = modoEns(); st.ensM = b.dataset.em; if(st.ensM !== "oa") st.oas = []; if((antes === "todo") !== (st.ensM === "todo")) $("#selCant").value = st.ensM === "todo" ? "normal" : "pocas"; pintarFigs(); pintarOAZona(); if(st.ensM === "oa" && !st.oas.length && $("#btnOA")) abrirOA(); }
