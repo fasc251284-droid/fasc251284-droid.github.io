@@ -580,7 +580,7 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 .gf-i .gf-t{display:flex; gap:12px; justify-content:space-between; align-items:flex-start; margin-bottom:6px; line-height:1.35}
 .gf-i .gf-t b{color:var(--c); font-size:20px; line-height:1.1; flex:0 0 auto}
 .gf-i > small{display:block; margin-top:5px; color:var(--soft)}
-.gf-q{margin-top:12px} .gf-q > span{line-height:1.35}
+.gf-q{margin-top:16px; display:grid; grid-template-columns:minmax(0,1fr); gap:6px} .gf-q > span{line-height:1.35; font-size:15px}
 #coCopia[hidden]{display:none}
 .gf-i .nf-b{display:flex; gap:2px; height:12px; border-radius:6px; overflow:hidden; margin:0 0 7px}
 .gf-i .nf-b i{display:block; min-width:4px}
