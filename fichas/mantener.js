@@ -5,7 +5,7 @@ const REGLA_ARR = `REGLA PRINCIPAL: es la prueba del profesor. Conserva todas su
 Arregla solo lo que tenga un problema real:
 - Ortografía, puntuación, concordancia y redacción confusa o con doble sentido.
 - Datos falsos y errores de cálculo.
-- Alternativas: más de una correcta, ninguna correcta, repetidas, absurdas, o una que se delata por ser mucho más larga. Cambia "todas las anteriores" y "ninguna de las anteriores".
+- Alternativas: más de una correcta, ninguna correcta, repetidas, absurdas, o una que se delata por ser mucho más larga (en ese caso alarga las otras y no toques la correcta). Cambia "todas las anteriores" y "ninguna de las anteriores".
 - Preguntas en negativo sin destacar (escribe NO en mayúsculas) y enunciados que entregan la respuesta de otra pregunta.
 - Lenguaje que no corresponde a la edad del curso, e instrucciones incompletas.
 Cada ítem que cambies lleva además:

@@ -61,13 +61,16 @@ const REGLA_REV = `- Los textos van marcados como [TEXTO n · «título»]. Una 
 - En cálculos, desarrolla la operación. Si la pregunta es sobre un texto, responde solo según el texto.
 - "problema" se usa solo si hay un error real: más de una alternativa correcta, ninguna correcta, un dato falso o un enunciado que no se puede responder con lo que hay en la hoja. Si se puede responder, déjalo vacío. No comentes el estilo ni propongas mejoras.
 - PREGUNTAS DE INFERENCIA: muchas piden inferir, deducir, interpretar o concluir (algunas van marcadas con INFERENCIA). Su respuesta NO está escrita en el texto a propósito: se deduce uniendo pistas. Que el texto no lo diga de forma explícita no es un error ni la hace ambigua. Elige la alternativa que mejor se apoya en las pistas; que otra sea posible o imaginable no basta.
-- Solo digas que hay más de una alternativa correcta si otra se sostiene IGUAL de bien con el texto. En ese caso escribe su letra en "tambien" y la pista que la apoya en "problema". Si no, deja "tambien" vacío.`;
+- Solo digas que hay más de una alternativa correcta si otra se sostiene IGUAL de bien con el texto. En ese caso escribe su letra en "tambien" y la pista que la apoya en "problema". Si no, deja "tambien" vacío.
+- "vaga": mira la alternativa que elegiste como si fueras un estudiante. Si es una explicación incompleta o imprecisa, que deja sin saber a qué se refiere (por ejemplo «No, porque le falta un factor»), escribe en una oración qué no se entiende. Una respuesta corta pero exacta (un número, un nombre, «Crecer») NO es vaga. Si se entiende, déjalo vacío.`;
 /* Compara lo que respondió la IA con la pauta */
 function juzgar(x, r){ const mia = respRev(x); if(x.tipo === "seleccion" && pautaSegura(x.it)) return {mia, otra:"", k:-1, por:"", prob:""}; let otra = String(r.resp ?? "").trim(), igual = true, k = -1;
   if(x.tipo === "seleccion"){ otra = (otra.match(/^\W*([A-H])(?![a-záéíóúñ])/i) || [,""])[1].toUpperCase(); k = "ABCDEFGH".indexOf(otra); if(k < 0 || k >= (x.it.opciones||[]).length) k = -1; igual = k < 0 || otra === mia; }
   else if(x.tipo === "vf"){ otra = /^v/i.test(otra) ? "V" : /^f/i.test(otra) ? "F" : ""; igual = !otra || otra === mia; }
   else { const a = planoTxt(otra), b = planoTxt(mia); igual = !a || a === b || a.includes(b) || b.includes(a); }
   let prob = String(r.problema||"").trim(); if(/^(no|ningun[oa]?|sin problemas?|n\/a|-)\.?$/i.test(prob) || reparoVano(x, r, prob, mia, igual && !!otra)) prob = ""; prob = faltaPista(x, r) || prob;
+  /* Correcta mal explicada: es un error aunque la letra calce */
+  const va = String(r.vaga||"").trim(); if(!prob && x.tipo === "seleccion" && !x.it.figOps && igual && otra && va.length > 8 && !/^(?:no[,.]?\s+)?(?:es vaga|hay (?:nada|problema)|se entiende|est[aá] clar[oa]|es (?:muy )?clar[oa]|ningun[oa]?\b|nada\b)/i.test(va)) prob = "La respuesta correcta no se entiende bien: " + va.replace(/ambigu[oa]/gi, "poco clara");
   return {mia, otra: igual ? "" : otra, k, por:String(r.por||"").trim(), prob}; }
 async function resuelve(f, d, X){ if(!X.length) return new Map(); const N = [...new Set(X.map(x=> x.ni))], out = new Map();
   const R = await Promise.allSettled(N.map(async ni=>{ const j = extraerJSON(await llamarGemini(`Eres profesor de ${f.cfg.asig} en Chile y revisas una evaluación de ${f.cfg.curso} antes de imprimirla. Resuelve cada pregunta con cuidado, por tu cuenta: primero razona en "por" y recién después elige "resp".
@@ -76,7 +79,7 @@ ${REGLA_REV}
 HOJA DEL ESTUDIANTE:
 ${hojaRev(f, d, ni, X)}
 
-${PIDE_PIS(X.filter(x=> x.ni === ni))}Responde SOLO con JSON: {"r":[{"id":1,"por":"razón en una oración breve",${X.some(x=> x.ni === ni && x.pis) ? '"pista":"palabras copiadas del texto",' : ""}"resp":"B","tambien":"","problema":""}]}. En "resp" escribe la letra de la alternativa, "V" o "F", o la palabra que completa. Incluye todas las preguntas numeradas.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && out.set(+r.id, r)); }));
+${PIDE_PIS(X.filter(x=> x.ni === ni))}Responde SOLO con JSON: {"r":[{"id":1,"por":"razón en una oración breve",${X.some(x=> x.ni === ni && x.pis) ? '"pista":"palabras copiadas del texto",' : ""}"resp":"B","tambien":"","problema":"","vaga":""}]}. En "resp" escribe la letra de la alternativa, "V" o "F", o la palabra que completa. Incluye todas las preguntas numeradas.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && out.set(+r.id, r)); }));
   if(!out.size) throw (R.find(x=> x.status === "rejected")||{}).reason || new Error("La revisión llegó vacía. Intenta de nuevo."); return out; }
 /* Segunda mirada, solo a lo marcado. Quita las falsas alarmas */
 async function confirmar(f, d, L){ const N = [...new Set(L.map(x=> x.x.ni))], ok = new Map();
@@ -89,7 +92,7 @@ ${hojaRev(f, d, ni, P.map(z=> z.x))}
 OBSERVACIONES:
 ${P.map(z=> `[${z.x.id}] ${[z.r.otra ? `Respondió ${z.r.otra}${z.r.por ? ` porque: ${z.r.por}` : ""}. La pauta dice ${z.r.mia}.` : "", z.r.prob ? `Problema que ve: ${z.r.prob}` : ""].filter(Boolean).join(" ")}`).join("\n")}
 
-${PIDE_PIS(P.map(z=> z.x))}Responde SOLO con JSON: {"r":[{"id":1,"por":"qué dice el texto o el cálculo, en una oración",${P.some(z=> z.x.pis) ? '"pista":"palabras copiadas del texto",' : ""}"resp":"B","tambien":"","problema":"error real en una oración, o vacío si la pregunta se puede responder"}]}.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && ok.set(+r.id, r)); }));
+${PIDE_PIS(P.map(z=> z.x))}Responde SOLO con JSON: {"r":[{"id":1,"por":"qué dice el texto o el cálculo, en una oración",${P.some(z=> z.x.pis) ? '"pista":"palabras copiadas del texto",' : ""}"resp":"B","tambien":"","problema":"error real en una oración, o vacío si la pregunta se puede responder","vaga":""}]}.`, null, {temp:0.1})); (Array.isArray(j) ? j : j.r || []).forEach(r=> r && ok.set(+r.id, r)); }));
   return L.map(z=>{ const r = ok.get(z.x.id); if(!r) return z; const b = juzgar(z.x, r); if(!b.otra && !b.prob) return z.forma ? Object.assign(z, {r:{mia:b.mia, otra:"", k:-1, por:"", prob:""}}) : null; return Object.assign(z, {r:b, dos: !!b.otra && b.otra === z.r.otra && !b.prob && !z.r.prob}); }).filter(Boolean); }
 async function revisarFicha(f, op = {}){
   await BANCO.cargar(f.cfg.asig).catch(()=>{});

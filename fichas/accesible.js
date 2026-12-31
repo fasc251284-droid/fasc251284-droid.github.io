@@ -4,7 +4,8 @@ const REGLA_ITEM = `- Cada ítem mide solo su indicador. Quita lo que estorba y 
 - Una sola pregunta o acción por ítem, en oraciones cortas y con un verbo claro. Si una palabra técnica no es lo evaluado, explícala entre paréntesis.
 - Prefiere enunciados en positivo. Si necesitas la negación, escríbela en mayúsculas: NO. Nunca uses doble negación.
 - Si el ítem pide inferir, deducir o interpretar, sigue siendo de inferencia: la respuesta no aparece escrita, pero el texto da al menos una pista clara que la sostiene y que permite descartar las otras alternativas. No lo conviertas en una pregunta literal.
-- Alternativas de largo parecido, sin "todas las anteriores" ni "ninguna de las anteriores".`;
+- Alternativas de largo parecido, sin "todas las anteriores" ni "ninguna de las anteriores".
+- La correcta dice la razón o el dato completo y exacto, y se entiende sola, sin que haya que adivinar a qué se refiere. Mal: «No, porque le falta un factor». Bien: «No, porque tiene un solo divisor». Para emparejar el largo, alarga las incorrectas con razones creíbles; nunca recortes la correcta hasta dejarla vaga.`;
 const REGLA_ACC = `
 Para que todos puedan mostrar lo que saben, sin bajar la exigencia:
 - No confundas tres cosas: el objetivo dice qué se aprende, el indicador dice qué se observa y la actividad es lo que hace el estudiante para mostrarlo. Los tres deben calzar.
@@ -20,6 +21,8 @@ const formasDe = (f)=> SIN_FORMAS.includes(f.cfg.plantilla) ? [] : (f.data.forma
 const TIT_FORMAS = "Otras formas de demostrar lo mismo";
 
 /* ---------- Revisión de forma ---------- */
+/* Hasta este largo la correcta no se toca al emparejar: se alargan las otras */
+const TOPE_FIJA = 110;
 const TOPE_ORACION = {1:18, 2:20, 3:26, 4:28, 5:33, 6:35, 7:40, 8:42};
 function barrerasDe(f){
   const out = [], tope = TOPE_ORACION[nivelDeCurso(f.cfg.curso)] || 42;
@@ -35,7 +38,7 @@ function barrerasDe(f){
         if(s.tipo !== "abierta" && (t.match(/\?/g) || []).length > 1) pon("Pregunta dos cosas a la vez.", "deja una sola pregunta");
         if(s.tipo === "seleccion"){ const op = (it.opciones || []).map(x=> String(x).trim()), l = op.map(x=> x.length), c = l[it.correcta] || 0, r = Math.max(0, ...l.filter((_, k)=> k !== it.correcta));
           if(op.some(x=> /^(todas|ninguna)( de)? las anteriores\.?$/i.test(x))) pon("Usa «todas» o «ninguna de las anteriores».", "cambia esa alternativa por una concreta");
-          if(!it.figOps && c > 45 && c > r * 1.7) pon("La correcta se delata: es mucho más larga que las otras.", "deja las alternativas de largo parecido"); } }); }); });
+          if(!it.figOps && c > 45 && c > r * 1.7) pon("La correcta se delata: es mucho más larga que las otras.", c > TOPE_FIJA ? "deja las alternativas de largo parecido sin que la correcta pierda su razón" : "no toques la correcta: alarga las otras con razones completas, creíbles y claramente falsas"); } }); }); });
   /* cada indicador declarado debe tener al menos una pregunta */
   if(esEval(f.cfg.plantilla)){ const inds = new Set(f.data.niveles.flatMap(nv=> nv.secciones.flatMap(s=> (s.items || []).map(it=> it && it.ind ? planoTxt(it.ind) : "")))); inds.delete("");
     if(inds.size) (f.data.indicadores || []).filter(indValido).forEach(x=>{ const p = planoTxt(x); if(!Array.from(inds).some(y=> y === p || y.includes(p) || p.includes(y))) out.push({donde:"Indicador sin pregunta", t:x, m:"Está declarado, pero ninguna pregunta lo evalúa.", a:"agrega una pregunta que lo evalúe o cambia una que sobre", ind:true}); }); }
