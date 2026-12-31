@@ -103,11 +103,11 @@ function separa(X){ for(let i = 1; i < X.length; i++){ if(!X[i].gen || X[i].gen 
 /* ---------- Portada e instrucciones ---------- */
 const nomReal = (f)=> f.cfg.asig === "Lenguaje y Comunicación" ? "Lectura" : f.cfg.asig;
 function instrReal(f, nv){ const Q = preguntasNum(f, nv), ab = Q.filter(x=> x.tipo === "abierta" || x.tipo === "completar").map(x=> x.num);
-  return [`Esta prueba tiene ${Q.length} preguntas. Respóndelas todas.`, "Primero completa tus datos en la Hoja de respuestas y sepárala del cuadernillo.",
+  return [`Esta prueba tiene ${Q.length} preguntas. Respóndelas todas.`, "Primero completa tus datos en la Hoja de respuestas.",
     "Lee con atención cada pregunta. Solo una alternativa es correcta. Algunas preguntas tienen tres alternativas.",
     "Marca con una X, en la Hoja de respuestas, la letra que elegiste. Usa lápiz grafito.", "Si te equivocas, borra completamente y marca de nuevo.",
-    ab.length ? `${ab.length === 1 ? `La pregunta ${ab[0]} es` : `Las preguntas ${yLista(ab.map(String))} son`} de desarrollo. Escribe la respuesta en este cuadernillo, en el espacio que está debajo.` : "",
-    "Puedes usar los espacios en blanco del cuadernillo para tus cálculos o anotaciones.", `Tienes un máximo de 90 minutos. Si terminas antes, revisa tus respuestas.`].filter(Boolean); }
+    ab.length ? `${ab.length === 1 ? `La pregunta ${ab[0]} es` : `Las preguntas ${yLista(ab.map(String))} son`} de desarrollo. Escribe la respuesta en la misma prueba, en el espacio que está debajo.` : "",
+    `Puedes usar los espacios en blanco de la prueba para tus ${f.cfg.asig === "Matemática" ? "cálculos" : "anotaciones"}.`, `Tienes un máximo de 90 minutos. Si terminas antes, revisa tus respuestas.`].filter(Boolean); }
 /* Un subtítulo es una línea corta sin punto, seguida de un párrafo largo. En un poema las líneas siguientes también son cortas */
 const RE_SUBT = /^(materiales|ingredientes|instrucciones|pasos|preparaci[oó]n|procedimiento|consejos?|qu[eé] necesitas|c[oó]mo se hace)$/i;
 const lineasReal = (t)=>{ const L = String(t).split(/\n\s*\n|\n/).map(x=> x.trim()).filter(Boolean); return L.map((x, i)=> ({t:x, sub:RE_SUBT.test(x.replace(/:$/, "")) || x.length <= 70 && !/[.,;:!…»"]$/.test(x) && !/^[-–—•*\d]/.test(x) && !/^Por /.test(x) && (L[i + 1] || "").length >= 90})); };
