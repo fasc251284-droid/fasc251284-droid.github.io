@@ -1188,7 +1188,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.4.0">
+<link rel="stylesheet" href="tema.css?v=4.5.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1279,9 +1279,38 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
       <button type="button" class="pl-banco" id="btnBanco"><svg class="ic"><use href="#i-folder-open"/></svg><span><b>Banco de preguntas</b><small>Crea preguntas desde un OA y arma tu prueba eligiéndolas</small></span><svg class="ic"><use href="#i-chevron-right"/></svg></button>
     </div>
 
-    <div class="card" id="cOpc">
-      <h2><span class="tit-ic"><svg class="ic"><use href="#i-sliders-horizontal"/></svg></span>Ajusta los detalles</h2>
-      <div id="regZona" style="display:none; margin-top:14px"></div>
+    <div class="card" id="cCur">
+      <h2><span class="tit-ic" style="--c:#1e8a5f"><svg class="ic"><use href="#i-pencil"/></svg></span><span id="cCurT">Curso y objetivos</span></h2>
+      <div class="fila2">
+        <label class="campo"><span>Asignatura</span><select class="inp" id="selAsig"></select></label>
+        <label class="campo"><span>Curso</span><select class="inp" id="selCurso"></select></label>
+      </div>
+      <div id="ensZona" hidden></div>
+      <div id="regZona" style="display:none; margin:0 0 14px"></div>
+      <div id="oaZona" class="oa-zona"></div>
+    </div>
+
+    <details class="card" id="cMas">
+      <summary><span class="tit-ic"><svg class="ic"><use href="#i-sliders-horizontal"/></svg></span><span class="mas-t"><b>Más opciones</b><small id="masRes"></small></span><svg class="ic mas-f"><use href="#i-chevron-right"/></svg></summary>
+      <div class="mas-cu">
+    <div class="mas-sec" id="cObj">
+      <div class="campo obj-campo"><span>Objetivo de la clase <em>(opcional)</em></span>
+        <textarea class="inp" id="txtObjetivo" rows="2" placeholder="Ej: Ejecutar pases y recepciones de balón en juegos reducidos, respetando las reglas y a los compañeros."></textarea>
+        <div class="obj-pie"><small>Si lo dejas vacío, la app lo redacta con habilidad, conocimiento y actitud.</small><button class="btn sec" id="btnObjIA" type="button">✨ Proponer</button></div></div>
+      <div class="fila2">
+        <label class="campo"><span>Cantidad de actividades</span>
+          <select class="inp" id="selCant"><option value="pocas">Pocas (corta)</option><option value="normal" selected>Normal</option><option value="muchas">Muchas (larga)</option></select>
+        </label>
+        <label class="campo"><span>Tiempo estimado</span>
+          <select class="inp" id="selTiempo"><option>15 min</option><option selected>30 min</option><option>45 min</option><option>90 min</option></select>
+        </label>
+      </div>
+      <div id="figsZona" class="campo" style="display:none; margin-bottom:0"><span>¿Quieres imágenes en las preguntas?</span>
+        <div class="seg" id="segFigs"><button type="button" data-fg="si">Sí, con imágenes</button><button type="button" data-fg="no">Solo las necesarias</button></div>
+        <label class="campo" id="figsNZ" style="margin:12px 0 0"><span>¿En cuántas preguntas?</span><select class="inp" id="selFigs"></select></label>
+        <p class="nota" id="figsNota" style="margin:8px 0 0"></p></div>
+    </div>
+    <div class="mas-sec" id="cOpc">
       <div id="ticketZona" style="display:none; margin-top:14px">
         <label class="simce-op"><input type="checkbox" id="chkTicket"><span><b>Incluir tickets de salida</b><small>3 preguntas breves sobre el objetivo, hasta 4 por hoja para recortar.</small></span></label>
       </div>
@@ -1300,37 +1329,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
         <label class="simce-op" id="lecZona" style="margin-top:12px"><input type="checkbox" id="chkLec"><span><b>Incluir un texto para leer</b><small>Comprensión lectora: las preguntas se responden leyendo el texto, con los tipos que elegiste arriba.</small></span></label>
       </div>
     </div>
-
-    <div class="card" id="cCur">
-      <h2><span class="tit-ic" style="--c:#1e8a5f"><svg class="ic"><use href="#i-pencil"/></svg></span><span id="cCurT">Curso y objetivos</span></h2>
-      <div class="fila2">
-        <label class="campo"><span>Asignatura</span><select class="inp" id="selAsig"></select></label>
-        <label class="campo"><span>Curso</span><select class="inp" id="selCurso"></select></label>
-      </div>
-      <div id="ensZona" hidden></div>
-      <div id="oaZona" class="oa-zona"></div>
-      <div class="campo obj-campo"><span>Objetivo de la clase <em>(opcional)</em></span>
-        <textarea class="inp" id="txtObjetivo" rows="2" placeholder="Ej: Ejecutar pases y recepciones de balón en juegos reducidos, respetando las reglas y a los compañeros."></textarea>
-        <div class="obj-pie"><small>Si lo dejas vacío, la app lo redacta con habilidad, conocimiento y actitud.</small><button class="btn sec" id="btnObjIA" type="button">✨ Proponer</button></div></div>
-      <div class="fila2">
-        <label class="campo"><span>Cantidad de actividades</span>
-          <select class="inp" id="selCant"><option value="pocas">Pocas (corta)</option><option value="normal" selected>Normal</option><option value="muchas">Muchas (larga)</option></select>
-        </label>
-        <label class="campo"><span>Tiempo estimado</span>
-          <select class="inp" id="selTiempo"><option>15 min</option><option selected>30 min</option><option>45 min</option><option>90 min</option></select>
-        </label>
-      </div>
-      <div id="figsZona" class="campo" style="display:none; margin-bottom:0"><span>¿Quieres imágenes en las preguntas?</span>
-        <div class="seg" id="segFigs"><button type="button" data-fg="si">Sí, con imágenes</button><button type="button" data-fg="no">Solo las necesarias</button></div>
-        <label class="campo" id="figsNZ" style="margin:12px 0 0"><span>¿En cuántas preguntas?</span><select class="inp" id="selFigs"></select></label>
-        <p class="nota" id="figsNota" style="margin:8px 0 0"></p></div>
-    </div>
-
-    <div class="card" id="cDif">
+    <div class="mas-sec" id="cDif">
       <h2><span class="tit-ic" style="--c:#7457c0"><svg class="ic"><use href="#i-users"/></svg></span><span>¿Quieres fichas diferenciadas?<br><small>Crea varias versiones para apoyar a todos</small></span></h2>
       <div id="niveles"></div>
       <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="chkPauta" checked> Incluir pauta de respuestas</label></label>
     </div>
+      </div>
+    </details>
 
     <div class="crear-pie"><button class="btn pri full" id="btnCrear">✨ Crear ficha</button></div>
     <p class="nota" id="notaModo" style="text-align:center"></p>
@@ -1363,6 +1368,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
     <div id="miDia"></div>
     <div id="favH"></div>
     <div id="momentos"></div>
+    <p class="fav-vacio" id="hEst">Toca la ☆ de una herramienta para dejarla fija arriba.</p>
   </section>
 
   <section class="vista" id="v-guias"><div id="guiasBody"></div></section>
@@ -1371,12 +1377,13 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
   <section class="vista" id="v-tool"><div id="toolBody"></div></section>
 
   <section class="vista" id="v-ajustes">
-    <div class="card" id="ajAyuda"><h2>Ayuda</h2><p class="nota" style="margin:0 0 10px">En cada pantalla, el botón ? de arriba explica cómo se usa.</p><div class="fila2"><button class="btn pri" type="button" data-ay="inicio">Primeros pasos</button><button class="btn sec" type="button" data-ay="">Ver todo</button></div><button class="btn sec full" type="button" data-ay="privacidad" style="margin-top:8px">Privacidad y datos de estudiantes</button></div>
-    <div class="card"><h2>Mi perfil</h2>
+    <div id="ajMenu"></div>
+    <div class="card" id="ajAyuda" data-aj="ayuda"><h2>Ayuda</h2><p class="nota" style="margin:0 0 10px">En cada pantalla, el botón ? de arriba explica cómo se usa.</p><div class="fila2"><button class="btn pri" type="button" data-ay="inicio">Primeros pasos</button><button class="btn sec" type="button" data-ay="">Ver todo</button></div><button class="btn sec full" type="button" data-ay="privacidad" style="margin-top:8px">Privacidad y datos de estudiantes</button></div>
+    <div class="card" data-aj="perfil"><h2>Mi perfil</h2>
       <label class="campo"><span>Nombre y apellido</span><input class="inp" id="pfNom" autocomplete="name"></label>
       <label class="campo"><span>En los documentos dice</span><select class="inp" id="pfTrato"><option>Profesor</option><option>Profesora</option></select></label>
       <label class="campo" style="margin-bottom:0"><span>Asignatura principal</span><select class="inp" id="pfAsig"></select></label></div>
-    <div class="card">
+    <div class="card" data-aj="ia">
       <h2>Crear con IA (gratis)</h2>
       <label class="campo"><span>Clave de Gemini</span><input class="inp" id="inpClave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AQ.… o AIza…"></label>
       <div class="fila2">
@@ -1387,11 +1394,11 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
       <details class="aj-det" id="claveAyuda"><summary>¿Cómo saco la clave?</summary>
         <ol class="pasos" style="margin-top:8px"><li><span>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con tu cuenta de Google.</span></li><li><span>Toca <b>«Create API key»</b> y cópiala.</span></li><li><span>Pégala arriba y toca «Guardar y probar».<small>No pide tarjeta y queda guardada solo en este equipo. Sin clave, la app te da una instrucción para pegar en Claude o ChatGPT.</small></span></li></ol></details>
     </div>
-    <details class="card aj-det" id="ajPex"><summary>Más fotos profesionales (opcional)</summary><p class="nota">La app ya busca en cinco bancos de fotos libres. Con una clave gratis de Pexels se suman fotos profesionales a tus presentaciones, guías y pruebas.</p>
+    <details class="card aj-det" id="ajPex" data-aj="fotos"><summary>Más fotos profesionales (opcional)</summary><p class="nota">La app ya busca en cinco bancos de fotos libres. Con una clave gratis de Pexels se suman fotos profesionales a tus presentaciones, guías y pruebas.</p>
       <label class="campo"><span>Clave de Pexels</span><input class="inp" id="inpPex" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pega aquí la clave"></label><button class="btn pri full" id="btnPex">Guardar y probar</button><p class="nota" id="estPex"></p>
       <ol class="pasos" style="margin-top:8px"><li><span>Abre <a href="https://www.pexels.com/es-es/api/" target="_blank" rel="noopener">pexels.com/api</a> y crea una cuenta gratis.</span></li><li><span>Pide tu clave: escribe que es para material de tus clases.</span></li><li><span>Cópiala, pégala arriba y toca «Guardar y probar».<small>No pide tarjeta. Queda guardada solo en este equipo.</small></span></li></ol></details>
-    <div class="card"><h2>Mis cursos y listas</h2><div id="misListas"></div></div>
-    <div class="card">
+    <div class="card" data-aj="listas"><h2>Mis cursos y listas</h2><div id="misListas"></div></div>
+    <div class="card" data-aj="docs">
       <h2>Documentos</h2>
       <b class="aj-sub">Papel</b>
       <div class="seg" id="segPapel"><button data-p="carta">Carta</button><button data-p="oficio">Oficio</button></div>
@@ -1406,7 +1413,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
         <label class="opcs" style="display:block"><label style="border:0"><input type="checkbox" id="chkEscudo"> Mostrar escudo del colegio</label></label>
       </details>
     </div>
-    <div class="card">
+    <div class="card" data-aj="respaldo">
       <h2>Respaldo</h2>
       <div class="nube"></div>
       <p class="nota" style="margin-top:0">Un archivo con todo lo tuyo, para guardarlo o pasarlo a otro teléfono. No incluye la clave.</p>
@@ -1417,15 +1424,15 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
       <details class="aj-det" style="margin-top:8px"><summary>¿Usas un computador compartido?</summary><p class="nota">Al terminar, quita tus fichas, tus cursos, tu nombre y tu clave de este equipo. Lo que esté en tu cuenta no se borra.</p><button class="btn peligro full" id="btnQuitarEq">Quitar mis datos de este equipo</button></details>
       <input type="file" id="inpRestaurar" accept=".json,application/json" style="display:none">
     </div>
-    <details class="card aj-det"><summary>Mi cuenta <small>(opcional)</small></summary><div id="cuentaK" style="margin-top:10px"></div></details>
-    <details class="card aj-det"><summary>Otras apps del colegio</summary>
+    <details class="card aj-det" data-aj="cuenta"><summary>Mi cuenta <small>(opcional)</small></summary><div id="cuentaK" style="margin-top:10px"></div></details>
+    <details class="card aj-det" data-aj="apps"><summary>Otras apps del colegio</summary>
       <div class="apps-lista" style="margin-top:10px">
         <a href="https://fasc251284-droid.github.io/evaluaciones-ef/" target="_blank" rel="noopener"><b>Evaluaciones EF</b><small>Cursos, instrumentos y registro de calificaciones</small></a>
         <a href="../horarios/" target="_blank" rel="noopener"><b>Horarios JP2</b><small>Horario del colegio sin topes</small></a>
         <a href="../notas/" target="_blank" rel="noopener"><b>Notas JP2</b><small>Notas del libro de clases desde una foto</small></a>
       </div>
     </details>
-    <details class="card aj-det" id="ajFallas"><summary>¿Algo no funcionó?</summary><p class="nota">Envía este informe a quien te compartió la app y cuéntale qué estabas haciendo. No incluye nombres de estudiantes, notas ni tu clave.</p>
+    <details class="card aj-det" id="ajFallas" data-aj="fallas"><summary>¿Algo no funcionó?</summary><p class="nota">Envía este informe a quien te compartió la app y cuéntale qué estabas haciendo. No incluye nombres de estudiantes, notas ni tu clave.</p>
       <pre class="inf-fallas" id="infFallas"></pre><button class="btn pri full" id="btnFallas">Enviar informe</button></details>
     <div class="ver-app">Fichas JP2 · versión <span id="verApp"></span></div>
   </section>
@@ -1575,18 +1582,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.4.0"></script>
-<script src="omr.js?v=4.4.0"></script>
-<script src="simcemat.js?v=4.4.0"></script>
-<script src="modelos.js?v=4.4.0"></script>
-<script src="modelos2.js?v=4.4.0"></script>
-<script src="modelos3.js?v=4.4.0"></script>
-<script src="real.js?v=4.4.0"></script>
-<script src="imagenes.js?v=4.4.0"></script>
-<script src="precisas.js?v=4.4.0"></script>
+<script src="caligrafia.js?v=4.5.0"></script>
+<script src="omr.js?v=4.5.0"></script>
+<script src="simcemat.js?v=4.5.0"></script>
+<script src="modelos.js?v=4.5.0"></script>
+<script src="modelos2.js?v=4.5.0"></script>
+<script src="modelos3.js?v=4.5.0"></script>
+<script src="real.js?v=4.5.0"></script>
+<script src="imagenes.js?v=4.5.0"></script>
+<script src="precisas.js?v=4.5.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.4.0";
+const VERSION_APP = "4.5.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2196,7 +2203,7 @@ const llenaFigs = (s, pl, cant, v)=>{ const O = opsFigs(pl, cant, v), val = O.so
 /* «20 preguntas, 8 con imágenes» escrito en el pedido */
 const figsEscritas = (t)=>{ const m = planoT(t).match(/\b(\d{1,2})\s+(?:de ellas\s+|preguntas?\s+)?(?:que (?:tengan|lleven)\s+|con\s+)(?:una\s+)?(?:imagen|dibujo|ilustracion|foto)/); return m ? +m[1] : 0; };
 const notaFigs = (no, asig, n)=> !no ? asig === "Matemática" && !ajustes.clave && n ? "Sin la IA activada, todos los ejercicios de Matemática salen con su figura, porque se responden mirándola." : n ? "La app se acerca lo más posible a esa cantidad. Si no hay más imágenes que calcen, te avisa cuántas quedaron." : "Los textos y las preguntas llevan ilustraciones, fotos o gráficos cuando ayudan." : asig === "Matemática" && !ajustes.clave ? "Sin la IA activada, los ejercicios de Matemática salen con su figura, porque se responden mirándola." : "Sin ilustraciones ni fotos de apoyo. Quedan los gráficos, tablas o figuras que hacen falta para responder.";
-function pintarCant(){ const c = $("#selCant"), en = st.plantilla === "ensayo", T = en ? {pocas:"Corto (12)", normal:`${esCN6({asig:$("#selAsig").value, curso:$("#selCurso").value}) ? "Completo" : "Como el SIMCE"} (${cantReal({asig:$("#selAsig").value, curso:$("#selCurso").value})})`, muchas:"Medio (24)"} : {pocas:"Pocas (corta)", normal:"Normal", muchas:"Muchas (larga)"}; [...c.options].forEach(o=>{ if(T[o.value]) o.textContent = T[o.value]; }); }
+function pintarCant(){ const c = $("#selCant"), en = st.plantilla === "ensayo", T = en ? {pocas:"Corto (12)", normal:`${esCN6({asig:$("#selAsig").value, curso:$("#selCurso").value}) ? "Completo" : "Como el SIMCE"} (${cantReal({asig:$("#selAsig").value, curso:$("#selCurso").value})})`, muchas:"Medio (24)"} : st.plantilla === "registro" ? {pocas:"5 filas", normal:"8 filas", muchas:"12 filas"} : {pocas:"Pocas (corta)", normal:"Normal", muchas:"Muchas (larga)"}; [...c.options].forEach(o=>{ if(T[o.value]) o.textContent = T[o.value]; }); }
 function pintarFigs(){ pintarCant(); const no = st.figs === "no"; $("#figsZona").style.display = esEval(st.plantilla) ? "block" : "none"; $$("#segFigs button").forEach(b=>{ const on = (b.dataset.fg === "no") === no; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); $("#figsNZ").style.display = no ? "none" : "block"; st.nFig = +llenaFigs($("#selFigs"), st.plantilla, $("#selCant").value, st.nFig || 0); $("#figsNota").textContent = notaFigs(no, $("#selAsig").value, st.nFig); pintarEns(); }
 $("#selFigs").onchange = e=>{ st.nFig = +e.target.value; pintarFigs(); }; $("#selCant").addEventListener("change", ()=> pintarFigs());
 $("#segFigs").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; st.figs = b.dataset.fg; pintarFigs(); };
@@ -4234,7 +4241,7 @@ function ir(v){
   if(v === "tool") pintarHerramienta();
   if(v === "ficha") pintarHoja();
   if(v === "mis") pintarLista();
-  if(v === "ajustes") pintarAjustes();
+  if(v === "ajustes"){ pintarAjustes(); if(typeof abrirAj === "function") abrirAj(""); }
   if((v === "mis" || v === "ajustes") && typeof pintarNube === "function") pintarNube();
   if(v === "crear") notaModo();
   window.scrollTo(0,0);
@@ -4243,7 +4250,7 @@ $("#nav").addEventListener("click", e=>{ const b = e.target.closest("button"); i
 let vistaActual = "crear";
 /* El título siempre cabe en una línea junto al botón de ayuda */
 function ajustaTit(){ const t = $("#topTit"); if(!t) return; t.classList.remove("largo", "largo2"); const dos = ()=> t.getClientRects().length > 1 || t.offsetHeight > parseFloat(getComputedStyle(t).fontSize) * 1.75; if(dos()){ t.classList.add("largo"); if(dos()) t.classList.add("largo2"); } }
-$("#btnVolver").onclick = ()=>{ if(vistaActual === "tool"){ if(herrDe === "unidad" || herrDe === "anual"){ const d_ = herrDe, X = d_ === "anual" ? ANU : UNI; X.ver = !!X.doc; const y_ = POS_V["t:" + d_] || 0; abrirHerramienta(d_); vuelveA(y_); return; } herrDe === "guias" ? volverCurriculo() : volverA(herrActual === "banco" ? "crear" : "herr"); return; } guardarFicha(); st.volverA === "guias" ? volverCurriculo() : volverA(st.volverA || "mis"); };
+$("#btnVolver").onclick = ()=>{ if(vistaActual === "ajustes"){ volverAj(); return; } if(vistaActual === "tool"){ if(herrDe === "unidad" || herrDe === "anual"){ const d_ = herrDe, X = d_ === "anual" ? ANU : UNI; X.ver = !!X.doc; const y_ = POS_V["t:" + d_] || 0; abrirHerramienta(d_); vuelveA(y_); return; } herrDe === "guias" ? volverCurriculo() : volverA(herrActual === "banco" ? "crear" : "herr"); return; } guardarFicha(); st.volverA === "guias" ? volverCurriculo() : volverA(st.volverA || "mis"); };
 /* Regresa a Currículo con el mismo OA abierto y a la vista */
 let volverOA = "", herrDe = "";
 function volverCurriculo(){ volverOA ? ir("guias") : volverA("guias"); const oa = volverOA; if(oa) setTimeout(()=>{ const el = $(`.cob-oa[data-oa="${oa}"]`); if(el) el.scrollIntoView({block:"center"}); volverOA = ""; }, 450); }
@@ -4688,7 +4695,7 @@ Responde solo JSON: {"estudiantes":["..."]}`, foto, {temp:0});
       q("#elTxt").value = arr.join("\n"); q("#elCta").textContent = `${nq(arr.length, "estudiante", "estudiantes")} · revisa y toca «Guardar lista»`; toast("Lista leída. Revisa los nombres marcados con [?]", 4000);
     }catch(err){ toast(esErrorRed(err) ? SIN_RED : (err.message || "No se pudo leer la foto"), 4500); } finally{ cargando(false); } };
 }
-function abrirListas(cid){ if(cid) K.curso = cid; ir("ajustes"); setTimeout(()=>{ const c = $("#misListas"); if(c){ c.scrollIntoView({behavior:"smooth"}); pintarMisListas(); } }, 200); }
+function abrirListas(cid){ if(cid) K.curso = cid; ir("ajustes"); abrirAj("listas"); pintarMisListas(); }
 function pintarMisListas(){
   const c = $("#misListas"); if(!c) return;
   const n = (cid)=> nomina(cid).length;
@@ -4934,22 +4941,24 @@ const MOMENTOS = [
 ];
 /* Lo que se hace en Crear no se repite en la lista de Herramientas; el buscador igual lo encuentra y dice dónde está */
 const EN_CREAR = {et:"Crear", h:[["sopa","","Sopa de letras"],["banco","","Banco de preguntas"]]};
+/* Grupos de herramientas: parten cerrados y cada uno se abre hacia abajo; quedan como se dejaron al volver de una herramienta */
+const momAb = new Set();
 function pintarMomentos(){
-  $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; return `<div class="mom" style="--c:${c.c}; --ct:${c.ct}"><div class="cab-m"><span class="mos">${ico(c.i)}</span><div><h2>${esc(m.tit)}</h2><p>${esc(m.des)}</p></div></div>` +
+  $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; const ab = momAb.has(m.n); return `<div class="mom ${ab ? "abr" : ""}" data-mom="${m.n}" style="--c:${c.c}; --ct:${c.ct}"><button type="button" class="cab-m" aria-expanded="${ab}"><span class="mos">${ico(c.i)}</span><span class="cab-t"><b>${esc(m.et)}</b><small>${esc(m.des)}</small></span><em>${m.h.length}</em>${ico("chevron-right","flecha")}</button>` +
     m.h.map(([id, , nom, tag])=>`<button class="herr" data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(nom)}</span>${tag?`<small>${esc(tag)}</small>`:""}${`<span class="h-star" data-fav="${id}" role="button" aria-label="Agregar a favoritas">☆</span>`}${ico("chevron-right","flecha")}</button>`).join("") + `</div>`; }).join("");
   if(typeof pintarFavH === "function") pintarFavH();
 }
 /* Buscador de herramientas */
 $("#hQ").addEventListener("input", e=>{
   const norm = (t)=> String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), q = norm(e.target.value.trim());
-  ["#miDia","#favH","#momentos"].forEach(id=> $(id).style.display = q ? "none" : "");
+  ["#miDia","#favH","#momentos","#hEst"].forEach(id=> $(id).style.display = q ? "none" : "");
   if(!q){ $("#hRes").innerHTML = ""; return; }
   const res = []; MOMENTOS.concat(EN_CREAR).forEach((m,k)=> m.h.forEach(([id,,nom])=>{ if(norm(nom + " " + (CLAVES_H[id]||"") + " " + m.et).includes(q)) res.push({id, nom, m, k}); }));
   $("#hRes").innerHTML = res.length ? `<div class="mom" style="--c:var(--azul); --ct:var(--azul-claro)">${res.map(r=>`<button class="herr" data-h="${r.id}" style="--c:${(COLOR_M[r.k]||COL_PL.guia).c}; --ct:${(COLOR_M[r.k]||COL_PL.guia).ct||COL_PL.guia.t}"><span class="mos">${ico(ICO_H[r.id]||"sparkles")}</span><span>${esc(r.nom)}<small class="h-grupo">${r.m === EN_CREAR ? "Está en Crear" : esc(r.m.et)}</small></span>${ico("chevron-right","flecha")}</button>`).join("")}</div>`
     : `<p class="nota" style="text-align:center">No hay herramientas con «${esc(e.target.value.trim())}».</p>`;
 });
 $("#hRes").addEventListener("click", e=>{ const b = e.target.closest(".herr"); if(b){ abrirHerramienta(b.dataset.h); } });
-$("#momentos").addEventListener("click", e=>{ const st_ = e.target.closest("[data-fav]"); if(st_){ e.stopPropagation(); alternarFavH(st_.dataset.fav); return; } const b = e.target.closest(".herr"); if(b) abrirHerramienta(b.dataset.h); });
+$("#momentos").addEventListener("click", e=>{ const cb = e.target.closest(".cab-m"); if(cb){ const m = cb.closest(".mom"), on = m.classList.toggle("abr"); cb.setAttribute("aria-expanded", on); on ? momAb.add(m.dataset.mom) : momAb.delete(m.dataset.mom); return; } const st_ = e.target.closest("[data-fav]"); if(st_){ e.stopPropagation(); alternarFavH(st_.dataset.fav); return; } const b = e.target.closest(".herr"); if(b) abrirHerramienta(b.dataset.h); });
 const NOMBRES_H = {midia:"Mi día"}; MOMENTOS.concat(EN_CREAR).forEach(m=>m.h.forEach(([id,,nom])=>NOMBRES_H[id]=nom));
 let herrActual = null, POS_L = 0;
 const ABRE_L = "#v-tool [data-ab],#v-tool [data-p],#v-tool [data-a],#v-tool .pm-fila,#v-guias [data-g]", CIERRA_L = "#coVolver,#auVolver,#pmVol,#pmVolver,#apVolver,#gVolver";
@@ -5816,6 +5825,7 @@ async function cargarLecc(){
   const asig = $("#lcAsig").value; if(S.asig !== asig){ S.asig = asig; S.oa = ""; S.inds = []; S.hab = []; LS.set("leccSel", T); }
   let nv = null; try{ const d = await curriculo(asig); nv = d && d.niveles[K.curso.slice(1)]; }catch(e){}
   LECC_OA = nv ? nv.oas.filter(o=> o.k !== "actitud") : []; LECC_OA.acts = nv ? nv.oas.filter(o=> o.k === "actitud").map(o=> o.t) : [];
+  if(!$("#lcIndW") || !$("#lcAsig")) return; // se salió antes de que cargara
   if(!LECC_OA.length){ box.innerHTML = sinProgHTML($("#lcAsig").value, nombreCurso(K.curso)) || `<p class="nota" style="margin:0">No hay programa cargado para esta asignatura: escribe el objetivo abajo.</p>`; $("#lcIndW").style.display = $("#lcHabW").style.display = "none"; return; }
   const o = LECC_OA.find(x=> x.c === S.oa), nivel = K.curso.slice(1);
   box.innerHTML = `<div class="oa-multi ${o && LECC_OA.length > 15 && !LECC_OA.abre ? "uno" : ""}" id="lcOA">${LECC_OA.map(x=>`<button type="button" data-oa="${esc(x.c)}" class="${x.c === S.oa ? "on" : ""}" title="${esc(x.t)}">${esc(x.c.replace(/^OA\s*/, "OA "))}</button>`).join("")}${o && LECC_OA.length > 15 && !LECC_OA.abre ? `<button type="button" class="lc-cam" id="lcCam">Cambiar OA</button>` : ""}</div>
@@ -8600,7 +8610,7 @@ async function guiaPDF(g, p){
 const herrFav = ()=> LS.get("herrFav", []);
 /* Portada de Herramientas: fijadas con ☆, luego las más usadas y, si faltan, las básicas de cada día */
 const BASICAS_H = ["planmes","asistencia","leccionario","corrector","rubrica","planillas","grupos","reloj","actividades","promedios","comunicacion"];
-let verTodasH = false, usoIni = null;
+let usoIni = null;
 const herrVisibles = ()=> MOMENTOS.flatMap((m, k)=> m.h.map(([id])=>({id, k})));
 function contarUsoH(id){ const u = LS.get("usoH", {}); u[id] = (u[id] || 0) + 1; LS.set("usoH", u); }
 function pintarFavH(){
@@ -8608,10 +8618,8 @@ function pintarFavH(){
   const V = herrVisibles(), hay = (id)=> V.some(x=> x.id === id), f = herrFav().filter(hay), u = usoIni || (usoIni = LS.get("usoH", {}));
   const L = Array.from(new Set(f.concat(Object.keys(u).filter(hay).sort((a, b)=> u[b] - u[a]), BASICAS_H.filter(hay)))).slice(0, Math.max(8, f.length + f.length % 2));
   el.innerHTML = `<div class="fav-h"><h2>Tus herramientas</h2><div class="fav-grid">${L.map(id=>{ const c = COLOR_M[V.find(x=> x.id === id).k]; return `<button data-h="${id}" style="--c:${c.c}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(NOMBRES_H[id])}</span>${f.includes(id) ? `<i aria-label="Fijada">★</i>` : ""}</button>`; }).join("")}</div></div>
-    <button type="button" class="btn sec full" id="hTodas">${verTodasH ? "Ver menos" : `Ver todas (${V.length})`}</button>${verTodasH ? `<p class="fav-vacio">Toca la ☆ de una herramienta para dejarla fija arriba.</p>` : ""}`;
-  $("#momentos").classList.toggle("plegado", !verTodasH);
+    <h2 class="h-todas">Todas las herramientas <small>${V.length}</small></h2>`;
   el.querySelectorAll("[data-h]").forEach(b=> b.onclick = ()=> abrirHerramienta(b.dataset.h));
-  $("#hTodas").onclick = ()=>{ verTodasH = !verTodasH; pintarFavH(); };
   $$("#momentos [data-fav]").forEach(s=>{ const on = f.includes(s.dataset.fav); s.textContent = on ? "★" : "☆"; s.classList.toggle("on", on); s.setAttribute("aria-label", on ? "Quitar de favoritas" : "Agregar a favoritas"); });
 }
 function alternarFavH(id){ let f = herrFav(); f = f.includes(id) ? f.filter(x=>x !== id) : f.concat(id); LS.set("herrFav", f); pintarFavH(); toast(f.includes(id) ? "Agregada a favoritas ★" : "Quitada de favoritas"); }
@@ -8666,6 +8674,7 @@ HERR.banco = (c)=>{
     try{ const d = await curriculo(B.asig); nv = d && d.niveles[n]; }catch(e){}
     const oas = nv ? nv.oas.filter(o=> o.k !== "actitud") : [], oa = oas.find(o=> o.c === B.oa);
     const ya = (o)=> todos.filter(x=> x.asig === B.asig && x.curso === B.curso && x.oas.includes(o.c)).length;
+    if(!$("#bcCuerpo")) return; // se salió antes de que cargara
     $("#bcCuerpo").innerHTML = `<div class="card"><p class="nota" style="margin-top:0">Elige el curso y el OA del programa oficial. Se crean preguntas con su respuesta correcta y una explicación de por qué es la correcta, para que sepas qué deben haber aprendido los estudiantes.</p>
       <div class="fila2"><label class="campo"><span>Asignatura</span><select class="inp" id="bkA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       <label class="campo"><span>Curso</span><select class="inp" id="bkC">${CURSOS.slice(0,8).map(x=>`<option ${x===B.curso?"selected":""}>${x}</option>`).join("")}</select></label></div>
@@ -9961,35 +9970,36 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.4.0"></script>
-<script src="clases.js?v=4.4.0"></script>
-<script src="escenas.js?v=4.4.0"></script>
-<script src="pauta.js?v=4.4.0"></script>
-<script src="fotos.js?v=4.4.0"></script>
-<script src="lecturas.js?v=4.4.0"></script>
-<script src="actos.js?v=4.4.0"></script>
-<script src="aula.js?v=4.4.0"></script>
-<script src="ejemplos.js?v=4.4.0"></script>
-<script src="mantener.js?v=4.4.0"></script>
-<script src="accesible.js?v=4.4.0"></script>
-<script src="arreglos.js?v=4.4.0"></script>
-<script src="comprobar.js?v=4.4.0"></script>
-<script src="diagnostico.js?v=4.4.0"></script>
-<script src="analisis.js?v=4.4.0"></script>
-<script src="guiafoto.js?v=4.4.0"></script>
-<script src="redaccion.js?v=4.4.0"></script>
-<script src="criterios.js?v=4.4.0"></script>
-<script src="sinimagen.js?v=4.4.0"></script>
-<script src="simcecn.js?v=4.4.0"></script>
-<script src="banco.js?v=4.4.0"></script>
-<script src="variedad.js?v=4.4.0"></script>
-<script src="letra.js?v=4.4.0"></script>
-<script src="color.js?v=4.4.0"></script>
-<script src="anual.js?v=4.4.0"></script>
-<script src="tarjetas.js?v=4.4.0"></script>
-<script src="registro.js?v=4.4.0"></script>
-<script src="formativa.js?v=4.4.0"></script>
-<script src="ayuda.js?v=4.4.0"></script>
-<script src="informe.js?v=4.4.0"></script>
+<script src="laminas.js?v=4.5.0"></script>
+<script src="clases.js?v=4.5.0"></script>
+<script src="escenas.js?v=4.5.0"></script>
+<script src="pauta.js?v=4.5.0"></script>
+<script src="fotos.js?v=4.5.0"></script>
+<script src="lecturas.js?v=4.5.0"></script>
+<script src="actos.js?v=4.5.0"></script>
+<script src="aula.js?v=4.5.0"></script>
+<script src="ejemplos.js?v=4.5.0"></script>
+<script src="mantener.js?v=4.5.0"></script>
+<script src="accesible.js?v=4.5.0"></script>
+<script src="arreglos.js?v=4.5.0"></script>
+<script src="comprobar.js?v=4.5.0"></script>
+<script src="diagnostico.js?v=4.5.0"></script>
+<script src="analisis.js?v=4.5.0"></script>
+<script src="guiafoto.js?v=4.5.0"></script>
+<script src="redaccion.js?v=4.5.0"></script>
+<script src="criterios.js?v=4.5.0"></script>
+<script src="sinimagen.js?v=4.5.0"></script>
+<script src="simcecn.js?v=4.5.0"></script>
+<script src="banco.js?v=4.5.0"></script>
+<script src="variedad.js?v=4.5.0"></script>
+<script src="letra.js?v=4.5.0"></script>
+<script src="color.js?v=4.5.0"></script>
+<script src="anual.js?v=4.5.0"></script>
+<script src="tarjetas.js?v=4.5.0"></script>
+<script src="registro.js?v=4.5.0"></script>
+<script src="formativa.js?v=4.5.0"></script>
+<script src="ayuda.js?v=4.5.0"></script>
+<script src="orden.js?v=4.5.0"></script>
+<script src="informe.js?v=4.5.0"></script>
 </body>
 </html>

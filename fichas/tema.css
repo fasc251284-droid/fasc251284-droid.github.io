@@ -171,7 +171,6 @@ body:has(.nav button.on[data-v=ajustes]){--campo:#ede7fe; --suave:#dbd0fb; --sec
 .fav-h{border-top:0!important; border-radius:24px!important; padding:16px!important; box-shadow:none!important} .fav-h h2{margin:0 0 12px; font-size:19px; font-weight:900; color:var(--sec2)}
 .fav-grid{gap:10px!important} .fav-grid button{position:relative; min-height:60px!important; padding:9px 11px!important; border:0!important; border-radius:16px!important; background:color-mix(in srgb,var(--c) 11%,#fff)!important; color:#14293a; font-size:15px!important; font-weight:800!important; line-height:1.15}
 .fav-grid .mos{width:38px!important; height:38px!important; border-radius:12px!important; background:var(--c)!important; color:#fff!important} .fav-grid button i{position:absolute; right:8px; top:5px; font-style:normal; font-size:12px; color:#b37300}
-#hTodas{margin-bottom:14px} #momentos.plegado{display:none!important}
 @media (min-width:1000px){
   .fav-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important} .fav-grid button{min-height:72px!important}
   /* menos alto y menos bajar en pantalla grande */
@@ -353,25 +352,11 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--sec)
   .top img{display:block!important; position:fixed; left:calc((var(--lado) - 116px) / 2); top:72px; width:116px!important; height:122px!important; margin:0!important; z-index:21}
   .nav{padding-top:210px!important}
   /* dos columnas que terminan a la misma altura */
-  #v-crear.on{grid-template-rows:auto auto 1fr auto auto auto; align-items:stretch}
-  #cNec{grid-area:1 / 1} #cPla{grid-area:2 / 1 / span 2} #cCur{grid-area:1 / 2 / span 2} #cOpc, #v-crear > .crear-pie, #v-crear > .nota{grid-column:1 / -1}
-  #cDif{grid-area:3 / 2; display:flex; flex-direction:column} #niveles{flex:1; display:flex; flex-direction:column} #niveles > *{flex:1 0 auto; max-height:112px}
   #cPla{display:flex; flex-direction:column} #plantillas{flex:1; grid-auto-rows:1fr}
-  /* con varios OA elegidos la columna derecha crece: los detalles bajan a la izquierda */
-  #v-crear:has(.oa-chip:nth-child(4)) #cOpc{grid-column:1} #v-crear:has(.oa-chip:nth-child(4)) #cDif{grid-row:3 / span 2} #v-crear:has(.oa-chip:nth-child(4)) #cOpc .tipos{grid-template-columns:repeat(2,minmax(0,1fr))!important} #v-crear:has(.oa-chip:nth-child(4)) #cOpc > div{grid-column:1 / -1} #v-crear:has(.oa-chip:nth-child(4)) #cOpc > div + div{margin-top:14px!important}
-  #cOpc{grid-row:4} #v-crear > .crear-pie{grid-row:5} #v-crear > .nota{grid-row:6}
-  #cOpc.card{column-gap:20px} #cOpc:has(> #tiposZona){display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start} #cOpc > h2, #cOpc > #tiposZona{grid-column:1 / -1} #cOpc > div + div{margin-top:0!important} #cOpc > #tiposZona{margin-top:14px!important} #cOpc .tipos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media (min-width:1000px) and (max-width:1240px){ #v-ajustes .cursos{display:grid!important; grid-template-columns:repeat(8,minmax(0,1fr))!important; gap:4px!important} #v-ajustes .cursos button{width:100%!important; height:auto!important; min-width:0!important; padding:0!important; font-size:14px!important} }
-/* Con foto o documento la primera tarjeta crece: a la derecha van curso y versiones, y debajo, de lado a lado, las plantillas y los detalles */
+/* Con foto o documento, la zona para subir el archivo ocupa el alto de su tarjeta */
 @media (min-width:1000px){
-  #v-crear.on:not(:has(#segOrigen [data-v=cero].on)){grid-template-rows:auto 1fr auto auto auto auto}
-  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cNec{grid-area:1 / 1 / span 2}
-  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cCur{grid-area:1 / 2}
-  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cDif{grid-area:2 / 2!important}
-  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cPla{grid-area:3 / 1 / auto / -1}
-  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cOpc{grid-area:4 / 1 / auto / -1!important}
-  #v-crear:not(:has(#segOrigen [data-v=cero].on)) #niveles > *{max-height:150px}
   #v-crear:not(:has(#segOrigen [data-v=cero].on)) #cNec, #fotoZona:not([style*="none"]), #docZona:not([style*="none"]){display:flex!important; flex-direction:column}
   #fotoZona:not([style*="none"]), #docZona:not([style*="none"]){flex:1} #fotoZona .foto-box, #docZona .foto-box{flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center} .foto-box .btn{width:auto}
 }
@@ -592,3 +577,35 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 #ayGlobo b{font-size:17px} #ayGlobo p{margin:4px 0 12px; font-size:15.5px; line-height:1.4} .ayg-b{display:grid; grid-template-columns:1fr 1fr; gap:8px} #ayGlobo .btn{min-height:46px; padding:8px 6px; font-size:15px; white-space:nowrap}
 .ayg-no{display:block; width:100%; min-height:40px; margin-top:4px; border:0; background:none; color:#4b606d; font:600 13.5px Nunito,Arial,sans-serif; text-align:center; text-decoration:underline}
 @media print{ #ayGlobo{display:none!important} }
+
+/* ===== 4.5: pantallas más cortas ===== */
+/* Crear: lo opcional va plegado, con un resumen de lo elegido */
+#cMas>summary{display:flex; align-items:center; gap:12px; min-height:48px; list-style:none; cursor:pointer} #cMas>summary::-webkit-details-marker{display:none} #cMas>summary .tit-ic{flex:none}
+.mas-t{flex:1; min-width:0} .mas-t b{display:block; font-size:18px; color:var(--marino)} .mas-t small{display:block; margin-top:2px; font-size:14px; font-weight:600; line-height:1.4; color:var(--soft)}
+.mas-f{flex:none; width:22px; height:22px; color:var(--sec); transition:transform .15s} #cMas[open] .mas-f{transform:rotate(90deg)}
+.mas-cu{margin-top:14px; padding-top:16px; border-top:1px solid var(--line)} .mas-sec + .mas-sec{margin-top:18px; padding-top:18px; border-top:1px solid var(--line)}
+/* Herramientas: cinco grupos que se abren al tocarlos */
+.h-todas{display:flex; align-items:center; gap:8px; margin:18px 4px 10px; font-size:18px; color:var(--marino)} .h-todas small{font-size:14px; font-weight:700; color:var(--soft)}
+#momentos .mom{padding:0 14px; margin-bottom:10px} #momentos .cab-m{display:flex; align-items:center; gap:12px; width:100%; min-height:72px; margin:0; padding:10px 0; border:0; background:none; text-align:left; color:#132430; font:inherit; cursor:pointer}
+#momentos .cab-m .mos{width:42px; height:42px; border-radius:12px; box-shadow:none} #momentos .cab-t{flex:1; min-width:0} #momentos .cab-t b{display:block; font-size:17px; font-weight:800; color:var(--marino)} #momentos .cab-t small{display:block; margin-top:1px; font-size:13.5px; line-height:1.35; color:var(--soft)}
+#momentos .cab-m em{flex:none; min-width:28px; padding:3px 7px; border-radius:99px; background:var(--ct); color:#22333f; font-style:normal; font-weight:800; font-size:13.5px; text-align:center} #momentos .cab-m .flecha{flex:none; width:20px; height:20px; color:var(--c); transition:transform .15s} #momentos .abr .cab-m .flecha{transform:rotate(90deg)}
+#momentos .mom:not(.abr) .herr{display:none} #momentos .abr{padding-bottom:8px} #hEst{text-align:center}
+/* Ajustes: menú y una sección a la vez */
+#v-ajustes [data-aj]:not(.aj-on), #v-ajustes.en-sec #ajMenu{display:none!important} #v-ajustes .aj-on>h2, #v-ajustes details.aj-on>summary{display:none!important}
+.aj-gt{margin:16px 6px 8px; font-size:15px; font-weight:800; color:var(--soft)} .aj-gt:first-child{margin-top:4px}
+.card.aj-gr{padding:0 14px; margin-bottom:0} .aj-gr button{display:flex; align-items:center; gap:13px; width:100%; min-height:64px; padding:9px 0; border:0; background:none; text-align:left; color:#132430; font:inherit; cursor:pointer} .aj-gr button + button{border-top:1px solid var(--line)}
+.aj-gr .mos{flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:11px; background:var(--c); color:#fff} .aj-gr .mos .ic{width:20px; height:20px} .aj-tx{flex:1; min-width:0} .aj-tx b{display:block; font-size:16.5px; font-weight:700} .aj-tx small{display:block; margin-top:1px; font-size:14px; color:var(--soft); overflow-wrap:anywhere} .aj-tx u{text-decoration:none; font-weight:800; color:#a8480a} .aj-gr .flecha{flex:none; width:19px; height:19px; color:#8aa0ad}
+@media (min-width:1000px){
+  #v-crear.on{grid-template-rows:auto 1fr auto auto auto; align-items:stretch}
+  #cNec{grid-area:1 / 1 / span 2} #cCur{grid-area:1 / 2 / span 2} #cPla, #cMas, #v-crear > .crear-pie, #v-crear > .nota{grid-column:1 / -1} #cPla{grid-row:3} #cMas{grid-row:4} #v-crear > .crear-pie{grid-row:5} #v-crear > .nota{grid-row:6}
+  #plantillas{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  #cOpc .tipos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (min-width:900px){
+  #momentos{display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:10px!important} #momentos[style*="none"]{display:none!important} #momentos .mom{margin:0!important}
+  #momentos .abr{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px} #momentos .abr .cab-m{grid-column:1 / -1}
+  #v-ajustes.on{display:block!important; columns:auto!important; max-width:1160px!important} #v-ajustes.en-sec.on{max-width:760px!important; margin-left:0} #v-ajustes .aj-on{width:100%}
+  #ajMenu{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; align-items:start} #ajMenu .aj-gt{grid-row:1; margin-top:4px} #ajMenu .aj-gr{grid-row:2}
+}
+@media (min-width:1000px) and (max-width:1239px){ #plantillas .pl{flex-direction:column!important; align-items:center!important; justify-content:center; gap:7px!important; padding:12px 6px!important; text-align:center!important} #plantillas .pl small{display:none!important} #plantillas .pl b{font-size:14.5px} }
+@media (min-width:900px){ #v-ajustes .ver-app{margin-top:22px} }
