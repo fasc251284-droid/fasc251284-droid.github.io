@@ -627,4 +627,8 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 
 /* Lectura de la mañana: fila completa, para que las demás plantillas queden parejas */
 #plantillas .pl[data-id=manana]{grid-column:1 / -1; flex-direction:row!important; justify-content:flex-start!important; text-align:left!important; min-height:62px!important; padding:10px 14px!important} #plantillas .pl[data-id=manana] small{display:block!important} #lcZona[hidden]{display:none}
+/* Semana de la mañana: cinco días en columnas iguales */
+.sem{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:0 0 10px} .sem button{min-height:54px; padding:6px 2px; border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--marino); font:inherit; font-weight:800; font-size:14px; line-height:1.15; display:grid; place-content:center; justify-items:center; gap:3px; cursor:pointer} .sem button small{font-weight:700; font-size:11px; color:var(--soft)} .sem button.on{background:var(--sec2); border-color:var(--sec2); color:#fff} .sem button.on small{color:#fff} .sem-e{margin:0 0 10px; text-align:center}
+.lista .item em.tipo-pl{white-space:normal; line-height:1.3}
+#dSem{margin:4px 0 8px}
 .lc-dos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 22px; align-items:start}

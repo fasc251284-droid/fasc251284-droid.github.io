@@ -6,7 +6,7 @@ const puedeFoto = (f)=> !!f && PL_FOTO.includes(f.cfg.plantilla) && !f.filaDe;
 const conTE = (f, nv)=> esPruebaF(f, nv) || esGuiaF(f) || esLC(f);
 const cerradas = (nv)=> nv.secciones.flatMap(s=> s.tipo === "seleccion" || s.tipo === "vf" ? s.items : []);
 const conInd = (nv)=> nv.secciones.flatMap(s=> NUMERADOS.includes(s.tipo) ? s.items : []);
-const textoGuiaF = (f, nv)=>{ if(esLC(f)) return "Lee el texto con calma. Marca cada respuesta en la Hoja de respuestas, que está al final, rellenando el círculo completo."; const Q = preguntasNum(f, nv).filter(x=> x.tipo === "seleccion" || x.tipo === "vf"), T = [Q.some(x=> x.tipo === "seleccion") ? "con alternativas" : "", Q.some(x=> x.tipo === "vf") ? "de verdadero o falso" : ""].filter(Boolean).join(" y "), i = String(nv.instrucciones||"").trim();
+const textoGuiaF = (f, nv)=>{ if(esMM(f)) return "Resuelve cada problema en el espacio. Marca cada respuesta en la Hoja de respuestas, que está al final, rellenando el círculo completo."; if(esLC(f)) return "Lee el texto con calma. Marca cada respuesta en la Hoja de respuestas, que está al final, rellenando el círculo completo."; const Q = preguntasNum(f, nv).filter(x=> x.tipo === "seleccion" || x.tipo === "vf"), T = [Q.some(x=> x.tipo === "seleccion") ? "con alternativas" : "", Q.some(x=> x.tipo === "vf") ? "de verdadero o falso" : ""].filter(Boolean).join(" y "), i = String(nv.instrucciones||"").trim();
   return `${i ? i + (/[.!?]$/.test(i) ? " " : ". ") : ""}Las preguntas ${T} se marcan en la Hoja de respuestas, que está al final: busca el número de la pregunta y rellena el círculo completo. Lo demás se responde en esta guía.`; };
 
 /* Indicadores que puede medir la guía: los que declara; si no declara, los de sus OA */

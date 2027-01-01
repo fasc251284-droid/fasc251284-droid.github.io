@@ -9,7 +9,7 @@ const triC = (a)=> ({k:a[0], o:a[1], l:a[2]}), hexC = (x)=> x.slice(1).toUpperCa
 const temaC = (asig)=>{ const a = TEMAS_C[asig] || TEMAS_C[Object.keys(TEMAS_C).find(k=> planoTxt(k).slice(0, 6) === planoTxt(asig || "").slice(0, 6))]; return triC(a || ["#1f66ad","#134474","#e3eefa"]); };
 /* El primer tono es el de la asignatura; los demás giran sin repetirse seguidos */
 const tonoC = (C, i)=>{ const L = [[C.k, C.o, C.l]].concat(GIRO_C.filter(g=> g[0] !== C.k)); return triC(L[i % L.length]); };
-const conColor = ()=> ajustes.color !== false, colorMes = ()=> ajustes.colorMes !== false, colorDe = (f)=> conColor() && !esReal(f) ? temaC(f.cfg.temaAsig || f.cfg.asig) : null;
+const conColor = ()=> ajustes.color !== false, colorMes = ()=> ajustes.colorMes !== false, colorDe = (f)=> conColor() && !esReal(f) ? temaC((f.cfg.sem || {}).col || f.cfg.temaAsig || f.cfg.asig) : null;
 
 /* ---------- Selector: con color o sencillo ---------- */
 const segColor = (mes)=>{ const k = mes ? "colorMes" : "color", si = ajustes[k] !== false, b = (v, t)=> `<button type="button" data-v="${v}" class="${si === !!v ? "on" : ""}" aria-pressed="${si === !!v}">${t}</button>`; return `<div class="seg seg-col" data-color="${k}">${b(1, "Con color")}${b(0, mes ? "Formato del colegio" : "Sencillo")}</div>`; };
