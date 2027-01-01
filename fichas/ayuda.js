@@ -82,3 +82,16 @@ function verAyuda(id){ const v = $("#ayC"); if(id && AYUDA[id]) v.innerHTML = `<
   abrirVentana("#vAyuda"); $("#vAyuda .ventana").scrollTop = 0; }
 { const d = document.createElement("div"); d.className = "velo"; d.id = "vAyuda"; d.innerHTML = `<div class="ventana"><button class="btn-ico cerrar" data-cerrar aria-label="Cerrar">✕</button><div id="ayC"></div></div>`; document.body.appendChild(d); d.addEventListener("click", e=>{ if(e.target === d || e.target.closest("[data-cerrar]")){ cerrarVentanas(); return; } const b = e.target.closest("[data-ay]"); if(b) verAyuda(b.dataset.ay); });
   $("#btnAyuda").onclick = ()=> verAyuda(vistaActual === "tool" ? herrActual : vistaActual); const a = $("#ajAyuda"); if(a) a.onclick = (e)=>{ const b = e.target.closest("[data-ay]"); if(b) verAyuda(b.dataset.ay); }; }
+
+/* La primera vez que se abre una herramienta, un globo junto al botón ? dice para qué sirve. Sale una sola vez por herramienta y flota: no mueve la pantalla */
+const globoAy = document.createElement("div"); globoAy.id = "ayGlobo"; globoAy.hidden = true; globoAy.setAttribute("role", "status"); document.body.appendChild(globoAy);
+function cerrarGlobo(){ globoAy.hidden = true; globoAy.innerHTML = ""; }
+function primeraVez(id){
+  cerrarGlobo(); if(!AYUDA[id] || id === "midia" || LS.get("sinGlobo", false) || (LS.get("usoH", {})[id] || 0) !== 1) return;
+  globoAy.innerHTML = `<b>¿Primera vez aquí?</b><p>${esc(AYUDA[id].q)}</p><div class="ayg-b"><button type="button" class="btn pri" data-gl="ver">Ver cómo se usa</button><button type="button" class="btn sec" data-gl="ok">Entendido</button></div><button type="button" class="ayg-no" data-gl="no">No mostrar más estos avisos</button>`;
+  globoAy.style.top = ($(".top").getBoundingClientRect().bottom + 10) + "px"; globoAy.hidden = false;
+  globoAy.onclick = (e)=>{ const b = e.target.closest("[data-gl]"); if(!b) return; const q = b.dataset.gl; cerrarGlobo(); if(q === "ver") verAyuda(id); if(q === "no"){ LS.set("sinGlobo", true); toast("Listo. La ayuda sigue en el botón ?"); } };
+}
+/* Al salir de la herramienta o tocar fuera, se cierra solo */
+document.addEventListener("click", (e)=>{ if(!globoAy.hidden && !e.target.closest("#ayGlobo") && Date.now() - (globoAy._t || 0) > 400) cerrarGlobo(); }, true);
+new MutationObserver(()=>{ if(!globoAy.hidden) globoAy._t = Date.now(); }).observe(globoAy, {attributes:true, attributeFilter:["hidden"]});
