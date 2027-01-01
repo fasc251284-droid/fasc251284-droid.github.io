@@ -613,3 +613,14 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 @media (min-width:1000px) and (max-width:1239px){ #plantillas .pl{flex-direction:column!important; align-items:center!important; justify-content:center; gap:7px!important; padding:12px 6px!important; text-align:center!important} #plantillas .pl small{display:none!important} #plantillas .pl b{font-size:14.5px} }
 @media (min-width:900px){ #v-ajustes .ver-app{margin-top:22px} }
 #grupoBody .fav-vacio{margin:16px 0 0; text-align:center}
+/* ===== 4.7: trabajos guardados en tarjetas compactas ===== */
+.tb-l{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} .tb-l.uno{grid-template-columns:minmax(0,1fr); gap:0}
+.tb-i{position:relative; display:flex; flex-direction:column; min-width:0; border:1.5px solid var(--line); border-radius:14px; background:#fff; overflow:hidden}
+.tb-a{flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:5px; width:100%; min-height:88px; padding:11px 12px; border:0; background:none; text-align:left; color:#132430; font:inherit; cursor:pointer} .tb-a:active{background:var(--secl)}
+.tb-a em{max-width:100%; padding:2px 8px; border-radius:7px; background:var(--ct,var(--secl)); color:color-mix(in srgb,var(--c,var(--sec)) 78%,#000); font-style:normal; font-weight:800; font-size:12.5px; line-height:1.35} .tb-a b{font-size:15.5px; font-weight:800; line-height:1.25; color:var(--marino); overflow-wrap:anywhere} .tb-a.chica b{font-size:14px} .tb-a small{font-size:13px; line-height:1.35; color:var(--soft); overflow-wrap:anywhere}
+.tb-x{position:absolute; top:3px; right:3px; display:flex} .tb-x button{width:40px; height:38px; display:grid; place-items:center; padding:0; border:0; border-radius:10px; background:none; color:#5a707e; cursor:pointer} .tb-x button:active{background:var(--secl)} .tb-x .ic{width:18px; height:18px} .tb-i:has(.tb-x) em{max-width:calc(100% - 32px)} .tb-i:has(.tb-x button + button) em{max-width:calc(100% - 72px)}
+.trab.corta:not(.pag) .tb-l>:nth-child(n+5), .tb-oc, .tb-no, .trab.pag>.tb-todo{display:none!important} .tb-todo{margin-top:12px}
+.trab.pag>h2{display:none} .tb-bus{display:grid; gap:10px; margin-bottom:12px} .tb-bus:has(select){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)} .tb-bus .h-buscar{margin:0} .tb-bus .inp{margin:0}
+@media (min-width:700px){ .tb-l:not(.uno){grid-template-columns:repeat(4,minmax(0,1fr))} }
+.tb-a em{white-space:nowrap; overflow:hidden; text-overflow:clip} @media (max-width:430px){ .tb-a em{padding:2px 7px; font-size:12px; letter-spacing:-.1px} } @media (max-width:350px){ .tb-a em{font-size:11.5px; padding:2px 5px} .tb-a{padding:10px} }
+@media (max-width:350px){ .tb-a em{white-space:normal} .tb-x button{width:31px} .tb-i:has(.tb-x button + button) em{max-width:calc(100% - 54px)} }

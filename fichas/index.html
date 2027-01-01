@@ -1188,7 +1188,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.6.0">
+<link rel="stylesheet" href="tema.css?v=4.7.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1584,18 +1584,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.6.0"></script>
-<script src="omr.js?v=4.6.0"></script>
-<script src="simcemat.js?v=4.6.0"></script>
-<script src="modelos.js?v=4.6.0"></script>
-<script src="modelos2.js?v=4.6.0"></script>
-<script src="modelos3.js?v=4.6.0"></script>
-<script src="real.js?v=4.6.0"></script>
-<script src="imagenes.js?v=4.6.0"></script>
-<script src="precisas.js?v=4.6.0"></script>
+<script src="caligrafia.js?v=4.7.0"></script>
+<script src="omr.js?v=4.7.0"></script>
+<script src="simcemat.js?v=4.7.0"></script>
+<script src="modelos.js?v=4.7.0"></script>
+<script src="modelos2.js?v=4.7.0"></script>
+<script src="modelos3.js?v=4.7.0"></script>
+<script src="real.js?v=4.7.0"></script>
+<script src="imagenes.js?v=4.7.0"></script>
+<script src="precisas.js?v=4.7.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.6.0";
+const VERSION_APP = "4.7.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4224,6 +4224,7 @@ function vuelveA(y){ if(sueltaV) sueltaV(); if(!(y > 0)) return; const fin = per
   sueltaV = para; ev.forEach(e=> addEventListener(e, para, {capture:true, passive:true})); paso(); }
 const volverA = (v)=>{ const y = POS_V[v] || 0; ir(v); vuelveA(y); };
 function ir(v){
+  if(typeof TRAB !== "undefined" && TRAB.on) cerrarTrab(true);
   if(sueltaV) sueltaV(); if(vistaActual !== "tool" && vistaActual !== "ficha") POS_V[vistaActual] = window.scrollY;
   $$(".vista").forEach(x=>x.classList.toggle("on", x.id === "v-"+v));
   if(v === "herr" && typeof pintarMiDia === "function") try{ pintarMiDia(); }catch(e){}
@@ -4254,7 +4255,7 @@ $("#nav").addEventListener("click", e=>{ const b = e.target.closest("button"); i
 let vistaActual = "crear";
 /* El título siempre cabe en una línea junto al botón de ayuda */
 function ajustaTit(){ const t = $("#topTit"); if(!t) return; t.classList.remove("largo", "largo2"); const dos = ()=> t.getClientRects().length > 1 || t.offsetHeight > parseFloat(getComputedStyle(t).fontSize) * 1.75; if(dos()){ t.classList.add("largo"); if(dos()) t.classList.add("largo2"); } }
-$("#btnVolver").onclick = ()=>{ if(vistaActual === "ajustes"){ volverAj(); return; } if(vistaActual === "grupo"){ volverA("herr"); return; } if(vistaActual === "tool"){ if(herrDe === "unidad" || herrDe === "anual"){ const d_ = herrDe, X = d_ === "anual" ? ANU : UNI; X.ver = !!X.doc; const y_ = POS_V["t:" + d_] || 0; abrirHerramienta(d_); vuelveA(y_); return; } herrDe === "guias" ? volverCurriculo() : volverA(desdeGrupo ? "grupo" : herrActual === "banco" ? "crear" : "herr"); return; } guardarFicha(); st.volverA === "guias" ? volverCurriculo() : volverA(st.volverA || "mis"); };
+$("#btnVolver").onclick = ()=>{ if(typeof TRAB !== "undefined" && TRAB.on){ cerrarTrab(); return; } if(vistaActual === "ajustes"){ volverAj(); return; } if(vistaActual === "grupo"){ volverA("herr"); return; } if(vistaActual === "tool"){ if(herrDe === "unidad" || herrDe === "anual"){ const d_ = herrDe, X = d_ === "anual" ? ANU : UNI; X.ver = !!X.doc; const y_ = POS_V["t:" + d_] || 0; abrirHerramienta(d_); vuelveA(y_); return; } herrDe === "guias" ? volverCurriculo() : volverA(desdeGrupo ? "grupo" : herrActual === "banco" ? "crear" : "herr"); return; } guardarFicha(); st.volverA === "guias" ? volverCurriculo() : volverA(st.volverA || "mis"); };
 /* Regresa a Currículo con el mismo OA abierto y a la vista */
 let volverOA = "", herrDe = "";
 function volverCurriculo(){ volverOA ? ir("guias") : volverA("guias"); const oa = volverOA; if(oa) setTimeout(()=>{ const el = $(`.cob-oa[data-oa="${oa}"]`); if(el) el.scrollIntoView({block:"center"}); volverOA = ""; }, 450); }
@@ -6141,7 +6142,7 @@ HERR.planmes = (c)=>{
     /* temas de cada OA elegido: locomoción, fuerza, fracciones… */
     const TM = indL.map(([o, L])=>{ const T = temasOA(F.asig, o), k = temasCon(T, L); F.temas[o.c] = (F.temas[o.c] || []).filter(x=> k.includes(x)); return {o, T, k:k.length > 1 ? k : []}; }), pasa = (o, t)=>{ const m = TM.find(x=> x.o === o), h = F.temas[o.c]; return !h.length || temasT(m.T, t).some(k=> h.includes(k)); };
     F.inds = F.inds.filter(t=> indL.some(([o, L])=> L.includes(t) && pasa(o, t)));
-    c.innerHTML = cursosHTML() + `${mias.length ? `<div class="card"><h2>Tus planificaciones de ${esc(nombreCurso(cid))}</h2><div class="pm-lista">${mias.map(p=>`<button class="pm-fila" data-ab="${p.id}"><span class="pm-n"><b>${esc(mesNom(p.mes))}</b><small>${esc(p.asig)} · ${nq(p.sem.reduce((n, s)=> n + s.clases.length, 0), "clase", "clases")}</small></span>${ico("chevron-right","flecha")}</button>`).join("")}</div></div>` : ""}
+    c.innerHTML = cursosHTML() + `${trabajos(`Tus planificaciones de ${nombreCurso(cid)}`, mias.map(p=> ({at:`data-ab="${p.id}"`, tit:mesNom(p.mes), pill:p.asig, sub:nq(p.sem.reduce((n, s)=> n + s.clases.length, 0), "clase", "clases")})))}
       <div class="card"><h2>Nueva planificación mensual</h2>
       <div class="fila2"><label class="campo"><span>Mes</span><select class="inp" id="pmMes">${M.map(m=>`<option value="${m}" ${m === F.mes ? "selected" : ""}>${mesNom(m)}</option>`).join("")}</select></label>
       <label class="campo"><span>Asignatura</span><select class="inp" id="pmAsig">${ASIGNATURAS.map(a=>`<option ${a === F.asig ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></label></div>
@@ -6853,7 +6854,7 @@ HERR.actividades = (c)=>{
       <label class="campo"><span>Algo específico</span><input class="inp" id="acX" value="${esc(B.extra)}" placeholder="Sin materiales"></label></div>
       <button class="btn pri full" id="acIr">✨ Crear ideas</button>
       <p class="nota" style="margin:8px 0 0">Para mover al curso tienes <a href="#" id="acJuegos">Actividades 60 minutos</a>, con 130 listas.</p></div>
-      <div class="card"><h2>Mis actividades · ${esc(B.curso)}</h2>${mias.length ? `<div id="acLista">${mias.map(x=>{ const ab = abiertos.has(x.id);
+      <div class="card trab" data-tt="Mis actividades"><h2>Mis actividades · ${esc(B.curso)}</h2>${mias.length ? `<div id="acLista" class="tb-l uno">${mias.map(x=>{ const ab = abiertos.has(x.id);
         return `<div class="j-it ${ab?"ab":""}" data-j="${x.id}" style="--c:${COL_ACT[x.mom] || "#1f7fb0"}"><div class="j-cab"><label class="j-sel" title="Agregar al plan"><input type="checkbox" data-s="${x.id}" ${sel.has(x.id)?"checked":""}></label><div class="j-tit"><small style="color:${COL_ACT[x.mom] || "#1f7fb0"}">${esc(MOMENTOS_ACT[x.mom] || "")}</small><b>${esc(x.n)}</b><small>${x.min} min${x.oa ? " · " + esc(x.oa) : ""}</small></div><button class="btn-ico" data-del="${x.id}" aria-label="Borrar">${ico("trash-2")}</button></div>
           ${ab ? `<div class="j-det"><p class="j-obj">${esc(x.obj)}</p><div class="j-meta"><span>${ico("package")} ${esc(x.mat || "Sin materiales")}</span></div>
             <h4>Organización</h4><p>${esc(x.org)}</p><h4>Paso a paso</h4><ol class="g-ul">${x.pasos.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
@@ -6978,8 +6979,8 @@ HERR.corrector = (c)=>{
     const pr = abierta && lista().find(x=>x.id === abierta);
     if(pr) return pintarPrueba(pr);
     const mias = lista().filter(x=>x.curso === K.curso).sort((a,b)=>b.t-a.t);
-    c.innerHTML = cursosHTML() + `<div class="card"><h2>Cómo funciona</h2><ol class="pasos"><li><span>Crea la prueba y marca su pauta.</span></li><li><span>Imprime las hojas de respuesta.</span></li><li><span>Fotografía cada hoja.<small>La app lee las marcas sola, sin internet. Las hojas dudosas te las muestra para revisarlas.</small></span></li></ol>
-      ${mias.length ? mias.map(x=>`<button class="herr" data-p="${x.id}"><span class="mos" style="--c:#c98a06;--ct:#fbeed2">${ico("scan-line")}</span><span>${esc(x.nom)}<br><small style="background:none;padding:0;color:var(--soft)">${nq(x.n, "pregunta", "preguntas")} · ${nq(Object.keys(x.res||{}).length, "corregida", "corregidas")}</small></span>${ico("chevron-right","flecha")}</button>`).join("") : `<p class="nota">Aún no hay pruebas en ${esc(nombreCurso(K.curso))}.</p>`}</div>
+    c.innerHTML = cursosHTML() + `<div class="card"><h2>Cómo funciona</h2><ol class="pasos"><li><span>Crea la prueba y marca su pauta.</span></li><li><span>Imprime las hojas de respuesta.</span></li><li><span>Fotografía cada hoja.<small>La app lee las marcas sola, sin internet. Las hojas dudosas te las muestra para revisarlas.</small></span></li></ol></div>
+      ${trabajos(`Pruebas de ${nombreCurso(K.curso)}`, mias.map(x=> ({at:`data-p="${x.id}"`, tit:x.nom, t:x.t, sub:`${nq(x.n, "pregunta", "preguntas")} · ${nq(Object.keys(x.res||{}).length, "corregida", "corregidas")}`})), `Aún no hay pruebas en ${nombreCurso(K.curso)}.`)}
       <div class="card"><h2>Nueva prueba</h2><label class="campo"><span>Nombre</span><input class="inp" id="coN" placeholder="Ej: Prueba de vida saludable"></label>
       <div class="fila2"><label class="campo"><span>Preguntas</span><input class="inp" id="coQ" type="number" min="3" max="45" value="15"></label>
       <label class="campo"><span>Alternativas</span><select class="inp" id="coA"><option value="4">A – D</option><option value="5">A – E</option><option value="3">A – C</option></select></label></div>
@@ -7298,7 +7299,7 @@ HERR.entrevistas = (c)=>{
       <label class="campo"><span>Acuerdos</span><textarea class="inp" id="enAc" style="min-height:70px" placeholder="Ej: traer buzo los martes y jueves; revisar avances en un mes">${esc(e.acuerdos)}</textarea></label>
       <button class="btn sec full" id="enIA">✨ Redactar acta</button></details>
       <div class="fila2"><button class="btn sec" id="enLimpiar">${edit && edit.id ? "Cancelar" : "Limpiar"}</button><button class="btn pri" id="enG">Guardar</button></div></div>
-      <div class="card"><h2>Entrevistas de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${diaSem(x.fecha)}</b>${fISO(x.fecha).slice(0,5)}</div><div class="cal-t" data-ed="${x.id}"><b>${esc(x.al || "Sin estudiante")}</b> · ${esc(x.motivo)}<br><small>${esc(x.apod)}</small></div><button class="btn-ico" data-pdf="${x.id}" aria-label="PDF">🖨️</button><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`).join("") : `<p class="nota">Aún no hay entrevistas registradas.</p>`}</div>`;
+      ${trabajos(`Entrevistas de ${nombreCurso(K.curso)}`, mias.map(x=> ({at:`data-ed="${x.id}"`, tit:x.al || "Sin estudiante", f:x.fecha, sub:[x.motivo, x.apod].filter(Boolean).join(" · "), x:[[`data-pdf="${x.id}"`, "printer", "PDF"], [`data-b="${x.id}"`, "trash-2", "Borrar"]]})), "Aún no hay entrevistas registradas.")}`;
     activarCursos(()=>{ edit = null; pintar(); });
     botonFoto("enFoto", null, {prompt:`Esta foto tiene apuntes (a mano o impresos) de una entrevista entre un profesor y un apoderado de un estudiante, en español de Chile.
 Transcribe y ordena la información (corrige ortografía, sin agregar nada que no esté escrito; si algo no se entiende usa [ilegible]).
@@ -7530,7 +7531,7 @@ DOCUMENTO:
 CAMBIO PEDIDO: ${q}
 ${reglas}`, "Haciendo el cambio…", (tit, txt)=>{ DOCL.antes.push([d.tit, d.txt]); if(DOCL.antes.length > 15) DOCL.antes.shift(); d.tit = tit || d.tit; d.txt = txt; d.ped = (d.ped||[]).concat(q).slice(-8); d.t = Date.now(); guardarKit(); pintar(); toast("Cambio hecho ✓"); }); };
   const guardar = ()=>{ const d = DOCL.doc; if(!d || !$("#dlTxt")) return; d.tit = $("#dlTit").value.trim(); d.asig = $("#dlAsig").value; d.txt = $("#dlTxt").value; d.t = Date.now(); guardarKit(); };
-  const pintar = ()=>{ const d = DOCL.doc, G = lista().slice().sort((a,b)=> b.t - a.t).slice(0, 12);
+  const pintar = ()=>{ const d = DOCL.doc, G = lista().slice().sort((a,b)=> b.t - a.t);
     c.innerHTML = d ? `<div class="card"><h2>${esc(d.tit || "Documento")}</h2>${(d.ped||[]).length ? `<p class="dl-msg">${esc(d.ped[d.ped.length-1])}</p>` : ""}
         <label class="campo"><span>Título</span><input class="inp" id="dlTit" value="${esc(d.tit)}"></label>
         <label class="campo"><span>Texto (puedes corregirlo aquí)</span><textarea class="inp" id="dlTxt" style="min-height:320px; font-size:15.5px; line-height:1.5">${esc(d.txt)}</textarea></label>
@@ -7543,7 +7544,7 @@ ${reglas}`, "Haciendo el cambio…", (tit, txt)=>{ DOCL.antes.push([d.tit, d.txt
       <button class="btn sec full" id="dlNuevo">${ico("plus")} Otro documento</button>`
     : `<div class="card"><h2>¿Qué documento necesitas?</h2><textarea class="inp" id="dlPed" rows="4" placeholder="Ej: carta al director para pedir balones y conos, explicando que los actuales están gastados">${esc(DOCL.pedido)}</textarea>
         <p class="nota" style="margin:8px 0">Cuenta para quién es y qué debe decir. No escribas nombres ni datos personales de estudiantes: agrégalos al final, en el texto.</p><button class="btn pri full" id="dlCrear">${ico("sparkles")} Escribir documento</button></div>
-      ${G.length ? `<div class="card"><h2>Documentos guardados</h2>${G.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${new Date(x.t).getDate()}</b>${MESES[new Date(x.t).getMonth()].slice(0,3)}</div><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit || "Sin título")}</b><br><small>${esc(x.txt.slice(0,70))}…</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`).join("")}</div>` : ""}`;
+      ${trabajos("Documentos guardados", G.map(x=> ({at:`data-ab="${x.id}"`, tit:x.tit, t:x.t, sub:x.txt.replace(/[#*|]/g, "").trim().slice(0, 60) + "…", x:[[`data-b="${x.id}"`, "trash-2", "Borrar"]]})))}`;
     if(d){ ["#dlTit","#dlTxt"].forEach(q=> $(q).addEventListener("input", guardar)); $("#dlAsig").onchange = guardar;
       $("#dlWord").onclick = ()=>{ guardar(); documentoWord(d.tit, d.asig, d.txt); }; $("#dlPdf").onclick = ()=>{ guardar(); documentoPDF(d.tit, d.asig, d.txt); }; $("#dlCop").onclick = async ()=> toast(await copiar($("#dlTxt").value.replace(/\*\*/g, "").replace(/^# /gm, "")) ? "Texto copiado ✓" : "No se pudo copiar");
       $("#dlDes").onclick = ()=>{ const a = DOCL.antes.pop(); if(!a) return; [d.tit, d.txt] = a; d.t = Date.now(); guardarKit(); pintar(); toast("Quedó como estaba antes"); };
@@ -7570,7 +7571,7 @@ HERR.transcribir = (c)=>{
         <p class="nota" style="margin:0 0 8px"># al inicio = título · - al inicio = viñeta · celdas separadas con | = tabla</p>
         <div class="fila2"><button class="btn pri" id="tfWord">📄 Word</button><button class="btn pri" id="tfPdf">🖨️ PDF</button></div>
         <div class="fila2" style="margin-top:8px"><button class="btn sec" id="tfCop">📋 Copiar</button><button class="btn sec" id="tfNuevo">Nuevo</button></div></div>` : ""}
-      ${guardadas.length ? `<div class="card"><h2>Documentos guardados</h2>${guardadas.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${new Date(x.t).getDate()}</b>${MESES[new Date(x.t).getMonth()].slice(0,3)}</div><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit || "Sin título")}</b><br><small>${esc(x.txt.slice(0,70))}…</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>`).join("")}</div>` : ""}`;
+      ${trabajos("Documentos guardados", guardadas.map(x=> ({at:`data-ab="${x.id}"`, tit:x.tit, t:x.t, sub:x.txt.replace(/[#*|]/g, "").trim().slice(0, 60) + "…", x:[[`data-b="${x.id}"`, "trash-2", "Borrar"]]})))}`;
     const agregar = (fs)=>{ Array.from(fs).forEach(f=> fotos.push({file:f, url:URL.createObjectURL(f)})); pintar(); };
     $("#tfModo").onchange = e=> LS.set("tfModo", e.target.value);
     $("#tfCam").onclick = ()=> $("#tfInCam").click(); $("#tfGal").onclick = ()=> $("#tfInGal").click();
@@ -7710,7 +7711,7 @@ HERR.accidente = (c)=>{
       <label class="campo"><span>Aviso al apoderado</span><input class="inp" id="acAv" value="${esc(e.av||"")}" placeholder="Ej: 10:40, llamada a la madre"></label></div>
       <button class="btn sec full" id="acIA">✨ Redactar relato formal</button>
       <div class="fila2" style="margin-top:10px"><button class="btn sec" id="acLimpiar">${edit && edit.id ? "Cancelar" : "Limpiar"}</button><button class="btn pri" id="acG">Guardar</button></div></div>
-      <div class="card"><h2>Accidentes de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>`<div class="cal-fila"><div class="cal-f"><b>${diaSem(x.fecha)}</b>${fISO(x.fecha).slice(0,5)}</div><div class="cal-t" data-ed="${x.id}"><b>${esc(x.al)}</b> · ${esc(x.lugar)}<br><small>${esc((x.les||x.desc||"").slice(0,60))}</small></div><button class="btn-ico" data-wa="${x.id}" aria-label="Aviso">💬</button><button class="btn-ico" data-pdf="${x.id}" aria-label="PDF">🖨️</button></div>`).join("") : `<p class="nota">Sin accidentes registrados.</p>`}</div>`;
+      ${trabajos(`Accidentes de ${nombreCurso(K.curso)}`, mias.map(x=> ({at:`data-ed="${x.id}"`, tit:x.al, f:x.fecha, sub:[x.lugar, (x.les||x.desc||"").slice(0, 60)].filter(Boolean).join(" · "), x:[[`data-wa="${x.id}"`, "message-square", "Aviso"], [`data-pdf="${x.id}"`, "printer", "PDF"]]})), "Sin accidentes registrados.")}`;
     activarCursos(()=>{ edit = null; pintar(); });
     const leer = ()=>({id:(edit && edit.id)||"", curso:K.curso, al:v_("acAl"), fecha:v_("acF"), hora:v_("acH"), lugar:v_("acL"), act:v_("acAct"), desc:v_("acDesc"), les:v_("acLes"), at:v_("acAt"), tes:v_("acTes"), der:v_("acDer"), av:v_("acAv")});
     $("#acEj").onchange = ev=>{ const x = EJ_ACC[ev.target.value]; if(!x) return; if($("#acDesc").value.trim() && !EJ_ACC.some(y=> y.desc === $("#acDesc").value.trim()) && !confirm("Se reemplazará lo que escribiste. ¿Continuar?")){ ev.target.value = ""; return; }
@@ -7761,8 +7762,7 @@ HERR.autorizaciones = (c)=>{
       <label class="campo"><span>Deben traer (opcional)</span><input class="inp" id="auM" placeholder="Ej: buzo, agua y colación"></label>
       <label class="campo"><span>Devolver la colilla hasta</span><input class="inp" type="date" id="auD" value="${sumarDias(hoyISO(), 4)}"></label>
       <button class="btn pri full" id="auCrear">Crear autorización</button></div>
-      <div class="card"><h2>Autorizaciones de ${esc(nombreCurso(K.curso))}</h2>${mias.length ? mias.map(x=>{ const tot = nomina(x.curso).length, dev = Object.values(x.est||{}).filter(Boolean).length;
-        return `<button class="herr" data-a="${x.id}"><span class="mos" style="--c:#7a4fc0;--ct:#ece6f8">${ico("file-pen-line")}</span><span>${esc(x.act)}<br><small style="background:none;padding:0;color:var(--soft)">${fISO(x.fecha)} · ${dev}/${tot} devueltas</small></span>${ico("chevron-right","flecha")}</button>`; }).join("") : `<p class="nota">Aún no hay autorizaciones.</p>`}</div>`;
+      ${trabajos(`Autorizaciones de ${nombreCurso(K.curso)}`, mias.map(x=> ({at:`data-a="${x.id}"`, tit:x.act, f:x.fecha, sub:`${Object.values(x.est||{}).filter(Boolean).length} de ${nomina(x.curso).length} devueltas`})), "Aún no hay autorizaciones.")}`;
     activarCursos(pintar);
     c.querySelectorAll("[data-a]").forEach(b=> b.onclick = ()=>{ abierta = b.dataset.a; pintar(); });
     $("#auEj").onchange = e=>{ const x = EJ_AUT[e.target.value]; if(!x) return; [["auA","act"],["auL","lugar"],["auS","s"],["auR","r"],["auT","tras"],["auM","mat"]].forEach(([id, k])=> $("#" + id).value = x[k]); toast("Revisa la fecha y el lugar"); };
@@ -7882,7 +7882,7 @@ HERR.bitacora = (c)=>{
       <button class="btn pri full" id="biG" style="margin-top:10px">Guardar en la bitácora</button>
       <p class="nota" style="margin-bottom:0">Las fotos quedan guardadas en este equipo; el texto se respalda en tu cuenta.</p></div>
       <div class="card"><div class="fila-eq"><span>Mes</span><select class="inp" id="biMes" aria-label="Mes">${meses.map(m=>`<option value="${m}" ${m===mes?"selected":""}>${MESES[+m.slice(5)-1]} ${m.slice(0,4)}</option>`).join("")}</select></div>
-      ${lista.length ? lista.map(x=>`<div class="bi-ent"><div class="bi-cab"><div><b>${diaSem(x.fecha)} ${fISO(x.fecha).slice(0,5)}</b> · ${esc(x.obj)}${x.oa ? ` <small>(${esc(x.oa)})</small>` : ""}</div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>${x.nota ? `<p class="nota" style="margin:2px 0 6px">${esc(x.nota)}</p>` : ""}<div class="tf-fotos bi-fotos" data-fotos="${(x.fotos||[]).join(",")}"></div></div>`).join("") : `<p class="nota">Sin clases registradas este mes en ${esc(nombreCurso(K.curso))}.</p>`}</div>
+      ${lista.length ? `<div class="trab" data-tt="Bitácora"><div class="tb-l uno">` + lista.map(x=>`<div class="bi-ent"><div class="bi-cab"><div><b>${diaSem(x.fecha)} ${fISO(x.fecha).slice(0,5)}</b> · ${esc(x.obj)}${x.oa ? ` <small>(${esc(x.oa)})</small>` : ""}</div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">✕</button></div>${x.nota ? `<p class="nota" style="margin:2px 0 6px">${esc(x.nota)}</p>` : ""}<div class="tf-fotos bi-fotos" data-fotos="${(x.fotos||[]).join(",")}"></div></div>`).join("") + "</div></div>" : `<p class="nota">Sin clases registradas este mes en ${esc(nombreCurso(K.curso))}.</p>`}</div>
       ${lista.length ? `<button class="btn pri full" id="biPdf">🖨️ Bitácora del mes en PDF</button>` : ""}`;
     activarCursos(pintar);
     [["biF","fecha"],["biOA","oa"],["biObj","obj"],["biN","nota"]].forEach(([id,k])=> $("#" + id).addEventListener("input", e=>{ bo[k] = e.target.value; }));
@@ -8899,7 +8899,7 @@ HERR.rubrica = (c)=>{
       ${T.cant.length > 1 ? `<label class="campo"><span>${T.desc ? "Cantidad de criterios" : "Cantidad de ítems"}</span><select class="inp" id="ruN">${T.cant.map(x=>`<option ${x===B.n?"selected":""}>${x}</option>`).join("")}</select></label>` : ""}
       <button class="btn pri full" id="ruIr" style="background:${T.c}">✨ Crear ${T.nom.toLowerCase()}</button></div>
       <div id="ruEd"></div>
-      ${mias.length ? `<div class="card"><h2>Mis instrumentos</h2>${mias.map(x=>`<div class="cal-fila ins-fila" style="--c:${tipoIns(x).c}; --ct:${tipoIns(x).t}"><div class="cal-t" data-ab="${x.id}"><b>${esc(x.tit)}</b><br><small><em class="tipo-pl">${tipoIns(x).nom}</em> ${esc(x.curso)} · ${esc(x.oa || x.asig)} · ${x.crit.length} ${tipoIns(x).desc ? "criterios" : "ítems"}</small></div><button class="btn-ico" data-b="${x.id}" aria-label="Borrar">${ico("trash-2")}</button></div>`).join("")}</div>` : ""}`;
+      ${trabajos("Mis instrumentos", mias.map(x=> ({at:`data-ab="${x.id}"`, tit:x.tit, cur:x.curso, pill:tipoIns(x).nom, c:tipoIns(x).c, ct:tipoIns(x).t, t:x.t, sub:`${x.curso} · ${x.oa || x.asig} · ${x.crit.length} ${tipoIns(x).desc ? "criterios" : "ítems"}`, x:[[`data-b="${x.id}"`, "trash-2", "Borrar"]]})))}`;
     c.querySelectorAll("[data-tipo]").forEach(b=> b.onclick = ()=>{ B.tipo = b.dataset.tipo; B.n = TIPOS_INS[B.tipo].def; guardarB(); pintar(); });
     $("#ruA").onchange = e=>{ B.asig = e.target.value; B.oas = []; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
     $("#ruC").onchange = e=>{ B.curso = e.target.value; B.oas = []; B.ind.clear(); B.act.clear(); guardarB(); pintar(); };
@@ -9881,7 +9881,7 @@ HERR.reflexion = (c)=>{
       <div class="fila2"><button class="btn sec" id="rfLimpiar" type="button">${edit && edit.id ? "Cancelar" : "Limpiar"}</button><button class="btn pri" id="rfG" type="button">Guardar</button></div></div>
       ${todas.length ? `<div class="card"><h2>Mis reflexiones (${todas.length})</h2>
         <div class="rf-dom">${MBE.map(([l, n], k)=>`<button type="button" data-dom="${l}" class="${filtro===l?"on":""}"><b>${l}</b><i><i style="width:${porDom[k]*100/max}%"></i></i><small>${porDom[k]}</small></button>`).join("")}</div>
-        ${L.map(r=>`<div class="cal-fila"><div class="cal-f"><b>${diaSem(r.fecha)}</b>${fISO(r.fecha).slice(0,5)}</div><div class="cal-t" data-ed="${r.id}"><b>${esc(nombreCurso(r.curso))}${r.clase ? " · " + esc(r.clase) : ""}</b><br><small>${esc((r.est||[]).map(s=> "Estándar " + s.split(".")[0] + " (" + dominioDe(s) + ")").join(" · ") || "Sin estándar")}</small></div><button class="btn-ico" data-b="${r.id}" aria-label="Borrar">✕</button></div>`).join("")}
+        ${trabajos("", L.map(r=> ({at:`data-ed="${r.id}"`, tit:r.clase || "Reflexión de clase", cur:r.curso, f:r.fecha, sub:(r.est||[]).map(z=> "Estándar " + z.split(".")[0]).join(", ") || "Sin estándar", x:[[`data-b="${r.id}"`, "trash-2", "Borrar"]]})), "", "Mis reflexiones")}
         <button class="btn pri full" id="rfPdf" type="button" style="margin-top:10px">🖨️ Registro de reflexiones (PDF)</button></div>` : ""}`;
     c.querySelectorAll(".chips.sel").forEach(ch=> ch.onclick = ev=>{ const b = ev.target.closest("button"); if(b) b.classList.toggle("on"); });
     const leer = ()=>({id:(edit && edit.id) || "", fecha:$("#rfF").value || hoyISO(), curso:$("#rfC").value, asig:e.asig || ASIG_PROF(), clase:$("#rfCl").value.trim(), est: MBE.flatMap(([l])=> chipsSel("rfE" + l)),
@@ -9980,36 +9980,37 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.6.0"></script>
-<script src="clases.js?v=4.6.0"></script>
-<script src="escenas.js?v=4.6.0"></script>
-<script src="pauta.js?v=4.6.0"></script>
-<script src="fotos.js?v=4.6.0"></script>
-<script src="lecturas.js?v=4.6.0"></script>
-<script src="actos.js?v=4.6.0"></script>
-<script src="aula.js?v=4.6.0"></script>
-<script src="ejemplos.js?v=4.6.0"></script>
-<script src="mantener.js?v=4.6.0"></script>
-<script src="accesible.js?v=4.6.0"></script>
-<script src="arreglos.js?v=4.6.0"></script>
-<script src="comprobar.js?v=4.6.0"></script>
-<script src="diagnostico.js?v=4.6.0"></script>
-<script src="analisis.js?v=4.6.0"></script>
-<script src="guiafoto.js?v=4.6.0"></script>
-<script src="redaccion.js?v=4.6.0"></script>
-<script src="criterios.js?v=4.6.0"></script>
-<script src="sinimagen.js?v=4.6.0"></script>
-<script src="simcecn.js?v=4.6.0"></script>
-<script src="banco.js?v=4.6.0"></script>
-<script src="variedad.js?v=4.6.0"></script>
-<script src="letra.js?v=4.6.0"></script>
-<script src="color.js?v=4.6.0"></script>
-<script src="anual.js?v=4.6.0"></script>
-<script src="tarjetas.js?v=4.6.0"></script>
-<script src="registro.js?v=4.6.0"></script>
-<script src="formativa.js?v=4.6.0"></script>
-<script src="ayuda.js?v=4.6.0"></script>
-<script src="orden.js?v=4.6.0"></script>
-<script src="informe.js?v=4.6.0"></script>
+<script src="laminas.js?v=4.7.0"></script>
+<script src="clases.js?v=4.7.0"></script>
+<script src="escenas.js?v=4.7.0"></script>
+<script src="pauta.js?v=4.7.0"></script>
+<script src="fotos.js?v=4.7.0"></script>
+<script src="lecturas.js?v=4.7.0"></script>
+<script src="actos.js?v=4.7.0"></script>
+<script src="aula.js?v=4.7.0"></script>
+<script src="ejemplos.js?v=4.7.0"></script>
+<script src="mantener.js?v=4.7.0"></script>
+<script src="accesible.js?v=4.7.0"></script>
+<script src="arreglos.js?v=4.7.0"></script>
+<script src="comprobar.js?v=4.7.0"></script>
+<script src="diagnostico.js?v=4.7.0"></script>
+<script src="analisis.js?v=4.7.0"></script>
+<script src="guiafoto.js?v=4.7.0"></script>
+<script src="redaccion.js?v=4.7.0"></script>
+<script src="criterios.js?v=4.7.0"></script>
+<script src="sinimagen.js?v=4.7.0"></script>
+<script src="simcecn.js?v=4.7.0"></script>
+<script src="banco.js?v=4.7.0"></script>
+<script src="variedad.js?v=4.7.0"></script>
+<script src="letra.js?v=4.7.0"></script>
+<script src="color.js?v=4.7.0"></script>
+<script src="anual.js?v=4.7.0"></script>
+<script src="tarjetas.js?v=4.7.0"></script>
+<script src="registro.js?v=4.7.0"></script>
+<script src="formativa.js?v=4.7.0"></script>
+<script src="ayuda.js?v=4.7.0"></script>
+<script src="orden.js?v=4.7.0"></script>
+<script src="trabajos.js?v=4.7.0"></script>
+<script src="informe.js?v=4.7.0"></script>
 </body>
 </html>
