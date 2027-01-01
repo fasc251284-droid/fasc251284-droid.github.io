@@ -1188,7 +1188,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.9.0">
+<link rel="stylesheet" href="tema.css?v=4.10.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1586,18 +1586,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.9.0"></script>
-<script src="omr.js?v=4.9.0"></script>
-<script src="simcemat.js?v=4.9.0"></script>
-<script src="modelos.js?v=4.9.0"></script>
-<script src="modelos2.js?v=4.9.0"></script>
-<script src="modelos3.js?v=4.9.0"></script>
-<script src="real.js?v=4.9.0"></script>
-<script src="imagenes.js?v=4.9.0"></script>
-<script src="precisas.js?v=4.9.0"></script>
+<script src="caligrafia.js?v=4.10.0"></script>
+<script src="omr.js?v=4.10.0"></script>
+<script src="simcemat.js?v=4.10.0"></script>
+<script src="modelos.js?v=4.10.0"></script>
+<script src="modelos2.js?v=4.10.0"></script>
+<script src="modelos3.js?v=4.10.0"></script>
+<script src="real.js?v=4.10.0"></script>
+<script src="imagenes.js?v=4.10.0"></script>
+<script src="precisas.js?v=4.10.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.9.0";
+const VERSION_APP = "4.10.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4558,7 +4558,7 @@ async function sincronizar(){
 /* ---------- Guardado en la nube sin pisar lo de otro equipo ----------
    Cada cosa que cambia lleva la hora del cambio (_m, o K.kit.mt para décimas, planos y listas). Antes de subir se mira si otro
    equipo guardó algo; si es así, primero se junta y después se sube. La subida solo se acepta si nadie guardó entremedio. */
-const LISTAS_KIT = ["pendientes","instrucciones","reuniones","anuales","tarjetas","laminas","unidades","visuales","leccHist","indTrab","min60","zonas60","cont60","planmes","oaPropios","corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","formativas","bancoPreg","actividades","cobertura","abordados","apoyos","episodios","acompana","reflexiones"];
+const LISTAS_KIT = ["pendientes","instrucciones","reuniones","anuales","tarjetas","laminas","unidades","visuales","leccHist","indTrab","min60","zonas60","cont60","planmes","oaPropios","corrector","calendario","entrevistas","transcripciones","accidentes","autorizaciones","salud","inventario","prestamos","bitacora","indPropios","guiasProg","rubricas","formativas","bancoPreg","actividades","cobertura","cobColegio","abordados","apoyos","episodios","acompana","reflexiones"];
 const MAPAS_KIT = ["pasillo","planos","rostersLocal","promoMan"];
 let huellaKit = null;
 function partesKit(){ // todo lo que puede cambiar, con su clave
@@ -8085,7 +8085,7 @@ function pintarCobertura(c){
             ${bajos.length ? `<button class="btn sec full" data-ref="1" style="margin:0 0 10px">✨ Guía de refuerzo con ${bajos.length === 1 ? "el indicador" : `los ${bajos.length} indicadores`} bajo 60%</button>` : ""}<div class="cob-ih">Lo que hiciste</div>`; })()}${(()=>{ const A = avanceInd(B.asig, nivel, o), si = A.filter(x=> x.fs.length), no = A.filter(x=> !x.fs.length); if(!si.length) return ""; return `<div class="cob-ih">Indicadores trabajados en clase: ${si.length} de ${A.length}</div><ul class="cob-av">${si.map(x=>`<li class="si">${esc(cortoInd(x.t))} <small>${x.fs.map(f=> f.slice(8) + "-" + f.slice(5, 7)).join(", ")}</small></li>`).join("")}</ul>${no.length ? `<details class="cob-no"><summary>Ver ${no.length === 1 ? "el que falta" : `los ${no.length} que faltan`}</summary><ul class="cob-av">${no.map(x=>`<li>${esc(cortoInd(x.t))}</li>`).join("")}</ul></details>` : ""}`; })()}${e.length ? `<ul class="cob-lista">${e.sort((a,b)=> (b.f||0) - (a.f||0)).map(x=>`<li ${x.id ? `data-fi="${x.id}"` : ""}>${ico(ICO_EV[x.k])}<span>${esc(x.t)}${x.logro != null ? ` · logro ${x.logro}%` : ""}</span>${x.f ? `<small>${new Date(x.f).toLocaleDateString("es-CL",{day:"2-digit",month:"2-digit"})}</small>` : "<small></small>"}${x.del ? `<button type="button" class="cob-del" data-evb="${esc(x.del.join("|"))}" aria-label="Borrar ${esc(x.t)}">${ico("trash-2")}</button>` : "<i></i>"}</li>`).join("")}</ul>${e.filter(x=> x.del).length > 1 ? `<button type="button" class="btn peligro full" data-evt style="margin:0 0 10px">${ico("trash-2")} Borrar todo este material (${e.filter(x=> x.del).length})</button>` : ""}` : `<p class="nota" style="margin:0 0 8px">Aún no tienes material ni registros para este OA.</p>`}
           <div class="cob-acc"><button data-ac="ficha">${ico("file-text")} Guía o ficha</button><button data-ac="prueba">${ico("clipboard-check")} Prueba</button><button data-ac="instrumento">${ico("grid-3x3")} Instrumento</button><button data-ac="actividad">${ico("lightbulb")} Actividades</button></div>
           <div class="cob-man">${man ? `${man.manual === "trab" ? `<button data-man="eval">✓ Lo evalué</button>` : ""}<button data-man="">Quitar mi marca</button>` : `<button data-man="trab">✓ Lo trabajé</button><button data-man="eval">✓ Lo evalué</button>`}</div></div>` : ""}</div>`; };
-    c.innerHTML = segCurriculo("cob") + `<div class="cursos" id="cbC">${CURSOS.slice(0,8).map(x=>`<button data-cc="${x}" class="${x===B.curso?"on":""}">${x.split(" ")[0]}</button>`).join("")}</div><div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="cbA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+    c.innerHTML = segCurriculo("cob") + segCob(0) + `<div class="cursos" id="cbC">${CURSOS.slice(0,8).map(x=>`<button data-cc="${x}" class="${x===B.curso?"on":""}">${x.split(" ")[0]}</button>`).join("")}</div><div class="card"><label class="campo"><span>Asignatura</span><select class="inp" id="cbA">${ASIGNATURAS.map(a=>`<option ${a===B.asig?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       ${oas.length ? `<div class="cob-res"><div class="anillo" style="--v:${pct}"><b>${pct}%</b><small>cubierto</small></div><div class="cob-num">
         <div style="--c:${EST_COB.eval.c}"><b>${cuenta.eval}</b>${cuenta.eval === 1 ? "evaluado" : "evaluados"}</div><div style="--c:${EST_COB.trab.c}"><b>${cuenta.trab}</b>${cuenta.trab === 1 ? "solo trabajado" : "solo trabajados"}</div><div style="--c:${EST_COB.pend.c}"><b>${cuenta.pend}</b>${cuenta.pend === 1 ? "pendiente" : "pendientes"}</div>
         ${logroP != null ? `<div style="--c:${logroP < 60 ? "#c2410c" : "#1e8a5f"}"><b>${logroP}%</b>logro promedio</div>` : ""}</div></div>
@@ -8097,7 +8097,7 @@ function pintarCobertura(c){
         ${modoV ? `<div class="cob-barra ${varios.size ? "on" : ""}"><b>${varios.size} OA elegido${varios.size===1?"":"s"}${varios.size ? ": " + oas.filter(o=> varios.has(o.c)).map(o=> o.c.replace("OA ","")).join(", ") : ""}</b><div><button data-vac="ficha">${ico("file-text")} Guía</button><button data-vac="prueba">${ico("clipboard-check")} Prueba</button><button data-vac="instrumento">${ico("grid-3x3")} Instrumento</button><button data-vac="actividad">${ico("lightbulb")} Actividad</button></div></div>` : ""}
         <p class="nota" style="text-align:center">Se cuenta lo que creaste en la app para ese OA: fichas, pruebas, preguntas, instrumentos, actividades, pruebas corregidas${B.asig === "Educación Física y Salud" ? " y clases de la bitácora" : ""}. Lo que hiciste fuera de la app lo marcas a mano.</p>`
         : `<div class="card">${sinProgHTML(B.asig, B.curso) || `<p class="nota" style="margin:0">No hay OA cargados para ${esc(B.asig)} en ${esc(B.curso)}.</p>`}</div>`}`;
-    activarSegCurriculo();
+    activarSegCurriculo(); activarSegCob();
     const g = ()=> LS.set("cobB", B);
     $("#cbA").onchange = e=>{ B.asig = e.target.value; g(); pintar(); };
     $$("[data-cc]").forEach(b=> b.onclick = ()=>{ B.curso = b.dataset.cc; g(); pintar(); });
@@ -8372,7 +8372,7 @@ const runsNeg = (t)=> String(t||"").split(/(\*\*[^*]+\*\*)/).filter(Boolean).map
 function pintarGuias(){
   const c = $("#guiasBody"); if(!c) return;
   if(G.abierta) return abrirGuia(G.abierta, true);
-  if(LS.get("curVista", "cob") === "cob") return pintarCobertura(c);
+  if(LS.get("curVista", "cob") === "cob") return LS.get("cobVista", "") === "col" ? pintarColegio(c) : pintarCobertura(c);
   if(LS.get("curVista") === "res") return pintarResultados(c);
   c.innerHTML = segCurriculo("guias") + `<div class="g-hero"><h1>Guías para profes</h1><p>Lee lo esencial, pruébalo con un curso y anota cómo te fue. Cada guía te lleva a las herramientas de la app que sirven para aplicarla.</p></div><div id="gLista"><p class="nota">Cargando…</p></div>`;
   activarSegCurriculo();
@@ -10004,39 +10004,40 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.9.0"></script>
-<script src="clases.js?v=4.9.0"></script>
-<script src="escenas.js?v=4.9.0"></script>
-<script src="pauta.js?v=4.9.0"></script>
-<script src="fotos.js?v=4.9.0"></script>
-<script src="lecturas.js?v=4.9.0"></script>
-<script src="actos.js?v=4.9.0"></script>
-<script src="aula.js?v=4.9.0"></script>
-<script src="ejemplos.js?v=4.9.0"></script>
-<script src="mantener.js?v=4.9.0"></script>
-<script src="accesible.js?v=4.9.0"></script>
-<script src="arreglos.js?v=4.9.0"></script>
-<script src="comprobar.js?v=4.9.0"></script>
-<script src="diagnostico.js?v=4.9.0"></script>
-<script src="analisis.js?v=4.9.0"></script>
-<script src="guiafoto.js?v=4.9.0"></script>
-<script src="redaccion.js?v=4.9.0"></script>
-<script src="criterios.js?v=4.9.0"></script>
-<script src="sinimagen.js?v=4.9.0"></script>
-<script src="simcecn.js?v=4.9.0"></script>
-<script src="banco.js?v=4.9.0"></script>
-<script src="variedad.js?v=4.9.0"></script>
-<script src="letra.js?v=4.9.0"></script>
-<script src="color.js?v=4.9.0"></script>
-<script src="anual.js?v=4.9.0"></script>
-<script src="tarjetas.js?v=4.9.0"></script>
-<script src="registro.js?v=4.9.0"></script>
-<script src="manana.js?v=4.9.0"></script>
-<script src="semana.js?v=4.9.0"></script>
-<script src="formativa.js?v=4.9.0"></script>
-<script src="ayuda.js?v=4.9.0"></script>
-<script src="orden.js?v=4.9.0"></script>
-<script src="trabajos.js?v=4.9.0"></script>
-<script src="informe.js?v=4.9.0"></script>
+<script src="laminas.js?v=4.10.0"></script>
+<script src="clases.js?v=4.10.0"></script>
+<script src="escenas.js?v=4.10.0"></script>
+<script src="pauta.js?v=4.10.0"></script>
+<script src="fotos.js?v=4.10.0"></script>
+<script src="lecturas.js?v=4.10.0"></script>
+<script src="actos.js?v=4.10.0"></script>
+<script src="aula.js?v=4.10.0"></script>
+<script src="ejemplos.js?v=4.10.0"></script>
+<script src="mantener.js?v=4.10.0"></script>
+<script src="accesible.js?v=4.10.0"></script>
+<script src="arreglos.js?v=4.10.0"></script>
+<script src="comprobar.js?v=4.10.0"></script>
+<script src="diagnostico.js?v=4.10.0"></script>
+<script src="analisis.js?v=4.10.0"></script>
+<script src="guiafoto.js?v=4.10.0"></script>
+<script src="redaccion.js?v=4.10.0"></script>
+<script src="criterios.js?v=4.10.0"></script>
+<script src="sinimagen.js?v=4.10.0"></script>
+<script src="simcecn.js?v=4.10.0"></script>
+<script src="banco.js?v=4.10.0"></script>
+<script src="variedad.js?v=4.10.0"></script>
+<script src="letra.js?v=4.10.0"></script>
+<script src="color.js?v=4.10.0"></script>
+<script src="anual.js?v=4.10.0"></script>
+<script src="tarjetas.js?v=4.10.0"></script>
+<script src="registro.js?v=4.10.0"></script>
+<script src="manana.js?v=4.10.0"></script>
+<script src="semana.js?v=4.10.0"></script>
+<script src="cobertura.js?v=4.10.0"></script>
+<script src="formativa.js?v=4.10.0"></script>
+<script src="ayuda.js?v=4.10.0"></script>
+<script src="orden.js?v=4.10.0"></script>
+<script src="trabajos.js?v=4.10.0"></script>
+<script src="informe.js?v=4.10.0"></script>
 </body>
 </html>
