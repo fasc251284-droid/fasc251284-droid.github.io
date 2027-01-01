@@ -3,10 +3,10 @@
 const MIN_FOTO = 5; // PL_FOTO está en index.html
 const esGuiaF = (f)=> !!(f && f.cfg && f.cfg.hojaF && !esEval(f.cfg.plantilla));
 const puedeFoto = (f)=> !!f && PL_FOTO.includes(f.cfg.plantilla) && !f.filaDe;
-const conTE = (f, nv)=> esPruebaF(f, nv) || esGuiaF(f);
+const conTE = (f, nv)=> esPruebaF(f, nv) || esGuiaF(f) || esLC(f);
 const cerradas = (nv)=> nv.secciones.flatMap(s=> s.tipo === "seleccion" || s.tipo === "vf" ? s.items : []);
 const conInd = (nv)=> nv.secciones.flatMap(s=> NUMERADOS.includes(s.tipo) ? s.items : []);
-const textoGuiaF = (f, nv)=>{ const Q = preguntasNum(f, nv).filter(x=> x.tipo === "seleccion" || x.tipo === "vf"), T = [Q.some(x=> x.tipo === "seleccion") ? "con alternativas" : "", Q.some(x=> x.tipo === "vf") ? "de verdadero o falso" : ""].filter(Boolean).join(" y "), i = String(nv.instrucciones||"").trim();
+const textoGuiaF = (f, nv)=>{ if(esLC(f)) return "Lee el texto con calma. Marca cada respuesta en la Hoja de respuestas, que está al final, rellenando el círculo completo."; const Q = preguntasNum(f, nv).filter(x=> x.tipo === "seleccion" || x.tipo === "vf"), T = [Q.some(x=> x.tipo === "seleccion") ? "con alternativas" : "", Q.some(x=> x.tipo === "vf") ? "de verdadero o falso" : ""].filter(Boolean).join(" y "), i = String(nv.instrucciones||"").trim();
   return `${i ? i + (/[.!?]$/.test(i) ? " " : ". ") : ""}Las preguntas ${T} se marcan en la Hoja de respuestas, que está al final: busca el número de la pregunta y rellena el círculo completo. Lo demás se responde en esta guía.`; };
 
 /* Indicadores que puede medir la guía: los que declara; si no declara, los de sus OA */
@@ -38,12 +38,12 @@ const faltaF = (it)=> !it.ind || (!it.hab && !!ajustes.clave); // la habilidad l
 
 /* La indicación de cada parte dice dónde se marca. La original se guarda por si se quita la hoja de respuestas */
 const CONS_F = {seleccion:"Elige la alternativa correcta y márcala en la hoja de respuestas.", vf:"Decide si cada oración es verdadera (V) o falsa (F) y márcalo en la hoja de respuestas."};
-function consignasF(f){ const on = esGuiaF(f); f.data.niveles.forEach(nv=> nv.secciones.forEach(s=>{ if(!CONS_F[s.tipo]) return; const c = String(s.consigna||"");
+function consignasF(f){ const on = esGuiaF(f) && !esLC(f); f.data.niveles.forEach(nv=> nv.secciones.forEach(s=>{ if(!CONS_F[s.tipo]) return; const c = String(s.consigna||"");
   if(on){ if(/hoja de respuestas/i.test(c)) return; s.cons0 = c; const e = c.search(/\bEjemplo\s*:/i); s.consigna = CONS_F[s.tipo] + (e >= 0 ? "\n" + c.slice(e) : ""); } else if(s.cons0 != null){ s.consigna = s.cons0; delete s.cons0; } })); }
 /* Activa o quita la hoja de respuestas en una guía ya creada */
 async function alternarHojaF(f){
   if(f.cfg.hojaF){ f.cfg.hojaF = false; consignasF(f); guardarFicha(); pintarHoja(); toast("La guía quedó sin hoja de respuestas"); return; }
-  const pocas = f.data.niveles.map((nv, ni)=> [ni, cerradas(nv).length]).filter(([, n])=> n < MIN_FOTO), sin = f.data.niveles.some(nv=> !cerradas(nv).length);
+  const pocas = f.data.niveles.map((nv, ni)=> [ni, cerradas(nv).length]).filter(([, n])=> n < (esLC(f) ? 3 : MIN_FOTO)), sin = f.data.niveles.some(nv=> !cerradas(nv).length);
   if(pocas.length){ const hay = pocas[0][1], msj = `La foto lee preguntas de alternativas y de verdadero o falso, y esta guía ${hay ? `solo tiene ${hay}` : "no tiene"}. ¿Agregar 6 preguntas de alternativas sobre lo mismo?${hay && !sin ? " Cancelar = usar solo las que hay." : ""}`;
     if(confirm(msj)){ if(!ajustes.clave){ pedirClave(); return; } if(!await agregarCerradas(f, pocas.map(x=> x[0]))) return; } else if(sin) return; }
   f.cfg.hojaF = true; consignasF(f); guardarFicha(); cargando(true, "Preparando la hoja de respuestas…", "Reviso qué indicador y habilidad mide cada pregunta");

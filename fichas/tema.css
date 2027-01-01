@@ -163,7 +163,7 @@ body:has(.nav button.on[data-v=mis]){--campo:#fff1d3; --suave:#ffe2ad; --secl:#f
 body:has(.nav button.on[data-v=herr]){--campo:#dff5ea; --suave:#c3ebd6; --secl:#eaf7f0}
 body:has(.nav button.on[data-v=guias]){--campo:#ffe8ef; --suave:#ffd3e1; --secl:#fdf0f4}
 body:has(.nav button.on[data-v=ajustes]){--campo:#ede7fe; --suave:#dbd0fb; --secl:#f3effd}
-#plantillas .pl[data-id=guia]{--pc:#1778b5} #plantillas .pl[data-id=ficha]{--pc:#4a5bc7} #plantillas .pl[data-id=lectura]{--pc:#8347b8} #plantillas .pl[data-id=organizador]{--pc:#16805a} #plantillas .pl[data-id=evaluacion]{--pc:#c2491d} #plantillas .pl[data-id=ensayo]{--pc:#9a6200} #plantillas .pl[data-id=diagnostica]{--pc:#0b7c86} #plantillas .pl[data-id=pendiente]{--pc:#bf3565} #plantillas .pl[data-id=registro]{--pc:#547a14} #plantillas .pl[data-id=sopa]{--pc:#b8276b} #plantillas .pl[data-id=ticket]{--pc:#9a6200} #plantillas .pl[data-id=repaso]{--pc:#c2491d} #plantillas .pl[data-id=tarea]{--pc:#8f5500} 
+#plantillas .pl[data-id=guia]{--pc:#1778b5} #plantillas .pl[data-id=manana]{--pc:#a8510a} #plantillas .pl[data-id=ficha]{--pc:#4a5bc7} #plantillas .pl[data-id=lectura]{--pc:#8347b8} #plantillas .pl[data-id=organizador]{--pc:#16805a} #plantillas .pl[data-id=evaluacion]{--pc:#c2491d} #plantillas .pl[data-id=ensayo]{--pc:#9a6200} #plantillas .pl[data-id=diagnostica]{--pc:#0b7c86} #plantillas .pl[data-id=pendiente]{--pc:#bf3565} #plantillas .pl[data-id=registro]{--pc:#547a14} #plantillas .pl[data-id=sopa]{--pc:#b8276b} #plantillas .pl[data-id=ticket]{--pc:#9a6200} #plantillas .pl[data-id=repaso]{--pc:#c2491d} #plantillas .pl[data-id=tarea]{--pc:#8f5500} 
 #plantillas .pl{background:color-mix(in srgb,var(--pc) 13%,#fff)!important}
 #plantillas .pl b{color:color-mix(in srgb,var(--pc) 72%,#0d1f2b)!important} #plantillas .pl small{color:#465866!important}
 #plantillas .pl .mos{width:38px!important; height:38px!important; flex:0 0 38px; border-radius:12px!important; background:var(--pc)!important; display:grid; place-items:center} #plantillas .pl .mos .ic{width:21px!important; height:21px!important; color:#fff!important}
@@ -624,3 +624,7 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 @media (min-width:700px){ .tb-l:not(.uno){grid-template-columns:repeat(4,minmax(0,1fr))} }
 .tb-a em{white-space:nowrap; overflow:hidden; text-overflow:clip} @media (max-width:430px){ .tb-a em{padding:2px 7px; font-size:12px; letter-spacing:-.1px} } @media (max-width:350px){ .tb-a em{font-size:11.5px; padding:2px 5px} .tb-a{padding:10px} }
 @media (max-width:350px){ .tb-a em{white-space:normal} .tb-x button{width:31px} .tb-i:has(.tb-x button + button) em{max-width:calc(100% - 54px)} }
+
+/* Lectura de la mañana: fila completa, para que las demás plantillas queden parejas */
+#plantillas .pl[data-id=manana]{grid-column:1 / -1; flex-direction:row!important; justify-content:flex-start!important; text-align:left!important; min-height:62px!important; padding:10px 14px!important} #plantillas .pl[data-id=manana] small{display:block!important} #lcZona[hidden]{display:none}
+.lc-dos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 22px; align-items:start}
