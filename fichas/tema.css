@@ -584,12 +584,15 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
 .mas-t{flex:1; min-width:0} .mas-t b{display:block; font-size:18px; color:var(--marino)} .mas-t small{display:block; margin-top:2px; font-size:14px; font-weight:600; line-height:1.4; color:var(--soft)}
 .mas-f{flex:none; width:22px; height:22px; color:var(--sec); transition:transform .15s} #cMas[open] .mas-f{transform:rotate(90deg)}
 .mas-cu{margin-top:14px; padding-top:16px; border-top:1px solid var(--line)} .mas-sec + .mas-sec{margin-top:18px; padding-top:18px; border-top:1px solid var(--line)}
-/* Herramientas: cinco grupos que se abren al tocarlos */
+/* Herramientas: cinco grupos; cada uno abre su propia página */
 .h-todas{display:flex; align-items:center; gap:8px; margin:18px 4px 10px; font-size:18px; color:var(--marino)} .h-todas small{font-size:14px; font-weight:700; color:var(--soft)}
-#momentos .mom{padding:0 14px; margin-bottom:10px} #momentos .cab-m{display:flex; align-items:center; gap:12px; width:100%; min-height:72px; margin:0; padding:10px 0; border:0; background:none; text-align:left; color:#132430; font:inherit; cursor:pointer}
-#momentos .cab-m .mos{width:42px; height:42px; border-radius:12px; box-shadow:none} #momentos .cab-t{flex:1; min-width:0} #momentos .cab-t b{display:block; font-size:17px; font-weight:800; color:var(--marino)} #momentos .cab-t small{display:block; margin-top:1px; font-size:13.5px; line-height:1.35; color:var(--soft)}
-#momentos .cab-m em{flex:none; min-width:28px; padding:3px 7px; border-radius:99px; background:var(--ct); color:#22333f; font-style:normal; font-weight:800; font-size:13.5px; text-align:center} #momentos .cab-m .flecha{flex:none; width:20px; height:20px; color:var(--c); transition:transform .15s} #momentos .abr .cab-m .flecha{transform:rotate(90deg)}
-#momentos .mom:not(.abr) .herr{display:none} #momentos .abr{padding-bottom:8px} #hEst{text-align:center}
+#momentos .cab-m{display:flex; align-items:center; gap:12px; width:100%; min-height:76px; margin:0 0 10px; padding:12px 14px; text-align:left; color:#132430; font:inherit; cursor:pointer}
+#momentos .mos{flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:var(--c); color:#fff; box-shadow:none} #momentos .mos .ic{width:23px; height:23px} .cab-t{flex:1; min-width:0} .cab-t b{display:block; font-size:17px; font-weight:800; color:var(--marino)} .cab-t small{display:block; margin-top:1px; font-size:13.5px; line-height:1.35; color:var(--soft)}
+#momentos em{flex:none; min-width:28px; padding:3px 7px; border-radius:99px; background:var(--ct); color:#22333f; font-style:normal; font-weight:800; font-size:13.5px; text-align:center} #momentos .flecha{flex:none; width:20px; height:20px; color:var(--c)}
+.gr-lista{display:grid; gap:10px} .gr-it.herr{display:flex; align-items:stretch; gap:0; min-height:74px; padding:0!important; border:0!important; border-radius:16px!important; background:#fff!important; box-shadow:var(--sombra)}
+.gr-ab{flex:1; min-width:0; display:flex; align-items:center; gap:13px; padding:12px 4px 12px 14px; border:0; background:none; text-align:left; color:#132430; font:inherit; cursor:pointer} .gr-ab .mos{flex:none!important; width:42px!important; height:42px!important; border-radius:12px!important; background:var(--c)!important; color:#fff!important} .gr-t{flex:1; min-width:0} .gr-t b{display:block; font-size:16.5px; font-weight:800; line-height:1.25; color:var(--marino)!important} .gr-t small{display:block!important; margin-top:3px; padding:0!important; border-radius:0!important; background:none!important; font-size:14px!important; font-weight:500!important; line-height:1.35; color:var(--soft)!important}
+.gr-it .h-star{flex:none; width:50px!important; height:auto!important; margin:0; border:0; background:none; font-size:21px!important; color:#7d93a1; cursor:pointer} .gr-it .h-star.on{color:#b07800}
+.rp-foto{margin:-4px 0 14px}
 /* Ajustes: menú y una sección a la vez */
 #v-ajustes [data-aj]:not(.aj-on), #v-ajustes.en-sec #ajMenu{display:none!important} #v-ajustes .aj-on>h2, #v-ajustes details.aj-on>summary{display:none!important}
 .aj-gt{margin:16px 6px 8px; font-size:15px; font-weight:800; color:var(--soft)} .aj-gt:first-child{margin-top:4px}
@@ -602,10 +605,11 @@ body{--azul:var(--sec); --azul-oscuro:var(--sec2); --azul-claro:var(--secl)}
   #cOpc .tipos{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 @media (min-width:900px){
-  #momentos{display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:10px!important} #momentos[style*="none"]{display:none!important} #momentos .mom{margin:0!important}
-  #momentos .abr{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px} #momentos .abr .cab-m{grid-column:1 / -1}
+  #momentos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px} #momentos .cab-m{margin:0!important; min-height:84px} #momentos .cab-m:last-child:nth-child(odd){grid-column:1 / -1}
+  .gr-lista{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px}
   #v-ajustes.on{display:block!important; columns:auto!important; max-width:1160px!important} #v-ajustes.en-sec.on{max-width:760px!important; margin-left:0} #v-ajustes .aj-on{width:100%}
   #ajMenu{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; align-items:start} #ajMenu .aj-gt{grid-row:1; margin-top:4px} #ajMenu .aj-gr{grid-row:2}
 }
 @media (min-width:1000px) and (max-width:1239px){ #plantillas .pl{flex-direction:column!important; align-items:center!important; justify-content:center; gap:7px!important; padding:12px 6px!important; text-align:center!important} #plantillas .pl small{display:none!important} #plantillas .pl b{font-size:14.5px} }
 @media (min-width:900px){ #v-ajustes .ver-app{margin-top:22px} }
+#grupoBody .fav-vacio{margin:16px 0 0; text-align:center}

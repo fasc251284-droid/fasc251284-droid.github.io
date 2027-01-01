@@ -1188,7 +1188,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.5.0">
+<link rel="stylesheet" href="tema.css?v=4.6.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1368,8 +1368,10 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
     <div id="miDia"></div>
     <div id="favH"></div>
     <div id="momentos"></div>
-    <p class="fav-vacio" id="hEst">Toca la ☆ de una herramienta para dejarla fija arriba.</p>
   </section>
+
+  <!-- UN GRUPO DE HERRAMIENTAS -->
+  <section class="vista" id="v-grupo"><div id="grupoBody"></div></section>
 
   <section class="vista" id="v-guias"><div id="guiasBody"></div></section>
 
@@ -1582,18 +1584,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.5.0"></script>
-<script src="omr.js?v=4.5.0"></script>
-<script src="simcemat.js?v=4.5.0"></script>
-<script src="modelos.js?v=4.5.0"></script>
-<script src="modelos2.js?v=4.5.0"></script>
-<script src="modelos3.js?v=4.5.0"></script>
-<script src="real.js?v=4.5.0"></script>
-<script src="imagenes.js?v=4.5.0"></script>
-<script src="precisas.js?v=4.5.0"></script>
+<script src="caligrafia.js?v=4.6.0"></script>
+<script src="omr.js?v=4.6.0"></script>
+<script src="simcemat.js?v=4.6.0"></script>
+<script src="modelos.js?v=4.6.0"></script>
+<script src="modelos2.js?v=4.6.0"></script>
+<script src="modelos3.js?v=4.6.0"></script>
+<script src="real.js?v=4.6.0"></script>
+<script src="imagenes.js?v=4.6.0"></script>
+<script src="precisas.js?v=4.6.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.5.0";
+const VERSION_APP = "4.6.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -4229,15 +4231,17 @@ function ir(v){
   if(v === "herr" && typeof pintarFavH === "function") try{ pintarFavH(); }catch(e){}
   $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.v === v));
   document.body.classList.toggle("en-ficha", v === "ficha");
-  const conVolver = v === "ficha" || v === "tool";
-  $$("#nav button").forEach(b=>{ if(v === "tool" && b.dataset.v === (herrDe === "unidad" || herrDe === "anual" ? "herr" : herrDe || (herrActual === "banco" ? "crear" : "herr"))) b.classList.add("on"); });
+  const conVolver = v === "ficha" || v === "tool" || v === "grupo";
+  $$("#nav button").forEach(b=>{ if(v === "grupo" && b.dataset.v === "herr") b.classList.add("on"); if(v === "tool" && b.dataset.v === (herrDe === "unidad" || herrDe === "anual" ? "herr" : herrDe || (herrActual === "banco" ? "crear" : "herr"))) b.classList.add("on"); });
   $("#btnVolver").style.display = conVolver ? "grid" : "none";
   $("#topEscudo").style.display = conVolver ? "none" : "block";
   if(v === "tool") cerrarProy && $("#proy").classList.contains("on") && cerrarProy();
-  if(v !== "ficha" && v !== "tool"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", herr:"Herramientas", guias:"Currículo", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {guias:"Cobertura y resultados", crear:"Guías listas para la clase", mis:fichas.length + " guardadas", herr:"Planifica, enseña y evalúa", ajustes:"Tus datos y tu clave"}[v]; }
+  if(v === "grupo") document.body.classList.remove("editando");
+  if(v !== "ficha" && v !== "tool" && v !== "grupo"){ document.body.classList.remove("editando"); $("#topTit").textContent = {crear:"Fichas JP2", mis:"Mis fichas", herr:"Herramientas", guias:"Currículo", ajustes:"Ajustes"}[v]; $("#topSub").textContent = {guias:"Cobertura y resultados", crear:"Guías listas para la clase", mis:fichas.length + " guardadas", herr:"Planifica, enseña y evalúa", ajustes:"Tus datos y tu clave"}[v]; }
   vistaActual = v;
-  if(v !== "tool") ajustaTit();
+  if(v !== "tool" && v !== "grupo") ajustaTit();
   if(v === "herr") pintarMomentos();
+  if(v === "grupo") pintarGrupo();
   if(v === "tool") pintarHerramienta();
   if(v === "ficha") pintarHoja();
   if(v === "mis") pintarLista();
@@ -4250,7 +4254,7 @@ $("#nav").addEventListener("click", e=>{ const b = e.target.closest("button"); i
 let vistaActual = "crear";
 /* El título siempre cabe en una línea junto al botón de ayuda */
 function ajustaTit(){ const t = $("#topTit"); if(!t) return; t.classList.remove("largo", "largo2"); const dos = ()=> t.getClientRects().length > 1 || t.offsetHeight > parseFloat(getComputedStyle(t).fontSize) * 1.75; if(dos()){ t.classList.add("largo"); if(dos()) t.classList.add("largo2"); } }
-$("#btnVolver").onclick = ()=>{ if(vistaActual === "ajustes"){ volverAj(); return; } if(vistaActual === "tool"){ if(herrDe === "unidad" || herrDe === "anual"){ const d_ = herrDe, X = d_ === "anual" ? ANU : UNI; X.ver = !!X.doc; const y_ = POS_V["t:" + d_] || 0; abrirHerramienta(d_); vuelveA(y_); return; } herrDe === "guias" ? volverCurriculo() : volverA(herrActual === "banco" ? "crear" : "herr"); return; } guardarFicha(); st.volverA === "guias" ? volverCurriculo() : volverA(st.volverA || "mis"); };
+$("#btnVolver").onclick = ()=>{ if(vistaActual === "ajustes"){ volverAj(); return; } if(vistaActual === "grupo"){ volverA("herr"); return; } if(vistaActual === "tool"){ if(herrDe === "unidad" || herrDe === "anual"){ const d_ = herrDe, X = d_ === "anual" ? ANU : UNI; X.ver = !!X.doc; const y_ = POS_V["t:" + d_] || 0; abrirHerramienta(d_); vuelveA(y_); return; } herrDe === "guias" ? volverCurriculo() : volverA(desdeGrupo ? "grupo" : herrActual === "banco" ? "crear" : "herr"); return; } guardarFicha(); st.volverA === "guias" ? volverCurriculo() : volverA(st.volverA || "mis"); };
 /* Regresa a Currículo con el mismo OA abierto y a la vista */
 let volverOA = "", herrDe = "";
 function volverCurriculo(){ volverOA ? ir("guias") : volverA("guias"); const oa = volverOA; if(oa) setTimeout(()=>{ const el = $(`.cob-oa[data-oa="${oa}"]`); if(el) el.scrollIntoView({block:"center"}); volverOA = ""; }, 450); }
@@ -4941,29 +4945,36 @@ const MOMENTOS = [
 ];
 /* Lo que se hace en Crear no se repite en la lista de Herramientas; el buscador igual lo encuentra y dice dónde está */
 const EN_CREAR = {et:"Crear", h:[["sopa","","Sopa de letras"],["banco","","Banco de preguntas"]]};
-/* Grupos de herramientas: parten cerrados y cada uno se abre hacia abajo; quedan como se dejaron al volver de una herramienta */
-const momAb = new Set();
+/* Herramientas: cada grupo abre su propia página, con todo lo que tiene dentro */
 function pintarMomentos(){
-  $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; const ab = momAb.has(m.n); return `<div class="mom ${ab ? "abr" : ""}" data-mom="${m.n}" style="--c:${c.c}; --ct:${c.ct}"><button type="button" class="cab-m" aria-expanded="${ab}"><span class="mos">${ico(c.i)}</span><span class="cab-t"><b>${esc(m.et)}</b><small>${esc(m.des)}</small></span><em>${m.h.length}</em>${ico("chevron-right","flecha")}</button>` +
-    m.h.map(([id, , nom, tag])=>`<button class="herr" data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(nom)}</span>${tag?`<small>${esc(tag)}</small>`:""}${`<span class="h-star" data-fav="${id}" role="button" aria-label="Agregar a favoritas">☆</span>`}${ico("chevron-right","flecha")}</button>`).join("") + `</div>`; }).join("");
+  $("#momentos").innerHTML = MOMENTOS.map((m, k)=>{ const c = COLOR_M[k]; return `<button type="button" class="mom cab-m" data-gr="${k}" style="--c:${c.c}; --ct:${c.ct}"><span class="mos">${ico(c.i)}</span><span class="cab-t"><b>${esc(m.et)}</b><small>${esc(m.des)}</small></span><em>${m.h.length}</em>${ico("chevron-right","flecha")}</button>`; }).join("");
   if(typeof pintarFavH === "function") pintarFavH();
 }
+let grupoH = 0, desdeGrupo = false;
+function abrirGrupo(k){ grupoH = k; ir("grupo"); }
+function pintarGrupo(){
+  const m = MOMENTOS[grupoH], c = COLOR_M[grupoH], f = herrFav();
+  $("#topTit").textContent = m.et; $("#topSub").textContent = nq(m.h.length, "herramienta", "herramientas"); ajustaTit();
+  $("#grupoBody").innerHTML = `<div class="gr-lista" style="--c:${c.c}; --ct:${c.ct}">${m.h.map(([id,, nom])=> `<div class="herr gr-it"><button type="button" class="gr-ab" data-h="${id}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span class="gr-t"><b>${esc(nom)}</b>${typeof AYUDA !== "undefined" && AYUDA[id] ? `<small>${esc(AYUDA[id].q)}</small>` : ""}</span></button><button type="button" class="h-star ${f.includes(id) ? "on" : ""}" data-fav="${id}" aria-label="${f.includes(id) ? "Quitar de favoritas" : "Agregar a favoritas"}">${f.includes(id) ? "★" : "☆"}</button></div>`).join("")}</div><p class="fav-vacio">Toca la ☆ de una herramienta para dejarla fija en «Tus herramientas».</p>`;
+}
+$("#grupoBody").addEventListener("click", e=>{ const s = e.target.closest("[data-fav]"); if(s){ alternarFavH(s.dataset.fav); const on = herrFav().includes(s.dataset.fav); s.textContent = on ? "★" : "☆"; s.classList.toggle("on", on); s.setAttribute("aria-label", on ? "Quitar de favoritas" : "Agregar a favoritas"); return; } const b = e.target.closest("[data-h]"); if(b) abrirHerramienta(b.dataset.h); });
 /* Buscador de herramientas */
 $("#hQ").addEventListener("input", e=>{
   const norm = (t)=> String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), q = norm(e.target.value.trim());
-  ["#miDia","#favH","#momentos","#hEst"].forEach(id=> $(id).style.display = q ? "none" : "");
+  ["#miDia","#favH","#momentos"].forEach(id=> $(id).style.display = q ? "none" : "");
   if(!q){ $("#hRes").innerHTML = ""; return; }
   const res = []; MOMENTOS.concat(EN_CREAR).forEach((m,k)=> m.h.forEach(([id,,nom])=>{ if(norm(nom + " " + (CLAVES_H[id]||"") + " " + m.et).includes(q)) res.push({id, nom, m, k}); }));
   $("#hRes").innerHTML = res.length ? `<div class="mom" style="--c:var(--azul); --ct:var(--azul-claro)">${res.map(r=>`<button class="herr" data-h="${r.id}" style="--c:${(COLOR_M[r.k]||COL_PL.guia).c}; --ct:${(COLOR_M[r.k]||COL_PL.guia).ct||COL_PL.guia.t}"><span class="mos">${ico(ICO_H[r.id]||"sparkles")}</span><span>${esc(r.nom)}<small class="h-grupo">${r.m === EN_CREAR ? "Está en Crear" : esc(r.m.et)}</small></span>${ico("chevron-right","flecha")}</button>`).join("")}</div>`
     : `<p class="nota" style="text-align:center">No hay herramientas con «${esc(e.target.value.trim())}».</p>`;
 });
 $("#hRes").addEventListener("click", e=>{ const b = e.target.closest(".herr"); if(b){ abrirHerramienta(b.dataset.h); } });
-$("#momentos").addEventListener("click", e=>{ const cb = e.target.closest(".cab-m"); if(cb){ const m = cb.closest(".mom"), on = m.classList.toggle("abr"); cb.setAttribute("aria-expanded", on); on ? momAb.add(m.dataset.mom) : momAb.delete(m.dataset.mom); return; } const st_ = e.target.closest("[data-fav]"); if(st_){ e.stopPropagation(); alternarFavH(st_.dataset.fav); return; } const b = e.target.closest(".herr"); if(b) abrirHerramienta(b.dataset.h); });
+$("#momentos").addEventListener("click", e=>{ const b = e.target.closest("[data-gr]"); if(b) abrirGrupo(+b.dataset.gr); });
 const NOMBRES_H = {midia:"Mi día"}; MOMENTOS.concat(EN_CREAR).forEach(m=>m.h.forEach(([id,,nom])=>NOMBRES_H[id]=nom));
 let herrActual = null, POS_L = 0;
 const ABRE_L = "#v-tool [data-ab],#v-tool [data-p],#v-tool [data-a],#v-tool .pm-fila,#v-guias [data-g]", CIERRA_L = "#coVolver,#auVolver,#pmVol,#pmVolver,#apVolver,#gVolver";
 document.addEventListener("click", e=>{ if(e.target.closest(ABRE_L)) POS_L = window.scrollY; const b = e.target.closest(CIERRA_L); if(b){ const y = POS_L; setTimeout(()=>{ if(!b.isConnected) vuelveA(y); }, 0); } }, true);
 function abrirHerramienta(id, de){
+  if(vistaActual !== "tool") desdeGrupo = vistaActual === "grupo"; // «volver» regresa a la página del grupo
   if(vistaActual === "tool") POS_V["t:" + herrActual] = window.scrollY;
   herrDe = de || "";
   if(id === "fichas"){ ir("crear"); return; }
@@ -8262,12 +8273,12 @@ function irConOA(dest, asig, curso, o, soloInds){
 }
 /* Crear una guía, ficha o prueba sin salir de donde estás: el curso, la asignatura y el OA ya vienen puestos */
 function crearRapido(o){
-  const prueba = o.dest === "prueba", R = {pl: prueba ? "evaluacion" : o.refuerzo ? "ficha" : "guia", cant:"normal", niv:"1", sim:"1", figs:st.figs || "si", nFig:st.nFig || 0}, V = $("#vRapida");
+  const prueba = o.dest === "prueba", R = {pl: prueba ? "evaluacion" : o.refuerzo ? "ficha" : "guia", cant:"normal", niv:"1", sim:"1", foto: o.refuerzo || (o.inds||[]).length || st.hojaF ? "1" : "0", figs:st.figs || "si", nFig:st.nFig || 0}, V = $("#vRapida");
   const inds = o.oas.flatMap(x=>(x.i||[]).map(t=>({c:x.c, t}))), sel = new Set(inds.filter(x=> (o.inds||[]).includes(x.t)).map(x=> x.t));
   const fila = (et, k, ops)=> `<div class="campo"><span>${et}</span><div class="seg" data-r="${k}">${ops.map(([v, t])=>`<button type="button" data-v="${v}" class="${R[k] === v ? "on" : ""}">${t}</button>`).join("")}</div></div>`;
   $("#rpTit").textContent = prueba ? "Nueva prueba" : o.refuerzo || sel.size ? "Material de refuerzo" : "Nueva guía o ficha";
   $("#rpCuerpo").innerHTML = `<p class="rp-oa"><b>${esc(o.curso)} · ${esc(abrevAsig(o.asig))}</b>${o.oas.map(x=>`<span><b>${esc(x.c)}</b> ${esc(x.t.length > 150 ? x.t.slice(0, 148) + "…" : x.t)}</span>`).join("")}</p>
-    ${prueba ? fila("Tipo de prueba", "sim", [["1","Estilo SIMCE"],["0","Preguntas variadas"]]) : fila("Qué quieres crear", "pl", [["guia","Guía de clase"],["ficha","Ficha de trabajo"]])}
+    ${prueba ? fila("Tipo de prueba", "sim", [["1","Estilo SIMCE"],["0","Preguntas variadas"]]) : fila("Qué quieres crear", "pl", [["guia","Guía de clase"],["ficha","Ficha de trabajo"]]) + fila("¿Cómo la vas a revisar?", "foto", [["1","Con foto, tipo SIMCE"],["0","Solo como guía"]]) + `<p class="nota rp-foto">Con foto lleva una hoja de respuestas al final: la fotografías y ves el logro por indicador, eje y habilidad. Sigue siendo una guía: la nota es opcional.</p>`}
     ${fila("Largo", "cant", [["pocas","Corta"],["normal","Normal"],["muchas","Larga"]])}
     ${prueba ? fila("¿Quieres imágenes en las preguntas?", "figs", [["si","Sí, con imágenes"],["no","Solo las necesarias"]]) + `<label class="campo" id="rpFigZ"><span>¿En cuántas preguntas?</span><select class="inp" id="rpFigN"></select></label>` : ""}
     ${fila("Niveles", "niv", [["1","Uno para todos"],["3","Tres niveles"]])}
@@ -8281,7 +8292,7 @@ function crearRapido(o){
   $("#rpIr").onclick = async ()=>{
     const oas = o.oas.map(x=>{ const mios = (x.i||[]).filter(t=> sel.has(t)); return Object.assign({c:x.c, e:x.e, t:x.t, total:(x.i||[]).length, propios:0, elegidos:!!mios.length, i: mios.length ? mios : (x.i||[]).slice(0, 10)}, x.dg ? {dg:true} : {}); });
     const cfg = {origen:"cero", plantilla:R.pl, tipos:[], asig:o.asig, curso:o.curso, tema:$("#rpTema").value.trim(), cant:R.cant, tiempo:"30 min", niveles: R.niv === "3" ? NIVELES.map(n=> n.id) : ["esperado"], pauta:true, oas, focoHab:o.foco || "", simce: prueba && R.sim === "1", figs: prueba ? R.figs : undefined, nFig: prueba && R.figs !== "no" && R.nFig || undefined,
-      proposito: R.pl === "ficha" ? (o.refuerzo || sel.size ? "repaso" : "clase") : "", verInd:true, objetivo:"", conTicket: !SIN_TICKET.includes(R.pl) && conTicketDe(R.pl)};
+      proposito: R.pl === "ficha" ? (o.refuerzo || sel.size ? "repaso" : "clase") : "", verInd:true, hojaF: !prueba && R.foto === "1" || undefined, objetivo:"", conTicket: !SIN_TICKET.includes(R.pl) && conTicketDe(R.pl)};
     V.classList.remove("on"); await crearFicha(cfg, o.volver);
   };
   V.classList.add("on"); V.querySelector(".ventana").scrollTop = 0;
@@ -8620,7 +8631,6 @@ function pintarFavH(){
   el.innerHTML = `<div class="fav-h"><h2>Tus herramientas</h2><div class="fav-grid">${L.map(id=>{ const c = COLOR_M[V.find(x=> x.id === id).k]; return `<button data-h="${id}" style="--c:${c.c}"><span class="mos">${ico(ICO_H[id]||"sparkles")}</span><span>${esc(NOMBRES_H[id])}</span>${f.includes(id) ? `<i aria-label="Fijada">★</i>` : ""}</button>`; }).join("")}</div></div>
     <h2 class="h-todas">Todas las herramientas <small>${V.length}</small></h2>`;
   el.querySelectorAll("[data-h]").forEach(b=> b.onclick = ()=> abrirHerramienta(b.dataset.h));
-  $$("#momentos [data-fav]").forEach(s=>{ const on = f.includes(s.dataset.fav); s.textContent = on ? "★" : "☆"; s.classList.toggle("on", on); s.setAttribute("aria-label", on ? "Quitar de favoritas" : "Agregar a favoritas"); });
 }
 function alternarFavH(id){ let f = herrFav(); f = f.includes(id) ? f.filter(x=>x !== id) : f.concat(id); LS.set("herrFav", f); pintarFavH(); toast(f.includes(id) ? "Agregada a favoritas ★" : "Quitada de favoritas"); }
 
@@ -9970,36 +9980,36 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.5.0"></script>
-<script src="clases.js?v=4.5.0"></script>
-<script src="escenas.js?v=4.5.0"></script>
-<script src="pauta.js?v=4.5.0"></script>
-<script src="fotos.js?v=4.5.0"></script>
-<script src="lecturas.js?v=4.5.0"></script>
-<script src="actos.js?v=4.5.0"></script>
-<script src="aula.js?v=4.5.0"></script>
-<script src="ejemplos.js?v=4.5.0"></script>
-<script src="mantener.js?v=4.5.0"></script>
-<script src="accesible.js?v=4.5.0"></script>
-<script src="arreglos.js?v=4.5.0"></script>
-<script src="comprobar.js?v=4.5.0"></script>
-<script src="diagnostico.js?v=4.5.0"></script>
-<script src="analisis.js?v=4.5.0"></script>
-<script src="guiafoto.js?v=4.5.0"></script>
-<script src="redaccion.js?v=4.5.0"></script>
-<script src="criterios.js?v=4.5.0"></script>
-<script src="sinimagen.js?v=4.5.0"></script>
-<script src="simcecn.js?v=4.5.0"></script>
-<script src="banco.js?v=4.5.0"></script>
-<script src="variedad.js?v=4.5.0"></script>
-<script src="letra.js?v=4.5.0"></script>
-<script src="color.js?v=4.5.0"></script>
-<script src="anual.js?v=4.5.0"></script>
-<script src="tarjetas.js?v=4.5.0"></script>
-<script src="registro.js?v=4.5.0"></script>
-<script src="formativa.js?v=4.5.0"></script>
-<script src="ayuda.js?v=4.5.0"></script>
-<script src="orden.js?v=4.5.0"></script>
-<script src="informe.js?v=4.5.0"></script>
+<script src="laminas.js?v=4.6.0"></script>
+<script src="clases.js?v=4.6.0"></script>
+<script src="escenas.js?v=4.6.0"></script>
+<script src="pauta.js?v=4.6.0"></script>
+<script src="fotos.js?v=4.6.0"></script>
+<script src="lecturas.js?v=4.6.0"></script>
+<script src="actos.js?v=4.6.0"></script>
+<script src="aula.js?v=4.6.0"></script>
+<script src="ejemplos.js?v=4.6.0"></script>
+<script src="mantener.js?v=4.6.0"></script>
+<script src="accesible.js?v=4.6.0"></script>
+<script src="arreglos.js?v=4.6.0"></script>
+<script src="comprobar.js?v=4.6.0"></script>
+<script src="diagnostico.js?v=4.6.0"></script>
+<script src="analisis.js?v=4.6.0"></script>
+<script src="guiafoto.js?v=4.6.0"></script>
+<script src="redaccion.js?v=4.6.0"></script>
+<script src="criterios.js?v=4.6.0"></script>
+<script src="sinimagen.js?v=4.6.0"></script>
+<script src="simcecn.js?v=4.6.0"></script>
+<script src="banco.js?v=4.6.0"></script>
+<script src="variedad.js?v=4.6.0"></script>
+<script src="letra.js?v=4.6.0"></script>
+<script src="color.js?v=4.6.0"></script>
+<script src="anual.js?v=4.6.0"></script>
+<script src="tarjetas.js?v=4.6.0"></script>
+<script src="registro.js?v=4.6.0"></script>
+<script src="formativa.js?v=4.6.0"></script>
+<script src="ayuda.js?v=4.6.0"></script>
+<script src="orden.js?v=4.6.0"></script>
+<script src="informe.js?v=4.6.0"></script>
 </body>
 </html>
