@@ -25,7 +25,7 @@ const DIB_F = {pictograma:"pictograma", escena:"foto", fotografia:"foto", galeri
 const formaIt = (it)=> !it ? "" : it.fig ? DIB_F[it.fig.dib] || it.fig.dib : it.figOps ? "op-" + (it.figOps[0]||{}).dib : "texto";
 const arranque = (it)=> planoTxt(String(enunciado(it) || "").replace(/^[^¿]*(?=¿)/, "")).split(" ").slice(0, 4).join(" ");
 /* Reparte: primero sale la forma que más queda, sin repetir la anterior si hay otra */
-function alternar(L){ if(L.length < 3) return L; const q = L.map((it, i)=> ({it, i, f:formaIt(it), g:it.gen || "", a:arranque(it)})), out = []; let u = null;
+function alternar(L){ if(L.length < 3 || L.some(it=> it && !it.gen && REF_ORDEN.test(enunciado(it) || ""))) return L; /* si una pregunta nombra a la anterior, no se mueven */ const q = L.map((it, i)=> ({it, i, f:formaIt(it), g:it.gen || "", a:arranque(it)})), out = []; let u = null;
   while(q.length){ const C = {}; q.forEach(x=> C[x.f] = (C[x.f] || 0) + 1); let m = null, mp = -1e9; q.forEach(x=>{ const p = (u && x.f === u.f ? -100 : 0) + (u && x.g && x.g === u.g ? -60 : 0) + (u && x.a === u.a ? -30 : 0) + (C[x.f] > (q.length + 1) / 2 ? 50 : 0) - x.i * .01; if(p > mp){ mp = p; m = x; } }); out.push(m.it); q.splice(q.indexOf(m), 1); u = m; }
   return out; }
 /* Solo las que se responden solas: las que dependen de un texto conservan su orden */

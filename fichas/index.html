@@ -1190,7 +1190,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.18.0">
+<link rel="stylesheet" href="tema.css?v=4.19.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1589,19 +1589,19 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.18.0"></script>
-<script src="omr.js?v=4.18.0"></script>
-<script src="simcemat.js?v=4.18.0"></script>
-<script src="modelos.js?v=4.18.0"></script>
-<script src="modelos2.js?v=4.18.0"></script>
-<script src="modelos3.js?v=4.18.0"></script>
-<script src="real.js?v=4.18.0"></script>
-<script src="imagenes.js?v=4.18.0"></script>
-<script src="simcemat12.js?v=4.18.0"></script>
-<script src="precisas.js?v=4.18.0"></script>
+<script src="caligrafia.js?v=4.19.0"></script>
+<script src="omr.js?v=4.19.0"></script>
+<script src="simcemat.js?v=4.19.0"></script>
+<script src="modelos.js?v=4.19.0"></script>
+<script src="modelos2.js?v=4.19.0"></script>
+<script src="modelos3.js?v=4.19.0"></script>
+<script src="real.js?v=4.19.0"></script>
+<script src="imagenes.js?v=4.19.0"></script>
+<script src="simcemat12.js?v=4.19.0"></script>
+<script src="precisas.js?v=4.19.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.18.0";
+const VERSION_APP = "4.19.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -2170,7 +2170,7 @@ async function crearSoloMat(cfg, volver, aviso){ if(cfg.mat && cfg.mat.ban) retu
   ["_lista","_habs","_acts","_doc","_prog"].forEach(k=> delete cfg[k]);
   const data = {titulo:(cfg.plantilla === "ensayo" ? "Ensayo SIMCE de Matemática" : "Prueba de Matemática") + (todos || ejes.length > 2 ? "" : ": " + lista), objetivo:cfg.objetivo || `Resolver problemas de ${todos ? "los distintos ejes de Matemática" : lista}, interpretando figuras, tablas y gráficos, con perseverancia y orden al comprobar sus respuestas.`, oa:(cfg.oas||[]).map(o=> o.c).join(", "), niveles:cfg.niveles.map(n=> ({nivel:n, instrucciones:"", secciones:[]}))};
   await integrarMat(data, cfg); completarPrueba(data, cfg); const oaTxt = data.oaTxt;
-  const f = {id:"f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada:Date.now(), actualizada:Date.now(), cfg, data:normalizar(data, cfg.niveles)}; if(oaTxt) f.data.oaTxt = oaTxt; ponerReal(f);
+  const f = {id:"f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada:Date.now(), actualizada:Date.now(), cfg, data:normalizar(data, cfg.niveles)}; if(oaTxt) f.data.oaTxt = oaTxt; ponerReal(f); await acomodarHojas(f);
   st.ficha = f; guardarFicha(); abrirFicha(f); avisoFigs(f); st.volverA = volver || ""; toast(aviso || "¡Prueba lista!", aviso ? 6000 : 2400); }
 /* Cambia un ejercicio del banco por otro del mismo tipo, sin IA */
 function otroMat(f, ni, si, i){ const s = f.data.niveles[ni].secciones[si], a = s.items[i], sem = Date.now() + "-" + Math.random(), x = f.cfg.asig === "Matemática" ? SIMAT.otro(a, +nivelDeCurso(f.cfg.curso), sem) : /^cn6_/.test(a.gen) ? SIMCN.otro(a, new Set(f.data.niveles[ni].secciones.flatMap(z=> (z.items || []).map(y=> y && y.gen))), sem) : BANCO.otro(a, f.cfg.asig, +nivelDeCurso(f.cfg.curso), sem); if(!x) return false; s.items[i] = Object.assign(x, a.hab ? {hab:a.hab} : {}); return true; }
@@ -3267,7 +3267,7 @@ async function editarIndicadores(f){
    ===================================================================== */
 const sinFila = (t)=> String(t||"").replace(/ · Fila [AB]$/, "");
 const FIJAS = /\b(anterior(es)?|ningun[ao]|todas|ambas|ambos|[a-e] y [a-e]|solo [a-e])\b/i, CITA_LETRA = /\b(alternativa|opci[oó]n|letra|respuesta)\s+["“(]?[a-e]\b/i;
-function armarFilaB(f){
+function armarFilaB(f, H){ // H: medidas de la fila A, para que la B tampoco deje hojas a medias
   const uno = (sem)=>{ const c = JSON.parse(JSON.stringify(f)); let iguales = 0;
     const mapa = c.data.niveles.map((nv, ni)=> nv.secciones.map((s, si)=>{ if(s.tipo !== "seleccion" && s.tipo !== "vf") return null;
       const n = s.items.length, sm = hash(sem + "|" + ni + "|" + si), texto = (it)=> it.pregunta || it.afirmacion || "";
@@ -3281,7 +3281,7 @@ function armarFilaB(f){
       if(s.tipo === "seleccion") s.items.forEach((it, j)=>{ if(it.correcta === f.data.niveles[ni].secciones[si].items[j].correcta) iguales++; if(orden[j] === j && n > 2) iguales += .5; });
       return {orden, perm}; }));
     return {c, mapa, iguales}; };
-  let m = null; for(let k=0;k<40;k++){ const x = uno(f.id + "|B" + k); if(!m || x.iguales < m.iguales) m = x; if(!m.iguales) break; }
+  let m = null; for(let k=0;k<(H ? 160 : 40);k++){ const x = uno(f.id + "|B" + k); x.pts = x.iguales + 4 * costoFila(f, x.mapa, H); if(!m || x.pts < m.pts) m = x; if(!m.pts) break; }
   m.c.mapaB = m.mapa; return m.c; }
 /* Cada fila lleva su propio código impreso: si dos coinciden, el Corrector no podría distinguirlas */
 const chocaCod = (a, b)=> a.data.niveles.some((_, i)=> OMR.codPrueba(a.id + "-" + i) === OMR.codPrueba(b + "-" + i));
@@ -3289,10 +3289,10 @@ const chocaCod = (a, b)=> a.data.niveles.some((_, i)=> OMR.codPrueba(a.id + "-" 
 function filaBvale(a, b){ try{ return !chocaCod(a, b.id) && a.data.niveles.length === b.data.niveles.length && a.data.niveles.every((nv, ni)=> nv.secciones.length === b.data.niveles[ni].secciones.length && nv.secciones.every((s, si)=>{ const t = b.data.niveles[ni].secciones[si], M = b.mapaB[ni][si]; if(s.tipo !== t.tipo) return false; if(!M) return true;
     return s.items.length === t.items.length && t.items.every((it, j)=>{ const o = s.items[M.orden[j]], p = M.perm[j]; if(!o) return false; if(s.tipo === "vf") return o.respuesta === it.respuesta; if(o.opciones.length !== it.opciones.length) return false; return o.correcta === (p ? p[it.correcta] : it.correcta); }); })); }catch(e){ return false; } }
 const filaBde = (f)=> fichas.find(x=> x.filaDe === f.id);
-function crearFilaB(f){
+async function crearFilaB(f){
   const ya = filaBde(f); if(ya && filaBvale(f, ya)){ abrirFicha(ya); toast("Esta es la fila B"); return; }
   if(ya && !confirm("Hay que actualizar la fila B para que calce con la A. ¿Rehacerla ahora? Si ya la imprimiste, tendrás que imprimirla de nuevo.")){ abrirFicha(ya); return; }
-  const base = sinFila(f.data.titulo), b = armarFilaB(f); b.id = ya && !chocaCod(f, ya.id) ? ya.id : "f" + Date.now().toString(36) + "b"; for(let k=0, r=b.id; chocaCod(f, b.id) && k < 2000; k++) b.id = r + k.toString(36); b.filaDe = f.id; b.creada = ya ? ya.creada : Date.now(); b.actualizada = Date.now(); b.data.titulo = base + " · Fila B";
+  const base = sinFila(f.data.titulo), b = armarFilaB(f, await medidasFila(f)); b.id = ya && !chocaCod(f, ya.id) ? ya.id : "f" + Date.now().toString(36) + "b"; for(let k=0, r=b.id; chocaCod(f, b.id) && k < 2000; k++) b.id = r + k.toString(36); b.filaDe = f.id; b.creada = ya ? ya.creada : Date.now(); b.actualizada = Date.now(); b.data.titulo = base + " · Fila B";
   f.data.titulo = base + " · Fila A"; f.actualizada = Date.now();
   if(ya) fichas[fichas.indexOf(ya)] = b; else { const i = fichas.findIndex(x=> x.id === f.id); fichas.splice(Math.max(0, i), 0, b); }
   guardarFichas(); abrirFicha(b); toast("Fila B lista: mismas preguntas en otro orden, con su propia pauta. La original quedó como Fila A.", 5000); }
@@ -3429,7 +3429,7 @@ async function crearFicha(cfg, volver){
     if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
     completarPrueba(data, cfg);
     await integrarMat(data, cfg); if(!cfg.mant){ await variarFormas(data, cfg); imagenPrecisa(data, cfg, cfg.figs === "no" ? {mas:false} : {}); await escenasPrueba(data, cfg); await temaFicha(data, cfg); } const avImg = await limpiarSinImagen(data, cfg); ajustaFigs(data, cfg);
-    const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref); ponerReal(f); if(cfg.hojaF && !f.data.niveles.some(nv=> cerradas(nv).length)) cfg.hojaF = false; consignasF(f);
+    const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref); ponerReal(f); if(cfg.hojaF && !f.data.niveles.some(nv=> cerradas(nv).length)) cfg.hojaF = false; consignasF(f); await acomodarHojas(f);
     st.ficha = f; guardarFicha(); abrirFicha(f); avisoFigs(f); st.volverA = volver || "";
     toast(avImg ? "Ficha lista. " + avImg : "¡Ficha lista!", avImg ? 5500 : 2400);
   };
@@ -3819,6 +3819,8 @@ async function crearPDF(partes, soloDef){
         items.push({table:{widths:["*"], heights:[170], body:[[""]]}, layout:{hLineWidth:()=>0.9, vLineWidth:()=>0.9, hLineColor:()=>"#555", vLineColor:()=>"#555"}});
         break;
     }
+    if(MEDIR.on){ if(inicio.length) marcaPDF(inicio[0], "hj_s" + si); if(s.tipo !== "texto" && (s.items || []).length === items.length) items.forEach((x, k)=> marcaPDF(x, `hj_q${si}_${k}`)); }
+    if(s.tipo === "texto" && s.parte && !soloFig(s) && !esReal(f)) return [{stack:inicio, headlineLevel:150}].concat(items); // acomodo.js: aprovecha la hoja
     // una sección corta va entera en la misma página; una larga se corta entre preguntas,
     // nunca dentro de una pregunta y nunca dejando el título solo al final de la hoja
     // preguntas independientes: pueden seguir en la hoja siguiente sin dejar media página en blanco, y nunca queda una sola al final
@@ -3841,7 +3843,7 @@ async function crearPDF(partes, soloDef){
     if(esReal(f)){
       const por = [cab(0), {text:"Ensayo tipo SIMCE", fontSize:15, bold:true, color:AZUL, alignment:"center", margin:[0,46,0,0]}, {text:nomReal(f), fontSize:32, bold:true, color:AZUL, alignment:"center", margin:[0,10,0,0]}, {text:f.cfg.curso, fontSize:18, alignment:"center", margin:[0,0,0,26]},
         {table:{widths:["*"], body:[[{stack:[{text:"Instrucciones", bold:true, fontSize:13, margin:[0,0,0,6]}, {ol:instrReal(f, nv).map(x=> ({text:x, margin:[0,0,0,7]})), fontSize:12}]}]]}, layout:{hLineWidth:()=>1, vLineWidth:()=>1, hLineColor:()=>"#555", vLineColor:()=>"#555", paddingLeft:()=>16, paddingRight:()=>16, paddingTop:()=>12, paddingBottom:()=>8}}];
-      const cuerpo = []; nv.secciones.forEach((s, si)=> seccionPDF(s, ni, si, nv.nivel).forEach(x=> cuerpo.push(x)));
+      const cuerpo = []; nv.secciones.forEach((s, si)=> seccionPDF(s, ni, si, nv.nivel).forEach(x=> cuerpo.push(x))); if(MEDIR.on) cuerpo.push({text:" ", id:"hj_fin"});
       const hr = conHojaResp(f, nv) ? hojaRespPDF(nv, meta).map((x, k)=> k ? x : Object.assign(x, {pageBreak:"before"})) : [], cu = kL === 1 ? cuerpo : cuerpo.map(agrandar).map(x=> Object.assign({fontSize:Math.round(11 * kL * 10) / 10}, x)); if(cu.length) cu[0].pageBreak = "before"; return por.concat(hr, cu); }
     const out = [cab(meta.pt.length), titulo(d.titulo), campos(esPrueba, total)];
     const oat = oaHoja(f);
@@ -3854,7 +3856,7 @@ async function crearPDF(partes, soloDef){
     if(inds.length) out.push({stack:[{text:"Indicadores evaluados:", bold:true, fontSize:9.5, margin:[0,0,0,2]}, {ul:inds.map(x=>({text:x, fontSize:9})), margin:[4,0,0,0]}], margin:[0,0,0,6]});
     if(esSimce(f)) out.push({table:{widths:["*"], body:[[{text:[{text:"Instrucciones: ", bold:true}, textoSimce(f, nv)], fontSize:9.5}]]}, layout:{hLineWidth:()=>0.8, vLineWidth:()=>0.8, hLineColor:()=>"#555", vLineColor:()=>"#555", paddingLeft:()=>7, paddingRight:()=>7, paddingTop:()=>5, paddingBottom:()=>5}, margin:[0,0,0,6]});
     else if(nv.instrucciones) out.push({text:[{text:"Instrucciones: ", bold:true}, nv.instrucciones], fontSize:10, margin:[0,0,0,4]});
-    nv.secciones.forEach((s, si)=> seccionPDF(s, ni, si, nv.nivel).forEach(x=>out.push(x)));
+    nv.secciones.forEach((s, si)=> seccionPDF(s, ni, si, nv.nivel).forEach(x=>out.push(x))); if(MEDIR.on) out.push({text:" ", id:"hj_fin"});
     const res = kL === 1 ? out : [out[0], {stack: out.slice(1).map(agrandar), fontSize: Math.round(11 * kL * 10) / 10}];
     if(conHojaResp(f, nv)) hojaRespPDF(nv, meta).forEach((x, k)=> res.push(k === 0 ? Object.assign(x, {pageBreak:"before"}) : x));
     return res;
@@ -6568,7 +6570,7 @@ async function armarFicha(cfg, textos){
   }
   if(cfg.oas && cfg.oas.length) data.oa = cfg.oas.map(o=>o.c).join(", ");
   await integrarMat(data, cfg); completarPrueba(data, cfg); if(!cfg.mant){ await variarFormas(data, cfg); imagenPrecisa(data, cfg, cfg.figs === "no" ? {mas:false} : {}); await escenasPrueba(data, cfg); await temaFicha(data, cfg); } const avImg = await limpiarSinImagen(data, cfg); ajustaFigs(data, cfg); asegurarMomentos(data, cfg); await asegurarApoyo(data, cfg);
-  const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref); ponerReal(f); if(cfg.hojaF && !f.data.niveles.some(nv=> cerradas(nv).length)) cfg.hojaF = false; consignasF(f);
+  const f = {id: "f" + Date.now().toString(36) + Math.random().toString(36).slice(2,6), creada: Date.now(), actualizada: Date.now(), cfg, data}; if(cfg.mant) f.mant = compararMant(f, ref); ponerReal(f); if(cfg.hojaF && !f.data.niveles.some(nv=> cerradas(nv).length)) cfg.hojaF = false; consignasF(f); await acomodarHojas(f);
   return {f, cortada, falto, avImg};
 }
 function avisoCarga(enServidor){
@@ -10016,42 +10018,43 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.18.0"></script>
-<script src="clases.js?v=4.18.0"></script>
-<script src="escenas.js?v=4.18.0"></script>
-<script src="pauta.js?v=4.18.0"></script>
-<script src="fotos.js?v=4.18.0"></script>
-<script src="lecturas.js?v=4.18.0"></script>
-<script src="actos.js?v=4.18.0"></script>
-<script src="aula.js?v=4.18.0"></script>
-<script src="ejemplos.js?v=4.18.0"></script>
-<script src="mantener.js?v=4.18.0"></script>
-<script src="accesible.js?v=4.18.0"></script>
-<script src="arreglos.js?v=4.18.0"></script>
-<script src="comprobar.js?v=4.18.0"></script>
-<script src="diagnostico.js?v=4.18.0"></script>
-<script src="analisis.js?v=4.18.0"></script>
-<script src="guiafoto.js?v=4.18.0"></script>
-<script src="redaccion.js?v=4.18.0"></script>
-<script src="criterios.js?v=4.18.0"></script>
-<script src="sinimagen.js?v=4.18.0"></script>
-<script src="simcecn.js?v=4.18.0"></script>
-<script src="banco.js?v=4.18.0"></script>
-<script src="variedad.js?v=4.18.0"></script>
-<script src="letra.js?v=4.18.0"></script>
-<script src="color.js?v=4.18.0"></script>
-<script src="anual.js?v=4.18.0"></script>
-<script src="tarjetas.js?v=4.18.0"></script>
-<script src="registro.js?v=4.18.0"></script>
-<script src="manana.js?v=4.18.0"></script>
-<script src="semana.js?v=4.18.0"></script>
-<script src="cobertura.js?v=4.18.0"></script>
-<script src="cuenta.js?v=4.18.0"></script>
-<script src="profesores.js?v=4.18.0"></script>
-<script src="formativa.js?v=4.18.0"></script>
-<script src="ayuda.js?v=4.18.0"></script>
-<script src="orden.js?v=4.18.0"></script>
-<script src="trabajos.js?v=4.18.0"></script>
-<script src="informe.js?v=4.18.0"></script>
+<script src="laminas.js?v=4.19.0"></script>
+<script src="clases.js?v=4.19.0"></script>
+<script src="escenas.js?v=4.19.0"></script>
+<script src="pauta.js?v=4.19.0"></script>
+<script src="fotos.js?v=4.19.0"></script>
+<script src="lecturas.js?v=4.19.0"></script>
+<script src="actos.js?v=4.19.0"></script>
+<script src="aula.js?v=4.19.0"></script>
+<script src="ejemplos.js?v=4.19.0"></script>
+<script src="mantener.js?v=4.19.0"></script>
+<script src="accesible.js?v=4.19.0"></script>
+<script src="arreglos.js?v=4.19.0"></script>
+<script src="comprobar.js?v=4.19.0"></script>
+<script src="diagnostico.js?v=4.19.0"></script>
+<script src="analisis.js?v=4.19.0"></script>
+<script src="guiafoto.js?v=4.19.0"></script>
+<script src="redaccion.js?v=4.19.0"></script>
+<script src="criterios.js?v=4.19.0"></script>
+<script src="sinimagen.js?v=4.19.0"></script>
+<script src="simcecn.js?v=4.19.0"></script>
+<script src="banco.js?v=4.19.0"></script>
+<script src="acomodo.js?v=4.19.0"></script>
+<script src="variedad.js?v=4.19.0"></script>
+<script src="letra.js?v=4.19.0"></script>
+<script src="color.js?v=4.19.0"></script>
+<script src="anual.js?v=4.19.0"></script>
+<script src="tarjetas.js?v=4.19.0"></script>
+<script src="registro.js?v=4.19.0"></script>
+<script src="manana.js?v=4.19.0"></script>
+<script src="semana.js?v=4.19.0"></script>
+<script src="cobertura.js?v=4.19.0"></script>
+<script src="cuenta.js?v=4.19.0"></script>
+<script src="profesores.js?v=4.19.0"></script>
+<script src="formativa.js?v=4.19.0"></script>
+<script src="ayuda.js?v=4.19.0"></script>
+<script src="orden.js?v=4.19.0"></script>
+<script src="trabajos.js?v=4.19.0"></script>
+<script src="informe.js?v=4.19.0"></script>
 </body>
 </html>
