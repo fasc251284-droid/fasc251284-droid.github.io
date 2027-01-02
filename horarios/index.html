@@ -445,6 +445,9 @@ nav.tabs .glo.on{display:block; position:absolute; top:2px; left:calc(50% + 9px)
 .turno{display:grid; grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr); gap:10px; align-items:center; padding:7px 0; border-top:1px solid var(--line)} .turno:first-of-type{border-top:0} .turno b{font-size:15.5px} .turno .in{margin:0; letter-spacing:-.25px; padding-left:10px; padding-right:26px} .turno .in.sin{background-color:var(--ojo-claro); border-color:#eec877} .turno .in.mal{background-color:var(--mal-claro); border-color:#e59a92} .turno p{grid-column:1/-1; margin:0; font-size:13.5px; color:#a11f1f; font-weight:650}
 .tur-h{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px} .tur-h h3{margin:0} .tur-h span{font-size:14px; color:var(--soft); font-weight:650}
 .zona{display:grid; grid-template-columns:minmax(0,1fr) 124px 44px; gap:7px; align-items:center; margin-bottom:8px} .zona .in{margin:0} .zona .quitar{height:46px}
+.fcur{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); border-top:1px solid var(--line); padding:8px 0} .fcur small{display:block; font-size:13px; color:var(--soft)} .fcur .in{letter-spacing:-.2px} .falta-g{background-color:var(--ojo-claro); border-color:#eec877}
+.est-g{margin:0 0 12px; font-weight:750; color:var(--ojo)} .est-g.ok{color:#0a6340} .aviso-g{background:var(--ojo-claro); color:#5e3f00; border-radius:12px; padding:10px 12px; margin:0 0 12px; font-size:15px} .todos-g{background:var(--azul-claro); border-radius:14px; padding:11px 12px 12px; color:var(--marino); font-size:14.5px; margin-bottom:12px}
+.horas-g{margin-top:10px} .horas-g summary{min-height:46px; display:flex; align-items:center; font-weight:700; color:var(--azul); cursor:pointer}
 .cand{min-height:50px} .asg-c button small{white-space:normal; overflow:visible; font-size:11px; line-height:1.1; letter-spacing:-.2px} .otrap{display:grid; grid-template-columns:minmax(0,1fr) 110px; gap:7px; align-items:end}
 @media(max-width:759px){nav.tabs{padding-left:4px; padding-right:4px; gap:0} nav.tabs button{font-size:12px; letter-spacing:-.15px}}
 @media(min-width:760px){.kpis,.pasos{grid-template-columns:repeat(4,minmax(0,1fr))} .pcols{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)} .turnos-g{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px} .turnos-g .tarjeta{margin:0 0 14px} .filtros{max-width:520px} .minis{max-width:620px}}
@@ -554,7 +557,7 @@ nav.tabs .glo.on{display:block; position:absolute; top:2px; left:calc(50% + 9px)
     <h2>Datos</h2>
     <h3 class="grupo">Para armar el horario</h3>
     <details class="tarjeta sec" id="sec-asigs"><summary><span><b>Profesores por asignatura</b><small id="st-asigs"></small></span></summary><div class="sec-c">
-      <p class="nota" style="margin:0 0 4px">Toca una asignatura para anotar quiénes la hacen y en qué cursos.</p>
+      <p class="nota" style="margin:0 0 4px">Toca una asignatura y elige quién la hace en cada curso.</p>
       <div class="lista" id="listaAsigs"></div>
       <button class="btn lin full" style="margin-top:10px" onclick="nuevaAsignatura()">Agregar otra asignatura</button>
     </div></details>
@@ -653,7 +656,7 @@ nav.tabs .glo.on{display:block; position:absolute; top:2px; left:calc(50% + 9px)
 </nav>
 
 <script>
-const VERSION_APP = "4.0.1";
+const VERSION_APP = "4.1.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -1751,70 +1754,42 @@ const verH = n => String(n).replace(".",",");
 function preguntarCursos(titulo,texto,libres){ return new Promise(ok=>{ let r="elegir";
   const ov=hoja(titulo,`<p style="margin-top:0">${esc(texto)}</p><div class="opc">${libres?`<button type="button" class="btn pri" data-r="todos">${libres===1?"Ponerlo en el curso que está":`Ponerlo en los ${libres} cursos que están`} sin profesor</button>`:""}<button type="button" class="btn ${libres?"lin":"pri"}" data-r="elegir">Elegir los cursos</button><button type="button" class="btn lin" data-r="igual">Guardar sin cursos por ahora</button></div>`,[],v=>$$("[data-r]",v).forEach(b=>b.onclick=()=>{ r=b.dataset.r; v.remove(); }));
   new MutationObserver((_,o)=>{ if(!ov.isConnected){ o.disconnect(); ok(r); } }).observe(document.body,{childList:true}); }); }
+/* Profesor nuevo: nombre y contrato. Si el nombre ya existe, se usa el que está anotado */
+function nuevoProfesor(donde){ return new Promise(ok=>{ let r=null; const buscar=n=>S.docentes.find(x=>llave(x.nombre)===llave(n));
+  const ov=hoja("Profesor nuevo",`<p class="nota" style="margin-top:0">${esc(donde)}</p><label class="campo">Nombre y apellido<input class="in" id="npN" autocomplete="off" placeholder="Ej: Ana Paz"></label><label class="campo">Horas de contrato<input class="in" id="npC" inputmode="decimal" placeholder="Ej: 44"></label><p class="nota" id="npE" style="margin:0;color:var(--mal);font-weight:650"></p>`,
+    [{t:"Volver"},{t:"Agregar profesor",cls:"pri",fn:v=>{ const n=$("#npN",v).value.trim(), con=leerContrato($("#npC",v).value), ya=n&&buscar(n), e=$("#npE",v);
+      if(!n){ e.textContent="Escribe el nombre."; $("#npN",v).focus(); return false; } if(ya){ r=ya.id; return; } if(!con){ e.textContent="Escribe sus horas de contrato, de 1 a 44."; $("#npC",v).focus(); return false; }
+      r=uid(); S.docentes.push({id:r,nombre:n,contrato:con,bloqueos:[],dias:[1,1,1,1,1],asigs:[]}); }}],v=>setTimeout(()=>$("#npN",v)?.focus(),60));
+  new MutationObserver((_,o)=>{ if(!ov.isConnected){ o.disconnect(); ok(r); } }).observe(document.body,{childList:true}); }); }
+/* Una fila por curso: se elige quién la hace y queda guardado al instante */
 function abrirAsignatura(a){
   const todas=listaAsignaturas(), pos=todas.findIndex(x=>igual(x,a)), sig=pos>=0?todas[pos+1]:null;
-  const carga=cu=>S.cargas.find(c=>igual(c.asig,a) && cursosDe(c).includes(cu));
-  const docs=S.docentes.filter(d=>asigsDe(d.id).some(x=>igual(x,a))).map(d=>({id:d.id,nombre:d.nombre,contrato:d.contrato})), quien={};
-  S.cursos.forEach(cu=>{ quien[cu.id]=carga(cu.id)?.docenteId||null; });
-  let act=docs[0]?.id||null, h=horasTipicas(a), hm=false;
-  const nom=id=>docs.find(d=>d.id===id)?.nombre||nombreDoc(id);
-  /* El contrato se escribe una sola vez: si el profesor ya existe, se usa el que tiene guardado */
-  const buscar=n=>docs.find(x=>llave(x.nombre)===llave(n)) || S.docentes.find(x=>llave(x.nombre)===llave(n));
-  const anotar=ov=>{ const n=$("#pNom",ov).value.trim(); if(!n) return false;
-    const con=leerContrato($("#pCon",ov).value), ya=buscar(n);
-    if(!con && !ya){ $("#pConW",ov).hidden=false; toast("Escribe sus horas de contrato (1 a 44)"); $("#pCon",ov).focus(); return false; }
-    let d=ya && docs.find(x=>x.id===ya.id); if(!d){ d=ya?{id:ya.id,nombre:ya.nombre,contrato:ya.contrato}:{id:uid(),nombre:n,nuevo:true}; docs.push(d); }
-    if(con) d.contrato=con; act=d.id; $("#pNom",ov).value=""; $("#pCon",ov).value=""; $("#pConW",ov).hidden=$("#pRec",ov).hidden=true; return true; };
-  const libres=()=>S.cursos.filter(cu=>!quien[cu.id] && carga(cu.id));
-  const guardarTodo=async ov=>{
-    if($("#pNom",ov).value.trim()){ if(!anotar(ov)) return false; ov._pintar(); }
-    const sc=docs.filter(d=>!Object.values(quien).includes(d.id));
-    if(sc.length && S.cursos.length){ const l=sc.length===1?libres():[], r=await preguntarCursos("¿En qué cursos?",`${sc.map(d=>d.nombre).join(", ")} ${sc.length===1?"está":"están"} en ${a}, pero sin ningún curso.`,l.length);
-      if(r==="elegir"){ act=sc[0].id; ov._pintar(); $("#pCursos",ov).scrollIntoView({block:"center",behavior:"smooth"}); return false; } if(r==="todos") l.forEach(cu=>{ quien[cu.id]=sc[0].id; }); }
-    docs.forEach(x=>{ const d=docente(x.id); if(d) d.contrato=x.contrato; });
-    docs.filter(d=>d.nuevo).forEach(d=>S.docentes.push({id:d.id,nombre:d.nombre,contrato:d.contrato,bloqueos:[],dias:[1,1,1,1,1],asigs:[]}));
-    S.docentes.forEach(d=>{ const esta=docs.some(x=>x.id===d.id); d.asigs=(d.asigs||[]).filter(x=>!igual(x,a)); if(esta) d.asigs.push(a); });
-    S.cursos.forEach(cu=>{ const t=quien[cu.id], c=carga(cu.id);
-      if(c){ c.docenteId=t; if(t && hm){ c.horas=h; c.horasCo=Math.min(c.horasCo||0,h); } }
-      else if(t) S.cargas.push({id:uid(),cursoId:cu.id,asig:a,horas:hm?h:horasNueva(a,cu.id,h),docenteId:t,salaId:null,coId:null,horasCo:0,div:null,juntos:[]}); });
-    sincronizarLecciones(); guardar(); render();
-    { const cs=S.cursos.filter(cu=>carga(cu.id)), n=cs.filter(cu=>carga(cu.id).docenteId).length; toast(`${a} guardada: ${n} de ${cs.length} cursos con profesor`,3600); }
-  };
-  hoja(a, `<h3>¿Quiénes la hacen?</h3><div class="pf" id="pDocs"></div>
-    <div class="pf-n"><label class="campo">Agregar profesor<input class="in" id="pNom" list="pLista" autocomplete="off" placeholder="Nombre"></label><button class="btn pri" type="button" id="pMas">Agregar</button></div>
-    <label id="pConW" hidden><span>Es nuevo. ¿Cuántas horas de contrato tiene?</span><input class="in" id="pCon" inputmode="decimal" placeholder="h"></label><p id="pRec" hidden></p>
-    <datalist id="pLista">${S.docentes.map(d=>`<option value="${esc(d.nombre)}">`).join("")}</datalist>
-    <div class="pf ya" id="pYa"></div>
-    <div id="pCursos"></div>`,
-    [{t:"Guardar",fn:guardarTodo}, ...(sig?[{t:"Guardar y seguir: "+sig,cls:"pri",fn:async ov=>{ if(await guardarTodo(ov)===false) return false; setTimeout(()=>abrirAsignatura(sig),30); }}]:[])],
-    ov=>{
-      const pintar=()=>{
-        $("#pDocs",ov).innerHTML = docs.length ? docs.map(d=>`<button type="button" data-d="${d.id}" aria-pressed="${d.id===act}" class="${d.id===act?"on":""}">${esc(d.nombre)}<small>${verH(d.contrato)} h</small></button>`).join("") : `<p class="nota" style="margin:0">Todavía no hay nadie anotado. Escribe el nombre abajo.</p>`;
-        const otros=S.docentes.filter(d=>!docs.some(x=>x.id===d.id));
-        $("#pYa",ov).innerHTML = otros.length ? `<p class="nota" style="margin:0;width:100%">O toca a uno que ya anotaste:</p>`+otros.map(d=>`<button type="button" data-ya="${d.id}">+ ${esc(d.nombre)}<small>${verH(d.contrato)} h</small></button>`).join("") : "";
-        const hs=[...new Set(S.cursos.filter(cu=>quien[cu.id]).map(cu=>hm?h:carga(cu.id)?.horas||horasNueva(a,cu.id,h)))].sort((x,y)=>x-y);
-        $("#pCursos",ov).innerHTML = !S.cursos.length ? `<button class="btn lin full" type="button" id="pBas">Crear 1° a 8° básico</button>` :
-          `<div class="asg" style="${tono(a)}"><div class="asg-h"><b>${act?"Toca los cursos de "+esc(medioNombre(nom(act))):"Cursos"}</b><label><input type="text" inputmode="numeric" id="pH" aria-label="Horas semanales" value="${hs.length>1?"":hs[0]||h}" placeholder="${hs.join("/")}">h</label></div>
-          <div class="asg-c">${S.cursos.map(cu=>{ const t=quien[cu.id], on=t && t===act, c=carga(cu.id); return `<button type="button" data-cu="${cu.id}" aria-pressed="${!!on}" class="${on?"on":t?"otro":""}">${esc(cursoCorto(cu))}<small>${t?(on?(hm?h:c?.horas||horasNueva(a,cu.id,h))+" h":esc(docente(t)?nombreCorto(t):abrevNombre(nom(t)))):c?"Sin docente":"No la tiene"}</small></button>`; }).join("")}</div>${act && libres().length>1?`<button type="button" class="btn lin full" id="pTodos" style="margin-top:9px">Marcar los ${libres().length} sin profesor</button>`:""}</div>
-          ${act?`<label class="contrato" style="justify-content:space-between;margin:0 2px 12px;white-space:normal"><span>Contrato de ${esc(nom(act))}</span><span style="flex:0 0 auto;display:flex;align-items:center;gap:6px"><input type="text" inputmode="decimal" id="pConA" value="${verH(docs.find(d=>d.id===act).contrato)}"> h</span></label><button class="btn mal full" type="button" id="pQuitar">Quitar a ${esc(nom(act))} de ${esc(a)}</button>`:""}`;
-      };
-      $("#pDocs",ov).onclick=e=>{ const b=e.target.closest("[data-d]"); if(b){ act=b.dataset.d; pintar(); } };
-      const aCursos=()=>{ document.activeElement?.blur?.(); pintar(); setTimeout(()=>$("#pCursos",ov)?.scrollIntoView({block:"nearest",behavior:"smooth"}),120); };
-      $("#pMas",ov).onclick=()=>{ if(anotar(ov)) aCursos(); else if(!$("#pNom",ov).value.trim()) toast("Escribe el nombre del profesor"); };
-      $("#pYa",ov).onclick=e=>{ const b=e.target.closest("[data-ya]"); if(!b) return; const d=docente(b.dataset.ya); docs.push({id:d.id,nombre:d.nombre,contrato:d.contrato}); act=d.id; aCursos(); };
-      /* Las horas solo se piden si el profesor es nuevo; si ya existe, se muestran las guardadas */
-      $("#pNom",ov).oninput=e=>{ const n=e.target.value.trim(), ya=n && buscar(n), r=$("#pRec",ov); $("#pConW",ov).hidden=!n || !!ya; if(ya) $("#pCon",ov).value=""; r.hidden=!ya; if(ya) r.textContent=`${ya.nombre} ya está anotado con ${verH(ya.contrato)} horas. Toca Agregar.`; };
-      $("#pNom",ov).onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); if(anotar(ov)) aCursos(); } };
-      $("#pCon",ov).onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); if(anotar(ov)) aCursos(); } };
-      $("#pCursos",ov).onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
-        if(b.id==="pBas"){ crearCursosBasica(); S.cursos.forEach(cu=>quien[cu.id]=null); pintar(); return; }
-        if(b.id==="pTodos"){ libres().forEach(cu=>quien[cu.id]=act); pintar(); return; }
-        if(b.id==="pQuitar"){ Object.keys(quien).forEach(k=>{ if(quien[k]===act) quien[k]=null; }); docs.splice(docs.findIndex(d=>d.id===act),1); act=docs[0]?.id||null; pintar(); return; }
-        if(!b.dataset.cu) return; if(!act){ toast("Primero agrega al profesor"); $("#pNom",ov).focus(); return; }
-        const k=b.dataset.cu, v=quien[k]===act?null:act, c=carga(k); (c?cursosDe(c):[k]).forEach(x=>quien[x]=v); pintar(); };
-      $("#pCursos",ov).addEventListener("change",e=>{ if(e.target.id==="pConA"){ const v=leerContrato(e.target.value); if(v) docs.find(d=>d.id===act).contrato=v; else toast("Las horas de contrato van de 1 a 44"); setTimeout(pintar,350); return; } if(e.target.id!=="pH") return; const v=Math.round(+e.target.value||0); if(v>=1 && v<=20){ h=v; hm=true; } setTimeout(pintar,350); });
-      ov._pintar=pintar; pintar();
-    });
+  const carga=cu=>S.cargas.find(c=>igual(c.asig,a) && cursosDe(c).includes(cu)), hace=t=>S.cargas.some(c=>c.docenteId===t && igual(c.asig,a));
+  const poner=(cu,t)=>{ const c=carga(cu), antes=c?.docenteId;
+    if(c) c.docenteId=t||null; else if(t) S.cargas.push({id:uid(),cursoId:cu,asig:a,horas:horasNueva(a,cu,horasTipicas(a)),docenteId:t,salaId:null,coId:null,horasCo:0,div:null,juntos:[]});
+    const d=docente(t); if(d && !(d.asigs||[]).some(x=>igual(x,a))) d.asigs=[...(d.asigs||[]),a];
+    const v=docente(antes); if(v && antes!==t && !hace(antes)) v.asigs=(v.asigs||[]).filter(x=>!igual(x,a)); };
+  hoja(a,`<div id="aCuerpo"></div>`,[{t:"Listo",cls:sig?"lin":"pri"}, ...(sig?[{t:"Seguir con "+sig,cls:"pri",fn:()=>{ setTimeout(()=>abrirAsignatura(sig),30); }}]:[])],ov=>{
+    const C=$("#aCuerpo",ov); let listo=false;
+    const pintar=()=>{
+      if(!S.cursos.length){ C.innerHTML=`<p class="nota" style="margin-top:0">Primero crea los cursos.</p><button class="btn pri full" type="button" id="pBas">Crear 1° a 8° básico</button>`; return; }
+      const suyos=S.docentes.filter(d=>asigsDe(d.id).some(x=>igual(x,a))), otros=S.docentes.filter(d=>!suyos.includes(d)), con=S.cursos.filter(cu=>carga(cu.id)), ok=con.filter(cu=>carga(cu.id).docenteId), faltan=con.filter(cu=>!carga(cu.id).docenteId), sin=suyos.filter(d=>!hace(d.id)), abierto=$("details",C)?.open;
+      const op=(l,t)=>l.map(d=>`<option value="${d.id}" ${d.id===t?"selected":""}>${esc(nombreMedio(d.id))}</option>`).join("");
+      const ops=(t,vacio)=>`<option value="">${vacio}</option>${suyos.length&&otros.length?`<optgroup label="Hacen ${esc(a)}">${op(suyos,t)}</optgroup><optgroup label="Otros profesores">${op(otros,t)}</optgroup>`:op(S.docentes,t)}<option value="+">+ Profesor nuevo…</option>`;
+      C.innerHTML=`<p style="margin:0 0 4px">Elige quién hace ${esc(a)} en cada curso. Se guarda solo.</p>
+        <p class="est-g ${ok.length===con.length&&con.length?"ok":""}">${listo?"✓ Guardado. ":""}${ok.length} de ${con.length} cursos con profesor</p>
+        ${sin.length?`<p class="aviso-g">Falta elegir el curso de ${esc(sin.map(d=>d.nombre).join(", "))}. Ve al curso que corresponde y elige su nombre.</p>`:""}
+        ${faltan.length>1?`<label class="campo todos-g">Poner a la misma persona en los ${faltan.length} cursos que faltan<select class="in" data-todos>${ops("","Elige a la persona")}</select></label>`:""}
+        ${S.cursos.map(cu=>{ const c=carga(cu.id), t=c?.docenteId||""; return `<label class="fjefe fcur"><span><b>${esc(cu.nombre)}</b><small>${c?c.horas+" h a la semana":"No la tiene"}</small></span><select class="in ${c&&!t?"falta-g":""}" data-cu="${cu.id}">${ops(t,c?"Sin profesor":"No tiene esta asignatura")}</select></label>`; }).join("")}
+        <details class="horas-g" ${abierto?"open":""}><summary>Cambiar las horas semanales</summary><div class="hcurso">${con.map(cu=>`<label>${esc(cursoCorto(cu))}<input type="text" inputmode="numeric" data-hc="${cu.id}" value="${carga(cu.id).horas}" aria-label="Horas de ${esc(cu.nombre)}"></label>`).join("")}</div></details>`; };
+    const fin=()=>{ sincronizarLecciones(); guardar(); render(); listo=true; const y=$(".sh-b",ov).scrollTop; pintar(); $(".sh-b",ov).scrollTop=y; };
+    C.onchange=async e=>{ const x=e.target;
+      if(x.dataset.hc){ const v=Math.round(+x.value||0), c=carga(x.dataset.hc); if(v<1||v>20){ toast("Las horas van de 1 a 20"); x.value=c.horas; return; } c.horas=v; c.horasCo=Math.min(c.horasCo||0,v); setTimeout(fin,350); return; }
+      if(!("todos" in x.dataset) && !x.dataset.cu) return; let t=x.value; const cs="todos" in x.dataset?S.cursos.filter(cu=>carga(cu.id)&&!carga(cu.id).docenteId).map(cu=>cu.id):[x.dataset.cu];
+      if(t==="+"){ t=await nuevoProfesor(`Para ${a} en ${cs.length===1?curso(cs[0]).nombre:cs.length+" cursos"}.`); if(!t){ pintar(); return; } } else if("todos" in x.dataset && !t) return;
+      cs.forEach(cu=>poner(cu,t||null)); fin(); };
+    C.onclick=e=>{ if(e.target.id==="pBas"){ crearCursosBasica(); fin(); } };
+    pintar(); });
 }
 function editarCurso(id){
   const c=id?curso(id):{nombre:"",sala:""};
