@@ -121,13 +121,42 @@ const EFEM = [
     "También saludamos a los asistentes de la educación, a las educadoras de párvulos, a las educadoras diferenciales y a todo el equipo de nuestro colegio, porque educar es una tarea que se hace entre muchos."],
    c:"El mejor regalo para un profesor es ver a sus estudiantes aprender, respetarse y crecer. Gracias por su paciencia, su esfuerzo y su cariño. ¡Feliz día!", a:["Palabras de agradecimiento de un estudiante de cada nivel","Entrega de un presente a los profesores","Canción dedicada a los docentes"]}
 ];
-/* Libreto completo sin IA: el profesor solo cambia nombres y números */
-function libretoListo(x, o){ const P = (k)=> `Presentador ${k % 2 + 1}: `, L = []; let k = 0; const di = (t)=> L.push(P(k++) + t), t = (s)=> L.push("", "# " + s), N = (o.num.length ? o.num : x.a).filter(z=> !/himno nacional/i.test(z));
-  L.push("# Antes de comenzar", "[Revisar micrófono, parlantes, bandera e himno. Los cursos se ubican en silencio y los presentadores toman su lugar.]");
-  t("Bienvenida"); di(`Muy ${o.saludo || "buenos días"}, directivos, docentes, asistentes de la educación, estudiantes y familias que hoy nos acompañan. Les damos la más cordial bienvenida al acto de conmemoración: ${x.n}.`); di(`El ${o.curso} del Colegio Juan Pablo Segundo ha preparado este acto con mucho cariño. Los invitamos a participar con atención, respeto y alegría.`);
-  t("Himno Nacional"); di("Para comenzar, nos ponemos de pie, nos sacamos los gorros y entonamos con respeto el Himno Nacional de Chile."); L.push("[Se entona el Himno Nacional.]"); di("Muchas gracias. Pueden tomar asiento.");
-  t("Reseña: " + x.n); x.r.forEach(di);
-  N.forEach((z, i)=>{ t(z); di(i ? `Continuamos con nuestro programa. A continuación presentamos: ${z}. Les pedimos recibirlo con un fuerte aplauso.` : `Luego de conocer la importancia de esta fecha, los invitamos a disfrutar del siguiente momento: ${z}. ¡Recibámoslo con un aplauso!`); L.push(`[Presentación: ${z}.]`); di(i % 2 ? "Agradecemos esta presentación y felicitamos a quienes participaron." : "Muchas gracias. Detrás de esta presentación hay ensayo, esfuerzo y trabajo en equipo."); });
-  t("Reflexión final"); di("Antes de terminar, queremos dejarles una reflexión para compartir en la sala y en la casa."); di(x.c);
-  t("Cierre"); di("Agradecemos a la dirección del colegio, a los profesores, a los asistentes de la educación y a cada estudiante que hizo posible este acto."); di("Con estas palabras damos por finalizada nuestra conmemoración. Les pedimos volver a sus salas en orden, siguiendo las indicaciones de sus profesores. ¡Muchas gracias y que tengan un excelente día!"); L.push("[Los cursos se retiran por niveles.]");
+/* ---------- Acto cívico: siempre las mismas partes y en el mismo orden ----------
+   Bienvenida (fecha, curso, quién lo preparó y efeméride), oración del colegio, Himno Nacional, lectura de la efeméride, finalización y paso a las salas */
+const PARTES_ACTO = ["Bienvenida","Oración del colegio","Himno Nacional","Lectura de la efeméride","Finalización del acto","Paso a las salas"];
+const esCivico = ()=> v_("acEf") !== "" || /cívico|Aniversario|Día del Alumno/.test(v_("acTipo"));
+const quienActo = ()=>{ const n = nombreProf().trim(); return n ? (/^profesora/i.test(ajustes.enc4 || "") ? "la profesora " : "el profesor ") + n : ""; };
+/* La próxima vez que toca la efeméride. Si cae en fin de semana, el viernes anterior */
+function fechaEfem(x){ const m = /(\d{1,2}) de ([a-z]+)$/.exec(x.f), M = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]; if(!m) return ""; const h = new Date(), d = new Date(h.getFullYear(), M.indexOf(m[2]), +m[1], 12); if(d < new Date(h.getFullYear(), h.getMonth(), h.getDate())) d.setFullYear(d.getFullYear() + 1); const s = d.getDay(); if(s === 6) d.setDate(d.getDate() - 1); if(s === 0) d.setDate(d.getDate() - 2); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+const fechaActo = (iso)=> iso ? new Date(iso + "T12:00").toLocaleDateString("es-CL", {weekday:"long", day:"numeric", month:"long", year:"numeric"}).replace(",", "") : "";
+const datosActo = ()=>{ const x = v_("acEf") !== "" ? EFEM[+v_("acEf")] : null; return {tema:temaActo() || v_("acTipo"), cada:x && !/solsticio/i.test(x.f) ? x.f : "", fecha:fechaActo(v_("acFe")), curso:nombreCurso(K.curso), quien:v_("acQuien"), oracion:v_("acOra"), pres:v_("acPres"), num:v_("acNum").split("\n").map(z=> z.trim()).filter(z=> z && !/himno nacional|oraci[oó]n del colegio/i.test(z))}; };
+function libretoCivico(o, lectura, cierre){ const L = []; let k = 0; const di = (t)=> L.push(`Presentador ${k++ % 2 + 1}: ${t}`), t = (s)=> L.push(...(L.length ? [""] : []), "# " + s), [A, B, C, D, E, F] = PARTES_ACTO;
+  t(A); if(o.pres) L.push(`[Presentan: ${o.pres}.]`);
+  di(`Muy buenos días, directivos, docentes, asistentes de la educación, estudiantes y familias. Les damos la más cordial bienvenida a nuestro acto cívico${o.fecha ? ` de hoy, ${o.fecha}` : ""}.`);
+  di(`Este acto está a cargo del ${o.curso}${o.quien ? ` y fue preparado por ${o.quien}` : ""}.`);
+  di(`En esta ocasión conmemoramos: ${o.tema}${o.cada ? `, que se recuerda cada ${o.cada}` : ""}. Los invitamos a participar con atención y respeto.`);
+  t(B); di("Nos ponemos de pie y, en silencio, nos preparamos para rezar juntos la oración de nuestro colegio."); if(o.oracion) L.push(...o.oracion.split("\n").map(z=> z.trim()).filter(Boolean)); else L.push("[Se reza la oración del colegio.]");
+  t(C); di("A continuación, entonamos con respeto el Himno Nacional de Chile."); L.push("[Se entona el Himno Nacional.]"); di("Muchas gracias.");
+  t(D + ": " + o.tema); lectura.forEach(di);
+  o.num.forEach((z, i)=>{ t(z); di(i ? `Continuamos con: ${z}. Les pedimos recibirlo con un fuerte aplauso.` : `Ahora los invitamos a disfrutar del siguiente momento: ${z}. ¡Recibámoslo con un aplauso!`); L.push(`[Presentación: ${z}.]`); di("Muchas gracias. Felicitamos a quienes participaron."); });
+  t(E); if(cierre) di(cierre); di(`Agradecemos al ${o.curso}${o.quien ? (/^el /.test(o.quien) ? ", al " + o.quien.slice(3) : ", a " + o.quien) : ""} y a todos ustedes por su atención y su respeto.`); di("Con estas palabras damos por finalizado nuestro acto cívico. ¡Que tengan una excelente jornada!");
+  t(F); di("Ahora cada curso pasa a su sala en orden y en silencio, junto a su profesor o profesora, comenzando por los más pequeños."); L.push("[Los cursos pasan a sus salas.]");
   return L.join("\n"); }
+/* La respuesta de la IA trae «# Lectura» y «# Reflexión». Si vino de otra forma, se rescata el texto; si ya es un libreto armado, no se toca */
+function armarCivico(t){ if(t.includes("# " + PARTES_ACTO[0]) && t.includes("# " + PARTES_ACTO[5])) return t;
+  const G = {l:[], r:[]}; let z = "l"; String(t).replace(/\*\*/g, "").split("\n").map(x=> x.trim()).filter(Boolean).forEach(x=>{ const h = /^#+\s*(.+)$/.exec(x) || /^(Lectura|Reflexi[oó]n(?: final)?):?$/i.exec(x); if(h){ z = /reflex/i.test(h[1]) ? "r" : "l"; return; } if(/^\[.*\]$|^```/.test(x)) return; x = x.replace(/^(?:presentador(?:a)?|estudiante|lector(?:a)?)\s*\d*\s*:\s*/i, "").replace(/^[-•]\s*/, ""); if(x) G[z].push(x); });
+  if(!G.l.length) return t; return libretoCivico(datosActo(), G.l, G.r.join(" ")); }
+function promptCivico(x, tema, min){ const res = min <= 10 ? "200 a 280" : min <= 15 ? "300 a 400" : min <= 20 ? "400 a 550" : min <= 30 ? "600 a 800" : "800 a 1.000", nv = +nivelDeCurso(nombreCurso(K.curso)) || 6;
+  return `Escribe la lectura de la efeméride para un acto cívico del Colegio Juan Pablo Segundo de Los Lagos (Chile). Tema: ${tema}. La leen en voz alta estudiantes del ${nombreCurso(K.curso)}, el ${fechaActo(v_("acFe"))}.
+La bienvenida, la oración del colegio, el Himno Nacional y la despedida ya están escritos: NO los incluyas, no saludes ni te despidas.
+${x ? `Datos ya revisados. Son la base de tu texto: incluye sus ideas principales, puedes explicarlas mejor y adaptarlas a la edad, pero NO cambies ni agregues fechas, cifras, nombres ni citas:
+${x.r.join("\n")}
+Idea para la reflexión: ${x.c}
+` : ""}La lectura tiene entre ${res} palabras, repartidas en ${min <= 15 ? "4 a 6" : "6 a 9"} intervenciones de 2 a 4 oraciones. Explica qué se conmemora y cuándo, qué ocurrió y quiénes participaron, un detalle que interese a los estudiantes y por qué importa hoy.
+La reflexión tiene 2 o 3 oraciones y deja una idea que se pueda practicar en el colegio.
+Si no estás seguro de una fecha, una cifra o un nombre, no lo escribas: explica la idea sin ese dato. No inventes citas. ${nv <= 4 ? "Oraciones cortas y palabras conocidas" : "Lenguaje claro"}, fácil de leer en voz alta, tono solemne pero cercano, español de Chile.
+Entrega solo esto, una intervención por línea, sin nombres de presentadores:
+# Lectura
+(intervenciones)
+# Reflexión
+(reflexión)`; }

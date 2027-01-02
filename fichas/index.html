@@ -1188,7 +1188,7 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 .lc-dd[open] > summary{background:#f3f8fc; border-bottom:1px solid #e3edf3}
 .oa-multi.uno > button:not(.on):not(.lc-cam){display:none!important} .oa-multi.uno{display:grid!important; grid-template-columns:1fr 1fr!important; gap:8px} .lc-todos{display:block; width:100%; min-height:44px; margin:6px 0 4px; border:0; background:none; color:#17658d; font-weight:800; font-size:14.5px; text-decoration:underline; text-underline-offset:3px} .lh{border-top:1px solid var(--line); padding:8px 0 10px} .lh-c{display:grid; grid-template-columns:auto 1fr 44px 44px; gap:8px; align-items:center} .lh-c b{font-size:15px; color:var(--marino)} .lh-c b::first-letter{text-transform:uppercase} .lh-c span{justify-self:start; padding:3px 9px; border-radius:8px; background:#e8f1f8; color:#17658d; font-weight:800; font-size:12.5px} .lh-c .btn-ico{min-width:44px; min-height:44px} .lh p{margin:0; font-size:14.5px; line-height:1.4} .cob-av{list-style:none; margin:0 0 8px; padding:0} .cob-av li{position:relative; padding:6px 0 6px 24px; font-size:14px; line-height:1.35} .cob-av li::before{content:""; position:absolute; left:2px; top:10px; width:11px; height:11px; border:2px solid #9aa9b4; border-radius:50%} .cob-av li.si::before{background:#1e8a5f; border-color:#1e8a5f} .cob-av small{color:#17734c; font-weight:700} .cob-no summary{min-height:44px; display:flex; align-items:center; color:#17658d; font-weight:800; font-size:14.5px; cursor:pointer} .lc-falta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; padding:8px 8px 8px 12px; border-radius:12px; background:#fff6dd; color:#6b4a00; font-size:14px; font-weight:600; line-height:1.3} .lc-falta button{flex:none; min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:#6b4a00; color:#fff; font-weight:800; font-size:14.5px} .lc-dd[data-ci] > summary small{white-space:normal!important; overflow:visible!important; line-height:1.35; text-align:left} .lc-dd[data-ci] > summary > span{min-width:0; flex:1} .lc-hab{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}  .pm-tema{padding:0 0 14px} .pm-tema + .pm-tema{border-top:1px solid var(--line); padding-top:12px} .pm-tema:last-child{padding-bottom:0} .pm-tema .pm-oa{margin:0 0 8px} @media (max-width:480px){ .lc-hab button{font-size:13px!important; letter-spacing:-.1px} } .lc-hab button{line-height:1.15; min-height:46px; padding:6px 4px; border:1.5px solid #d3e0ea; border-radius:12px; background:#fff; color:var(--marino); font-weight:800; font-size:14px} .lc-hab button.on{background:var(--marino); border-color:var(--marino); color:#fff} .lc-ya{display:block; margin-top:3px; color:#17734c; font-weight:700; font-size:12.5px} .lc-ops{padding:2px 14px 6px} .lc-ops .lc-ind:last-child{border-bottom:0}
 </style>
-<link rel="stylesheet" href="tema.css?v=4.13.1">
+<link rel="stylesheet" href="tema.css?v=4.14.0">
 <style>html,body{overscroll-behavior-y:none}</style>
 <script src="../lib/fotos-heic-1.0.0.js"></script>
 <script>
@@ -1586,18 +1586,18 @@ input.inp[list]::-webkit-calendar-picker-indicator{opacity:0}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="caligrafia.js?v=4.13.1"></script>
-<script src="omr.js?v=4.13.1"></script>
-<script src="simcemat.js?v=4.13.1"></script>
-<script src="modelos.js?v=4.13.1"></script>
-<script src="modelos2.js?v=4.13.1"></script>
-<script src="modelos3.js?v=4.13.1"></script>
-<script src="real.js?v=4.13.1"></script>
-<script src="imagenes.js?v=4.13.1"></script>
-<script src="precisas.js?v=4.13.1"></script>
+<script src="caligrafia.js?v=4.14.0"></script>
+<script src="omr.js?v=4.14.0"></script>
+<script src="simcemat.js?v=4.14.0"></script>
+<script src="modelos.js?v=4.14.0"></script>
+<script src="modelos2.js?v=4.14.0"></script>
+<script src="modelos3.js?v=4.14.0"></script>
+<script src="real.js?v=4.14.0"></script>
+<script src="imagenes.js?v=4.14.0"></script>
+<script src="precisas.js?v=4.14.0"></script>
 <script>
 "use strict";
-const VERSION_APP = "4.13.1";
+const VERSION_APP = "4.14.0";
 
 /* ---------- Datos fijos ---------- */
 const ASIGNATURAS = ["Educación Física y Salud","Lenguaje y Comunicación","Matemática","Ciencias Naturales","Historia, Geografía y Cs. Sociales","Inglés","Artes Visuales","Música","Tecnología","Orientación","Religión"];
@@ -5712,7 +5712,7 @@ function panelRedaccion(c, cfg){
         catch(e){ toast(e.message, 4200); } finally{ cargando(false); }
       } else {
         const cod = conCodigos(p + "\n\nEntrega solo el texto final, listo para copiar, sin comentarios antes ni después.", [v_("rdAl")]), txt = cod.t, T = $("#rdTxt");
-        $("#rdOut").style.display = "block"; T.value = ""; T.placeholder = cod.n ? "Pega aquí la respuesta del chat: los nombres vuelven solos (en la instrucción van como códigos)." : "Pega aquí la respuesta del chat."; T.oninput = ()=>{ const v = cod.repone(T.value); if(v !== T.value) T.value = v; };
+        $("#rdOut").style.display = "block"; T.value = ""; T.placeholder = cod.n ? "Pega aquí la respuesta del chat: los nombres vuelven solos (en la instrucción van como códigos)." : "Pega aquí la respuesta del chat."; T.oninput = ()=>{ const v = cod.repone(T.value); if(v !== T.value) T.value = v; }; if(cfg.finalManual) T.onchange = ()=>{ if(T.value.trim()) T.value = cfg.final(T.value.trim()); };
         const archivo = new File([txt], cfg.archivo + ".txt", {type:"text/plain"});
         if(navigator.canShare && navigator.canShare({files:[archivo]})){ try{ await navigator.share({files:[archivo], text:"Redacta el texto siguiendo las instrucciones del archivo adjunto."}); return; }catch(e){ if(e.name === "AbortError") return; } }
         toast(await copiar(txt) ? "Instrucción copiada: pégala en Claude y trae aquí la respuesta. Con la IA activada se redacta aquí mismo." : "No se pudo copiar", 5000);
@@ -7929,17 +7929,23 @@ const temaActo = ()=>{ const x = EFEM[+v_("acEf")]; return v_("acEf") !== "" && 
 HERR.acto = (c)=> panelRedaccion(c, {tit:"Nuevo libreto", archivo:"Instrucción libreto de acto", conCurso:true,
   doc:()=>({titulo:"Libreto · " + (temaActo() || v_("acTipo")), asig:""}),
   campos:()=>`<label class="campo"><span>Efeméride</span><select class="inp" id="acEf"><option value="">— Otra: la escribo yo —</option>${EFEM.map((x, i)=> `<option value="${i}">${esc(x.n)} (${esc(x.f)})</option>`).join("")}</select></label>
-    <div id="acOtra"><label class="campo"><span>Tipo de acto</span><select class="inp" id="acTipo"><option>Acto cívico semanal</option><option>Efeméride</option><option>Aniversario del colegio</option><option>Día del Alumno</option><option>Licenciatura</option><option>Premiación</option><option>Otro</option></select></label>
+    <div id="acOtra"><label class="campo"><span>Tipo de acto</span><select class="inp" id="acTipo"><option>Acto cívico</option><option>Aniversario del colegio</option><option>Día del Alumno</option><option>Licenciatura</option><option>Premiación</option><option>Otro</option></select></label>
     <label class="campo"><span>Tema</span><input class="inp" id="acTema" placeholder="Ej: Día de la Convivencia Escolar"></label></div>
-    <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acFe" value="${hoyISO()}"></label><label class="campo"><span>Duración</span><select class="inp" id="acDur"><option>15 minutos</option><option>20 minutos</option><option selected>30 minutos</option><option>45 minutos</option></select></label></div>
-    <label class="campo"><span>Números del programa (uno por línea, opcional)</span><textarea class="inp" id="acNum" placeholder="Ej:&#10;Baile del 4° básico&#10;Premiación del campeonato"></textarea></label>
+    <div class="fila2"><label class="campo"><span>Fecha</span><input class="inp" type="date" id="acFe" value="${hoyISO()}"></label><label class="campo"><span>Duración</span><select class="inp" id="acDur"><option>10 minutos</option><option selected>15 minutos</option><option>20 minutos</option><option>30 minutos</option><option>45 minutos</option></select></label></div>
+    <label class="campo"><span>Quién preparó el acto</span><input class="inp" id="acQuien" value="${esc(quienActo())}" placeholder="Ej: la profesora Ana Soto"></label>
+    <div id="acOraZ"><label class="campo"><span>Oración del colegio</span><textarea class="inp" id="acOra" rows="4" placeholder="Pégala una vez y queda guardada. Si la dejas vacía, el libreto dice cuándo se reza.">${esc(ajustes.oracion || "")}</textarea></label></div>
+    <label class="campo"><span>Números artísticos o deportivos (uno por línea, opcional)</span><textarea class="inp" id="acNum" placeholder="Ej:&#10;Baile del 4° básico&#10;Premiación del campeonato"></textarea></label>
     <label class="campo"><span>Presentadores (opcional)</span><input class="inp" id="acPres" placeholder="Ej: dos estudiantes del 8° básico"></label>`,
   despues:()=>{ $("#rdIr").insertAdjacentHTML("afterend", `<button type="button" class="btn sec full" id="acListo" style="margin-top:8px">Libreto listo, sin IA</button><p class="nota" id="acNota" style="margin-top:8px"></p>`);
-    const ver = ()=>{ const x = v_("acEf") !== ""; $("#acOtra").style.display = x ? "none" : ""; $("#acListo").style.display = x ? "" : "none"; $("#acNota").textContent = x ? "La reseña viene completa y con datos revisados. La IA la usa como base y la adapta al curso." : "Si la efeméride no está en la lista, revisa las fechas y los nombres que escriba la IA antes de leerlos en el acto."; };
-    $("#acEf").onchange = ver; ver();
-    $("#acListo").onclick = ()=>{ const x = EFEM[+v_("acEf")]; $("#rdTxt").value = libretoListo(x, {curso:nombreCurso(K.curso), num:v_("acNum").split("\n").map(z=> z.trim()).filter(Boolean)}); $("#rdOut").style.display = "block"; $("#rdOut").scrollIntoView({behavior:"smooth"}); }; },
+    const ver = ()=>{ const x = v_("acEf") !== ""; $("#acOtra").style.display = x ? "none" : ""; $("#acOraZ").style.display = esCivico() ? "" : "none"; $("#acListo").style.display = x ? "" : "none"; $("#acNota").textContent = (esCivico() ? "Orden: bienvenida, oración del colegio, Himno Nacional, lectura de la efeméride, finalización y paso a las salas. " : "") + (x ? "La reseña viene completa y con datos revisados. La IA la adapta al curso." : "Revisa las fechas y los nombres que escriba la IA antes de leerlos en el acto."); };
+    $("#acEf").onchange = ()=>{ const x = EFEM[+v_("acEf")], f = v_("acEf") !== "" && fechaEfem(x); if(f) $("#acFe").value = f; ver(); }; $("#acTipo").onchange = ver; ver();
+    $("#acOra").onchange = ()=>{ ajustes.oracion = $("#acOra").value.trim(); LS.set("ajustes", ajustes); };
+    $("#acListo").onclick = ()=>{ const x = EFEM[+v_("acEf")]; $("#rdTxt").value = libretoCivico(datosActo(), x.r, x.c); $("#rdOut").style.display = "block"; $("#rdOut").scrollIntoView({behavior:"smooth"}); }; },
+  /* En el acto cívico la IA escribe solo la lectura y la reflexión: el orden y las partes fijas los pone la app */
+  final:(t)=> esCivico() ? armarCivico(t) : t, finalManual:true,
   prompt:()=>{ const tema = temaActo(), x = v_("acEf") !== "" ? EFEM[+v_("acEf")] : null, min = parseInt(v_("acDur")) || 30, pal = {15:["700","900"], 20:["900","1.200"], 30:["1.200","1.500"], 45:["1.600","2.000"]}[min] || ["1.200","1.500"], res = min < 20 ? "250 a 320" : min < 45 ? "350 a 450" : "450 a 600";
-    if(!tema && /Efeméride|Otro/.test(v_("acTipo"))){ toast("Elige la efeméride o escribe el tema"); return null; }
+    if(!tema && /cívico|Otro/.test(v_("acTipo"))){ toast("Elige la efeméride o escribe el tema"); return null; }
+    if(esCivico()) return promptCivico(x, tema, min);
     return `Escribe el libreto completo para un ${x ? "acto de conmemoración" : v_("acTipo")}${tema ? " sobre: " + tema : ""} en el Colegio Juan Pablo Segundo de Los Lagos (Chile), a cargo del ${nombreCurso(K.curso)}, el ${fISO(v_("acFe"))}. Duración del acto: ${v_("acDur")}. Presentadores: ${v_("acPres") || "dos estudiantes"}.
 Números del programa: ${v_("acNum") ? v_("acNum").split("\n").filter(Boolean).join("; ") : "propón un programa realista para un colegio" + (x ? ` (ideas: ${x.a.join("; ")})` : " (himno, reseña, uno o dos números artísticos o deportivos, palabras finales)")}.
 ${x ? `Reseña con datos ya revisados. Es la base de tu texto: incluye todas sus ideas, puedes explicarlas mejor y adaptarlas a la edad, pero NO cambies ni agregues fechas, cifras, nombres ni citas:
@@ -9993,41 +9999,41 @@ setTimeout(revisarVersion, 2500);
 avisoRed();
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) revisarVersion(); });
 </script>
-<script src="laminas.js?v=4.13.1"></script>
-<script src="clases.js?v=4.13.1"></script>
-<script src="escenas.js?v=4.13.1"></script>
-<script src="pauta.js?v=4.13.1"></script>
-<script src="fotos.js?v=4.13.1"></script>
-<script src="lecturas.js?v=4.13.1"></script>
-<script src="actos.js?v=4.13.1"></script>
-<script src="aula.js?v=4.13.1"></script>
-<script src="ejemplos.js?v=4.13.1"></script>
-<script src="mantener.js?v=4.13.1"></script>
-<script src="accesible.js?v=4.13.1"></script>
-<script src="arreglos.js?v=4.13.1"></script>
-<script src="comprobar.js?v=4.13.1"></script>
-<script src="diagnostico.js?v=4.13.1"></script>
-<script src="analisis.js?v=4.13.1"></script>
-<script src="guiafoto.js?v=4.13.1"></script>
-<script src="redaccion.js?v=4.13.1"></script>
-<script src="criterios.js?v=4.13.1"></script>
-<script src="sinimagen.js?v=4.13.1"></script>
-<script src="simcecn.js?v=4.13.1"></script>
-<script src="banco.js?v=4.13.1"></script>
-<script src="variedad.js?v=4.13.1"></script>
-<script src="letra.js?v=4.13.1"></script>
-<script src="color.js?v=4.13.1"></script>
-<script src="anual.js?v=4.13.1"></script>
-<script src="tarjetas.js?v=4.13.1"></script>
-<script src="registro.js?v=4.13.1"></script>
-<script src="manana.js?v=4.13.1"></script>
-<script src="semana.js?v=4.13.1"></script>
-<script src="cobertura.js?v=4.13.1"></script>
-<script src="cuenta.js?v=4.13.1"></script>
-<script src="formativa.js?v=4.13.1"></script>
-<script src="ayuda.js?v=4.13.1"></script>
-<script src="orden.js?v=4.13.1"></script>
-<script src="trabajos.js?v=4.13.1"></script>
-<script src="informe.js?v=4.13.1"></script>
+<script src="laminas.js?v=4.14.0"></script>
+<script src="clases.js?v=4.14.0"></script>
+<script src="escenas.js?v=4.14.0"></script>
+<script src="pauta.js?v=4.14.0"></script>
+<script src="fotos.js?v=4.14.0"></script>
+<script src="lecturas.js?v=4.14.0"></script>
+<script src="actos.js?v=4.14.0"></script>
+<script src="aula.js?v=4.14.0"></script>
+<script src="ejemplos.js?v=4.14.0"></script>
+<script src="mantener.js?v=4.14.0"></script>
+<script src="accesible.js?v=4.14.0"></script>
+<script src="arreglos.js?v=4.14.0"></script>
+<script src="comprobar.js?v=4.14.0"></script>
+<script src="diagnostico.js?v=4.14.0"></script>
+<script src="analisis.js?v=4.14.0"></script>
+<script src="guiafoto.js?v=4.14.0"></script>
+<script src="redaccion.js?v=4.14.0"></script>
+<script src="criterios.js?v=4.14.0"></script>
+<script src="sinimagen.js?v=4.14.0"></script>
+<script src="simcecn.js?v=4.14.0"></script>
+<script src="banco.js?v=4.14.0"></script>
+<script src="variedad.js?v=4.14.0"></script>
+<script src="letra.js?v=4.14.0"></script>
+<script src="color.js?v=4.14.0"></script>
+<script src="anual.js?v=4.14.0"></script>
+<script src="tarjetas.js?v=4.14.0"></script>
+<script src="registro.js?v=4.14.0"></script>
+<script src="manana.js?v=4.14.0"></script>
+<script src="semana.js?v=4.14.0"></script>
+<script src="cobertura.js?v=4.14.0"></script>
+<script src="cuenta.js?v=4.14.0"></script>
+<script src="formativa.js?v=4.14.0"></script>
+<script src="ayuda.js?v=4.14.0"></script>
+<script src="orden.js?v=4.14.0"></script>
+<script src="trabajos.js?v=4.14.0"></script>
+<script src="informe.js?v=4.14.0"></script>
 </body>
 </html>
