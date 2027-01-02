@@ -135,8 +135,8 @@ function libretoCivico(o, lectura, cierre){ const L = []; let k = 0; const di = 
   di(`Muy buenos días, directivos, docentes, asistentes de la educación, estudiantes y familias. Les damos la más cordial bienvenida a nuestro acto cívico${o.fecha ? ` de hoy, ${o.fecha}` : ""}.`);
   di(`Este acto está a cargo del ${o.curso}${o.quien ? ` y fue preparado por ${o.quien}` : ""}.`);
   di(`En esta ocasión conmemoramos: ${o.tema}${o.cada ? `, que se recuerda cada ${o.cada}` : ""}. Los invitamos a participar con atención y respeto.`);
-  t(B); di("Nos ponemos de pie y, en silencio, nos preparamos para rezar juntos la oración de nuestro colegio."); if(o.oracion) L.push(...o.oracion.split("\n").map(z=> z.trim()).filter(Boolean)); else L.push("[Se reza la oración del colegio.]");
-  t(C); di("A continuación, entonamos con respeto el Himno Nacional de Chile."); L.push("[Se entona el Himno Nacional.]"); di("Muchas gracias.");
+  t(B); di("A continuación, realizamos juntos la oración de nuestro colegio."); if(o.oracion) L.push(...o.oracion.split("\n").map(z=> z.trim()).filter(Boolean)); else L.push("[Se realiza la oración del colegio.]");
+  t(C); di("Ahora, entonamos con respeto el Himno Nacional de Chile."); L.push("[Se entona el Himno Nacional.]"); di("Muchas gracias.");
   t(D + ": " + o.tema); lectura.forEach(di);
   o.num.forEach((z, i)=>{ t(z); di(i ? `Continuamos con: ${z}. Les pedimos recibirlo con un fuerte aplauso.` : `Ahora los invitamos a disfrutar del siguiente momento: ${z}. ¡Recibámoslo con un aplauso!`); L.push(`[Presentación: ${z}.]`); di("Muchas gracias. Felicitamos a quienes participaron."); });
   t(E); if(cierre) di(cierre); di(`Agradecemos al ${o.curso}${o.quien ? (/^el /.test(o.quien) ? ", al " + o.quien.slice(3) : ", a " + o.quien) : ""} y a todos ustedes por su atención y su respeto.`); di("Con estas palabras damos por finalizado nuestro acto cívico. ¡Que tengan una excelente jornada!");
@@ -148,7 +148,7 @@ function armarCivico(t){ if(t.includes("# " + PARTES_ACTO[0]) && t.includes("# "
   if(!G.l.length) return t; return libretoCivico(datosActo(), G.l, G.r.join(" ")); }
 function promptCivico(x, tema, min){ const res = min <= 10 ? "200 a 280" : min <= 15 ? "300 a 400" : min <= 20 ? "400 a 550" : min <= 30 ? "600 a 800" : "800 a 1.000", nv = +nivelDeCurso(nombreCurso(K.curso)) || 6;
   return `Escribe la lectura de la efeméride para un acto cívico del Colegio Juan Pablo Segundo de Los Lagos (Chile). Tema: ${tema}. La leen en voz alta estudiantes del ${nombreCurso(K.curso)}, el ${fechaActo(v_("acFe"))}.
-La bienvenida, la oración del colegio, el Himno Nacional y la despedida ya están escritos: NO los incluyas, no saludes ni te despidas.
+La bienvenida, la oración del colegio, el Himno Nacional y la despedida ya están escritos: NO los incluyas, no saludes ni te despidas. Todos están siempre de pie: no pidas ponerse de pie ni sentarse.
 ${x ? `Datos ya revisados. Son la base de tu texto: incluye sus ideas principales, puedes explicarlas mejor y adaptarlas a la edad, pero NO cambies ni agregues fechas, cifras, nombres ni citas:
 ${x.r.join("\n")}
 Idea para la reflexión: ${x.c}
