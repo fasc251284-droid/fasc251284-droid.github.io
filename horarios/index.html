@@ -656,7 +656,7 @@ nav.tabs .glo.on{display:block; position:absolute; top:2px; left:calc(50% + 9px)
 </nav>
 
 <script>
-const VERSION_APP = "4.1.0";
+const VERSION_APP = "4.2.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -1761,6 +1761,16 @@ function nuevoProfesor(donde){ return new Promise(ok=>{ let r=null; const buscar
       if(!n){ e.textContent="Escribe el nombre."; $("#npN",v).focus(); return false; } if(ya){ r=ya.id; return; } if(!con){ e.textContent="Escribe sus horas de contrato, de 1 a 44."; $("#npC",v).focus(); return false; }
       r=uid(); S.docentes.push({id:r,nombre:n,contrato:con,bloqueos:[],dias:[1,1,1,1,1],asigs:[]}); }}],v=>setTimeout(()=>$("#npN",v)?.focus(),60));
   new MutationObserver((_,o)=>{ if(!ov.isConnected){ o.disconnect(); ok(r); } }).observe(document.body,{childList:true}); }); }
+/* Nombre de un taller: en todos sus cursos o solo en algunos. Conserva profesor, horas y lugar en el horario */
+function cambiarNombreAsig(a){ return new Promise(ok=>{ let r=null; const cs=S.cursos.filter(cu=>S.cargas.some(c=>igual(c.asig,a) && cursosDe(c).includes(cu.id))), el=new Set(cs.map(c=>c.id));
+  const ov=hoja("Cambiar el nombre",`<label class="campo">Nombre nuevo<input class="in" id="cnN" autocomplete="off" value="${esc(a)}"></label>${cs.length>1?`<p style="margin:4px 0 8px">¿En qué cursos?</p><div class="asg-c">${cs.map(c=>`<button type="button" class="on" data-cn="${c.id}" aria-pressed="true">${esc(cursoCorto(c))}</button>`).join("")}</div>`:""}<p class="nota" id="cnE" style="margin:10px 0 0;color:var(--mal);font-weight:650"></p><p class="nota" style="margin:8px 0 0">El profesor, las horas y el lugar en el horario se mantienen.</p>`,
+    [{t:"Volver"},{t:"Cambiar nombre",cls:"pri",fn:v=>{ const n=$("#cnN",v).value.trim().replace(/\s+/g," "), e=$("#cnE",v); if(!n){ e.textContent="Escribe el nombre."; return false; } if(n===a){ e.textContent="Ese es el nombre que ya tiene."; return false; } if(cs.length && !el.size){ e.textContent="Marca al menos un curso."; return false; }
+      const L=S.cargas.filter(c=>igual(c.asig,a) && cursosDe(c).some(x=>el.has(x))), ya=cs.filter(c=>el.has(c.id) && !igual(n,a) && S.cargas.some(x=>!L.includes(x) && igual(x.asig,n) && cursosDe(x).includes(c.id)));
+      if(ya.length){ e.textContent=`${ya.map(cursoCorto).join(", ")} ya tiene ${n}. Usa otro nombre.`; return false; }
+      const antes=S.docentes.filter(d=>(d.asigs||[]).some(x=>igual(x,a))); L.forEach(c=>{ c.asig=n; }); S.cargas.forEach(c=>{ if(c.div?.asig && igual(c.div.asig,a) && cursosDe(c).some(x=>el.has(x))) c.div.asig=n; });
+      const queda=S.cargas.some(c=>igual(c.asig,a)); S.docentes.forEach(d=>{ const h=x=>S.cargas.some(c=>c.docenteId===d.id && igual(c.asig,x)), t=antes.includes(d); if(!t && !h(n)) return; const l=(d.asigs||[]).filter(x=>!igual(x,a) && !igual(x,n)); if(h(a) || (t && queda && !h(n))) l.push(a); if(h(n) || (t && !queda)) l.push(n); d.asigs=l; });
+      tocarCargas(); guardar(); render(); toast(`Ahora se llama ${n}`); r=n; }}],v=>{ $$("[data-cn]",v).forEach(b=>b.onclick=()=>{ const k=b.dataset.cn, on=!el.has(k); on?el.add(k):el.delete(k); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }); setTimeout(()=>{ const i=$("#cnN",v); i?.focus(); i?.select(); },60); });
+  new MutationObserver((_,o)=>{ if(!ov.isConnected){ o.disconnect(); ok(r); } }).observe(document.body,{childList:true}); }); }
 /* Una fila por curso: se elige quién la hace y queda guardado al instante */
 function abrirAsignatura(a){
   const todas=listaAsignaturas(), pos=todas.findIndex(x=>igual(x,a)), sig=pos>=0?todas[pos+1]:null;
@@ -1781,14 +1791,14 @@ function abrirAsignatura(a){
         ${sin.length?`<p class="aviso-g">Falta elegir el curso de ${esc(sin.map(d=>d.nombre).join(", "))}. Ve al curso que corresponde y elige su nombre.</p>`:""}
         ${faltan.length>1?`<label class="campo todos-g">Poner a la misma persona en los ${faltan.length} cursos que faltan<select class="in" data-todos>${ops("","Elige a la persona")}</select></label>`:""}
         ${S.cursos.map(cu=>{ const c=carga(cu.id), t=c?.docenteId||""; return `<label class="fjefe fcur"><span><b>${esc(cu.nombre)}</b><small>${c?c.horas+" h a la semana":"No la tiene"}</small></span><select class="in ${c&&!t?"falta-g":""}" data-cu="${cu.id}">${ops(t,c?"Sin profesor":"No tiene esta asignatura")}</select></label>`; }).join("")}
-        <details class="horas-g" ${abierto?"open":""}><summary>Cambiar las horas semanales</summary><div class="hcurso">${con.map(cu=>`<label>${esc(cursoCorto(cu))}<input type="text" inputmode="numeric" data-hc="${cu.id}" value="${carga(cu.id).horas}" aria-label="Horas de ${esc(cu.nombre)}"></label>`).join("")}</div></details>`; };
+        <details class="horas-g" ${abierto?"open":""}><summary>Cambiar las horas semanales</summary><div class="hcurso">${con.map(cu=>`<label>${esc(cursoCorto(cu))}<input type="text" inputmode="numeric" data-hc="${cu.id}" value="${carga(cu.id).horas}" aria-label="Horas de ${esc(cu.nombre)}"></label>`).join("")}</div></details>${ASIGNATURAS.some(x=>igual(x,a))?"":`<button type="button" class="btn lin full" id="aNom" style="margin-top:8px">Cambiar el nombre</button>`}`; };
     const fin=()=>{ sincronizarLecciones(); guardar(); render(); listo=true; const y=$(".sh-b",ov).scrollTop; pintar(); $(".sh-b",ov).scrollTop=y; };
     C.onchange=async e=>{ const x=e.target;
       if(x.dataset.hc){ const v=Math.round(+x.value||0), c=carga(x.dataset.hc); if(v<1||v>20){ toast("Las horas van de 1 a 20"); x.value=c.horas; return; } c.horas=v; c.horasCo=Math.min(c.horasCo||0,v); setTimeout(fin,350); return; }
       if(!("todos" in x.dataset) && !x.dataset.cu) return; let t=x.value; const cs="todos" in x.dataset?S.cursos.filter(cu=>carga(cu.id)&&!carga(cu.id).docenteId).map(cu=>cu.id):[x.dataset.cu];
       if(t==="+"){ t=await nuevoProfesor(`Para ${a} en ${cs.length===1?curso(cs[0]).nombre:cs.length+" cursos"}.`); if(!t){ pintar(); return; } } else if("todos" in x.dataset && !t) return;
       cs.forEach(cu=>poner(cu,t||null)); fin(); };
-    C.onclick=e=>{ if(e.target.id==="pBas"){ crearCursosBasica(); fin(); } };
+    C.onclick=async e=>{ if(e.target.id==="aNom"){ const n=await cambiarNombreAsig(a); if(n){ ov.remove(); abrirAsignatura(n); } return; } if(e.target.id==="pBas"){ crearCursosBasica(); fin(); } };
     pintar(); });
 }
 function editarCurso(id){
@@ -2051,7 +2061,7 @@ function queCambio(a,b){
   for(const k in C1){ const x=C0[k], y=C1[k]; if(!x) r.push(`Se agregó ${y.nombre}`); else { if(x.jefeId!==y.jefeId) r.push(y.jefeId?`${nd(y.jefeId)} es jefe de ${y.nombre}`:`${y.nombre} quedó sin profesor jefe`); if((x.pie?.n||0)!==(y.pie?.n||0)) r.push(`${y.nombre}: ${plural(y.pie.n,"estudiante")} PIE`); } }
   for(const k in C0) if(!C1[k]) r.push(`Se eliminó ${C0[k].nombre}`);
   const G0=id(a.cargas), G1=id(b.cargas), pr={}; let nh=0, uh="";
-  for(const k in G1){ const x=G0[k], y=G1[k]; if(!x){ nh++; uh=`Se agregó ${y.asig} a ${nc(y.cursoId)}`; continue; } if(x.docenteId!==y.docenteId) (pr[y.asig+"|"+(y.docenteId||"")] ??= []).push(nc(y.cursoId)); if(x.horas!==y.horas){ nh++; uh=`${y.asig} de ${nc(y.cursoId)}: de ${x.horas} a ${y.horas} horas`; } if(x.coId!==y.coId||x.horasCo!==y.horasCo){ nh++; uh=`Cambió el apoyo PIE de ${y.asig} en ${nc(y.cursoId)}`; } if(x.salaId!==y.salaId){ nh++; uh=`Cambió la sala de ${y.asig} en ${nc(y.cursoId)}`; } }
+  for(const k in G1){ const x=G0[k], y=G1[k]; if(!x){ nh++; uh=`Se agregó ${y.asig} a ${nc(y.cursoId)}`; continue; } if(x.asig!==y.asig){ const t=`${x.asig} ahora se llama ${y.asig}`; if(!r.includes(t)) r.push(t); } if(x.docenteId!==y.docenteId) (pr[y.asig+"|"+(y.docenteId||"")] ??= []).push(nc(y.cursoId)); if(x.horas!==y.horas){ nh++; uh=`${y.asig} de ${nc(y.cursoId)}: de ${x.horas} a ${y.horas} horas`; } if(x.coId!==y.coId||x.horasCo!==y.horasCo){ nh++; uh=`Cambió el apoyo PIE de ${y.asig} en ${nc(y.cursoId)}`; } if(x.salaId!==y.salaId){ nh++; uh=`Cambió la sala de ${y.asig} en ${nc(y.cursoId)}`; } }
   for(const k in G0) if(!G1[k] && C1[G0[k].cursoId]){ nh++; uh=`Se quitó ${G0[k].asig} de ${nc(G0[k].cursoId)}`; }
   const vivos=Object.entries(pr).filter(([k])=>k.split("|")[1]); vivos.slice(0,3).forEach(([k,cs])=>{ const [as,t]=k.split("|"); r.push(`${nd(t)} hace ${as} en ${cs.slice(0,4).join(", ")}${cs.length>4?` y ${cs.length-4} cursos más`:""}`); }); if(vivos.length>3) r.push(`Cambiaron los profesores de ${vivos.length-3} asignaturas más`);
   const sinD=Object.entries(pr).filter(([k])=>!k.split("|")[1]); if(sinD.length && Object.keys(D1).length>=Object.keys(D0).length) r.push(`Quedó sin profesor: ${sinD.map(([k,cs])=>`${k.split("|")[0]} en ${cs.join(", ")}`).slice(0,2).join("; ")}`);
