@@ -305,3 +305,395 @@ El desmentido, eso sí, tuvo apenas treinta mil visitas.
 ?V ¿Qué significa «admitió»? | Reconoció | Negó | Gritó | Olvidó
 ?R ¿Cuál es una opinión en el texto? | «No hay ningún premio en eso» | «Superó los dos millones de reproducciones» | «El autor borró el archivo» | «Tuvo treinta mil visitas»
 ?P ¿Qué intención tiene el autor, además de informar? | Promover una actitud crítica en redes sociales | Conseguir seguidores para el video | Enseñar a grabar | Recomendar dormir poco
+@T3:4,4:4|la comprensión de leyendas|texto|Profundizan su comprensión de narraciones.
+T La laguna de los dos colores
+Cuentan en un pueblo del sur que, detrás del cerro, hubo una laguna tan clara que se podían contar las piedras del fondo. La cuidaba Ayün, una niña que cada mañana sacaba las hojas secas del agua con una rama.
+Un verano llegó al pueblo un comerciante llamado Baldomero. Al ver la laguna, quiso llenar cien barriles y venderlos en la ciudad.
+—El agua no es mía —le dijo Ayün—. Puede tomar la que necesite para su viaje, pero no más.
+Baldomero sonrió, aceptó un jarro y se despidió. Sin embargo, esa noche volvió con su carreta. Llenó un barril, después otro y otro. Con cada uno, la laguna bajaba un poco y las ranas cantaban más despacio.
+Cuando iba en el barril número cuarenta, el agua comenzó a ponerse verde. El comerciante miró dentro de los barriles: también estaban verdes y olían a barro. Asustado, los dio vuelta en la orilla y huyó sin su carreta.
+Al amanecer, Ayün encontró la laguna cubierta de un verde oscuro. No lloró. Tomó su rama y limpió la orilla, como siempre. Lo hizo ese día, el siguiente y todos los días del otoño. Con la primera lluvia del invierno, la mitad de la laguna volvió a ser clara. La otra mitad quedó verde para siempre.
+Los abuelos del pueblo dicen que el lado claro recuerda a la niña y el lado verde, al comerciante. Por eso, quien visita la laguna toma solo el agua que cabe en sus manos.
+---
+?L ¿Qué usaba Ayün para limpiar la laguna? | Una rama | Un jarro | Un barril | Una carreta
+?L ¿Cuántos barriles quería llenar Baldomero al llegar? | Cien | Cuarenta | Dos | Uno
+?I ¿Por qué Baldomero volvió de noche? | Porque no quería que lo vieran sacar más agua | Porque había olvidado su carreta junto a la laguna | Porque deseaba escuchar el canto de las ranas | Porque Ayün lo invitó a conocer la laguna
+?S ¿Qué hizo Baldomero justo después de ver el agua verde en los barriles? | Los dio vuelta en la orilla | Pidió ayuda a la niña | Los llevó a la ciudad | Limpió la laguna con una rama
+?I ¿Cómo es Ayün, según lo que hace en la leyenda? | Constante | Miedosa | Ambiciosa | Distraída
+?P ¿Qué explica esta leyenda? | Por qué la laguna tiene dos colores | Por qué las ranas cantan de noche | Cómo se vende el agua en la ciudad | Cómo se construye un barril de madera
+@T3:4,4:4|la comprensión de cuentos|texto|Profundizan su comprensión de narraciones.
+T El paraguas amarillo
+La señora Olga tenía un paraguas amarillo enorme. Lo llevaba siempre, incluso los días de sol, y en la parada del bus todos la miraban con curiosidad.
+—Se le quedó el invierno pegado —bromeaba Nicolás, que esperaba el mismo bus para ir al colegio.
+Una mañana de noviembre, sin una sola nube, Nicolás no aguantó más.
+—Señora Olga, ¿por qué anda con paraguas si no va a llover?
+—Porque no lo traigo para la lluvia —contestó ella, y siguió tejiendo.
+La respuesta lo dejó pensando todo el día. ¿Para qué podía servir un paraguas si no era para la lluvia? Se imaginó que escondía un mapa o que era un bastón disfrazado.
+Al día siguiente se sentó a su lado, decidido a descubrir el secreto. Entonces llegó don Eusebio, un vecino que veía muy poco. Se detuvo en la esquina y movió la cabeza de un lado a otro, como buscando algo. La señora Olga abrió el paraguas y lo levantó lo más alto que pudo. Don Eusebio sonrió y caminó derecho hacia la parada.
+—El amarillo es el único color que todavía distingue bien —le explicó ella a Nicolás en voz baja—. Antes se perdía y tomaba cualquier bus.
+Nicolás sintió calor en las orejas. Recordó todas sus bromas y no supo qué decir.
+El lunes siguiente, la señora Olga no llegó a la parada, porque estaba resfriada. Don Eusebio apareció en la esquina y movió la cabeza, buscando. Entonces, entre la gente, se levantó un chaleco amarillo amarrado a una regla. Lo sostenía Nicolás, parado en la punta de los pies.
+---
+?L ¿Qué hacía la señora Olga mientras esperaba el bus? | Tejía | Leía un mapa | Dormía | Cantaba
+?L ¿Por qué faltó la señora Olga el lunes? | Porque estaba resfriada | Porque llovía mucho | Porque perdió el bus | Porque olvidó el paraguas
+?I ¿Para qué llevaba la señora Olga el paraguas? | Para guiar a don Eusebio | Para apoyarse al caminar | Para cubrirse del sol fuerte | Para esconder un mapa secreto
+?I ¿Por qué Nicolás «sintió calor en las orejas»? | Porque le dio vergüenza | Porque hacía mucho calor | Porque estaba resfriado | Porque se enojó con ella
+?S ¿Cuándo descubre Nicolás el secreto del paraguas? | Cuando don Eusebio sigue el paraguas abierto | Cuando la señora Olga le contesta por primera vez | Cuando se imagina que el paraguas es un bastón | Cuando levanta su chaleco amarillo en la parada
+?I ¿Qué muestra Nicolás al levantar el chaleco? | Que aprendió a ayudar | Que quería jugar en la parada | Que tenía frío esa mañana | Que deseaba hacer otra broma
+@T3:4,4:4|la comprensión de fábulas|texto|Profundizan su comprensión de narraciones.
+T El coro del estanque
+En un estanque vivían ranas, grillos y un pato de voz ronca llamado Ramiro. Cada noche de luna llena los animales preparaban un concierto y todos querían cantar más fuerte que los demás.
+—Mi voz es la mejor —decía la rana Filomena—. Los grillos deberían callarse.
+—Sin nosotros no hay ritmo —respondían los grillos, ofendidos.
+A Ramiro nadie le pedía que cantara. Cuando abría el pico, salía un graznido tan feo que los peces se iban al fondo. Por eso, él prefería escuchar desde los juncos.
+Una noche, el concierto fue un desastre. Filomena cantó tan fuerte que se quedó sin voz. Los grillos, para ganarle, se apuraron y perdieron el ritmo. Las luciérnagas, que eran el público, comenzaron a irse una por una.
+Entonces Ramiro salió de los juncos.
+—Llevo muchas noches escuchándolos —dijo—. Sé cuándo suena mejor cada uno. Si me miran, yo les aviso.
+Filomena quiso reírse, pero no le salió la voz. Como no tenían otra idea, aceptaron. Ramiro subió a una piedra y levantó un ala: cantaron los grillos, suaves y parejos. Levantó la otra: entraron las ranas pequeñas. Cuando juntó las dos, hubo un silencio tan lindo que las luciérnagas volvieron.
+Desde esa noche, el concierto del estanque es famoso en todo el valle. Filomena recuperó su voz y ahora espera su turno. Y Ramiro, que no canta ni una sola nota, recibe siempre el aplauso más largo.
+---
+?L ¿Quiénes eran el público del concierto? | Las luciérnagas | Los grillos | Los peces | Las ranas
+?L ¿Dónde escuchaba Ramiro los conciertos? | En los juncos | En el fondo del estanque | En el valle | Sobre una piedra
+?I ¿Por qué el concierto fue un desastre? | Porque cada uno quiso sonar más que los otros | Porque Ramiro graznó en medio del concierto | Porque los peces se fueron al fondo del estanque | Porque esa noche no había luna llena
+?I ¿Por qué Ramiro sabía dirigir a los demás? | Porque los escuchaba con atención | Porque tenía la voz más fuerte de todos | Porque era el más viejo del estanque | Porque los grillos le enseñaron
+?S ¿Qué hicieron las luciérnagas cuando hubo silencio? | Volvieron al estanque | Se fueron una por una | Cantaron con las ranas | Subieron a una piedra
+?P ¿Qué enseña esta fábula? | Que escuchar también ayuda al grupo | Que el que canta más fuerte siempre gana | Que es mejor no participar en conciertos | Que los animales deben vivir separados
+@T3:6,4:6|la comprensión de artículos informativos|texto|Comprenden textos no literarios.
+T Los caminos invisibles de las hormigas
+Son pequeñas, pero casi nunca se pierden. ¿Cómo lo hacen?
+Un camino de olor
+Seguramente has visto una fila de hormigas que avanza por el patio como si siguiera una línea pintada en el suelo. La línea existe, aunque nosotros no podemos verla: está hecha de olor. Cuando una hormiga encuentra comida, regresa al hormiguero y va dejando en el suelo pequeñas gotas de una sustancia especial. Sus compañeras perciben ese olor con las antenas y lo siguen hasta llegar a la comida.
+Mientras más, mejor
+Cada hormiga que usa el camino deja también su propia gota. Así, el olor se vuelve más fuerte y llegan más hormigas. Cuando la comida se termina, las hormigas dejan de marcar. El olor se borra de a poco y el camino desaparece. De esta manera, nadie pierde tiempo caminando hacia un lugar vacío.
+¿Y si algo corta el camino?
+Si pasas un dedo mojado por encima de la fila, las hormigas se detienen y giran confundidas, porque has borrado una parte del olor. Después de unos minutos, algunas exploran los alrededores, encuentran la continuación y vuelven a marcar la ruta.
+Un trabajo de todas
+En el hormiguero no hay una jefa que dé las órdenes. La reina se dedica a poner huevos. Son las obreras las que, gota a gota, deciden entre todas cuál es el mejor camino.
+---
+?L ¿Con qué perciben el olor las hormigas? | Con las antenas | Con las patas de atrás | Con los ojos | Con la boca
+?L ¿A qué se dedica la reina? | A poner huevos | A marcar el camino | A buscar comida | A dar órdenes
+?I ¿Por qué desaparece un camino de hormigas? | Porque se acaba la comida | Porque la reina ordena que regresen | Porque las hormigas se cansan de caminar | Porque llegan demasiadas hormigas a la vez
+?V ¿Por qué el texto llama «invisibles» a los caminos? | Porque están hechos de olor | Porque están bajo la tierra | Porque son muy cortos | Porque se usan de noche
+?I ¿Qué les pasa a las hormigas si alguien borra una parte del olor? | Se confunden y exploran | Vuelven al hormiguero y no salen más | Siguen caminando como si nada | Esperan a que la reina las guíe
+?P ¿De qué trata principalmente este texto? | De cómo las hormigas siguen un camino | De cómo la reina de las hormigas pone sus huevos | De qué comida prefieren las hormigas del patio | De cómo espantar a las hormigas con agua
+@T3:6,4:6|la comprensión de instrucciones|texto|Comprenden textos no literarios.
+T Un comedero para los pájaros del patio
+En invierno, los pájaros encuentran menos alimento. Con una botella que ya no uses puedes ayudarlos y, de paso, observarlos desde tu ventana.
+Materiales
+Una botella plástica de dos litros, limpia y seca
+Dos cucharas de palo
+Un metro de cordel
+Semillas de maravilla o alpiste sin sal
+Pasos
+1. Pide a un adulto que haga cuatro agujeros en la botella: dos abajo y dos un poco más arriba. Cada par debe quedar frente a frente.
+2. Pasa una cuchara por cada par de agujeros. El mango servirá para que los pájaros se posen y la parte ancha recibirá las semillas.
+3. Agranda un poco el agujero que queda sobre la parte ancha de cada cuchara, para que las semillas puedan caer.
+4. Llena la botella con semillas y ponle la tapa.
+5. Amarra el cordel al cuello de la botella y cuélgala de una rama.
+Consejos
+Elige una rama alta y alejada de los muros, para que los gatos no alcancen el comedero.
+Revisa las semillas cada semana. Si están húmedas, cámbialas, porque pueden enfermar a los pájaros.
+No pongas pan. Los llena, pero no los alimenta bien.
+Los primeros días quizás no llegue nadie. Ten paciencia: los pájaros son desconfiados y necesitan tiempo para acostumbrarse a las cosas nuevas. Cuando uno se atreva, los demás lo seguirán. Entonces podrás anotar en un cuaderno cuántos vienen y a qué hora.
+---
+?L ¿Para qué sirve el mango de la cuchara? | Para que los pájaros se posen | Para que las semillas caigan al suelo | Para colgar la botella | Para tapar los agujeros
+?L ¿Cada cuánto tiempo hay que revisar las semillas? | Cada semana | Cada día | Cada mes | Cada invierno
+?S ¿Qué se hace justo antes de amarrar el cordel? | Se llena la botella y se tapa | Se cuelga la botella de una rama | Se pasan las cucharas por los agujeros | Se limpia y se seca la botella
+?I ¿Por qué hay que colgar el comedero lejos de los muros? | Para evitar a los gatos | Para que las semillas no se mojen | Para verlo mejor desde la ventana | Para que el cordel no se corte
+?I ¿Por qué quizás no lleguen pájaros los primeros días? | Porque desconfían de lo nuevo | Porque en invierno no tienen hambre | Porque no les gustan las semillas | Porque duermen hasta la primavera
+?R ¿Para qué se incluye la sección «Consejos»? | Para lograr que el comedero funcione bien | Para enumerar todo lo que se debe comprar | Para explicar cómo se hacen los agujeros | Para contar cuántos pájaros llegan al patio
+@T3:6,4:6|la comprensión de noticias|texto|Comprenden textos no literarios.
+T La biblioteca que llega en bicicleta
+Una profesora jubilada reparte libros en los sectores rurales de Villa Arrayán.
+Cada sábado, a las nueve de la mañana, Teresa Millar infla las ruedas de su bicicleta, engancha un pequeño carro de madera y parte con sesenta libros a recorrer los caminos de Villa Arrayán. Vuelve pasado el mediodía, casi siempre con el carro más liviano.
+La idea nació hace dos años, cuando cerró la biblioteca del pueblo por problemas en el techo. «Los libros estaban guardados en cajas y los niños no tenían qué leer», cuenta Teresa, quien trabajó treinta años como profesora. Entonces pidió permiso para llevárselos prestados y su hermano, que es carpintero, construyó el carro.
+Al comienzo la esperaban solo tres familias. Hoy visita veintidós casas en cuatro sectores. El sistema es sencillo: cada persona elige un libro, anota su nombre en un cuaderno y lo devuelve cuando Teresa pasa otra vez. No hay multas. «En dos años se han perdido cinco libros», dice ella. «Prefiero pensar que alguien los quiso mucho».
+Entre sus lectores está Julián Soto, de nueve años. «Antes me aburría los sábados. Ahora espero en el portón», comenta. Su abuelo, que no leía desde joven, también se entusiasmó y ya va en su séptima novela.
+El techo de la biblioteca estará reparado en marzo. Cuando le preguntan si entonces descansará, Teresa se ríe: «La biblioteca va a abrir, pero los caminos van a seguir siendo largos».
+---
+?L ¿Quién construyó el carro? | El hermano de Teresa | El abuelo de Julián Soto | Julián Soto | La propia Teresa
+?L ¿Cuántas casas visita Teresa actualmente? | Veintidós | Tres | Sesenta | Cinco
+?I ¿Por qué Teresa comenzó a repartir libros? | Porque los niños se habían quedado sin libros | Porque su hermano le regaló un carro de madera | Porque quería hacer ejercicio en bicicleta los sábados | Porque en el pueblo se habían perdido muchos libros
+?I ¿Por qué el carro vuelve «más liviano»? | Porque trae menos libros | Porque pierde las ruedas | Porque es de madera delgada | Porque Teresa va más lento
+?I ¿Qué quiere decir Teresa con su última frase? | Que seguirá llevando los libros a las casas | Que los caminos deberían repararse pronto | Que está cansada de recorrer tantos caminos | Que la biblioteca no abrirá en marzo
+?R ¿Para qué se incluyen las palabras de Julián? | Para mostrar cómo el proyecto cambió sus sábados | Para explicar cómo se anotan los libros prestados | Para contar por qué se cerró la biblioteca | Para informar cuándo se reparará el techo
+@T3:6,4:6|la comprensión de textos informativos|texto|Comprenden textos no literarios.
+T El pudú, un ciervo de bolsillo
+En los bosques del sur de Chile y de Argentina vive uno de los ciervos más pequeños del mundo.
+Cómo es
+Un pudú adulto mide cerca de cuarenta centímetros de alto, casi lo mismo que un perro mediano, y pesa alrededor de diez kilos. Su pelaje es café rojizo, un color que lo ayuda a pasar inadvertido entre los troncos y las hojas secas. Los machos tienen dos cuernos cortos y sin ramas, que se caen y vuelven a crecer cada año. Las hembras no tienen cuernos. Las crías nacen con manchas blancas que desaparecen a los pocos meses.
+Cómo vive
+Es un animal tímido y solitario. Come hojas, brotes y frutos caídos. Como es tan bajo, a veces se para en dos patas o se sube a un tronco caído para alcanzar las hojas más tiernas. Recorre siempre los mismos senderos, que forman verdaderos túneles entre los arbustos. Si un puma lo persigue, corre en zigzag por esos túneles y se esconde.
+Sus problemas
+Hoy el mayor peligro para el pudú no es el puma. Los bosques donde vive se han reducido, los perros sueltos lo atacan y muchos mueren atropellados al cruzar los caminos.
+¿Qué podemos hacer?
+Si vives cerca de un bosque, no dejes que tu perro salga solo. Si encuentras una cría quieta entre las plantas, no la tomes: su madre la dejó escondida y volverá por ella.
+---
+?L ¿De qué color es el pelaje del pudú adulto? | Café rojizo | Café con manchas blancas | Negro con blanco | Gris oscuro
+?L ¿Qué hace el pudú para alcanzar las hojas más tiernas? | Se para en dos patas | Corre en zigzag por los túneles | Empuja los troncos | Usa sus cuernos
+?I ¿Por qué el texto llama al pudú «un ciervo de bolsillo»? | Porque es muy pequeño | Porque la gente lo lleva en la ropa | Porque se esconde en túneles | Porque guarda su comida
+?I ¿Para qué le sirven al pudú los senderos entre los arbustos? | Para escapar y esconderse | Para encontrar a otros pudúes | Para cruzar los caminos | Para botar sus cuernos
+?V ¿Qué significa «pasar inadvertido» en el texto? | No ser visto | Correr rápido | Quedarse dormido | Perder el camino
+?I ¿Por qué no hay que tomar a una cría que está quieta? | Porque su madre va a regresar | Porque puede morder a quien se acerque | Porque está enferma y puede contagiar | Porque está esperando a un puma
+@T3:4,4:4|la comprensión de cuentos|texto|Profundizan su comprensión de narraciones.
+T La receta con una letra menos
+El domingo era el cumpleaños del tío Lalo, y Maite quiso preparar sola el queque de la abuela. La receta estaba escrita en un papel viejo, con manchas de mantequilla.
+—Yo te la leo —ofreció su hermano Bruno, que recién estaba aprendiendo a leer bien.
+—Dos tazas de harina, tres huevos, una taza de azúcar —leyó él despacio—. Y ahora dice… una cucharada de sal.
+—¿De sal? —preguntó Maite.
+Bruno acercó el papel a sus ojos. Había una mancha justo en el medio de la palabra.
+—Sí, sal. Una cucharada bien llena.
+A Maite le pareció raro, pero la abuela siempre decía que las recetas se respetan. Así que echó la sal, revolvió y metió el molde al horno. El queque subió, se doró y perfumó toda la casa.
+Por la tarde cantaron el cumpleaños feliz. El tío Lalo cortó un trozo grande, lo probó y se quedó muy quieto. Después tomó un vaso de agua. Y después, otro.
+—Está… inolvidable —dijo al fin.
+La abuela probó una miga y pidió ver la receta. Puso el papel contra la luz de la ventana y soltó una carcajada.
+—Aquí no dice «sal». Dice «una pizca de sal». La mancha tapó media línea, y lo de la cucharada es del aceite, que está más abajo.
+Bruno quiso esconderse debajo de la mesa. Pero el tío Lalo levantó su plato.
+—Hace veinte años que como el mismo queque de cumpleaños —dijo—. De este me voy a acordar siempre.
+Esa noche, Maite copió la receta en una hoja limpia, y Bruno la leyó tres veces en voz alta.
+---
+?L ¿Qué había en el papel de la receta? | Manchas de mantequilla | Dibujos de Bruno | Gotas de agua | Migas de queque
+?S ¿Qué hizo el tío Lalo justo después de probar el queque? | Se quedó muy quieto | Cortó otro trozo | Pidió ver la receta | Levantó su plato
+?I ¿Por qué el tío Lalo tomó dos vasos de agua? | Porque el queque estaba muy salado | Porque el queque estaba muy caliente | Porque hacía calor en la casa | Porque había cantado demasiado
+?I ¿Cuál fue la causa del error? | Una mancha tapó una línea | La abuela escribió mal la receta | Maite no quiso oír a su hermano | El horno estaba demasiado fuerte
+?I ¿Cómo se sintió Bruno al saber lo que pasó? | Avergonzado | Orgulloso | Aburrido | Enojado
+?I ¿Para qué copió Maite la receta en una hoja limpia? | Para que no volvieran a equivocarse | Para regalársela al tío Lalo | Para enseñarle a cocinar a la abuela | Para cambiar los ingredientes del queque
+@T4:4,5:4,6:4|la comprensión de narraciones|texto|Analizan aspectos relevantes de narraciones.
+T La bodega del faro
+Aquel verano, Gaspar llegó a la isla convencido de que se aburriría. Su abuelo Ismael había sido el último encargado del faro, y ahora la luz se encendía sola, con un aparato que nadie tenía que tocar.
+—¿Y tú qué haces aquí, si ya no te necesitan? —le preguntó Gaspar la primera tarde.
+El abuelo no respondió. Siguió limpiando los vidrios con un paño, uno por uno.
+El tercer día llovió, y Gaspar bajó a la bodega a buscar algo con qué entretenerse. Encontró una repisa llena de cuadernos idénticos. En cada página había una fecha, la hora y una frase corta: «Niebla. Pasó el Esperanza». «Viento norte. Nadie». «Mar en calma. Saludó el de la lancha roja».
+Leyó hasta que se hizo de noche. Había cuarenta años de noches en esa repisa. En ninguna página el abuelo hablaba de sí mismo, salvo en una: «Hoy nació mi nieto. Encendí la luz diez minutos antes».
+Gaspar subió la escalera con el cuaderno apretado contra el pecho. El abuelo miraba el mar desde la ventana, como siempre a esa hora.
+—¿Por qué la encendiste antes? —preguntó.
+Ismael reconoció el cuaderno y tardó en contestar.
+—Para que alguien más se enterara —dijo—. Un barco me respondió con la bocina. Nunca supe cuál era.
+Afuera, la luz automática giró por primera vez esa noche. Gaspar buscó un lápiz, abrió un cuaderno que estaba en blanco y se sentó junto a la ventana.
+—¿Qué hora es, abuelo?
+El viejo se sacó los lentes, los limpió más de lo necesario y volvió a ponérselos.
+—Las nueve y cuarto —respondió—. Anota que hay poca niebla.
+---
+?L ¿Qué había en la repisa de la bodega? | Cuadernos idénticos | Los vidrios de la ventana | Lentes viejos | Mapas de la isla
+?L ¿Cómo respondió el barco la noche en que nació Gaspar? | Con la bocina | Con una luz | Con una carta | Con un saludo
+?I ¿Qué sentía Gaspar al llegar a la isla? | Que el verano sería aburrido | Que el faro era peligroso | Que su abuelo estaba enfermo | Que pronto sería encargado
+?I ¿Por qué el abuelo encendió antes la luz aquella noche? | Porque quería compartir su alegría | Porque había demasiada niebla | Porque el aparato estaba fallando | Porque un barco se lo había pedido
+?I ¿Qué muestra el abuelo al limpiar sus lentes «más de lo necesario»? | Que estaba emocionado | Que los lentes estaban rotos | Que no quería conversar | Que tenía mucho sueño
+?R ¿Qué cambia en Gaspar entre el comienzo y el final? | Pasa de no entender al abuelo a seguir su trabajo | Pasa de admirar el faro a querer irse de la isla | Pasa de tenerle miedo al mar a viajar en un barco | Pasa de leer los cuadernos a guardarlos con llave
+@T4:6,5:6,6:6|la comprensión de textos informativos|texto|Comprenden y evalúan textos no literarios.
+T Faros: luces que hablan
+Antes de los satélites, una luz en la costa podía salvar un barco completo.
+Para qué se construyeron
+De noche o con niebla, los marinos no podían ver las rocas. Por eso, hace más de dos mil años, se comenzó a encender fuego en lugares altos de la costa. Con el tiempo esas fogatas se convirtieron en torres, y el fuego fue reemplazado por lámparas de aceite y luego por electricidad. En Chile, uno de los primeros faros se encendió en Valparaíso en 1837.
+Cada faro tiene su firma
+Muchas personas creen que los faros solo iluminan el mar. En realidad, su luz casi no sirve para ver el agua: sirve para reconocer el lugar. Cada faro se enciende y se apaga con un ritmo propio. Uno puede dar un destello cada diez segundos; otro, tres destellos seguidos y una pausa. El marino cuenta los segundos, busca ese ritmo en una lista y sabe exactamente frente a qué punto de la costa navega.
+Un truco de vidrio
+Una lámpara común no se vería desde muy lejos. El secreto está en el lente que la rodea, formado por muchos anillos de vidrio. Estos anillos juntan la luz que se escaparía hacia arriba y hacia abajo, y la envían en una sola dirección.
+Los faros hoy
+La mayoría funciona sin una persona a cargo. Los barcos usan satélites para orientarse, pero los faros siguen encendidos. Si los aparatos fallan, la luz de la costa continúa ahí, diciendo lo mismo de siempre.
+---
+?L ¿Cuándo se encendió el faro de Valparaíso que menciona el texto? | En 1837 | Hace dos mil años | Hace diez segundos | En 1937
+?L ¿Qué rodea a la lámpara del faro? | Un lente con anillos de vidrio | Una torre de piedra con aceite | Una lista con ritmos de luz | Un aparato que usa satélites
+?I ¿Por qué el texto dice que cada faro tiene su «firma»? | Porque su ritmo de luz permite reconocerlo | Porque lleva escrito el nombre de quien lo hizo | Porque todos se encienden de la misma manera | Porque su luz ilumina las rocas cercanas
+?I ¿Por qué los faros siguen encendidos en la actualidad? | Porque ayudan si falla un aparato | Porque los barcos todavía no usan satélites | Porque una persona debe vivir en cada faro | Porque iluminan el agua mejor que antes
+?S ¿Qué se usó en los faros después del fuego y antes de la electricidad? | Lámparas de aceite | Anillos de vidrio | Satélites | Fogatas
+?P ¿De qué trata principalmente el texto? | De cómo funcionan los faros | De cómo los marinos construyen sus barcos | De los peligros de navegar durante la niebla | De la historia de la ciudad de Valparaíso
+@T4:6,5:6,6:6|la comprensión de columnas de opinión|texto|Comprenden y evalúan textos no literarios.
+T En defensa del último de la fila
+Por Amelia Barrientos
+En todas las carreras del colegio hay un momento que casi nadie mira. Ya llegó el primero, ya le pusieron la medalla, ya guardaron la mitad de los conos. Entonces, allá lejos, aparece el último. Viene rojo, despeinado, y todavía corre.
+Yo fui esa niña muchas veces, así que sé de qué hablo.
+Se dice que hay que aplaudir a los ganadores porque se esforzaron. Estoy de acuerdo. Pero hagamos un cálculo sencillo: si el primero corrió ocho minutos, el último corrió quince. Pasó casi el doble de tiempo cansado, y además vio cómo todos lo adelantaban. Seguir corriendo cuando vas ganando es fácil, porque el viento parece empujarte. Seguir cuando ya perdiste requiere otra clase de fuerza.
+Algunos piensan que, si se aplaude a todos, el premio deja de tener valor. No propongo repartir medallas como si fueran volantes. La medalla es de quien llegó primero, y está bien. Propongo algo más barato: que nadie guarde los conos antes de tiempo. Que la meta siga siendo una meta hasta que la cruce la última persona.
+El año pasado, en la corrida de mi barrio, un grupo de vecinos se quedó hasta el final. Cuando apareció un señor de setenta años, cuarenta minutos después del ganador, le hicieron un túnel con los brazos. Él no ganó nada. Sin embargo, este año volvió a inscribirse, y trajo a sus dos hermanos.
+Nadie recuerda quién llegó primero ese día. Yo tampoco.
+---
+?L ¿Qué hicieron los vecinos cuando apareció el señor de setenta años? | Un túnel con los brazos | Una colecta para su premio | Una foto junto a la meta | Un cálculo de los minutos
+?L Según el ejemplo de la autora, ¿cuántos minutos corrió el último? | Quince | Ocho | Cuarenta | Setenta
+?I ¿Qué propone la autora? | Que se espere en la meta hasta que llegue el último | Que se entreguen medallas a todos los participantes | Que las carreras del colegio sean más cortas | Que los ganadores corran junto a los últimos
+?I ¿Por qué la autora dice «sé de qué hablo»? | Porque llegó última en varias carreras | Porque ganó muchas medallas en el colegio | Porque organiza la corrida de su barrio | Porque es la profesora que pone los conos
+?V ¿Qué significa «repartir medallas como si fueran volantes»? | Entregarlas a cualquiera, sin un motivo | Lanzarlas al aire para que las tome el más rápido | Hacerlas de papel para que resulten más baratas | Guardarlas antes de que termine la carrera
+?R ¿Para qué cuenta la autora lo que pasó en la corrida de su barrio? | Para demostrar que el apoyo anima a seguir | Para explicar cómo se organiza una corrida familiar | Para criticar a los vecinos que llegaron tarde | Para enseñar cómo prepararse para una carrera larga
+@T4:4,5:4,6:4|la comprensión de leyendas|texto|Analizan aspectos relevantes de narraciones.
+T El hombre que guardaba el viento
+En una aldea de pescadores vivía Evaristo, un tejedor de redes que se quejaba del viento. Le enredaba los hilos, le volaba el sombrero y no lo dejaba dormir.
+Una tarde tejió la red más fina que se haya visto, tan apretada que no dejaba pasar ni la luz. La colgó entre dos robles y esperó. Cuando el viento bajó del cerro, la red se infló como una vela. Evaristo cerró la boca de la red con siete nudos y guardó el viento en su bodega.
+Esa noche durmió como nunca. A la mañana siguiente, el mar parecía un plato. Los pescadores se alegraron, pero pronto notaron que las velas colgaban como ropa mojada y que los botes no avanzaban. Pasó una semana. El humo de las cocinas se quedó sobre los techos, los molinos dejaron de moler y las semillas de los cardos cayeron todas en el mismo lugar.
+Evaristo escuchaba las quejas y callaba. En su bodega, la red se movía despacio, como un animal que respira.
+Al octavo día, su hija Inés enfermó de tos por culpa del humo. El tejedor corrió a la bodega y quiso soltar los nudos, pero sus manos, tan hábiles para atar, no lograban desatar ninguno. Tuvo que pedir ayuda. Siete vecinos vinieron y cada uno soltó un nudo, sin hacer preguntas.
+El viento salió de golpe. Se llevó el humo, hinchó las velas y, al pasar, le quitó el sombrero a Evaristo.
+Dicen que nunca quiso comprarse otro. Y que, cuando sopla fuerte y alguien reclama, los viejos de la aldea responden: «Cuenta los nudos antes de quejarte».
+---
+?L ¿Dónde colgó Evaristo la red para atrapar el viento? | Entre dos robles | En su bodega | En el molino | Sobre un bote
+?L ¿Qué pasó con los molinos cuando faltó el viento? | Dejaron de moler | Giraron más rápido | Se llenaron de cardos | Se cayeron al mar
+?I ¿Por qué Evaristo decidió soltar el viento? | Porque su hija enfermó por el humo | Porque los vecinos lo descubrieron | Porque la red estaba por romperse | Porque quería recuperar su sombrero
+?V ¿Qué significa que el mar «parecía un plato»? | Que estaba liso y sin olas | Que tenía muchos peces | Que era pequeño y redondo | Que estaba lleno de comida
+?S ¿Qué ocurrió primero después de que Evaristo encerró el viento? | Evaristo durmió muy bien | Inés enfermó de tos | Los vecinos soltaron los nudos | El humo cubrió los techos
+?I ¿Qué aconseja la frase «Cuenta los nudos antes de quejarte»? | Pensar qué pasaría sin lo que nos molesta | Aprender a hacer nudos firmes para pescar mejor | Pedir ayuda a siete vecinos cuando hay un problema | Dormir con las ventanas cerradas si hay viento
+@T5:4,6:4|la comprensión de cuentos|texto|Analizan aspectos relevantes de narraciones.
+T El asiento diecisiete
+Todos los viernes, Amanda tomaba el tren de las seis para visitar a su papá. Llevaba una mochila, un libro que nunca abría y audífonos sin música, para que nadie le conversara.
+Aquel viernes el vagón iba casi lleno. En el asiento diecisiete, junto a la ventana, había una caja de zapatos con agujeros. El hombre de al lado le hizo una seña.
+—Puedes sentarte. Yo la tomo.
+Amanda se sentó. De la caja salió un ruido, como de uñas sobre cartón. Ella miró hacia otro lado. El ruido volvió. Se sacó un audífono.
+—¿Qué lleva ahí?
+—Una promesa —dijo el hombre—. Hace dos meses le dije a mi hija que le llevaría una tortuga. Después me cambiaron de ciudad, y uno empieza a decir «la próxima semana».
+Levantó la tapa. Una tortuga del tamaño de una moneda estiró el cuello y los miró con cara de persona ofendida. Amanda se rio antes de poder evitarlo.
+—¿Y si su hija ya no la quiere? —preguntó, y enseguida se arrepintió.
+El hombre tapó la caja con cuidado.
+—Puede ser. Dos meses son muchos cuando se tienen ocho años. Pero prefiero llegar tarde que no llegar.
+Afuera pasaban los cercos, las vacas, los postes. Amanda pensó en su papá, parado cada viernes en el andén, siempre con la misma bolsa de castañas que ella guardaba sin comer. Nunca le había preguntado de dónde las sacaba, si en esa ciudad no había castaños.
+El tren comenzó a frenar. Por la ventana lo vio: la chaqueta gris, la bolsa en la mano. Amanda guardó los audífonos en el fondo de la mochila.
+—Suerte con la tortuga —dijo.
+—Suerte —respondió el hombre, aunque ella no le había contado nada.
+---
+?L ¿Qué llevaba el hombre en la caja? | Una tortuga | Unas castañas | Unos zapatos | Unas monedas
+?L ¿Por qué el hombre no había cumplido antes su promesa? | Porque lo cambiaron de ciudad | Porque perdió el tren de las seis | Porque su hija ya no la quería | Porque no encontraba una tortuga
+?I ¿Para qué usaba Amanda los audífonos? | Para evitar que le conversaran | Para escuchar música en el viaje | Para no oír el ruido de la caja | Para concentrarse en su libro
+?I ¿Qué descubre Amanda al pensar en las castañas? | Que su papá se esforzaba por ella | Que su papá vivía junto a un bosque | Que las castañas estaban en mal estado | Que el hombre conocía a su papá
+?I ¿Qué indica que Amanda guarde los audífonos al final? | Que está dispuesta a conversar con su papá | Que los audífonos dejaron de funcionar | Que quiere regalárselos al hombre del tren | Que prefiere leer el libro que llevaba
+?R ¿Qué tienen en común el hombre del tren y el papá de Amanda? | Los dos quieren a su hija | Los dos viajan en tren todos los viernes | Los dos olvidaron cumplir una promesa | Los dos viven en la misma ciudad
+@T5:6,6:6|la comprensión de columnas de opinión|texto|Comprenden y evalúan textos no literarios.
+T Elogio del aburrimiento
+Por Renato Cifuentes
+Mi sobrina me llamó ayer, desesperada. Se había cortado la luz y llevaba once minutos sin pantalla. «Tío, me estoy aburriendo», me dijo, con el mismo tono que usaría para avisarme de un incendio.
+La entiendo. Vivimos como si el aburrimiento fuera una enfermedad. Lo curamos en la fila del banco, en el ascensor, entre un capítulo y otro. Apenas asoma, sacamos el teléfono como quien saca un paraguas. Y, sin embargo, quisiera decir algo en su favor.
+De niño, yo pasaba los veranos en una casa sin televisión. Los primeros días eran terribles. Contaba las tablas del techo. Peleaba con mis primos por deporte. Pero al cuarto día, cuando ya no quedaba nada que contar, ocurría algo extraño: empezábamos a inventar. Una sábana fue barco, después teatro y después hospital de gallinas. Nadie nos organizó. Nos organizó el aburrimiento.
+No digo que las pantallas sean malas. Escribo esta columna en una. Digo que llenan todos los huecos, y que las ideas, igual que las plantas que salen entre las baldosas, necesitan precisamente un hueco para crecer.
+Algunos responderán que los niños de hoy tienen mucho que hacer y que no les sobra el tiempo. Es cierto, y es justo lo que me preocupa. Una agenda sin espacios vacíos se parece a una maleta tan llena que ya no admite ningún recuerdo del viaje.
+Volví a llamar a mi sobrina una hora después. La luz no había regresado. No me contestó ella, sino su hermano: «No puede hablar ahora. Está construyendo un ascensor para el gato».
+Le dije que no la molestara.
+---
+?L ¿Dónde pasaba los veranos el autor cuando era niño? | En una casa sin televisión | En un hospital de gallinas | En un barco con sus primos | En un teatro de su barrio
+?L ¿Qué hacía la sobrina cuando el autor volvió a llamar? | Construía un ascensor para el gato | Contaba las tablas del techo | Peleaba con su hermano | Miraba un capítulo en el teléfono
+?I ¿Cuál es la opinión del autor sobre el aburrimiento? | Que ayuda a que aparezcan ideas nuevas | Que es una enfermedad que se debe curar | Que solo les ocurre a los niños de hoy | Que se evita con una agenda ordenada
+?V ¿Qué quiere decir el autor con «nos organizó el aburrimiento»? | Que la falta de panorama los llevó a inventar | Que un adulto les preparó actividades para el verano | Que sus primos hicieron una lista de tareas diarias | Que se aburrieron tanto que dejaron de jugar
+?I ¿Por qué el autor compara las ideas con plantas entre las baldosas? | Porque necesitan espacio para crecer | Porque molestan y hay que sacarlas pronto | Porque solo aparecen durante el verano | Porque crecen mejor cuando alguien las riega
+?R ¿Para qué cuenta el autor la segunda llamada a su sobrina? | Para mostrar que su idea se cumple | Para explicar por qué se había cortado la luz | Para criticar a los niños que no contestan | Para enseñar cómo se construye un ascensor
+@T5:6,6:6|la comprensión de textos informativos|texto|Comprenden y evalúan textos no literarios.
+T El desierto que despierta
+En la Región de Atacama, uno de los lugares más secos del planeta se cubre de flores algunos años.
+Una espera bajo tierra
+Durante la mayor parte del tiempo, la zona costera y los llanos del desierto de Atacama parecen vacíos. Pero bajo la arena hay miles de semillas y bulbos que pueden esperar años sin brotar. Tienen cubiertas duras que los protegen del calor y de la sequedad. No están muertos: están dormidos.
+La señal
+En algunos inviernos cae más lluvia que lo habitual. Suele ocurrir cuando se presenta el fenómeno de El Niño, que calienta el agua del océano Pacífico. No basta con una llovizna. Si cae muy poca agua, las semillas siguen dormidas, lo que les conviene: una planta que brotara con tan poca humedad se secaría antes de dar nuevas semillas.
+Un trabajo rápido
+Cuando la lluvia es suficiente, todo sucede deprisa. Entre septiembre y noviembre, aproximadamente, aparecen añañucas, patas de guanaco, suspiros y muchas otras flores. Con ellas llegan insectos, aves, lagartijas y zorros. Las plantas tienen pocas semanas para florecer, ser visitadas por los insectos y soltar sus semillas, que quedarán otra vez bajo la arena.
+Un espectáculo frágil
+Cada vez que el desierto florece, llegan miles de visitantes. Algunos cortan flores o entran con vehículos a los llanos. El daño no se ve de inmediato. Una flor arrancada no deja semillas, y una rueda puede aplastar los bulbos que esperaban la próxima lluvia. Por eso, las recomendaciones son simples: caminar solo por los senderos, no salirse de los caminos con el auto y llevarse únicamente fotografías.
+---
+?L ¿Qué protege a las semillas del calor y de la sequedad? | Sus cubiertas duras | La sombra de las flores | El agua del océano | Los insectos del desierto
+?L ¿En qué meses suele florecer el desierto? | Entre septiembre y noviembre | Entre diciembre y febrero | Entre febrero y abril | Entre abril y junio
+?I ¿Por qué a las semillas les conviene no brotar con poca lluvia? | Porque la planta se secaría antes de dejar semillas | Porque los insectos se comerían todas las flores | Porque la arena las arrastraría hacia el océano | Porque los visitantes las cortarían antes de tiempo
+?I ¿Por qué el daño de los visitantes «no se ve de inmediato»? | Porque se notará en las próximas floraciones | Porque ocurre siempre durante la noche | Porque las flores vuelven a crecer en pocos días | Porque los senderos están lejos de las flores
+?S ¿Qué ocurre después de que los insectos visitan las flores? | Las plantas sueltan sus semillas | Cae la primera lluvia del invierno | Las semillas salen de la arena | Se calienta el océano Pacífico
+?I ¿Por qué el texto se titula «El desierto que despierta»? | Porque sus semillas brotan al llover | Porque los animales duermen durante el día | Porque los visitantes llegan muy temprano | Porque el calor del desierto aumenta cada año
+@T5:6,6:6|la comprensión de noticias|texto|Comprenden y evalúan textos no literarios.
+T Estudiantes crean un mapa de sonidos de su pueblo
+El proyecto reúne ciento veinte grabaciones y nació de una tarea de Música.
+El pito del heladero, la campana de la escuela, el río después de la lluvia y una puerta que rechina desde hace cuarenta años. Todos esos sonidos forman parte del mapa que presentó el sábado el sexto básico de la escuela Los Coigües, en la localidad de Puerto Lengas.
+La idea surgió en abril, cuando el profesor de Música, Ignacio Vera, pidió a sus estudiantes que grabaran un sonido de su casa. «Una alumna trajo la máquina de coser de su bisabuela. Nos dimos cuenta de que, cuando esa máquina dejara de funcionar, nadie más iba a oírla», recuerda.
+Desde entonces, los veintiséis estudiantes recorrieron el pueblo en grupos, con teléfonos prestados por sus familias. Cada sonido quedó marcado en un plano dibujado a mano, junto a un código. Al acercar un teléfono al código, se escucha la grabación y una breve explicación con la voz de quien la hizo.
+No todo fue fácil. Las primeras grabaciones quedaron llenas de viento y debieron repetirse. «Aprendimos a tapar el micrófono con un calcetín», cuenta Florencia Ojeda, de once años. También tuvieron que convencer a algunos vecinos. El herrero, don Plácido Ruiz, no entendía a quién podía interesarle el ruido de su martillo. El día de la presentación, escuchó su grabación tres veces.
+El plano estará en la plaza hasta fin de año. Después, el curso lo entregará al quinto básico, que deberá agregar nuevos sonidos y revisar cuáles ya desaparecieron. Hasta ahora, la lista de sonidos perdidos tiene solo uno: la máquina de coser.
+---
+?L ¿Con qué solucionaron los estudiantes el problema del viento? | Con un calcetín | Con un código | Con un martillo | Con un plano
+?L ¿Quiénes continuarán el proyecto? | Los estudiantes de quinto básico | Los vecinos que viven cerca de la plaza | Los profesores de Música | Las familias del sexto básico
+?I ¿Por qué decidieron grabar los sonidos del pueblo? | Porque algunos podían desaparecer | Porque el herrero les pidió grabar su martillo | Porque querían vender las grabaciones en la plaza | Porque la escuela no tenía instrumentos musicales
+?I ¿Qué muestra que don Plácido escuchara su grabación tres veces? | Que terminó valorando el proyecto | Que la grabación se oía muy mal | Que no reconocía el sonido del martillo | Que quería que borraran la grabación
+?I ¿Qué se puede concluir de la última oración del texto? | Que la máquina de coser dejó de funcionar | Que la máquina de coser nunca se grabó | Que el proyecto fracasó en Puerto Lengas | Que se perdieron todas las grabaciones
+?R ¿Para qué comienza el texto nombrando varios sonidos? | Para anticipar qué contiene el mapa | Para demostrar que el pueblo es muy ruidoso | Para explicar cómo se graba con un teléfono | Para presentar a los estudiantes del curso
+@T5:4,6:4|la comprensión de leyendas|texto|Analizan aspectos relevantes de narraciones.
+T La campana del lago
+Dicen los más antiguos que, antes de que existiera el camino, dos pueblos vivían en orillas opuestas del mismo lago. Entre ellos no se hablaban. Nadie recordaba el motivo, pero todos recordaban el enojo.
+Un año, los del norte encargaron una campana de bronce. Era tan grande que solo podía llegar por agua. Mientras la cruzaban en una balsa, se levantó un temporal y la campana cayó justo en el medio del lago, donde nadie había logrado tocar el fondo.
+—La hundieron los del sur —dijeron unos.
+—Se les hundió por orgullosos —dijeron los otros.
+Esa noche, bajo la tormenta, se oyó sonar la campana. Un golpe, un silencio, otro golpe. En las dos orillas la gente salió con faroles a mirar. Entonces vieron que un bote con tres niños del sur, que habían salido a pescar sin permiso, daba vueltas perdido en la oscuridad. El sonido venía del centro del lago, y los niños remaban alejándose de él, hacia la orilla más cercana, que era la del norte.
+Los del norte entraron al agua con cuerdas. Los sacaron, los secaron y les dieron sopa. Al amanecer, cuando el lago se calmó, los llevaron de vuelta. Era la primera vez en muchos años que un bote cruzaba de un pueblo al otro.
+Nadie pidió disculpas, porque nadie sabía por qué. Pero la madre de uno de los niños devolvió la olla de la sopa llena de manzanas. Y los del norte devolvieron la olla llena de pan. Así, la olla siguió cruzando el lago todo el invierno.
+Más tarde, los del norte tuvieron dinero para sacar la campana. Lo conversaron una tarde entera y decidieron dejarla donde estaba.
+---
+?L ¿Cómo debía llegar la campana al pueblo del norte? | En una balsa | En un carro | Por el camino | En un bote de pesca
+?L ¿De qué llenaron la olla los del norte? | De pan | De sopa | De manzanas | De pescado
+?S ¿Qué ocurrió al amanecer, cuando el lago se calmó? | Los niños volvieron a su pueblo | La campana cayó al fondo del lago | La gente salió a mirar con faroles | Los niños salieron a pescar en bote
+?I ¿Por qué los niños lograron llegar a la orilla? | Porque la campana los orientó | Porque conocían muy bien el camino | Porque sus padres salieron a buscarlos | Porque el temporal terminó de repente
+?I ¿Qué representa la olla que cruza el lago? | La amistad que nace entre los dos pueblos | La pobreza de los pueblos en el invierno | La deuda que el norte tenía con el sur | La pelea que nadie podía terminar
+?I ¿Por qué los del norte decidieron no sacar la campana? | Porque ahí había servido para unir a los pueblos | Porque no tenían dinero para sacarla del agua | Porque los del sur se opusieron a que la sacaran | Porque el bronce se había roto con el temporal
+@T5:6,6:6|la comprensión de instrucciones|texto|Comprenden y evalúan textos no literarios.
+T Un reloj que funciona con sombra
+Mucho antes de las pilas, las personas sabían la hora mirando el suelo. Con este reloj de sol podrás hacer lo mismo en el patio.
+Materiales
+Un plato de cartón
+Un lápiz largo
+Un poco de plasticina
+Un plumón y un reloj común
+Pasos
+1. Haz un agujero en el centro del plato y mete el lápiz. Afírmalo por debajo con plasticina para que quede completamente derecho.
+2. Busca un lugar que reciba sol durante todo el día. Pon ahí el plato y fíjalo al suelo con más plasticina. Desde este momento no debes moverlo.
+3. A las nueve de la mañana, marca con el plumón el lugar del borde donde cae la sombra del lápiz y escribe un 9.
+4. Repite la marca cada hora, hasta que se ponga el sol. Usa el reloj común para saber cuándo marcar.
+5. Al día siguiente, mira dónde cae la sombra: ya puedes saber la hora sin otro reloj.
+Cómo funciona
+La Tierra gira sobre sí misma, y por eso nos parece que el Sol cruza el cielo. A medida que cambia su posición, la sombra del lápiz se mueve por el plato. Si observas con atención, notarás que también cambia de largo: es más corta cerca del mediodía y más larga al comienzo y al final del día.
+Ten en cuenta
+Tu reloj será exacto solo por algunas semanas. Con el paso de los meses, el recorrido del Sol cambia, y tendrás que hacer marcas nuevas.
+Nunca mires directamente al Sol. Para este trabajo, todo lo que necesitas ver está en el suelo.
+---
+?L ¿Para qué se usa el reloj común? | Para saber cuándo hacer cada marca | Para afirmar el lápiz en el plato | Para medir el largo de la sombra | Para encontrar un lugar con sol
+?L ¿Cuándo es más corta la sombra del lápiz? | Cerca del mediodía | Al comienzo del día | Al final del día | A las nueve de la mañana
+?I ¿Qué pasaría si se mueve el plato después de hacer las marcas? | La sombra indicaría mal la hora | La sombra del lápiz dejaría de moverse | El lápiz se caería de la plasticina | Las marcas del plumón se borrarían
+?S ¿Qué se hace justo después de fijar el plato al suelo? | Se marca la sombra de las nueve | Se hace un agujero en el plato | Se busca un lugar con sol | Se afirma el lápiz por debajo
+?I ¿Por qué habrá que hacer marcas nuevas con los meses? | Porque cambia el recorrido del Sol | Porque se gasta la plasticina del plato | Porque el reloj común se atrasa | Porque la Tierra deja de girar
+?R ¿Para qué se incluye la sección «Ten en cuenta»? | Para advertir un límite y un cuidado | Para enumerar los materiales necesarios | Para explicar por qué se mueve la sombra | Para enseñar cómo se hacen las marcas
+@T5:6,6:6|la comprensión de artículos informativos|texto|Comprenden y evalúan textos no literarios.
+T ¿Dónde se van los sueños?
+Despiertas con una historia increíble en la cabeza. Diez minutos después, no queda nada.
+Todos soñamos
+Hay personas que aseguran que nunca sueñan. Lo más probable es que no lo recuerden. Cuando los científicos despiertan a voluntarios en ciertos momentos de la noche, la mayoría cuenta que estaba soñando, incluso quienes creían que no lo hacían. Soñamos varias veces cada noche, sobre todo en una etapa en que los ojos se mueven rápidamente bajo los párpados.
+Un cerebro que no toma apuntes
+Durante el día, el cerebro guarda parte de lo que vivimos. Mientras dormimos, en cambio, las zonas que se encargan de formar recuerdos nuevos trabajan de otra manera. Es como si alguien contara una historia en una sala donde nadie está tomando apuntes. Por eso, lo que soñamos se borra con facilidad, a menos que despertemos justo en la mitad del sueño.
+Los que sí se quedan
+Algunos sueños resisten. Suelen ser los más extraños o los que nos provocan una emoción fuerte, como miedo o alegría. También recordamos mejor los del final de la noche, porque son los más cercanos al momento de despertar.
+Cómo atrapar uno
+Si quieres recordar tus sueños, deja un cuaderno junto a la cama. Al despertar, no te levantes de inmediato ni mires el teléfono: quédate quieto y trata de repasar lo último que viste. Escribe aunque sean palabras sueltas. Quienes practican este hábito suelen descubrir, al cabo de unas semanas, que recuerdan cada vez más.
+Lo que todavía no sabemos
+Aún no hay acuerdo sobre para qué sirven los sueños. Algunos investigadores creen que ayudan a ordenar las emociones del día; otros, que son una especie de ensayo para situaciones difíciles.
+---
+?L ¿Qué sueños suelen recordarse mejor? | Los que provocan una emoción fuerte | Los que ocurren al comienzo de la noche | Los que tienen los voluntarios | Los que duran más de diez minutos
+?L ¿Qué recomienda el texto hacer al despertar? | Quedarse quieto y repasar el sueño | Levantarse de inmediato de la cama | Mirar el teléfono por diez minutos | Mover los ojos rápidamente
+?I ¿Por qué algunas personas creen que nunca sueñan? | Porque olvidan lo que soñaron | Porque duermen muy pocas horas | Porque no mueven los ojos al dormir | Porque su cerebro descansa por completo
+?V ¿Qué explica la comparación de la sala «donde nadie está tomando apuntes»? | Que el cerebro casi no guarda lo que soñamos | Que es difícil estudiar cuando tenemos sueño | Que los científicos no escriben lo que observan | Que soñamos muchas veces con la sala de clases
+?I ¿Qué muestra el experimento con los voluntarios? | Que también sueñan quienes creen que no lo hacen | Que despertar de noche ayuda a dormir mejor | Que los sueños sirven para ordenar las emociones | Que solo algunas personas pueden soñar
+?R ¿Para qué se incluye la sección «Lo que todavía no sabemos»? | Para reconocer que hay preguntas sin resolver | Para convencer al lector de escribir sus sueños | Para demostrar que los sueños no son útiles | Para resumir los consejos del texto
+@T5:4,6:4|la comprensión de cuentos|texto|Analizan aspectos relevantes de narraciones.
+T Reunión en la sala de Música
+Esa noche, alguien olvidó una linterna encendida en la sala de Música. Apenas se cerró la puerta, el Violín golpeó la repisa con su arco.
+—Silencio, por favor. Mañana es el acto de aniversario y solo uno de nosotros puede hacer el solo. Propongo que sea yo.
+—¡Qué sorpresa! —dijo la Flauta—. Lo propones todos los años.
+—Y todos los años se te corta una cuerda —agregó el Bombo.
+—Fue una vez —respondió el Violín, ofendido—. Dos, a lo más.
+La Flauta opinó que le correspondía a ella, porque cualquiera la llevaba en la mochila y era la más querida.
+—Eres la más liviana, que no es lo mismo —dijo el Bombo—. Cuando yo sueno, se entera hasta el vecino. Eso es un solo.
+—Disculpen… —murmuró el Triángulo desde la última repisa.
+—Ahora no, Triángulo. Hablamos de algo importante.
+Los tres siguieron discutiendo al mismo tiempo, hasta que no se entendió nada. Entonces el Triángulo dio un solo golpe. El sonido, limpio, quedó flotando en el aire, y todos callaron.
+—Quería avisarles que la niña del solo ya eligió —dijo—. La escuché practicar esta tarde.
+—¿Y a quién eligió? —preguntó el Bombo.
+—A ninguno. Va a cantar.
+El Violín bajó el arco. Nadie había pensado en esa posibilidad.
+—¿Cantar? ¿Sin nosotros?
+—Con nosotros. Es su primera vez. Necesita que alguien la acompañe despacito, para que no se ponga nerviosa.
+Se miraron. El Bombo carraspeó.
+—Yo… puedo sonar despacito. Creo.
+—Yo le doy la primera nota, para que no se pierda —ofreció la Flauta.
+El Violín ya se estaba afinando.
+—¿Desde qué parte empezamos? —preguntó.
+La linterna parpadeó y se apagó. En la oscuridad se oyó, muy suave, el comienzo de una canción.
+---
+?L ¿Para qué se reunieron los instrumentos? | Para decidir quién haría el solo | Para reparar la cuerda del Violín | Para escuchar practicar a la niña | Para buscar la linterna perdida
+?L ¿Qué hará la niña en el acto de aniversario? | Cantar | Tocar la flauta | Tocar el triángulo | Dirigir a los instrumentos
+?I ¿Qué logra el Triángulo con un solo golpe? | Que los demás se callen | Que se encienda la linterna | Que la niña entre a la sala | Que el Violín corte una cuerda
+?I ¿Cómo cambian los instrumentos al final? | Dejan de competir y colaboran | Se enojan y no quieren participar | Eligen al Violín para hacer el solo | Se duermen cuando se apaga la luz
+?V ¿Qué quiere decir el Bombo con «se entera hasta el vecino»? | Que su sonido es muy fuerte | Que el vecino irá al acto | Que el vecino también toca música | Que todos conocen sus secretos
+?I ¿Por qué la niña necesita que la acompañen «despacito»? | Porque podría ponerse nerviosa | Porque los vecinos reclaman por el ruido | Porque los instrumentos están en mal estado | Porque el acto se realizará durante la noche

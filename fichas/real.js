@@ -104,9 +104,9 @@ function separa(X){ for(let i = 1; i < X.length; i++){ if(!X[i].gen || X[i].gen 
 
 /* ---------- Portada e instrucciones ---------- */
 const nomReal = (f)=> f.cfg.asig === "Lenguaje y Comunicación" ? "Lectura" : f.cfg.asig;
-function instrReal(f, nv){ const Q = preguntasNum(f, nv), ab = Q.filter(x=> x.tipo === "abierta" || x.tipo === "completar").map(x=> x.num);
+function instrReal(f, nv){ const Q = preguntasNum(f, nv), T3 = nv.secciones.filter(s=> s.tipo === "seleccion").flatMap(s=> s.items || []).filter(it=> it && (it.opciones || []).length === 3).length, ab = Q.filter(x=> x.tipo === "abierta" || x.tipo === "completar").map(x=> x.num);
   return [`Esta prueba tiene ${Q.length} preguntas. Respóndelas todas.`, "Primero completa tus datos en la Hoja de respuestas.",
-    "Lee con atención cada pregunta. Solo una alternativa es correcta. Algunas preguntas tienen tres alternativas.",
+    "Lee con atención cada pregunta. Solo una alternativa es correcta." + (T3 ? T3 === 1 ? " Una pregunta tiene tres alternativas." : " Algunas preguntas tienen tres alternativas." : ""),
     "Marca con una X, en la Hoja de respuestas, la letra que elegiste. Usa lápiz grafito.", "Si te equivocas, borra completamente y marca de nuevo.",
     ab.length ? `${ab.length === 1 ? `La pregunta ${ab[0]} es` : `Las preguntas ${yLista(ab.map(String))} son`} de desarrollo. Escribe la respuesta en la misma prueba, en el espacio que está debajo.` : "",
     `Puedes usar los espacios en blanco de la prueba para tus ${f.cfg.asig === "Matemática" ? "cálculos" : "anotaciones"}.`, `Tienes un máximo de 90 minutos. Si terminas antes, revisa tus respuestas.`].filter(Boolean); }
@@ -118,7 +118,7 @@ const INSTR_X = "Marca con una X la letra de tu respuesta, con lápiz grafito. S
 /* Forma de la hoja de respuestas: cuadros, veinte por columna y las preguntas de desarrollo en su lugar */
 const formaHoja = (f, nv)=>{ if(!esReal(f)) return undefined; const Q = preguntasNum(f, nv); return {nums:Q.filter(x=> x.tipo === "seleccion" || x.tipo === "vf").map(x=> x.num), tot:Q.length, c:f.cfg.hx ? 1 : 0}; };
 /* «Lee el siguiente texto y responde las preguntas 1 a 6» */
-function leeReal(f, nv, si){ let a = 0, b = 0; for(let k = si + 1; k < nv.secciones.length && nv.secciones[k].tipo !== "texto"; k++){ const s = nv.secciones[k]; if(!NUMERADOS.includes(s.tipo) || !s.items.length) continue; const o = inicioNum(f, nv, k); if(!a) a = o + 1; b = o + s.items.length; } return !a ? "Lee el siguiente texto." : a === b ? `Lee el siguiente texto y responde la pregunta ${a}.` : `Lee el siguiente texto y responde las preguntas ${a} a ${b}.`; }
+function leeReal(f, nv, si){ let a = 0, b = 0; for(let k = si + 1; k < nv.secciones.length && nv.secciones[k].tipo !== "texto"; k++){ const s = nv.secciones[k]; if(!NUMERADOS.includes(s.tipo) || !s.items.length) continue; if(a && s.items.some(it=> it && it.gen)) break; /* preguntas sueltas del banco: no son de este texto */ const o = inicioNum(f, nv, k); if(!a) a = o + 1; b = o + s.items.length; } return !a ? "Lee el siguiente texto." : a === b ? `Lee el siguiente texto y responde la pregunta ${a}.` : `Lee el siguiente texto y responde las preguntas ${a} a ${b}.`; }
 /* Encabezado del ensayo: solo los datos del colegio y la asignatura, sin nombre de profesor. Se cambia con «Editar» y queda en f.data.enc */
 const encReal = (f)=> String(f.data && f.data.enc != null ? f.data.enc : [ajustes.enc1, ajustes.enc2, ajustes.enc3, f.cfg.asig.replace(/\.$/, "") + "."].filter(x=> String(x || "").trim()).join("\n")).split(/\n+/).map(x=> x.trim()).filter(Boolean).slice(0, 6);
 const datosHojaHTML = (nom, curso)=> `<div class="hx-d"><div><b>Nombre</b><span>${esc(nom || "")}</span></div><div><b>Curso</b><span>${esc(curso || "")}</span></div></div>`;
