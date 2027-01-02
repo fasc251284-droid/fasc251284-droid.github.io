@@ -70,4 +70,11 @@ if __name__=='__main__':
                 n+=1;h,o=ver(base64.b64decode(r))
                 if o: mal+=1;print(a,c,q,h,o)
     print('anual y unidad',n,'con problemas',mal)
+    # «Nombre:», «Curso:» y «Fecha:» parten al comienzo de su línea (salieron centrados y sin espacio para escribir: 2-1-2027)
+    X={'guia':(40,375,487),'evaluacion':(40,278,390)}
+    for pl,esp in X.items():
+        r=g.evaluate('''async(pl)=>{const q={pregunta:"¿Cuál es correcta?",opciones:["uno","dos","tres","cuatro"],correcta:1},f={id:"rev",creada:1,actualizada:1,cfg:{plantilla:pl,asig:"Artes Visuales",curso:"4° básico",niveles:["esperado"],oas:[],tipos:[],pauta:true},data:{titulo:"Registro del proceso",objetivo:"Crear una obra.",oa:"OA 3",habilidades:[],niveles:[{nivel:"esperado",instrucciones:"Responde.",secciones:[{tipo:"seleccion",titulo:"Preguntas",items:[q,q]}]}]}};
+          st.ficha=f;await cargarPdfmake();const b=await crearPDF([0]),a=new Uint8Array(await b.arrayBuffer());let s="";for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)}''',pl)
+        w={t[4]:round(t[0]) for t in fitz.open(stream=base64.b64decode(r))[0].get_text('words')}
+        ok=all(abs(w.get(k,-99)-e)<3 for k,e in zip(('Nombre:','Curso:','Fecha:'),esp)); print('nombre, curso y fecha',pl,'bien' if ok else 'FALTA: fuera de lugar '+str([w.get(k) for k in ('Nombre:','Curso:','Fecha:')]))
     print('errores de la app:',g.E)
