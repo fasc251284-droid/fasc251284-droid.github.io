@@ -266,13 +266,13 @@ Pasé tres días con la carta dentro del libro de Matemática. Me decía que ya 
 El domingo di vueltas a la manzana. La casa de la señora Ortega estaba a oscuras. En la esquina, un hombre con un ramo de claveles miraba la entrada sin acercarse. Miró el reloj. Miró la ampolleta apagada. Dio media vuelta.
 Entonces corrí. No sé si corrí hacia él o hacia la puerta de ella; solo recuerdo que toqué el timbre con la palma entera y que, cuando la luz se encendió, yo todavía no sabía qué iba a decir.
 ---
-?L ¿Qué señal esperaba el hombre? | La luz de la entrada encendida | Una llamada | Una carta de respuesta | Un ramo en la ventana
+?L ¿Qué señal esperaba el hombre? | La luz de la entrada encendida | Una llamada de la señora Ortega | Una carta con la respuesta | Un ramo de claveles en la ventana
 ?I ¿Qué tipo de narrador tiene el relato? | Protagonista, en primera persona | Omnisciente | Testigo que no participa | Objetivo
 ?I ¿Cuál es el conflicto interno del narrador? | Sabe que debe entregar la carta, pero se justifica para no hacerlo | Quiere leer la carta, pero no entiende lo que dice | Quiere ver a su madre, pero ella trabaja hasta tarde | Quiere quedarse con los claveles, pero le da vergüenza
 ?V ¿Qué significa «las excusas se acomodan solas, como gatos»? | Que es fácil encontrar justificaciones cómodas | Que los gatos rompieron la carta que guardaba | Que nadie en la casa creyó sus explicaciones | Que las excusas hacen ruido durante la noche
 ?I ¿Qué consecuencia pudo tener la demora del narrador? | Que el hombre se fuera creyendo que no lo perdonaban | Que la señora Ortega leyera la carta antes de tiempo | Que la madre perdiera su trabajo por la carta | Que el hombre olvidara la dirección de la casa
-?R ¿Qué cambio muestra el narrador al final? | Pasa de la excusa a la acción | Pasa de la alegría al odio | Se vuelve más mentiroso | No cambia
-?R ¿Qué efecto produce el final? | Deja al lector imaginando lo que pasará | Resuelve todos los problemas | Explica por qué el hombre pedía perdón | Enseña una regla de tránsito
+?R ¿Qué cambio muestra el narrador al final? | Pasa de la excusa a la acción | Pasa de la culpa a la indiferencia | Pasa de la curiosidad al enojo | Pasa de la calma a la tristeza
+?R ¿Qué efecto produce el final? | Deja al lector imaginando lo que pasará | Resuelve todos los problemas de los personajes | Explica por qué el hombre pedía perdón | Muestra que la carta nunca fue importante
 @T7:8,8:9|el análisis de textos argumentativos|texto|Analizan y evalúan textos argumentativos.
 T Menos tarea, más tiempo
 Señora directora:
@@ -286,11 +286,11 @@ Valentina Rojas, presidenta del Centro de Estudiantes
 ---
 ?L ¿Qué propone la autora? | Limitar las tareas a treinta minutos diarios | Eliminar las tareas y las pruebas del colegio | Alargar la jornada escolar treinta minutos | Entregar más guías para hacer en la casa
 ?L ¿Cuántos estudiantes respondieron la encuesta? | 120 | 78 | 64 | 30
-?I ¿Qué significa «se evalúa también la casa»? | Que influyen las condiciones de cada familia | Que un profesor visita los hogares | Que se pone nota a los muebles | Que los padres hacen pruebas
+?I ¿Qué significa «se evalúa también la casa»? | Que influyen las condiciones de cada familia | Que un profesor visita los hogares de sus estudiantes | Que las familias revisan y ponen la nota | Que las pruebas se responden en el hogar
 ?I ¿Para qué menciona que algunas familias piensan distinto? | Para reconocer otra postura y responderla | Para reconocer que su propuesta está equivocada | Para burlarse de quienes defienden las tareas | Para pedir que las familias hagan las tareas
 ?R ¿Cuál de estas ideas es un hecho comprobable? | 78 estudiantes dijeron dedicar más de una hora y media | Leer cada noche forma más que copiar tres guías | El colegio debería limitar las tareas para la casa | Es mejor trabajar en la sala que en la casa
-?R ¿Qué dato haría más fuerte el argumento sobre el sueño? | Un estudio que relacione horas de sueño y aprendizaje | La marca de las camas que usan los estudiantes | El color preferido de los cuadernos del curso | El nombre de los buses que usan los compañeros
-?P ¿A quién está dirigida la carta y para qué? | A la directora, para convencerla de un cambio | A los padres, para pedir dinero | A los profesores, para felicitarlos | A los estudiantes, para darles tareas
+?R ¿Qué dato haría más fuerte el argumento sobre el sueño? | Un estudio que relacione sueño y aprendizaje | La cantidad de guías que entrega cada profesor | El tiempo que demoran los buses en llegar al colegio | La opinión de una familia que apoya las tareas
+?P ¿A quién está dirigida la carta y para qué? | A la directora, para convencerla de un cambio | A las familias, para que ayuden más con las tareas | A los profesores, para agradecer sus clases | A los estudiantes, para que respondan la encuesta
 @T7:9,8:10|el análisis de textos de los medios|texto|Analizan y evalúan textos de los medios de comunicación.
 T El desafío que duró un día
 Un video en que un adolescente aseguraba haber estado cinco días sin dormir superó los dos millones de reproducciones en una semana. Miles de jóvenes intentaron imitarlo con la etiqueta #SinDormir.
@@ -299,12 +299,12 @@ La neuróloga Paula Heise explica que pasar una sola noche sin dormir ya afecta 
 Los especialistas recomiendan tres preguntas antes de compartir: ¿quién lo publica?, ¿qué gana con mi visita? y ¿qué dicen otras fuentes?
 El desmentido, eso sí, tuvo apenas treinta mil visitas.
 ---
-?L ¿Cómo se descubrió que el video era falso? | Por las sombras y el reloj del fondo | Por una denuncia de la familia | Por el sonido | Porque lo dijo un seguidor
+?L ¿Cómo se descubrió que el video era falso? | Por las sombras y el reloj del fondo | Por una denuncia de la familia del autor | Por el sonido de la grabación | Por el comentario de un seguidor
 ?I ¿Qué sugiere la última oración? | Que la información falsa se difunde más que la corrección | Que el desmentido fue más visto que el video falso | Que casi nadie alcanzó a mirar el video falso | Que la cantidad de visitas no tiene importancia
 ?I ¿Para qué se cita a la neuróloga? | Para respaldar la información con una voz experta | Para mostrar que apoya el desafío del video | Para recomendar un remedio para dormir bien | Para contar cómo se grabó el video falso
 ?V ¿Qué significa «admitió»? | Reconoció | Negó | Gritó | Olvidó
 ?R ¿Cuál es una opinión en el texto? | «No hay ningún premio en eso» | «Superó los dos millones de reproducciones» | «El autor borró el archivo» | «Tuvo treinta mil visitas»
-?P ¿Qué intención tiene el autor, además de informar? | Promover una actitud crítica en redes sociales | Conseguir seguidores para el video | Enseñar a grabar | Recomendar dormir poco
+?P ¿Qué intención tiene el autor, además de informar? | Promover una actitud crítica en redes sociales | Conseguir más seguidores para el autor del video | Enseñar a grabar videos de mejor calidad | Explicar cómo funciona el sueño profundo
 @T3:4,4:4|la comprensión de leyendas|texto|Profundizan su comprensión de narraciones.
 T La laguna de los dos colores
 Cuentan en un pueblo del sur que, detrás del cerro, hubo una laguna tan clara que se podían contar las piedras del fondo. La cuidaba Ayün, una niña que cada mañana sacaba las hojas secas del agua con una rama.
@@ -697,3 +697,209 @@ La linterna parpadeó y se apagó. En la oscuridad se oyó, muy suave, el comien
 ?I ¿Cómo cambian los instrumentos al final? | Dejan de competir y colaboran | Se enojan y no quieren participar | Eligen al Violín para hacer el solo | Se duermen cuando se apaga la luz
 ?V ¿Qué quiere decir el Bombo con «se entera hasta el vecino»? | Que su sonido es muy fuerte | Que el vecino irá al acto | Que el vecino también toca música | Que todos conocen sus secretos
 ?I ¿Por qué la niña necesita que la acompañen «despacito»? | Porque podría ponerse nerviosa | Porque los vecinos reclaman por el ruido | Porque los instrumentos están en mal estado | Porque el acto se realizará durante la noche
+@T7:3,8:3|el análisis de narraciones|texto|Analizan narraciones considerando conflicto, personajes y narrador.
+T El último turno
+Mi abuelo trabajó treinta y un años en la misma bencinera de la carretera, y la noche en que iban a cerrarla me pidió que lo acompañara.
+—Para que alguien lo haya visto —dijo, como si se tratara de un eclipse.
+Llegamos a las once. El letrero todavía funcionaba, aunque le faltaban dos letras. Él se puso la chaqueta con su nombre bordado, revisó que los paños estuvieran limpios y se paró junto al surtidor número dos. Yo me senté en un tambor, con frío y con sueño, y pensé en todo lo que estaría haciendo si no estuviera ahí.
+En dos horas pasaron cuatro autos. Ninguno se detuvo: la bencinera nueva, a tres kilómetros, tenía cafetería, luces blancas y máquinas donde cada uno se atendía solo.
+—¿Por qué no nos vamos? —pregunté.
+—Porque mi turno termina a las seis.
+Iba a contestarle que nadie lo estaba controlando, que el dueño ni siquiera vivía en la zona, pero entonces apareció un camión viejo. El conductor bajó el vidrio y se quedó mirándolo.
+—Don Hernán —dijo—. Usted me cambió un neumático acá mismo cuando nació mi hija. Llovía como nunca. No me quiso cobrar.
+Mi abuelo se rascó la nuca. No se acordaba. Se le notaba en la cara, y el camionero también lo notó.
+—No importa —dijo el hombre—. Me acuerdo yo.
+Cargó combustible aunque tenía el estanque casi lleno. Cuando se fue, tocó la bocina hasta la curva.
+No volvió a venir nadie. A las seis en punto, mi abuelo apagó el letrero, dobló la chaqueta y me la pasó para que se la sujetara mientras buscaba las llaves. Pesaba más de lo que yo creía.
+Ya en el auto me preguntó si me había aburrido mucho. Le dije que no. Era mentira hasta las dos de la mañana; después, ya no.
+---
+?L ¿A qué hora terminaba el turno del abuelo? | A las seis | A las once | A las dos | A las tres
+?I ¿Por qué los autos no se detenían en la bencinera? | Porque había otra más moderna cerca | Porque el letrero estaba apagado esa noche | Porque el abuelo ya no quería atender a nadie | Porque llovía y el camino era peligroso
+?I ¿Cuál es el conflicto del narrador al comienzo del relato? | No entiende por qué deben quedarse ahí | Teme que el dueño descubra que está en la bencinera | Quiere heredar el trabajo y su abuelo no lo permite | Discute con un camionero que no quiere pagar
+?I ¿Para qué carga combustible el camionero, si casi no lo necesita? | Para agradecer la ayuda que recibió | Para comprobar si el surtidor todavía funcionaba | Para que el abuelo recordara su nombre y su cara | Para no tener que parar en la otra bencinera
+?V ¿Qué sugiere que la chaqueta «pesaba más de lo que yo creía»? | Que el narrador comprende el valor de ese trabajo | Que la chaqueta estaba mojada por la lluvia de la noche | Que el abuelo guardaba las llaves en uno de los bolsillos | Que el narrador estaba muy cansado y quería dormir
+?R ¿Qué revela la última oración sobre el narrador? | Que su mirada cambió después de la visita del camionero | Que le mintió a su abuelo porque quería irse a dormir | Que se aburrió durante toda la noche sin ninguna excepción | Que no recuerda bien a qué hora pasaron las cosas
+@T7:3,8:3|el análisis de narraciones|texto|Analizan narraciones considerando conflicto, personajes y narrador.
+T El concurso de silencios
+En el pueblo de Agua Mansa se hacían concursos de todo: de empanadas, de bigotes, de gallinas que pusieran huevos torcidos. Por eso nadie se extrañó cuando la alcaldesa anunció el primer concurso de silencios.
+Las reglas eran simples. Los participantes se sentarían en la plaza y ganaría el último en hacer un ruido. El premio era un piano, regalo de una tía lejana que nadie sabía tocar. Ni la tía ni el piano.
+Se inscribieron cuarenta personas. A los tres minutos quedaban dieciocho, porque a don Lucho se le escapó un estornudo y veintiuna personas dijeron «salud». A la hora, una abeja eliminó a la profesora de Lenguaje. A las dos horas solo resistían Ulises, el panadero, famoso por hablar hasta dormido, y Matilde, una niña de trece años a la que casi nadie había oído la voz.
+La gente apostaba por Matilde. «Eso no es mérito, es costumbre», reclamó alguien. Ulises sudaba. Cada vez que abría la boca para respirar, medio pueblo se inclinaba hacia adelante.
+Al atardecer, Matilde miró el piano. Lo habían puesto sobre una tarima, cubierto con un mantel. Después miró a Ulises, que tenía los ojos llenos de lágrimas de tanto aguantarse las palabras.
+Entonces se levantó, caminó hasta la tarima, quitó el mantel y tocó. No una nota: una canción completa, de esas que empiezan despacio y terminan abriendo las ventanas. Nadie sabía que tocaba. Nadie se lo había preguntado.
+Cuando terminó, la plaza entera estaba callada. Fue el silencio más largo de la tarde, y no participaba en ningún concurso.
+—¡Perdiste! —gritó Ulises, feliz de poder hablar—. ¡Gané yo! ¡Por fin! ¿Y qué hago yo con un piano, si en la panadería no cabe ni la harina?
+Matilde se encogió de hombros.
+—Podría guardárselo —dijo.
+Fue lo único que dijo ese día. Según Ulises, que todavía lo cuenta a quien entra por pan, fue suficiente.
+---
+?L ¿Cuál era el premio del concurso? | Un piano | Un mantel | Una tarima | Una panadería
+?L ¿Por qué fueron eliminadas veintiuna personas al mismo tiempo? | Porque respondieron a un estornudo | Porque una abeja las hizo gritar | Porque se rieron del panadero | Porque aplaudieron a Matilde
+?I ¿Por qué resulta irónico que Ulises llegue a la final? | Porque era conocido por hablar demasiado | Porque no quería ganar el premio del concurso | Porque había organizado las reglas del concurso | Porque casi nadie en el pueblo había oído su voz
+?I ¿Por qué Matilde decide tocar el piano? | Porque le importaba más la música que ganar | Porque la alcaldesa le pidió que animara el concurso | Porque creyó que el concurso ya había terminado | Porque quería distraer a Ulises para vencerlo
+?V ¿Qué quiere decir que la canción terminó «abriendo las ventanas»? | Que llegó a todos con mucha fuerza | Que el viento abrió las casas de la plaza | Que los vecinos reclamaron por el ruido | Que Matilde tocaba cerca de una casa
+?R ¿Qué crítica sugiere la frase «Nadie se lo había preguntado»? | Que el pueblo no se interesaba en conocer a Matilde | Que Matilde ocultaba sus talentos para engañar al pueblo | Que los concursos del pueblo tenían reglas poco claras | Que la tía lejana debió enseñarle a tocar el piano
+@T7:3,8:3|el análisis de narraciones|texto|Analizan narraciones considerando conflicto, personajes y narrador.
+T Instrucciones para volver
+Camilo había prometido no mirar atrás, pero miró. Su hermana seguía en la puerta, con los brazos cruzados, y detrás de ella la casa parecía más chica que nunca.
+Tenía catorce años, una beca para el internado de la ciudad y un bolso que su padre había llenado de consejos y calcetines. Antes de subir al bus, Julieta le puso un sobre en la mano.
+—No lo abras hasta que te den ganas de volverte —le dijo.
+—No me van a dar ganas.
+—Por eso es un sobre y no un libro.
+Las ganas le dieron el martes. En el internado nadie era cruel con él; era algo más difícil de explicar. Todos parecían conocer una canción que a él no le habían enseñado. Se reían de cosas que habían pasado el año anterior. En el comedor, Camilo revolvía la sopa para que durara más y no tener que levantar la vista.
+Esa noche abrió el sobre. Adentro había una hoja con la letra inclinada de su hermana.
+«Instrucciones para volver. Uno: junta la plata del pasaje. Está pegada detrás de esta hoja. Dos: antes de comprarlo, aprende el nombre de tres personas. Tres: pregúntale a una de ellas algo que no sepas. Cuatro: si después de eso todavía quieres volver, vuelve. Nadie se va a enojar. El perro menos que nadie».
+Camilo despegó el dinero y lo contó. Alcanzaba justo. Lo guardó en el zapato.
+Al día siguiente aprendió el nombre de Tomás, que dormía en la litera de abajo, y el de la señora Rut, que servía la sopa. El tercero le costó hasta el viernes: una compañera llamada Ignacia, que dibujaba mapas de países que no existían. Le preguntó cómo elegía dónde poner los ríos.
+—Nadie me había preguntado eso —dijo ella, y le hizo un espacio en la mesa.
+En diciembre, cuando viajó por las vacaciones, su hermana lo esperaba en la misma puerta. Camilo le devolvió la hoja. El dinero estaba pegado otra vez detrás, con una cinta nueva.
+—¿No lo usaste? —preguntó Julieta.
+—Seguí las instrucciones —respondió él.
+---
+?L ¿Qué había pegado detrás de la hoja? | El dinero del pasaje | Un mapa inventado | La foto del perro | Una lista de nombres
+?L ¿Qué dibujaba Ignacia? | Mapas de países imaginarios | Retratos de sus compañeros | Los ríos de su región | La puerta de una casa
+?V ¿Qué significa que todos «parecían conocer una canción que a él no le habían enseñado»? | Que se sentía fuera del grupo | Que no sabía cantar el himno del internado | Que sus compañeros se burlaban de su voz | Que le costaban las clases de Música
+?I ¿Cuál es el verdadero propósito de las instrucciones de Julieta? | Ayudar a Camilo a adaptarse | Convencer a Camilo de volver cuanto antes a la casa | Demostrarle a su padre que la beca era un error | Enseñarle a Camilo a ahorrar para los viajes
+?I ¿Qué se puede inferir de que el dinero vuelva con «una cinta nueva»? | Que Camilo lo despegó, pero decidió quedarse | Que Camilo lo gastó y después lo repuso en diciembre | Que Camilo nunca abrió el sobre que recibió | Que Julieta le mandó otra hoja al internado
+?R ¿Por qué es adecuado el título del relato? | Porque las instrucciones terminan ayudándolo a quedarse | Porque explica paso a paso cómo se compra un pasaje de bus | Porque Camilo regresa a su casa al cuarto día de clases | Porque Julieta escribe un libro con consejos para viajeros
+@T7:3,8:3|el análisis de narraciones|texto|Analizan narraciones considerando conflicto, personajes y narrador.
+T La mancha
+La mancha apareció un lunes en la pared del comedor de los Arriagada. Era del tamaño de una moneda y tenía forma de nada.
+—Humedad —diagnosticó el padre, y la pintó de blanco.
+El miércoles había vuelto, un poco más grande. La madre opinó que venía de la cocina. El hijo mayor, que venía del baño. La hija menor, Renata, dijo que le parecía que la mancha crecía cuando ellos peleaban. Nadie la escuchó, porque en ese momento estaban peleando por la causa de la mancha.
+El padre volvió a pintar. Usó una pintura especial, carísima, que según el vendedor resistía hasta las inundaciones. La noche siguiente discutieron por el precio de la pintura. A la mañana, la mancha tenía el porte de un plato.
+Renata empezó a llevar un registro. Lo hizo en secreto, en la última página de su cuaderno de Ciencias. Lunes: pelea por la televisión, dos centímetros. Martes: silencio en la mesa, tres centímetros. Le llamó la atención ese dato y lo subrayó. Miércoles: el papá contó un chiste malo y todos se rieron, cero centímetros.
+Cuando la mancha alcanzó el tamaño de una puerta, el padre llamó a un experto. El hombre golpeó la pared, acercó la oreja, midió y movió la cabeza.
+—Está seca —dijo—. Aquí no hay agua por ninguna parte. Yo no cobro por lo que no entiendo.
+Esa noche, Renata puso su cuaderno abierto en el centro de la mesa. Los tres leyeron sin hablar. El hijo mayor fue el primero en reírse, pero no de burla.
+—¿El silencio también cuenta? —preguntó la madre.
+—Es el que más cuenta —respondió Renata.
+No hubo milagros. Siguieron peleando por la televisión y por quién lavaba los platos. Solo que ahora, antes de irse a dormir, alguno golpeaba la puerta del otro. La mancha se fue achicando durante el invierno, hasta quedar otra vez como una moneda.
+Ahí la dejaron. El padre tiene todavía un tarro de pintura sin abrir, pero dice que no piensa usarlo. Le gusta mirarla mientras toma desayuno, para saber cómo van.
+---
+?L ¿Qué descubrió el experto al revisar la pared? | Que estaba seca | Que venía de la cocina | Que le faltaba pintura | Que había que botarla
+?L ¿Qué anotaba Renata en su cuaderno? | Lo que pasaba en la casa y cuánto crecía la mancha | Las opiniones de su familia y el precio de la pintura | Las tareas de Ciencias y los chistes de su papá | Las visitas del experto y las medidas de la pared
+?I ¿Qué dato le llamó más la atención a Renata? | Que la mancha creciera con el silencio | Que la mancha creciera durante los inviernos | Que la mancha resistiera una pintura cara | Que la mancha desapareciera los miércoles
+?I ¿Qué representa la mancha en el relato? | La falta de comunicación de la familia | La mala calidad de la construcción de la casa | El paso del tiempo y de las estaciones del año | El miedo de Renata a estar sola en el comedor
+?I ¿Por qué el padre decide no volver a pintar la pared? | Porque la mancha le muestra cómo está la familia | Porque la pintura especial le había costado muy cara | Porque el experto le recomendó dejar secar la pared | Porque su hija le pidió conservarla para un trabajo
+?R ¿Qué característica hace que este relato no sea realista? | Una mancha cambia según el ánimo de la familia | Una familia discute por la televisión y los platos | Un padre pinta varias veces la pared del comedor | Una niña registra datos en un cuaderno de Ciencias
+@T7:4,8:4|la comprensión de poemas|poema|Analizan poemas e interpretan su lenguaje figurado.
+T Mudanza
+Embalamos la casa en quince cajas.
+En una van los platos; en otra, los inviernos.
+Mi madre escribe «frágil» con plumón
+y no dice si habla de las copas.
+
+La pared se quedó con los retratos
+dibujados en polvo y en ausencia:
+cuadrados más blancos que la cal,
+ventanas que no dan a ningún lado.
+
+El camión es un pez que se ha tragado
+la mesa, los relojes, mi bicicleta roja.
+Mi hermano se despide del cerezo
+como quien deja a un primo en la estación.
+
+Yo guardo en el bolsillo lo que nadie
+se acordó de embalar: una llave torcida
+y el ruido que hacía la puerta al decir
+que alguno de nosotros había vuelto.
+---
+?L ¿Qué guarda el hablante en su bolsillo? | Una llave torcida | Un plumón | Un reloj | Una copa
+?I ¿Qué sugiere el verso «y no dice si habla de las copas»? | Que la madre también se siente frágil | Que la madre no sabe qué hay en la caja | Que las copas ya se habían quebrado antes | Que la madre está enojada con sus hijos
+?V ¿Qué son los «cuadrados más blancos que la cal»? | Las huellas que dejaron los retratos | Las ventanas de la casa a la que se cambian | Las cajas donde guardaron los platos | Las manchas de pintura de la pared
+?I ¿Qué figura literaria hay en «El camión es un pez que se ha tragado la mesa»? | Metáfora | Comparación | Onomatopeya | Hipérbaton
+?I ¿Qué muestra la comparación «como quien deja a un primo en la estación»? | El cariño del hermano por el árbol | La prisa del hermano por subirse al camión | El enojo del hermano con sus primos | El deseo del hermano de viajar en tren
+?R ¿Qué sentimiento predomina en el poema? | Nostalgia por lo que se deja | Entusiasmo por conocer la casa nueva | Rabia contra quienes obligan a irse | Temor a que se pierdan las cajas
+@T7:8,8:9|el análisis de textos argumentativos|texto|Analizan y evalúan textos argumentativos.
+T La dictadura del corazoncito
+Por Elisa Montalva
+Hace unos días vi a una niña borrar una foto de su perro. Era una gran foto: el animal corría con una sandía en el hocico y cara de haber cometido el robo del siglo. «¿Por qué la borraste?», le pregunté. «Porque en una hora tuvo solo cuatro me gusta», contestó.
+Me quedé pensando en esos cuatro. ¿Cuántas personas tendrían que reírse con una foto para que valga la pena? En una mesa, cuatro carcajadas son un éxito. En una pantalla, al parecer, son un fracaso.
+No pretendo decir que las redes sociales arruinaron a la juventud. Esa frase la dijeron antes del cine, de la radio y probablemente de la rueda. Las redes permiten encontrar a otros que comparten un gusto raro, aprender a tocar guitarra o pedir ayuda cuando un vecino la necesita. Lo que critico es algo más pequeño: el número.
+Cuando una foto lleva un número debajo, deja de ser un recuerdo y pasa a ser una prueba con nota. Y quien recibe notas todo el día aprende a contestar lo que el profesor quiere. Subimos entonces la sonrisa que funcionó la semana pasada, el ángulo que funcionó, el chiste que funcionó. Sin darnos cuenta, terminamos pareciéndonos unos a otros, como casas de una misma villa.
+Se me dirá que basta con no mirar. Yo también lo creía, hasta que me descubrí revisando, a las once de la noche, cuántas personas habían aprobado la foto de mi almuerzo. Tengo cincuenta y dos años. El almuerzo era un plato de lentejas.
+Algunas aplicaciones ya permiten esconder ese número. Propongo que hagamos la prueba durante un mes. Nadie perderá un amigo por eso. Quizás, en cambio, recuperemos algunas fotos malas, movidas y felices.
+La niña, por suerte, no había vaciado la papelera. Hoy el perro de la sandía está impreso y pegado en un refrigerador. Lleva semanas ahí. No tiene ningún me gusta, y todos los que entran a esa cocina se ríen.
+---
+?L ¿Por qué la niña borró la foto de su perro? | Porque recibió pocos me gusta | Porque la foto estaba muy movida | Porque el perro se había robado una sandía | Porque la autora se lo aconsejó
+?I ¿Cuál es la postura de la autora? | El número de aprobaciones influye demasiado en lo que publicamos | Las redes sociales arruinaron a la juventud y deberían prohibirse pronto | Las fotos divertidas de animales no deberían publicarse en las redes | Los adultos usan las redes sociales mucho mejor que los jóvenes
+?I ¿Para qué cuenta la autora lo que le pasó con su almuerzo? | Para reconocer que a ella también le ocurre | Para demostrar que las lentejas son un plato sano | Para burlarse de quienes comen tarde en la noche | Para probar que sus fotos tienen muchas visitas
+?V ¿Qué quiere decir que una foto pasa a ser «una prueba con nota»? | Que se valora según la aprobación de otros | Que se usa en los colegios para evaluar tareas | Que solo la pueden mirar los profesores | Que debe cumplir las reglas de la aplicación
+?R ¿Cuál de estas ideas del texto es un hecho y no una opinión? | Algunas aplicaciones permiten esconder ese número | En una pantalla, cuatro me gusta son un fracaso | Nadie perderá un amigo por eso | Terminamos pareciéndonos unos a otros
+?R ¿Qué función cumple el último párrafo? | Mostrar que una foto vale aunque no tenga aprobaciones | Explicar cómo se recuperan los archivos de una papelera | Presentar un argumento en contra de la idea de la autora | Recomendar que todas las fotos se impriman en papel
+@T7:8,8:9|el análisis de textos argumentativos|texto|Analizan y evalúan textos argumentativos.
+T Discurso para una cancha vacía
+Estimada comunidad:
+Me pidieron que hablara en nombre de los estudiantes en esta inauguración, y acepté con una condición: que me dejaran hablar también de lo que falta.
+Agradecemos la multicancha. La esperábamos desde que estábamos en primero básico. Tiene techo, graderías y unos arcos que no se caen, lo que para nosotros es una novedad. Quienes la hicieron posible merecen este aplauso.
+Pero ayer, mientras ensayaba estas palabras, llegué a las cinco de la tarde y encontré el portón con candado. Un cartel decía: «Uso exclusivo en horario de clases». Adentro, la cancha brillaba. Afuera, once niños jugaban en la calle con una botella.
+Entiendo las razones del candado. Hay miedo de que rompan algo, de que alguien se lastime, de que nadie responda. Son razones serias y no quiero burlarme de ellas. Les pido solamente que las pongamos en una balanza junto a otras.
+En nuestra villa viven cerca de trescientos menores de edad y no hay ninguna plaza con juegos en buen estado. Dos veces este año, un auto ha atropellado a alguien que jugaba en la calle. Cuidar la cancha de los niños nos está costando el cuidado de los niños.
+No vengo a reclamar sin proponer. El centro de estudiantes conversó con la junta de vecinos. Seis apoderados se ofrecieron para abrir y cerrar, por turnos, de lunes a viernes, hasta las ocho. Un registro de firmas dirá quién usa el recinto cada tarde. Pedimos probar tres meses. Si algo sale mal, el candado seguirá estando ahí: los candados son muy pacientes.
+Una cancha no se gasta porque la usen. Se gasta cuando se queda esperando.
+Muchas gracias.
+Antonia Huenchumán, octavo básico
+---
+?L ¿Qué decía el cartel del portón? | Que la cancha se usaba solo en horario de clases | Que la cancha estaba cerrada por reparaciones | Que para entrar había que firmar un registro | Que la cancha abría hasta las ocho de la noche
+?L ¿Quiénes se ofrecieron para abrir y cerrar la cancha? | Seis apoderados | Once niños | Los profesores | El centro de estudiantes
+?I ¿Qué propone Antonia? | Abrir la cancha por las tardes durante tres meses | Construir una plaza con juegos al lado de la cancha | Sacar el candado y dejar la cancha siempre abierta | Cambiar la inauguración para otro día de la semana
+?I ¿Para qué menciona la oradora las razones del candado? | Para reconocerlas antes de responderlas | Para convencer a la comunidad de mantenerlo cerrado | Para burlarse de quienes tienen miedo | Para explicar quién puso el cartel
+?V ¿Qué significa «Cuidar la cancha de los niños nos está costando el cuidado de los niños»? | Que por proteger el lugar se los deja en peligro | Que mantener la cancha limpia sale muy caro | Que los niños deberían cuidar mejor la cancha | Que los apoderados no tienen tiempo para sus hijos
+?R ¿Qué argumento se apoya en datos? | El que describe la falta de plazas y los atropellos | El que afirma que los candados son muy pacientes | El que dice que una cancha se gasta cuando espera | El que agradece el techo, las graderías y los arcos
+@T7:8,8:9|el análisis de textos argumentativos|texto|Analizan y evalúan textos argumentativos.
+T ¿Y si el recreo fuera más largo?
+Señor director del diario:
+Leí con interés la columna publicada el domingo, en la que se propone acortar los recreos para «recuperar minutos de aprendizaje». Soy profesor de Ciencias hace dieciocho años y quisiera ofrecer una mirada distinta.
+El autor supone que el aprendizaje ocurre solo dentro de la sala. Mi experiencia dice otra cosa. En la última hora de la mañana, cuando el curso lleva noventa minutos sentado, puedo explicar el ciclo del agua tres veces sin que entre una gota. Después de un recreo basta con una. No es magia: es un cerebro que descansó.
+También se aprende en el patio. Ahí se negocian reglas, se pierde un partido y se vuelve a jugar al día siguiente, se descubre que el compañero callado sabe contar chistes. Ninguna de esas cosas aparece en mi libro de clases, pero todas sirven fuera del colegio.
+Es justo reconocer que el recreo también trae problemas. Hay conflictos, accidentes y estudiantes que lo pasan solos. Sin embargo, eso no se resuelve con menos recreo, sino con un mejor recreo: más adultos atentos, juegos disponibles y rincones tranquilos para quien no quiere correr. A nadie se le ocurriría cerrar la biblioteca porque algunos libros se pierden.
+En mi colegio hicimos un ensayo modesto. Durante un semestre, dos cursos tuvieron un recreo diez minutos más largo. Los profesores anotamos menos interrupciones en la hora siguiente. Sé que dos cursos no demuestran nada definitivo, y que otros factores pudieron influir. Por eso no pido que se cambien las normas del país. Pido algo más sencillo: que antes de quitar esos minutos, alguien mida lo que se pierde con ellos.
+Porque diez minutos en el papel son pocos. En el patio, a los doce años, son una vida entera.
+Lo saluda atentamente,
+Rodrigo Alcaíno
+---
+?L ¿A qué responde la carta del profesor? | A una columna que propone acortar los recreos | A una noticia sobre accidentes en los colegios | A una carta de estudiantes que piden más juegos | A una norma que obliga a alargar las clases
+?L ¿Qué observaron los profesores en los dos cursos del ensayo? | Menos interrupciones en la hora siguiente | Más conflictos entre los estudiantes en el patio | Mejores notas en la prueba de Ciencias | Menos accidentes durante la mañana
+?V ¿Qué quiere decir «explicar el ciclo del agua tres veces sin que entre una gota»? | Que los estudiantes cansados no logran aprender | Que en la sala no hay materiales para la clase | Que el tema del agua es demasiado difícil | Que los estudiantes no llevan agua al colegio
+?I ¿Para qué compara el recreo con una biblioteca? | Para mostrar que los problemas no justifican eliminarlo | Para demostrar que en el recreo también se debería leer | Para proponer que los recreos se hagan en la biblioteca | Para criticar a los estudiantes que pierden los libros
+?R ¿Por qué el autor reconoce que «dos cursos no demuestran nada definitivo»? | Porque quiere ser honesto sobre los límites de su evidencia | Porque en realidad está de acuerdo con acortar los recreos | Porque el ensayo fracasó y prefiere no dar los resultados | Porque piensa que las mediciones no sirven en los colegios
+?R ¿Cuál de estas expresiones es una opinión del autor? | «No es magia: es un cerebro que descansó» | «Soy profesor de Ciencias hace dieciocho años» | «Dos cursos tuvieron un recreo diez minutos más largo» | «Leí con interés la columna publicada el domingo»
+@T7:9,8:10|el análisis de textos de los medios|texto|Analizan y evalúan textos de los medios de comunicación.
+T Segundas oportunidades
+Un grupo de vecinas de Puerto Calbún repara gratis lo que otros iban a botar.
+Son las cuatro de la tarde y en el segundo piso del antiguo correo huele a soldadura y a café. Sobre una mesa larga hay un ventilador sin aspas, una muñeca que dejó de hablar y once tostadores. «Siempre llegan tostadores», dice Gladys Oyarzo, técnica en electricidad jubilada. «La gente cree que se mueren, pero casi siempre es un cable».
+El Taller de Segundas Oportunidades abre los miércoles y los sábados desde hace año y medio. Lo atienden nueve voluntarias, la mayor de setenta y ocho años. La regla principal está escrita en un cartel: «Aquí no se deja el aparato. Aquí se queda usted». Quien trae algo roto debe sentarse, mirar y ayudar. «Si yo lo arreglo sola, la próxima vez lo van a botar igual», explica Gladys.
+Según el cuaderno de registro, hasta ahora han recibido 1.140 objetos y han logrado reparar 812. Los que no tienen arreglo se desarman para aprovechar las piezas. Las voluntarias calculan que así evitaron que unas tres toneladas terminaran en el vertedero, aunque reconocen que se trata de una estimación, porque no todo se alcanzó a pesar.
+No todos están conformes. Mauricio Téllez, dueño de una tienda de electrodomésticos, afirma que sus ventas de artículos pequeños bajaron el último año. «Yo pago arriendo e impuestos; ellas no», reclama. Consultada por este medio, la municipalidad informó que el taller cuenta con permiso para usar el edificio y que estudia una reunión entre ambas partes.
+Entre los visitantes está Joaquín, de trece años, que llegó en marzo con un control de consola y siguió viniendo. Ya sabe usar el multímetro. Le preguntamos qué es lo más difícil de reparar. Piensa un momento y señala a una pareja que discute, en voz baja, sobre quién dejó caer la radio.
+«Las radios no», responde.
+---
+?L ¿Cuántos objetos han logrado reparar en el taller? | 812 | 1.140 | 78 | 13
+?L ¿Qué deben hacer quienes llevan un aparato roto? | Quedarse y ayudar en la reparación | Dejarlo y volver a buscarlo el sábado | Pagar las piezas que se usen | Pesarlo y anotarlo en el cuaderno
+?I ¿Por qué las voluntarias no quieren reparar solas los objetos? | Porque buscan que la gente aprenda a no botarlos | Porque no tienen los conocimientos para hacerlo | Porque el dueño de la tienda se los prohibió | Porque el taller abre solamente dos días a la semana
+?I ¿Para qué se incluyen las palabras de Mauricio Téllez? | Para presentar una postura distinta sobre el taller | Para explicar cómo se reparan los electrodomésticos | Para demostrar que el taller no tiene permiso | Para hacer publicidad a una tienda del pueblo
+?R ¿Qué dato del texto se presenta como una estimación? | Las tres toneladas que no llegaron al vertedero | Los 1.140 objetos que han recibido hasta ahora | Las nueve voluntarias que atienden el taller | Los dos días de la semana en que abre
+?I ¿Qué insinúa Joaquín con su respuesta final? | Que es más difícil arreglar los problemas entre personas | Que las radios son más fáciles de reparar que los controles | Que la pareja no debería entrar al taller con una radio rota | Que todavía no sabe usar bien los aparatos del taller
+@T7:9,8:10|el análisis de textos de los medios|texto|Analizan y evalúan textos de los medios de comunicación.
+T La zapatilla que prometía demasiado
+¿Cómo saber cuándo un anuncio informa y cuándo solo entusiasma?
+«Corre un 30 % más rápido. Recomendada por expertos. Solo por hoy». El anuncio de las zapatillas Vórtex apareció miles de veces en los teléfonos durante marzo. En él, un joven deja atrás a una motocicleta mientras suena una música épica. Abajo, en letra diminuta, se lee: «Imágenes de fantasía. Resultados pueden variar».
+Decidimos revisar cada promesa. Esto fue lo que encontramos.
+El porcentaje
+Preguntamos a la empresa de dónde salía el 30 %. Respondió por correo que la cifra proviene de «pruebas internas» con doce corredores, y no quiso mostrar los resultados. Para la profesora de Estadística Carla Muñoz, un número así dice poco: «¿Más rápido que quién? ¿Que descalzos? Un porcentaje sin comparación es un adorno».
+Los expertos
+El anuncio no los nombra. La empresa tampoco lo hizo. Encontramos a uno: un entrenador que aparece en el video y que firmó un contrato con la marca. Que le paguen no significa que mienta, pero el público tiene derecho a saberlo.
+La urgencia
+La oferta «solo por hoy» estuvo disponible los treinta y un días del mes. Es una técnica conocida: si creemos que el tiempo se acaba, comparamos menos y compramos antes.
+Lo que sí es cierto
+Las zapatillas existen, son cómodas y su precio es parecido al de otras marcas. Tres de los cuatro compradores que entrevistamos dijeron estar satisfechos. Ninguno, eso sí, ha vencido a una motocicleta.
+Antes de comprar
+Conviene hacerse tres preguntas: ¿qué dato concreto me entregan?, ¿quién lo dice y qué gana con decirlo?, ¿qué pasa si espero hasta mañana? La última suele ser la más útil. En este caso, al día siguiente la oferta seguía ahí.
+---
+?L ¿De dónde salió la cifra del 30 %, según la empresa? | De pruebas internas con doce corredores | De un estudio de la profesora Carla Muñoz | De una encuesta a cuatro compradores | De una carrera contra una motocicleta
+?L ¿Cuánto tiempo estuvo disponible la oferta? | Todo el mes de marzo | Solo un día | Doce días | Dos semanas
+?I ¿Por qué la profesora dice que ese porcentaje «es un adorno»? | Porque no se sabe con qué se compara | Porque está escrito con una letra muy pequeña | Porque las zapatillas son más bonitas que cómodas | Porque fue calculado por los propios compradores
+?I ¿Para qué usa el anuncio la frase «solo por hoy»? | Para apurar la decisión de compra | Para avisar que quedan pocas zapatillas | Para cumplir con las leyes de publicidad | Para premiar a los mejores corredores
+?I ¿Cuál es el propósito principal del texto? | Enseñar a mirar los anuncios con espíritu crítico | Recomendar las zapatillas Vórtex a los corredores | Denunciar que las zapatillas Vórtex no existen | Contar la historia de un joven que corre muy rápido
+?R ¿Qué aporta al texto la sección «Lo que sí es cierto»? | Muestra que la revisión busca ser justa | Demuestra que todas las promesas eran verdaderas | Contradice las palabras de la profesora | Convence al lector de comprar de inmediato

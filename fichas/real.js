@@ -112,7 +112,9 @@ function instrReal(f, nv){ const Q = preguntasNum(f, nv), T3 = nv.secciones.filt
     `Puedes usar los espacios en blanco de la prueba para tus ${f.cfg.asig === "Matemática" ? "cálculos" : "anotaciones"}.`, `Tienes un máximo de 90 minutos. Si terminas antes, revisa tus respuestas.`].filter(Boolean); }
 /* Un subtítulo es una línea corta sin punto, seguida de un párrafo largo. En un poema las líneas siguientes también son cortas */
 const RE_SUBT = /^(materiales|ingredientes|instrucciones|pasos|preparaci[oó]n|procedimiento|consejos?|qu[eé] necesitas|c[oó]mo se hace)$/i;
-const lineasReal = (t)=>{ const L = String(t).split(/\n\s*\n|\n/).map(x=> x.trim()).filter(Boolean); return L.map((x, i)=> ({t:x, sub:RE_SUBT.test(x.replace(/:$/, "")) || x.length <= 70 && !/[.,;:!…»"]$/.test(x) && !/^[-–—•*\d]/.test(x) && !/^Por /.test(x) && (L[i + 1] || "").length >= 90})); };
+/* Un poema conserva sus estrofas: los versos van juntos y entre estrofas queda un espacio. m: espacio después de la línea */
+function versos(t){ const R = String(t).split("\n").map(x=> x.trim()), L = R.filter(Boolean), po = L.length >= 8 && L.length < R.length && L.every(x=> x.length <= 62); const O = []; R.forEach((x, i)=>{ if(x) O.push(po ? {t:x, m:i < R.length - 1 && !R[i + 1] ? 12 : 1} : {t:x}); }); return O; }
+const lineasReal = (t)=>{ const V = versos(t), L = V.map(x=> x.t); return L.map((x, i)=> ({t:x, m:V[i].m, sub:!V[i].m && (RE_SUBT.test(x.replace(/:$/, "")) || x.length <= 70 && !/[.,;:!…»"]$/.test(x) && !/^[-–—•*\d]/.test(x) && !/^Por /.test(x) && (L[i + 1] || "").length >= 90)})); };
 const NAR = "#c4540f";
 const INSTR_X = "Marca con una X la letra de tu respuesta, con lápiz grafito. Si te equivocas, borra completamente y marca de nuevo. No rayes ni dobles los cuadrados negros.";
 /* Forma de la hoja de respuestas: cuadros, veinte por columna y las preguntas de desarrollo en su lugar */
