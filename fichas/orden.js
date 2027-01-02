@@ -20,13 +20,13 @@ function resumenMas(){
   M.open = LS.get("masAb", false); M.addEventListener("toggle", ()=> LS.set("masAb", M.open)); pronto(); }
 
 /* Ajustes: una lista corta y se entra solo a lo que se necesita */
-const AJ_G = [["Tus datos", [["perfil","Mi perfil","users","#7457c0"],["listas","Mis cursos y listas","clipboard-list","#1e8a5f"],["cuenta","Mi cuenta","cloud","#1f7fb0"]]],
+const AJ_G = [["Tus datos", [["perfil","Mi perfil","users","#7457c0"],["listas","Mis cursos y listas","clipboard-list","#1e8a5f"],["profes","Profesores del colegio","users","#c0436f"],["cuenta","Mi cuenta","cloud","#1f7fb0"]]],
   ["La app", [["ia","Crear con IA","sparkles","#1f7fb0"],["docs","Documentos","file-text","#c98a06"],["fotos","Más fotos profesionales","image","#c0436f"],["respaldo","Respaldo","download","#1e8a5f"]]],
   ["Ayuda y más", [["ayuda","Ayuda","lightbulb","#c98a06"],["apps","Otras apps del colegio","layout-grid","#7457c0"],["fallas","¿Algo no funcionó?","message-square","#c2410c"]]]];
 let ajSec = "", ajY = 0;
 function estadoAj(id){
   const n = ["c1","c2","c3","c4","c5","c6","c7","c8"].filter(c=> nomina(c).length).length, falta = (t)=> `<u>${t}</u>`;
-  return {perfil: nombreProf() ? esc(nombreProf()) : falta("Falta tu nombre"), listas: n ? `${n} ${n === 1 ? "curso" : "cursos"} con lista` : falta("Sin listas"), cuenta: conCuenta() ? "Conectada" : "Opcional",
+  return {perfil: nombreProf() ? esc(nombreProf()) : falta("Falta tu nombre"), listas: n ? `${n} ${n === 1 ? "curso" : "cursos"} con lista` : falta("Sin listas"), profes: typeof listaProfes === "function" ? nq(listaProfes().length, "nombre", "nombres") : "", cuenta: conCuenta() ? "Conectada" : "Opcional",
     ia: ajustes.clave ? "Activada" : falta("Falta activarla"), docs: `${ajustes.papel === "oficio" ? "Oficio" : "Carta"}, encabezado y diseño`, fotos: ajustes.pexels ? "Activadas" : "Opcional", respaldo: "Guardar o recuperar lo tuyo", ayuda: "Primeros pasos y privacidad", apps: "Evaluaciones EF, Horarios y Notas", fallas: "Enviar un informe"}[id] || "";
 }
 function abrirAj(id){
@@ -35,6 +35,7 @@ function abrirAj(id){
   $("#btnVolver").style.display = fila ? "grid" : "none"; $("#topEscudo").style.display = fila ? "none" : "block";
   $("#topTit").textContent = fila ? fila[1] : "Ajustes"; $("#topSub").textContent = fila ? "Ajustes" : "Tus datos y tu clave"; ajustaTit();
   if(!fila) $("#ajMenu").innerHTML = AJ_G.map(([t, L])=> `<h2 class="aj-gt">${t}</h2><div class="card aj-gr">${L.map(([k, n, i, c])=> `<button type="button" data-ir-aj="${k}" style="--c:${c}"><span class="mos">${ico(i)}</span><span class="aj-tx"><b>${n}</b><small>${estadoAj(k)}</small></span>${ico("chevron-right","flecha")}</button>`).join("")}</div>`).join("");
+  if(ajSec === "profes"){ pintarProfes(); traerProfes(); }
   scrollTo(0, 0);
 }
 function volverAj(){ const y = ajY; abrirAj(""); scrollTo(0, y); }

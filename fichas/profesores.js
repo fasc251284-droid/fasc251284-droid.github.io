@@ -1,0 +1,32 @@
+/* Profesores del colegio: una sola lista para elegir en vez de escribir.
+   Junta a quien usa la app, los docentes de Horarios JP2 (misma cuenta), los colegas del grupo de cobertura y los que se agreguen a mano.
+   Lo agregado o quitado va en K.kit.profes y viaja con la cuenta: {id, nom, t} o, si se quitó, con no:1 */
+const PROF_MAX = 70, limpiaProf = (t)=> String(t || "").replace(/^\s*(?:\d+\s*[.)\-]?\s+|\d+[.)\-]|[-•]\s*)/, "").replace(/^\s*(?:(?:el|la)\s+)?(?:profesora?|prof\.?|docente)\s*:?\s+/i, "").replace(/[<>]/g, "").replace(/\s+/g, " ").replace(/[.,;]+$/, "").trim().slice(0, PROF_MAX);
+/* «Ana Soto» y «Ana Soto Díaz» son la misma persona: queda el nombre más completo */
+const mismoProf = (a, b)=>{ const A = planoTxt(a).split(/\s+/).filter(Boolean), B = planoTxt(b).split(/\s+/).filter(Boolean), [c, l] = A.length <= B.length ? [A, B] : [B, A]; if(c.length === l.length) return c.join(" ") === l.join(" "); return c.length >= 2 && c[0] === l[0] && c.every(x=> l.includes(x)); };
+function listaProfes(){
+  const P = K.kit.profes || [], yo = limpiaProf(nombreProf()), H = ((LS.get("horarioCache", null) || {}).S || {}).docentes || [], R = [], no = P.filter(x=> x.no);
+  const pon = (t, mano)=>{ const n = limpiaProf(t); if(n.length < 3 || (!mano && no.some(x=> mismoProf(x.nom, n)))) return; const i = R.findIndex(x=> mismoProf(x, n)); if(i < 0) R.push(n); else if(n.length > R[i].length && R[i] !== yo) R[i] = n; };
+  if(yo) pon(yo, true); P.filter(x=> !x.no).forEach(x=> pon(x.nom, true)); H.forEach(d=> pon(d && d.nombre)); grupoCob().filas.forEach(x=> pon(x.nom)); (K.kit.cobColegio || []).forEach(x=> pon(x.nom));
+  return R.sort((a, b)=> a === yo ? -1 : b === yo ? 1 : a.localeCompare(b, "es")); }
+function agregarProfes(t){ const N = String(t || "").split(/\n|;/).map(limpiaProf).filter(x=> x.length > 2), L = kitLista("profes"); let n = 0; N.forEach(x=>{ L.filter(z=> z.no && mismoProf(z.nom, x)).forEach(z=> borrarDelKit("profes", z.id)); if(listaProfes().some(z=> mismoProf(z, x) && z.length >= x.length)) return; kitLista("profes").push({id:"pf" + uid(), nom:x, t:Date.now()}); n++; }); guardarKit(); return {n, ult:N[N.length - 1] || ""}; }
+function quitarProfe(x){ kitLista("profes").filter(z=> !z.no && mismoProf(z.nom, x)).forEach(z=> borrarDelKit("profes", z.id)); if(listaProfes().some(z=> mismoProf(z, x))) kitLista("profes").push({id:"pf" + uid(), nom:x, no:1, t:Date.now()}); guardarKit(); }
+/* Lista desplegable. El valor del <select> es el nombre, así que se lee igual que cualquier otro campo */
+function opcProfe(v, vacio){ const L = listaProfes(), sel = v ? L.find(x=> mismoProf(x, v)) || v : ""; if(sel && !L.includes(sel)) L.push(sel); return `<option value="">${vacio}</option>${L.map(x=> `<option ${x === sel ? "selected" : ""}>${esc(x)}</option>`).join("")}<option value="+">+ Agregar otro nombre</option>`; }
+const campoProfe = (id, t, v, vacio="Elige un profesor")=> `<div class="campo" data-profe="${id}" data-vacio="${vacio}"><span>${t}</span><select class="inp" id="${id}" aria-label="${t}">${opcProfe(v, vacio)}</select><div class="pf-nue" hidden><input class="inp" placeholder="Nombre y apellido" autocomplete="off" aria-label="Nombre y apellido"><button type="button" class="btn sec">Agregar</button></div></div>`;
+["input","change"].forEach(ev=> document.addEventListener(ev, e=>{ const s = e.target, z = s.closest && s.closest("[data-profe]"); if(!z || s.tagName !== "SELECT") return; const N = z.querySelector(".pf-nue"); if(s.value === "+"){ s.value = ""; N.hidden = false; N.querySelector("input").focus(); } else if(s.value) N.hidden = true; }, true));
+function ponProfeNuevo(z){ const i = z.querySelector(".pf-nue input"), s = z.querySelector("select"), n = limpiaProf(i.value); if(n.length < 3){ toast("Escribe el nombre y el apellido"); i.focus(); return; } agregarProfes(n); s.innerHTML = opcProfe(n, z.dataset.vacio); i.value = ""; z.querySelector(".pf-nue").hidden = true; s.dispatchEvent(new Event("change", {bubbles:true})); s.dispatchEvent(new Event("input", {bubbles:true})); toast("Agregado a la lista de profesores ✓"); }
+document.addEventListener("click", e=>{ const b = e.target.closest(".pf-nue button"); if(b) ponProfeNuevo(b.closest("[data-profe]")); });
+document.addEventListener("keydown", e=>{ if(e.key === "Enter" && e.target.closest(".pf-nue")){ e.preventDefault(); ponProfeNuevo(e.target.closest("[data-profe]")); } });
+/* Con cuenta, los docentes de Horarios JP2 se traen solos, a lo más una vez por semana. Sin horario guardado no se avisa nada */
+let profYendo = 0;
+async function traerProfes(){ const c = LS.get("horarioCache", null); if(!conCuenta() || !navigator.onLine || profYendo > Date.now() - 6e5 || (c && Date.now() - c.t < 7 * 864e5)) return; profYendo = Date.now(); try{ await bajarHorario(); }catch(e){ return; } refrescaProfes(); }
+function refrescaProfes(){ $$("[data-profe] select").forEach(s=>{ if(document.activeElement === s) return; const v = s.value || ""; s.innerHTML = opcProfe(v, s.closest("[data-profe]").dataset.vacio); }); if($("#misProfes") && ajSec === "profes") pintarProfes(); }
+
+/* ---------- Ajustes ---------- */
+function pintarProfes(){ const z = $("#misProfes"); if(!z) return; const L = listaProfes(), yo = limpiaProf(nombreProf());
+  z.innerHTML = `<p class="nota" style="margin-top:0">Aparecen en las listas para elegir, como en el libreto de actos. ${conCuenta() ? "Los de Horarios JP2 y los del grupo del colegio llegan solos." : "Si entras con tu cuenta, se traen los de Horarios JP2."}</p>
+    <label class="campo"><span>Agregar profesores, uno por línea</span><textarea class="inp" id="pfAg" rows="3" placeholder="Ana Soto Díaz&#10;Luis Vera Ríos"></textarea></label><button type="button" class="btn pri full" id="pfOk">Agregar</button>
+    <div class="cc-p">${L.length ? L.map((x, i)=> `<div><span><b>${esc(x)}</b>${x === yo ? "<small>Tú</small>" : ""}</span>${x === yo ? "" : `<button type="button" class="btn-ico" data-pfq="${i}" aria-label="Quitar a ${esc(x)}">${ico("trash-2")}</button>`}</div>`).join("") : `<p class="nota">Aún no hay nombres.</p>`}</div>`;
+  $("#pfOk").onclick = ()=>{ const r = agregarProfes($("#pfAg").value); if(!r.ult){ toast("Escribe al menos un nombre y apellido"); return; } pintarProfes(); toast(r.n ? `${nq(r.n, "profesor agregado", "profesores agregados")} ✓` : "Ya estaban en la lista"); };
+  z.querySelectorAll("[data-pfq]").forEach(b=> b.onclick = ()=>{ const x = L[+b.dataset.pfq]; if(!confirm(`¿Quitar a ${x} de la lista?`)) return; quitarProfe(x); pintarProfes(); }); }

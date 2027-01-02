@@ -125,7 +125,6 @@ const EFEM = [
    Bienvenida (fecha, curso, quién lo preparó y efeméride), oración del colegio, Himno Nacional, lectura de la efeméride, finalización y paso a las salas */
 const PARTES_ACTO = ["Bienvenida","Oración del colegio","Himno Nacional","Lectura de la efeméride","Finalización del acto","Paso a las salas"];
 const esCivico = ()=> v_("acEf") !== "" || /cívico|Aniversario|Día del Alumno/.test(v_("acTipo"));
-const quienActo = ()=>{ const n = nombreProf().trim(); return n ? (/^profesora/i.test(ajustes.enc4 || "") ? "la profesora " : "el profesor ") + n : ""; };
 /* La próxima vez que toca la efeméride. Si cae en fin de semana, el viernes anterior */
 function fechaEfem(x){ const m = /(\d{1,2}) de ([a-z]+)$/.exec(x.f), M = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]; if(!m) return ""; const h = new Date(), d = new Date(h.getFullYear(), M.indexOf(m[2]), +m[1], 12); if(d < new Date(h.getFullYear(), h.getMonth(), h.getDate())) d.setFullYear(d.getFullYear() + 1); const s = d.getDay(); if(s === 6) d.setDate(d.getDate() - 1); if(s === 0) d.setDate(d.getDate() - 2); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
 const fechaActo = (iso)=> iso ? new Date(iso + "T12:00").toLocaleDateString("es-CL", {weekday:"long", day:"numeric", month:"long", year:"numeric"}).replace(",", "") : "";
@@ -139,7 +138,7 @@ function libretoCivico(o, lectura, cierre){ const L = []; let k = 0; const di = 
   t(C); di("Ahora, entonamos con respeto el Himno Nacional de Chile."); L.push("[Se entona el Himno Nacional.]"); di("Muchas gracias.");
   t(D + ": " + o.tema); lectura.forEach(di);
   o.num.forEach((z, i)=>{ t(z); di(i ? `Continuamos con: ${z}. Les pedimos recibirlo con un fuerte aplauso.` : `Ahora los invitamos a disfrutar del siguiente momento: ${z}. ¡Recibámoslo con un aplauso!`); L.push(`[Presentación: ${z}.]`); di("Muchas gracias. Felicitamos a quienes participaron."); });
-  t(E); if(cierre) di(cierre); di(`Agradecemos al ${o.curso}${o.quien ? (/^el /.test(o.quien) ? ", al " + o.quien.slice(3) : ", a " + o.quien) : ""} y a todos ustedes por su atención y su respeto.`); di("Con estas palabras damos por finalizado nuestro acto cívico. ¡Que tengan una excelente jornada!");
+  t(E); if(cierre) di(cierre); di(`Agradecemos al ${o.curso}${o.quien ? ", a " + o.quien : ""} y a todos ustedes por su atención y su respeto.`); di("Con estas palabras damos por finalizado nuestro acto cívico. ¡Que tengan una excelente jornada!");
   t(F); di("Ahora cada curso pasa a su sala en orden y en silencio, junto a su profesor o profesora, comenzando por los más pequeños."); L.push("[Los cursos pasan a sus salas.]");
   return L.join("\n"); }
 /* La respuesta de la IA trae «# Lectura» y «# Reflexión». Si vino de otra forma, se rescata el texto; si ya es un libreto armado, no se toca */
