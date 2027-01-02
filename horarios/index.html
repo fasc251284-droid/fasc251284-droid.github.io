@@ -656,7 +656,7 @@ nav.tabs .glo.on{display:block; position:absolute; top:2px; left:calc(50% + 9px)
 </nav>
 
 <script>
-const VERSION_APP = "4.2.0";
+const VERSION_APP = "4.3.0";
 /* Jornada del Colegio Juan Pablo II: 9:00 a 16:15, cuatro bloques de dos horas pedagógicas */
 const JORNADA_JP2 = [
   {ini:"09:00",fin:"09:45",pausa:""},{ini:"09:45",fin:"10:30",pausa:"Recreo"},
@@ -742,7 +742,7 @@ function normalizar(o){
   if(!s.musica1h){ s.musica1h=1; s.cargas.forEach(c=>{ if(+c.horas===2 && esMusica(c.asig) && es5a8(s.cursos.find(x=>x.id===c.cursoId))){
     c.horas=1; c.horasCo=Math.min(+c.horasCo||0,1); const co=!!c.coId && c.horasCo>0; s.lecciones.filter(L=>L.cargaId===c.id).forEach((L,i)=>{ if(i===0){ L.len=1; L.co=co; } else L.cargaId=null; }); } });
     s.lecciones=s.lecciones.filter(L=>L.cargaId); }
-  s.registro ??= []; s.fichas ??= {}; s.turnos = Object.assign({zonas:[],personas:[],quienes:{},asign:{}}, s.turnos||{});
+  s.registro ??= []; s.ocultas ??= []; s.fichas ??= {}; s.turnos = Object.assign({zonas:[],personas:[],quienes:{},asign:{}}, s.turnos||{});
   s.pieJec ??= true;
   s.cursos.forEach(c=>{ c.pie ??= {n:0}; });
   s.cargas.forEach(c=>{ c.horas=+c.horas||0; c.horasCo=+c.horasCo||0; });
@@ -1694,7 +1694,7 @@ const optsSala = sel => `<option value="">Sala del curso</option>`+S.salas.map(s
 const ASIGNATURAS = ["Lenguaje","Matemática","Historia","Ciencias Naturales","Inglés","Artes Visuales","Música","Ed. Física y Salud","Tecnología","Orientación","Religión"];
 const igual = (a,b) => String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
 const cursoCorto = c => c.nombre.replace(/\s*B[áa]sico\s*/i,"").trim() || c.nombre;
-function listaAsignaturas(){ const r=[]; [...ASIGNATURAS, ...S.cargas.map(c=>c.asig), ...S.docentes.flatMap(d=>d.asigs||[])].forEach(a=>{ a=String(a||"").trim(); if(a && !r.some(x=>igual(x,a))) r.push(a); }); return r; }
+function listaAsignaturas(){ const r=[]; [...ASIGNATURAS, ...S.cargas.map(c=>c.asig), ...S.docentes.flatMap(d=>d.asigs||[])].forEach(a=>{ a=String(a||"").trim(); if(a && !r.some(x=>igual(x,a))) r.push(a); }); return r.filter(a=>!S.ocultas.some(x=>igual(x,a)) || S.cargas.some(c=>igual(c.asig,a)) || S.docentes.some(d=>(d.asigs||[]).some(x=>igual(x,a)))); }
 /* Asignaturas de un docente: las que se le indicaron más las que ya tiene en algún curso */
 function asigsDe(id){ const r=[]; [...(docente(id)?.asigs||[]), ...S.cargas.filter(c=>c.docenteId===id).map(c=>c.asig)].forEach(a=>{ if(!r.some(x=>igual(x,a))) r.push(a); }); return r; }
 const horasNueva = (a,cuId,h) => esMusica(a) && es5a8(curso(cuId)) ? 1 : h;
@@ -1771,6 +1771,17 @@ function cambiarNombreAsig(a){ return new Promise(ok=>{ let r=null; const cs=S.c
       const queda=S.cargas.some(c=>igual(c.asig,a)); S.docentes.forEach(d=>{ const h=x=>S.cargas.some(c=>c.docenteId===d.id && igual(c.asig,x)), t=antes.includes(d); if(!t && !h(n)) return; const l=(d.asigs||[]).filter(x=>!igual(x,a) && !igual(x,n)); if(h(a) || (t && queda && !h(n))) l.push(a); if(h(n) || (t && !queda)) l.push(n); d.asigs=l; });
       tocarCargas(); guardar(); render(); toast(`Ahora se llama ${n}`); r=n; }}],v=>{ $$("[data-cn]",v).forEach(b=>b.onclick=()=>{ const k=b.dataset.cn, on=!el.has(k); on?el.add(k):el.delete(k); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }); setTimeout(()=>{ const i=$("#cnN",v); i?.focus(); i?.select(); },60); });
   new MutationObserver((_,o)=>{ if(!ov.isConnected){ o.disconnect(); ok(r); } }).observe(document.body,{childList:true}); }); }
+/* Eliminar una asignatura o taller: de todos sus cursos o solo de algunos */
+function eliminarAsig(a){ return new Promise(ok=>{ let r=null; const cs=S.cursos.filter(cu=>S.cargas.some(c=>igual(c.asig,a) && cursosDe(c).includes(cu.id))), el=new Set(cs.map(c=>c.id));
+  const ov=hoja("Eliminar "+a,`${cs.length>1?`<p style="margin:0 0 8px">¿De qué cursos la quito?</p><div class="asg-c">${cs.map(c=>`<button type="button" class="on" data-ce="${c.id}" aria-pressed="true">${esc(cursoCorto(c))}</button>`).join("")}</div>`:""}<p id="ceE" style="margin:12px 0 0"></p>`,
+    [{t:"Volver"},{t:"Eliminar",cls:"mal",fn:()=>{ if(cs.length && !el.size) return false;
+      S.cargas=S.cargas.filter(c=>{ if(!igual(c.asig,a)) return true; const q=cursosDe(c).filter(x=>!el.has(x)); if(!q.length) return false; c.cursoId=q[0]; c.juntos=q.slice(1); return true; });
+      S.docentes.forEach(d=>{ if(!S.cargas.some(c=>c.docenteId===d.id && igual(c.asig,a))) d.asigs=(d.asigs||[]).filter(x=>!igual(x,a)); });
+      r=S.cargas.some(c=>igual(c.asig,a))?"parte":"toda"; if(r==="toda" && !S.ocultas.some(x=>igual(x,a))) S.ocultas.push(a);
+      tocarCargas(); sincronizarLecciones(); guardar(); render(); toast(r==="toda"?`${a} eliminada`:`${a} eliminada de ${plural(el.size,"curso")}`,5200); }}],
+    v=>{ const txt=()=>{ const l=cs.filter(c=>el.has(c.id)); $("#ceE",v).textContent=!cs.length?"Ningún curso la tiene. Deja de aparecer en la lista.":!l.length?"Marca al menos un curso.":`Se quitan también sus clases del horario. ${l.length===1?l[0].nombre+" queda":"Esos cursos quedan"} con menos horas: después repártelas en otra asignatura.`; };
+      $$("[data-ce]",v).forEach(b=>b.onclick=()=>{ const k=b.dataset.ce, on=!el.has(k); on?el.add(k):el.delete(k); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); txt(); }); txt(); });
+  new MutationObserver((_,o)=>{ if(!ov.isConnected){ o.disconnect(); ok(r); } }).observe(document.body,{childList:true}); }); }
 /* Una fila por curso: se elige quién la hace y queda guardado al instante */
 function abrirAsignatura(a){
   const todas=listaAsignaturas(), pos=todas.findIndex(x=>igual(x,a)), sig=pos>=0?todas[pos+1]:null;
@@ -1791,14 +1802,14 @@ function abrirAsignatura(a){
         ${sin.length?`<p class="aviso-g">Falta elegir el curso de ${esc(sin.map(d=>d.nombre).join(", "))}. Ve al curso que corresponde y elige su nombre.</p>`:""}
         ${faltan.length>1?`<label class="campo todos-g">Poner a la misma persona en los ${faltan.length} cursos que faltan<select class="in" data-todos>${ops("","Elige a la persona")}</select></label>`:""}
         ${S.cursos.map(cu=>{ const c=carga(cu.id), t=c?.docenteId||""; return `<label class="fjefe fcur"><span><b>${esc(cu.nombre)}</b><small>${c?c.horas+" h a la semana":"No la tiene"}</small></span><select class="in ${c&&!t?"falta-g":""}" data-cu="${cu.id}">${ops(t,c?"Sin profesor":"No tiene esta asignatura")}</select></label>`; }).join("")}
-        <details class="horas-g" ${abierto?"open":""}><summary>Cambiar las horas semanales</summary><div class="hcurso">${con.map(cu=>`<label>${esc(cursoCorto(cu))}<input type="text" inputmode="numeric" data-hc="${cu.id}" value="${carga(cu.id).horas}" aria-label="Horas de ${esc(cu.nombre)}"></label>`).join("")}</div></details>${ASIGNATURAS.some(x=>igual(x,a))?"":`<button type="button" class="btn lin full" id="aNom" style="margin-top:8px">Cambiar el nombre</button>`}`; };
+        <details class="horas-g" ${abierto?"open":""}><summary>Cambiar las horas semanales</summary><div class="hcurso">${con.map(cu=>`<label>${esc(cursoCorto(cu))}<input type="text" inputmode="numeric" data-hc="${cu.id}" value="${carga(cu.id).horas}" aria-label="Horas de ${esc(cu.nombre)}"></label>`).join("")}</div></details>${ASIGNATURAS.some(x=>igual(x,a))?"":`<button type="button" class="btn lin full" id="aNom" style="margin-top:8px">Cambiar el nombre</button>`}<button type="button" class="btn mal full" id="aDel" style="margin-top:8px">Eliminar ${esc(a)}</button>`; };
     const fin=()=>{ sincronizarLecciones(); guardar(); render(); listo=true; const y=$(".sh-b",ov).scrollTop; pintar(); $(".sh-b",ov).scrollTop=y; };
     C.onchange=async e=>{ const x=e.target;
       if(x.dataset.hc){ const v=Math.round(+x.value||0), c=carga(x.dataset.hc); if(v<1||v>20){ toast("Las horas van de 1 a 20"); x.value=c.horas; return; } c.horas=v; c.horasCo=Math.min(c.horasCo||0,v); setTimeout(fin,350); return; }
       if(!("todos" in x.dataset) && !x.dataset.cu) return; let t=x.value; const cs="todos" in x.dataset?S.cursos.filter(cu=>carga(cu.id)&&!carga(cu.id).docenteId).map(cu=>cu.id):[x.dataset.cu];
       if(t==="+"){ t=await nuevoProfesor(`Para ${a} en ${cs.length===1?curso(cs[0]).nombre:cs.length+" cursos"}.`); if(!t){ pintar(); return; } } else if("todos" in x.dataset && !t) return;
       cs.forEach(cu=>poner(cu,t||null)); fin(); };
-    C.onclick=async e=>{ if(e.target.id==="aNom"){ const n=await cambiarNombreAsig(a); if(n){ ov.remove(); abrirAsignatura(n); } return; } if(e.target.id==="pBas"){ crearCursosBasica(); fin(); } };
+    C.onclick=async e=>{ if(e.target.id==="aDel"){ const q=await eliminarAsig(a); if(q==="toda") ov.remove(); else if(q) pintar(); return; } if(e.target.id==="aNom"){ const n=await cambiarNombreAsig(a); if(n){ ov.remove(); abrirAsignatura(n); } return; } if(e.target.id==="pBas"){ crearCursosBasica(); fin(); } };
     pintar(); });
 }
 function editarCurso(id){
