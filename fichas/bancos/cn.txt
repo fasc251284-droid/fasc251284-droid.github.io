@@ -125,7 +125,7 @@ la germinación | es el inicio, cuando la semilla se abre y sale la raíz | El p
 la polinización | lleva el polen de una flor a otra | Una abeja sale de una flor con polvo amarillo en las patas.
 la formación del fruto | ocurre cuando la flor polinizada se transforma y guarda semillas | Donde había una flor, ahora crece un tomate.
 la dispersión | aleja las semillas de la planta madre | El viento lleva lejos los pelitos del diente de león.
-@3:4|la importancia de las plantas|uso|Describen la importancia de las plantas para los seres vivos y el ambiente.
+@3:4|la importancia de las plantas|planta|Describen la importancia de las plantas para los seres vivos y el ambiente.
 el boldo | se usa en infusión para el malestar de estómago | La abuela prepara una agüita después de un almuerzo pesado.
 el pino | entrega madera para construir | Con sus tablas armaron una mesa.
 el trigo | entrega granos para hacer harina | Con él se prepara el pan.
@@ -291,7 +291,7 @@ el virus | necesita entrar a una célula para multiplicarse | Causa la gripe y n
 el hongo | tiene células con núcleo y se alimenta de materia orgánica | La levadura hace subir la masa del pan.
 ? ¿Qué medida evita mejor el contagio de la gripe en la sala? | Ventilar y lavarse las manos | Tomar antibióticos por las dudas | Cerrar todas las ventanas | Compartir la botella de agua
 ? ¿Cuál es un uso beneficioso de los microorganismos? | Elaborar yogur | Producir caries | Contagiar un resfrío | Descomponer un remedio
-@5:8,6:9|las transformaciones de la energía|transformación|Reconocen transformaciones de la energía en artefactos.
+@5:8,6:9|las transformaciones de la energía|artefacto|Reconocen transformaciones de la energía en artefactos.
 el hervidor | transforma la energía eléctrica en calor | Se enchufa y el agua hierve.
 la radio | transforma la energía eléctrica en sonido | Se enciende y se escuchan las noticias.
 la ampolleta LED | transforma la energía eléctrica principalmente en luz | Se enciende y la pieza se ilumina.
@@ -325,7 +325,7 @@ la ampolleta | transforma la electricidad en luz | Es la parte que alumbra.
 + la evaporación
 la ola | es la ondulación de la superficie causada por el viento | El surfista espera una para deslizarse.
 la marea | es la subida y bajada del nivel del mar por la atracción de la Luna y el Sol | En la mañana la playa es ancha y en la tarde el agua llega a las rocas.
-la corriente marina | es una masa de agua que se desplaza como un río dentro del mar | La de Humboldt trae agua fría a la costa de Chile.
+la corriente marina | es una masa de agua que se desplaza como un río dentro del mar | Lleva agua fría desde el sur por toda la costa de Chile.
 ? Al bajar a mayor profundidad en el océano, ¿qué ocurre? | Hay menos luz y más presión | Hay más luz y más calor | Hay menos presión | Todo se mantiene igual
 @6:1|la fotosíntesis|elemento|Explican los requerimientos y productos de la fotosíntesis.
 el agua | es absorbida por las raíces para la fotosíntesis | Si nadie riega la planta, falta este elemento.
